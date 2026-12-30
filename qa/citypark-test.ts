@@ -17,8 +17,8 @@
  *      teleport (debug event proves the YAML wiring). Leather_town is still
  *      a 35x25 stub so the actual landing is out-of-bounds — documented.
  *   5. Maniac House (best-effort): citypark (36, 4) walking up. Target
- *      spyder_citypark_house1 isn't ported, so the engine logs "target map
- *      not in MAP_REGISTRY" and the player stays on citypark. No crash.
+ *      spyder_citypark_house1 isn't ported, so the player gets a message
+ *      and stays on citypark. No crash.
  *   6. No NPCs spawn on the freshly-ported map (no `create_npc` events yet).
  *   7. No wild encounters: walk a small loop in the centre, no BattleScene.
  */
@@ -223,8 +223,7 @@ async function testWestToLeatherTown(): Promise<void> {
 }
 
 /** Walk north off citypark (36, 4) onto the Maniac House door at (36, 3).
- *  Target map spyder_citypark_house1 isn't registered yet — the engine logs
- *  "target map not in MAP_REGISTRY" and the player stays put. Acceptance:
+ *  We do not have spyder_citypark_house1 yet, so the player gets a message and stays. Acceptance:
  *  no crash, player still on citypark, scene still OverworldScene. */
 async function testManiacHouseDoor(): Promise<void> {
   console.log("[citypark maniac house door] launching...");

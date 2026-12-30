@@ -849,8 +849,7 @@ events:
       name: "Teleport",
       conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
       actions: [
-        // Use a real registered map — unknown maps now short-circuit the
-        // action (see transitionTeleport's missing-map handling).
+        // A map that we have. For others the action shows a message.
         { type: "transition_teleport", args: ["player", "player_house_bedroom", "1", "2", "0.3"] },
         { type: "set_variable", args: ["after_teleport:yes"] },
       ],

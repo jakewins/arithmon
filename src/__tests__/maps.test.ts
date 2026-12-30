@@ -8,6 +8,9 @@ import {
   toMapKey,
 } from "../game/data/maps";
 import { isMapLoaded, getLoadedMap, loadMap, mapsInEvents } from "../game/world/mapFiles";
+import "../game/event/conditions/locationType";
+import { createCondition } from "../game/event/registry";
+import type { EventContext, EventDef } from "../game/event/types";
 import { tilesetImage, type TiledMap } from "../game/world/collision";
 
 const ASSETS = "public/assets";
@@ -69,6 +72,21 @@ describe("what a map says about itself", () => {
       east: "brideswood",
       west: "routec",
     });
+  });
+});
+
+// From baseline/mechanic/map-loading, B7 and B8.
+describe("location_type", () => {
+  it.each([
+    ["town", "town", true],
+    ["town", "route", false],
+    ["town:shop", "shop", true],
+    ["town:shop", "clinic", false],
+    ["all", "dungeon", true],
+    ["all", "notype", true],
+  ])("%s on a map of type %s: %s", (argument, locationType, expected) => {
+    const ctx = { session: { locationType } } as EventContext;
+    expect(createCondition("location_type", [argument]).test(ctx, {} as EventDef)).toBe(expected);
   });
 });
 

@@ -2,7 +2,7 @@ import type { EventAction, EventContext, EventDef, Turnaround } from "../types";
 import { createAction, registerAction } from "../registry";
 import { debugBridge } from "../../debug";
 import { isKnownMap, toMapKey } from "../../data/maps";
-import { OPPOSITE, canStep, neighbor } from "../../world/collision";
+import { DIRECTIONS, OPPOSITE, canStep, neighbor } from "../../world/collision";
 import { restTile, startStep } from "../../world/walker";
 
 /** Upstream has each map. We do not yet, and a door must not do nothing without a word. */
@@ -65,19 +65,25 @@ class TransitionTeleportAction implements EventAction {
 
   update(ctx: EventContext, dt: number): void {
     if (!this.message) return;
-    this.message.update(ctx, dt);
-    if (!this.message.done) return;
-    // Off the door, or it would open the message again.
-    if (ctx.collision) {
-      const walkers = [ctx.player, ...ctx.npcs.values()];
-      startStep({ collision: ctx.collision, walkers }, ctx.player, OPPOSITE[ctx.player.facing]);
+    if (!this.message.done) {
+      this.message.update(ctx, dt);
+      if (this.message.done) stepBack(ctx);
     }
-    this.done = true;
+    // Wait for the end of the step. Until then the player can still count as on the door.
+    this.done = this.message.done && !ctx.player.step;
   }
 
   cleanup(ctx: EventContext): void {
     this.message?.cleanup(ctx);
   }
+}
+
+/** Off the door, or it would open the message again. Sideways if someone stands behind the player. */
+function stepBack({ collision, player, npcs }: EventContext): void {
+  if (!collision) return;
+  const surroundings = { collision, walkers: [player, ...npcs.values()] };
+  const directions = [OPPOSITE[player.facing], ...DIRECTIONS];
+  directions.some((dir) => startStep(surroundings, player, dir));
 }
 
 function turnaround({ player, collision }: EventContext): Turnaround {

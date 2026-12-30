@@ -119,7 +119,7 @@ actions:
   transition_teleport:
     {
       status: differs,
-      note: "A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve.",
+      note: "A map we lack shows a message and the player steps back; upstream has every map. Names match without case but dragonscave and dryadsgrove do not resolve.",
     }
   translated_dialog: { status: matches }
   translated_dialog_choice: { status: matches }
@@ -233,8 +233,8 @@ mechanics:
     }
   data-by-hand:
     {
-      status: differs,
-      note: "Each new map means edits to maps.ts and OverworldScene.ts, so parallel map stories collide.",
+      status: matches,
+      note: "scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in.",
     }
 screens:
   title: { status: unverified, note: "TitleScene" }
