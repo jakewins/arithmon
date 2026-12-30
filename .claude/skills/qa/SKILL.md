@@ -58,6 +58,13 @@ Check each fact of a baseline in our running game, record the evidence, and give
    ```
    For a battle, menu or dialog, drive the game in a script and call `nativeScreenshot` and `writeSideBySide` from `qa/harness.ts`. Read the image. Use the tile and facing from `capture.py`. A line `DIFFERENCE: our picture is x,y px away` is a `fail` for the camera or the layout, unless the two pictures are from different tiles. The percentage is a hint only: judge missing or wrong art, position, layer order, text and facing.
 
+   **Always check draw order when a character or a map is involved.** This fault keeps coming back: walking up to someone from below puts the player's head under their feet. For each NPC and large object, stand directly above, below, left and right of it, and pass it while moving. Take a screenshot at each spot and zoom in on where the two overlap:
+   - Whoever is further down the screen is in front. Below an NPC, the player's head covers their feet. Above an NPC, their head covers the player's feet.
+   - Tree tops, roofs and door frames cover the player where the baseline shows it, and nowhere else.
+   - Repeat for one NPC after leaving and entering the map again, since the order can depend on who was created first.
+
+   Anything on the wrong side is a `fail`. Spots you did not try are `not checked`.
+
 5. **Check every B-numbered fact** in a throwaway script in `qa/local/`. See the `puppeteer` skill.
    - Set the same state as the `setup` line of the baseline. `setupGame` skips the intro and sets story variables. Always give it `map`, `tileX` and `tileY`: its default tile, (20,11) in paper town, is inside a building and the player cannot move there. Unset with `null` those that the baseline does not have.
    - Compare dialog word for word, in order, and check every branch of a choice.
@@ -111,4 +118,4 @@ Cover these by hand when they apply:
 - It ignores NPCs as obstacles. An NPC that stands in the only path shows up only as an NPC difference.
 - It does not run events. A trigger that locks or moves the player is a B-numbered fact.
 - It does not check which way the player must face to use a door, or faces on arrival.
-- It does not see draw order, such as the player drawn over a tree top. Look at the screenshots.
+- It does not see draw order. See step 4.
