@@ -33,16 +33,16 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 72 | 26 | 0 | 0 |
-| Events | 2449 | 2302 | 54 | 93 | 0 |
-| Doors | 434 | 428 | 2 | 4 | 0 |
+| Events | 2449 | 2314 | 46 | 89 | 0 |
+| Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 43 | 20 | 12 | 12 |
+| Actions | 87 | 44 | 20 | 11 | 12 |
 | Conditions | 39 | 13 | 8 | 3 | 15 |
 | Mechanics | 19 | 8 | 9 | 2 | 0 |
 | Screens | 23 | 4 | 15 | 4 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
-| Signs and objects | 182 | 178 | 3 | 1 | 0 |
+| Signs and objects | 182 | 179 | 2 | 1 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -68,14 +68,14 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | bedroom | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | paper_scoop | matches |  | 27 | 27 / 0 / 0 | matches |  |
 | downstairs | matches |  | 12 | 12 / 0 / 0 | matches |  |
-| paper_town | matches |  | 53 | 53 / 0 / 0 | matches |  |
+| paper_town | differs |  | 53 | 52 / 1 / 0 | matches |  |
 | paper_rival_downstairs | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | paper_rival_bedroom | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | paper_rival_office | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | paper_manor | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
-| route1 | differs |  | 25 | 12 / 9 / 4 | matches | 2 |
+| route1 | matches |  | 25 | 25 / 0 / 0 | matches |  |
 | cotton_town | differs |  | 48 | 45 / 2 / 1 | matches | 1 |
 | cotton_cafe | matches |  | 25 | 25 / 0 / 0 | matches |  |
 | cotton_scoop | differs |  | 12 | 11 / 1 / 0 | matches |  |
@@ -275,7 +275,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
 | pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
 | pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272). |
-| play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
+| play_map_animation | matches | 216 | route1, route2, citypark and 7 more | Only `grass`, once, on the character's tile. The leaves are our own drawing: upstream names no artist for its grass.png. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | matches | 1 | route3 | If the picture does not load, the event goes on without it. |
@@ -421,8 +421,6 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 
 | From | At | To | Status | Notes |
 | --- | --- | --- | --- | --- |
-| route1 | 0,6 | routec 39,6 | missing | no door here leads there |
-| route1 | 0,7 | routec 39,7 | missing | no door here leads there |
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
 | candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
 | omnichannel1 | 1,9 | omnichannel2 1,12 | missing | no door here leads there |
@@ -1823,7 +1821,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | paper_rival_office | Haiku | 2,4 | matches |
 | paper_daycare | Pamphlet 1 | 8,5 | matches |
 | paper_daycare | Pamphlet 2 | 8,5 | matches |
-| route1 | Route 1 Sign | 24,17 | differs |
+| route1 | Route 1 Sign | 24,17 | matches |
 | cotton_town | Sign: Cotton Scoop | 27,35 | matches |
 | cotton_town | Sign: Cathedral Centre | 17,26 | matches |
 | cotton_town | fountain | 8,23 | matches |

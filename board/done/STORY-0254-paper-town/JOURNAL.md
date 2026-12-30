@@ -47,3 +47,28 @@ Made by changing a new save, and loaded through the title screen. Loading wrote 
 
 - STORY-0246: Billie's monster should be male. The event asks for it, and our monsters have no gender. Bond is missing too.
 - STORY-0290 and STORY-0308: a swimmer who saves on the pier is put on (4,13). That can go when the player has a surfboard.
+
+## 2026-12-30: review passed
+
+### Old saves, written by the old versions themselves
+
+Nine versions from 19 April to today were served, and 29 saves were loaded through the title screen: without a monster, with
+April's and May's first monsters from the Scoop, with each of the five from the bins, after a win, a loss and a draw.
+
+- Money, items, monsters, levels, experience and results stayed the same. No fight came back. All with a monster got to Route 1.
+- Saves of today: no variable changes. Only saves from before the bins change: `firstfightdue` becomes `no`.
+- A save from before the bins without a monster still gets a bin, one fight and one scroll.
+- No version we tried can save in the middle of the fight, so those branches of `correctFirstFight` ran only in the unit
+  test. The fights in the old versions were ended by a script.
+- No version we tried lets a player walk onto the pier either. A save written there after a move by script puts the
+  player on (4,13). On the sign's own tile, (4,15), the player can walk off.
+
+### Played
+
+- Two new games with keys only, Lambert and Nut, to Cotton Town. In one of about ten starts the intro stayed at the
+  question after MALE. It did not come again, and the cause is not known: a lost key of the script or our intro.
+- `qa/paper-rival-test.ts` and `qa/paper-town-blockers-test.ts` pass. Silver B3, B5, B8 and signs B10 and B17 again, without
+  the daycare, Billie's house and the pier.
+
+Not checked by anyone: map B9 and B20 to B24, the journeys TIMBER, CANDY and FLOWER of B25, B10 and B11 of the bins, B6, B7
+and B15 of Billie's battle beyond Budaye.

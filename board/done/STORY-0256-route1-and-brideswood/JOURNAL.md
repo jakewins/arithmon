@@ -46,3 +46,30 @@ Made by changing a new save, and loaded through the title screen. Loading wrote 
 
 - STORY-0246: nothing on these two maps asks for bond or gender.
 - STORY-0308: "Environment Day" here and the swim event undo each other in the west, as upstream (B7).
+
+## 2026-12-30: review passed
+
+- Bjorn: December's version really fought him, won and lost. Both saves load, he only talks, and no fight comes. Two pages
+  in upstream's words. When he stands below a ledge, turning away frees the player.
+- Ledges: down over each open tile of the three, and up only by the gaps that upstream has.
+- Doors: all seven to Cotton Town and back, Brideswood both ways, Paper Town and Route 2 from Brideswood.
+- Leaves: 30 to 32 steps in 9 seconds on Route 1, Route 2 and in the park, as many as off the grass. 17 ms a frame at the
+  median, at most 23 ms for 99 of 100 on Route 2 and in the park, 31 on Route 1. Nothing is left after a walk, a battle or a change of map. The player
+  is in front of them.
+- `qa/lost-battles-test.ts` passes in all six fights. Sign, backdrop by day and at night, and music are right.
+
+### Is Route 1 as hard as upstream?
+
+Species, levels and chance are upstream's. A fresh Lambert against each species at levels 2 to 4, with the best move:
+
+| | Won | Health lost |
+|---|---|---|
+| Upstream, level 6 | 34 of 36 | 40% |
+| Ours, level 6 | 81% of 1800 | 55% |
+| Ours, level 6, Frighten as upstream, roughly | 94% of 1800 | 40% |
+
+The cause is Cataspike's Frighten (STORY-0267). Upstream it gives `sniping`: half melee, double ranged. Ours lowers dodge, more each
+time, so Bullet hits harder. Individual values (STORY-0409) make no real difference. With Lambert ours loses more than
+upstream, and that is since 20 May, not since this story.
+
+Not checked by anyone: Route 1 B1 in the picture, B6 and B7 (a swimmer), grass B2 to the frame, B7, B9 and B10.
