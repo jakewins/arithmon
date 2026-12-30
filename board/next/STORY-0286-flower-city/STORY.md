@@ -93,6 +93,24 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Each trade works with the right monster, is refused without it, and happens once.
 - [ ] The monk wants the dojo pass and Nimrod's guard wants `dojothrimonster:yes`.
 - [ ] Rockitten and Conileaf wander inside their boxes.
+- [ ] Backing out of the list of monsters leaves the trade open, and the player can ask again.
+- [ ] The captain asks once, also with `seencandy` and without `seentimber`.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+These differ from upstream on purpose (`baseline/event/flower-city-trades`, `baseline/map/spyder_flower_city`, faults):
+
+- **Backing out of the list leaves the trade open.** Upstream counts the trade as done, and it is lost for good.
+- **Sandy says "Well, great! Here you go."** like the other three. Upstream shows the name of a missing text.
+- **The captain asks once**, as in Leather Town. Upstream asks twice with `seencandy` and without `seentimber`.
+
+These stay as upstream:
+
+- After a trade the four stay silent.
+
+Open, the coordinator is asking the user:
+
+- The captain's story in the Scoop is about a drunken man (`baseline/event/captain-flashback`). Until there is an answer, build it as upstream.

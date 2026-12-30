@@ -56,6 +56,13 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] Vince talks twice and fights the third time.
 - [ ] Both holes in the roof and both tiles of the front door lead to the right floor of the mansion. The roof can be reached only from the top floor, as upstream.
+- [ ] After a battle on Route A the route's music plays again.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+This differs from upstream on purpose (`baseline/map/spyder_routea`, faults):
+
+- **Route A gets its own route music back after a battle**, like Route 4. Upstream's battle music goes on until the player leaves the map.

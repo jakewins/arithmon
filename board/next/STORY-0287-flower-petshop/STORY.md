@@ -58,6 +58,14 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] The gift is given once.
 - [ ] Showing each form gives what upstream gives, bugs and all: a second Vivipere for Vivicinder, nothing for the six others.
+- [ ] With a full party the Vivipere goes to the box.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+These stay as upstream (`baseline/event/vivipere-gift`):
+
+- The six forms other than Vivicinder get nothing.
+- With a full party a Vivipere goes to the box.
