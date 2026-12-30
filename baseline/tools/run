@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run a Python script that uses driver.py: baseline/tools/run baseline/npc/foo/capture.py [args]
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+"$HERE/setup"
+export UPSTREAM_ENV
+UPSTREAM_ENV="$(dirname "$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)")/.upstream-env"
+# A fixed hash seed makes the order of sets the same in each run.
+export PYTHONHASHSEED=0 PYTHONPATH="$HERE" PYTHONUNBUFFERED=1
+exec "$UPSTREAM_ENV/venv/bin/python" "$@"

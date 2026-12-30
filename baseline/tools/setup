@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Make the Python environment that runs upstream, shared by all worktrees. Safe to run again.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(dirname "$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)")"
+ENV="$ROOT/.upstream-env"
+PIN="$(cat "$HERE/../../scripts/upstream.commit")"
+[ -d "$ROOT/upstream" ] || "$HERE/../../scripts/setup-upstream"
+mkdir -p "$ENV"
+exec 9>"$ENV/setup.lock"
+flock -w 300 9
+[ ! -e "$ENV/ready-$PIN" ] || exit 0
+uv venv -q --allow-existing --python 3.13 "$ENV/venv"
+uv pip install -q --python "$ENV/venv/bin/python" -r "$ROOT/upstream/pyproject.toml"
+mkdir -p "$ENV/cache-$PIN"
+# The first start compiles the translations into the shared cache.
+UPSTREAM_ENV="$ENV" PYTHONPATH="$HERE" "$ENV/venv/bin/python" -B -c 'from driver import Game; Game().close()'
+touch "$ENV/ready-$PIN"
+echo "upstream environment ready in $ENV" >&2

@@ -34,3 +34,4 @@ trees
 .envrc
 qa/screenshots
 upstream
+.upstream-env
