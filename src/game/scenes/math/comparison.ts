@@ -45,7 +45,6 @@ export function createComparison(
   }
 
   return {
-    marksRightAnswer: true,
     handleKey(event) {
       const n = buttons.length;
       const typedSymbol = SYMBOLS.findIndex((symbol) => symbol === event.key);

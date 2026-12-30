@@ -36,6 +36,9 @@ const QUESTION_GAP = 8;
 const WIDTH = SCREEN_W;
 const HEIGHT = SCREEN_H;
 const PANEL_Y = 6;
+/** Wraps text at 28 characters. */
+const TEXT_W = PANEL_W - 12;
+const LINE_CHARS = 28;
 /** Above an open dropdown list. */
 const HINT_DEPTH = 20;
 
@@ -101,36 +104,41 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       .text(WIDTH / 2, PANEL_Y + 22, toDisplayText(this.problem.question.content), {
         ...BODY_LIGHT,
         fontStyle: "bold",
-        wordWrap: { width: PANEL_W - 12 },
+        wordWrap: { width: TEXT_W },
         align: "center",
       })
       .setOrigin(0.5, 0);
 
+    const questionBottom = questionObj.y + questionObj.height;
     const host: WidgetHost = {
       scene: this,
-      top: questionObj.y + questionObj.height + QUESTION_GAP,
+      top: questionBottom + QUESTION_GAP,
       isResolved: () => this.resolved,
       submit: (answer, reported) => this.submit(answer, reported),
     };
     this.widget = createWidget(host, widget);
     this.addSubmitButton();
-    this.addHints();
+    this.addHints(questionBottom + 3);
 
     // For each key event, Phaser sends all events since the last frame again. Use each one once.
     const handledKeys = new WeakSet<KeyboardEvent>();
     this.input.keyboard!.on("keydown", (event: KeyboardEvent) => {
       if (handledKeys.has(event)) return;
       handledKeys.add(event);
+      // The browser would move the focus out of the game.
+      if (event.key === "Tab") event.preventDefault();
       this.handleKey(event);
     });
 
-    // Feedback text (correct/incorrect)
+    // Feedback text (correct/incorrect). A second line goes above the first.
     this.feedbackText = this.add
-      .text(WIDTH / 2, HEIGHT - PANEL_Y - 10, "", {
+      .text(WIDTH / 2, HEIGHT - PANEL_Y - 4, "", {
         ...BODY_LIGHT,
         fontStyle: "bold",
+        wordWrap: { width: TEXT_W },
+        align: "center",
       })
-      .setOrigin(0.5);
+      .setOrigin(0.5, 1);
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "MathProblemScene" });
@@ -181,8 +189,9 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       .on("pointerdown", () => this.widget.submit());
   }
 
-  /** Adds the HINT button and the hidden panel, which covers all below the title row when open. */
-  private addHints() {
+  /** Adds the HINT button and the hidden panel, which covers all below `top` when open. */
+  private addHints(top: number) {
+    const { hints } = this.problem;
     this.openHint = null;
     this.nextHint = 0;
     this.keyThatClosedHint = null;
@@ -192,23 +201,30 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       .rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0)
       .setInteractive()
       .on("pointerdown", () => this.closeHint());
-    const top = PANEL_Y + 17;
     const height = HEIGHT - PANEL_Y - top;
     const background = this.add
       .rectangle(WIDTH / 2, top + height / 2, PANEL_W, height, 0x222244)
       .setStrokeStyle(2, 0x88aacc);
+    const keys = this.add
+      .text(
+        WIDTH / 2,
+        HEIGHT - PANEL_Y - 4,
+        hints.length > 1 ? "H: Next  ENTER: Close" : "ENTER: Close",
+        withColor(BODY_LIGHT, C_HINT),
+      )
+      .setOrigin(0.5, 1);
     this.hintText = this.add
-      .text(WIDTH / 2, top + height / 2, "", {
+      .text(WIDTH / 2, (top + keys.getBounds().top) / 2, "", {
         ...BODY_LIGHT,
-        wordWrap: { width: PANEL_W - 12 },
+        wordWrap: { width: TEXT_W },
         align: "center",
-        lineSpacing: 4,
+        lineSpacing: 2,
       })
       .setOrigin(0.5);
-    this.hintPanel = [clickArea, background, this.hintText];
+    this.hintPanel = [clickArea, background, keys, this.hintText];
     this.hintPanel.forEach((object) => object.setDepth(HINT_DEPTH).setVisible(false));
 
-    if (this.problem.hints.length === 0) return;
+    if (hints.length === 0) return;
     this.add
       .text(WIDTH / 2 + PANEL_W / 2 - 4, PANEL_Y + 6, "? HINT", {
         ...withColor(BODY_LIGHT, C_HINT),
@@ -272,10 +288,11 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       this.feedbackText.setText("CORRECT!").setColor(C_RIGHT);
     } else {
       const expected = toDisplayText([result.expected].flat().join(", "));
-      this.feedbackText.setText(`Not quite. It is ${expected}.`).setColor(C_WRONG);
-      if (this.widget.marksRightAnswer || this.feedbackText.width > PANEL_W - 12) {
-        this.feedbackText.setText("Not quite.");
-      }
+      const answerText = `It is ${expected}.`;
+      const feedback = `Not quite. ${answerText}`;
+      this.feedbackText
+        .setText(feedback.length <= LINE_CHARS ? feedback : answerText)
+        .setColor(C_WRONG);
     }
 
     this.time.delayedCall(2000, () => {

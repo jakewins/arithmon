@@ -4,7 +4,8 @@
  * Usage: npx tsx qa/math-keys.ts
  *
  * Every widget gets the same keys in three ways: all in one frame, one event per frame, and
- * real keys while each frame takes 150 ms. The submitted answer must be the same each time.
+ * real keys while each frame takes 150 ms. The submitted answer must be the same each time,
+ * and Tab must never reach the browser, which would move the focus out of the game.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { ProblemWidget } from "../src/game/data/problems";
@@ -32,6 +33,10 @@ const NUMERIC: ProblemWidget = {
   type: "numeric-input",
   options: { answers: [{ value: 29, status: "correct" }] },
 };
+const DUAL: ProblemWidget = {
+  type: "dual-input",
+  options: { labels: ["tens", "ones"], answers: [{ value: 1 }, { value: 7 }] },
+};
 const NUMBER_LINE: ProblemWidget = {
   type: "number-line",
   options: { range: [0, 20], step: 1, labelStep: 5, answer: 3 },
@@ -52,10 +57,7 @@ const CASES: KeyCase[] = [
   },
   {
     name: "dual input",
-    widget: {
-      type: "dual-input",
-      options: { labels: ["tens", "ones"], answers: [{ value: 1 }, { value: 7 }] },
-    },
+    widget: DUAL,
     keys: ["1", "Tab", "7", "Enter"],
     answer: "1,7",
   },
@@ -90,6 +92,12 @@ const CASES: KeyCase[] = [
     answer: "29",
   },
   { name: "digit on an open hint", widget: NUMERIC, keys: ["2", "h", "9", "Enter"], answer: "29" },
+  {
+    name: "held Tab on an open hint",
+    widget: DUAL,
+    keys: ["1", "h", "Tab*3", "Tab", "7", "Enter"],
+    answer: "1,7",
+  },
   { name: "held key", widget: NUMBER_LINE, keys: ["ArrowRight*4", "Enter"], answer: 4 },
 ];
 
@@ -121,7 +129,7 @@ function toSteps(keys: string[]): KeyStep[] {
 async function sendInOneFrame(page: Page, steps: KeyStep[]): Promise<void> {
   await page.evaluate((all) => {
     for (const { type, ...init } of all) {
-      window.dispatchEvent(new KeyboardEvent(type, init));
+      window.dispatchEvent(new KeyboardEvent(type, { ...init, cancelable: true }));
       const end = performance.now() + 1;
       while (performance.now() < end);
     }
@@ -131,7 +139,7 @@ async function sendInOneFrame(page: Page, steps: KeyStep[]): Promise<void> {
 async function sendOnePerFrame(page: Page, steps: KeyStep[]): Promise<void> {
   await page.evaluate(async (all) => {
     for (const { type, ...init } of all) {
-      window.dispatchEvent(new KeyboardEvent(type, init));
+      window.dispatchEvent(new KeyboardEvent(type, { ...init, cancelable: true }));
       for (let i = 0; i < 2; i++) await new Promise((done) => requestAnimationFrame(done));
     }
   }, steps);
@@ -190,6 +198,12 @@ async function countFailures(
   const { page, assertNoErrors } = await openGame(browser);
   await setupGame(page);
   await prepare?.(page);
+  await page.evaluate(() => {
+    // Runs after the game's own listener.
+    window.addEventListener("keydown", ({ key, defaultPrevented }) => {
+      if (key === "Tab" && !defaultPrevented) document.body.dataset.lostTab = "yes";
+    });
+  });
   let failures = 0;
   for (const keyCase of CASES) {
     const got = await answerTo(page, keyCase, send);
@@ -197,6 +211,10 @@ async function countFailures(
     if (!ok) failures++;
     const result = `answered ${JSON.stringify(got)}, expected ${JSON.stringify(keyCase.answer)}`;
     console.log(`${ok ? "ok  " : "FAIL"} ${way}: ${keyCase.name} ${result}`);
+  }
+  if (await page.evaluate(() => document.body.dataset.lostTab)) {
+    failures++;
+    console.log(`FAIL ${way}: Tab reached the browser`);
   }
   assertNoErrors();
   return failures;
@@ -211,7 +229,7 @@ async function main() {
       countFailures(browser, "slow frames", sendRealKeys, slowDownFrames),
     ]);
     const total = failures.reduce((sum, n) => sum + n, 0);
-    console.log(total === 0 ? "PASS" : `FAIL: ${total} wrong answers`);
+    console.log(total === 0 ? "PASS" : `FAIL: ${total} faults`);
     process.exitCode = total === 0 ? 0 : 1;
   } finally {
     await browser.close();

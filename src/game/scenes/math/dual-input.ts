@@ -53,7 +53,6 @@ export function createDualInput(
     submitY: inputY + 18,
     handleKey(event) {
       if (event.key === "Tab") {
-        event.preventDefault();
         focus(active === 0 ? 1 : 0);
       } else if (event.key >= "0" && event.key <= "9") {
         if (typed[active].length < 3) setTyped(active, typed[active] + event.key);

@@ -8,7 +8,8 @@
  * dropdown), `-hint` (longest hint open) and `-wrong` (after one hint and a wrong answer). It
  * exits with 1 if visible text goes outside the panel, overlaps other text, is wider than the
  * box or button it is in, or takes the place of the feedback line. It also fails if the mouse or
- * the H key does not open every hint, or a click does not close it. Sampling is seeded, so two
+ * the H key does not open every hint, a click does not close it, an open hint covers the
+ * question, or the feedback does not say the right answer. Sampling is seeded, so two
  * runs show the same problems.
  */
 import type { Browser, Page } from "@playwright/test";
@@ -244,6 +245,24 @@ async function clickHint(page: Page): Promise<void> {
   await clickAt(page, x, y);
 }
 
+/** Faults of an open hint: it must leave the question free, and stay inside its panel. */
+function hintFaults(texts: TextOnScreen[], question: string, hint: string): string[] {
+  const shown = texts.find(({ text }) => text === hint);
+  if (!shown?.container) return [`"${hint}" is not on a panel`];
+  const { container, letters } = shown;
+  const faults: string[] = [];
+  const questionText = texts.find(({ text }) => text === question);
+  if (!questionText) faults.push("question is hidden");
+  else if (overlaps(questionText.letters, container)) faults.push("panel covers the question");
+  if (letters.top < container.top || letters.bottom > container.bottom) {
+    faults.push(`"${hint}" is higher than its panel`);
+  }
+  if (!texts.some(({ text }) => text.endsWith("ENTER: Close"))) faults.push("no key to close");
+  // The title, the button, the question, the hint and the keys.
+  if (texts.length !== 5) faults.push(`shows ${JSON.stringify(texts.map(({ text }) => text))}`);
+  return faults;
+}
+
 /** Waits until the game shows the hint with this index, or no hint for null. */
 async function waitForHint(page: Page, index: number | null): Promise<void> {
   await page.waitForFunction(
@@ -304,11 +323,8 @@ async function checkProblem(
     for (const [i, hint] of hints.entries()) {
       await press(page);
       await waitForHint(page, i);
-      const texts = (await check(`hint ${i + 1}`)).map(({ text }) => text);
-      const expected = ["MATH CHALLENGE", "? HINT", hint];
-      if (texts.length !== expected.length || !expected.every((text) => texts.includes(text))) {
-        faults.push(`hint ${i + 1}: the screen shows ${JSON.stringify(texts)}`);
-      }
+      const texts = await check(`hint ${i + 1}`);
+      faults.push(...hintFaults(texts, question, hint).map((f) => `hint ${i + 1}: ${f}`));
       if (hint === longestHint) await capture("-hint");
     }
   }
@@ -328,8 +344,9 @@ async function checkProblem(
     window.A!.submitAnswer();
   }, wrongAnswer(widget));
   const texts = await checkQuestion("wrong answer");
-  if (!texts.some(({ text }) => text.startsWith("Not quite."))) {
-    faults.push("wrong answer: no feedback");
+  const answer = toDisplayText([gradeProblem(problem, NaN).expected].flat().join(", "));
+  if (!texts.some(({ text }) => text.endsWith(`It is ${answer}.`))) {
+    faults.push(`wrong answer: the feedback does not say "${answer}"`);
   }
   await capture("-wrong");
   await closeProblem(page);

@@ -33,3 +33,16 @@ What is right:
 - **Mouse:** on every widget, real clicks open all hints in turn, a click on a button behind the panel only closes it, and the answer then works. An open dropdown list is still open after the hint.
 - **Pictures:** looked at the question, longest hint and wrong answer of all 69 pairs. All fit, except the four-line radio question (STORY-0505).
 - `qa/math-variants.ts`: 68 of 69. `qa/math-keys.ts` and `qa/combat-recharge-math.ts`: PASS. My own recharge test in combat found no wrong answer.
+
+## 2026-12-30: The three todos are done
+
+- **Right answer:** every widget says "Not quite. It is X.", or "It is X." over 28 characters ("It is greater than.", "It is 5 tens 7 ones."). A longer answer wraps to a second line above the first. No answer of the 14 skills needs that: the longest in 280,000 problems is "9 tens 6 ones". Tried with a made-up answer of 26 characters.
+- **Tab:** the scene stops the browser's Tab for every widget, open hint or not.
+- **Hint panel:** it starts 3 px below the question. Its last line says "H: Next  ENTER: Close", or only "ENTER: Close" with one hint. It does not say "H: Close", because `H` shows the next hint.
+
+### Evidence
+
+- `qa/math-variants.ts` now fails if an open hint covers the question, is higher than its panel or names no key to close, and if the feedback after a miss lacks the right answer. 68 of 69 pairs pass; the other is still the four-line radio question (STORY-0505). With the panel 12 px higher it reports "panel covers the question".
+- `qa/math-keys.ts`: PASS, with a held Tab on an open hint, and a check that no Tab reaches the browser. Without the fix it fails in all three ways of sending keys.
+- 568,000 hints with their questions: the largest pairs are four lines of question with three of hint, and two with four. Both fit, so no hint text had to change. A five-line question with a three-line hint fits too. Four lines of hint under five of question would be tight.
+- `qa/combat-recharge-math.ts`: PASS. Looked at the pictures of all 14 skills again.

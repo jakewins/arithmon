@@ -27,8 +27,6 @@ export interface WidgetHost {
 export interface MathWidget {
   /** Center of the SUBMIT button. Without this, there is no button. */
   submitY?: number;
-  /** After a wrong answer, the widget shows which choice is right. */
-  marksRightAnswer?: boolean;
   handleKey(event: KeyboardEvent): void;
   /** Sets the answer from the debug bridge. */
   typeAnswer(text: string): void;
