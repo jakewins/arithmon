@@ -1,0 +1,10 @@
+{
+  "map": "spyder_paper_rival_bedroom",
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten"},
+  "starts": ["0,3"],
+  "reachable": ["0,3", "1,3", "5,3", "6,3", "0,4", "1,4", "2,4", "3,4", "4,4", "5,4", "6,4", "1,5", "2,5", "3,5", "4,5", "2,6", "3,6", "4,6"],
+  "cut_off_by_npcs": ["0,4"],
+  "one_way": [],
+  "inactive_teleports": [],
+  "verified": {"tiles": 18, "steps_walked": 48, "mismatches": [], "carried_further": []}
+}

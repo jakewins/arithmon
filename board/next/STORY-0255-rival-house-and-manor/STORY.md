@@ -2,7 +2,7 @@
 
 ## Description
 
-Billie's house has two flashbacks, a radio, a PC and an office. The manor has one resident. The daycare is closed until Timber Town has been seen.
+Billie's house has two flashbacks, a radio, a PC and an office. The manor has one resident. The daycare can be entered from the start; Granny Piper takes monsters only after Timber Town has been seen (`baseline/map/spyder_paper_daycare` B4, B7).
 
 Covers: map:spyder_paper_rival_downstairs, map:spyder_paper_rival_bedroom, map:spyder_paper_rival_office, map:spyder_paper_manor, map:spyder_paper_daycare, action:clear_variable
 Depends on: STORY-0237, STORY-0240, STORY-0241, STORY-0243, STORY-0244, STORY-0247, STORY-0248, STORY-0400
@@ -62,10 +62,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Variable states to check for walkability
 
-These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
-
-- `spyder_paper_rival_downstairs`: `billie_grandma:yes`, `billie_tv:yes`
-- `spyder_paper_daycare`: `billie_grandma:yes`
+- None. `billie_grandma:yes` and `billie_tv:yes` last only as long as the two scenes, in which the player cannot walk. The default state of each map is enough.
 
 ## Baselines to capture
 
@@ -87,8 +84,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Both flashbacks play once, tint the screen, and give the player back at the right place.
-- [ ] The daycare door behaves as upstream before `seentimber:yes`, and the inside can be walked after it.
+- [ ] Both flashbacks tint the screen and give the player back at the right place. The package asks until the first NO or YES and never again; the TV asks each time (`baseline/event/billie-grandma-flashback` B2, B3, `baseline/event/billie-tv-flashback` B4).
+- [ ] Both daycare doors are open and the inside can be walked before and after `seentimber:yes`. Granny Piper and the pamphlet change with it.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

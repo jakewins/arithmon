@@ -1,0 +1,9 @@
+{
+  "map": "spyder_paper_manor",
+  "width": 10,
+  "height": 8,
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten"},
+  "moves": {"0,0": "r", "1,0": "lr", "2,0": "lr", "3,0": "lr", "4,0": "lr", "5,0": "lr", "6,0": "lr", "7,0": "lr", "8,0": "lr", "9,0": "l", "0,1": "u", "1,1": "ud", "2,1": "ud", "3,1": "ud", "4,1": "ud", "5,1": "ud", "6,1": "ud", "7,1": "ud", "8,1": "ud", "9,1": "u", "0,2": "dr", "1,2": "dr", "2,2": "dlr", "3,2": "dlr", "4,2": "dlr", "5,2": "dlr", "6,2": "dlr", "7,2": "lr", "8,2": "dl", "9,2": "dl", "0,3": "dr", "1,3": "udlr", "2,3": "ulr", "3,3": "ulr", "4,3": "udlr", "5,3": "udlr", "6,3": "udl", "7,3": "ulr", "8,3": "udr", "9,3": "dl", "0,4": "udr", "1,4": "udl", "2,4": "ul", "3,4": "ur", "4,4": "udr", "5,4": "udlr", "6,4": "udl", "7,4": "lr", "8,4": "udr", "9,4": "udl", "0,5": "udr", "1,5": "udl", "2,5": "dl", "3,5": "dr", "4,5": "udr", "5,5": "udlr", "6,5": "udl", "7,5": "dlr", "8,5": "udr", "9,5": "udl", "0,6": "ur", "1,6": "udlr", "2,6": "dlr", "3,6": "dlr", "4,6": "udlr", "5,6": "udlr", "6,6": "udlr", "7,6": "dlr", "8,6": "udlr", "9,6": "ul", "0,7": "ur", "1,7": "ur", "2,7": "ulr", "3,7": "ulr", "4,7": "ulr", "5,7": "ulr", "6,7": "ulr", "7,7": "ulr", "8,7": "ul", "9,7": "ul"},
+  "npcs": [{"slug": "spyder_papermanor_princeton", "x": 1, "y": 5}],
+  "teleports": [{"x": 6, "y": 7, "to_map": "spyder_paper_town", "to_x": 10, "to_y": 13}]
+}
