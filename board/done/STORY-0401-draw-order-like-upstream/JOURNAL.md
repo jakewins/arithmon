@@ -53,5 +53,13 @@ walks inside a roof in Paper Town (B11, `roof-inside`). Before, the roof hid the
 ### Left as it is
 
 - Rooms narrower than the screen are 16 pixels further left than upstream, which centres them. The pictures here are shifted for that.
-- Upstream animates flowers. Ours stand still. When tiles get animated, the rows of `createMapLayers` must be too.
 - `pathfindNpcTo` of the QA harness passes the walker and the target in the wrong order, so no one walks.
+
+## 2026-12-30: reviewed, passed
+
+Rebased on `main` ec0298f. `QA.md` has the evidence. Notes for later stories:
+
+- Flowers do animate in our game: Phaser plays the tile animations of the map file. It did before this story too. The
+  note above that said they stand still is gone. The rows are layers of their own, each with its own timer.
+- `sortByFeet` in `showNpc` can be removed without a fault from `qa/draw-order.ts`: `drawWalkers` sorts on the next
+  frame. It stays, for the first frame of a late picture.

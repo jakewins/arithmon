@@ -71,5 +71,5 @@ Some of our maps are still stand-ins until STORY-0238, so check the rule on the 
 - [x] It holds for NPCs created before and after the player, after a map change, after a loaded save, and while either one moves.
 - [x] Tree tops, roofs and door frames cover the player as upstream does on Paper Town and Route 1.
 - [x] The draw-order check passes on every real map copy we have, and fails on the old code.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

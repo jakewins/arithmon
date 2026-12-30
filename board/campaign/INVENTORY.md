@@ -38,7 +38,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
 | Actions | 87 | 10 | 30 | 25 | 22 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
-| Mechanics | 17 | 5 | 4 | 7 | 1 |
+| Mechanics | 18 | 5 | 5 | 7 | 1 |
 | Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -411,6 +411,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | walkability | matches | src/game/world/collision.ts. qa/walkability.ts finds no differing step on 22 real maps. |
 | collision-lines | matches | Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet. |
 | tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
+| draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
 | event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |

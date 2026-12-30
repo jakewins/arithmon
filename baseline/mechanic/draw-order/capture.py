@@ -136,6 +136,8 @@ for side, tile in {"above": (12, 3), "below": (14, 5), "tail": (17, 4)}.items():
     look(f"drokoro-{side}", "spyder_drokoro")
 g.teleport("spyder_flower_city", (6, 17))
 look("small-sign-below", "spyder_sign_flower1")
+g.teleport("spyder_cotton_artshop", (7, 3))
+look("painting-below", "p_one")
 g.teleport("spyder_cotton_town", (26, 5))
 look("roof-ridge")
 

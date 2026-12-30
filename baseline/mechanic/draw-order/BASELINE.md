@@ -78,7 +78,8 @@ It runs at `scale=5`, the size players get. Granny Piper stands at (3,6) in the 
   (fence-between.png). Without Billie it does not (B8).
 - **B20** Pictures are compared by their top. The barrier at (6,16) in Flower City is 16 pixels high, so at (6,17) its
   top is as high as the player's. Then the one created last is in front, here the barrier (output,
-  small-sign-below.png).
+  small-sign-below.png). In that picture nothing visible overlaps. At (7,3) in the Cotton Town art shop, where a
+  player cannot walk to, the painting at (7,2) covers the top of the hat (painting-below.png).
 
 ## Assets
 

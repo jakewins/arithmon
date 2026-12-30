@@ -267,6 +267,7 @@
 {"name":"walkability","status":"matches","note":"src/game/world/collision.ts. qa/walkability.ts finds no differing step on 22 real maps.","uses":0,"maps":[]},
 {"name":"collision-lines","status":"matches","note":"Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet.","uses":0,"maps":[]},
 {"name":"tile-steps","status":"matches","note":"src/game/world/walker.ts, for the player and the characters.","uses":0,"maps":[]},
+{"name":"draw-order","status":"differs","note":"src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match.","uses":0,"maps":[]},
 {"name":"campaign-events","status":"missing","note":"maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here.","uses":0,"maps":[]},
 {"name":"event-loop","status":"matches","note":"The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open.","uses":0,"maps":[]},
 {"name":"init-events","status":"matches","note":"Runs once on each entry. Upstream skips it while it still has the map in memory.","uses":0,"maps":[]},
