@@ -84,3 +84,8 @@ walkability check names one difference: the door to the test map.
 - The XP of the battle, and the talk with Confused Guy from the other three sides.
 - Sounds, and the whole town next to map.png. The inventory finds no tile that differs.
 - The inventory was run but its output is not committed; that is the coordinator's step.
+
+## 2026-12-30: review passed
+
+See QA.md. Rebased on STORY-0238, so both doors to Dryad's Grove work. `qa/walkability.ts --live` now accepts the shut door to the test
+map by name and exits 0.

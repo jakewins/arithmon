@@ -23,6 +23,8 @@ import {
 } from "./walkabilityDiff";
 
 const LIVE_PAGES = 3;
+/** Upstream's map for its developers (STORY-0263). A door to it must stay shut here. */
+const LEFT_OUT_MAP = "spyder_test_map";
 const ARROWS: Record<DirKey, string> = {
   u: "ArrowUp",
   d: "ArrowDown",
@@ -451,9 +453,10 @@ async function runLive(
     const first = { x: 2 * x - nextX, y: 2 * y - nextY, dir: nudge[0] as DirKey };
     return { first, then: dir[0] as DirKey };
   });
+  const isLeftOut = (door: Door) => mapName(door.to_map) === LEFT_OUT_MAP;
   const jobs: ((page: Page) => Promise<LiveResult>)[] = [
     ...baseline.teleports.map(
-      (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, true),
+      (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, !isLeftOut(door)),
     ),
     ...closedDoors.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, false),

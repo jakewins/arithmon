@@ -33,8 +33,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 61 | 37 | 0 | 0 |
-| Events | 2449 | 2093 | 118 | 238 | 0 |
-| Doors | 434 | 426 | 4 | 4 | 0 |
+| Events | 2449 | 2106 | 105 | 238 | 0 |
+| Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 33 | 26 | 20 | 8 |
 | Conditions | 39 | 12 | 8 | 4 | 15 |
@@ -76,7 +76,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route1 | differs |  | 25 | 12 / 9 / 4 | matches | 2 |
-| cotton_town | differs |  | 48 | 32 / 15 / 1 | matches | 3 |
+| cotton_town | differs |  | 48 | 45 / 2 / 1 | matches | 1 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
 | cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
 | healing_center | differs |  | 13 | 2 / 1 / 10 | matches |  |
@@ -420,8 +420,6 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | --- | --- | --- | --- | --- |
 | route1 | 0,6 | routec 39,6 | missing | no door here leads there |
 | route1 | 0,7 | routec 39,7 | missing | no door here leads there |
-| cotton_town | 27,26 | cotton_house1 6,7 | differs | ours land on 6,6 |
-| cotton_town | 25,8 | cotton_house2 6,7 | differs | ours land on 6,6 and 5,2 |
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
 | candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
 | omnichannel1 | 1,9 | omnichannel2 1,12 | missing | no door here leads there |

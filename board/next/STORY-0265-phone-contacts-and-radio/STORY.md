@@ -30,6 +30,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - The phone appears in the pause menu with `nu_phone`, and each app with its item.
 - The map app shows the places seen.
+- Mom's scene in Cotton Town (`Nu Phone Mom`) has no `add_tracker` yet. Upstream marks Cotton Town and Paper Town there. Add both, and for a
+  save that met Mom before this story, mark them when `nu_phone` is in the bag. Do not go by `spokenmomcotton`: it stays unset for a player
+  who walks off while Mom leaves (`baseline/event/mom-and-the-phone` B9).
 - Radio stations by frequency, as text and sound.
 
 ## Baselines to capture
@@ -46,6 +49,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - [ ] With only the phone, no app shows. Each app item adds its own.
 - [ ] The town map marks Cotton Town after the visit, also after a reload.
+- [ ] A save that got the phone before this story shows Cotton Town and Paper Town too.
 - [ ] The bedroom radio in the rival's house plays 94.7 as upstream does.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
