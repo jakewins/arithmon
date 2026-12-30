@@ -67,6 +67,7 @@ Stories 0500-0506. In the 1.OA lane, do one story at a time, in number order.
 - [ ] At least 40% of 1.OA.D.7 problems contain a minus sign, 45-55% are true, and neither side goes over 20 or under 0.
 - [ ] 1.OA.D.8 makes all 12 forms: plus or minus, three unknown positions, lone number on the left or right.
 - [ ] The last hint states both sides' values.
+- [ ] No 1.OA.D.7 hint says "Both sides equal the same value" or "give different values": too hard for a 6-year-old. Use short words, such as "Both sides are 7. It is true." and "5 is not 7. It is false."
 - [ ] A test samples at least 1,000 problems from each generator. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
 - [ ] `npx tsx qa/math-variants.ts 1.OA.D.7 1.OA.D.8` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
