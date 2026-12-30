@@ -60,13 +60,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "cataspike", level: 5 },
     ],
   },
-  spyder_cottoncafe_cayden: {
-    name: "Cayden",
-    monsters: [
-      { slug: "capiti", level: 4 },
-      { slug: "cataspike", level: 4 },
-    ],
-  },
   spyder_omnichannel_enforcer: {
     name: "Enforcer",
     monsters: [{ slug: "rabbitosaur", level: 35 }],

@@ -1,47 +1,54 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- NPC spawns ---
-
   Create Picnicker:
+    x: 4
+    y: 2
     conditions:
       - not char_exists spyder_cottonhouse2_neva
     actions:
       - create_npc spyder_cottonhouse2_neva,3,2
       - char_face spyder_cottonhouse2_neva,up
-
+  Talk Picnicker:
+    x: 5
+    y: 2
+    behav:
+      - talk spyder_cottonhouse2_neva
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonhouse2_magician
   Create Catgirl:
+    x: 3
+    y: 6
     conditions:
       - not char_exists spyder_cottonhouse2_sidney
     actions:
       - create_npc spyder_cottonhouse2_sidney,0,6
       - char_face spyder_cottonhouse2_sidney,up
-
+  Talk Catgirl:
+    x: 0
+    y: 5
+    behav:
+      - talk spyder_cottonhouse2_sidney
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonhouse2_catgirl
   Create Shopkeeper:
+    x: 9
+    y: 3
     conditions:
       - not char_exists spyder_cottonhouse2_davis
     actions:
       - create_npc spyder_cottonhouse2_davis,9,3
       - char_face spyder_cottonhouse2_davis,left
-
-  # --- NPC interactions ---
-
-  Talk Picnicker:
-    behav: talk spyder_cottonhouse2_neva
-    actions:
-      - dialog Some conditions replace one another. Learning how conditions interact is key to becoming a master of tuxemon fighting.
-
-  Talk Catgirl:
-    behav: talk spyder_cottonhouse2_sidney
-    actions:
-      - dialog Have you met the old man in City Park? He's obsessed with breaking records!
-
   Talk Shopkeeper:
-    behav: talk spyder_cottonhouse2_davis
+    x: 8
+    y: 5
+    behav:
+      - talk spyder_cottonhouse2_davis
+    conditions: []
     actions:
-      - dialog I don't have a problem with people from other regions. Just don't come after my job, alright?
-
-  # --- Map connections ---
-
-  Go Outside Front:
+      - translated_dialog spyder_cottonhouse2_shopkeeper
+  Go outside:
     x: 6
     y: 7
     width: 2
@@ -51,8 +58,7 @@ events:
     actions:
       - transition_teleport player,spyder_cotton_town.tmx,25,9,0.3
       - char_face player,down
-
-  Go Outside Back:
+  Go outside (2):
     x: 5
     y: 1
     conditions:

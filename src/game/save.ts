@@ -166,6 +166,13 @@ function correctRoute2Billie(
   }
 }
 
+/** Older versions kept the answer to the barmaid of Cotton Town's café here. It means that the player has met her. */
+function correctCafeBarmaid(variables: GameSession["player"]["gameVariables"]) {
+  if (!variables.has("healchoice")) return;
+  variables.set("introdcottoncafe2", "yes");
+  variables.remove("healchoice");
+}
+
 /** Where the next OverworldScene.init puts the player after a load. */
 let pendingSavedLocation: SavedLocation | null = null;
 
@@ -364,6 +371,7 @@ export function loadGame(slot: number): boolean {
   p.inventory = parts.inventory;
   for (const [key, value] of parts.variables) p.gameVariables.set(key, value);
   correctRoute2Billie(p.gameVariables, parts.battleResults);
+  correctCafeBarmaid(p.gameVariables);
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);

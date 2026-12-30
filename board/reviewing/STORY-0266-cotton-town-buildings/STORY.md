@@ -101,13 +101,13 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] The cafe heals, plays its sound and gives the Tuxepedia app once.
-- [ ] The Scoop gives five tuxeballs once, and both shop counters sell upstream's goods.
-- [ ] Each painting can be bought once. Bought alone it is gone from the wall on the next visit; bought as the set, at once.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] The cafe heals, plays its sound and gives the Tuxepedia app once.
+- [x] The Scoop gives five tuxeballs once, and both shop counters sell upstream's goods.
+- [x] Each painting can be bought once. Bought alone it is gone from the wall on the next visit; bought as the set, at once.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

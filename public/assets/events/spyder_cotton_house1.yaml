@@ -1,44 +1,36 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- NPC spawns ---
-
   Create Homemaker:
+    x: 3
+    y: 5
     conditions:
       - not char_exists spyder_cottoncafe_juliana
     actions:
       - create_npc spyder_cottoncafe_juliana,3,5,wander
-
+  Talk Homemaker:
+    x: 3
+    y: 4
+    behav:
+      - talk spyder_cottoncafe_juliana
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonhouse1_homemaker
   Create Firefighter:
+    x: 7
+    y: 3
     conditions:
       - not char_exists spyder_cottonhouse1_rodger
     actions:
       - create_npc spyder_cottonhouse1_rodger,7,2
-
-  # --- NPC interactions ---
-
-  Talk Homemaker:
-    behav: talk spyder_cottoncafe_juliana
-    actions:
-      - dialog I feel so safe seeing all the Enforcers around. You can never be too careful. The newspapers are always reporting terrible crimes in this very region!
-
   Talk Firefighter:
-    behav: talk spyder_cottonhouse1_rodger
-    actions:
-      - dialog Did you know it's possible for tuxemon to have two elements? Even a technique can belong to two elements at once.
-
-  # --- Interactions ---
-
-  Watch TV:
-    x: 9
+    x: 7
     y: 2
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+    behav:
+      - talk spyder_cottonhouse1_rodger
+    conditions: []
     actions:
-      - "dialog It's the latest reality show: people and their tuxemon complete challenges on a remote island."
-
-  # --- Map connections ---
-
-  Go Outside:
+      - translated_dialog spyder_cottonhouse1_firefighter
+  Go outside:
     x: 6
     y: 7
     width: 2
@@ -47,4 +39,11 @@ events:
       - is char_facing player,down
     actions:
       - transition_teleport player,spyder_cotton_town.tmx,27,27,0.3
-      - char_face player,down
+  Watch TV:
+    x: 9
+    y: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_cottonhouse1_tvwatch

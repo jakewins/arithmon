@@ -420,6 +420,20 @@ describe("saves", () => {
     expect(session.player.gameVariables.get("route2billie")).toBe(expected);
   });
 
+  it.each([
+    [{ healchoice: "done" }, "yes"],
+    [{ healchoice: "no" }, "yes"],
+    [{}, undefined],
+  ])("knows from an older save if the player met the café's barmaid: %o", (variables, met) => {
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.player.variables = variables;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame(1);
+    expect(session.player.gameVariables.get("introdcottoncafe2")).toBe(met);
+    expect(session.player.gameVariables.has("healchoice")).toBe(false);
+  });
+
   describe("the towns on the map of the phone", () => {
     const load = (change: (save: Record<string, any>) => void) => {
       saveGame(1, here);

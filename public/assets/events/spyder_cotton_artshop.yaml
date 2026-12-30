@@ -1,50 +1,106 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Music ---
-
+  Teleport to Cotton Town:
+    x: 1
+    y: 10
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,16,17,0.3
+      - char_face player,down
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_cathedral_theme
     actions:
       - play_music music_cathedral_theme
-
-  # --- NPC spawns ---
-
-  Create Barmaid:
+  Make Barmaid:
+    x: 10
+    y: 5
     conditions:
       - not char_exists spyder_cottontown_barmaid
     actions:
       - create_npc spyder_cottontown_barmaid,10,5,wander
-
-  Create Luvinia:
-    conditions:
-      - not char_exists spyder_cottonartshop_luvinia
+  Florist Talk:
+    x: 0
+    y: 3
+    behav:
+      - talk spyder_cottonartshop_luvinia
+    conditions: []
     actions:
-      - create_npc spyder_cottonartshop_luvinia,1,6,wander
-
-  Create Philis:
+      - translated_dialog spyder_cottonart_florist
+  Make Granny:
+    x: 15
+    y: 8
     conditions:
       - not char_exists spyder_cottonartshop_philis
     actions:
       - create_npc spyder_cottonartshop_philis,15,8,wander
-
-  Create Phoenix:
+  Granny Talk:
+    x: 16
+    y: 7
+    behav:
+      - talk spyder_cottonartshop_philis
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonart_granny
+  Goth Talk:
+    x: 18
+    y: 7
+    behav:
+      - talk spyder_cottonartshop_phoenix
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonart_goth
+  Make Goth:
+    x: 17
+    y: 8
     conditions:
       - not char_exists spyder_cottonartshop_phoenix
     actions:
       - create_npc spyder_cottonartshop_phoenix,17,8,wander
-
-  Create Carter:
+  Make Florist:
+    x: 1
+    y: 6
+    conditions:
+      - not char_exists spyder_cottonartshop_luvinia
+    actions:
+      - create_npc spyder_cottonartshop_luvinia,1,6,wander
+  Barmaid Sold Bundle:
+    x: 11
+    y: 4
+    behav:
+      - talk spyder_cottontown_barmaid
+    conditions:
+      - is has_item player,p_starry_night
+      - is has_item player,p_monsters_eyes
+      - is has_item player,p_trepidation
+    actions:
+      - translated_dialog spyder_cottonart_barmaid_bundle_sold
+  Make Shopkeeper:
+    x: 4
+    y: 9
     conditions:
       - not char_exists spyder_cottonartshop_carter
     actions:
       - create_npc spyder_cottonartshop_carter,4,9
       - char_face spyder_cottonartshop_carter,left
-
-  # --- NPC interactions ---
-
-  # Barmaid bundle offer: if player has >= 3000 gold and owns no paintings
-  Barmaid Sell Bundle Offer:
-    behav: talk spyder_cottontown_barmaid
+  Shopkeeper Talk:
+    x: 4
+    y: 7
+    behav:
+      - talk spyder_cottonartshop_carter
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottonart_shopkeeper
+  Barmaid Sell Bundle Op:
+    x: 10
+    y: 0
+    behav:
+      - talk spyder_cottontown_barmaid
     conditions:
       - is money_is player,greater_or_equal,3000
       - not has_item player,p_starry_night
@@ -52,257 +108,149 @@ events:
       - not has_item player,p_trepidation
       - not variable_set has_sold_paintings:yes
     actions:
-      - "dialog Do you like my set? They capture my early days... I call them: 'Monsters' Eyes Meet', 'Starry, Starry, Starry Night' and 'Trepidation'. They're for sale! Get them while they're hot! Just 1,000 each."
-      - "dialog Do you want to buy all three paintings for 3,000 gold?"
+      - translated_dialog spyder_cottonart_barmaid
+      - translated_dialog spyder_cottonart_barmaid_bundle
+      - translated_dialog player_wallet
       - translated_dialog_choice yes:no,barmaid_sell_bundle
-
+  Barmaid Sell Starry:
+    x: 9
+    y: 3
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not has_item player,p_starry_night
+      - is money_is player,greater_or_equal,1000
+    actions:
+      - translated_dialog p_starry_night_description
+      - translated_dialog spyder_cottonart_barmaid_single
+      - translated_dialog player_wallet
+      - translated_dialog_choice yes:no,barmaid_starry
+  Barmaid Sell Trepidation:
+    x: 11
+    y: 3
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not has_item player,p_trepidation
+      - is money_is player,greater_or_equal,1000
+    actions:
+      - translated_dialog p_trepidation_description
+      - translated_dialog spyder_cottonart_barmaid_single
+      - translated_dialog player_wallet
+      - translated_dialog_choice yes:no,barmaid_trepidation
+  Barmaid Sell Monsters:
+    x: 7
+    y: 3
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not has_item player,p_monsters_eyes
+      - is money_is player,greater_or_equal,1000
+    actions:
+      - translated_dialog p_monsters_eyes_description
+      - translated_dialog spyder_cottonart_barmaid_single
+      - translated_dialog player_wallet
+      - translated_dialog_choice yes:no,barmaid_monsters
   Barmaid Sell Bundle:
+    x: 7
+    y: 0
     conditions:
       - is variable_set barmaid_sell_bundle:yes
       - not variable_set bought_bundle:yes
     actions:
       - set_variable has_sold_paintings:yes
       - add_item p_starry_night
-      - "dialog You received Starry Night!"
+      - translated_dialog p_starry_night,,center,center,center
       - add_item p_trepidation
-      - "dialog You received Trepidation!"
+      - translated_dialog p_trepidation,,center,center,center
       - add_item p_monsters_eyes
-      - "dialog You received Eyes Meet!"
-      - modify_money player,-3000
+      - translated_dialog p_monsters_eyes,,center,center,center
+      - remove_npc p_one
+      - remove_npc p_two
+      - remove_npc p_three
       - set_variable bought_bundle:yes
-      - set_variable bought_starry:yes
-      - set_variable bought_trepidation:yes
-      - set_variable bought_monsters_eyes:yes
-
-  Barmaid Decline Bundle:
-    conditions:
-      - is variable_set barmaid_sell_bundle:no
-    actions:
-      - set_variable barmaid_sell_bundle:null
-
-  # Barmaid normal talk: not enough for bundle or already owns some
-  Barmaid Talk No Bundle:
-    behav: talk spyder_cottontown_barmaid
+      - modify_money player,-3000
+  Barmaid Sold Nothing:
+    x: 6
+    y: 0
+    behav:
+      - talk spyder_cottontown_barmaid
     conditions:
       - is money_is player,less_than,3000
       - not has_item player,p_starry_night
       - not has_item player,p_monsters_eyes
       - not has_item player,p_trepidation
     actions:
-      - "dialog Do you like my set? They capture my early days... I call them: 'Monsters' Eyes Meet', 'Starry, Starry, Starry Night' and 'Trepidation'. They're for sale! Get them while they're hot! Just 1,000 each."
-
-  # Barmaid sold-out dialogue: player owns all 3
-  Barmaid Sold Out:
-    behav: talk spyder_cottontown_barmaid
-    conditions:
-      - is has_item player,p_starry_night
-      - is has_item player,p_monsters_eyes
-      - is has_item player,p_trepidation
-    actions:
-      - "dialog All my paintings have been sold. I hope they bring you as much joy as they brought me!"
-
-  # Barmaid partial: owns some but not all
-  Barmaid Talk Partial:
-    behav: talk spyder_cottontown_barmaid
-    conditions:
-      - is variable_set has_sold_painting:yes
-    actions:
-      - "dialog Do you like my set? They capture my early days as a professional tuxemon trainer, before I retired on my winnings. Some are still for sale!"
-
-  Talk Luvinia:
-    behav: talk spyder_cottonartshop_luvinia
-    actions:
-      - dialog What are we supposed to do?
-
-  Talk Philis:
-    behav: talk spyder_cottonartshop_philis
-    actions:
-      - 'dialog I must be getting nostalgic. I almost said "Back in my day, things were better!"'
-
-  Talk Phoenix:
-    behav: talk spyder_cottonartshop_phoenix
-    actions:
-      - "dialog I used to enjoy coming here every weekend to look at the paintings. Now all the best ones have been sold and the tickets are too expensive."
-
-  Talk Carter:
-    behav: talk spyder_cottonartshop_carter
-    actions:
-      - "dialog Welcome to the Cotton Town Art Gallery. Ah - I mean Art Shop! Ever since they cut our funding, we've had to sell the artworks instead of just displaying them."
-
-  # --- Painting sales (tile interactions) ---
-
-  # Monsters' Eyes at tile (7,2) — player faces up from row 3
-  Sell Monsters Eyes:
-    x: 7
+      - translated_dialog spyder_cottonart_barmaid
+  Player Bought Billie:
+    x: 3
     y: 3
-    width: 2
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
-      - not has_item player,p_monsters_eyes
-      - is money_is player,greater_or_equal,1000
     actions:
-      - "dialog Painting 'Monsters' Eyes Meet', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog Do you want to buy this painting for 1,000 gold?"
-      - translated_dialog_choice yes:no,barmaid_monsters
-
-  Sell Monsters Eyes Op:
+      - translated_dialog spyder_cottonart_barmaid_painting_sold_billie
+  Billie Visit:
+    x: 3
+    y: 4
+    height: 3
     conditions:
-      - is variable_set barmaid_monsters:yes
-      - not variable_set bought_monsters_eyes:yes
+      - not variable_set artshop_billie:yes
+      - is char_at player
     actions:
-      - set_variable has_sold_painting:yes
-      - add_item p_monsters_eyes
-      - "dialog You received Eyes Meet!"
-      - set_variable bought_monsters_eyes:yes
-      - modify_money player,-1000
-
-  Sell Monsters Eyes Decline:
-    conditions:
-      - is variable_set barmaid_monsters:no
-    actions:
-      - set_variable barmaid_monsters:null
-
-  # Starry Night at tile (9,2)
-  Sell Starry Night:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,16,6
+      - pathfind_to_char player,spyder_billie
+      - translated_dialog spyder_cottonart_billie
+      - pathfind spyder_billie,2,10
+      - remove_npc spyder_billie
+      - set_variable artshop_billie:yes
+      - unlock_controls
+  Create Starry:
     x: 9
-    y: 3
-    width: 2
+    y: 2
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists p_two
       - not has_item player,p_starry_night
-      - is money_is player,greater_or_equal,1000
     actions:
-      - "dialog Painting 'Starry, Starry, Starry Night', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog Do you want to buy this painting for 1,000 gold?"
-      - translated_dialog_choice yes:no,barmaid_starry
-
-  Sell Starry Night Op:
-    conditions:
-      - is variable_set barmaid_starry:yes
-      - not variable_set bought_starry:yes
-    actions:
-      - set_variable has_sold_painting:yes
-      - add_item p_starry_night
-      - "dialog You received Starry Night!"
-      - set_variable bought_starry:yes
-      - modify_money player,-1000
-
-  Sell Starry Night Decline:
-    conditions:
-      - is variable_set barmaid_starry:no
-    actions:
-      - set_variable barmaid_starry:null
-
-  # Trepidation at tile (11,2)
-  Sell Trepidation:
-    x: 11
-    y: 3
-    width: 2
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-      - not has_item player,p_trepidation
-      - is money_is player,greater_or_equal,1000
-    actions:
-      - "dialog Painting 'Trepidation', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog Do you want to buy this painting for 1,000 gold?"
-      - translated_dialog_choice yes:no,barmaid_trepidation
-
-  Sell Trepidation Op:
-    conditions:
-      - is variable_set barmaid_trepidation:yes
-      - not variable_set bought_trepidation:yes
-    actions:
-      - set_variable has_sold_painting:yes
-      - add_item p_trepidation
-      - "dialog You received Trepidation!"
-      - set_variable bought_trepidation:yes
-      - modify_money player,-1000
-
-  Sell Trepidation Decline:
-    conditions:
-      - is variable_set barmaid_trepidation:no
-    actions:
-      - set_variable barmaid_trepidation:null
-
-  # Can't afford painting interaction
-  Painting Too Expensive Monsters:
+      - create_npc p_two,9,2
+  Create Monster:
     x: 7
-    y: 3
-    width: 2
+    y: 2
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists p_one
       - not has_item player,p_monsters_eyes
-      - not money_is player,greater_or_equal,1000
     actions:
-      - "dialog Painting 'Monsters' Eyes Meet', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog This painting costs 1,000 gold. You can't afford it right now."
-
-  Painting Too Expensive Starry:
-    x: 9
-    y: 3
-    width: 2
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-      - not has_item player,p_starry_night
-      - not money_is player,greater_or_equal,1000
-    actions:
-      - "dialog Painting 'Starry, Starry, Starry Night', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog This painting costs 1,000 gold. You can't afford it right now."
-
-  Painting Too Expensive Trepidation:
+      - create_npc p_one,7,2
+  Create Trepidation:
     x: 11
-    y: 3
-    width: 2
+    y: 2
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists p_three
       - not has_item player,p_trepidation
-      - not money_is player,greater_or_equal,1000
     actions:
-      - "dialog Painting 'Trepidation', medium: oil on canvas. Hand-signed by the artist."
-      - "dialog This painting costs 1,000 gold. You can't afford it right now."
-
-  # Already purchased painting interaction
-  Painting Sold Monsters:
-    x: 7
-    y: 3
-    width: 2
+      - create_npc p_three,11,2
+  Create Four:
+    x: 5
+    y: 2
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists p_four
       - is has_item player,p_monsters_eyes
     actions:
-      - "dialog The spot where 'Monsters' Eyes Meet' used to hang. You own this one now."
-
-  Painting Sold Starry:
-    x: 9
-    y: 3
-    width: 2
+      - create_npc p_four,5,2
+  Create Five:
+    x: 5
+    y: 1
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists p_five
+      - is has_item player,p_trepidation
       - is has_item player,p_starry_night
     actions:
-      - "dialog The spot where 'Starry, Starry, Starry Night' used to hang. You own this one now."
-
-  Painting Sold Trepidation:
-    x: 11
-    y: 3
-    width: 2
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-      - is has_item player,p_trepidation
-    actions:
-      - "dialog The spot where 'Trepidation' used to hang. You own this one now."
-
-  # --- Entry fee gate ---
-
+      - create_npc p_five,9,2
   Pay Up:
     x: 0
     y: 9
@@ -313,20 +261,22 @@ events:
       - not variable_set paygallery:yes
       - not variable_set paygallery:no
       - not variable_set paygallery:paid
+      - not variable_set bought_monsters_eyes:yes
+      - not variable_set bought_starry:yes
+      - not variable_set bought_trepidation:yes
+      - not variable_set bought_bundle:yes
     actions:
-      - "dialog Entry is 50 gold. It goes toward the company's annual dividend."
+      - translated_dialog spyder_cottonart_shopkeeper
+      - translated_dialog player_wallet
       - translated_dialog_choice yes:no,paygallery
-
   Afford Pay:
     conditions:
       - is variable_set paygallery:yes
       - is money_is player,greater_or_equal,50
     actions:
-      # `paid` first: a visitor in the way stops the walk, and the question must not come again then.
       - set_variable paygallery:paid
       - modify_money player,-50
       - pathfind player,2,8
-
   Paid and inside:
     x: 0
     y: 9
@@ -336,17 +286,14 @@ events:
       - not char_at player
     actions:
       - set_variable paygallery:null
-
-  Cannot Afford:
+  Cannot Affort:
     conditions:
       - is variable_set paygallery:yes
       - not money_is player,greater_or_equal,50
     actions:
-      - dialog You don't have enough gold.
       - pathfind player,2,10
       - char_face player,down
       - set_variable paygallery:null
-
   No Pay:
     conditions:
       - is variable_set paygallery:no
@@ -354,16 +301,42 @@ events:
       - pathfind player,2,10
       - char_face player,down
       - set_variable paygallery:null
-
-  # --- Map connections ---
-
-  Go Outside:
-    x: 1
-    y: 10
+  Barmaid Sell Monsters Op:
+    x: 7
+    y: 1
     width: 2
     conditions:
-      - is char_at player
-      - is char_facing player,down
+      - is variable_set barmaid_monsters:yes
+      - not variable_set bought_monsters_eyes:yes
     actions:
-      - transition_teleport player,spyder_cotton_town.tmx,16,17,0.3
-      - char_face player,down
+      - set_variable has_sold_painting:yes
+      - add_item p_monsters_eyes
+      - translated_dialog p_monsters_eyes,,center,center,center
+      - set_variable bought_monsters_eyes:yes
+      - modify_money player,-1000
+  Barmaid Sell Starry Op:
+    x: 9
+    y: 1
+    width: 2
+    conditions:
+      - is variable_set barmaid_starry:yes
+      - not variable_set bought_starry:yes
+    actions:
+      - set_variable has_sold_painting:yes
+      - add_item p_starry_night
+      - translated_dialog p_starry_night,,center,center,center
+      - set_variable bought_starry:yes
+      - modify_money player,-1000
+  Barmaid Sell Trepidation Op:
+    x: 11
+    y: 1
+    width: 2
+    conditions:
+      - is variable_set barmaid_trepidation:yes
+      - not variable_set bought_trepidation:yes
+    actions:
+      - set_variable has_sold_painting:yes
+      - add_item p_trepidation
+      - translated_dialog p_trepidation,,center,center,center
+      - set_variable bought_trepidation:yes
+      - modify_money player,-1000

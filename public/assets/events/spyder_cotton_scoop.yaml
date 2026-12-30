@@ -1,43 +1,82 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # Verbatim port of upstream `spyder_cotton_scoop.tmx` events.
-  # Where upstream's English msgstr is empty in `base.po`, we use a short
-  # in-character placeholder (per STORY-0061 dialog policy).
-
-  # --- Music ---
-
-  Play Music:
+  Teleport to Cotton Town:
+    x: 5
+    y: 10
+    width: 2
     conditions:
-      - not music_playing music_cathedral_theme
+      - is char_at player
+      - is char_facing player,down
     actions:
-      - play_music music_cathedral_theme
-
-  # --- NPC spawns (one-shot, gated on `not char_exists`) ---
-
+      - transition_teleport player,spyder_cotton_town.tmx,30,35,0.3
+      - char_face player,down
   Create Shopkeeper:
+    x: 1
+    y: 6
     conditions:
       - not char_exists spyder_shopkeeper
     actions:
       - create_npc spyder_shopkeeper,1,6
       - char_face spyder_shopkeeper,right
       - set_economy spyder_shopkeeper,spyder_cotton_scoop
-
   Create Assistant:
+    x: 7
+    y: 8
     conditions:
       - not char_exists spyder_shopassistant
     actions:
       - create_npc spyder_shopassistant,7,7
-
-  Create Tech Shop:
+  Assistant Talk:
+    x: 7
+    y: 6
+    behav:
+      - talk spyder_shopassistant
     conditions:
-      - not char_exists spyder_wayfarer1_norm
+      - is variable_set visitcottonmart:yes
     actions:
-      - create_npc spyder_wayfarer1_norm,1,4
-      - char_face spyder_wayfarer1_norm,right
-      - set_economy spyder_wayfarer1_norm,spyder_cotton_tech
-
-  # --- Shop interactions (tile-based, button-pressed) ---
-
-  Open Shop A:
+      - translated_dialog spyder_cottonscoop_shopassistant
+  Devices, no explain:
+    x: 6
+    y: 6
+    conditions:
+      - is variable_set heardcapture:yes
+    actions:
+      - translated_dialog spyder_cottonscoop_devicenoexplan
+      - pathfind spyder_shopkeeper,1,6
+      - set_variable heardcapture:null
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - translated_dialog tuxeball,,center,center,center
+  Devices, explain:
+    x: 2
+    y: 3
+    conditions:
+      - is variable_set heardcapture:no
+    actions:
+      - char_stop player
+      - translated_dialog spyder_cottonscoop_deviceexplan
+      - pathfind_to_char player,spyder_shopassistant
+      - char_face spyder_shopassistant,player
+      - char_face player,spyder_shopassistant
+      - translated_dialog spyder_cottonscoop_deviceexplan2
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - add_item tuxeball
+      - translated_dialog tuxeball,,center,center,center
+      - set_variable heardcapture:null
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Open Shop:
     x: 2
     y: 6
     conditions:
@@ -45,10 +84,9 @@ events:
       - is button_pressed INTERACT
     actions:
       - char_face spyder_shopkeeper,right
-      - dialog Welcome!
+      - translated_dialog spyder_scoop_welcome
       - open_shop spyder_shopkeeper,both_item
-
-  Open Shop B:
+  Open Shop (2):
     x: 1
     y: 7
     conditions:
@@ -56,9 +94,17 @@ events:
       - is button_pressed INTERACT
     actions:
       - char_face spyder_shopkeeper,down
-      - dialog Welcome!
+      - translated_dialog spyder_scoop_welcome
       - open_shop spyder_shopkeeper,both_item
-
+  Create Tech Shop:
+    x: 1
+    y: 4
+    conditions:
+      - not char_exists spyder_wayfarer1_norm
+    actions:
+      - create_npc spyder_wayfarer1_norm,1,4
+      - char_face spyder_wayfarer1_norm,right
+      - set_economy spyder_wayfarer1_norm,spyder_cotton_tech
   Open Tech:
     x: 2
     y: 4
@@ -67,20 +113,12 @@ events:
       - is button_pressed INTERACT
     actions:
       - char_face spyder_wayfarer1_norm,right
-      - dialog Welcome!
+      - translated_dialog spyder_scoop_welcome
       - open_shop spyder_wayfarer1_norm,both_item
-
-  # --- Tuxeball-tutorial cutscene ---
-  # Walking onto the counter row (y=8) for the first time triggers the offer;
-  # `Devices, no/explain` fire on the next tick depending on the yes/no answer.
-  # Upstream sets `visitcottonmart` before the answer, so cancelling loses the five
-  # Tuxeballs for good. Here only an answer sets it, and cancelling asks again.
-
   Receive capture device:
     x: 0
     y: 8
     width: 13
-    height: 1
     conditions:
       - is char_at player
       - not variable_set visitcottonmart:yes
@@ -89,74 +127,12 @@ events:
       - char_stop player
       - lock_controls
       - char_face spyder_shopkeeper,down
-      - dialog Here at Cotton Scoop, every adventurer needs a few capture devices. Want me to walk you through how they work?
+      - translated_dialog spyder_cottonscoop_deviceoffer
       - translated_dialog_choice yes:no,heardcapture
       - unlock_controls
-
-  Devices, no explain:
+  Lesson answered:
     conditions:
-      - is variable_set heardcapture:yes
+      - is variable_set heardcapture
+      - not variable_set visitcottonmart:yes
     actions:
       - set_variable visitcottonmart:yes
-      - pathfind spyder_shopkeeper,1,6
-      - clear_variable heardcapture
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - dialog Got 5 Tuxeballs!
-
-  Devices, explain:
-    x: 2
-    y: 3
-    conditions:
-      - is variable_set heardcapture:no
-    actions:
-      - set_variable visitcottonmart:yes
-      - char_stop player
-      - dialog Let my assistant introduce you.
-      - pathfind_to_char player,spyder_shopassistant
-      - char_face spyder_shopassistant,player
-      - char_face player,spyder_shopassistant
-      - dialog A Tuxeball is a capture device. Throw it at a weakened wild Tuxemon to bring them onto your team!
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - add_item tuxeball
-      - dialog Got 5 Tuxeballs!
-      - clear_variable heardcapture
-
-  # --- Shopassistant idle chatter (after the cutscene) ---
-
-  Assistant Talk:
-    behav: talk spyder_shopassistant
-    conditions:
-      - is variable_set visitcottonmart:yes
-    actions:
-      - dialog Welcome back! The boss runs a tight ship here.
-
-  # --- Map connection: exit to Cotton Town ---
-  # Upstream uses one rect spanning (5..6, 10). We model that as two
-  # adjacent Go Outside A/B events to match our other-scoop convention.
-
-  Go Outside A:
-    x: 5
-    y: 10
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-    actions:
-      - transition_teleport player,spyder_cotton_town.tmx,30,35,0.3
-      - char_face player,down
-
-  Go Outside B:
-    x: 6
-    y: 10
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-    actions:
-      - transition_teleport player,spyder_cotton_town.tmx,30,35,0.3
-      - char_face player,down

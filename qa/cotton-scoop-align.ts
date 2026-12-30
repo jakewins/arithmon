@@ -170,6 +170,14 @@ async function receiveCaptureYesPath(page: Page): Promise<void> {
 
   await screenshot(page, "cotton-scoop-tuxeball-gift");
 
+  // Cancelling asks again, so nobody loses the gift.
+  await page.waitForTimeout(400);
+  await pressKey(page, KEY_ESC);
+  await drainDialogs(page);
+  await page.waitForFunction(
+    () => window.A!.events.filter((e) => e.type === "choice_presented").length === 2,
+  );
+
   // Pick yes (index 0).
   await selectChoice(page, 0);
   await page.waitForTimeout(400);
@@ -186,8 +194,8 @@ async function receiveCaptureYesPath(page: Page): Promise<void> {
     `expected visitcottonmart=yes, got ${st.session?.variables?.visitcottonmart}`,
   );
   assert(
-    !st.session?.variables?.heardcapture || st.session?.variables?.heardcapture === "",
-    `expected heardcapture cleared, got ${st.session?.variables?.heardcapture}`,
+    st.session?.variables?.heardcapture === "null",
+    `expected upstream's "null" in heardcapture, got ${st.session?.variables?.heardcapture}`,
   );
   const tux = st.session?.inventory?.find((e) => e.slug === "tuxeball");
   assert(!!tux && tux.count >= 5, `expected >=5 tuxeballs in inventory, got ${tux?.count ?? 0}`);

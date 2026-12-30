@@ -8,6 +8,144 @@
 # and runs the script again. `instead` holds events that are there until then.
 # An entry without `story` stays: there we differ from upstream on purpose.
 
+spyder_cotton_scoop:
+  Receive capture device:
+    because: "Upstream marks the lesson as given before the answer, so cancelling loses the five free Tuxeballs for good. Ours asks again, and only an answer marks it."
+    instead:
+      Receive capture device:
+        x: 0
+        y: 8
+        width: 13
+        conditions:
+          - is char_at player
+          - not variable_set visitcottonmart:yes
+          - not variable_set heardcapture
+        actions:
+          - char_stop player
+          - lock_controls
+          - char_face spyder_shopkeeper,down
+          - translated_dialog spyder_cottonscoop_deviceoffer
+          - translated_dialog_choice yes:no,heardcapture
+          - unlock_controls
+      Lesson answered:
+        conditions:
+          - is variable_set heardcapture
+          - not variable_set visitcottonmart:yes
+        actions:
+          - set_variable visitcottonmart:yes
+
+spyder_cotton_artshop:
+  Pay Up:
+    because: &fee "Upstream asks for the fee again at once if someone stands on the tile behind the till. Who keeps pressing A pays $50 each time, and with NO cannot leave. Ours takes it once and turns the player to the door."
+    instead:
+      Pay Up:
+        x: 0
+        y: 9
+        width: 3
+        conditions:
+          - is char_at player
+          - is char_facing player,up
+          - not variable_set paygallery:yes
+          - not variable_set paygallery:no
+          - not variable_set paygallery:paid
+          - not variable_set bought_monsters_eyes:yes
+          - not variable_set bought_starry:yes
+          - not variable_set bought_trepidation:yes
+          - not variable_set bought_bundle:yes
+        actions:
+          - translated_dialog spyder_cottonart_shopkeeper
+          - translated_dialog player_wallet
+          - translated_dialog_choice yes:no,paygallery
+  Afford Pay:
+    because: *fee
+    instead:
+      Afford Pay:
+        conditions:
+          - is variable_set paygallery:yes
+          - is money_is player,greater_or_equal,50
+        actions:
+          - set_variable paygallery:paid
+          - modify_money player,-50
+          - pathfind player,2,8
+      Paid and inside:
+        x: 0
+        y: 9
+        width: 3
+        conditions:
+          - is variable_set paygallery:paid
+          - not char_at player
+        actions:
+          - set_variable paygallery:null
+  Cannot Affort:
+    because: *fee
+    instead:
+      Cannot Affort:
+        conditions:
+          - is variable_set paygallery:yes
+          - not money_is player,greater_or_equal,50
+        actions:
+          - pathfind player,2,10
+          - char_face player,down
+          - set_variable paygallery:null
+  No Pay:
+    because: *fee
+    instead:
+      No Pay:
+        conditions:
+          - is variable_set paygallery:no
+        actions:
+          - pathfind player,2,10
+          - char_face player,down
+          - set_variable paygallery:null
+  Barmaid Sell Monsters Op:
+    because: &noc "Upstream calls `remove_noc`, which does not exist, so the painting stays on the wall until the next visit. Ours does the same without the call."
+    instead:
+      Barmaid Sell Monsters Op:
+        x: 7
+        y: 1
+        width: 2
+        conditions:
+          - is variable_set barmaid_monsters:yes
+          - not variable_set bought_monsters_eyes:yes
+        actions:
+          - set_variable has_sold_painting:yes
+          - add_item p_monsters_eyes
+          - translated_dialog p_monsters_eyes,,center,center,center
+          - set_variable bought_monsters_eyes:yes
+          - modify_money player,-1000
+  Barmaid Sell Starry Op:
+    because: *noc
+    instead:
+      Barmaid Sell Starry Op:
+        x: 9
+        y: 1
+        width: 2
+        conditions:
+          - is variable_set barmaid_starry:yes
+          - not variable_set bought_starry:yes
+        actions:
+          - set_variable has_sold_painting:yes
+          - add_item p_starry_night
+          - translated_dialog p_starry_night,,center,center,center
+          - set_variable bought_starry:yes
+          - modify_money player,-1000
+  Barmaid Sell Trepidation Op:
+    because: *noc
+    instead:
+      Barmaid Sell Trepidation Op:
+        x: 11
+        y: 1
+        width: 2
+        conditions:
+          - is variable_set barmaid_trepidation:yes
+          - not variable_set bought_trepidation:yes
+        actions:
+          - set_variable has_sold_painting:yes
+          - add_item p_trepidation
+          - translated_dialog p_trepidation,,center,center,center
+          - set_variable bought_trepidation:yes
+          - modify_money player,-1000
+
 spyder_citypark_house1:
   Talk Maniac1:
     because: "The answer leads to `Transfer Missions` only."
