@@ -33,13 +33,13 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 10 | 63 | 25 | 0 |
-| Events | 2449 | 274 | 230 | 1945 | 0 |
+| Events | 2449 | 271 | 231 | 1947 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 24 | 30 | 22 | 11 |
+| Actions | 87 | 24 | 31 | 22 | 10 |
 | Conditions | 39 | 8 | 10 | 4 | 17 |
 | Mechanics | 19 | 6 | 6 | 6 | 1 |
-| Screens | 22 | 3 | 8 | 7 | 4 |
+| Screens | 22 | 3 | 9 | 7 | 3 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -207,7 +207,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | File | Event | Status |
 | --- | --- | --- |
-| maps/start_tuxemon.yaml | Scenario | matches |
+| maps/start_tuxemon.yaml | Scenario | differs |
 | maps/start_tuxemon.yaml | Gender | matches |
 | maps/start_tuxemon.yaml | Gender Male | matches |
 | maps/start_tuxemon.yaml | Gender Female | matches |
@@ -219,8 +219,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | maps/start_tuxemon.yaml | White Female | matches |
 | maps/start_tuxemon.yaml | White Male | matches |
 | maps/start_tuxemon.yaml | Spyder | matches |
-| maps/start_tuxemon.yaml | Xero | matches |
-| maps/start_tuxemon.yaml | Water | matches |
+| maps/start_tuxemon.yaml | Xero | missing |
+| maps/start_tuxemon.yaml | Water | missing |
 | maps/spyder.yaml | Allow Swim | missing |
 | maps/spyder.yaml | Bond Up 1000 Steps | missing |
 | maps/spyder.yaml | Cathedral | missing |
@@ -321,11 +321,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
 | remove_step_tracker | missing | 1 | every map | Registered, but only logs a warning. |
 | remove_tech | unverified | 1 | every map |  |
-| rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. The first press always counts, upstream can lose it. Keys only, no mouse. |
+| rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse. |
 | screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
 | set_bill | differs | 2 | every map | Ignores the interest and limit arguments. |
 | set_bubble | differs | 8 | candy_inn2, greenwash_level3 | The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this. |
-| set_char_attribute | unverified | 3 | new game |  |
+| set_char_attribute | differs | 3 | new game | Stores the player's gender. Upstream means to, but skips an attribute that has no value yet. |
 | set_economy | differs | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three of the campaign's nine shops. |
 | set_environment | unverified | 72 | paper_town, route1, cotton_town and 49 more |  |
 | set_kennel_visible | unverified | 2 | every map |  |
@@ -426,8 +426,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | What we found |
 | --- | --- | --- |
-| title | unverified | TitleScene. Load and Autosave as upstream. |
-| character-creation | unverified | CutsceneScene with start_tuxemon.yaml |
+| title | unverified | TitleScene. Load, Autosave and the tune as upstream. |
+| character-creation | differs | baseline/event/new-game. No question about the campaign, because there is only spyder. |
 | dialog | matches | baseline/ui/dialog-box |
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
