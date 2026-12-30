@@ -312,6 +312,7 @@ events:
       - is char_facing player,up
       - not variable_set paygallery:yes
       - not variable_set paygallery:no
+      - not variable_set paygallery:paid
     actions:
       - "dialog Entry is 50 gold. It goes toward the company's annual dividend."
       - translated_dialog_choice yes:no,paygallery
@@ -321,9 +322,20 @@ events:
       - is variable_set paygallery:yes
       - is money_is player,greater_or_equal,50
     actions:
-      - pathfind player,2,8
-      - set_variable paygallery:null
+      # `paid` first: a visitor in the way stops the walk, and the question must not come again then.
+      - set_variable paygallery:paid
       - modify_money player,-50
+      - pathfind player,2,8
+
+  Paid and inside:
+    x: 0
+    y: 9
+    width: 3
+    conditions:
+      - is variable_set paygallery:paid
+      - not char_at player
+    actions:
+      - set_variable paygallery:null
 
   Cannot Afford:
     conditions:
@@ -332,6 +344,7 @@ events:
     actions:
       - dialog You don't have enough gold.
       - pathfind player,2,10
+      - char_face player,down
       - set_variable paygallery:null
 
   No Pay:
@@ -339,6 +352,7 @@ events:
       - is variable_set paygallery:no
     actions:
       - pathfind player,2,10
+      - char_face player,down
       - set_variable paygallery:null
 
   # --- Map connections ---
