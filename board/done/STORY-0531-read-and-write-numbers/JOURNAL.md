@@ -55,3 +55,31 @@ With more skills, a player at 85% right no longer got each Kindergarten skill ag
 | Limit | 95% | 12% | 170 |
 
 So it should hold for the rest of grade 2 too. No other limit or test changed, and saves hold nothing about it.
+
+## 2026-12-30: Review passed
+
+- Own solver with its own reader for the words, 60,000 problems: one right answer each, all hints true, no "and", no line over 28 characters. The right choice of words is each of the four sizes in 25%.
+- Each kind and widget at 256 by 144 with all hints, a wrong and a right answer: 108 pictures, 0 faults.
+- Own keys, see STORY-0532.
+
+**Changed in the review**
+
+1. **The longest wait is now 1400 divided by the number of skills** (50 with 28 skills, 40 with 35), not always 40. With 40 a player who has passed grade 1 got more Kindergarten than before. A fixed number cannot do both: 55 to 45 fail the limit of 95% before all 35 skills are in. Own simulation: 3,000 players for the limit, 500 for the shares, at 85% right.
+
+   | Skills | Rule | All of Kindergarten again in 150 | Kindergarten with grade 1 passed: first 100, after 300 |
+   | --- | --- | --- | --- |
+   | 26 (before) | 55 | 98.8% | 4.8%, 5.7% |
+   | 28 | 55 | 95.1% | 3.8%, 5.1% |
+   | 28 | 40 | 99.8% | 5.7%, 6.3% |
+   | 28 | 1400 / skills | 97.9% | 4.5%, 5.5% |
+   | 31 | 1400 / skills | 98.5% | 4.6%, 5.5% |
+   | 35 | 55 | 79.2% | 2.8%, 3.9% |
+   | 35 | 40 or 1400 / skills | 97.0 to 97.8% | 4.0%, 4.9% |
+
+   For each number from 27 to 35 it is 97.0 to 98.5%. The other limits of STORY-0547 are as before, with 28 and with 35 skills.
+2. **`skilltree.test.ts` has the same luck in each run** (a seed), and 500 good players, not 150. With 150, a rule at 97.9% failed in 1.4% of runs. The limits are the same. With the old 55 the test fails.
+3. **Thirteen and thirty:** 30 for thirteen, 13 for thirty and 413 for 430 are now wrong choices too. Only 430 for 413 was one.
+4. **The hint for "sixty-five"** said: The end "ty" means tens. But its end is "five". Now: The "ty" in sixty means tens.
+
+- One whole battle with only this skill, and 12 old saves through the real Load screen: nothing lost.
+- With 28 skills he first meets it at problem 70 (50-94) at 85% right; with grade 1 passed at 26. Never right after another new skill.
