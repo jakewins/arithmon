@@ -29,3 +29,17 @@ Proved with a temporary skill of four variants (5 by 5 above a box, beside numbe
 - `math-figure.test.ts` checks all 45 pictures that exist, not a random sample: the count, 2 px between objects, and the height limit.
 - Looked at 1, 7, 13 and 20 objects, arrays of 1 by 1, 2 by 5, 5 by 2, 3 by 4, 4 by 3 and 5 by 5, with an answer box, numbers, sums, and hints open, at zoom 4. The same at zoom 1 (256 by 144, the smallest window): all can be counted.
 - Problems without a picture: all screenshots of the 19 skills are the same, byte for byte, as before.
+
+## 2026-12-30: Review passed
+
+- 12 pictures with 8 kinds of widget, a question of one and of two lines, with hints open and after a wrong answer, at 256 by 144: 768 screenshots. The objects were counted in the pixels: always the right number, all the same size, none covered, none outside, none on a text. 96 more at 1280 by 720.
+- All 433 screenshots of the 19 skills are the same as on `main`, byte for byte.
+- Own planted faults in `qa/math-variants.ts`: it finds one object missing, buttons over the array, a line that is too wide, a picture behind the panel or on the question, and buttons that stay visible beside an open hint.
+- It does not find two faults: a shape with no pixels, and buttons that something covers while no hint is open.
+
+**More limits for the skills** (the widget ends below y 120, and the checker says so):
+
+- 4 rows over an answer box also need a question of one line.
+- Four wide buttons under `objects` need one line of objects and a question of one line. Two columns always fit.
+- A number line or two boxes: 2 rows fit under a question of one line, 4 do not. 3 was not tried.
+- A dropdown: 2 rows fit, 4 do not. 3 was not tried.
