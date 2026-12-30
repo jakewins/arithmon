@@ -242,6 +242,18 @@ export class EventEngine {
     this.running = this.running.filter((event) => !event.done);
   }
 
+  /** The player turned after `update`. Start the events that wait for that, before a step can begin. */
+  onTurn(ctx: EventContext): void {
+    const turnCtx = { ...ctx, screens: this.screens };
+    for (const def of this.events) {
+      const seesTurn = def.conditions.some(({ type }) => type === "char_facing");
+      if (!seesTurn || this.isRunning(def) || !this.conditionsHold(turnCtx, def)) continue;
+      const event = new RunningEvent(def);
+      event.step(turnCtx, 0, (action) => this.actionFor(ctx, def, action));
+      this.running.push(event);
+    }
+  }
+
   private tellConditions(ctx: EventContext, { conditions }: EventDef): void {
     for (const { operator, type, args } of conditions) {
       if (operator === "is") createCondition(type, args).onEventEnd?.(ctx);

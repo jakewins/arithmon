@@ -17,7 +17,7 @@ Real keys, in both games. The player came to rest on the tile, and then held up 
 |---|---|---|---|
 | Leather museum (1,9), the ticket line | down (upstream and ours), right (ours only) | the question, in the first frame, still on (1,9) | walks past it, to (1,5) |
 | Cotton Town (30,34), the door of the Scoop | right, coming from (29,34) | goes in | walks onto (30,33), the door in the picture, and stays outside |
-| Cotton Town (20,26), the door of the clinic | right, coming from (19,26) | not played | walks onto (20,25) and stays outside |
+| Cotton Town (20,26), the door of the clinic | right, coming from (19,26) | goes in | walks onto (20,25) and stays outside |
 
 A short tap of the key turns the player without a step, and then our events see it. So does coming onto the tile in the right direction.
 
@@ -50,7 +50,7 @@ all our maps; where that step is shut the player stays on the tile, and all is w
 
 ## Acceptance Criteria
 
-- [ ] A test holds each of the four directions on a tile with such an event, and the event starts before the player leaves the tile.
-- [ ] Each row of the table above does as upstream, with real keys, also with hangs of 0 to 500 ms.
-- [ ] `qa/walkability.ts --live` finds no new differences on three maps.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] A test holds each of the four directions on a tile with such an event, and the event starts before the player leaves the tile.
+- [x] Each row of the table above does as upstream, with real keys, also with hangs of 0 to 500 ms.
+- [x] `qa/walkability.ts --live` finds no new differences on three maps.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

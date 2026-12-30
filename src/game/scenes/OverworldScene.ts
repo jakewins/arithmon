@@ -584,7 +584,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       // A debug walk waits for the picture, as a held key does.
     } else if (isBlocked) this.finishDebugWalk();
     else if (this.debugWalk) this.updateDebugWalk(this.debugWalk);
-    else this.moveByKeys(held, this.cursors.shift.isDown, hasArrived);
+    else if (!this.isStoppedByTurn(held, ctx)) {
+      this.moveByKeys(held, this.cursors.shift.isDown, hasArrived);
+    }
     this.drawWalkers();
 
     // Clear per-frame input
@@ -668,6 +670,21 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       player.step = undefined;
     }
     return advanceStep(this.surroundings(), player, seconds);
+  }
+
+  /** As upstream, events see the player turn before the step begins, and one that takes control stops the step. */
+  private isStoppedByTurn(held: Direction[], ctx: EventContext): boolean {
+    const player = this.playerWalker;
+    const dir = held[held.length - 1];
+    if (!dir || player.step || dir === player.facing) return false;
+    player.facing = dir;
+    this.eventEngine.onTurn({
+      ...ctx,
+      interactPressed: false,
+      playerMoved: false,
+      playerPushed: false,
+    });
+    return !this.canUseKeys() || player.walk !== undefined || player.step !== undefined;
   }
 
   /** Start the next step. A key that is let go or changed in mid-step lets that step finish. */

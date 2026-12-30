@@ -76,31 +76,30 @@ class TestMap {
   }
 
   frames(count: number, press = false): void {
-    for (let i = 0; i < count; i++) {
-      const cache = { text: { get: (key: string) => this.files[key] } };
-      this.engine.update(
-        {
-          scene: { cache } as unknown as Phaser.Scene,
-          session,
-          player: this.player,
-          variables,
-          interactPressed: press,
-          playerMoved: false,
-          walkKey: this.walkKey,
-          collision: {
-            width: 9,
-            height: 9,
-            regions: new Map(),
-            walls: new Set(),
-            water: new Set(),
-          },
-          npcs: this.npcs,
-          controls: this.controls,
-          addEvents: (events) => this.engine.mergeEvents(events),
-        },
-        DT,
-      );
-    }
+    for (let i = 0; i < count; i++) this.engine.update(this.context(press), DT);
+  }
+
+  /** An arrow key turns the player after the events of the frame. */
+  turn(facing: Direction): void {
+    this.player.facing = facing;
+    this.engine.onTurn(this.context(false));
+  }
+
+  private context(interactPressed: boolean): EventContext {
+    const cache = { text: { get: (key: string) => this.files[key] } };
+    return {
+      scene: { cache } as unknown as Phaser.Scene,
+      session,
+      player: this.player,
+      variables,
+      interactPressed,
+      playerMoved: false,
+      walkKey: this.walkKey,
+      collision: { width: 9, height: 9, regions: new Map(), walls: new Set(), water: new Set() },
+      npcs: this.npcs,
+      controls: this.controls,
+      addEvents: (events) => this.engine.mergeEvents(events),
+    };
   }
 
   press(): void {
@@ -148,6 +147,28 @@ events:
     map.frames(120);
     expect(count("ticks")).toBe(120);
     expect(count("starts")).toBe(4);
+  });
+
+  it.each<[Direction, Direction]>([
+    ["up", "left"],
+    ["right", "up"],
+    ["down", "right"],
+    ["left", "down"],
+  ])("sees a turn %s before the player can take a step", (dir, before) => {
+    const map = new TestMap(`
+events:
+  Door: { x: 5, y: 5, conditions: [is char_at player, "is char_facing player,${dir}"], actions: ["test_count doors", lock_controls] }
+  Elsewhere: { x: 5, y: 4, conditions: [is char_at player, "is char_facing player,${dir}"], actions: [test_count elsewhere] }
+  Always: { conditions: [not variable_set stop], actions: [test_count ticks] }
+`);
+    map.player.facing = before;
+    map.frames(1);
+    map.turn(dir);
+    expect(count("doors")).toBe(1);
+    expect(map.controls.locked).toBe(true);
+    map.frames(1);
+    expect(count("elsewhere")).toBe(0);
+    expect(count("ticks")).toBe(2);
   });
 
   it("goes on with other events while a dialog is open, and gives the press to one of them", () => {

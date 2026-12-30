@@ -1,6 +1,6 @@
 """Run probe events on upstream's own event engine, then the same questions on campaign maps.
 
-One Game per process: capture.py [order|input|choice|locks|teleport|reload|init|unknown|walk|events]
+One Game per process: capture.py [order|input|choice|locks|teleport|reload|init|unknown|walk|events|turn|doors <map> <n>]
 """
 
 import sys
@@ -357,5 +357,53 @@ elif part == "events":
             g.step(30)
             started = [e["name"] for e in g.event_log[log:] if not e["name"].startswith(("Create", "Play", "Env"))]
             print(name, "|", how, "|", path[:12], len(path), "| after 15 s", held, "| end", g.map, g.tile, g.player.facing.value, "busy", g.busy_events(), "| money", g.player.money_controller.money_manager.get_money(), {k: g.variables().get(k) for k in ("paygallery", "heardcapture")}, "npcs", [n["slug"] for n in g.npcs() if "enforcer" in n["slug"]], started[:8], flush=True)
+
+
+
+def seen_from(g, tile, rests, key, event=None):
+    """Rest on a tile, hold a key that points another way, and tell what the events and the player do."""
+    g.teleport(g.map, tile, rests)
+    g.wait_free()
+    g.step(5)
+    here = g.map
+    g.key(key, True)
+    for frame in range(1, 25):
+        g.step()
+        started = g.map != here or g.dialog() is not None or not g.is_free() or event in g.busy_events()
+        if started:
+            break
+    at = (frame, g.tile, g.player.facing.value) if started else None
+    g.step(40)
+    g.key(key, False)
+    g.wait_until(lambda: not g.session.world.transition_manager.in_transition, "the fade")
+    print(here, tile, f"rests {rests}, holds {key}: event at (frame, tile, facing)", at, "ends", g.map, g.tile)
+
+
+if part == "turn":
+    g = Game(**PLAIN)
+    for key, rests in {"up": "left", "right": "up", "down": "right", "left": "down"}.items():
+        # The second event takes no control, so the player walks on from the tile.
+        for name, action in ((f"locks {key}", "lock_controls"), (f"waits {key}", "wait 1")):
+            flag = name.replace(" ", "_")
+            add(g, name, [f"is char_facing player,{key}", f"not variable_set {flag}:yes"], [f"set_variable {flag}:yes", action])
+            other = flag.replace("locks", "waits") if "locks" in name else flag.replace("waits", "locks")
+            g.set_variables({flag: None, other: "yes"})
+            seen_from(g, (25, 9), rests, key, name)
+            if action == "lock_controls":
+                g.action("unlock_controls")
+            g.step(80)
+
+if part == "doors":
+    SCENES = {"spokencottonhacker": "yes", "visitedcottoncafe": "yes", "spokenmomcotton": "yes"}
+    TILES = {
+        "town": ("spyder_cotton_town", ((30, 34), "right"), ((20, 26), "right"), ((16, 16), "left")),
+        "flower": ("spyder_flower_city", ((19, 9), "right"), ((10, 27), "left")),
+        "artshop": ("spyder_cotton_artshop", ((2, 9), "right"), ((1, 9), "down")),
+        "museum": ("spyder_leather_museum", ((1, 9), "down"), ((2, 9), "right")),
+    }
+    start, *tiles = TILES[sys.argv[2]]
+    tile, rests = tiles[int(sys.argv[3])]
+    g = Game(map=start, tile=tile, facing=rests, money=500, variables=SCENES)
+    seen_from(g, tile, rests, "up")
 
 print("errors", len(g.errors), sorted(set(g.errors))[:6])

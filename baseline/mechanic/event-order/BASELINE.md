@@ -67,6 +67,17 @@ to (25,14):
 - **B40** `Spot Enforcer` (Omnichannel) is one step onto the door mat (2,13), which leads out. A tap changes
   nothing. With each key held the player gets out. With up held they go in and out again without end.
 
+A key that turns the player on the tile where they stand (outputs `turn`, `doors`). The player rests on the tile and
+looks another way:
+
+- **B41** An event sees the player on the old tile and facing the new way, on frame 2 after the key press, in each
+  of the four directions. If it takes control (`lock_controls`), the step does not happen.
+- **B42** An event that takes no control (`wait`) does not hold the player, who walks on. On the way up and left
+  its first frame already has the new tile in `tile_pos`, right and down not yet.
+- **B43** So each door and question starts for a player who turns on it: the doors of the Scoop (30,34), the
+  clinic (20,26) and the art shop (16,16) in Cotton Town, (19,9) and (10,27) in Flower City, and the lines of the
+  art shop (1,9), (2,9) and the museum (1,9), (2,9).
+
 Dialogs and keys (output `input`):
 
 - **B8** Other events go on starting while a dialog is open: 60 times in 60 frames.
@@ -132,5 +143,9 @@ None.
 ```bash
 for part in order input choice locks teleport reload init unknown walk events; do
   baseline/tools/run baseline/mechanic/event-order/capture.py $part
+done
+baseline/tools/run baseline/mechanic/event-order/capture.py turn
+for door in "town 0" "town 1" "town 2" "flower 0" "flower 1" "artshop 0" "artshop 1" "museum 0" "museum 1"; do
+  baseline/tools/run baseline/mechanic/event-order/capture.py doors $door
 done
 ```
