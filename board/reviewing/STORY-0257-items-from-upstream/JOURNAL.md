@@ -104,3 +104,7 @@ that closes. The bag (list, choice, target, battle) and the shop use `onMenuKey`
 - The shop had another fault, also on `main`: it looked once per frame and lost every press of a hang.
   Now two presses buy two.
 - `keys.test.ts` replays events as Phaser does. Without the guard, 6 of its 8 tests fail.
+
+Rebased on 0237, 0247, 0502 and 0545, then all runs above again: 84 of 84 cases right. The text after using an
+item is an event of its own in the new event loop, and holds the player as before. The turn count test of 0237
+used a potion at full health, which this story refuses, so its monster is hurt first.
