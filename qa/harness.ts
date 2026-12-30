@@ -47,7 +47,7 @@ interface DebugBridgeAPI {
   getState(): Record<string, unknown>;
   getActiveScene(): Scene | null;
   interact(): Promise<void>;
-  walkTo(x: number, y: number, facing?: string): Promise<void>;
+  walkTo(x: number, y: number, facing?: string, avoidDoors?: boolean): Promise<void>;
   walkStep(dir: "up" | "down" | "left" | "right"): Promise<{ tileX: number; tileY: number }>;
   face(dir: "up" | "down" | "left" | "right"): Promise<void>;
   selectChoice(index: number): Promise<void>;
@@ -226,11 +226,17 @@ export async function getState(page: Page): Promise<Record<string, unknown>> {
   return page.evaluate(() => window.A!.getState());
 }
 
-/** Walk the player to a tile using A* pathfinding. */
-export async function walkTo(page: Page, x: number, y: number, facing?: string): Promise<void> {
+/** Walk the player to a tile using A* pathfinding. `avoidDoors`: never onto an exit of the map. */
+export async function walkTo(
+  page: Page,
+  x: number,
+  y: number,
+  facing?: string,
+  avoidDoors = false,
+): Promise<void> {
   await page.evaluate(
-    ({ x, y, facing }) => window.A!.walkTo(x, y, facing as "up" | "down" | "left" | "right"),
-    { x, y, facing },
+    ({ x, y, facing, avoidDoors }) => window.A!.walkTo(x, y, facing, avoidDoors),
+    { x, y, facing, avoidDoors },
   );
 }
 
@@ -241,7 +247,7 @@ const SIDES = [
   { dx: -1, dy: 0, facing: "right" },
 ];
 
-/** Walk next to a character and look at it. One that wanders stands still from then on. */
+/** Walk next to a character and look at it, on this map. One that wanders then stands still. */
 export async function walkToNpc(page: Page, slug: string): Promise<void> {
   const look = async () => {
     const { npcs, player } = (await getState(page)) as {
@@ -256,7 +262,7 @@ export async function walkToNpc(page: Page, slug: string): Promise<void> {
     const { npc } = await look();
     const { dx, dy, facing } = SIDES[attempt % SIDES.length];
     // No path, or the character is there: try the next side.
-    await walkTo(page, npc.tileX + dx, npc.tileY + dy, facing).catch(() => {});
+    await walkTo(page, npc.tileX + dx, npc.tileY + dy, facing, true).catch(() => {});
     await page.waitForTimeout(300); // It finishes a step that it had begun.
     const now = await look();
     const isBeside =

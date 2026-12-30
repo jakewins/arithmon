@@ -31,7 +31,12 @@ export interface DebugCommandHandler {
   debugTypeAnswer?(text: string): void;
   debugSubmitAnswer?(): void;
   debugIsBlocking?(): boolean;
-  debugWalkTo?(tileX: number, tileY: number, facing?: Direction): Promise<void>;
+  debugWalkTo?(
+    tileX: number,
+    tileY: number,
+    facing?: Direction,
+    avoidDoors?: boolean,
+  ): Promise<void>;
   debugWalkStep?(dir: Direction): Promise<{ tileX: number; tileY: number }>;
   debugPlacePlayer?(tileX: number, tileY: number): void;
   debugProbeMoves?(framesPerSecond: number): ProbedMoves;
@@ -316,11 +321,16 @@ export class DebugBridge {
     }
   }
 
-  /** Walk the player to the target tile using A* pathfinding. */
-  async walkTo(tileX: number, tileY: number, facing?: Direction): Promise<void> {
+  /** Walk the player to the target tile using A* pathfinding. `avoidDoors`: never onto an exit. */
+  async walkTo(
+    tileX: number,
+    tileY: number,
+    facing?: Direction,
+    avoidDoors = false,
+  ): Promise<void> {
     const handler = this.getCommandHandler();
     if (handler?.debugWalkTo) {
-      return handler.debugWalkTo(tileX, tileY, facing);
+      return handler.debugWalkTo(tileX, tileY, facing, avoidDoors);
     }
   }
 

@@ -92,17 +92,6 @@ events:
       - translated_dialog spyder_papertown_mom2
       - set_variable spokenmom:yes
 
-  Talk mom3:
-    x: 8
-    y: 3
-    behav: talk spyder_papertown_mom
-    conditions:
-      - is party_size player,greater_than,0
-      - is variable_set spokenmom:yes
-      - not battle_outcome player,won,spyder_route3_zoolander
-    actions:
-      - translated_dialog spyder_papertown_mom3
-
   Talk mom4:
     x: 8
     y: 4
@@ -135,3 +124,15 @@ events:
       - is variable_set omnichannelradioannounce:yes
     actions:
       - translated_dialog spyder_papertown_mom6
+
+  # Last, as upstream: where two texts hold at once, the later event is on top and read first.
+  Talk mom3:
+    x: 8
+    y: 3
+    behav: talk spyder_papertown_mom
+    conditions:
+      - is party_size player,greater_than,0
+      - is variable_set spokenmom:yes
+      - not battle_outcome player,won,spyder_route3_zoolander
+    actions:
+      - translated_dialog spyder_papertown_mom3

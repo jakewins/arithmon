@@ -90,6 +90,7 @@ type DebugWalk =
       type: "walk_to";
       goal: { x: number; y: number };
       facing?: Direction;
+      avoidDoors: boolean;
       resolve: () => void;
       reject: (error: Error) => void;
     }
@@ -397,10 +398,11 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     );
   }
 
-  debugWalkTo(tileX: number, tileY: number, facing?: Direction): Promise<void> {
+  debugWalkTo(tileX: number, tileY: number, facing?: Direction, avoidDoors = false): Promise<void> {
     if (this.debugWalk) return Promise.reject(new Error("a debug walk is already in progress"));
     return new Promise((resolve, reject) => {
-      this.debugWalk = { type: "walk_to", goal: { x: tileX, y: tileY }, facing, resolve, reject };
+      const goal = { x: tileX, y: tileY };
+      this.debugWalk = { type: "walk_to", goal, facing, avoidDoors, resolve, reject };
     });
   }
 
@@ -415,7 +417,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const player = this.playerWalker;
     switch (walk.type) {
       case "walk_to": {
-        const status = walkTowards(this.surroundings(), player, walk.goal);
+        const world = this.surroundings();
+        if (walk.avoidDoors) world.walkers.push(...this.doorBlocks());
+        const status = walkTowards(world, player, walk.goal);
         if (status === "walking") return;
         this.debugWalk = undefined;
         if (status === "no_path") {
@@ -436,6 +440,14 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         }
         this.finishDebugWalk();
     }
+  }
+
+  /** Something that stands on each door, so that a path goes around it. */
+  private doorBlocks(): Walker[] {
+    return [...this.doors].map((key) => {
+      const [tileX, tileY] = key.split(",").map(Number);
+      return { tileX, tileY, facing: "down" };
+    });
   }
 
   /** End the debug walk where the player is now. */
