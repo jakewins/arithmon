@@ -19,7 +19,7 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Walkability: 169 tiles can be walked on that upstream blocks, 0 the reverse. STORY-0400 should fix this.
 - Data: map type should be route, is unset.
 - Doors to: brideswood, citypark, cotton_town.
-- Trainers: `spyder_billie` (billie_choice:6 eyenemy:6 cardiling:3); `spyder_route2_roddick` (spighter:8 spighter:8); `spyder_route2_marion` (aardorn:7 aardorn:7 aardorn:7 aardorn:7); `spyder_route2_graf` (cardiling:7 cataspike:5 cataspike:5 cardiling:7 cataspike:5 cataspike:5).
+- Trainers: `spyder_billie` (billie_choice:6 eyenemy:6 cardiling:3); `spyder_route2_roddick` (spighter:8); `spyder_route2_marion` (aardorn:7 aardorn:7); `spyder_route2_graf` (cardiling:7 cataspike:5 cataspike:5). The inventory prints the last three twice, because two events add them.
 - Wild monsters from: `db/encounter/spyder_route2.yaml`.
 - Sets: `route2billie`.
 
@@ -48,7 +48,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - `baseline/map/spyder_route2`
 - `baseline/battle/spyder_billie-route2`
-- `baseline/battle/spyder_route2_roddick`
+- `baseline/battle/spyder_route2_roddick` (also Marion and Graf)
 
 ## Out of scope
 
@@ -60,7 +60,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Billie stops the player once, with the party that fits the first choice.
+- [ ] Billie stops the player until the player wins, with the party that fits the first choice. After a loss Billie comes again.
 - [ ] Nobody can walk round a trainer where upstream does not let them.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
