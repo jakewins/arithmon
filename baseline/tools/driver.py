@@ -846,8 +846,10 @@ class Game:
 
     # --- Output ---
 
-    def shot(self, name: str) -> Path:
+    def shot(self, name: str, full: bool = False) -> Path:
         """Save the frame that the player sees now as <out>/<name>.png, at 256x144.
+
+        `full` keeps the size of the display, 1280x720 at scale 5. Use it to compare text.
 
         The red disc at the bottom right is upstream's sign that an event has locked the controls. It
         is 30 screen pixels at any scale, so at scale 1 it looks five times too large.
@@ -855,8 +857,10 @@ class Game:
         self.client.draw()
         path = self.out / f"{name}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
-        native = self._pg.transform.scale(self.client.screen, (256, 144))
-        self._pg.image.save(native, str(path))
+        frame = self.client.screen
+        if not full:
+            frame = self._pg.transform.scale(frame, (256, 144))
+        self._pg.image.save(frame, str(path))
         return path
 
 
