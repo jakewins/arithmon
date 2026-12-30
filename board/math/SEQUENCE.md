@@ -82,3 +82,4 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0542 | Stories about money | 2.MD.C.8 | 2.MD | 0500-0506, 0529, 0535 |
 | 0543 | Which way works? | 2.NBT.B.9 | 2.NBT | 0500-0506, 0521, 0534 |
 | 0545 | Enough easy problems for players who struggle | - | Shared | 0502 |
+| 0546 | Fewer easy problems once mastered | - | Shared | 0545, 0522 |
