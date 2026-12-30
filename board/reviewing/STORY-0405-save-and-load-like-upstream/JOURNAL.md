@@ -66,13 +66,63 @@ The migration tests with c874b0f and 92cc7ec, the save, title and failure checks
 Not checked: how the cut in the music sounds. The old Cotton Town save was today's save with the old key and tile, not one
 written by the game of that week.
 
+## 2026-12-30: merged with `main`, and todo 04
+
+On `main` at 0cd1b1a, with STORY-0237, 0247, 0257, 0400, 0401 and 0502. The code commits are now one commit.
+
+**Todo 04, replayed keys.** Seen before the fix: with quick presses in one frame, Down and confirm on the question deleted
+the save, though that is KEEP. The slot screens and the question now use `onMenuKey`, and stop it as a screen starts to
+close. X and Backspace now also go back, as in the bag.
+
+| Test, real keys | With the guard | Without it |
+|---|---|---|
+| 14 key series in both screens and the question, hangs of 0, 150, 300 and 500 ms | 56 of 56 right | wrong slot or wrong answer at 150, 300 and 500 ms |
+| `qa/title-screen-test.ts`: Down and confirm in one frame keep the save | pass | fails |
+
+**Old saves on the merged code.** The running code of c874b0f, ec18a5b, 0ad9a5c and ec0298f wrote each save, with the page
+open while the site changed. Each had a party of 6, every monster in storage, every item, 300 variables, 60 battles, all
+skills, a look, a place after a defeat, money and Dark Power; ec0298f also had a bag of another character. All were the
+same after the load, and after a save to slot 2, two starts and a load. Slot 1 did not change.
+
+- 15 monsters of c874b0f and ec18a5b are not in the game now (STORY-0242) and are left out. No encounter or event of
+  c874b0f had one, so a player cannot own one.
+- Old Cotton Town: all 12 tiles of arrival and one solid tile load on a tile with a way out. `rescueTile` does this, so our
+  entrance rule is gone. (10 to 16,38), among the pines, goes to row 36, and (38,17) and (38,18) go to (38,19).
+- 15 tiles that are solid now, on 5 maps: each loads on an open tile nearby. Brideswood loads at (33,6), as STORY-0400 says.
+- Inside both flashbacks, with the player hidden or not, and after one with the look `default`: the scene plays to its
+  end, the player has the chosen look, is visible and can walk.
+
+**When the save is made.**
+
+- In mid-step, 8 times in 4 directions: the save has the tile where the step ends. The player also gets there after closing
+  the menu, and starts there after a load.
+- Right after the battle with Bjorn: the result, party, money and Dark Power are in the save and come back.
+- In a scene the menu does not open, so there is no save.
+- With a bubble: it stays after a save and is gone after a load, as upstream.
+- A rest, a teleport, a wild battle and a trainer battle save nothing.
+
+Not checked: a browser other than Chromium, a real phone, the text layer of STORY-0244 on the slot screens.
+
 ## Merging other branches with STORY-0405
 
-From the reviewer's test merges, 2026-12-30. None of these branches was on `main` at 0ad9a5c, so none of the steps is done. Each branch still has `updateSaveLocation` and `saveGame()` in `OverworldScene.init`. Remove both at every merge, or saving at map changes comes back.
+From the reviewer's test merges, 2026-12-30.
 
-- **movement (0400)**, conflict in OverworldScene.ts: also remove the save in `leaveClosedTile`. `saveHere(slot, screenshot)` should use `restTile(walker)`, because upstream finishes the step and saves the next tile. Keep the `spyder_brideswood` redirect, and test it with a load from a slot. Added by the builder: `leaveClosedSaveTile` moves a save from the old Cotton Town to the entrance if its tile is closed, with `walkGrid`. Keep it before `leaveClosedTile`, or give the entrance to `rescueTile`.
-- **items (0257)**, conflicts in save.ts, save.test.ts, CREDITS.md: move the loading of `inventory` and `npcBags` into `restoreParts`, and write `npcBags` in `saveGame`. Keep unknown items in the bag. Port its tests to the slot API.
-- **events (0237)**, save.ts, save.test.ts: put `battleResults ?? resultsFromOldSave(battleOutcomes ?? {})` in `restoreParts`, and drop `battleOutcomes` from `saveGame`. Port its tests.
-- **math (0502)**, save.ts, save.test.ts: replace the skill `Object.assign` and `skillEncounter` lines with `skillTree.restore(...)`, after `resetGame()`. Port its test.
-- **scenes (0247)**, OverworldScene.ts: keep only `restoreLook(session.player)` from its side of the conflict.
-- **dialog (0244)**, main.ts, TitleScene.ts, engine-audit.yaml, event-engine.test.ts, translatedDialogChoice.ts: keep both `audio` and `dom` in main.ts, and our save import plus `preloadWindowArt`. It draws windows on a layer above the canvas, so check the slot screens against it. Both use the texture key `menu-arrow` for the same file.
+Done in this rebase:
+
+- [x] **movement (0400):** no save in `init` or `leaveClosedTile`. `saveHere` uses `restTile`. `rescueTile` replaces
+  `leaveClosedSaveTile`. `CUT_OFF_MAP` stays and works for a load from a slot.
+- [x] **items (0257):** `inventory` and `npcBags` are in `restoreParts`, and `saveGame` writes `npcBags`. Unknown items stay in
+  the bag. Tests use the slots.
+- [x] **events (0237):** `battleResults`, or `resultsFromOldSave`, in `restoreParts`. `saveGame` writes no `battleOutcomes`. Tests
+  use the slots.
+- [x] **math (0502):** `skillTree.restore` after `resetGame`. Tests use the slots.
+- [x] **scenes (0247):** `restoreLook` in `init`.
+- [x] **draw order (0401):** no conflict.
+
+Still to do:
+
+- **dialog (0244)**, main.ts, TitleScene.ts, engine-audit.yaml, event-engine.test.ts, translatedDialogChoice.ts: keep both
+  `audio` and `dom` in main.ts, and our save import plus `preloadWindowArt`. It draws windows on a layer above the canvas,
+  so check the slot screens against it. Both use the texture key `menu-arrow` for the same file.
+- **Any other branch from before this story** can bring back `updateSaveLocation` and `saveGame()` in `OverworldScene.init`.
+  Remove both, or saving at map changes comes back. `tsc` finds them.
