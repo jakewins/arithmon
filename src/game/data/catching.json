@@ -1,0 +1,44 @@
+{
+  "totalShakes": 4,
+  "shakeConstant": 524325,
+  "shakeDenominator": 8,
+  "shakeDivisor": 65536,
+  "maxCatchRate": 100,
+  "balls": {
+    "tuxeball": {
+      "modifier": 1
+    },
+    "tuxeball_candy": {
+      "modifier": 1,
+      "levelsGained": 1
+    },
+    "tuxeball_diurnal": {
+      "modifier": 1,
+      "daytime": {
+        "is": true,
+        "bonus": 1.5,
+        "malus": 0.2
+      }
+    },
+    "tuxeball_grand": {
+      "modifier": 1.75
+    },
+    "tuxeball_lavish": {
+      "modifier": 1.5
+    },
+    "tuxeball_majestic": {
+      "modifier": 2
+    },
+    "tuxeball_noble": {
+      "modifier": 1.25
+    },
+    "tuxeball_nocturnal": {
+      "modifier": 1,
+      "daytime": {
+        "is": false,
+        "bonus": 1.5,
+        "malus": 0.2
+      }
+    }
+  }
+}

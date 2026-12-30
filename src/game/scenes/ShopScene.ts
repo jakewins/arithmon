@@ -1,5 +1,5 @@
 import { Scene } from "phaser";
-import { type ShopInventory } from "../data/shops";
+import { resalePrice, type ShopInventory } from "../data/shops";
 import { ITEMS } from "../data/items";
 import { session } from "../session";
 import { addItem, removeItem, getInventoryItems } from "../item/inventory";
@@ -211,10 +211,10 @@ export class ShopScene extends Scene implements DebugStateProvider {
         this.itemLabels.push(label);
       }
     } else {
-      const playerItems = getInventoryItems(session.player.inventory);
+      const playerItems = this.sellableItems();
       for (let i = 0; i < playerItems.length; i++) {
         const { item, count } = playerItems[i];
-        const sellPrice = Math.floor(item.buyPrice * this.shop.sellMultiplier);
+        const sellPrice = resalePrice(this.shop, item);
         const label = addText(
           this,
           18,
@@ -284,12 +284,16 @@ export class ShopScene extends Scene implements DebugStateProvider {
     debugBridge.emit("shop_buy", { item: entry.slug, price: entry.price });
   }
 
+  private sellableItems() {
+    return getInventoryItems(session.player.inventory).filter((e) => e.item.resellable);
+  }
+
   private sellItem() {
-    const playerItems = getInventoryItems(session.player.inventory);
+    const playerItems = this.sellableItems();
     const entry = playerItems[this.selected];
     if (!entry) return;
 
-    const sellPrice = Math.floor(entry.item.buyPrice * this.shop.sellMultiplier);
+    const sellPrice = resalePrice(this.shop, entry.item);
     if (!removeItem(session.player.inventory, entry.item.slug)) return;
 
     session.player.money += sellPrice;

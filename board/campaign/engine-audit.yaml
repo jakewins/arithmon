@@ -11,6 +11,11 @@ actions:
       status: differs,
       note: "Keeps the exp and money factors on the monster, but rewards do not use them yet (0249).",
     }
+  add_item:
+    {
+      status: matches,
+      note: "Takes a variable name for the item, a negative count and a character.",
+    }
   camera_position: { status: matches }
   change_bg:
     {
@@ -131,6 +136,8 @@ conditions:
   char_in: { status: differs, note: "Always false." }
   char_sprite: { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
+  has_item:
+    { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: differs, note: "Does not know hidden." }
   money_is: { status: differs, note: "No amount from a variable." }
   step_tracker: { status: differs, note: "Always false." }
@@ -191,7 +198,7 @@ mechanics:
   item-effects:
     {
       status: differs,
-      note: "Heal, revive and capture exist. No morphs, techniques, boosts, held items, fishing or tools that clear a path.",
+      note: "Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet.",
     }
   npc-wander:
     {
@@ -236,7 +243,11 @@ screens:
     }
   party: { status: unverified, note: "PartyScreen" }
   monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it." }
-  bag: { status: differs, note: "BagScene has no use for key items, morphs or technique machines." }
+  bag:
+    {
+      status: differs,
+      note: "BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items.",
+    }
   journal: { status: unverified, note: "JournalScene" }
   shop: { status: differs, note: "ShopScene sells and buys items. No monster shop." }
   combat: { status: unverified, note: "CombatScene, with Dark Power and math problems by design" }

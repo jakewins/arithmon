@@ -23,7 +23,9 @@ const ROCK_TILE = 695; // Rock/stone tile
 
 function randomGrass(): number {
   // Weighted: mostly tile 1, sometimes variants
-  return Math.random() < 0.7 ? GRASS_TILES[0] : GRASS_TILES[Math.floor(Math.random() * GRASS_TILES.length)];
+  return Math.random() < 0.7
+    ? GRASS_TILES[0]
+    : GRASS_TILES[Math.floor(Math.random() * GRASS_TILES.length)];
 }
 
 // Ground layer: all grass
@@ -47,7 +49,11 @@ for (let x = 0; x < MAP_WIDTH; x++) {
 
 // A few rocks in the interior
 const rocks = [
-  [5, 5], [6, 5], [10, 8], [10, 9], [14, 4],
+  [5, 5],
+  [6, 5],
+  [10, 8],
+  [10, 9],
+  [14, 4],
 ];
 for (const [x, y] of rocks) {
   collisionData[y * MAP_WIDTH + x] = ROCK_TILE;

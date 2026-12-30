@@ -140,6 +140,12 @@ export class EventEngine {
     for (const def of newEvents) (def.type === "init" ? this.inits : this.events).push(def);
   }
 
+  /** Show a text to the player as an event of its own. */
+  showText(text: string): void {
+    const actions = [{ type: "dialog", args: [text] }];
+    this.running.push(new RunningEvent({ id: -1, name: "text", conditions: [], actions }));
+  }
+
   /** True while an event holds the keys: a screen is open, or it walks the player. */
   get blocking(): boolean {
     return (

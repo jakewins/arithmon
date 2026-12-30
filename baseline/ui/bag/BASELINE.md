@@ -74,7 +74,7 @@ the order of `setup`.
 
 ## Assets
 
-Under upstream/mods/tuxemon/: gfx/ui/item/item_menu.png and gfx/ui/item/backpack.png for the screen,
+Under upstream/mods/tuxemon/: gfx/ui/item/item_menu_bg.png and gfx/ui/item/backpack.png for the screen,
 gfx/items/*.png for the pictures. We had none of the first two and one of the last.
 
 ## Reproduce

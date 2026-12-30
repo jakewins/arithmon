@@ -1,10 +1,11 @@
-import { Monster, type LevelUpSummary } from "../model/Monster";
+import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
 import { MONSTERS } from "../data/monsters";
 import { TECHNIQUES, type TechniqueDef } from "../data/techniques";
 import { ITEMS } from "../data/items";
 import { type Inventory, removeItem } from "../item/inventory";
-import { type ItemEffect } from "../item/item";
-import { calculateXpReward, rollFleeChance, shakeCheck, attemptCapture } from "./formula";
+import { applyItemResult, canUseItem, itemResult, itemResultText } from "../item/use";
+import { levelsGainedByBall, rollCapture } from "./capture";
+import { calculateXpReward, rollFleeChance } from "./formula";
 import { executeTechnique, type ExecutorEvent } from "./techniqueExecutor";
 import { gatesAction, tickStatuses } from "./statusHandler";
 import { STATUSES } from "../data/statuses";
@@ -59,8 +60,7 @@ export interface CombatEvent {
     | "level_up"
     | "move_learned"
     | "item_used"
-    | "item_heal"
-    | "item_revive"
+    | "item_result"
     | "capture_shake"
     | "capture_success"
     | "capture_fail"
@@ -95,6 +95,14 @@ const PULSE_SOUND = "sfx_pulse";
 
 export const MAX_DARK_POWER = 5;
 
+/** By the shake at which the monster broke out. */
+const CAPTURE_FAILURES = [
+  "Capture failed immediately.",
+  "The capture failed.",
+  "Not this time! The capture failed.",
+  "So close! But the capture failed.",
+];
+
 export class CombatMachine {
   player: Monster;
   enemy: Monster;
@@ -106,6 +114,12 @@ export class CombatMachine {
   readonly trainerName: string | null;
   /** Callback invoked on successful capture to add the monster to party/storage. */
   onCapture: ((monster: Monster) => void) | null = null;
+  /** The battle ended because the player caught the enemy. */
+  caught = false;
+  /** Who uses the items, for the messages. */
+  playerName = "Player";
+  /** Diurnal and Nocturnal Tuxeballs depend on it. */
+  isDaytime = true;
   state: CombatState = "INTRO";
   outcome: CombatOutcome | null = null;
   /** Turns fought. A refused action or a forced swap is not a turn. */
@@ -195,6 +209,14 @@ export class CombatMachine {
    * the narrator drains the queue.
    */
   submitAction(action: PlayerAction): CombatEvent[] {
+    // A cure counts for the rest of the turn, but shows only when its event is told.
+    const shown = this.party.map((m) => m.status);
+    const events = this.resolveTurn(action);
+    this.party.forEach((m, i) => (m.status = shown[i]));
+    return events;
+  }
+
+  private resolveTurn(action: PlayerAction): CombatEvent[] {
     if (this.state !== "DECISION") return [];
 
     const fromState = this.state;
@@ -253,21 +275,33 @@ export class CombatMachine {
       });
       // Falls through into enemy turn — the enemy attacks the new active.
     } else if (action.type === "item") {
-      const itemResult = this.processItemAction(action.itemSlug, action.targetIndex);
-      events.push(...itemResult.events);
-      // If the item targeted the active player monster, remember the post-
-      // heal HP so the enemy counter below decides KO branching against
-      // the projected value (matches old eager-mutation behaviour).
-      if (itemResult.target === this.player) {
-        projectedActivePlayerHp = itemResult.projectedHp;
-      }
-    } else if (action.type === "capture") {
-      if (!this.isWild) {
-        events.push({ type: "capture_fail", message: "Can't use that in a trainer battle!" });
+      const item = ITEMS[action.itemSlug];
+      const target = this.party[action.targetIndex];
+      if (!target || !canUseItem(item, target)) {
         this.state = "DECISION";
         debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        debugBridge.emit("combat_action", { action, events });
-        return events;
+        return [];
+      }
+      const result = itemResult(item, target);
+      events.push(
+        { type: "item_used", message: `${this.playerName} used ${item.name}!` },
+        {
+          type: "item_result",
+          message: itemResultText(result),
+          apply: () => {
+            applyItemResult(target, result);
+            if (item.consumable) removeItem(this.inventory, item.slug);
+          },
+        },
+      );
+      target.status = result.status;
+      // The enemy's attack below counts from the healed HP.
+      if (target === this.player) projectedActivePlayerHp = result.currentHp;
+    } else if (action.type === "capture") {
+      if (!canUseItem(ITEMS[action.itemSlug], this.enemy, this.isWild)) {
+        this.state = "DECISION";
+        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
+        return [];
       }
       const captureEvents = this.processCaptureAction(action.itemSlug);
       events.push(...captureEvents);
@@ -468,137 +502,42 @@ export class CombatMachine {
     return events;
   }
 
-  private processItemAction(
-    itemSlug: string,
-    targetIndex: number,
-  ): { events: CombatEvent[]; target: Monster; projectedHp: number } {
-    const itemDef = ITEMS[itemSlug];
-    if (!itemDef) throw new Error(`Unknown item: ${itemSlug}`);
-    const target = this.party[targetIndex];
-    if (!target) throw new Error(`No monster at party index ${targetIndex}`);
-
-    const events: CombatEvent[] = [];
-    events.push({ type: "item_used", message: `Used ${itemDef.name}!` });
-
-    let projectedHp = target.currentHp;
-    for (const effect of itemDef.effects) {
-      const effectResult = this.applyItemEffect(effect, target, projectedHp);
-      events.push(...effectResult.events);
-      projectedHp = effectResult.projectedHp;
-    }
-
-    // Inventory removal is deferred onto the LAST event in the sequence so
-    // it fires after narration completes its mini-sequence.
-    const last = events[events.length - 1];
-    const prevApply = last.apply;
-    last.apply = () => {
-      prevApply?.();
-      removeItem(this.inventory, itemSlug);
-    };
-    return { events, target, projectedHp };
-  }
-
-  private applyItemEffect(
-    effect: ItemEffect,
-    target: Monster,
-    projectedHp: number,
-  ): { events: CombatEvent[]; projectedHp: number } {
-    switch (effect.type) {
-      case "heal_hp": {
-        const healed = Math.min(effect.amount, target.maxHp - projectedHp);
-        return {
-          events: [
-            {
-              type: "item_heal",
-              message: `${target.name} recovered ${healed} HP!`,
-              apply: () => {
-                target.currentHp = Math.min(target.maxHp, target.currentHp + healed);
-              },
-            },
-          ],
-          projectedHp: projectedHp + healed,
-        };
-      }
-      case "heal_hp_percent": {
-        const amount = Math.floor(target.maxHp * (effect.percent / 100));
-        const healed = Math.min(amount, target.maxHp - projectedHp);
-        return {
-          events: [
-            {
-              type: "item_heal",
-              message: `${target.name} recovered ${healed} HP!`,
-              apply: () => {
-                target.currentHp = Math.min(target.maxHp, target.currentHp + healed);
-              },
-            },
-          ],
-          projectedHp: projectedHp + healed,
-        };
-      }
-      case "revive": {
-        const restored = Math.floor(target.maxHp * (effect.hp_percent / 100));
-        return {
-          events: [
-            {
-              type: "item_revive",
-              message: `${target.name} was revived with ${restored} HP!`,
-              apply: () => {
-                target.currentHp = restored;
-              },
-            },
-          ],
-          projectedHp: restored,
-        };
-      }
-      case "capture":
-        return { events: [], projectedHp };
-    }
-  }
-
   private processCaptureAction(itemSlug: string): CombatEvent[] {
-    const itemDef = ITEMS[itemSlug];
-    if (!itemDef) throw new Error(`Unknown item: ${itemSlug}`);
-
-    const events: CombatEvent[] = [];
-    events.push({
-      type: "item_used",
-      message: `You threw a ${itemDef.name}!`,
-      apply: () => {
-        removeItem(this.inventory, itemSlug);
-      },
-    });
-
-    const captureEffect = itemDef.effects.find((e) => e.type === "capture");
-    const ballModifier = captureEffect?.type === "capture" ? captureEffect.modifier : 1.0;
-
-    const sv = shakeCheck(this.enemy, ballModifier);
-    const result = attemptCapture(sv);
-
-    for (let i = 0; i < result.shakes; i++) {
-      events.push({ type: "capture_shake", message: "Shake..." });
-    }
-
-    if (result.success) {
-      const capturedMonster = this.enemy;
-      events.push({
-        type: "capture_success",
-        message: `Gotcha! ${this.enemy.name} was caught!`,
-        apply: () => {
-          if (this.onCapture) this.onCapture(capturedMonster);
-        },
-      });
-      events.push(...this.awardXp());
-      this.state = "END";
-      this.outcome = "win";
-      debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-    } else {
+    const item = ITEMS[itemSlug];
+    const enemy = this.enemy;
+    const message = `${this.playerName} used ${item.name}!\nAttempting capture...`;
+    const events: CombatEvent[] = [
+      { type: "item_used", message, apply: () => removeItem(this.inventory, itemSlug) },
+    ];
+    const { success, shakes } = rollCapture(itemSlug, enemy, this.isDaytime);
+    for (let i = 0; i < shakes; i++) events.push({ type: "capture_shake", message });
+    if (!success) {
       events.push({
         type: "capture_fail",
-        message: `${this.enemy.name} broke free!`,
-        sounds: [callOf(this.enemy)],
+        message: CAPTURE_FAILURES[shakes - 1],
+        sounds: [callOf(enemy)],
       });
+      return events;
     }
 
+    const place =
+      this.party.length < PARTY_LIMIT ? "has joined the team!" : "has been put in the kennel!";
+    events.push({
+      type: "capture_success",
+      message: `Gotcha!\n${enemy.name} ${place}`,
+      apply: () => {
+        for (let i = 0; i < levelsGainedByBall(itemSlug); i++) {
+          enemy.addXp(enemy.xpToNextLevel - enemy.totalXp);
+        }
+        this.onCapture?.(enemy);
+      },
+    });
+    // Upstream gives no XP for a catch. Ours does so on purpose (commit 8bf06e0).
+    events.push(...this.awardXp());
+    this.state = "END";
+    this.outcome = "win";
+    this.caught = true;
+    debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
     return events;
   }
 

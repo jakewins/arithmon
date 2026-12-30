@@ -35,6 +35,7 @@ function makeSession(): GameSession {
     monsterRegistry: { seen: new Set(), caught: new Set() },
     battleResults: [],
     npcParties: new Map(),
+    npcBags: new Map(),
     bills: {},
     environment: "grass",
     inside: false,

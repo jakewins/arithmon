@@ -1,7 +1,6 @@
 import { session, resetSession, type BattleResult, type SkillState } from "./session";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { Monster } from "./model/Monster";
-import { createInventory, addItem } from "./item/inventory";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
 import { MONSTERS } from "./data/monsters";
 import { TECHNIQUES } from "./data/techniques";
@@ -41,6 +40,8 @@ interface SaveData {
      */
     darkPower?: number;
   };
+  /** Items of other characters, by NPC slug. Not in older saves. */
+  npcBags?: Record<string, Record<string, number>>;
   location: SavedLocation;
   faintTeleport?: { mapKey: string; tileX: number; tileY: number };
   skillStates: Record<string, SkillState>;
@@ -127,6 +128,9 @@ export function saveGame(): boolean {
       variables: p.gameVariables.toRecord(),
       darkPower: p.darkPower,
     },
+    npcBags: Object.fromEntries(
+      [...session.npcBags].map(([slug, bag]) => [slug, Object.fromEntries(bag)]),
+    ),
     location: currentLocation,
     faintTeleport: session.faintTeleport,
     skillStates: session.skillStates,
@@ -211,11 +215,11 @@ export function loadGame(): SavedLocation | null {
   // Monsters
   p.monsters = deserializeMonsters(data.player.monsters);
 
-  // Inventory
-  p.inventory = createInventory();
-  for (const [slug, count] of Object.entries(data.player.inventory)) {
-    addItem(p.inventory, slug, count);
-  }
+  // An item that is no longer in the game stays in the bag, but no screen lists it.
+  p.inventory = new Map(Object.entries(data.player.inventory));
+  session.npcBags = new Map(
+    Object.entries(data.npcBags ?? {}).map(([slug, bag]) => [slug, new Map(Object.entries(bag))]),
+  );
 
   // Game variables
   for (const [key, value] of Object.entries(data.player.variables)) {

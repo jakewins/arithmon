@@ -27,6 +27,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -55,6 +56,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -83,6 +85,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -112,6 +115,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "staticField", learnedAt: 1 },
@@ -138,6 +142,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "staticField", learnedAt: 1 },
@@ -164,6 +169,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "staticField", learnedAt: 1 },
@@ -192,6 +198,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -220,6 +227,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -248,6 +256,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -277,6 +286,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "blossom", learnedAt: 1 },
@@ -305,6 +315,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "blossom", learnedAt: 1 },
@@ -333,6 +344,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "blossom", learnedAt: 1 },
@@ -362,6 +374,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "fume", learnedAt: 1 },
@@ -389,6 +402,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "fume", learnedAt: 1 },
@@ -416,6 +430,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "fume", learnedAt: 1 },
@@ -444,6 +459,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -469,6 +485,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -494,6 +511,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -519,6 +537,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "eyebite", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -545,6 +564,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "eyebite", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -571,6 +591,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "eyebite", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -597,6 +618,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "riposte", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -623,6 +645,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.leviathan,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -649,6 +672,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -678,6 +702,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.leviathan,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -705,6 +730,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -733,6 +759,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "stick", learnedAt: 1 },
       { slug: "clampOn", learnedAt: 1 },
@@ -762,6 +789,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "stick", learnedAt: 1 },
       { slug: "clampOn", learnedAt: 1 },
@@ -789,6 +817,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.8, 1.05],
     moveset: [
       { slug: "stick", learnedAt: 1 },
       { slug: "clampOn", learnedAt: 1 },
@@ -816,6 +845,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -841,6 +871,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -866,6 +897,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -891,6 +923,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "frighten", learnedAt: 1 },
@@ -918,6 +951,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "frighten", learnedAt: 1 },
@@ -945,6 +979,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "frighten", learnedAt: 1 },
@@ -973,6 +1008,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "proboscis", learnedAt: 1 },
       { slug: "spitPoison", learnedAt: 1 },
@@ -1001,6 +1037,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "proboscis", learnedAt: 1 },
       { slug: "spitPoison", learnedAt: 1 },
@@ -1029,6 +1066,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "proboscis", learnedAt: 1 },
       { slug: "spitPoison", learnedAt: 1 },
@@ -1057,6 +1095,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "bitingWinds", learnedAt: 1 },
@@ -1085,6 +1124,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "bitingWinds", learnedAt: 1 },
@@ -1113,6 +1153,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "bitingWinds", learnedAt: 1 },
@@ -1141,6 +1182,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "evasion", learnedAt: 1 },
@@ -1168,6 +1210,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "evasion", learnedAt: 1 },
@@ -1195,6 +1238,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "thunderball", learnedAt: 1 },
       { slug: "shadowBoxing", learnedAt: 1 },
@@ -1221,6 +1265,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "thunderball", learnedAt: 1 },
       { slug: "shadowBoxing", learnedAt: 1 },
@@ -1248,6 +1293,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "spitPoison", learnedAt: 1 },
@@ -1274,6 +1320,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "spitPoison", learnedAt: 1 },
@@ -1300,6 +1347,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "rot", learnedAt: 1 },
       { slug: "splinter", learnedAt: 1 },
@@ -1325,6 +1373,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rot", learnedAt: 1 },
       { slug: "splinter", learnedAt: 1 },
@@ -1351,6 +1400,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "midnightMantle", learnedAt: 1 },
       { slug: "rot", learnedAt: 1 },
@@ -1376,6 +1426,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "midnightMantle", learnedAt: 1 },
       { slug: "rot", learnedAt: 1 },
@@ -1402,6 +1453,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1427,6 +1479,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1452,6 +1505,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1477,6 +1531,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1502,6 +1557,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -1525,6 +1581,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -1564,6 +1621,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.8, 1.05],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -1592,6 +1650,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -1620,6 +1679,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -1648,6 +1708,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "tailLash", learnedAt: 1 },
       { slug: "slice", learnedAt: 1 },
@@ -1678,6 +1739,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "arcaneEye", learnedAt: 1 },
@@ -1707,6 +1769,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "arcaneEye", learnedAt: 1 },
@@ -1736,6 +1799,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "arcaneEye", learnedAt: 1 },
@@ -1765,6 +1829,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "leafStab", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1793,6 +1858,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "leafStab", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1821,6 +1887,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "leafStab", learnedAt: 1 },
       { slug: "feint", learnedAt: 1 },
@@ -1849,6 +1916,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "flow", learnedAt: 1 },
       { slug: "suddenGlow", learnedAt: 1 },
@@ -1877,6 +1945,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.leviathan,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "flow", learnedAt: 1 },
       { slug: "suddenGlow", learnedAt: 1 },
@@ -1905,6 +1974,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "pseudopod", learnedAt: 1 },
       { slug: "refresh", learnedAt: 1 },
@@ -1934,6 +2004,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "pseudopod", learnedAt: 1 },
       { slug: "refresh", learnedAt: 1 },
@@ -1963,6 +2034,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "pollenBlast", learnedAt: 1 },
       { slug: "solarSynthesis", learnedAt: 1 },
@@ -1988,6 +2060,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "pollenBlast", learnedAt: 1 },
       { slug: "solarSynthesis", learnedAt: 1 },
@@ -2013,6 +2086,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "refresh", learnedAt: 1 },
@@ -2042,6 +2116,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "refresh", learnedAt: 1 },
@@ -2071,6 +2146,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "pseudopod", learnedAt: 1 },
       { slug: "takeCover", learnedAt: 1 },
@@ -2096,6 +2172,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "pseudopod", learnedAt: 1 },
       { slug: "takeCover", learnedAt: 1 },
@@ -2123,6 +2200,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "blossom", learnedAt: 1 },
@@ -2148,6 +2226,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "blossom", learnedAt: 1 },
@@ -2174,6 +2253,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "roll", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -2200,6 +2280,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "roll", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -2226,6 +2307,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "muddle", learnedAt: 1 },
@@ -2252,6 +2334,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "muddle", learnedAt: 1 },
@@ -2278,6 +2361,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -2303,6 +2387,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -2328,6 +2413,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "energyField", learnedAt: 1 },
@@ -2354,6 +2440,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "energyField", learnedAt: 1 },
@@ -2380,6 +2467,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "surge", learnedAt: 1 },
@@ -2405,6 +2493,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "surge", learnedAt: 1 },
@@ -2430,6 +2519,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "surge", learnedAt: 1 },
@@ -2455,6 +2545,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "riposte", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -2485,6 +2576,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "wallOfSteel", learnedAt: 1 },
       { slug: "blade", learnedAt: 1 },
@@ -2511,6 +2603,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "wallOfSteel", learnedAt: 1 },
       { slug: "blade", learnedAt: 1 },
@@ -2538,6 +2631,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "web", learnedAt: 1 },
@@ -2563,6 +2657,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "web", learnedAt: 1 },
@@ -2588,6 +2683,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "punch", learnedAt: 1 },
       { slug: "invictus", learnedAt: 1 },
@@ -2617,6 +2713,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "punch", learnedAt: 1 },
       { slug: "mindVise", learnedAt: 1 },
@@ -2646,6 +2743,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "spitPoison", learnedAt: 1 },
       { slug: "crystal", learnedAt: 1 },
@@ -2675,6 +2773,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "web", learnedAt: 1 },
       { slug: "petrify", learnedAt: 1 },
@@ -2704,6 +2803,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "starfall", learnedAt: 1 },
       { slug: "midnightMantle", learnedAt: 1 },
@@ -2733,6 +2833,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "punch", learnedAt: 1 },
       { slug: "fluffUp", learnedAt: 1 },
@@ -2765,6 +2866,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "punch", learnedAt: 1 },
       { slug: "fluffUp", learnedAt: 1 },
@@ -2797,6 +2899,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "iceClaw", learnedAt: 1 },
@@ -2826,6 +2929,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "airChain", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -2855,6 +2959,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -2884,6 +2989,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fungalSpore", learnedAt: 1 },
       { slug: "solarSynthesis", learnedAt: 1 },
@@ -2913,6 +3019,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "petrify", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -2943,6 +3050,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -2972,6 +3080,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "spitPoison", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3001,6 +3110,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "midnightMantle", learnedAt: 1 },
       { slug: "bloodBond", learnedAt: 1 },
@@ -3031,6 +3141,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "slice", learnedAt: 1 },
       { slug: "lightningSpheres", learnedAt: 1 },
@@ -3060,6 +3171,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "invictus", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -3089,6 +3201,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "waterBullet", learnedAt: 1 },
@@ -3118,6 +3231,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "starfall", learnedAt: 1 },
       { slug: "beam", learnedAt: 1 },
@@ -3147,6 +3261,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "sunburst", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -3176,6 +3291,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "punch", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3205,6 +3321,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "blade", learnedAt: 1 },
@@ -3234,6 +3351,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "pollenBlast", learnedAt: 1 },
@@ -3263,6 +3381,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "pseudopod", learnedAt: 1 },
@@ -3292,6 +3411,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fluffUp", learnedAt: 1 },
       { slug: "sting", learnedAt: 1 },
@@ -3321,6 +3441,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "icicleSpear", learnedAt: 1 },
@@ -3350,6 +3471,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "pollenBlast", learnedAt: 1 },
@@ -3379,6 +3501,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 5,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireClaw", learnedAt: 1 },
       { slug: "fireShield", learnedAt: 1 },
@@ -3408,6 +3531,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3436,6 +3560,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3461,6 +3586,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3486,6 +3612,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3511,6 +3638,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3536,6 +3664,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "beam", learnedAt: 1 },
       { slug: "levitate", learnedAt: 1 },
@@ -3561,6 +3690,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "constrict", learnedAt: 1 },
       { slug: "goad", learnedAt: 1 },
@@ -3590,6 +3720,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3623,6 +3754,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3650,6 +3782,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3676,6 +3809,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3703,6 +3837,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3728,6 +3863,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3755,6 +3891,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3782,6 +3919,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stoneRot", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3808,6 +3946,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "flowerArmor", learnedAt: 1 },
@@ -3838,6 +3977,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "flowerArmor", learnedAt: 1 },
@@ -3868,6 +4008,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "hammerhead", learnedAt: 1 },
       { slug: "wingTip", learnedAt: 1 },
@@ -3898,6 +4039,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -3927,6 +4069,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 60,
     catchRate: 5,
+    catchResistance: [0.8, 1.05],
     moveset: [
       { slug: "tinder", learnedAt: 1 },
       { slug: "gnaw", learnedAt: 1 },
@@ -3957,6 +4100,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "pseudopod", learnedAt: 1 },
@@ -3986,6 +4130,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "fume", learnedAt: 1 },
@@ -4015,6 +4160,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "fume", learnedAt: 1 },
@@ -4044,6 +4190,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "wallow", learnedAt: 1 },
       { slug: "waterBullet", learnedAt: 1 },
@@ -4074,6 +4221,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "proboscis", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4101,6 +4249,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.piscine,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "proboscis", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4128,6 +4277,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "punch", learnedAt: 1 },
@@ -4153,6 +4303,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "punch", learnedAt: 1 },
@@ -4178,6 +4329,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -4206,6 +4358,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -4234,6 +4387,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "wingTip", learnedAt: 1 },
       { slug: "peck", learnedAt: 1 },
@@ -4262,6 +4416,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.8, 1.05],
     moveset: [
       { slug: "tailLash", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4291,6 +4446,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "tailLash", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4320,6 +4476,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4349,6 +4506,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4375,6 +4533,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4401,6 +4560,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "chillMist", learnedAt: 1 },
@@ -4427,6 +4587,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "ram", learnedAt: 1 },
@@ -4456,6 +4617,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "riposte", learnedAt: 1 },
       { slug: "punch", learnedAt: 1 },
@@ -4486,6 +4648,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "ram", learnedAt: 1 },
@@ -4515,6 +4678,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "buzz", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4542,6 +4706,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "buzz", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4567,6 +4732,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "buzz", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4592,6 +4758,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "buzz", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -4617,6 +4784,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "buzz", learnedAt: 1 },
       { slug: "mindVise", learnedAt: 1 },
@@ -4642,6 +4810,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "whirlwind", learnedAt: 1 },
       { slug: "slice", learnedAt: 1 },
@@ -4666,6 +4835,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "whirlwind", learnedAt: 1 },
       { slug: "slice", learnedAt: 1 },
@@ -4691,6 +4861,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "peck", learnedAt: 1 },
       { slug: "whirlwind", learnedAt: 1 },
@@ -4717,6 +4888,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "peck", learnedAt: 1 },
       { slug: "whirlwind", learnedAt: 1 },
@@ -4744,6 +4916,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "flow", learnedAt: 1 },
@@ -4770,6 +4943,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "flood", learnedAt: 1 },
       { slug: "flow", learnedAt: 1 },
@@ -4796,6 +4970,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "spitPoison", learnedAt: 1 },
       { slug: "flow", learnedAt: 1 },
@@ -4824,6 +4999,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "spitPoison", learnedAt: 1 },
       { slug: "flow", learnedAt: 1 },
@@ -4852,6 +5028,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "spitPoison", learnedAt: 1 },
       { slug: "flow", learnedAt: 1 },
@@ -4880,6 +5057,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "rock", learnedAt: 1 },
@@ -4905,6 +5083,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "clampOn", learnedAt: 1 },
       { slug: "rock", learnedAt: 1 },
@@ -4930,6 +5109,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -4955,6 +5135,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -4980,6 +5161,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "stick", learnedAt: 1 },
@@ -5006,6 +5188,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "stick", learnedAt: 1 },
@@ -5033,6 +5216,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "strike", learnedAt: 1 },
@@ -5058,6 +5242,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "strike", learnedAt: 1 },
@@ -5084,6 +5269,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "tailLash", learnedAt: 1 },
@@ -5110,6 +5296,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "tailLash", learnedAt: 1 },
@@ -5136,6 +5323,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "peck", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -5164,6 +5352,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "peck", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -5192,6 +5381,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "sting", learnedAt: 1 },
@@ -5221,6 +5411,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "sting", learnedAt: 1 },
@@ -5250,6 +5441,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "sting", learnedAt: 1 },
@@ -5279,6 +5471,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "fireClaw", learnedAt: 1 },
@@ -5307,6 +5500,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "midnightMantle", learnedAt: 1 },
       { slug: "shadowBoxing", learnedAt: 1 },
@@ -5337,6 +5531,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -5367,6 +5562,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "hibernate", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -5393,6 +5589,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "hibernate", learnedAt: 1 },
       { slug: "hammerhead", learnedAt: 1 },
@@ -5419,6 +5616,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "bitingWinds", learnedAt: 1 },
       { slug: "waterBullet", learnedAt: 1 },
@@ -5448,6 +5646,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "shadowBoxing", learnedAt: 1 },
       { slug: "iceClaw", learnedAt: 1 },
@@ -5477,6 +5676,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "shadowBoxing", learnedAt: 1 },
       { slug: "iceClaw", learnedAt: 1 },
@@ -5506,6 +5706,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "invictus", learnedAt: 1 },
       { slug: "splinter", learnedAt: 1 },
@@ -5535,6 +5736,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "blade", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -5564,6 +5766,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "waterBullet", learnedAt: 1 },
       { slug: "gnaw", learnedAt: 1 },
@@ -5590,6 +5793,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "waterBullet", learnedAt: 1 },
       { slug: "gnaw", learnedAt: 1 },
@@ -5616,6 +5820,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fluffUp", learnedAt: 1 },
       { slug: "iceClaw", learnedAt: 1 },
@@ -5645,6 +5850,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "eyebite", learnedAt: 1 },
@@ -5674,6 +5880,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -5703,6 +5910,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -5732,6 +5940,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "fireBall", learnedAt: 1 },
       { slug: "sunburst", learnedAt: 1 },
@@ -5762,6 +5971,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "ants", learnedAt: 1 },
@@ -5791,6 +6001,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "fireClaw", learnedAt: 1 },
@@ -5816,6 +6027,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "fireClaw", learnedAt: 1 },
@@ -5841,6 +6053,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -5869,6 +6082,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -5897,6 +6111,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "goldDigger", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -5926,6 +6141,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "muddle", learnedAt: 1 },
@@ -5954,6 +6170,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "bullet", learnedAt: 1 },
       { slug: "muddle", learnedAt: 1 },
@@ -5982,6 +6199,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.sprite,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.25],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -6010,6 +6228,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -6038,6 +6257,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "ram", learnedAt: 1 },
       { slug: "boulder", learnedAt: 1 },
@@ -6066,6 +6286,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "goad", learnedAt: 1 },
@@ -6093,6 +6314,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.85, 1.1],
     moveset: [
       { slug: "iceClaw", learnedAt: 1 },
       { slug: "goad", learnedAt: 1 },
@@ -6120,6 +6342,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -6146,6 +6369,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "flood", learnedAt: 1 },
@@ -6172,6 +6396,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "snowball", learnedAt: 1 },
@@ -6199,6 +6424,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "goad", learnedAt: 1 },
       { slug: "snowball", learnedAt: 1 },
@@ -6226,6 +6452,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "starfall", learnedAt: 1 },
       { slug: "midnightMantle", learnedAt: 1 },
@@ -6256,6 +6483,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "strike", learnedAt: 1 },
       { slug: "punch", learnedAt: 1 },
@@ -6285,6 +6513,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "riposte", learnedAt: 1 },
       { slug: "bullet", learnedAt: 1 },
@@ -6315,6 +6544,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "gnaw", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -6338,6 +6568,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "tailLash", learnedAt: 1 },
       { slug: "goad", learnedAt: 1 },
@@ -6367,6 +6598,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireClaw", learnedAt: 1 },
       { slug: "wallFire", learnedAt: 1 },
@@ -6394,6 +6626,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.hunter,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireClaw", learnedAt: 1 },
       { slug: "wallFire", learnedAt: 1 },
@@ -6421,6 +6654,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -6446,6 +6680,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "buzz", learnedAt: 1 },
@@ -6471,6 +6706,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.varmint,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "solarSynthesis", learnedAt: 1 },
@@ -6492,6 +6728,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "sting", learnedAt: 1 },
       { slug: "solarSynthesis", learnedAt: 1 },
@@ -6519,6 +6756,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.polliwog,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "lightningSpheres", learnedAt: 1 },
       { slug: "rot", learnedAt: 1 },
@@ -6548,6 +6786,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.grub,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "clampOn", learnedAt: 1 },
@@ -6573,6 +6812,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "wallow", learnedAt: 1 },
       { slug: "assault", learnedAt: 1 },
@@ -6602,6 +6842,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "rock", learnedAt: 1 },
       { slug: "fireBall", learnedAt: 1 },
@@ -6627,6 +6868,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.landrace,
     baseXpYield: 100,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "wallow", learnedAt: 1 },
       { slug: "waterBullet", learnedAt: 1 },
@@ -6657,6 +6899,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -6688,6 +6931,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -6715,6 +6959,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -6742,6 +6987,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "boulder", learnedAt: 1 },
       { slug: "sandSpray", learnedAt: 1 },
@@ -6769,6 +7015,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "roll", learnedAt: 1 },
@@ -6797,6 +7044,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.blob,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.9, 1.15],
     moveset: [
       { slug: "solarSynthesis", learnedAt: 1 },
       { slug: "roll", learnedAt: 1 },
@@ -6826,6 +7074,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.flier,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "fireShield", learnedAt: 1 },
       { slug: "sunburst", learnedAt: 1 },
@@ -6855,6 +7104,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "greenstone", learnedAt: 1 },
       { slug: "beam", learnedAt: 1 },
@@ -6884,6 +7134,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -6913,6 +7164,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -6942,6 +7194,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.serpent,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "gust", learnedAt: 1 },
       { slug: "chameleon", learnedAt: 1 },
@@ -6971,6 +7224,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7000,6 +7254,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 100,
     catchRate: 70,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7029,6 +7284,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7058,6 +7314,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7087,6 +7344,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.dragon,
     baseXpYield: 140,
     catchRate: 35,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7116,6 +7374,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.brute,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "stampede", learnedAt: 1 },
       { slug: "ram", learnedAt: 1 },
@@ -7145,6 +7404,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },
@@ -7174,6 +7434,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
     baseStats: SHAPES.humanoid,
     baseXpYield: 60,
     catchRate: 100,
+    catchResistance: [0.95, 1.05],
     moveset: [
       { slug: "electricalStorm", learnedAt: 1 },
       { slug: "wallOfSteel", learnedAt: 1 },

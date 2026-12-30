@@ -1,21 +1,29 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
 import { getItemCount } from "../../item/inventory";
+import { bagOf } from "../../session";
+import { compareNumbers } from "../compare";
 
+/** Syntax: has_item character,item[,operator,quantity] */
 class HasItemCondition implements EventCondition {
   type = "has_item";
 
+  private character: string;
   private slug: string;
-  private count: number;
+  private operator?: string;
+  private quantity: number;
 
   constructor(args: string[]) {
-    // Syntax: has_item player,slug[,count]
-    this.slug = args[1] ?? args[0];
-    this.count = parseInt(args[2] ?? "1", 10);
+    [this.character, this.slug, this.operator] = args;
+    this.quantity = Number(args[3] ?? 0);
   }
 
   test(ctx: EventContext): boolean {
-    return getItemCount(ctx.session.player.inventory, this.slug) >= this.count;
+    const count = getItemCount(bagOf(ctx.session, this.character), this.slug);
+    // Upstream says no for an item that is not there, whatever the comparison is.
+    if (count === 0) return false;
+    if (!this.operator || !this.quantity) return true;
+    return compareNumbers(count, this.operator, this.quantity);
   }
 }
 

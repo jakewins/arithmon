@@ -1,433 +1,1544 @@
 {
-  "p_five": {"spritesheet":"p_five","staticProp":true},
-  "p_four": {"spritesheet":"p_four","staticProp":true},
-  "p_one": {"spritesheet":"p_one","staticProp":true},
-  "p_three": {"spritesheet":"p_three","staticProp":true},
-  "p_two": {"spritesheet":"p_two","staticProp":true},
-  "spyder_basement_bobby": {"spritesheet":"postboy","combatSheet":"rocker","speech":{"pre_battle":"spyder_basement_bobby1","post_battle_lose":"spyder_basement_bobby2"}},
-  "spyder_basement_catholi": {"spritesheet":"disciple","combatSheet":"healer","speech":{"pre_battle":"spyder_basement_catholi1","post_battle_lose":"spyder_basement_catholi2"}},
-  "spyder_basement_coralli": {"spritesheet":"barmaid_blonde","combatSheet":"dancer","speech":{"pre_battle":"spyder_basement_coralli1","post_battle_lose":"spyder_basement_coralli2"}},
-  "spyder_basement_flick": {"spritesheet":"riverboatcaptain"},
-  "spyder_basement_garret": {"spritesheet":"rogue_green","combatSheet":"rogue"},
-  "spyder_basement_josephine": {"spritesheet":"disciple","combatSheet":"healer"},
-  "spyder_basement_josh": {"spritesheet":"boss_orange","combatSheet":"baller"},
-  "spyder_basement_roger": {"spritesheet":"tennisplayer_lapi","combatSheet":"tennisplayer","speech":{"pre_battle":"spyder_basement_roger1","post_battle_lose":"spyder_basement_roger2"}},
-  "spyder_billie": {"spritesheet":"fashionista"},
-  "spyder_boulder": {"spritesheet":"boulder","staticProp":true},
-  "spyder_box_goldpass": {"spritesheet":"box","staticProp":true},
-  "spyder_candy_eliane": {"spritesheet":"florist_fiery","combatSheet":"florist"},
-  "spyder_candy_henrik": {"spritesheet":"knight_red"},
-  "spyder_candycafe_nora": {"spritesheet":"barmaid_red","combatSheet":"barmaid"},
-  "spyder_candyhouse1_sawyer": {"spritesheet":"maniac_yellow"},
-  "spyder_candyhouse1_tillie": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_candyhouse2_barney": {"spritesheet":"riverboatcaptain"},
-  "spyder_candyhouse2_indiana": {"spritesheet":"professor_green"},
-  "spyder_candyhouse3_joanie": {"spritesheet":"catgirl","combatSheet":"catgirl"},
-  "spyder_candyinn_bob": {"spritesheet":"maniac_rose"},
-  "spyder_candyinn_cott": {"spritesheet":"shopkeeper"},
-  "spyder_candyinn_james": {"spritesheet":"beachcomber_fiery","combatSheet":"yellowbelt"},
-  "spyder_candyinn_jess": {"spritesheet":"goth"},
-  "spyder_candyinn_lyle": {"spritesheet":"riverboatcaptain","combatSheet":"pirate"},
-  "spyder_candyinn_monk": {"spritesheet":"monk_green","combatSheet":"monk"},
-  "spyder_candyinn_prof": {"spritesheet":"professor_lapi"},
-  "spyder_candyport_monk": {"spritesheet":"monk_blue","combatSheet":"monk"},
-  "spyder_captain": {"spritesheet":"riverboatcaptain"},
-  "spyder_cathedral_nurse": {"spritesheet":"nurse"},
-  "spyder_citypark_bobette": {"spritesheet":"catgirl_green","combatSheet":"catgirl","speech":{"pre_battle":"spyder_citypark_bobette1","post_battle_lose":"spyder_citypark_bobette2"}},
-  "spyder_citypark_cd1": {"spritesheet":"box","staticProp":true},
-  "spyder_citypark_cd2": {"spritesheet":"box","staticProp":true},
-  "spyder_citypark_edith": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_citypark_edith1","post_battle_lose":"spyder_citypark_edith2"}},
-  "spyder_citypark_florist": {"spritesheet":"florist_fiery","combatSheet":"florist"},
-  "spyder_citypark_frances": {"spritesheet":"florist_black","combatSheet":"florist","speech":{"pre_battle":"spyder_citypark_frances1","post_battle_lose":"spyder_citypark_frances2"}},
-  "spyder_citypark_house_maniac": {"spritesheet":"maniac_green"},
-  "spyder_citypark_mack": {"spritesheet":"maniac_green"},
-  "spyder_citypark_magdalene": {"spritesheet":"granny"},
-  "spyder_citypark_nurse": {"spritesheet":"nurse_red"},
-  "spyder_citypark_potion1": {"spritesheet":"box","staticProp":true},
-  "spyder_citypark_potion2": {"spritesheet":"box","staticProp":true},
-  "spyder_citypark_prue": {"spritesheet":"florist_rose","combatSheet":"florist"},
-  "spyder_citypark_restoration": {"spritesheet":"box","staticProp":true},
-  "spyder_confusedperson": {"spritesheet":"childactor_fiery","combatSheet":"tennisplayer_fiery","speech":{"post_battle_lose":"spyder_confused2"}},
-  "spyder_conileaffrolicking": {"spritesheet":"conileaf"},
-  "spyder_cottonartshop_carter": {"spritesheet":"shopkeeper_brown"},
-  "spyder_cottonartshop_luvinia": {"spritesheet":"florist","combatSheet":"florist"},
-  "spyder_cottonartshop_philis": {"spritesheet":"granny_green"},
-  "spyder_cottonartshop_phoenix": {"spritesheet":"goth"},
-  "spyder_cottoncafe_cayden": {"spritesheet":"goth","combatSheet":"goth","speech":{"post_battle_lose":"spyder_lostfight"}},
-  "spyder_cottoncafe_hillary": {"spritesheet":"florist_blue","combatSheet":"florist"},
-  "spyder_cottoncafe_juliana": {"spritesheet":"homemaker_black"},
-  "spyder_cottoncafe_lotus": {"spritesheet":"granny_lapi"},
-  "spyder_cottoncafe_wilford": {"spritesheet":"shopassistant","combatSheet":"shopassistant"},
-  "spyder_cottoncenter_ada": {"spritesheet":"nurse_green"},
-  "spyder_cottonhouse1_rodger": {"spritesheet":"firefighter","combatSheet":"firefighter"},
-  "spyder_cottonhouse2_davis": {"spritesheet":"shopkeeper_blonde"},
-  "spyder_cottonhouse2_neva": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_cottonhouse2_sidney": {"spritesheet":"catgirl_fiery","combatSheet":"catgirl"},
-  "spyder_cottontown_barmaid": {"spritesheet":"barmaid","combatSheet":"barmaid"},
-  "spyder_cottontown_hacker": {"spritesheet":"magician","combatSheet":"magician"},
-  "spyder_cottontown_monk": {"spritesheet":"monk","combatSheet":"monk"},
-  "spyder_cottontunnel_box1": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_box2": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_box3": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_box4": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_box5": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_box6": {"spritesheet":"box","staticProp":true},
-  "spyder_cottontunnel_carlos": {"spritesheet":"dragonrider_black","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_cottontunnel_carlos1","post_battle_lose":"spyder_cottontunnel_carlos2"}},
-  "spyder_cottontunnel_professor": {"spritesheet":"professor_fiery"},
-  "spyder_cottontunnel_shopassistant": {"spritesheet":"shopassistant_black","combatSheet":"shopassistant"},
-  "spyder_dante": {"spritesheet":"shopassistant"},
-  "spyder_datacenter_bayliss": {"spritesheet":"scientist_brown","combatSheet":"scientist","speech":{"pre_battle":"spyder_datacenter_bayliss1","post_battle_lose":"spyder_datacenter_bayliss2"}},
-  "spyder_datacenter_chomsky": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_datacenter_chomsky1","post_battle_lose":"spyder_datacenter_chomsky2"}},
-  "spyder_datacenter_fermi": {"spritesheet":"scientist_black","combatSheet":"scientist","speech":{"pre_battle":"spyder_datacenter_fermi1","post_battle_lose":"spyder_datacenter_fermi2"}},
-  "spyder_datacenter_lagrange": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_datacenter_lagrange1","post_battle_lose":"spyder_datacenter_lagrange2"}},
-  "spyder_datacenter_onnes": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_datacenter_onnes1","post_battle_lose":"spyder_datacenter_onnes2"}},
-  "spyder_datacenter_s1": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s2": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s3": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s4": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s5": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s6": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_datacenter_s7": {"spritesheet":"screen_small","staticProp":true},
-  "spyder_dojo_ares": {"spritesheet":"monk_black","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_ares1","post_battle_lose":"spyder_dojo_ares2"}},
-  "spyder_dojo_fu": {"spritesheet":"granny_yellow"},
-  "spyder_dojo_fu_student1": {"spritesheet":"childactor_black"},
-  "spyder_dojo_fu_student2": {"spritesheet":"childactor_blonde"},
-  "spyder_dojo_hephastus": {"spritesheet":"monk_blue","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_hephastus1","post_battle_lose":"spyder_dojo_hephastus2"}},
-  "spyder_dojo_hermes": {"spritesheet":"monk_orange","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_hermes1","post_battle_lose":"spyder_dojo_hermes2"}},
-  "spyder_dojo_iroh": {"spritesheet":"monk_red","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_iroh1","post_battle_lose":"spyder_dojo_iroh2"}},
-  "spyder_dojo_kataro": {"spritesheet":"monk_orange","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_kataro1","post_battle_lose":"spyder_dojo_kataro2"}},
-  "spyder_dojo_orion": {"spritesheet":"monk_green","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_orion1","post_battle_lose":"spyder_dojo_orion2"}},
-  "spyder_dojo_saturn": {"spritesheet":"monk_red","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_saturn1","post_battle_lose":"spyder_dojo_saturn2"}},
-  "spyder_dojo_sokka": {"spritesheet":"monk_green","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_sokka1","post_battle_lose":"spyder_dojo_sokka2"}},
-  "spyder_dojo_thri": {"spritesheet":"maniac_yellow"},
-  "spyder_dojo_toph": {"spritesheet":"monk_black","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_toph1","post_battle_lose":"spyder_dojo_toph2"}},
-  "spyder_dojo_tu": {"spritesheet":"ninja_red","combatSheet":"ninja"},
-  "spyder_dojo_wan": {"spritesheet":"ninja_blue","combatSheet":"ninja"},
-  "spyder_dojo_xiang": {"spritesheet":"granny_green"},
-  "spyder_dojo_yangchen": {"spritesheet":"monk_blue","combatSheet":"monk","speech":{"pre_battle":"spyder_dojo_yangchen1","post_battle_lose":"spyder_dojo_yangchen2"}},
-  "spyder_dojo_yin": {"spritesheet":"maniac_violet"},
-  "spyder_dojo_zhao": {"spritesheet":"maniac_green"},
-  "spyder_dojo_zhu": {"spritesheet":"maniac_rose"},
-  "spyder_dragonscave_angrybrute": {"spritesheet":"knight"},
-  "spyder_dragonscave_benden": {"spritesheet":"dragonrider_black","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_benden1","post_battle_lose":"spyder_dragonscave_benden2"}},
-  "spyder_dragonscave_cailin": {"spritesheet":"dragonrider_blue","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_cailin1","post_battle_lose":"spyder_dragonscave_cailin2"}},
-  "spyder_dragonscave_concernedbrute": {"spritesheet":"knight"},
-  "spyder_dragonscave_daenny": {"spritesheet":"dragonrider","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_daenny1","post_battle_lose":"spyder_dragonscave_daenny2"}},
-  "spyder_dragonscave_griffin": {"spritesheet":"dragonrider_fiery","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_griffin1","post_battle_lose":"spyder_dragonscave_griffin2"}},
-  "spyder_dragonscave_lazybrute": {"spritesheet":"knight"},
-  "spyder_dragonscave_lessa": {"spritesheet":"dragonrider_black","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_lessa1","post_battle_lose":"spyder_dragonscave_lessa2"}},
-  "spyder_dragonscave_lucille": {"spritesheet":"knight","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_dragonscave_lucille1","post_battle_lose":"spyder_dragonscave_lucille2"}},
-  "spyder_dragonscave_mal": {"spritesheet":"spyderboss_fiery","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_dragonscave_mal1","post_battle_lose":"spyder_dragonscave_mal2"}},
-  "spyder_dragonscave_nurse": {"spritesheet":"nurse_green"},
-  "spyder_dragonscave_ray": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_dragonscave_ray1","post_battle_lose":"spyder_dragonscave_ray2"}},
-  "spyder_dragonscave_tomas": {"spritesheet":"dragonrider_green","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_dragonscave_tomas1","post_battle_lose":"spyder_dragonscave_tomas2"}},
-  "spyder_drokoro": {"spritesheet":"drokoro","staticProp":true},
-  "spyder_dryadsgrove_aquemini": {"spritesheet":"woodnymph","combatSheet":"waternymph","speech":{"pre_battle":"spyder_dryadsgrove_aquemini1","post_battle_lose":"spyder_dryadsgrove_aquemini2"}},
-  "spyder_dryadsgrove_boy": {"spritesheet":"childactor_black","combatSheet":"yellowbelt"},
-  "spyder_dryadsgrove_dad": {"spritesheet":"beachcomber_gray","combatSheet":"yellowbelt"},
-  "spyder_dryadsgrove_ferris": {"spritesheet":"woodnymph","combatSheet":"metalnymph","speech":{"pre_battle":"spyder_dryadsgrove_ferris1","post_battle_lose":"spyder_dryadsgrove_ferris2"}},
-  "spyder_dryadsgrove_ignatia": {"spritesheet":"firenymph","combatSheet":"firenymph","speech":{"pre_battle":"spyder_dryadsgrove_ignatia1","post_battle_lose":"spyder_dryadsgrove_ignatia2"}},
-  "spyder_dryadsgrove_petra": {"spritesheet":"woodnymph","combatSheet":"earthnymph","speech":{"pre_battle":"spyder_dryadsgrove_petra1","post_battle_lose":"spyder_dryadsgrove_petra2"}},
-  "spyder_dryadsgrove_sylvia": {"spritesheet":"woodnymph","combatSheet":"woodnymph","speech":{"pre_battle":"spyder_dryadsgrove_sylvia1","post_battle_lose":"spyder_dryadsgrove_sylvia2"}},
-  "spyder_flower_cady": {"spritesheet":"snugglepot","combatSheet":"yellowbelt"},
-  "spyder_flower_conileaf": {"spritesheet":"conileaf","combatSheet":"shopassistant"},
-  "spyder_flower_fez": {"spritesheet":"beachcomber_copper","combatSheet":"yellowbelt"},
-  "spyder_flower_fisher": {"spritesheet":"fisher_fiery","combatSheet":"fisher_red"},
-  "spyder_flower_lissa": {"spritesheet":"florist","combatSheet":"florist"},
-  "spyder_flower_mieke": {"spritesheet":"catgirl_blue","combatSheet":"catgirl"},
-  "spyder_flower_monk": {"spritesheet":"monk_blue","combatSheet":"monk"},
-  "spyder_flower_rockitten": {"spritesheet":"rockitten","combatSheet":"shopassistant"},
-  "spyder_flower_sandy": {"spritesheet":"childactor","combatSheet":"yellowbelt"},
-  "spyder_flower_teach": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_flowerhouse1_jonette": {"spritesheet":"granny"},
-  "spyder_flowerhouse1_willie": {"spritesheet":"firefighter","combatSheet":"firefighter"},
-  "spyder_flowerhouse2_bruce": {"spritesheet":"scientist_black","combatSheet":"scientist"},
-  "spyder_flowerhouse2_pip": {"spritesheet":"soldier","combatSheet":"soldier"},
-  "spyder_flowerpetshop_denzel": {"spritesheet":"shopkeeper_blonde"},
-  "spyder_flowerpetshop_titus": {"spritesheet":"shopassistant_grey","combatSheet":"shopassistant"},
-  "spyder_grannypiper": {"spritesheet":"granny_yellow"},
-  "spyder_greenwash_aissa": {"spritesheet":"nurse_red","speech":{"pre_battle":"spyder_greenwash_aissa1","post_battle_lose":"spyder_greenwash_aissa2"}},
-  "spyder_greenwash_alex": {"spritesheet":"florist_rose","combatSheet":"florist","speech":{"pre_battle":"spyder_greenwash_alex1","post_battle_lose":"spyder_greenwash_alex2"}},
-  "spyder_greenwash_broer": {"spritesheet":"nurse_lapi","speech":{"pre_battle":"spyder_greenwash_broer1","post_battle_lose":"spyder_greenwash_broer2"}},
-  "spyder_greenwash_chip": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_chip1","post_battle_lose":"spyder_greenwash_chip2"}},
-  "spyder_greenwash_clarence": {"spritesheet":"scientist_brown","combatSheet":"aviator","speech":{"pre_battle":"spyder_greenwash_clarence1","post_battle_lose":"spyder_greenwash_clarence2"}},
-  "spyder_greenwash_dempsey": {"spritesheet":"rogue_copper","combatSheet":"rogue","speech":{"pre_battle":"spyder_greenwash_dempsey1","post_battle_lose":"spyder_greenwash_dempsey1"}},
-  "spyder_greenwash_dippel": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_dippel1","post_battle_lose":"spyder_greenwash_dippel2"}},
-  "spyder_greenwash_gluck": {"spritesheet":"florist_fiery","combatSheet":"florist","speech":{"pre_battle":"spyder_greenwash_gluck1","post_battle_lose":"spyder_greenwash_gluck2"}},
-  "spyder_greenwash_gregor": {"spritesheet":"scientist_brown","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_gregor1","post_battle_lose":"spyder_greenwash_gregor2"}},
-  "spyder_greenwash_guard": {"spritesheet":"soldier","combatSheet":"soldier"},
-  "spyder_greenwash_heidenstam": {"spritesheet":"postboy_red","combatSheet":"cooldude","speech":{"pre_battle":"spyder_greenwash_heidenstam1","post_battle_lose":"spyder_greenwash_heidenstam2"}},
-  "spyder_greenwash_hunt": {"spritesheet":"scientist_black","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_hunt1","post_battle_lose":"spyder_greenwash_hunt2"}},
-  "spyder_greenwash_lewie": {"spritesheet":"firefighter","combatSheet":"firefighter","speech":{"pre_battle":"spyder_greenwash_lewie1","post_battle_lose":"spyder_greenwash_lewie2"}},
-  "spyder_greenwash_lewis": {"spritesheet":"firefighter","combatSheet":"firefighter","speech":{"pre_battle":"spyder_greenwash_lewis1","post_battle_lose":"spyder_greenwash_lewis2"}},
-  "spyder_greenwash_looten": {"spritesheet":"goth","combatSheet":"goth","speech":{"pre_battle":"spyder_greenwash_looten1","post_battle_lose":"spyder_greenwash_looten2"}},
-  "spyder_greenwash_louis": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_louis1","post_battle_lose":"spyder_greenwash_louis2"}},
-  "spyder_greenwash_moreau": {"spritesheet":"scientist_black","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_moreau1","post_battle_lose":"spyder_greenwash_moreau2"}},
-  "spyder_greenwash_morehouse": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_greenwash_morehouse1","post_battle_lose":"spyder_greenwash_morehouse2"}},
-  "spyder_greenwash_norton": {"spritesheet":"firefighter","combatSheet":"firefighter"},
-  "spyder_greenwash_selby": {"spritesheet":"scientist_fiery","combatSheet":"scientist"},
-  "spyder_hospital1_audie": {"spritesheet":"nurse_blue"},
-  "spyder_hospital1_aurora": {"spritesheet":"spyderboss_blonde","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_hospital1_aurora1","post_battle_lose":"spyder_hospital1_aurora2"}},
-  "spyder_hospital1_eleni": {"spritesheet":"spyderboss_lapi","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_hospital1_eleni1","post_battle_lose":"spyder_hospital1_eleni2"}},
-  "spyder_hospital1_felu": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_hospital1_felu1","post_battle_lose":"spyder_hospital1_felu2"}},
-  "spyder_hospital1_fring": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_hospital1_fring1","post_battle_lose":"spyder_hospital1_fring2"}},
-  "spyder_hospital1_lesley": {"spritesheet":"scientist_black","combatSheet":"scientist"},
-  "spyder_hospital1_liane": {"spritesheet":"spyderboss_green","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_hospital1_liane1","post_battle_lose":"spyder_hospital1_liane2"}},
-  "spyder_hospital1_luzia": {"spritesheet":"spyderboss_fiery","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_hospital1_luzia1","post_battle_lose":"spyder_hospital1_luzia2"}},
-  "spyder_hospital1_marylyn": {"spritesheet":"nurse_green"},
-  "spyder_hospital1_melanie": {"spritesheet":"nurse_blonde"},
-  "spyder_hospital1_pem": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie"},
-  "spyder_hospital1_rakez": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_hospital1_rakez1","post_battle_lose":"spyder_hospital1_rakez2"}},
-  "spyder_hospital1_rea": {"spritesheet":"spyderboss","combatSheet":"spyder_boss"},
-  "spyder_hospital1_rhizome": {"spritesheet":"professor_brown","speech":{"pre_battle":"spyder_hospital1_rhizome1","post_battle_lose":"spyder_hospital1_rhizome2"}},
-  "spyder_hospital1_smith": {"spritesheet":"scientist_brown","combatSheet":"scientist"},
-  "spyder_hospital1_trafford": {"spritesheet":"scientist_fiery","combatSheet":"scientist"},
-  "spyder_hospital1_walt": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_hospital1_walt1","post_battle_lose":"spyder_hospital1_walt2"}},
-  "spyder_hospital1_zekar": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_hospital1_zekar1","post_battle_lose":"spyder_hospital1_zekar2"}},
-  "spyder_leather_eula": {"spritesheet":"barmaid","combatSheet":"barmaid"},
-  "spyder_leather_filbur": {"spritesheet":"maniac_violet"},
-  "spyder_leathergym_brad": {"spritesheet":"magician_fiery","combatSheet":"magician"},
-  "spyder_leathergym_bradfort": {"spritesheet":"postboy_green"},
-  "spyder_leathergym_chad": {"spritesheet":"magician_grey","combatSheet":"magician"},
-  "spyder_leathergym_chadfort": {"spritesheet":"soldier","combatSheet":"soldier"},
-  "spyder_leathergym_chadine": {"spritesheet":"barmaid_blonde","combatSheet":"barmaid"},
-  "spyder_leathergym_gigachad": {"spritesheet":"magician_brown","combatSheet":"magician"},
-  "spyder_leathergym_virgin": {"spritesheet":"goth"},
-  "spyder_leatherhouse1_gail": {"spritesheet":"florist_fiery","combatSheet":"florist"},
-  "spyder_leatherhouse1_roger": {"spritesheet":"tennisplayer"},
-  "spyder_leatherhouse2_elias": {"spritesheet":"snugglepot","combatSheet":"snugglepot"},
-  "spyder_leatherhouse2_gabe": {"spritesheet":"scientist_brown","combatSheet":"scientist"},
-  "spyder_leatherhouse2_memphis": {"spritesheet":"miner_blue","combatSheet":"miner"},
-  "spyder_leathermuseum_davie": {"spritesheet":"miner_green","combatSheet":"miner"},
-  "spyder_leathermuseum_giles": {"spritesheet":"maniac_rose"},
-  "spyder_leathermuseum_historian": {"spritesheet":"professor_brown"},
-  "spyder_leathermuseum_kasey": {"spritesheet":"postboy_red"},
-  "spyder_leathermuseum_security": {"spritesheet":"soldier","combatSheet":"soldier"},
-  "spyder_leathermuseum_visitor": {"spritesheet":"florist_blue","combatSheet":"florist"},
-  "spyder_leathershaft1_beryll": {"spritesheet":"scientist_fiery","combatSheet":"scientist"},
-  "spyder_leathershaft1_cole": {"spritesheet":"miner_red","combatSheet":"miner"},
-  "spyder_leathershaft1_roxby": {"spritesheet":"miner","combatSheet":"miner"},
-  "spyder_leathershaft1_rutherford": {"spritesheet":"scientist_fiery","combatSheet":"scientist"},
-  "spyder_leathershaft1_surat": {"spritesheet":"miner_yellow","combatSheet":"miner"},
-  "spyder_leathershaft2_colin": {"spritesheet":"maniac"},
-  "spyder_log": {"spritesheet":"log","staticProp":true},
-  "spyder_mansion_berry": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_drinkingbuddya": {"spritesheet":"rogue_green","combatSheet":"rogue"},
-  "spyder_mansion_drinkingbuddyb": {"spritesheet":"warrior"},
-  "spyder_mansion_gillette": {"spritesheet":"magician_brown","combatSheet":"magician","speech":{"pre_battle":"spyder_mansion_gillette1","post_battle_lose":"spyder_mansion_gillette2"}},
-  "spyder_mansion_grandtux": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_lainey": {"spritesheet":"barmaid","combatSheet":"barmaid"},
-  "spyder_mansion_lucy": {"spritesheet":"barmaid_red","combatSheet":"barmaid","speech":{"pre_battle":"spyder_mansion_lucy1","post_battle_lose":"spyder_mansion_lucy2"}},
-  "spyder_mansion_lyle": {"spritesheet":"rogue_copper","combatSheet":"winger","speech":{"pre_battle":"spyder_mansion_pirate1","post_battle_lose":"spyder_mansion_pirate2"}},
-  "spyder_mansion_nurse": {"spritesheet":"nurse_lapi"},
-  "spyder_mansion_potion": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_reed": {"spritesheet":"magician_fiery","combatSheet":"magician"},
-  "spyder_mansion_rolo": {"spritesheet":"riverboatcaptain"},
-  "spyder_mansion_tamara": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_mansion_tea": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_tmiceshield": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_tmubuntu": {"spritesheet":"box","staticProp":true},
-  "spyder_mansion_wayne": {"spritesheet":"magician_black","combatSheet":"magician"},
-  "spyder_nimrod_antimony": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_nimrod_antimony1","post_battle_lose":"spyder_nimrod_antimony2"}},
-  "spyder_nimrod_archer": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_nimrod_archer1","post_battle_lose":"spyder_nimrod_archer2"}},
-  "spyder_nimrod_argon": {"spritesheet":"scientist_black","combatSheet":"scientist_black","speech":{"pre_battle":"spyder_nimrod_argon1","post_battle_lose":"spyder_nimrod_argon2"}},
-  "spyder_nimrod_bowie": {"spritesheet":"knight","combatSheet":"enforcer_boss","speech":{"pre_battle":"spyder_nimrod_bowie1","post_battle_lose":"spyder_nimrod_bowie2"}},
-  "spyder_nimrod_chromerobo": {"spritesheet":"robot","combatSheet":"chrome_robo","speech":{"pre_battle":"spyder_nimrod_chromerobo1","post_battle_lose":"spyder_nimrod_chromerobo2"}},
-  "spyder_nimrod_dirk": {"spritesheet":"knight"},
-  "spyder_nimrod_elara": {"spritesheet":"florist_rose","combatSheet":"florist"},
-  "spyder_nimrod_honour": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_nimrod_honour1","post_battle_lose":"spyder_nimrod_honour2"}},
-  "spyder_nimrod_jake": {"spritesheet":"soldier","combatSheet":"soldier"},
-  "spyder_nimrod_jervis": {"spritesheet":"scientist_brown","combatSheet":"scientist"},
-  "spyder_nimrod_justice": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_nimrod_justice1","post_battle_lose":"spyder_nimrod_justice2"}},
-  "spyder_nimrod_mace": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_nimrod_mace1","post_battle_lose":"spyder_nimrod_mace2"}},
-  "spyder_nimrod_maverick": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_nimrod_maverick1","post_battle_lose":"spyder_nimrod_maverick2"}},
-  "spyder_nimrod_rebel": {"spritesheet":"soldier","combatSheet":"aviator","speech":{"pre_battle":"spyder_nimrod_rebel1","post_battle_lose":"spyder_nimrod_rebel2"}},
-  "spyder_nimrod_thatcher": {"spritesheet":"knight","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_nimrod_thatcher1","post_battle_lose":"spyder_nimrod_thatcher2"}},
-  "spyder_nimrod_tru": {"spritesheet":"knight","combatSheet":"knightlord","speech":{"pre_battle":"spyder_nimrod_tru1","post_battle_lose":"spyder_nimrod_tru2"}},
-  "spyder_nimrod_xeon": {"spritesheet":"robot","combatSheet":"xeon","speech":{"pre_battle":"spyder_nimrod_xeon1","post_battle_lose":"spyder_nimrod_xeon2"}},
-  "spyder_nimrod_zircon": {"spritesheet":"scientist_brown","combatSheet":"scientist_brown","speech":{"pre_battle":"spyder_nimrod_zircon1","post_battle_lose":"spyder_nimrod_zircon2"}},
-  "spyder_omnichannel_beaverbrook": {"spritesheet":"ceo","combatSheet":"ceo"},
-  "spyder_omnichannel_bettger": {"spritesheet":"rogue_copper","combatSheet":"rogue","speech":{"pre_battle":"spyder_omnichannel_bettger1","post_battle_lose":"spyder_omnichannel_bettger2"}},
-  "spyder_omnichannel_byrne": {"spritesheet":"professor_green","speech":{"pre_battle":"spyder_omnichannel_byrne1","post_battle_lose":"spyder_omnichannel_byrne2"}},
-  "spyder_omnichannel_carnegie": {"spritesheet":"cooldude","combatSheet":"cooldude","speech":{"pre_battle":"spyder_omnichannel_carnegie1","post_battle_lose":"spyder_omnichannel_carnegie2"}},
-  "spyder_omnichannel_crane": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_omnichannel_crane1","post_battle_lose":"spyder_omnichannel_crane2"}},
-  "spyder_omnichannel_danita": {"spritesheet":"nurse"},
-  "spyder_omnichannel_dempsey": {"spritesheet":"spyderboss","combatSheet":"spyder_boss","speech":{"pre_battle":"spyder_omnichannel_dempsey1","post_battle_lose":"spyder_omnichannel_dempsey2"}},
-  "spyder_omnichannel_enforcer": {"spritesheet":"knight"},
-  "spyder_omnichannel_ethan": {"spritesheet":"maniac_yellow"},
-  "spyder_omnichannel_gore": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie"},
-  "spyder_omnichannel_schwartz": {"spritesheet":"rogue","combatSheet":"rogue","speech":{"pre_battle":"spyder_omnichannel_schwartz1","post_battle_lose":"spyder_omnichannel_schwartz2"}},
-  "spyder_omnichannel_strauss": {"spritesheet":"warrior","combatSheet":"warrior","speech":{"pre_battle":"spyder_omnichannel_strauss1","post_battle_lose":"spyder_omnichannel_strauss2"}},
-  "spyder_omnichannel_talbot": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie"},
-  "spyder_omnichannel_thedukeofdeadair": {"spritesheet":"rogue_red","combatSheet":"rogue"},
-  "spyder_omnichannel_tohei": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_omnichannel_tohei1","post_battle_lose":"spyder_omnichannel_tohei2"}},
-  "spyder_omnichannel_william": {"spritesheet":"beachcomber_black","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_omnichannel_william1","post_battle_lose":"spyder_omnichannel_william2"}},
-  "spyder_omnichannel_worm": {"spritesheet":"37707_female","combatSheet":"ceo"},
-  "spyder_outsidewalled_midas": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_outsidewalled_rogue": {"spritesheet":"rogue_green","combatSheet":"rogue"},
-  "spyder_papermanor_princeton": {"spritesheet":"maniac_yellow"},
-  "spyder_papermart_harith": {"spritesheet":"beachcomber_copper"},
-  "spyder_papermart_miles": {"spritesheet":"tennisplayer_green","combatSheet":"tennisplayer"},
-  "spyder_papermart_shirley": {"spritesheet":"picnicker","combatSheet":"picnicker"},
-  "spyder_papertown_mom": {"spritesheet":"homemaker"},
-  "spyder_papertown_silver": {"spritesheet":"florist","combatSheet":"florist"},
-  "spyder_rockittenfrolicking": {"spritesheet":"rockitten"},
-  "spyder_route1_bjorn": {"spritesheet":"beachcomber"},
-  "spyder_route2_graf": {"spritesheet":"tennisplayer_green","combatSheet":"tennisplayer","speech":{"pre_battle":"spyder_route2_graf1","post_battle_lose":"spyder_route2_graf2"}},
-  "spyder_route2_marion": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_route2_marion1","post_battle_lose":"spyder_route2_marion2"}},
-  "spyder_route2_roddick": {"spritesheet":"tennisplayer_fiery","combatSheet":"tennisplayer","speech":{"pre_battle":"spyder_route2_roddick1","post_battle_lose":"spyder_route2_roddick2"}},
-  "spyder_route3_connor": {"spritesheet":"tennisplayer","combatSheet":"tennisplayer","speech":{"pre_battle":"spyder_route3_connor1","post_battle_lose":"spyder_route3_connor2"}},
-  "spyder_route3_curie": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_route3_curie1","post_battle_lose":"spyder_route3_curie2"}},
-  "spyder_route3_miner1": {"spritesheet":"miner_blue","combatSheet":"miner"},
-  "spyder_route3_miner2": {"spritesheet":"miner_red","combatSheet":"miner"},
-  "spyder_route3_miner3": {"spritesheet":"miner_yellow","combatSheet":"miner"},
-  "spyder_route3_novak": {"spritesheet":"tennisplayer","combatSheet":"tennisplayer","speech":{"pre_battle":"spyder_route3_novak1","post_battle_lose":"spyder_route3_novak2"}},
-  "spyder_route3_qqq": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_route3_qqq1","post_battle_lose":"spyder_route3_qqq2"}},
-  "spyder_route3_roxby": {"spritesheet":"miner_green","combatSheet":"miner","speech":{"pre_battle":"spyder_route3_roxby1","post_battle_lose":"spyder_route3_roxby2"}},
-  "spyder_route3_ryland": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie"},
-  "spyder_route3_surat": {"spritesheet":"miner_red","combatSheet":"miner","speech":{"pre_battle":"spyder_route3_surat1","post_battle_lose":"spyder_route3_surat2"}},
-  "spyder_route3_twig": {"spritesheet":"miner_yellow","combatSheet":"miner","speech":{"pre_battle":"spyder_route3_twig1","post_battle_lose":"spyder_route3_twig2"}},
-  "spyder_route3_wanda": {"spritesheet":"fisher","combatSheet":"fisher","speech":{"pre_battle":"spyder_route3_wanda1","post_battle_lose":"spyder_route3_wanda2"}},
-  "spyder_route3_weaver": {"spritesheet":"knight","combatSheet":"knight","speech":{"pre_battle":"spyder_route3_weaver1","post_battle_lose":"spyder_route3_weaver2"}},
-  "spyder_route3_zoolander": {"spritesheet":"overseer","combatSheet":"overseer","speech":{"pre_battle":"spyder_route3_zoolander1","post_battle_lose":"spyder_route3_zoolander2"}},
-  "spyder_route4_beck": {"spritesheet":"tennisplayer","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_route4_beck1","post_battle_lose":"spyder_route4_beck2"}},
-  "spyder_route4_boost": {"spritesheet":"box","staticProp":true},
-  "spyder_route4_marshall": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_route4_marshall1","post_battle_lose":"spyder_route4_marshall2"}},
-  "spyder_route4_nurse": {"spritesheet":"nurse_green"},
-  "spyder_route4_rincewind": {"spritesheet":"beachcomber_blue","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_route4_rincewind1","post_battle_lose":"spyder_route4_rincewind2"}},
-  "spyder_route4_roger": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_route4_roger1","post_battle_lose":"spyder_route4_roger2"}},
-  "spyder_route4_rosamund": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_route4_rosamund1","post_battle_lose":"spyder_route4_rosamund2"}},
-  "spyder_route4_super": {"spritesheet":"box","staticProp":true},
-  "spyder_route4_wulf": {"spritesheet":"maniac","combatSheet":"alchemist","speech":{"pre_battle":"spyder_route4_wulf1","post_battle_lose":"spyder_route4_wulf2"}},
-  "spyder_route5_cleo": {"spritesheet":"catgirl_blonde","combatSheet":"catgirl","speech":{"pre_battle":"spyder_route5_cleo1","post_battle_lose":"spyder_route5_cleo2"}},
-  "spyder_route5_edith": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_route5_edith1","post_battle_lose":"spyder_route5_edith2"}},
-  "spyder_route5_goliath": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_route5_goliath1","post_battle_lose":"spyder_route5_goliath2"}},
-  "spyder_route5_hunter": {"spritesheet":"soldier","combatSheet":"soldier","speech":{"pre_battle":"spyder_route5_hunter1","post_battle_lose":"spyder_route5_hunter2"}},
-  "spyder_route5_lexia": {"spritesheet":"granny_lapi"},
-  "spyder_route5_nurse": {"spritesheet":"nurse_blue"},
-  "spyder_route5_sara": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_route5_sara1","post_battle_lose":"spyder_route5_sara2"}},
-  "spyder_route5_tryphaena": {"spritesheet":"florist_blue","combatSheet":"florist","speech":{"pre_battle":"spyder_route5_tryphaena1","post_battle_lose":"spyder_route5_tryphaena2"}},
-  "spyder_route6_blair": {"spritesheet":"miner_yellow","combatSheet":"miner","speech":{"pre_battle":"spyder_route6_blair1","post_battle_lose":"spyder_route6_blair2"}},
-  "spyder_route6_frances": {"spritesheet":"florist_brown","combatSheet":"florist","speech":{"pre_battle":"spyder_route6_frances1","post_battle_lose":"spyder_route6_frances2"}},
-  "spyder_route6_gunner": {"spritesheet":"knight","speech":{"pre_battle":"spyder_route6_gunner1","post_battle_lose":"spyder_route6_gunner2"}},
-  "spyder_route6_maxwell": {"spritesheet":"professor_blue","speech":{"pre_battle":"spyder_route6_maxwell1","post_battle_lose":"spyder_route6_maxwell2"}},
-  "spyder_route6_mungo": {"spritesheet":"scientist_brown","combatSheet":"scientist","speech":{"pre_battle":"spyder_route6_mungo1","post_battle_lose":"spyder_route6_mungo2"}},
-  "spyder_route6_orion": {"spritesheet":"professor","speech":{"pre_battle":"spyder_route6_orion1","post_battle_lose":"spyder_route6_orion2"}},
-  "spyder_route6_ping": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_route6_ping1","post_battle_lose":"spyder_route6_ping2"}},
-  "spyder_route6_richard": {"spritesheet":"magician_grey","combatSheet":"magician","speech":{"pre_battle":"spyder_route6_richard1","post_battle_lose":"spyder_route6_richard2"}},
-  "spyder_route6_rigel": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_route6_rigel1","post_battle_lose":"spyder_route6_rigel2"}},
-  "spyder_routea_connie": {"spritesheet":"homemaker_blonde","combatSheet":"beachgoer","speech":{"pre_battle":"spyder_routea_connie1","post_battle_lose":"spyder_routea_connie2"}},
-  "spyder_routea_cureall": {"spritesheet":"box","staticProp":true},
-  "spyder_routea_dagger": {"spritesheet":"boss_orange","combatSheet":"rocker","speech":{"pre_battle":"spyder_routea_dagger1","post_battle_lose":"spyder_routea_dagger2"}},
-  "spyder_routea_doris": {"spritesheet":"florist_blue","combatSheet":"florist","speech":{"pre_battle":"spyder_routea_doris1","post_battle_lose":"spyder_routea_doris2"}},
-  "spyder_routea_jarod": {"spritesheet":"firefighter","combatSheet":"firefighter"},
-  "spyder_routea_joe": {"spritesheet":"beachcomber_fiery","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_routea_joe1","post_battle_lose":"spyder_routea_joe2"}},
-  "spyder_routea_john": {"spritesheet":"maniac_green"},
-  "spyder_routea_koan": {"spritesheet":"boss_red","combatSheet":"rocker","speech":{"pre_battle":"spyder_routea_koan1","post_battle_lose":"spyder_routea_koan2"}},
-  "spyder_routea_lexi": {"spritesheet":"catgirl_violet","combatSheet":"catgirl","speech":{"pre_battle":"spyder_routea_lexi1","post_battle_lose":"spyder_routea_lexi2"}},
-  "spyder_routea_lotu": {"spritesheet":"monk_red","combatSheet":"monk","speech":{"pre_battle":"spyder_routea_lotu1","post_battle_lose":"spyder_routea_lotu2"}},
-  "spyder_routea_nurse": {"spritesheet":"nurse_blonde"},
-  "spyder_routea_rosy": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_routea_rosy1","post_battle_lose":"spyder_routea_rosy2"}},
-  "spyder_routea_super": {"spritesheet":"box","staticProp":true},
-  "spyder_routea_tea": {"spritesheet":"box","staticProp":true},
-  "spyder_routea_vince": {"spritesheet":"goth","combatSheet":"goth","speech":{"pre_battle":"spyder_routea_vince1","post_battle_lose":"spyder_routea_vince2"}},
-  "spyder_routeb_calypso": {"spritesheet":"knight_yellow","combatSheet":"enforcer_boss","speech":{"pre_battle":"spyder_routeb_calypso1","post_battle_lose":"spyder_routeb_calypso2"}},
-  "spyder_routeb_cytherea": {"spritesheet":"knight","speech":{"pre_battle":"spyder_routeb_cytherea1","post_battle_lose":"spyder_routeb_cytherea2"}},
-  "spyder_routeb_electra": {"spritesheet":"knight_green","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_routeb_electra1","post_battle_lose":"spyder_routeb_electra2"}},
-  "spyder_routeb_nephthys": {"spritesheet":"knight_red","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_routeb_nephthys1","post_battle_lose":"spyder_routeb_nephthys2"}},
-  "spyder_routeb_sedna": {"spritesheet":"knight_red","speech":{"pre_battle":"spyder_routeb_sedna1","post_battle_lose":"spyder_routeb_sedna2"}},
-  "spyder_routee_aiolos": {"spritesheet":"knight_green","speech":{"pre_battle":"spyder_routee_aiolos1","post_battle_lose":"spyder_routee_aiolos2"}},
-  "spyder_routee_calliope": {"spritesheet":"knight_red","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_routee_calliope1","post_battle_lose":"spyder_routee_calliope2"}},
-  "spyder_scoop_alyssa": {"spritesheet":"nurse_blonde","speech":{"pre_battle":"spyder_scoop_alyssa1","post_battle_lose":"spyder_scoop_alyssa2"}},
-  "spyder_scoop_arachne": {"spritesheet":"spyderboss_blonde","combatSheet":"spyder_boss"},
-  "spyder_scoop_berys": {"spritesheet":"professor_black","speech":{"pre_battle":"spyder_scoop_berys1","post_battle_lose":"spyder_scoop_berys2"}},
-  "spyder_scoop_cochinia": {"spritesheet":"varmint"},
-  "spyder_scoop_cochinib": {"spritesheet":"varmint"},
-  "spyder_scoop_cochinic": {"spritesheet":"varmint"},
-  "spyder_scoop_donald": {"spritesheet":"cooldude_fiery","combatSheet":"cooldude","speech":{"pre_battle":"spyder_scoop_donald1","post_battle_lose":"spyder_scoop_donald2"}},
-  "spyder_scoop_landrace": {"spritesheet":"landrace","combatSheet":"sludgehog"},
-  "spyder_scoop_lanth": {"spritesheet":"professor","speech":{"pre_battle":"spyder_scoop_lanth1","post_battle_lose":"spyder_scoop_lanth2"}},
-  "spyder_scoop_lapinoua": {"spritesheet":"varmint"},
-  "spyder_scoop_lapinoub": {"spritesheet":"varmint"},
-  "spyder_scoop_lapinouc": {"spritesheet":"varmint"},
-  "spyder_scoop_nash": {"spritesheet":"scientist_fiery","combatSheet":"scientist"},
-  "spyder_scoop_orba": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_scoop_orba1","post_battle_lose":"spyder_scoop_orba2"}},
-  "spyder_scoop_paine": {"spritesheet":"nurse_green","speech":{"pre_battle":"spyder_scoop_paine1","post_battle_lose":"spyder_scoop_paine2"}},
-  "spyder_scoop_reese": {"spritesheet":"scientist_brown","combatSheet":"scientist"},
-  "spyder_scoop_rubid": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_scoop_rubid1","post_battle_lose":"spyder_scoop_rubid2"}},
-  "spyder_scoop_taggart": {"spritesheet":"nurse_red","speech":{"pre_battle":"spyder_scoop_taggart1","post_battle_lose":"spyder_scoop_taggart2"}},
-  "spyder_scoop_turner": {"spritesheet":"knight","speech":{"pre_battle":"spyder_scoop_turner1","post_battle_lose":"spyder_scoop_turner2"}},
-  "spyder_scoop_weaver": {"spritesheet":"spyderrookie","combatSheet":"spyder_rookie","speech":{"pre_battle":"spyder_scoop_weaver1","post_battle_lose":"spyder_scoop_weaver2"}},
-  "spyder_screen": {"spritesheet":"screen","staticProp":true},
-  "spyder_searoutec_alpha": {"spritesheet":"swimmer_red","combatSheet":"swimmer"},
-  "spyder_searoutec_beech": {"spritesheet":"swimmer_red","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_beech1","post_battle_lose":"spyder_searoutec_beech2"}},
-  "spyder_searoutec_beta": {"spritesheet":"swimmer_orange","combatSheet":"swimmer"},
-  "spyder_searoutec_carstair": {"spritesheet":"beachcomber_blue","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_searoutec_carstair1","post_battle_lose":"spyder_searoutec_carstair2"}},
-  "spyder_searoutec_gil": {"spritesheet":"swimmer_blue","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_gil1","post_battle_lose":"spyder_searoutec_gil2"}},
-  "spyder_searoutec_leek": {"spritesheet":"swimmer","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_leek1","post_battle_lose":"spyder_searoutec_leek2"}},
-  "spyder_searoutec_maurice": {"spritesheet":"fisher_fiery","combatSheet":"fisher","speech":{"pre_battle":"spyder_searoutec_maurice1","post_battle_lose":"spyder_searoutec_maurice2"}},
-  "spyder_searoutec_more": {"spritesheet":"swimmer_green","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_more1","post_battle_lose":"spyder_searoutec_more2"}},
-  "spyder_searoutec_nigel": {"spritesheet":"dragonrider_blue","combatSheet":"dragonrider","speech":{"pre_battle":"spyder_searoutec_nigel1","post_battle_lose":"spyder_searoutec_nigel2"}},
-  "spyder_searoutec_river": {"spritesheet":"swimmer_orange","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_river1","post_battle_lose":"spyder_searoutec_river2"}},
-  "spyder_searoutec_rutherford": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_searoutec_rutherford1","post_battle_lose":"spyder_searoutec_rutherford2"}},
-  "spyder_searoutec_sandy": {"spritesheet":"fisher","combatSheet":"fisher","speech":{"pre_battle":"spyder_searoutec_sandy1","post_battle_lose":"spyder_searoutec_sandy2"}},
-  "spyder_searoutec_stafford": {"spritesheet":"beachcomber_copper","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_searoutec_stafford1","post_battle_lose":"spyder_searoutec_stafford2"}},
-  "spyder_searoutec_wade": {"spritesheet":"swimmer_blue","combatSheet":"swimmer","speech":{"pre_battle":"spyder_searoutec_wade1","post_battle_lose":"spyder_searoutec_wade2"}},
-  "spyder_shady": {"spritesheet":"cooldude_blue","combatSheet":"cooldude"},
-  "spyder_shopassistant": {"spritesheet":"shopkeeper"},
-  "spyder_shopkeeper": {"spritesheet":"shopkeeper","combatSheet":"shopassistant"},
-  "spyder_sign": {"spritesheet":"sign","staticProp":true},
-  "spyder_sign_flower1": {"spritesheet":"sign","staticProp":true},
-  "spyder_sign_flower2": {"spritesheet":"sign","staticProp":true},
-  "spyder_statue_blue": {"spritesheet":"statue_blue","staticProp":true},
-  "spyder_statue_green": {"spritesheet":"statue_green","staticProp":true},
-  "spyder_statue_grey": {"spritesheet":"statue_grey","staticProp":true},
-  "spyder_statue_orange": {"spritesheet":"statue_orange","staticProp":true},
-  "spyder_statue_red": {"spritesheet":"statue_red","staticProp":true},
-  "spyder_timbercafe_grady": {"spritesheet":"magician","combatSheet":"magician"},
-  "spyder_timberhouse_zed": {"spritesheet":"firefighter","combatSheet":"firefighter"},
-  "spyder_top_jackson": {"spritesheet":"rogue_copper","combatSheet":"rogue","speech":{"pre_battle":"spyder_top_jackson1","post_battle_lose":"spyder_top_jackson2"}},
-  "spyder_top_lenny": {"spritesheet":"magician","combatSheet":"magician"},
-  "spyder_top_maura": {"spritesheet":"barmaid_blonde","combatSheet":"barmaid"},
-  "spyder_top_mickey": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_top_mickey1","post_battle_lose":"spyder_top_mickey2"}},
-  "spyder_top_penelope": {"spritesheet":"barmaid_red","combatSheet":"barmaid"},
-  "spyder_top_ricardo": {"spritesheet":"rogue_red","combatSheet":"rogue","speech":{"pre_battle":"spyder_top_ricardo1","post_battle_lose":"spyder_top_ricardo2"}},
-  "spyder_top_russell": {"spritesheet":"magician_fiery","combatSheet":"mage","speech":{"pre_battle":"spyder_top_russell1","post_battle_lose":"spyder_top_russell2"}},
-  "spyder_tunnelb_beryll": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_tunnelb_beryll1","post_battle_lose":"spyder_tunnelb_beryll2"}},
-  "spyder_tunnelb_greta": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_tunnelb_greta1","post_battle_lose":"spyder_tunnelb_greta2"}},
-  "spyder_tunnelb_iris": {"spritesheet":"florist_brown","combatSheet":"florist","speech":{"pre_battle":"spyder_tunnelb_iris1","post_battle_lose":"spyder_tunnelb_iris2"}},
-  "spyder_tunnelb_lute": {"spritesheet":"scientist_black","combatSheet":"scientist","speech":{"pre_battle":"spyder_tunnelb_lute1","post_battle_lose":"spyder_tunnelb_lute2"}},
-  "spyder_tunnelb_meitner": {"spritesheet":"scientist_fiery","combatSheet":"scientist","speech":{"pre_battle":"spyder_tunnelb_meitner1","post_battle_lose":"spyder_tunnelb_meitner2"}},
-  "spyder_tunnelb_nurse": {"spritesheet":"nurse_red"},
-  "spyder_tunnelb_rhincus": {"spritesheet":"box","staticProp":true},
-  "spyder_tunnelb_shammer": {"spritesheet":"box","staticProp":true},
-  "spyder_tunnelb_tommy": {"spritesheet":"beachcomber_gray","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_tunnelb_tommy1","post_battle_lose":"spyder_tunnelb_tommy2"}},
-  "spyder_volcoli": {"spritesheet":"volcoli","staticProp":true},
-  "spyder_walled_alexander": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_alexander1","post_battle_lose":"spyder_walled_alexander2"}},
-  "spyder_walled_astor": {"spritesheet":"cooldude","combatSheet":"cooldude","speech":{"pre_battle":"spyder_walled_astor1","post_battle_lose":"spyder_walled_astor2"}},
-  "spyder_walled_augustus": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_augustus1","post_battle_lose":"spyder_walled_augustus2"}},
-  "spyder_walled_carnegie": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_carnegie1","post_battle_lose":"spyder_walled_carnegie2"}},
-  "spyder_walled_crassus": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_crassus1","post_battle_lose":"spyder_walled_crassus2"}},
-  "spyder_walled_ford": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_walled_ford1","post_battle_lose":"spyder_walled_ford2"}},
-  "spyder_walled_fugger": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_fugger1","post_battle_lose":"spyder_walled_fugger2"}},
-  "spyder_walled_girard": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_girard1","post_battle_lose":"spyder_walled_girard2"}},
-  "spyder_walled_midas": {"spritesheet":"picnicker","combatSheet":"picnicker","speech":{"pre_battle":"spyder_walled_midas1","post_battle_lose":"spyder_walled_midas2"}},
-  "spyder_walled_musa": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_musa1","post_battle_lose":"spyder_walled_musa2"}},
-  "spyder_walled_osman": {"spritesheet":"cooldude","combatSheet":"cooldude","speech":{"pre_battle":"spyder_walled_osman1","post_battle_lose":"spyder_walled_osman2"}},
-  "spyder_walled_rufus": {"spritesheet":"cooldude","combatSheet":"cooldude","speech":{"pre_battle":"spyder_walled_rufus1","post_battle_lose":"spyder_walled_rufus2"}},
-  "spyder_walled_vanderbilt": {"spritesheet":"ceo","combatSheet":"ceo","speech":{"pre_battle":"spyder_walled_vanderbilt1","post_battle_lose":"spyder_walled_vanderbilt2"}},
-  "spyder_wayfarer1_addy": {"spritesheet":"nurse_green"},
-  "spyder_wayfarer1_bismuth": {"spritesheet":"scientist_black","combatSheet":"scientist","speech":{"pre_battle":"spyder_wayfarer1_bismuth1","post_battle_lose":"spyder_wayfarer1_bismuth2"}},
-  "spyder_wayfarer1_bravo": {"spritesheet":"knight","combatSheet":"enforcer_agent","speech":{"pre_battle":"spyder_wayfarer1_bravo1","post_battle_lose":"spyder_wayfarer1_bravo2"}},
-  "spyder_wayfarer1_james": {"spritesheet":"scientist","combatSheet":"scientist","speech":{"pre_battle":"spyder_wayfarer1_james1","post_battle_lose":"spyder_wayfarer1_james2"}},
-  "spyder_wayfarer1_jessie": {"spritesheet":"nurse_red","speech":{"pre_battle":"spyder_wayfarer1_jessie1","post_battle_lose":"spyder_wayfarer1_jessie2"}},
-  "spyder_wayfarer1_morningstar": {"spritesheet":"nurse_lapi","speech":{"pre_battle":"spyder_wayfarer1_morningstar1","post_battle_lose":"spyder_wayfarer1_morningstar2"}},
-  "spyder_wayfarer1_morton": {"spritesheet":"beachcomber_fiery","combatSheet":"yellowbelt","speech":{"pre_battle":"spyder_wayfarer1_morton1","post_battle_lose":"spyder_wayfarer1_morton2"}},
-  "spyder_wayfarer1_nightshade": {"spritesheet":"nurse_blue","speech":{"pre_battle":"spyder_wayfarer1_nightshade1","post_battle_lose":"spyder_wayfarer1_nightshade2"}},
-  "spyder_wayfarer1_norm": {"spritesheet":"shopkeeper_brown"},
-  "spyder_wayfarer1_ratcher": {"spritesheet":"nurse","speech":{"pre_battle":"spyder_wayfarer1_ratcher1","post_battle_lose":"spyder_wayfarer1_ratcher2"}},
-  "spyder_wayfarer1_victor": {"spritesheet":"knight","speech":{"pre_battle":"spyder_wayfarer1_victor1","post_battle_lose":"spyder_wayfarer1_victor2"}},
-  "spyder_wayfarer1_wes": {"spritesheet":"maniac_violet"},
-  "spyder_wayfarer2_gae": {"spritesheet":"granny"},
-  "spyder_wayfarer2_kim": {"spritesheet":"maniac"}
+  "p_five": { "spritesheet": "p_five", "staticProp": true },
+  "p_four": { "spritesheet": "p_four", "staticProp": true },
+  "p_one": { "spritesheet": "p_one", "staticProp": true },
+  "p_three": { "spritesheet": "p_three", "staticProp": true },
+  "p_two": { "spritesheet": "p_two", "staticProp": true },
+  "spyder_basement_bobby": {
+    "spritesheet": "postboy",
+    "combatSheet": "rocker",
+    "speech": {
+      "pre_battle": "spyder_basement_bobby1",
+      "post_battle_lose": "spyder_basement_bobby2"
+    }
+  },
+  "spyder_basement_catholi": {
+    "spritesheet": "disciple",
+    "combatSheet": "healer",
+    "speech": {
+      "pre_battle": "spyder_basement_catholi1",
+      "post_battle_lose": "spyder_basement_catholi2"
+    }
+  },
+  "spyder_basement_coralli": {
+    "spritesheet": "barmaid_blonde",
+    "combatSheet": "dancer",
+    "speech": {
+      "pre_battle": "spyder_basement_coralli1",
+      "post_battle_lose": "spyder_basement_coralli2"
+    }
+  },
+  "spyder_basement_flick": { "spritesheet": "riverboatcaptain" },
+  "spyder_basement_garret": { "spritesheet": "rogue_green", "combatSheet": "rogue" },
+  "spyder_basement_josephine": { "spritesheet": "disciple", "combatSheet": "healer" },
+  "spyder_basement_josh": { "spritesheet": "boss_orange", "combatSheet": "baller" },
+  "spyder_basement_roger": {
+    "spritesheet": "tennisplayer_lapi",
+    "combatSheet": "tennisplayer",
+    "speech": {
+      "pre_battle": "spyder_basement_roger1",
+      "post_battle_lose": "spyder_basement_roger2"
+    }
+  },
+  "spyder_billie": { "spritesheet": "fashionista" },
+  "spyder_boulder": { "spritesheet": "boulder", "staticProp": true },
+  "spyder_box_goldpass": { "spritesheet": "box", "staticProp": true },
+  "spyder_candy_eliane": { "spritesheet": "florist_fiery", "combatSheet": "florist" },
+  "spyder_candy_henrik": { "spritesheet": "knight_red" },
+  "spyder_candycafe_nora": { "spritesheet": "barmaid_red", "combatSheet": "barmaid" },
+  "spyder_candyhouse1_sawyer": { "spritesheet": "maniac_yellow" },
+  "spyder_candyhouse1_tillie": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_candyhouse2_barney": { "spritesheet": "riverboatcaptain" },
+  "spyder_candyhouse2_indiana": { "spritesheet": "professor_green" },
+  "spyder_candyhouse3_joanie": { "spritesheet": "catgirl", "combatSheet": "catgirl" },
+  "spyder_candyinn_bob": { "spritesheet": "maniac_rose" },
+  "spyder_candyinn_cott": { "spritesheet": "shopkeeper" },
+  "spyder_candyinn_james": { "spritesheet": "beachcomber_fiery", "combatSheet": "yellowbelt" },
+  "spyder_candyinn_jess": { "spritesheet": "goth" },
+  "spyder_candyinn_lyle": { "spritesheet": "riverboatcaptain", "combatSheet": "pirate" },
+  "spyder_candyinn_monk": { "spritesheet": "monk_green", "combatSheet": "monk" },
+  "spyder_candyinn_prof": { "spritesheet": "professor_lapi" },
+  "spyder_candyport_monk": { "spritesheet": "monk_blue", "combatSheet": "monk" },
+  "spyder_captain": { "spritesheet": "riverboatcaptain" },
+  "spyder_cathedral_nurse": { "spritesheet": "nurse" },
+  "spyder_citypark_bobette": {
+    "spritesheet": "catgirl_green",
+    "combatSheet": "catgirl",
+    "speech": {
+      "pre_battle": "spyder_citypark_bobette1",
+      "post_battle_lose": "spyder_citypark_bobette2"
+    }
+  },
+  "spyder_citypark_cd1": { "spritesheet": "box", "staticProp": true },
+  "spyder_citypark_cd2": { "spritesheet": "box", "staticProp": true },
+  "spyder_citypark_edith": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": {
+      "pre_battle": "spyder_citypark_edith1",
+      "post_battle_lose": "spyder_citypark_edith2"
+    }
+  },
+  "spyder_citypark_florist": { "spritesheet": "florist_fiery", "combatSheet": "florist" },
+  "spyder_citypark_frances": {
+    "spritesheet": "florist_black",
+    "combatSheet": "florist",
+    "speech": {
+      "pre_battle": "spyder_citypark_frances1",
+      "post_battle_lose": "spyder_citypark_frances2"
+    }
+  },
+  "spyder_citypark_house_maniac": { "spritesheet": "maniac_green" },
+  "spyder_citypark_mack": { "spritesheet": "maniac_green" },
+  "spyder_citypark_magdalene": { "spritesheet": "granny" },
+  "spyder_citypark_nurse": { "spritesheet": "nurse_red" },
+  "spyder_citypark_potion1": { "spritesheet": "box", "staticProp": true },
+  "spyder_citypark_potion2": { "spritesheet": "box", "staticProp": true },
+  "spyder_citypark_prue": { "spritesheet": "florist_rose", "combatSheet": "florist" },
+  "spyder_citypark_restoration": { "spritesheet": "box", "staticProp": true },
+  "spyder_confusedperson": {
+    "spritesheet": "childactor_fiery",
+    "combatSheet": "tennisplayer_fiery",
+    "speech": { "post_battle_lose": "spyder_confused2" }
+  },
+  "spyder_conileaffrolicking": { "spritesheet": "conileaf" },
+  "spyder_cottonartshop_carter": { "spritesheet": "shopkeeper_brown" },
+  "spyder_cottonartshop_luvinia": { "spritesheet": "florist", "combatSheet": "florist" },
+  "spyder_cottonartshop_philis": { "spritesheet": "granny_green" },
+  "spyder_cottonartshop_phoenix": { "spritesheet": "goth" },
+  "spyder_cottoncafe_cayden": {
+    "spritesheet": "goth",
+    "combatSheet": "goth",
+    "speech": { "post_battle_lose": "spyder_lostfight" }
+  },
+  "spyder_cottoncafe_hillary": { "spritesheet": "florist_blue", "combatSheet": "florist" },
+  "spyder_cottoncafe_juliana": { "spritesheet": "homemaker_black" },
+  "spyder_cottoncafe_lotus": { "spritesheet": "granny_lapi" },
+  "spyder_cottoncafe_wilford": { "spritesheet": "shopassistant", "combatSheet": "shopassistant" },
+  "spyder_cottoncenter_ada": { "spritesheet": "nurse_green" },
+  "spyder_cottonhouse1_rodger": { "spritesheet": "firefighter", "combatSheet": "firefighter" },
+  "spyder_cottonhouse2_davis": { "spritesheet": "shopkeeper_blonde" },
+  "spyder_cottonhouse2_neva": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_cottonhouse2_sidney": { "spritesheet": "catgirl_fiery", "combatSheet": "catgirl" },
+  "spyder_cottontown_barmaid": { "spritesheet": "barmaid", "combatSheet": "barmaid" },
+  "spyder_cottontown_hacker": { "spritesheet": "magician", "combatSheet": "magician" },
+  "spyder_cottontown_monk": { "spritesheet": "monk", "combatSheet": "monk" },
+  "spyder_cottontunnel_box1": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_box2": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_box3": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_box4": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_box5": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_box6": { "spritesheet": "box", "staticProp": true },
+  "spyder_cottontunnel_carlos": {
+    "spritesheet": "dragonrider_black",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_cottontunnel_carlos1",
+      "post_battle_lose": "spyder_cottontunnel_carlos2"
+    }
+  },
+  "spyder_cottontunnel_professor": { "spritesheet": "professor_fiery" },
+  "spyder_cottontunnel_shopassistant": {
+    "spritesheet": "shopassistant_black",
+    "combatSheet": "shopassistant"
+  },
+  "spyder_dante": { "spritesheet": "shopassistant" },
+  "spyder_datacenter_bayliss": {
+    "spritesheet": "scientist_brown",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_datacenter_bayliss1",
+      "post_battle_lose": "spyder_datacenter_bayliss2"
+    }
+  },
+  "spyder_datacenter_chomsky": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_datacenter_chomsky1",
+      "post_battle_lose": "spyder_datacenter_chomsky2"
+    }
+  },
+  "spyder_datacenter_fermi": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_datacenter_fermi1",
+      "post_battle_lose": "spyder_datacenter_fermi2"
+    }
+  },
+  "spyder_datacenter_lagrange": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_datacenter_lagrange1",
+      "post_battle_lose": "spyder_datacenter_lagrange2"
+    }
+  },
+  "spyder_datacenter_onnes": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_datacenter_onnes1",
+      "post_battle_lose": "spyder_datacenter_onnes2"
+    }
+  },
+  "spyder_datacenter_s1": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s2": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s3": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s4": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s5": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s6": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_datacenter_s7": { "spritesheet": "screen_small", "staticProp": true },
+  "spyder_dojo_ares": {
+    "spritesheet": "monk_black",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_ares1", "post_battle_lose": "spyder_dojo_ares2" }
+  },
+  "spyder_dojo_fu": { "spritesheet": "granny_yellow" },
+  "spyder_dojo_fu_student1": { "spritesheet": "childactor_black" },
+  "spyder_dojo_fu_student2": { "spritesheet": "childactor_blonde" },
+  "spyder_dojo_hephastus": {
+    "spritesheet": "monk_blue",
+    "combatSheet": "monk",
+    "speech": {
+      "pre_battle": "spyder_dojo_hephastus1",
+      "post_battle_lose": "spyder_dojo_hephastus2"
+    }
+  },
+  "spyder_dojo_hermes": {
+    "spritesheet": "monk_orange",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_hermes1", "post_battle_lose": "spyder_dojo_hermes2" }
+  },
+  "spyder_dojo_iroh": {
+    "spritesheet": "monk_red",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_iroh1", "post_battle_lose": "spyder_dojo_iroh2" }
+  },
+  "spyder_dojo_kataro": {
+    "spritesheet": "monk_orange",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_kataro1", "post_battle_lose": "spyder_dojo_kataro2" }
+  },
+  "spyder_dojo_orion": {
+    "spritesheet": "monk_green",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_orion1", "post_battle_lose": "spyder_dojo_orion2" }
+  },
+  "spyder_dojo_saturn": {
+    "spritesheet": "monk_red",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_saturn1", "post_battle_lose": "spyder_dojo_saturn2" }
+  },
+  "spyder_dojo_sokka": {
+    "spritesheet": "monk_green",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_sokka1", "post_battle_lose": "spyder_dojo_sokka2" }
+  },
+  "spyder_dojo_thri": { "spritesheet": "maniac_yellow" },
+  "spyder_dojo_toph": {
+    "spritesheet": "monk_black",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_toph1", "post_battle_lose": "spyder_dojo_toph2" }
+  },
+  "spyder_dojo_tu": { "spritesheet": "ninja_red", "combatSheet": "ninja" },
+  "spyder_dojo_wan": { "spritesheet": "ninja_blue", "combatSheet": "ninja" },
+  "spyder_dojo_xiang": { "spritesheet": "granny_green" },
+  "spyder_dojo_yangchen": {
+    "spritesheet": "monk_blue",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_dojo_yangchen1", "post_battle_lose": "spyder_dojo_yangchen2" }
+  },
+  "spyder_dojo_yin": { "spritesheet": "maniac_violet" },
+  "spyder_dojo_zhao": { "spritesheet": "maniac_green" },
+  "spyder_dojo_zhu": { "spritesheet": "maniac_rose" },
+  "spyder_dragonscave_angrybrute": { "spritesheet": "knight" },
+  "spyder_dragonscave_benden": {
+    "spritesheet": "dragonrider_black",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_benden1",
+      "post_battle_lose": "spyder_dragonscave_benden2"
+    }
+  },
+  "spyder_dragonscave_cailin": {
+    "spritesheet": "dragonrider_blue",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_cailin1",
+      "post_battle_lose": "spyder_dragonscave_cailin2"
+    }
+  },
+  "spyder_dragonscave_concernedbrute": { "spritesheet": "knight" },
+  "spyder_dragonscave_daenny": {
+    "spritesheet": "dragonrider",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_daenny1",
+      "post_battle_lose": "spyder_dragonscave_daenny2"
+    }
+  },
+  "spyder_dragonscave_griffin": {
+    "spritesheet": "dragonrider_fiery",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_griffin1",
+      "post_battle_lose": "spyder_dragonscave_griffin2"
+    }
+  },
+  "spyder_dragonscave_lazybrute": { "spritesheet": "knight" },
+  "spyder_dragonscave_lessa": {
+    "spritesheet": "dragonrider_black",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_lessa1",
+      "post_battle_lose": "spyder_dragonscave_lessa2"
+    }
+  },
+  "spyder_dragonscave_lucille": {
+    "spritesheet": "knight",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_lucille1",
+      "post_battle_lose": "spyder_dragonscave_lucille2"
+    }
+  },
+  "spyder_dragonscave_mal": {
+    "spritesheet": "spyderboss_fiery",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_mal1",
+      "post_battle_lose": "spyder_dragonscave_mal2"
+    }
+  },
+  "spyder_dragonscave_nurse": { "spritesheet": "nurse_green" },
+  "spyder_dragonscave_ray": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_ray1",
+      "post_battle_lose": "spyder_dragonscave_ray2"
+    }
+  },
+  "spyder_dragonscave_tomas": {
+    "spritesheet": "dragonrider_green",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_dragonscave_tomas1",
+      "post_battle_lose": "spyder_dragonscave_tomas2"
+    }
+  },
+  "spyder_drokoro": { "spritesheet": "drokoro", "staticProp": true },
+  "spyder_dryadsgrove_aquemini": {
+    "spritesheet": "woodnymph",
+    "combatSheet": "waternymph",
+    "speech": {
+      "pre_battle": "spyder_dryadsgrove_aquemini1",
+      "post_battle_lose": "spyder_dryadsgrove_aquemini2"
+    }
+  },
+  "spyder_dryadsgrove_boy": { "spritesheet": "childactor_black", "combatSheet": "yellowbelt" },
+  "spyder_dryadsgrove_dad": { "spritesheet": "beachcomber_gray", "combatSheet": "yellowbelt" },
+  "spyder_dryadsgrove_ferris": {
+    "spritesheet": "woodnymph",
+    "combatSheet": "metalnymph",
+    "speech": {
+      "pre_battle": "spyder_dryadsgrove_ferris1",
+      "post_battle_lose": "spyder_dryadsgrove_ferris2"
+    }
+  },
+  "spyder_dryadsgrove_ignatia": {
+    "spritesheet": "firenymph",
+    "combatSheet": "firenymph",
+    "speech": {
+      "pre_battle": "spyder_dryadsgrove_ignatia1",
+      "post_battle_lose": "spyder_dryadsgrove_ignatia2"
+    }
+  },
+  "spyder_dryadsgrove_petra": {
+    "spritesheet": "woodnymph",
+    "combatSheet": "earthnymph",
+    "speech": {
+      "pre_battle": "spyder_dryadsgrove_petra1",
+      "post_battle_lose": "spyder_dryadsgrove_petra2"
+    }
+  },
+  "spyder_dryadsgrove_sylvia": {
+    "spritesheet": "woodnymph",
+    "combatSheet": "woodnymph",
+    "speech": {
+      "pre_battle": "spyder_dryadsgrove_sylvia1",
+      "post_battle_lose": "spyder_dryadsgrove_sylvia2"
+    }
+  },
+  "spyder_flower_cady": { "spritesheet": "snugglepot", "combatSheet": "yellowbelt" },
+  "spyder_flower_conileaf": { "spritesheet": "conileaf", "combatSheet": "shopassistant" },
+  "spyder_flower_fez": { "spritesheet": "beachcomber_copper", "combatSheet": "yellowbelt" },
+  "spyder_flower_fisher": { "spritesheet": "fisher_fiery", "combatSheet": "fisher_red" },
+  "spyder_flower_lissa": { "spritesheet": "florist", "combatSheet": "florist" },
+  "spyder_flower_mieke": { "spritesheet": "catgirl_blue", "combatSheet": "catgirl" },
+  "spyder_flower_monk": { "spritesheet": "monk_blue", "combatSheet": "monk" },
+  "spyder_flower_rockitten": { "spritesheet": "rockitten", "combatSheet": "shopassistant" },
+  "spyder_flower_sandy": { "spritesheet": "childactor", "combatSheet": "yellowbelt" },
+  "spyder_flower_teach": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_flowerhouse1_jonette": { "spritesheet": "granny" },
+  "spyder_flowerhouse1_willie": { "spritesheet": "firefighter", "combatSheet": "firefighter" },
+  "spyder_flowerhouse2_bruce": { "spritesheet": "scientist_black", "combatSheet": "scientist" },
+  "spyder_flowerhouse2_pip": { "spritesheet": "soldier", "combatSheet": "soldier" },
+  "spyder_flowerpetshop_denzel": { "spritesheet": "shopkeeper_blonde" },
+  "spyder_flowerpetshop_titus": {
+    "spritesheet": "shopassistant_grey",
+    "combatSheet": "shopassistant"
+  },
+  "spyder_grannypiper": { "spritesheet": "granny_yellow" },
+  "spyder_greenwash_aissa": {
+    "spritesheet": "nurse_red",
+    "speech": {
+      "pre_battle": "spyder_greenwash_aissa1",
+      "post_battle_lose": "spyder_greenwash_aissa2"
+    }
+  },
+  "spyder_greenwash_alex": {
+    "spritesheet": "florist_rose",
+    "combatSheet": "florist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_alex1",
+      "post_battle_lose": "spyder_greenwash_alex2"
+    }
+  },
+  "spyder_greenwash_broer": {
+    "spritesheet": "nurse_lapi",
+    "speech": {
+      "pre_battle": "spyder_greenwash_broer1",
+      "post_battle_lose": "spyder_greenwash_broer2"
+    }
+  },
+  "spyder_greenwash_chip": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_chip1",
+      "post_battle_lose": "spyder_greenwash_chip2"
+    }
+  },
+  "spyder_greenwash_clarence": {
+    "spritesheet": "scientist_brown",
+    "combatSheet": "aviator",
+    "speech": {
+      "pre_battle": "spyder_greenwash_clarence1",
+      "post_battle_lose": "spyder_greenwash_clarence2"
+    }
+  },
+  "spyder_greenwash_dempsey": {
+    "spritesheet": "rogue_copper",
+    "combatSheet": "rogue",
+    "speech": {
+      "pre_battle": "spyder_greenwash_dempsey1",
+      "post_battle_lose": "spyder_greenwash_dempsey1"
+    }
+  },
+  "spyder_greenwash_dippel": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_dippel1",
+      "post_battle_lose": "spyder_greenwash_dippel2"
+    }
+  },
+  "spyder_greenwash_gluck": {
+    "spritesheet": "florist_fiery",
+    "combatSheet": "florist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_gluck1",
+      "post_battle_lose": "spyder_greenwash_gluck2"
+    }
+  },
+  "spyder_greenwash_gregor": {
+    "spritesheet": "scientist_brown",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_gregor1",
+      "post_battle_lose": "spyder_greenwash_gregor2"
+    }
+  },
+  "spyder_greenwash_guard": { "spritesheet": "soldier", "combatSheet": "soldier" },
+  "spyder_greenwash_heidenstam": {
+    "spritesheet": "postboy_red",
+    "combatSheet": "cooldude",
+    "speech": {
+      "pre_battle": "spyder_greenwash_heidenstam1",
+      "post_battle_lose": "spyder_greenwash_heidenstam2"
+    }
+  },
+  "spyder_greenwash_hunt": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_hunt1",
+      "post_battle_lose": "spyder_greenwash_hunt2"
+    }
+  },
+  "spyder_greenwash_lewie": {
+    "spritesheet": "firefighter",
+    "combatSheet": "firefighter",
+    "speech": {
+      "pre_battle": "spyder_greenwash_lewie1",
+      "post_battle_lose": "spyder_greenwash_lewie2"
+    }
+  },
+  "spyder_greenwash_lewis": {
+    "spritesheet": "firefighter",
+    "combatSheet": "firefighter",
+    "speech": {
+      "pre_battle": "spyder_greenwash_lewis1",
+      "post_battle_lose": "spyder_greenwash_lewis2"
+    }
+  },
+  "spyder_greenwash_looten": {
+    "spritesheet": "goth",
+    "combatSheet": "goth",
+    "speech": {
+      "pre_battle": "spyder_greenwash_looten1",
+      "post_battle_lose": "spyder_greenwash_looten2"
+    }
+  },
+  "spyder_greenwash_louis": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_louis1",
+      "post_battle_lose": "spyder_greenwash_louis2"
+    }
+  },
+  "spyder_greenwash_moreau": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_moreau1",
+      "post_battle_lose": "spyder_greenwash_moreau2"
+    }
+  },
+  "spyder_greenwash_morehouse": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_greenwash_morehouse1",
+      "post_battle_lose": "spyder_greenwash_morehouse2"
+    }
+  },
+  "spyder_greenwash_norton": { "spritesheet": "firefighter", "combatSheet": "firefighter" },
+  "spyder_greenwash_selby": { "spritesheet": "scientist_fiery", "combatSheet": "scientist" },
+  "spyder_hospital1_audie": { "spritesheet": "nurse_blue" },
+  "spyder_hospital1_aurora": {
+    "spritesheet": "spyderboss_blonde",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_hospital1_aurora1",
+      "post_battle_lose": "spyder_hospital1_aurora2"
+    }
+  },
+  "spyder_hospital1_eleni": {
+    "spritesheet": "spyderboss_lapi",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_hospital1_eleni1",
+      "post_battle_lose": "spyder_hospital1_eleni2"
+    }
+  },
+  "spyder_hospital1_felu": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_hospital1_felu1",
+      "post_battle_lose": "spyder_hospital1_felu2"
+    }
+  },
+  "spyder_hospital1_fring": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_hospital1_fring1",
+      "post_battle_lose": "spyder_hospital1_fring2"
+    }
+  },
+  "spyder_hospital1_lesley": { "spritesheet": "scientist_black", "combatSheet": "scientist" },
+  "spyder_hospital1_liane": {
+    "spritesheet": "spyderboss_green",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_hospital1_liane1",
+      "post_battle_lose": "spyder_hospital1_liane2"
+    }
+  },
+  "spyder_hospital1_luzia": {
+    "spritesheet": "spyderboss_fiery",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_hospital1_luzia1",
+      "post_battle_lose": "spyder_hospital1_luzia2"
+    }
+  },
+  "spyder_hospital1_marylyn": { "spritesheet": "nurse_green" },
+  "spyder_hospital1_melanie": { "spritesheet": "nurse_blonde" },
+  "spyder_hospital1_pem": { "spritesheet": "spyderrookie", "combatSheet": "spyder_rookie" },
+  "spyder_hospital1_rakez": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_hospital1_rakez1",
+      "post_battle_lose": "spyder_hospital1_rakez2"
+    }
+  },
+  "spyder_hospital1_rea": { "spritesheet": "spyderboss", "combatSheet": "spyder_boss" },
+  "spyder_hospital1_rhizome": {
+    "spritesheet": "professor_brown",
+    "speech": {
+      "pre_battle": "spyder_hospital1_rhizome1",
+      "post_battle_lose": "spyder_hospital1_rhizome2"
+    }
+  },
+  "spyder_hospital1_smith": { "spritesheet": "scientist_brown", "combatSheet": "scientist" },
+  "spyder_hospital1_trafford": { "spritesheet": "scientist_fiery", "combatSheet": "scientist" },
+  "spyder_hospital1_walt": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_hospital1_walt1",
+      "post_battle_lose": "spyder_hospital1_walt2"
+    }
+  },
+  "spyder_hospital1_zekar": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_hospital1_zekar1",
+      "post_battle_lose": "spyder_hospital1_zekar2"
+    }
+  },
+  "spyder_leather_eula": { "spritesheet": "barmaid", "combatSheet": "barmaid" },
+  "spyder_leather_filbur": { "spritesheet": "maniac_violet" },
+  "spyder_leathergym_brad": { "spritesheet": "magician_fiery", "combatSheet": "magician" },
+  "spyder_leathergym_bradfort": { "spritesheet": "postboy_green" },
+  "spyder_leathergym_chad": { "spritesheet": "magician_grey", "combatSheet": "magician" },
+  "spyder_leathergym_chadfort": { "spritesheet": "soldier", "combatSheet": "soldier" },
+  "spyder_leathergym_chadine": { "spritesheet": "barmaid_blonde", "combatSheet": "barmaid" },
+  "spyder_leathergym_gigachad": { "spritesheet": "magician_brown", "combatSheet": "magician" },
+  "spyder_leathergym_virgin": { "spritesheet": "goth" },
+  "spyder_leatherhouse1_gail": { "spritesheet": "florist_fiery", "combatSheet": "florist" },
+  "spyder_leatherhouse1_roger": { "spritesheet": "tennisplayer" },
+  "spyder_leatherhouse2_elias": { "spritesheet": "snugglepot", "combatSheet": "snugglepot" },
+  "spyder_leatherhouse2_gabe": { "spritesheet": "scientist_brown", "combatSheet": "scientist" },
+  "spyder_leatherhouse2_memphis": { "spritesheet": "miner_blue", "combatSheet": "miner" },
+  "spyder_leathermuseum_davie": { "spritesheet": "miner_green", "combatSheet": "miner" },
+  "spyder_leathermuseum_giles": { "spritesheet": "maniac_rose" },
+  "spyder_leathermuseum_historian": { "spritesheet": "professor_brown" },
+  "spyder_leathermuseum_kasey": { "spritesheet": "postboy_red" },
+  "spyder_leathermuseum_security": { "spritesheet": "soldier", "combatSheet": "soldier" },
+  "spyder_leathermuseum_visitor": { "spritesheet": "florist_blue", "combatSheet": "florist" },
+  "spyder_leathershaft1_beryll": { "spritesheet": "scientist_fiery", "combatSheet": "scientist" },
+  "spyder_leathershaft1_cole": { "spritesheet": "miner_red", "combatSheet": "miner" },
+  "spyder_leathershaft1_roxby": { "spritesheet": "miner", "combatSheet": "miner" },
+  "spyder_leathershaft1_rutherford": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist"
+  },
+  "spyder_leathershaft1_surat": { "spritesheet": "miner_yellow", "combatSheet": "miner" },
+  "spyder_leathershaft2_colin": { "spritesheet": "maniac" },
+  "spyder_log": { "spritesheet": "log", "staticProp": true },
+  "spyder_mansion_berry": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_drinkingbuddya": { "spritesheet": "rogue_green", "combatSheet": "rogue" },
+  "spyder_mansion_drinkingbuddyb": { "spritesheet": "warrior" },
+  "spyder_mansion_gillette": {
+    "spritesheet": "magician_brown",
+    "combatSheet": "magician",
+    "speech": {
+      "pre_battle": "spyder_mansion_gillette1",
+      "post_battle_lose": "spyder_mansion_gillette2"
+    }
+  },
+  "spyder_mansion_grandtux": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_lainey": { "spritesheet": "barmaid", "combatSheet": "barmaid" },
+  "spyder_mansion_lucy": {
+    "spritesheet": "barmaid_red",
+    "combatSheet": "barmaid",
+    "speech": { "pre_battle": "spyder_mansion_lucy1", "post_battle_lose": "spyder_mansion_lucy2" }
+  },
+  "spyder_mansion_lyle": {
+    "spritesheet": "rogue_copper",
+    "combatSheet": "winger",
+    "speech": {
+      "pre_battle": "spyder_mansion_pirate1",
+      "post_battle_lose": "spyder_mansion_pirate2"
+    }
+  },
+  "spyder_mansion_nurse": { "spritesheet": "nurse_lapi" },
+  "spyder_mansion_potion": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_reed": { "spritesheet": "magician_fiery", "combatSheet": "magician" },
+  "spyder_mansion_rolo": { "spritesheet": "riverboatcaptain" },
+  "spyder_mansion_tamara": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_mansion_tea": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_tmiceshield": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_tmubuntu": { "spritesheet": "box", "staticProp": true },
+  "spyder_mansion_wayne": { "spritesheet": "magician_black", "combatSheet": "magician" },
+  "spyder_nimrod_antimony": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_nimrod_antimony1",
+      "post_battle_lose": "spyder_nimrod_antimony2"
+    }
+  },
+  "spyder_nimrod_archer": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": { "pre_battle": "spyder_nimrod_archer1", "post_battle_lose": "spyder_nimrod_archer2" }
+  },
+  "spyder_nimrod_argon": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist_black",
+    "speech": { "pre_battle": "spyder_nimrod_argon1", "post_battle_lose": "spyder_nimrod_argon2" }
+  },
+  "spyder_nimrod_bowie": {
+    "spritesheet": "knight",
+    "combatSheet": "enforcer_boss",
+    "speech": { "pre_battle": "spyder_nimrod_bowie1", "post_battle_lose": "spyder_nimrod_bowie2" }
+  },
+  "spyder_nimrod_chromerobo": {
+    "spritesheet": "robot",
+    "combatSheet": "chrome_robo",
+    "speech": {
+      "pre_battle": "spyder_nimrod_chromerobo1",
+      "post_battle_lose": "spyder_nimrod_chromerobo2"
+    }
+  },
+  "spyder_nimrod_dirk": { "spritesheet": "knight" },
+  "spyder_nimrod_elara": { "spritesheet": "florist_rose", "combatSheet": "florist" },
+  "spyder_nimrod_honour": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": { "pre_battle": "spyder_nimrod_honour1", "post_battle_lose": "spyder_nimrod_honour2" }
+  },
+  "spyder_nimrod_jake": { "spritesheet": "soldier", "combatSheet": "soldier" },
+  "spyder_nimrod_jervis": { "spritesheet": "scientist_brown", "combatSheet": "scientist" },
+  "spyder_nimrod_justice": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": {
+      "pre_battle": "spyder_nimrod_justice1",
+      "post_battle_lose": "spyder_nimrod_justice2"
+    }
+  },
+  "spyder_nimrod_mace": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_nimrod_mace1", "post_battle_lose": "spyder_nimrod_mace2" }
+  },
+  "spyder_nimrod_maverick": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": {
+      "pre_battle": "spyder_nimrod_maverick1",
+      "post_battle_lose": "spyder_nimrod_maverick2"
+    }
+  },
+  "spyder_nimrod_rebel": {
+    "spritesheet": "soldier",
+    "combatSheet": "aviator",
+    "speech": { "pre_battle": "spyder_nimrod_rebel1", "post_battle_lose": "spyder_nimrod_rebel2" }
+  },
+  "spyder_nimrod_thatcher": {
+    "spritesheet": "knight",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_nimrod_thatcher1",
+      "post_battle_lose": "spyder_nimrod_thatcher2"
+    }
+  },
+  "spyder_nimrod_tru": {
+    "spritesheet": "knight",
+    "combatSheet": "knightlord",
+    "speech": { "pre_battle": "spyder_nimrod_tru1", "post_battle_lose": "spyder_nimrod_tru2" }
+  },
+  "spyder_nimrod_xeon": {
+    "spritesheet": "robot",
+    "combatSheet": "xeon",
+    "speech": { "pre_battle": "spyder_nimrod_xeon1", "post_battle_lose": "spyder_nimrod_xeon2" }
+  },
+  "spyder_nimrod_zircon": {
+    "spritesheet": "scientist_brown",
+    "combatSheet": "scientist_brown",
+    "speech": { "pre_battle": "spyder_nimrod_zircon1", "post_battle_lose": "spyder_nimrod_zircon2" }
+  },
+  "spyder_omnichannel_beaverbrook": { "spritesheet": "ceo", "combatSheet": "ceo" },
+  "spyder_omnichannel_bettger": {
+    "spritesheet": "rogue_copper",
+    "combatSheet": "rogue",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_bettger1",
+      "post_battle_lose": "spyder_omnichannel_bettger2"
+    }
+  },
+  "spyder_omnichannel_byrne": {
+    "spritesheet": "professor_green",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_byrne1",
+      "post_battle_lose": "spyder_omnichannel_byrne2"
+    }
+  },
+  "spyder_omnichannel_carnegie": {
+    "spritesheet": "cooldude",
+    "combatSheet": "cooldude",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_carnegie1",
+      "post_battle_lose": "spyder_omnichannel_carnegie2"
+    }
+  },
+  "spyder_omnichannel_crane": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_crane1",
+      "post_battle_lose": "spyder_omnichannel_crane2"
+    }
+  },
+  "spyder_omnichannel_danita": { "spritesheet": "nurse" },
+  "spyder_omnichannel_dempsey": {
+    "spritesheet": "spyderboss",
+    "combatSheet": "spyder_boss",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_dempsey1",
+      "post_battle_lose": "spyder_omnichannel_dempsey2"
+    }
+  },
+  "spyder_omnichannel_enforcer": { "spritesheet": "knight" },
+  "spyder_omnichannel_ethan": { "spritesheet": "maniac_yellow" },
+  "spyder_omnichannel_gore": { "spritesheet": "spyderrookie", "combatSheet": "spyder_rookie" },
+  "spyder_omnichannel_schwartz": {
+    "spritesheet": "rogue",
+    "combatSheet": "rogue",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_schwartz1",
+      "post_battle_lose": "spyder_omnichannel_schwartz2"
+    }
+  },
+  "spyder_omnichannel_strauss": {
+    "spritesheet": "warrior",
+    "combatSheet": "warrior",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_strauss1",
+      "post_battle_lose": "spyder_omnichannel_strauss2"
+    }
+  },
+  "spyder_omnichannel_talbot": { "spritesheet": "spyderrookie", "combatSheet": "spyder_rookie" },
+  "spyder_omnichannel_thedukeofdeadair": { "spritesheet": "rogue_red", "combatSheet": "rogue" },
+  "spyder_omnichannel_tohei": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_tohei1",
+      "post_battle_lose": "spyder_omnichannel_tohei2"
+    }
+  },
+  "spyder_omnichannel_william": {
+    "spritesheet": "beachcomber_black",
+    "combatSheet": "yellowbelt",
+    "speech": {
+      "pre_battle": "spyder_omnichannel_william1",
+      "post_battle_lose": "spyder_omnichannel_william2"
+    }
+  },
+  "spyder_omnichannel_worm": { "spritesheet": "37707_female", "combatSheet": "ceo" },
+  "spyder_outsidewalled_midas": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_outsidewalled_rogue": { "spritesheet": "rogue_green", "combatSheet": "rogue" },
+  "spyder_papermanor_princeton": { "spritesheet": "maniac_yellow" },
+  "spyder_papermart_harith": { "spritesheet": "beachcomber_copper" },
+  "spyder_papermart_miles": { "spritesheet": "tennisplayer_green", "combatSheet": "tennisplayer" },
+  "spyder_papermart_shirley": { "spritesheet": "picnicker", "combatSheet": "picnicker" },
+  "spyder_papertown_mom": { "spritesheet": "homemaker" },
+  "spyder_papertown_silver": { "spritesheet": "florist", "combatSheet": "florist" },
+  "spyder_rockittenfrolicking": { "spritesheet": "rockitten" },
+  "spyder_route1_bjorn": { "spritesheet": "beachcomber" },
+  "spyder_route2_graf": {
+    "spritesheet": "tennisplayer_green",
+    "combatSheet": "tennisplayer",
+    "speech": { "pre_battle": "spyder_route2_graf1", "post_battle_lose": "spyder_route2_graf2" }
+  },
+  "spyder_route2_marion": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_route2_marion1", "post_battle_lose": "spyder_route2_marion2" }
+  },
+  "spyder_route2_roddick": {
+    "spritesheet": "tennisplayer_fiery",
+    "combatSheet": "tennisplayer",
+    "speech": {
+      "pre_battle": "spyder_route2_roddick1",
+      "post_battle_lose": "spyder_route2_roddick2"
+    }
+  },
+  "spyder_route3_connor": {
+    "spritesheet": "tennisplayer",
+    "combatSheet": "tennisplayer",
+    "speech": { "pre_battle": "spyder_route3_connor1", "post_battle_lose": "spyder_route3_connor2" }
+  },
+  "spyder_route3_curie": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_route3_curie1", "post_battle_lose": "spyder_route3_curie2" }
+  },
+  "spyder_route3_miner1": { "spritesheet": "miner_blue", "combatSheet": "miner" },
+  "spyder_route3_miner2": { "spritesheet": "miner_red", "combatSheet": "miner" },
+  "spyder_route3_miner3": { "spritesheet": "miner_yellow", "combatSheet": "miner" },
+  "spyder_route3_novak": {
+    "spritesheet": "tennisplayer",
+    "combatSheet": "tennisplayer",
+    "speech": { "pre_battle": "spyder_route3_novak1", "post_battle_lose": "spyder_route3_novak2" }
+  },
+  "spyder_route3_qqq": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": { "pre_battle": "spyder_route3_qqq1", "post_battle_lose": "spyder_route3_qqq2" }
+  },
+  "spyder_route3_roxby": {
+    "spritesheet": "miner_green",
+    "combatSheet": "miner",
+    "speech": { "pre_battle": "spyder_route3_roxby1", "post_battle_lose": "spyder_route3_roxby2" }
+  },
+  "spyder_route3_ryland": { "spritesheet": "spyderrookie", "combatSheet": "spyder_rookie" },
+  "spyder_route3_surat": {
+    "spritesheet": "miner_red",
+    "combatSheet": "miner",
+    "speech": { "pre_battle": "spyder_route3_surat1", "post_battle_lose": "spyder_route3_surat2" }
+  },
+  "spyder_route3_twig": {
+    "spritesheet": "miner_yellow",
+    "combatSheet": "miner",
+    "speech": { "pre_battle": "spyder_route3_twig1", "post_battle_lose": "spyder_route3_twig2" }
+  },
+  "spyder_route3_wanda": {
+    "spritesheet": "fisher",
+    "combatSheet": "fisher",
+    "speech": { "pre_battle": "spyder_route3_wanda1", "post_battle_lose": "spyder_route3_wanda2" }
+  },
+  "spyder_route3_weaver": {
+    "spritesheet": "knight",
+    "combatSheet": "knight",
+    "speech": { "pre_battle": "spyder_route3_weaver1", "post_battle_lose": "spyder_route3_weaver2" }
+  },
+  "spyder_route3_zoolander": {
+    "spritesheet": "overseer",
+    "combatSheet": "overseer",
+    "speech": {
+      "pre_battle": "spyder_route3_zoolander1",
+      "post_battle_lose": "spyder_route3_zoolander2"
+    }
+  },
+  "spyder_route4_beck": {
+    "spritesheet": "tennisplayer",
+    "combatSheet": "yellowbelt",
+    "speech": { "pre_battle": "spyder_route4_beck1", "post_battle_lose": "spyder_route4_beck2" }
+  },
+  "spyder_route4_boost": { "spritesheet": "box", "staticProp": true },
+  "spyder_route4_marshall": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": {
+      "pre_battle": "spyder_route4_marshall1",
+      "post_battle_lose": "spyder_route4_marshall2"
+    }
+  },
+  "spyder_route4_nurse": { "spritesheet": "nurse_green" },
+  "spyder_route4_rincewind": {
+    "spritesheet": "beachcomber_blue",
+    "combatSheet": "yellowbelt",
+    "speech": {
+      "pre_battle": "spyder_route4_rincewind1",
+      "post_battle_lose": "spyder_route4_rincewind2"
+    }
+  },
+  "spyder_route4_roger": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": { "pre_battle": "spyder_route4_roger1", "post_battle_lose": "spyder_route4_roger2" }
+  },
+  "spyder_route4_rosamund": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": {
+      "pre_battle": "spyder_route4_rosamund1",
+      "post_battle_lose": "spyder_route4_rosamund2"
+    }
+  },
+  "spyder_route4_super": { "spritesheet": "box", "staticProp": true },
+  "spyder_route4_wulf": {
+    "spritesheet": "maniac",
+    "combatSheet": "alchemist",
+    "speech": { "pre_battle": "spyder_route4_wulf1", "post_battle_lose": "spyder_route4_wulf2" }
+  },
+  "spyder_route5_cleo": {
+    "spritesheet": "catgirl_blonde",
+    "combatSheet": "catgirl",
+    "speech": { "pre_battle": "spyder_route5_cleo1", "post_battle_lose": "spyder_route5_cleo2" }
+  },
+  "spyder_route5_edith": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_route5_edith1", "post_battle_lose": "spyder_route5_edith2" }
+  },
+  "spyder_route5_goliath": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": {
+      "pre_battle": "spyder_route5_goliath1",
+      "post_battle_lose": "spyder_route5_goliath2"
+    }
+  },
+  "spyder_route5_hunter": {
+    "spritesheet": "soldier",
+    "combatSheet": "soldier",
+    "speech": { "pre_battle": "spyder_route5_hunter1", "post_battle_lose": "spyder_route5_hunter2" }
+  },
+  "spyder_route5_lexia": { "spritesheet": "granny_lapi" },
+  "spyder_route5_nurse": { "spritesheet": "nurse_blue" },
+  "spyder_route5_sara": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_route5_sara1", "post_battle_lose": "spyder_route5_sara2" }
+  },
+  "spyder_route5_tryphaena": {
+    "spritesheet": "florist_blue",
+    "combatSheet": "florist",
+    "speech": {
+      "pre_battle": "spyder_route5_tryphaena1",
+      "post_battle_lose": "spyder_route5_tryphaena2"
+    }
+  },
+  "spyder_route6_blair": {
+    "spritesheet": "miner_yellow",
+    "combatSheet": "miner",
+    "speech": { "pre_battle": "spyder_route6_blair1", "post_battle_lose": "spyder_route6_blair2" }
+  },
+  "spyder_route6_frances": {
+    "spritesheet": "florist_brown",
+    "combatSheet": "florist",
+    "speech": {
+      "pre_battle": "spyder_route6_frances1",
+      "post_battle_lose": "spyder_route6_frances2"
+    }
+  },
+  "spyder_route6_gunner": {
+    "spritesheet": "knight",
+    "speech": { "pre_battle": "spyder_route6_gunner1", "post_battle_lose": "spyder_route6_gunner2" }
+  },
+  "spyder_route6_maxwell": {
+    "spritesheet": "professor_blue",
+    "speech": {
+      "pre_battle": "spyder_route6_maxwell1",
+      "post_battle_lose": "spyder_route6_maxwell2"
+    }
+  },
+  "spyder_route6_mungo": {
+    "spritesheet": "scientist_brown",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_route6_mungo1", "post_battle_lose": "spyder_route6_mungo2" }
+  },
+  "spyder_route6_orion": {
+    "spritesheet": "professor",
+    "speech": { "pre_battle": "spyder_route6_orion1", "post_battle_lose": "spyder_route6_orion2" }
+  },
+  "spyder_route6_ping": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_route6_ping1", "post_battle_lose": "spyder_route6_ping2" }
+  },
+  "spyder_route6_richard": {
+    "spritesheet": "magician_grey",
+    "combatSheet": "magician",
+    "speech": {
+      "pre_battle": "spyder_route6_richard1",
+      "post_battle_lose": "spyder_route6_richard2"
+    }
+  },
+  "spyder_route6_rigel": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_route6_rigel1", "post_battle_lose": "spyder_route6_rigel2" }
+  },
+  "spyder_routea_connie": {
+    "spritesheet": "homemaker_blonde",
+    "combatSheet": "beachgoer",
+    "speech": { "pre_battle": "spyder_routea_connie1", "post_battle_lose": "spyder_routea_connie2" }
+  },
+  "spyder_routea_cureall": { "spritesheet": "box", "staticProp": true },
+  "spyder_routea_dagger": {
+    "spritesheet": "boss_orange",
+    "combatSheet": "rocker",
+    "speech": { "pre_battle": "spyder_routea_dagger1", "post_battle_lose": "spyder_routea_dagger2" }
+  },
+  "spyder_routea_doris": {
+    "spritesheet": "florist_blue",
+    "combatSheet": "florist",
+    "speech": { "pre_battle": "spyder_routea_doris1", "post_battle_lose": "spyder_routea_doris2" }
+  },
+  "spyder_routea_jarod": { "spritesheet": "firefighter", "combatSheet": "firefighter" },
+  "spyder_routea_joe": {
+    "spritesheet": "beachcomber_fiery",
+    "combatSheet": "yellowbelt",
+    "speech": { "pre_battle": "spyder_routea_joe1", "post_battle_lose": "spyder_routea_joe2" }
+  },
+  "spyder_routea_john": { "spritesheet": "maniac_green" },
+  "spyder_routea_koan": {
+    "spritesheet": "boss_red",
+    "combatSheet": "rocker",
+    "speech": { "pre_battle": "spyder_routea_koan1", "post_battle_lose": "spyder_routea_koan2" }
+  },
+  "spyder_routea_lexi": {
+    "spritesheet": "catgirl_violet",
+    "combatSheet": "catgirl",
+    "speech": { "pre_battle": "spyder_routea_lexi1", "post_battle_lose": "spyder_routea_lexi2" }
+  },
+  "spyder_routea_lotu": {
+    "spritesheet": "monk_red",
+    "combatSheet": "monk",
+    "speech": { "pre_battle": "spyder_routea_lotu1", "post_battle_lose": "spyder_routea_lotu2" }
+  },
+  "spyder_routea_nurse": { "spritesheet": "nurse_blonde" },
+  "spyder_routea_rosy": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_routea_rosy1", "post_battle_lose": "spyder_routea_rosy2" }
+  },
+  "spyder_routea_super": { "spritesheet": "box", "staticProp": true },
+  "spyder_routea_tea": { "spritesheet": "box", "staticProp": true },
+  "spyder_routea_vince": {
+    "spritesheet": "goth",
+    "combatSheet": "goth",
+    "speech": { "pre_battle": "spyder_routea_vince1", "post_battle_lose": "spyder_routea_vince2" }
+  },
+  "spyder_routeb_calypso": {
+    "spritesheet": "knight_yellow",
+    "combatSheet": "enforcer_boss",
+    "speech": {
+      "pre_battle": "spyder_routeb_calypso1",
+      "post_battle_lose": "spyder_routeb_calypso2"
+    }
+  },
+  "spyder_routeb_cytherea": {
+    "spritesheet": "knight",
+    "speech": {
+      "pre_battle": "spyder_routeb_cytherea1",
+      "post_battle_lose": "spyder_routeb_cytherea2"
+    }
+  },
+  "spyder_routeb_electra": {
+    "spritesheet": "knight_green",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_routeb_electra1",
+      "post_battle_lose": "spyder_routeb_electra2"
+    }
+  },
+  "spyder_routeb_nephthys": {
+    "spritesheet": "knight_red",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_routeb_nephthys1",
+      "post_battle_lose": "spyder_routeb_nephthys2"
+    }
+  },
+  "spyder_routeb_sedna": {
+    "spritesheet": "knight_red",
+    "speech": { "pre_battle": "spyder_routeb_sedna1", "post_battle_lose": "spyder_routeb_sedna2" }
+  },
+  "spyder_routee_aiolos": {
+    "spritesheet": "knight_green",
+    "speech": { "pre_battle": "spyder_routee_aiolos1", "post_battle_lose": "spyder_routee_aiolos2" }
+  },
+  "spyder_routee_calliope": {
+    "spritesheet": "knight_red",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_routee_calliope1",
+      "post_battle_lose": "spyder_routee_calliope2"
+    }
+  },
+  "spyder_scoop_alyssa": {
+    "spritesheet": "nurse_blonde",
+    "speech": { "pre_battle": "spyder_scoop_alyssa1", "post_battle_lose": "spyder_scoop_alyssa2" }
+  },
+  "spyder_scoop_arachne": { "spritesheet": "spyderboss_blonde", "combatSheet": "spyder_boss" },
+  "spyder_scoop_berys": {
+    "spritesheet": "professor_black",
+    "speech": { "pre_battle": "spyder_scoop_berys1", "post_battle_lose": "spyder_scoop_berys2" }
+  },
+  "spyder_scoop_cochinia": { "spritesheet": "varmint" },
+  "spyder_scoop_cochinib": { "spritesheet": "varmint" },
+  "spyder_scoop_cochinic": { "spritesheet": "varmint" },
+  "spyder_scoop_donald": {
+    "spritesheet": "cooldude_fiery",
+    "combatSheet": "cooldude",
+    "speech": { "pre_battle": "spyder_scoop_donald1", "post_battle_lose": "spyder_scoop_donald2" }
+  },
+  "spyder_scoop_landrace": { "spritesheet": "landrace", "combatSheet": "sludgehog" },
+  "spyder_scoop_lanth": {
+    "spritesheet": "professor",
+    "speech": { "pre_battle": "spyder_scoop_lanth1", "post_battle_lose": "spyder_scoop_lanth2" }
+  },
+  "spyder_scoop_lapinoua": { "spritesheet": "varmint" },
+  "spyder_scoop_lapinoub": { "spritesheet": "varmint" },
+  "spyder_scoop_lapinouc": { "spritesheet": "varmint" },
+  "spyder_scoop_nash": { "spritesheet": "scientist_fiery", "combatSheet": "scientist" },
+  "spyder_scoop_orba": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": { "pre_battle": "spyder_scoop_orba1", "post_battle_lose": "spyder_scoop_orba2" }
+  },
+  "spyder_scoop_paine": {
+    "spritesheet": "nurse_green",
+    "speech": { "pre_battle": "spyder_scoop_paine1", "post_battle_lose": "spyder_scoop_paine2" }
+  },
+  "spyder_scoop_reese": { "spritesheet": "scientist_brown", "combatSheet": "scientist" },
+  "spyder_scoop_rubid": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_scoop_rubid1", "post_battle_lose": "spyder_scoop_rubid2" }
+  },
+  "spyder_scoop_taggart": {
+    "spritesheet": "nurse_red",
+    "speech": { "pre_battle": "spyder_scoop_taggart1", "post_battle_lose": "spyder_scoop_taggart2" }
+  },
+  "spyder_scoop_turner": {
+    "spritesheet": "knight",
+    "speech": { "pre_battle": "spyder_scoop_turner1", "post_battle_lose": "spyder_scoop_turner2" }
+  },
+  "spyder_scoop_weaver": {
+    "spritesheet": "spyderrookie",
+    "combatSheet": "spyder_rookie",
+    "speech": { "pre_battle": "spyder_scoop_weaver1", "post_battle_lose": "spyder_scoop_weaver2" }
+  },
+  "spyder_screen": { "spritesheet": "screen", "staticProp": true },
+  "spyder_searoutec_alpha": { "spritesheet": "swimmer_red", "combatSheet": "swimmer" },
+  "spyder_searoutec_beech": {
+    "spritesheet": "swimmer_red",
+    "combatSheet": "swimmer",
+    "speech": {
+      "pre_battle": "spyder_searoutec_beech1",
+      "post_battle_lose": "spyder_searoutec_beech2"
+    }
+  },
+  "spyder_searoutec_beta": { "spritesheet": "swimmer_orange", "combatSheet": "swimmer" },
+  "spyder_searoutec_carstair": {
+    "spritesheet": "beachcomber_blue",
+    "combatSheet": "yellowbelt",
+    "speech": {
+      "pre_battle": "spyder_searoutec_carstair1",
+      "post_battle_lose": "spyder_searoutec_carstair2"
+    }
+  },
+  "spyder_searoutec_gil": {
+    "spritesheet": "swimmer_blue",
+    "combatSheet": "swimmer",
+    "speech": { "pre_battle": "spyder_searoutec_gil1", "post_battle_lose": "spyder_searoutec_gil2" }
+  },
+  "spyder_searoutec_leek": {
+    "spritesheet": "swimmer",
+    "combatSheet": "swimmer",
+    "speech": {
+      "pre_battle": "spyder_searoutec_leek1",
+      "post_battle_lose": "spyder_searoutec_leek2"
+    }
+  },
+  "spyder_searoutec_maurice": {
+    "spritesheet": "fisher_fiery",
+    "combatSheet": "fisher",
+    "speech": {
+      "pre_battle": "spyder_searoutec_maurice1",
+      "post_battle_lose": "spyder_searoutec_maurice2"
+    }
+  },
+  "spyder_searoutec_more": {
+    "spritesheet": "swimmer_green",
+    "combatSheet": "swimmer",
+    "speech": {
+      "pre_battle": "spyder_searoutec_more1",
+      "post_battle_lose": "spyder_searoutec_more2"
+    }
+  },
+  "spyder_searoutec_nigel": {
+    "spritesheet": "dragonrider_blue",
+    "combatSheet": "dragonrider",
+    "speech": {
+      "pre_battle": "spyder_searoutec_nigel1",
+      "post_battle_lose": "spyder_searoutec_nigel2"
+    }
+  },
+  "spyder_searoutec_river": {
+    "spritesheet": "swimmer_orange",
+    "combatSheet": "swimmer",
+    "speech": {
+      "pre_battle": "spyder_searoutec_river1",
+      "post_battle_lose": "spyder_searoutec_river2"
+    }
+  },
+  "spyder_searoutec_rutherford": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_searoutec_rutherford1",
+      "post_battle_lose": "spyder_searoutec_rutherford2"
+    }
+  },
+  "spyder_searoutec_sandy": {
+    "spritesheet": "fisher",
+    "combatSheet": "fisher",
+    "speech": {
+      "pre_battle": "spyder_searoutec_sandy1",
+      "post_battle_lose": "spyder_searoutec_sandy2"
+    }
+  },
+  "spyder_searoutec_stafford": {
+    "spritesheet": "beachcomber_copper",
+    "combatSheet": "yellowbelt",
+    "speech": {
+      "pre_battle": "spyder_searoutec_stafford1",
+      "post_battle_lose": "spyder_searoutec_stafford2"
+    }
+  },
+  "spyder_searoutec_wade": {
+    "spritesheet": "swimmer_blue",
+    "combatSheet": "swimmer",
+    "speech": {
+      "pre_battle": "spyder_searoutec_wade1",
+      "post_battle_lose": "spyder_searoutec_wade2"
+    }
+  },
+  "spyder_shady": { "spritesheet": "cooldude_blue", "combatSheet": "cooldude" },
+  "spyder_shopassistant": { "spritesheet": "shopkeeper" },
+  "spyder_shopkeeper": { "spritesheet": "shopkeeper", "combatSheet": "shopassistant" },
+  "spyder_sign": { "spritesheet": "sign", "staticProp": true },
+  "spyder_sign_flower1": { "spritesheet": "sign", "staticProp": true },
+  "spyder_sign_flower2": { "spritesheet": "sign", "staticProp": true },
+  "spyder_statue_blue": { "spritesheet": "statue_blue", "staticProp": true },
+  "spyder_statue_green": { "spritesheet": "statue_green", "staticProp": true },
+  "spyder_statue_grey": { "spritesheet": "statue_grey", "staticProp": true },
+  "spyder_statue_orange": { "spritesheet": "statue_orange", "staticProp": true },
+  "spyder_statue_red": { "spritesheet": "statue_red", "staticProp": true },
+  "spyder_timbercafe_grady": { "spritesheet": "magician", "combatSheet": "magician" },
+  "spyder_timberhouse_zed": { "spritesheet": "firefighter", "combatSheet": "firefighter" },
+  "spyder_top_jackson": {
+    "spritesheet": "rogue_copper",
+    "combatSheet": "rogue",
+    "speech": { "pre_battle": "spyder_top_jackson1", "post_battle_lose": "spyder_top_jackson2" }
+  },
+  "spyder_top_lenny": { "spritesheet": "magician", "combatSheet": "magician" },
+  "spyder_top_maura": { "spritesheet": "barmaid_blonde", "combatSheet": "barmaid" },
+  "spyder_top_mickey": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_top_mickey1", "post_battle_lose": "spyder_top_mickey2" }
+  },
+  "spyder_top_penelope": { "spritesheet": "barmaid_red", "combatSheet": "barmaid" },
+  "spyder_top_ricardo": {
+    "spritesheet": "rogue_red",
+    "combatSheet": "rogue",
+    "speech": { "pre_battle": "spyder_top_ricardo1", "post_battle_lose": "spyder_top_ricardo2" }
+  },
+  "spyder_top_russell": {
+    "spritesheet": "magician_fiery",
+    "combatSheet": "mage",
+    "speech": { "pre_battle": "spyder_top_russell1", "post_battle_lose": "spyder_top_russell2" }
+  },
+  "spyder_tunnelb_beryll": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_tunnelb_beryll1",
+      "post_battle_lose": "spyder_tunnelb_beryll2"
+    }
+  },
+  "spyder_tunnelb_greta": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_tunnelb_greta1", "post_battle_lose": "spyder_tunnelb_greta2" }
+  },
+  "spyder_tunnelb_iris": {
+    "spritesheet": "florist_brown",
+    "combatSheet": "florist",
+    "speech": { "pre_battle": "spyder_tunnelb_iris1", "post_battle_lose": "spyder_tunnelb_iris2" }
+  },
+  "spyder_tunnelb_lute": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist",
+    "speech": { "pre_battle": "spyder_tunnelb_lute1", "post_battle_lose": "spyder_tunnelb_lute2" }
+  },
+  "spyder_tunnelb_meitner": {
+    "spritesheet": "scientist_fiery",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_tunnelb_meitner1",
+      "post_battle_lose": "spyder_tunnelb_meitner2"
+    }
+  },
+  "spyder_tunnelb_nurse": { "spritesheet": "nurse_red" },
+  "spyder_tunnelb_rhincus": { "spritesheet": "box", "staticProp": true },
+  "spyder_tunnelb_shammer": { "spritesheet": "box", "staticProp": true },
+  "spyder_tunnelb_tommy": {
+    "spritesheet": "beachcomber_gray",
+    "combatSheet": "yellowbelt",
+    "speech": { "pre_battle": "spyder_tunnelb_tommy1", "post_battle_lose": "spyder_tunnelb_tommy2" }
+  },
+  "spyder_volcoli": { "spritesheet": "volcoli", "staticProp": true },
+  "spyder_walled_alexander": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": {
+      "pre_battle": "spyder_walled_alexander1",
+      "post_battle_lose": "spyder_walled_alexander2"
+    }
+  },
+  "spyder_walled_astor": {
+    "spritesheet": "cooldude",
+    "combatSheet": "cooldude",
+    "speech": { "pre_battle": "spyder_walled_astor1", "post_battle_lose": "spyder_walled_astor2" }
+  },
+  "spyder_walled_augustus": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": {
+      "pre_battle": "spyder_walled_augustus1",
+      "post_battle_lose": "spyder_walled_augustus2"
+    }
+  },
+  "spyder_walled_carnegie": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": {
+      "pre_battle": "spyder_walled_carnegie1",
+      "post_battle_lose": "spyder_walled_carnegie2"
+    }
+  },
+  "spyder_walled_crassus": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": {
+      "pre_battle": "spyder_walled_crassus1",
+      "post_battle_lose": "spyder_walled_crassus2"
+    }
+  },
+  "spyder_walled_ford": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_walled_ford1", "post_battle_lose": "spyder_walled_ford2" }
+  },
+  "spyder_walled_fugger": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": { "pre_battle": "spyder_walled_fugger1", "post_battle_lose": "spyder_walled_fugger2" }
+  },
+  "spyder_walled_girard": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": { "pre_battle": "spyder_walled_girard1", "post_battle_lose": "spyder_walled_girard2" }
+  },
+  "spyder_walled_midas": {
+    "spritesheet": "picnicker",
+    "combatSheet": "picnicker",
+    "speech": { "pre_battle": "spyder_walled_midas1", "post_battle_lose": "spyder_walled_midas2" }
+  },
+  "spyder_walled_musa": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": { "pre_battle": "spyder_walled_musa1", "post_battle_lose": "spyder_walled_musa2" }
+  },
+  "spyder_walled_osman": {
+    "spritesheet": "cooldude",
+    "combatSheet": "cooldude",
+    "speech": { "pre_battle": "spyder_walled_osman1", "post_battle_lose": "spyder_walled_osman2" }
+  },
+  "spyder_walled_rufus": {
+    "spritesheet": "cooldude",
+    "combatSheet": "cooldude",
+    "speech": { "pre_battle": "spyder_walled_rufus1", "post_battle_lose": "spyder_walled_rufus2" }
+  },
+  "spyder_walled_vanderbilt": {
+    "spritesheet": "ceo",
+    "combatSheet": "ceo",
+    "speech": {
+      "pre_battle": "spyder_walled_vanderbilt1",
+      "post_battle_lose": "spyder_walled_vanderbilt2"
+    }
+  },
+  "spyder_wayfarer1_addy": { "spritesheet": "nurse_green" },
+  "spyder_wayfarer1_bismuth": {
+    "spritesheet": "scientist_black",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_bismuth1",
+      "post_battle_lose": "spyder_wayfarer1_bismuth2"
+    }
+  },
+  "spyder_wayfarer1_bravo": {
+    "spritesheet": "knight",
+    "combatSheet": "enforcer_agent",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_bravo1",
+      "post_battle_lose": "spyder_wayfarer1_bravo2"
+    }
+  },
+  "spyder_wayfarer1_james": {
+    "spritesheet": "scientist",
+    "combatSheet": "scientist",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_james1",
+      "post_battle_lose": "spyder_wayfarer1_james2"
+    }
+  },
+  "spyder_wayfarer1_jessie": {
+    "spritesheet": "nurse_red",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_jessie1",
+      "post_battle_lose": "spyder_wayfarer1_jessie2"
+    }
+  },
+  "spyder_wayfarer1_morningstar": {
+    "spritesheet": "nurse_lapi",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_morningstar1",
+      "post_battle_lose": "spyder_wayfarer1_morningstar2"
+    }
+  },
+  "spyder_wayfarer1_morton": {
+    "spritesheet": "beachcomber_fiery",
+    "combatSheet": "yellowbelt",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_morton1",
+      "post_battle_lose": "spyder_wayfarer1_morton2"
+    }
+  },
+  "spyder_wayfarer1_nightshade": {
+    "spritesheet": "nurse_blue",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_nightshade1",
+      "post_battle_lose": "spyder_wayfarer1_nightshade2"
+    }
+  },
+  "spyder_wayfarer1_norm": { "spritesheet": "shopkeeper_brown" },
+  "spyder_wayfarer1_ratcher": {
+    "spritesheet": "nurse",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_ratcher1",
+      "post_battle_lose": "spyder_wayfarer1_ratcher2"
+    }
+  },
+  "spyder_wayfarer1_victor": {
+    "spritesheet": "knight",
+    "speech": {
+      "pre_battle": "spyder_wayfarer1_victor1",
+      "post_battle_lose": "spyder_wayfarer1_victor2"
+    }
+  },
+  "spyder_wayfarer1_wes": { "spritesheet": "maniac_violet" },
+  "spyder_wayfarer2_gae": { "spritesheet": "granny" },
+  "spyder_wayfarer2_kim": { "spritesheet": "maniac" }
 }

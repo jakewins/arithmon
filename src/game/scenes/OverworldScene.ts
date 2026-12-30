@@ -431,8 +431,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });
 
-    this.events.on("resume", () => {
+    this.events.on("resume", (_: unknown, data?: { message?: string }) => {
       debugBridge.setScene(this);
+      if (data?.message) this.eventEngine.showText(data.message);
     });
 
     this.events.once("shutdown", () => {

@@ -1,0 +1,1897 @@
+{
+  "aardant": {
+    "slug": "aardant",
+    "name": "Aardant",
+    "description": "",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/aardant.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "ancient_egg": {
+    "slug": "ancient_egg",
+    "name": "Ancient Egg",
+    "description": "A peculiar egg. If you plant it, maybe it will hatch.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/ancient_egg.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "app_banking": {
+    "slug": "app_banking",
+    "name": "Bank App",
+    "description": "Access your funds here whenever you're in a town.",
+    "sort": "utility",
+    "category": "phone",
+    "sprite": "items/app_banking.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "app_contacts": {
+    "slug": "app_contacts",
+    "name": "Contacts App",
+    "description": "Call your friends and battle the people of your choice.",
+    "sort": "utility",
+    "category": "phone",
+    "sprite": "items/app_contacts.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "app_map": {
+    "slug": "app_map",
+    "name": "Map App",
+    "description": "Use this on your phone to see where you are.",
+    "sort": "utility",
+    "category": "phone",
+    "sprite": "items/app_map.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "app_tuxepedia": {
+    "slug": "app_tuxepedia",
+    "name": "Tuxepedia App",
+    "description": "Keep track of information about Tuxemon here, and share it with the world.",
+    "sort": "utility",
+    "category": "phone",
+    "sprite": "items/app_tuxepedia.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "book_wishes": {
+    "slug": "book_wishes",
+    "name": "Book of Wishes",
+    "description": "The Achievement Maniac's list of achievements for you to attempt.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/book_wishes.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "boost_ranged": {
+    "slug": "boost_ranged",
+    "name": "Boost Ranged",
+    "description": "For the rest of the combat, increase Ranged by 20%.",
+    "sort": "utility",
+    "category": "stats",
+    "sprite": "items/boost_ranged.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "buff ranged 0.2"
+      }
+    ],
+    "conditions": [],
+    "buyPrice": 550,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "booster_tech": {
+    "slug": "booster_tech",
+    "name": "Tech Booster",
+    "description": "An open source technology that allows to morph tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/booster_tech.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path booster_tech"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "cureall": {
+    "slug": "cureall",
+    "name": "Cureall",
+    "description": "Heals your tuxemon to full health and removes any conditions.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/orange.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 1,
+        "unit": "percentage"
+      },
+      {
+        "type": "restore"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 1500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "dojo_pass": {
+    "slug": "dojo_pass",
+    "name": "Dojo Pass",
+    "description": "Admit one to the Dojo of the Elements.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/dojo_pass.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "earth_booster": {
+    "slug": "earth_booster",
+    "name": "Earth Booster",
+    "description": "It allows to morph an Earth type tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/earth_booster.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path earth_booster"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "fire_booster": {
+    "slug": "fire_booster",
+    "name": "Fire Booster",
+    "description": "It allows to morph a Fire type tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/fire_booster.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path fire_booster"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "fishing_rod": {
+    "slug": "fishing_rod",
+    "name": "Fishing Rod",
+    "description": "Catch fish.",
+    "sort": "utility",
+    "category": "fish",
+    "sprite": "items/fishing_rod.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "fishing"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "facing_tile surfable"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "flintstone": {
+    "slug": "flintstone",
+    "name": "Flintstone",
+    "description": "A flaky stone used to make stone tools and start fires. Not at the same time.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/flintstone.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path flintstone"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "friendship_scroll": {
+    "slug": "friendship_scroll",
+    "name": "Friendship Scroll",
+    "description": "It allows to deepen your relationship with the monsters.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/friendship_scroll.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "gold_pass": {
+    "slug": "gold_pass",
+    "name": "Gold Pass",
+    "description": "Enjoy the Cathedral's deluxe services.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/gold_pass.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "imperial_potion": {
+    "slug": "imperial_potion",
+    "name": "Imperial Potion",
+    "description": "Heals a monster by 500 HP.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/imperial_potion.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 500,
+        "unit": "fixed"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 1000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "imperial_tea": {
+    "slug": "imperial_tea",
+    "name": "Imperial Tea",
+    "description": "Adds 3,000 to a monster's XP.",
+    "sort": "potion",
+    "category": "none",
+    "sprite": "items/imperial_tea.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "gain_xp 3000"
+      }
+    ],
+    "conditions": [],
+    "buyPrice": 3450,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "lucky_bamboo": {
+    "slug": "lucky_bamboo",
+    "name": "Lucky Bamboo",
+    "description": "Technically, it's not bamboo at all. Nor is it particularly lucky. But it makes a nice indoor plant.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/lucky_bamboo.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path lucky_bamboo"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "mega_potion": {
+    "slug": "mega_potion",
+    "name": "Mega Potion",
+    "description": "Heals a monster by 200 HP.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/mega_potion.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 200,
+        "unit": "fixed"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 400,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "metal_berry": {
+    "slug": "metal_berry",
+    "name": "Metal Berry",
+    "description": "It changes monster type to Metal.",
+    "sort": "utility",
+    "category": "elements",
+    "sprite": "items/metal_berry.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "switch_type metal"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "not base types metal"
+      }
+    ],
+    "buyPrice": 450,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "metal_booster": {
+    "slug": "metal_booster",
+    "name": "Metal Booster",
+    "description": "It allows to morph a Metal type tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/metal_booster.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path metal_booster"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "miaow_milk": {
+    "slug": "miaow_milk",
+    "name": "Miaow Milk",
+    "description": "Cats love the taste of Miaow Milk™!",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/miaow_milk.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path miaow_milk"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "mystery_tea": {
+    "slug": "mystery_tea",
+    "name": "Mystery Tea",
+    "description": "Adds 500 to a monster's XP.",
+    "sort": "potion",
+    "category": "none",
+    "sprite": "items/mystery_tea.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "gain_xp 500"
+      }
+    ],
+    "conditions": [],
+    "buyPrice": 1050,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "nu_phone": {
+    "slug": "nu_phone",
+    "name": "Nu Phone",
+    "description": "You can do a lot with this, e.g. phone home.",
+    "sort": "utility",
+    "category": "phone",
+    "sprite": "items/nu_phone.png",
+    "usableIn": ["overworld"],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": false,
+    "throwable": false,
+    "resellable": false
+  },
+  "ox_stick": {
+    "slug": "ox_stick",
+    "name": "Ox Stick",
+    "description": "An inspiring weapon for an ancient tuxemon.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/ox_stick.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path ox_stick"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "p_monsters_eyes": {
+    "slug": "p_monsters_eyes",
+    "name": "Eyes Meet",
+    "description": "Painting 'Monsters' Eyes Meet', medium: oil on canvas. Hand-signed by the artist.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/monsters_eyes.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "p_starry_night": {
+    "slug": "p_starry_night",
+    "name": "Starry Night",
+    "description": "Painting 'Starry, Starry, Starry Night', medium: oil on canvas. Hand-signed by the artist.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/starry_night.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "p_trepidation": {
+    "slug": "p_trepidation",
+    "name": "Trepidation",
+    "description": "Painting 'Trepidation', medium: oil on canvas. Hand-signed by the artist.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/trepidation.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "peace_lily": {
+    "slug": "peace_lily",
+    "name": "Peace Lily",
+    "description": "A hardy indoor plant for someone special.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/peace_lily.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path peace_lily"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "petrified_dung": {
+    "slug": "petrified_dung",
+    "name": "Petrified Dung",
+    "description": "It looks like, well, poo ... but it's hard as stone.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/petrified_dung.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path petrified_dung"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "potion": {
+    "slug": "potion",
+    "name": "Potion",
+    "description": "Heals a monster by 50 HP.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/potion.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 50,
+        "unit": "fixed"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 50,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "pyramidion": {
+    "slug": "pyramidion",
+    "name": "Pyramidion",
+    "description": "A golden triangle that hums with celestial power.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/pyramidion.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path pyramidion"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "raise_melee": {
+    "slug": "raise_melee",
+    "name": "Raise Melee",
+    "description": "Learn the anger of the ruby. Increase Melee by 5%.",
+    "sort": "utility",
+    "category": "stats",
+    "sprite": "items/raise_melee.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "change_stat melee 0.05"
+      }
+    ],
+    "conditions": [],
+    "buyPrice": 10000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "restoration": {
+    "slug": "restoration",
+    "name": "Restoration",
+    "description": "Remove any condition currently affecting the target.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/apple.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "restore"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "has_status"
+      },
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 700,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "revive": {
+    "slug": "revive",
+    "name": "Revive",
+    "description": "Revives knocked out Tuxemon and restores 20 HP.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/revive.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "restore"
+      },
+      {
+        "type": "heal",
+        "amount": 20,
+        "unit": "fixed"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "==",
+        "ratio": 0
+      },
+      {
+        "type": "fainted"
+      }
+    ],
+    "buyPrice": 1500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "rhincus_fossil": {
+    "slug": "rhincus_fossil",
+    "name": "Rhincus Fossil",
+    "description": "It looks like the skull of a toothed bird, but it's hard as stone.",
+    "sort": "utility",
+    "category": "fossil",
+    "sprite": "items/rhincus_fossil.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path rhincus_fossil"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "sea_girdle": {
+    "slug": "sea_girdle",
+    "name": "Sea Girdle",
+    "description": "A string of baubles, soft and slimy like kelp.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/sea_girdle.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path sea_girdle"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "shammer_fossil": {
+    "slug": "shammer_fossil",
+    "name": "Shammer Fossil",
+    "description": "It looks like the skull of an ancient dog, but it's hard as stone.",
+    "sort": "utility",
+    "category": "fossil",
+    "sprite": "items/shammer_fossil.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path shammer_fossil"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "sledgehammer": {
+    "slug": "sledgehammer",
+    "name": "Sledgehammer",
+    "description": "Smash apart gray boulders.",
+    "sort": "utility",
+    "category": "destroy",
+    "sprite": "items/sledgehammer.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "remove_entity"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "facing_sprite boulder"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "spyder_pass": {
+    "slug": "spyder_pass",
+    "name": "Spyder Pass",
+    "description": "This should let you in to places only Spyder conspirators are meant to go.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/spyder_pass.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "stovepipe": {
+    "slug": "stovepipe",
+    "name": "Stovepipe",
+    "description": "A long iron pipe. Handling it leaves your hands sooty and ashen.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/stovepipe.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path stovepipe"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "super_potion": {
+    "slug": "super_potion",
+    "name": "Super Potion",
+    "description": "Heals a monster by 100 HP.",
+    "sort": "potion",
+    "category": "potion",
+    "sprite": "items/super_potion.png",
+    "usableIn": ["combat", "overworld"],
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 100,
+        "unit": "fixed"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "hp",
+        "operator": "<",
+        "ratio": 1
+      },
+      {
+        "type": "hp",
+        "operator": ">",
+        "ratio": 0
+      }
+    ],
+    "buyPrice": 100,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "surfboard": {
+    "slug": "surfboard",
+    "name": "Surfboard",
+    "description": "From your Mom. It lets you travel faster.",
+    "sort": "utility",
+    "category": "none",
+    "sprite": "items/surfboard.png",
+    "usableIn": [],
+    "effects": [],
+    "conditions": [],
+    "buyPrice": 0,
+    "consumable": false,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "sweet_sand": {
+    "slug": "sweet_sand",
+    "name": "Sweet Sand",
+    "description": "In parts of the world, people clean themselves with this fragrant, sudsy sand.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/sweet_sand.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path sweet_sand"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tea": {
+    "slug": "tea",
+    "name": "Tea",
+    "description": "Adds 125 to a monster's XP.",
+    "sort": "potion",
+    "category": "none",
+    "sprite": "items/tea.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "gain_xp 125"
+      }
+    ],
+    "conditions": [],
+    "buyPrice": 300,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tectonic_drill": {
+    "slug": "tectonic_drill",
+    "name": "Tectonic Drill",
+    "description": "A big click-clack machine used to drill into the earth.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/tectonic_drill.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path tectonic_drill"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "thunderstone": {
+    "slug": "thunderstone",
+    "name": "Thunderstone",
+    "description": "An old stone relic, now carried about for good luck.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/thunderstone.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path thunderstone"
+      }
+    ],
+    "buyPrice": 2000,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_acid": {
+    "slug": "tm_acid",
+    "name": "TM: Acid",
+    "description": "",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm acid"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech acid"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_all_in": {
+    "slug": "tm_all_in",
+    "name": "TM: All In",
+    "description": "Technique Manual that teaches the All In technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm all_in"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags leadership:fury"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech all_in"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_avalanche": {
+    "slug": "tm_avalanche",
+    "name": "TM: Avalanche",
+    "description": "Technique Manual that teaches a Water or Earth Tuxemon the Avalanche technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_earth.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm avalanche"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags calamity:ice:rock"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech avalanche"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_blade": {
+    "slug": "tm_blade",
+    "name": "TM: Blade",
+    "description": "Technique Manual that teaches the Blade technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm blade"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags sharp:steel"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech blade"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_blossom": {
+    "slug": "tm_blossom",
+    "name": "TM: Blossom",
+    "description": "Technique Manual that teaches a Wood Tuxemon the Blossom technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_wood.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm blossom"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags plant:healing:bug"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech blossom"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_frostbite": {
+    "slug": "tm_frostbite",
+    "name": "TM: Frostbite",
+    "description": "Technique Manual that teaches the Frostbite technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_water.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm frostbite"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags bite:ice"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech frostbite"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_ice_shield": {
+    "slug": "tm_ice_shield",
+    "name": "TM: Ice Shield",
+    "description": "Technique Manual that teaches the Ice Shield technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_water.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm ice_shield"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base types frost"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech ice_shield"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_panjandrum": {
+    "slug": "tm_panjandrum",
+    "name": "TM: Panjandrum",
+    "description": "Technique Manual that teaches the Panjandrum technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm panjandrum"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags gadgets:calamity:bomber"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech panjandrum"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_scope": {
+    "slug": "tm_scope",
+    "name": "TM: Scope",
+    "description": "Technique Manual that teaches the Scope technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm scope"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech scope"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_shadow_boxing": {
+    "slug": "tm_shadow_boxing",
+    "name": "TM: Shadow Boxing",
+    "description": "Technique Manual that teaches the Shadow Boxing technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm shadow_boxing"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags fists:darkness"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech shadow_boxing"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_supernova": {
+    "slug": "tm_supernova",
+    "name": "TM: Supernova",
+    "description": "Technique Manual that teaches the Supernova technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_fire.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm supernova"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags celestial:light"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech supernova"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_ubuntu": {
+    "slug": "tm_ubuntu",
+    "name": "TM: Ubuntu",
+    "description": "Technique Manual that teaches the Ubuntu technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_generic.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm ubuntu"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "base tags shapeshifter"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech ubuntu"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tm_vorpal": {
+    "slug": "tm_vorpal",
+    "name": "TM: Vorpal",
+    "description": "Technique Manual that teaches the Vorpal technique.",
+    "sort": "utility",
+    "category": "technique",
+    "sprite": "items/tm_metal.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "learn_tm vorpal"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "not has_tech vorpal"
+      }
+    ],
+    "buyPrice": 2500,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "tuxeball": {
+    "slug": "tuxeball",
+    "name": "Tuxeball",
+    "description": "Captures a monster.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 100,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_candy": {
+    "slug": "tuxeball_candy",
+    "name": "Candy Tuxeball",
+    "description": "Captures Tuxemon and increases its level (+1) upon capture.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_candy.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 1000,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_diurnal": {
+    "slug": "tuxeball_diurnal",
+    "name": "Diurnal Tuxeball",
+    "description": "Captures more easily during daytime, but its effectiveness is significantly reduced during the night.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_diurnal.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 350,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_grand": {
+    "slug": "tuxeball_grand",
+    "name": "Grand Tuxeball",
+    "description": "Offers an even higher capture rate than the Lavish Tuxeball, increasing the chances of a successful catch.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_grand.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 500,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_lavish": {
+    "slug": "tuxeball_lavish",
+    "name": "Lavish Tuxeball",
+    "description": "The ultimate capture tool, boasting a significantly higher capture rate than the Noble Tuxeball.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_lavish.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 300,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_majestic": {
+    "slug": "tuxeball_majestic",
+    "name": "Majestic Tuxeball",
+    "description": "Boasts the highest capture rate of all, making it the ultimate choice for catching even the most elusive tuxemon.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_majestic.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 600,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_noble": {
+    "slug": "tuxeball_noble",
+    "name": "Noble Tuxeball",
+    "description": "A moderate upgrade to the standard Tuxeball, offering a reliable capture rate.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_noble.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 200,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "tuxeball_nocturnal": {
+    "slug": "tuxeball_nocturnal",
+    "name": "Nocturnal Tuxeball",
+    "description": "Captures more easily during nighttime, but its effectiveness is significantly reduced during the day.",
+    "sort": "utility",
+    "category": "capture",
+    "sprite": "items/tuxeball_nocturnal.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "capture"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "wild"
+      },
+      {
+        "type": "not_threat"
+      }
+    ],
+    "buyPrice": 350,
+    "consumable": true,
+    "visible": true,
+    "throwable": true,
+    "resellable": true
+  },
+  "water_booster": {
+    "slug": "water_booster",
+    "name": "Water Booster",
+    "description": "It allows to morph a Water type tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/water_booster.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path water_booster"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  },
+  "wood_berry": {
+    "slug": "wood_berry",
+    "name": "Wood Berry",
+    "description": "It changes monster type to Wood.",
+    "sort": "utility",
+    "category": "elements",
+    "sprite": "items/wood_berry.png",
+    "usableIn": ["combat"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "switch_type wood"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "not base types wood"
+      }
+    ],
+    "buyPrice": 450,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": true
+  },
+  "wood_booster": {
+    "slug": "wood_booster",
+    "name": "Wood Booster",
+    "description": "It allows to morph a Wood type tuxemon into a different form.",
+    "sort": "utility",
+    "category": "morph",
+    "sprite": "items/wood_booster.png",
+    "usableIn": ["overworld"],
+    "effects": [
+      {
+        "type": "unbuilt",
+        "upstream": "evolve"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "unbuilt",
+        "upstream": "can_evolve"
+      },
+      {
+        "type": "unbuilt",
+        "upstream": "has_path wood_booster"
+      }
+    ],
+    "buyPrice": 0,
+    "consumable": true,
+    "visible": true,
+    "throwable": false,
+    "resellable": false
+  }
+}

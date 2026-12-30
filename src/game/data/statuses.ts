@@ -28,6 +28,8 @@ export interface StatusTickEvent {
 
 export interface StatusDef {
   slug: StatusSlug;
+  /** Bad ones make a monster easier to catch. */
+  category: "positive" | "negative";
   /** Initial `turnsRemaining` value when applied. */
   duration: number;
   /** Display name surfaced in combat log messages. */
@@ -65,6 +67,7 @@ function defaultTickDamage(monster: Monster): number {
 export const STATUSES: Record<StatusSlug, StatusDef> = {
   poisoned: {
     slug: "poisoned",
+    category: "negative",
     duration: 4,
     displayName: "Poisoned",
     onTurnEnd(monster) {
@@ -83,6 +86,7 @@ export const STATUSES: Record<StatusSlug, StatusDef> = {
   },
   burn: {
     slug: "burn",
+    category: "negative",
     duration: 4,
     displayName: "Burned",
     onTurnEnd(monster) {
@@ -103,6 +107,7 @@ export const STATUSES: Record<StatusSlug, StatusDef> = {
   },
   sleep: {
     slug: "sleep",
+    category: "negative",
     duration: 2,
     displayName: "Asleep",
     onTurnEnd: () => null,

@@ -1,6 +1,6 @@
 /** Compares monsters, techniques, items and other records the campaign uses. */
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { MUSIC_FILES, SOUND_FILES } from "../../src/game/data/audio";
 import { getEncounterTable } from "../../src/game/data/encounters";
 import { ITEMS } from "../../src/game/data/items";
@@ -9,9 +9,9 @@ import { getNpc } from "../../src/game/data/npcs";
 import { getShop } from "../../src/game/data/shops";
 import { STATUS_SLUGS } from "../../src/game/data/statuses";
 import { TECHNIQUES } from "../../src/game/data/techniques";
-import type { ItemEffect } from "../../src/game/item/item";
+import type { ItemCondition, ItemEffect } from "../../src/game/item/item";
 import type { Status } from "./compare";
-import { hasAsset } from "./ours";
+import { hasAsset, readMessages } from "./ours";
 import { MOD, ROOT, argsOf, nameOf, readDb, type GameEvent } from "./upstream";
 
 export interface Entry {
@@ -54,9 +54,14 @@ interface TechniqueRecord {
 }
 interface ItemRecord {
   slug: string;
+  sort: string;
   cost?: number;
   category: string;
+  sprite: string;
+  usable_in: string[];
   effects?: Effect[];
+  conditions?: (Effect & { operator?: string })[];
+  behaviors: Record<string, boolean | undefined>;
 }
 interface NpcRecord {
   slug: string;
@@ -137,7 +142,12 @@ function judgeMonster(up: MonsterRecord | undefined, slug: string): [Status, str
   differ(notes, "shape", up.shape, ours.shape);
   differ(notes, "number", up.txmn_id, ours.txmnId);
   differ(notes, "height and weight", [up.height, up.weight], [ours.heightCm, ours.weightKg]);
-  differ(notes, "catch rate", up.catch_rate, ours.catchRate);
+  differ(
+    notes,
+    "catch rate and resistance",
+    [up.catch_rate, up.lower_catch_resistance, up.upper_catch_resistance],
+    [ours.catchRate, ...ours.catchResistance],
+  );
   const moves = (up.moveset ?? [])
     .filter((m) => m.learning_method !== "fallback")
     .map((m) => `${m.technique}@${m.level_learned}`);
@@ -194,23 +204,71 @@ function judgeTechnique(up: TechniqueRecord | undefined, slug: string): [Status,
   return verdict(notes);
 }
 
-function ourItemEffect(e: ItemEffect): string {
-  if (e.type === "heal_hp") return `heal ${e.amount} fixed`;
-  if (e.type === "heal_hp_percent") return `heal ${e.percent / 100} percentage`;
-  if (e.type === "revive") return `restore, heal ${e.hp_percent / 100}`;
-  return "capture";
+function ourEffectText(e: ItemEffect): string {
+  switch (e.type) {
+    case "heal":
+      return `heal ${e.amount} ${e.unit}`;
+    case "unbuilt":
+      return e.upstream;
+    default:
+      return e.type;
+  }
 }
 
-function judgeItem(up: ItemRecord | undefined, slug: string): [Status, string[]] {
+function ourConditionText(c: ItemCondition): string {
+  switch (c.type) {
+    case "hp":
+      return `current_hp ${c.operator} ${c.ratio}`;
+    case "fainted":
+      return "status faint";
+    case "wild":
+      return "wild_monster";
+    case "not_threat":
+      return "base species !threat";
+    case "unbuilt":
+      return c.upstream;
+    default:
+      return c.type;
+  }
+}
+
+function conditionText(c: Effect & { operator?: string }): string {
+  const words = effectText(c).replace(/(\d+\.\d+)/, (n) => String(Number(n)));
+  return c.operator === "not" ? `not ${words}` : words;
+}
+
+const STATES = { combat: "MainCombatMenuState", overworld: "WorldState" };
+
+function judgeItem(
+  up: ItemRecord | undefined,
+  slug: string,
+  texts: Map<string, string>,
+): [Status, string[]] {
   const ours = ITEMS[slug];
   if (!up) return ["unverified", ["not in upstream's item folder"]];
   if (!ours) return ["missing", []];
   const notes: string[] = [];
-  const effects = (up.effects ?? []).map(effectText).join(", ");
-  const ourEffects = ours.effects.map(ourItemEffect).join(", ");
-  const bothCatch = effects.startsWith("capture") && ourEffects === "capture";
-  if (!bothCatch) differ(notes, "effect", effects || "none", ourEffects || "none");
-  if (up.cost !== undefined) differ(notes, "cost", up.cost, ours.buyPrice);
+  const { consumable = true, visible = true, throwable = false, resellable = false } = up.behaviors;
+  const rows: [string, unknown, unknown][] = [
+    ["name", texts.get(slug), ours.name],
+    ["description", texts.get(`${slug}_description`) ?? "", ours.description],
+    ["sort", up.sort, ours.sort],
+    ["category", up.category, ours.category],
+    ["picture", basename(up.sprite), basename(ours.sprite)],
+    ["cost", up.cost ?? 0, ours.buyPrice],
+    ["used in", up.usable_in.filter(Boolean), ours.usableIn.map((u) => STATES[u])],
+    ["effect", (up.effects ?? []).map(conditionText), ours.effects.map(ourEffectText)],
+    ["condition", (up.conditions ?? []).map(conditionText), ours.conditions.map(ourConditionText)],
+    ["consumable", consumable, ours.consumable],
+    ["visible", visible, ours.visible],
+    ["throwable", throwable, ours.throwable],
+    ["resellable", resellable, ours.resellable],
+  ];
+  for (const [name, theirs, mine] of rows) differ(notes, name, theirs, mine);
+  if (!hasAsset(ours.sprite)) notes.push("its picture is missing");
+  for (const e of ours.effects) {
+    if (e.type === "unbuilt") notes.push(`effect not ported: ${e.upstream}`);
+  }
   return verdict(notes);
 }
 
@@ -280,6 +338,7 @@ function monsterVariables(events: Placed): Map<string, string[]> {
 }
 
 export function buildCatalog(events: Placed) {
+  const texts = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
   const db = {
     monster: readDb<MonsterRecord>("monster"),
     technique: readDb<TechniqueRecord>("technique"),
@@ -403,7 +462,7 @@ export function buildCatalog(events: Placed) {
     statuses: uses.status.entries(file("status"), (s) =>
       haveStatus(s) ? ["unverified", ["ours is written by hand"]] : ["missing", []],
     ),
-    items: uses.item.entries(file("item"), (s) => judgeItem(db.item.get(s), s)),
+    items: uses.item.entries(file("item"), (s) => judgeItem(db.item.get(s), s, texts)),
     npcs: uses.npc.entries(file("npc"), (s) => judgeNpc(db.npc.get(s), s)),
     shops: uses.economy.entries(file("economy"), (s) => judgeShop(db.economy.get(s), s)),
     encounters: uses.encounter.entries(file("encounter"), (s) =>

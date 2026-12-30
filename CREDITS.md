@@ -11,6 +11,8 @@ project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-s
 - `core_set pieces.png` — set pieces tileset
 - `cotton_town.json` — Cotton Town map (exported from TMX via Tiled CLI)
 - `adventurer.png` — player character spritesheet
+- `public/assets/items/` — item pictures, copied by `scripts/generate-items.ts`
+- `public/assets/ui/item/`, `public/assets/ui/monster/` — bag and monster screens
 
 ### Monster battle sheets
 

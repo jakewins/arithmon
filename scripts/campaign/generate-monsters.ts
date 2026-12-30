@@ -25,6 +25,8 @@ interface MonsterRecord {
   types: string[];
   shape: string;
   catch_rate: number;
+  lower_catch_resistance: number;
+  upper_catch_resistance: number;
   txmn_id: number;
   height: number;
   weight: number;
@@ -94,6 +96,7 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     baseStats: `SHAPES.${up.shape}` as unknown as MonsterDef["baseStats"],
     baseXpYield: XP_YIELD[up.stage],
     catchRate: up.catch_rate,
+    catchResistance: [up.lower_catch_resistance, up.upper_catch_resistance],
     // `struggle`, the only fallback, is for STORY-0268.
     moveset: up.moveset
       .filter((m) => m.learning_method !== "fallback")

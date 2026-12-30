@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { clearSave, hasSave, loadGame, saveGame } from "../game/save";
-import { session, type BattleResult } from "../game/session";
+import { worldBag } from "../game/item/bag";
+import { bagOf, session, type BattleResult } from "../game/session";
 import { Monster } from "../game/model/Monster";
 import { SKILL_NODES, skillTree } from "../game/skilltree";
 
@@ -216,5 +217,30 @@ describe("save helpers", () => {
       { opponent: "graf", outcome: "won" },
       { opponent: "marion", outcome: "lost" },
     ]);
+  });
+
+  it("loads an old save with an item that the game no longer has", () => {
+    session.player.inventory = new Map([["potion", 2]]);
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.player.inventory = { old_item: 1, potion: 2, tm_avalanche: 1 };
+    delete save.npcBags;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+
+    expect(loadGame()).not.toBeNull();
+
+    const { inventory } = session.player;
+    expect(worldBag(inventory).map((e) => e.item.name)).toEqual(["Potion", "TM: Avalanche"]);
+    // It is still there, in case the game gets the item back.
+    expect(inventory.get("old_item")).toBe(1);
+    expect(session.npcBags.size).toBe(0);
+  });
+
+  it("keeps the items of other characters", () => {
+    bagOf(session, "spyder_dojo_kataro").set("wood_berry", 1);
+    saveGame();
+    session.npcBags = new Map();
+    loadGame();
+    expect(bagOf(session, "spyder_dojo_kataro").get("wood_berry")).toBe(1);
   });
 });

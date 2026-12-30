@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
-import { session } from "../game/session";
+import { bagOf, session } from "../game/session";
 import { Monster } from "../game/model/Monster";
 import { addItem, getItemCount } from "../game/item/inventory";
 import { createInventory } from "../game/item/inventory";
@@ -144,6 +144,40 @@ describe("add_item action", () => {
       ...inZone(),
     });
     expect(getItemCount(session.player.inventory, "tuxeball")).toBe(1);
+  });
+
+  it.each([
+    { args: ["potion", "-1"], left: 1 },
+    { args: ["potion", "-2"], left: 0 },
+    // Upstream takes nothing if there are too few.
+    { args: ["potion", "-3"], left: 2 },
+    { args: ["potion", "0"], left: 2 },
+    { args: ["prize"], left: 3 },
+    { args: ["no_such_item"], left: 2 },
+  ])("add_item $args leaves $left of 2 potions", ({ args, left }) => {
+    addItem(session.player.inventory, "potion", 2);
+    gameVariables.set("prize", "potion");
+    triggerEvent({
+      id: 112,
+      name: "Change items",
+      conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
+      actions: [{ type: "add_item", args }],
+      ...inZone(),
+    });
+    expect(getItemCount(session.player.inventory, "potion")).toBe(left);
+    expect(session.player.inventory.size).toBe(left ? 1 : 0);
+  });
+
+  it("gives the item to another character", () => {
+    triggerEvent({
+      id: 113,
+      name: "Give berry",
+      conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
+      actions: [{ type: "add_item", args: ["wood_berry", "1", "spyder_dojo_kataro"] }],
+      ...inZone(),
+    });
+    expect(getItemCount(bagOf(session, "spyder_dojo_kataro"), "wood_berry")).toBe(1);
+    expect(getItemCount(session.player.inventory, "wood_berry")).toBe(0);
   });
 });
 
@@ -453,6 +487,24 @@ describe("has_item condition", () => {
       actions: [{ type: "set_variable", args: ["result:yes"] }],
     });
     expect(gameVariables.has("result")).toBe(false);
+  });
+
+  it.each([
+    { args: ["player", "potion", "equals", "3"], met: true },
+    { args: ["player", "potion", "less_than", "3"], met: false },
+    { args: ["player", "potion", "greater_or_equal", "2"], met: true },
+    // An item that is not there never matches, as upstream.
+    { args: ["player", "revive", "less_than", "3"], met: false },
+    { args: ["spyder_billie", "potion"], met: false },
+  ])("has_item $args with 3 potions is $met", ({ args, met }) => {
+    addItem(session.player.inventory, "potion", 3);
+    triggerEvent({
+      id: 212,
+      name: "Compare",
+      conditions: [{ operator: "is", type: "has_item", args }],
+      actions: [{ type: "set_variable", args: ["result:yes"] }],
+    });
+    expect(gameVariables.has("result")).toBe(met);
   });
 });
 

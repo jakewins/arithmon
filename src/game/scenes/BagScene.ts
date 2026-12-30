@@ -1,522 +1,351 @@
-import { Scene } from "phaser";
-import { playMenuSound } from "../audio";
-import { debugBridge, type DebugStateProvider } from "../debug";
-import { session } from "../session";
-import { getInventoryItems, removeItem } from "../item/inventory";
-import type { ItemDef, ItemEffect } from "../item/item";
+import { Input, Scene } from "phaser";
+import { playSound } from "../audio";
+import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
+import { DialogBox } from "../event/ui/dialogBox";
+import { bagPages, battleBag, worldBag, type BagEntry } from "../item/bag";
+import { removeItem, type Inventory } from "../item/inventory";
+import type { ItemDef } from "../item/item";
+import { applyItemResult, canUseItem, itemProblem, itemResult, itemResultText } from "../item/use";
 import type { Monster } from "../model/Monster";
-import { SCREEN_W, SCREEN_H } from "../screen";
-import { addText, BODY, withColor, withWrap } from "../ui/textStyle";
+import { session } from "../session";
+import { itemTexture, loadItemPictures } from "../ui/itemPicture";
+import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
+import { addText, SMALL, withWrap } from "../ui/textStyle";
 
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
-
-const GRAY_COLOR = "#999999";
+const { KeyCodes } = Input.Keyboard;
+/** Upstream plays it when the cursor moves or you choose. Turning a page or going back is silent. */
+const MENU_SOUND = "sound_menu_select";
 const CURSOR_CHAR = "\u25b6";
+const PICTURE = { x: 42, y: 18 };
+const BACKPACK = { x: 41, y: 64 };
+const LIST = { x: 104, y: 8, rowHeight: 7 };
+const PAGE_NUMBER = { x: 241, y: 93 };
+const DESCRIPTION = { x: 3, y: 104, width: 250 };
+const CONFIRM = { x: 101, y: 56, width: 54, height: 28, rowHeight: 10 };
+const CONFIRM_OPTIONS = ["USE", "CANCEL"];
 
-// Key codes
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
+export type BagChoice =
+  | { type: "capture"; itemSlug: string }
+  | { type: "item"; itemSlug: string; targetIndex: number };
 
-// Layout — split the 256-wide canvas: items list on the left, description on the right.
-const LEFT_W = 136;
-const RIGHT_W = WIDTH - LEFT_W;
-const ITEM_START_Y = 18;
-const ITEM_H = 10;
-const MAX_VISIBLE_ITEMS = Math.floor((HEIGHT - ITEM_START_Y - 6) / ITEM_H);
+/** Given if the bag is opened in a battle. Without it, items are used on the player's party. */
+export interface BattleBagData {
+  party: Monster[];
+  enemy: Monster;
+  isWild: boolean;
+  inventory: Inventory;
+  /** Null if the player leaves without a choice. */
+  onClose: (choice: BagChoice | null) => void;
+}
 
-type BagMode = "browse" | "target";
+type View =
+  | { mode: "browse" }
+  | { mode: "confirm"; item: ItemDef; selected: number; content: Phaser.GameObjects.Container }
+  | { mode: "target"; item: ItemDef; monsters: ItemTargetView }
+  | { mode: "message"; box: DialogBox };
 
-export class BagScene extends Scene implements DebugStateProvider {
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
-
-  private mode: BagMode = "browse";
+export class BagScene extends Scene implements DebugStateProvider, DebugCommandHandler {
+  private battle: BattleBagData | null = null;
+  private previousScene: Scene | null = null;
+  private view: View = { mode: "browse" };
+  private pages: BagEntry[][] = [[]];
+  private page = 0;
   private selected = 0;
-  private scrollOffset = 0;
-  private targetIndex = 0;
-
-  // Cached item list
-  private itemList: { item: ItemDef; count: number }[] = [];
-
-  // UI objects
-  private itemLabels: Phaser.GameObjects.Text[] = [];
-  private cursor!: Phaser.GameObjects.Text;
-  private descLabel!: Phaser.GameObjects.Text;
-  private hintLabel!: Phaser.GameObjects.Text;
-  private emptyLabel: Phaser.GameObjects.Text | null = null;
-  private messageLabel!: Phaser.GameObjects.Text;
-  private messageTimer?: Phaser.Time.TimerEvent;
-
-  // Target selection UI
-  private targetContainer!: Phaser.GameObjects.Container;
+  private list!: Phaser.GameObjects.Container;
+  private picture!: Phaser.GameObjects.Image;
+  private description!: Phaser.GameObjects.Text;
+  private pageNumber!: Phaser.GameObjects.Text;
+  private confirmPressed = false;
 
   constructor() {
     super("BagScene");
   }
 
-  create() {
+  init(data: { battle?: BattleBagData }) {
+    this.battle = data.battle ?? null;
+    // Phaser gives the old data again if the next launch has none.
+    this.sys.settings.data = {};
+    const entries = this.battle
+      ? battleBag(this.battle.inventory, this.battle.party, this.battle.enemy, this.battle.isWild)
+      : worldBag(session.player.inventory);
+    this.pages = bagPages(entries);
+    this.page = 0;
     this.selected = 0;
-    this.scrollOffset = 0;
-    this.targetIndex = 0;
-    this.mode = "browse";
-    this.prevKeys = {};
-    this.itemLabels = [];
-    this.emptyLabel = null;
+    this.view = { mode: "browse" };
+    this.confirmPressed = false;
+  }
 
+  preload() {
+    this.load.image("item_menu_bg", "assets/ui/item/item_menu_bg.png");
+    this.load.image("backpack", "assets/ui/item/backpack.png");
+    loadItemPictures(
+      this,
+      this.pages.flat().map((e) => e.item),
+    );
+    loadItemTargetView(this);
+  }
+
+  create() {
+    this.previousScene = debugBridge.getActiveScene();
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "BagScene" });
-
     this.events.once("shutdown", () => {
       debugBridge.emit("scene_stopped", { scene: "BagScene" });
     });
 
-    // Background
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0xe8e0d0);
-
-    // Left panel (item list)
-    this.add
-      .nineslice(
-        LEFT_W / 2,
-        HEIGHT / 2,
-        BORDER_TEXTURE,
-        undefined,
-        LEFT_W,
-        HEIGHT,
-        BORDER_SLICE,
-        BORDER_SLICE,
-        BORDER_SLICE,
-        BORDER_SLICE,
-      )
-      .setDepth(1);
-
-    // Right panel (description)
-    this.add
-      .nineslice(
-        LEFT_W + RIGHT_W / 2,
-        HEIGHT / 2,
-        BORDER_TEXTURE,
-        undefined,
-        RIGHT_W,
-        HEIGHT,
-        BORDER_SLICE,
-        BORDER_SLICE,
-        BORDER_SLICE,
-        BORDER_SLICE,
-      )
-      .setDepth(1);
-
-    // Title
-    addText(this, 6, 4, "BAG", BODY).setDepth(2);
-
-    // Cursor
-    this.cursor = addText(this, 4, ITEM_START_Y, CURSOR_CHAR, BODY);
-    this.cursor.setDepth(3);
-
-    // Description area (right panel)
-    this.descLabel = addText(this, LEFT_W + 6, 6, "", withWrap(BODY, RIGHT_W - 12));
-    this.descLabel.setDepth(2);
-
-    // Message area at bottom of right panel
-    this.messageLabel = addText(this, LEFT_W + 6, HEIGHT - 22, "", BODY);
-    this.messageLabel.setDepth(2);
-
-    // Hint
-    this.hintLabel = addText(
+    this.add.image(0, 0, "item_menu_bg").setOrigin(0);
+    this.picture = this.add.image(PICTURE.x, PICTURE.y, "backpack").setVisible(false);
+    this.add.image(BACKPACK.x, BACKPACK.y, "backpack");
+    this.list = this.add.container(0, 0);
+    this.pageNumber = addText(this, PAGE_NUMBER.x, PAGE_NUMBER.y, "", SMALL).setOrigin(1);
+    this.description = addText(
       this,
-      LEFT_W + 6,
-      HEIGHT - 12,
-      "ESC: Back",
-      withColor(BODY, GRAY_COLOR),
-    );
-    this.hintLabel.setDepth(2);
+      DESCRIPTION.x,
+      DESCRIPTION.y,
+      "",
+      withWrap(SMALL, DESCRIPTION.width),
+    ).setLineSpacing(-3);
+    this.drawList();
 
-    // Target selection container (hidden initially)
-    this.targetContainer = this.add.container(0, 0);
-    this.targetContainer.setDepth(20);
-    this.targetContainer.setVisible(false);
-
-    // Keys
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-    };
-
-    this.rebuildItemList();
+    this.onKeys([KeyCodes.UP], () => this.move(-1));
+    this.onKeys([KeyCodes.DOWN], () => this.move(1));
+    this.onKeys([KeyCodes.LEFT], () => this.turnPage(-1));
+    this.onKeys([KeyCodes.RIGHT], () => this.turnPage(1));
+    this.onKeys([KeyCodes.SPACE, KeyCodes.Z, KeyCodes.ENTER], () => this.confirm());
+    this.onKeys([KeyCodes.ESC, KeyCodes.X, KeyCodes.BACKSPACE], () => this.back());
   }
 
-  update() {
-    playMenuSound(this.keys, this.prevKeys);
-
-    if (this.mode === "browse") {
-      this.updateBrowse();
-    } else if (this.mode === "target") {
-      this.updateTarget();
-    }
-
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
-    }
-  }
-
-  // --- Browse mode ---
-
-  private updateBrowse() {
-    if (this.itemList.length === 0) {
-      if (this.isBackPressed()) this.closeScreen();
-      return;
-    }
-
-    if (this.justPressed("up")) {
-      this.selected = (this.selected - 1 + this.itemList.length) % this.itemList.length;
-      this.scrollToSelected();
-      this.updateVisibleItems();
-      this.updateDescription();
-    }
-
-    if (this.justPressed("down")) {
-      this.selected = (this.selected + 1) % this.itemList.length;
-      this.scrollToSelected();
-      this.updateVisibleItems();
-      this.updateDescription();
-    }
-
-    if (this.isConfirmPressed()) {
-      this.tryUseItem();
-    }
-
-    if (this.isBackPressed()) {
-      this.closeScreen();
-    }
-  }
-
-  // --- Item use / target selection ---
-
-  private tryUseItem() {
-    const entry = this.itemList[this.selected];
-    if (!entry) return;
-
-    if (!entry.item.usableIn.includes("overworld")) {
-      this.showMessage("Can't use that here!");
-      return;
-    }
-
-    const party = session.player.monsters;
-    if (party.length === 0) {
-      this.showMessage("No monsters in party!");
-      return;
-    }
-
-    // For revive, only fainted monsters are valid targets
-    // For heals, only non-fainted non-full-HP monsters are valid
-    const isRevive = entry.item.effects.some((e) => e.type === "revive");
-    const hasValidTarget = party.some((m) =>
-      isRevive ? m.fainted : !m.fainted && m.currentHp < m.maxHp,
-    );
-
-    if (!hasValidTarget) {
-      this.showMessage(isRevive ? "No fainted monsters!" : "Everyone is at full HP!");
-      return;
-    }
-
-    this.openTargetSelection();
-  }
-
-  private openTargetSelection() {
-    this.mode = "target";
-    this.targetIndex = 0;
-    this.buildTargetMenu();
-  }
-
-  private buildTargetMenu() {
-    this.targetContainer.removeAll(true);
-
-    const party = session.player.monsters;
-    const menuW = RIGHT_W - 6;
-    const menuH = party.length * 12 + 10;
-    const menuX = LEFT_W + 3;
-    const menuY = 28;
-
-    const bg = this.add.nineslice(
-      menuW / 2,
-      menuH / 2,
-      BORDER_TEXTURE,
-      undefined,
-      menuW,
-      menuH,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.targetContainer.add(bg);
-
-    // Title
-    const title = addText(this, 6, 2, "Use on:", BODY);
-    this.targetContainer.add(title);
-
-    for (let i = 0; i < party.length; i++) {
-      const m = party[i];
-      const y = 12 + i * 12;
-      const label = addText(
-        this,
-        14,
-        y,
-        `${m.name} ${m.currentHp}/${m.maxHp}`,
-        this.isValidTarget(m) ? BODY : withColor(BODY, GRAY_COLOR),
-      );
-      this.targetContainer.add(label);
-    }
-
-    const cursor = addText(this, 6, 12, CURSOR_CHAR, BODY);
-    cursor.setName("targetCursor");
-    this.targetContainer.add(cursor);
-
-    this.targetContainer.setPosition(menuX, menuY);
-    this.targetContainer.setVisible(true);
-  }
-
-  private isValidTarget(m: Monster): boolean {
-    const entry = this.itemList[this.selected];
-    if (!entry) return false;
-    const isRevive = entry.item.effects.some((e) => e.type === "revive");
-    return isRevive ? m.fainted : !m.fainted && m.currentHp < m.maxHp;
-  }
-
-  private updateTarget() {
-    const party = session.player.monsters;
-
-    if (this.justPressed("up")) {
-      this.targetIndex = (this.targetIndex - 1 + party.length) % party.length;
-      this.updateTargetCursor();
-    }
-
-    if (this.justPressed("down")) {
-      this.targetIndex = (this.targetIndex + 1) % party.length;
-      this.updateTargetCursor();
-    }
-
-    if (this.isConfirmPressed()) {
-      this.confirmTarget();
-    }
-
-    if (this.isBackPressed()) {
-      this.closeTargetSelection();
-    }
-  }
-
-  private updateTargetCursor() {
-    const cursor = this.targetContainer.getByName("targetCursor") as Phaser.GameObjects.Text;
-    if (cursor) cursor.setY(12 + this.targetIndex * 12);
-  }
-
-  private confirmTarget() {
-    const party = session.player.monsters;
-    const target = party[this.targetIndex];
-    if (!target || !this.isValidTarget(target)) {
-      this.showMessage("Can't use on that monster!");
-      return;
-    }
-
-    const entry = this.itemList[this.selected];
-    if (!entry) return;
-
-    // Apply effects
-    const messages: string[] = [];
-    for (const effect of entry.item.effects) {
-      messages.push(this.applyEffect(effect, target));
-    }
-
-    // Remove item from inventory
-    removeItem(session.player.inventory, entry.item.slug);
-
-    debugBridge.emit("bag_use_item", {
-      item: entry.item.slug,
-      target: target.slug,
-      targetIndex: this.targetIndex,
-    });
-
-    this.closeTargetSelection();
-    this.showMessage(messages.join(" "));
-    this.rebuildItemList();
-  }
-
-  private applyEffect(effect: ItemEffect, target: Monster): string {
-    switch (effect.type) {
-      case "heal_hp": {
-        const before = target.currentHp;
-        target.currentHp = Math.min(target.maxHp, target.currentHp + effect.amount);
-        const healed = target.currentHp - before;
-        return `${target.name} recovered ${healed} HP!`;
+  update(_time: number, delta: number) {
+    if (this.view.mode === "message") {
+      this.view.box.update(delta / 1000, this.confirmPressed);
+      if (this.view.box.isDone) {
+        this.view.box.destroy();
+        this.view = { mode: "browse" };
       }
-      case "heal_hp_percent": {
-        const before = target.currentHp;
-        const amount = Math.floor(target.maxHp * (effect.percent / 100));
-        target.currentHp = Math.min(target.maxHp, target.currentHp + amount);
-        const healed = target.currentHp - before;
-        return `${target.name} recovered ${healed} HP!`;
-      }
-      case "revive": {
-        const restored = Math.floor(target.maxHp * (effect.hp_percent / 100));
-        target.currentHp = restored;
-        return `${target.name} was revived with ${restored} HP!`;
-      }
-      case "capture":
-        return "Can't use that here!";
+    }
+    this.confirmPressed = false;
+  }
+
+  private onKeys(codes: number[], action: () => void) {
+    for (const code of codes) {
+      const key = this.input.keyboard!.addKey(code);
+      // The key that opened the bag can still be held.
+      key.on("down", (_: unknown, event: KeyboardEvent) => event.repeat || action());
     }
   }
 
-  private closeTargetSelection() {
-    this.targetContainer.setVisible(false);
-    this.mode = "browse";
+  // --- Input ---
+
+  private move(step: 1 | -1) {
+    const { view } = this;
+    switch (view.mode) {
+      case "browse": {
+        const count = this.pages[this.page].length;
+        if (count < 2) return;
+        playSound(MENU_SOUND);
+        this.selected = (this.selected + step + count) % count;
+        this.drawList();
+        break;
+      }
+      case "confirm":
+        playSound(MENU_SOUND);
+        this.openConfirm(view.item, 1 - view.selected);
+        break;
+      case "target":
+        if (view.monsters.move(step)) playSound(MENU_SOUND);
+        break;
+      case "message":
+        break;
+    }
   }
 
-  // --- Item list ---
+  private turnPage(step: 1 | -1) {
+    if (this.view.mode !== "browse" || !this.pages[this.page + step]) return;
+    this.page += step;
+    this.selected = Math.min(this.selected, this.pages[this.page].length - 1);
+    this.drawList();
+  }
 
-  private rebuildItemList() {
-    this.itemList = getInventoryItems(session.player.inventory);
-
-    // Clear old labels
-    for (const label of this.itemLabels) label.destroy();
-    this.itemLabels = [];
-    if (this.emptyLabel) {
-      this.emptyLabel.destroy();
-      this.emptyLabel = null;
+  private confirm() {
+    const { view } = this;
+    switch (view.mode) {
+      case "browse":
+        this.chooseItem();
+        break;
+      case "confirm":
+        this.closeConfirm();
+        if (view.selected === 0) this.openTargets(view.item);
+        break;
+      case "target":
+        playSound(MENU_SOUND);
+        this.useOn(view.item, view.monsters.selected);
+        break;
+      case "message":
+        this.confirmPressed = true;
+        break;
     }
+  }
 
-    if (this.itemList.length === 0) {
-      this.emptyLabel = addText(
-        this,
-        14,
-        ITEM_START_Y + 4,
-        "No items.",
-        withColor(BODY, GRAY_COLOR),
-      );
-      this.emptyLabel.setDepth(2);
-      this.cursor.setVisible(false);
-      this.descLabel.setText("");
+  private back() {
+    switch (this.view.mode) {
+      case "browse":
+        this.close();
+        break;
+      case "confirm":
+        this.closeConfirm();
+        break;
+      case "target":
+        // In a battle there is no way back to the list, as upstream.
+        if (this.battle) {
+          this.close();
+          return;
+        }
+        this.view.monsters.destroy();
+        this.view = { mode: "browse" };
+        break;
+      case "message":
+        this.confirmPressed = true;
+        break;
+    }
+  }
+
+  // --- Use ---
+
+  private get party(): Monster[] {
+    return this.battle?.party ?? session.player.monsters;
+  }
+
+  private chooseItem() {
+    const item = this.pages[this.page][this.selected]?.item;
+    if (!item) return;
+    playSound(MENU_SOUND);
+    if (this.battle && item.throwable) {
+      this.closeBattle({ type: "capture", itemSlug: item.slug });
       return;
     }
-
-    // Clamp selection
-    if (this.selected >= this.itemList.length) {
-      this.selected = Math.max(0, this.itemList.length - 1);
-    }
-    this.scrollToSelected();
-    this.updateVisibleItems();
-    this.updateDescription();
-  }
-
-  private scrollToSelected() {
-    if (this.selected < this.scrollOffset) {
-      this.scrollOffset = this.selected;
-    } else if (this.selected >= this.scrollOffset + MAX_VISIBLE_ITEMS) {
-      this.scrollOffset = this.selected - MAX_VISIBLE_ITEMS + 1;
+    const problem = itemProblem(item, this.party, this.battle ? "combat" : "overworld");
+    if (problem) {
+      const box = new DialogBox(this, problem);
+      box.start();
+      debugBridge.emit("dialog_opened", { text: problem });
+      this.view = { mode: "message", box };
+    } else if (this.battle) {
+      this.openTargets(item);
+    } else {
+      this.openConfirm(item, 0);
     }
   }
 
-  private updateVisibleItems() {
-    for (const label of this.itemLabels) label.destroy();
-    this.itemLabels = [];
-
-    const end = Math.min(this.scrollOffset + MAX_VISIBLE_ITEMS, this.itemList.length);
-    for (let i = this.scrollOffset; i < end; i++) {
-      const { item, count } = this.itemList[i];
-      const displayIdx = i - this.scrollOffset;
-      const y = ITEM_START_Y + displayIdx * ITEM_H;
-      const usable = item.usableIn.includes("overworld");
-      const label = addText(
-        this,
-        14,
-        y,
-        `${item.name} x${count}`,
-        usable ? BODY : withColor(BODY, GRAY_COLOR),
-      );
-      label.setDepth(2);
-      this.itemLabels.push(label);
-    }
-
-    // Update cursor position
-    const cursorDisplayIdx = this.selected - this.scrollOffset;
-    this.cursor.setVisible(true);
-    this.cursor.setY(ITEM_START_Y + cursorDisplayIdx * ITEM_H);
-
-    // Scroll indicators
-    // (Simple approach: no separate indicator objects, just visual hint in list)
+  private openTargets(item: ItemDef) {
+    const monsters = new ItemTargetView(this, this.party, (m) => canUseItem(item, m));
+    this.view = { mode: "target", item, monsters };
   }
 
-  private updateDescription() {
-    const entry = this.itemList[this.selected];
-    if (!entry) {
-      this.descLabel.setText("");
+  private useOn(item: ItemDef, targetIndex: number) {
+    if (this.battle) {
+      this.closeBattle({ type: "item", itemSlug: item.slug, targetIndex });
       return;
     }
+    const target = this.party[targetIndex];
+    const result = itemResult(item, target);
+    applyItemResult(target, result);
+    if (item.consumable) removeItem(session.player.inventory, item.slug);
+    debugBridge.emit("bag_use_item", { item: item.slug, target: target.slug, targetIndex });
 
-    const { item } = entry;
-    const usable = item.usableIn.includes("overworld");
-    this.descLabel.setText(
-      `${item.name}\n\n${item.description}${usable ? "\n\n[Use with ENTER]" : "\n\n(Not usable here)"}`,
-    );
+    debugBridge.emit("pause_menu_closed", {});
+    this.scene.stop("PauseMenuScene");
+    this.scene.resume("OverworldScene", { message: itemResultText(result) });
+    this.scene.stop();
   }
 
-  // --- Messages ---
-
-  private showMessage(text: string) {
-    this.messageLabel.setText(text);
-    if (this.messageTimer) this.messageTimer.destroy();
-    this.messageTimer = this.time.delayedCall(2500, () => {
-      this.messageLabel.setText("");
-    });
-  }
-
-  // --- Close ---
-
-  private closeScreen() {
-    this.scene.stop("BagScene");
+  private close() {
+    if (this.battle) {
+      this.closeBattle(null);
+      return;
+    }
+    if (this.previousScene) debugBridge.setScene(this.previousScene);
     this.scene.resume("PauseMenuScene");
+    this.scene.stop();
   }
 
-  // --- Input helpers ---
-
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
+  private closeBattle(choice: BagChoice | null) {
+    const onClose = this.battle!.onClose;
+    if (this.previousScene) debugBridge.setScene(this.previousScene);
+    this.scene.resume("CombatScene");
+    this.scene.stop();
+    onClose(choice);
   }
 
-  private isConfirmPressed(): boolean {
-    return (
-      this.justPressed("confirm") ||
-      this.justPressed("confirmZ") ||
-      this.justPressed("confirmEnter")
+  // --- Drawing ---
+
+  private drawList() {
+    this.list.removeAll(true);
+    const entries = this.pages[this.page];
+    this.pageNumber.setText(`${this.page + 1}/${this.pages.length}`);
+    entries.forEach(({ item, count }, i) => {
+      const y = LIST.y + i * LIST.rowHeight;
+      this.list.add(addText(this, LIST.x, y, `${item.name} x ${count}`, SMALL));
+    });
+    const entry = entries[this.selected];
+    this.picture.setVisible(!!entry);
+    this.description.setText(entry?.item.description ?? "");
+    if (!entry) return;
+
+    const cursorY = LIST.y + this.selected * LIST.rowHeight;
+    this.list.add(addText(this, LIST.x - 8, cursorY, CURSOR_CHAR, SMALL));
+    // The picture jumps out of the backpack.
+    this.tweens.killTweensOf(this.picture);
+    this.picture.setTexture(itemTexture(entry.item)).setY(BACKPACK.y);
+    this.tweens.add({ targets: this.picture, y: PICTURE.y, duration: 200 });
+  }
+
+  private openConfirm(item: ItemDef, selected: number) {
+    if (this.view.mode === "confirm") this.closeConfirm();
+    const { x, y, width, height, rowHeight } = CONFIRM;
+    const border = this.add
+      .nineslice(0, 0, "dialog-border", undefined, width, height, 3, 3, 3, 3)
+      .setOrigin(0);
+    const labels = CONFIRM_OPTIONS.map((text, i) =>
+      addText(this, 15, 5 + i * rowHeight, text, SMALL),
     );
+    const cursor = addText(this, 6, 5 + selected * rowHeight, CURSOR_CHAR, SMALL);
+    const content = this.add.container(x, y, [border, ...labels, cursor]).setDepth(20);
+    this.view = { mode: "confirm", item, selected, content };
   }
 
-  private isBackPressed(): boolean {
-    return this.justPressed("back") || this.justPressed("backX") || this.justPressed("backspace");
+  private closeConfirm() {
+    if (this.view.mode !== "confirm") return;
+    this.view.content.destroy();
+    this.view = { mode: "browse" };
   }
 
   // --- Debug ---
 
+  /** Chooses the option with this index in the open list, as the arrow keys and ENTER would. */
+  debugSelectChoice(index: number): void {
+    const { view } = this;
+    if (view.mode === "browse") {
+      if (!this.pages[this.page][index]) return;
+      this.selected = index;
+      this.drawList();
+    } else if (view.mode === "confirm") {
+      this.openConfirm(view.item, index);
+    } else if (view.mode === "target" && !view.monsters.select(index)) {
+      return;
+    }
+    this.confirm();
+  }
+
   getDebugState(): Record<string, unknown> {
+    const { view } = this;
     return {
       bagScreen: {
-        mode: this.mode,
+        mode: view.mode,
+        items: this.pages[this.page].map((e) => `${e.item.slug} x ${e.count}`),
+        page: this.page,
+        pageCount: this.pages.length,
         selected: this.selected,
-        targetIndex: this.targetIndex,
-        itemCount: this.itemList.length,
+        targetIndex: view.mode === "target" ? view.monsters.selected : null,
       },
     };
   }

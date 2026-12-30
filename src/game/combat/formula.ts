@@ -57,35 +57,3 @@ export function rollFleeChance(attempts: number, userLevel: number, targetLevel:
   const chance = Math.min(0.95, 0.4 + 0.15 * (attempts + userLevel - targetLevel));
   return Math.random() < chance;
 }
-
-// Values from upstream's config_capture.yaml and config_monster.yaml.
-const SHAKE_CONSTANT = 524325;
-const SHAKE_DENOMINATOR = 8;
-const SHAKE_DIVISOR = 65536;
-const MAX_CATCH_RATE = 100;
-
-/**
- * The highest roll that still passes one shake, as `shake_check` in upstream's formula.py.
- * STORY-0257 replaces this and adds the catch resistance of each monster and statuses.
- */
-export function shakeCheck(target: Monster, ballModifier: number): number {
-  const { maxHp, currentHp, slug } = target;
-  const catchCheck =
-    ((3 * maxHp - 2 * currentHp) * MONSTERS[slug].catchRate * ballModifier) / (3 * maxHp);
-  const curve = Math.sqrt(Math.sqrt(MAX_CATCH_RATE / catchCheck));
-  return Math.floor(SHAKE_CONSTANT / (curve * SHAKE_DENOMINATOR));
-}
-
-/** Rolls each shake. The monster breaks out at the first roll above `shakeValue`. */
-export function attemptCapture(
-  shakeValue: number,
-  totalShakes = 4,
-): { success: boolean; shakes: number } {
-  for (let i = 0; i < totalShakes; i++) {
-    const roll = Math.floor(Math.random() * (SHAKE_DIVISOR + 1));
-    if (roll > shakeValue) {
-      return { success: false, shakes: i + 1 };
-    }
-  }
-  return { success: true, shakes: totalShakes };
-}

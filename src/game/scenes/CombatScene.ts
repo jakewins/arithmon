@@ -4,10 +4,12 @@ import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { ELEMENT_SLUGS } from "../data/elements";
-import { type ItemDef } from "../item/item";
-import { type Inventory, getInventoryItems } from "../item/inventory";
-import { canUseItem } from "../item/validation";
 import { playMenuSound, playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
+import { ITEMS } from "../data/items";
+import { isDaytime } from "../data/encounters";
+import { type Inventory } from "../item/inventory";
+import { itemTexture, loadItemPictures } from "../ui/itemPicture";
+import type { BattleBagData } from "./BagScene";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { session } from "../session";
 import { markSeen, markCaught } from "../model/monsterRegistry";
@@ -187,7 +189,7 @@ const ELEMENT_ICON_KEY = (slug: string) => `combat-element-${slug}`;
 const RANGE_ICON_KEY = (range: string) => `combat-range-${range}`;
 const RANGE_SLUGS = ["melee", "ranged"] as const;
 
-type MenuMode = "hidden" | "main" | "techniques" | "party" | "items" | "item_target";
+type MenuMode = "hidden" | "main" | "techniques" | "party" | "bag";
 
 // 2x2 main menu layout
 const MAIN_MENU_ITEMS = [
@@ -275,18 +277,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private partySelected = 0;
   private forceSwap = false;
 
-  // Item submenu
-  private itemLabels: Phaser.GameObjects.Text[] = [];
-  private itemCursor!: Phaser.GameObjects.Text;
-  private itemSelected = 0;
-  private combatItems: Array<{ item: ItemDef; count: number }> = [];
-
-  // Item target selection (reuses party labels)
-  private pendingItem: ItemDef | null = null;
-  private itemTargetLabels: Phaser.GameObjects.Text[] = [];
-  private itemTargetCursor!: Phaser.GameObjects.Text;
-  private itemTargetSelected = 0;
-
   private inventory!: Inventory;
   private goldReward = 0;
   private menuMode: MenuMode = "hidden";
@@ -294,6 +284,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   // Capture animation state
   private captureBall: Phaser.GameObjects.Image | null = null;
   private captureShakeIndex = 0;
+  /** Texture of the last ball thrown. */
+  private thrownBall = itemTexture(ITEMS.tuxeball);
 
   // Key state for edge detection
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
@@ -322,6 +314,11 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     if (!this.textures.exists(BORDER_TEXTURE)) {
       this.load.image(BORDER_TEXTURE, "assets/ui/dialog-border.png");
     }
+
+    loadItemPictures(
+      this,
+      Object.values(ITEMS).filter((i) => i.throwable),
+    );
 
     // Battle backgrounds
     for (const env of BATTLE_ENVIRONMENTS) {
@@ -399,6 +396,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // Mark enemy species as seen in the journal
     markSeen(session.monsterRegistry, data.enemyMonster.slug);
 
+    this.machine.playerName = session.player.name;
+    this.machine.isDaytime = isDaytime(session.timeStage);
     this.machine.onCapture = (monster: Monster) => {
       markCaught(session.monsterRegistry, monster.slug);
       if (session.player.monsters.length < PARTY_LIMIT) {
@@ -415,10 +414,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.techSelected = 0;
     this.partySelected = 0;
     this.forceSwap = false;
-    this.itemSelected = 0;
-    this.itemTargetSelected = 0;
-    this.pendingItem = null;
-    this.combatItems = [];
     this.prevKeys = {};
     this.captureBall = null;
     this.captureShakeIndex = 0;
@@ -665,14 +660,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.partyCursor = addText(this, 0, 0, CURSOR_CHAR, SMALL);
     this.partyCursor.setDepth(101);
 
-    // Item cursor
-    this.itemCursor = addText(this, 0, 0, CURSOR_CHAR, SMALL);
-    this.itemCursor.setDepth(101);
-
-    // Item target cursor
-    this.itemTargetCursor = addText(this, 0, 0, CURSOR_CHAR, SMALL);
-    this.itemTargetCursor.setDepth(101);
-
     // Setup keyboard
     this.keys = {
       up: this.input.keyboard!.addKey(KEY_UP),
@@ -686,31 +673,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       backX: this.input.keyboard!.addKey(KEY_X),
       backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
     };
-
-    // Generate tuxeball texture (8x8 red/white ball)
-    if (!this.textures.exists("tuxeball")) {
-      const gfx = this.add.graphics();
-      // White bottom half
-      gfx.fillStyle(0xffffff);
-      gfx.fillCircle(4, 4, 4);
-      // Red top half
-      gfx.fillStyle(0xcc3333);
-      gfx.fillRect(0, 0, 8, 4);
-      gfx.fillCircle(4, 4, 4);
-      // Cut bottom half back to white
-      gfx.fillStyle(0xffffff);
-      gfx.fillRect(0, 4, 8, 4);
-      // Black divider line
-      gfx.fillStyle(0x222222);
-      gfx.fillRect(0, 3, 8, 1);
-      // Center button
-      gfx.fillStyle(0xffffff);
-      gfx.fillCircle(4, 4, 1);
-      gfx.fillStyle(0x222222);
-      gfx.strokeCircle(4, 4, 1);
-      gfx.generateTexture("tuxeball", 8, 8);
-      gfx.destroy();
-    }
 
     this.setMenuMode("hidden");
     this.updateHpBars();
@@ -744,10 +706,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       this.updateTechMenu();
     } else if (this.menuMode === "party") {
       this.updatePartyMenu();
-    } else if (this.menuMode === "items") {
-      this.updateItemMenu();
-    } else if (this.menuMode === "item_target") {
-      this.updateItemTargetMenu();
     }
 
     // Update prev key state
@@ -777,16 +735,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       if (index >= 0 && index < this.machine.party.length) {
         this.partySelected = index;
         this.confirmPartyMenu();
-      }
-    } else if (this.menuMode === "items") {
-      if (index >= 0 && index < this.combatItems.length) {
-        this.itemSelected = index;
-        this.confirmItemMenu();
-      }
-    } else if (this.menuMode === "item_target") {
-      if (index >= 0 && index < this.machine.party.length) {
-        this.itemTargetSelected = index;
-        this.confirmItemTargetMenu();
       }
     }
   }
@@ -885,10 +833,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.techPopupBorder.setVisible(false);
     this.clearPartyLabels();
     this.partyCursor.setVisible(false);
-    this.clearItemLabels();
-    this.itemCursor.setVisible(false);
-    this.clearItemTargetLabels();
-    this.itemTargetCursor.setVisible(false);
 
     // Info card is technique-specific; clear when leaving techniques mode.
     if (mode !== "techniques") {
@@ -920,16 +864,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       this.partyCursor.setVisible(true);
       this.updatePartyCursorPosition();
       debugBridge.emit("combat_menu", { mode: "party", forceSwap: this.forceSwap });
-    } else if (mode === "items") {
-      this.buildItemLabels();
-      this.itemCursor.setVisible(true);
-      this.updateItemCursorPosition();
-      debugBridge.emit("combat_menu", { mode: "items" });
-    } else if (mode === "item_target") {
-      this.buildItemTargetLabels();
-      this.itemTargetCursor.setVisible(true);
-      this.updateItemTargetCursorPosition();
-      debugBridge.emit("combat_menu", { mode: "item_target", item: this.pendingItem?.slug });
     }
   }
 
@@ -996,18 +930,9 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.forceSwap = false;
         this.setMenuMode("party");
         break;
-      case "ITEM": {
-        this.combatItems = getInventoryItems(this.inventory).filter((e) =>
-          e.item.usableIn.includes("combat"),
-        );
-        if (this.combatItems.length === 0) {
-          this.messageText.setText("No items!");
-          return;
-        }
-        this.itemSelected = 0;
-        this.setMenuMode("items");
+      case "ITEM":
+        this.openBag();
         break;
-      }
       case "RUN":
         if (!this.machine.isWild) {
           this.messageText.setText("Can't escape from a trainer battle!");
@@ -1368,174 +1293,30 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
   }
 
-  // --- Item submenu ---
+  // --- Bag ---
 
-  private buildItemLabels() {
-    this.clearItemLabels();
-    const baseX = LEFT_W + PAD_X + 8;
-    const baseY = BOX_Y + PAD_Y;
-
-    for (let i = 0; i < this.combatItems.length; i++) {
-      const entry = this.combatItems[i];
-      const label = addText(
-        this,
-        baseX,
-        baseY + i * OPTION_H,
-        `${entry.item.name} x${entry.count}`,
-        SMALL,
-      );
-      label.setDepth(101);
-      this.itemLabels.push(label);
-    }
-
-    this.messageText.setText("Choose an item:");
-  }
-
-  private clearItemLabels() {
-    for (const label of this.itemLabels) label.destroy();
-    this.itemLabels = [];
-  }
-
-  private updateItemMenu() {
-    const count = this.combatItems.length;
-
-    if (this.justPressed("up")) {
-      this.itemSelected = (this.itemSelected - 1 + count) % count;
-      this.updateItemCursorPosition();
-    }
-    if (this.justPressed("down")) {
-      this.itemSelected = (this.itemSelected + 1) % count;
-      this.updateItemCursorPosition();
-    }
-
-    if (this.isBackPressed()) {
-      this.itemSelected = 0;
-      this.setMenuMode("main");
-      return;
-    }
-
-    if (this.isConfirmPressed()) {
-      this.confirmItemMenu();
-    }
-  }
-
-  private updateItemCursorPosition() {
-    const baseX = LEFT_W + PAD_X;
-    const baseY = BOX_Y + PAD_Y;
-    this.itemCursor.setPosition(baseX, baseY + this.itemSelected * OPTION_H);
-  }
-
-  private confirmItemMenu() {
-    const entry = this.combatItems[this.itemSelected];
-    if (!entry) return;
-
-    if (entry.item.category === "capture") {
-      if (!this.machine.isWild) {
-        this.messageText.setText("Can't capture trainer monsters!");
-        return;
-      }
-      this.setMenuMode("hidden");
-      this.queueEvents(this.machine.submitAction({ type: "capture", itemSlug: entry.item.slug }));
-      return;
-    }
-
-    // Check if any party member is a valid target
-    const hasTarget = this.machine.party.some((m) => canUseItem(entry.item, m, "combat"));
-    if (!hasTarget) {
-      this.messageText.setText("No valid targets!");
-      return;
-    }
-
-    this.pendingItem = entry.item;
-    this.itemTargetSelected = 0;
-    this.setMenuMode("item_target");
-  }
-
-  // --- Item target selection ---
-
-  private buildItemTargetLabels() {
-    this.clearItemTargetLabels();
-    const party = this.machine.party;
-    const baseX = LEFT_W + PAD_X + 8;
-    const baseY = BOX_Y + PAD_Y;
-    const PARTY_ROW_H = 8;
-
-    for (let i = 0; i < party.length; i++) {
-      const mon = party[i];
-      const valid = this.pendingItem ? canUseItem(this.pendingItem, mon, "combat") : false;
-      let text = `${mon.name} ${mon.currentHp}/${mon.maxHp}`;
-      if (mon.fainted) text += " KO";
-
-      const color = valid ? TEXT_COLOR : DISABLED_COLOR;
-      const label = addText(this, baseX, baseY + i * PARTY_ROW_H, text, withColor(SMALL, color));
-      label.setDepth(101);
-      this.itemTargetLabels.push(label);
-    }
-
-    this.messageText.setText(`Use ${this.pendingItem?.name} on whom?`);
-  }
-
-  private clearItemTargetLabels() {
-    for (const label of this.itemTargetLabels) label.destroy();
-    this.itemTargetLabels = [];
-  }
-
-  private updateItemTargetMenu() {
-    const count = this.machine.party.length;
-
-    if (this.justPressed("up")) {
-      this.itemTargetSelected = (this.itemTargetSelected - 1 + count) % count;
-      this.updateItemTargetCursorPosition();
-    }
-    if (this.justPressed("down")) {
-      this.itemTargetSelected = (this.itemTargetSelected + 1) % count;
-      this.updateItemTargetCursorPosition();
-    }
-
-    if (this.isBackPressed()) {
-      this.pendingItem = null;
-      this.itemTargetSelected = 0;
-      this.setMenuMode("items");
-      return;
-    }
-
-    if (this.isConfirmPressed()) {
-      this.confirmItemTargetMenu();
-    }
-  }
-
-  private updateItemTargetCursorPosition() {
-    const baseX = LEFT_W + PAD_X;
-    const baseY = BOX_Y + PAD_Y;
-    const PARTY_ROW_H = 8;
-    this.itemTargetCursor.setPosition(baseX, baseY + this.itemTargetSelected * PARTY_ROW_H);
-  }
-
-  private confirmItemTargetMenu() {
-    const item = this.pendingItem;
-    if (!item) return;
-
-    const target = this.machine.party[this.itemTargetSelected];
-    if (!target || !canUseItem(item, target, "combat")) {
-      if (target?.fainted && !item.effects.some((e) => e.type === "revive")) {
-        this.messageText.setText(`${target.name} has fainted!`);
-      } else if (target && !target.fainted && target.currentHp >= target.maxHp) {
-        this.messageText.setText(`${target.name} is already at full HP!`);
-      } else {
-        this.messageText.setText("Can't use that here!");
-      }
-      return;
-    }
-
-    this.pendingItem = null;
-    this.setMenuMode("hidden");
-    this.queueEvents(
-      this.machine.submitAction({
-        type: "item",
-        itemSlug: item.slug,
-        targetIndex: this.itemTargetSelected,
-      }),
-    );
+  private openBag() {
+    this.setMenuMode("bag");
+    const { party, enemy, isWild, inventory } = this.machine;
+    const battle: BattleBagData = {
+      party,
+      enemy,
+      isWild,
+      inventory,
+      onClose: (choice) => {
+        // The keys that went up while this scene slept still count as down.
+        this.input.keyboard!.resetKeys();
+        if (choice) {
+          this.setMenuMode("hidden");
+          if (choice.type === "capture") this.thrownBall = itemTexture(ITEMS[choice.itemSlug]);
+          this.queueEvents(this.machine.submitAction(choice));
+        } else {
+          this.setMenuMode("main");
+        }
+      },
+    };
+    this.scene.pause();
+    this.scene.launch("BagScene", { battle });
   }
 
   // --- HP / DP / Labels ---
@@ -1791,7 +1572,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     // --- Capture animations ---
     if (event.type === "item_used" && this.eventQueue[0]?.type === "capture_shake") {
-      this.playCaptureThrowAnimation(() => this.processNextEvent());
+      this.playCaptureThrowAnimation(this.thrownBall, () => this.processNextEvent());
       return;
     }
     if (event.type === "capture_shake") {
@@ -1875,12 +1656,12 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   // --- Capture animation methods ---
 
-  private playCaptureThrowAnimation(onComplete: () => void) {
+  private playCaptureThrowAnimation(texture: string, onComplete: () => void) {
     this.captureShakeIndex = 0;
 
     // Create ball at player position
-    const ball = this.add.image(PLAYER_SPRITE_X, PLAYER_SPRITE_Y - 20, "tuxeball");
-    ball.setScale(1.5);
+    const ball = this.add.image(PLAYER_SPRITE_X, PLAYER_SPRITE_Y - 20, texture);
+    ball.setScale(0.5);
     ball.setDepth(10);
     this.captureBall = ball;
 
@@ -1912,10 +1693,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
           duration: 400,
           ease: "Power2",
           onComplete: () => {
-            // Ball drops to ground (island surface)
+            // Ball drops to the island, above the HUD
             this.tweens.add({
               targets: ball,
-              y: ENEMY_ISLAND_BOTTOM - 6,
+              y: ENEMY_SPRITE_Y - 14,
               duration: 300,
               ease: "Bounce.easeOut",
               onComplete: () => {
@@ -1971,8 +1752,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // Small "click" — scale down briefly then back, with a star flash
     this.tweens.add({
       targets: ball,
-      scaleX: 1.0,
-      scaleY: 1.0,
+      scale: 0.35,
       duration: 150,
       yoyo: true,
       ease: "Power2",
@@ -2042,7 +1822,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     } else if (outcome === "lose") msg = "You lost...";
     else if (outcome === "fled") msg = "Got away safely!";
 
-    this.messageText.setText(msg);
+    // After a catch, the last text stays.
+    if (!this.machine.caught) this.messageText.setText(msg);
 
     // Store outcome in scene data so start_battle action can read it
     if (outcome) {

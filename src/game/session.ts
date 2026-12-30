@@ -90,6 +90,8 @@ export interface GameSession {
    * `npcParties.ts` if there's no dynamic entry. Cleared on new game.
    */
   npcParties: Map<string, Monster[]>;
+  /** Items of other characters, by NPC slug. Use `bagOf` to read or change one. */
+  npcBags: Map<string, Inventory>;
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
   /** Current map environment (can be overridden by set_environment action). */
@@ -169,6 +171,7 @@ function createSession(): GameSession {
     monsterRegistry: createMonsterRegistry(),
     battleResults: [],
     npcParties: new Map(),
+    npcBags: new Map(),
     bills: {},
     environment: "grass",
     inside: false,
@@ -183,6 +186,14 @@ function createSession(): GameSession {
 }
 
 export const session: GameSession = createSession();
+
+/** The items of the player, or of the NPC with this slug. */
+export function bagOf(from: GameSession, character: string): Inventory {
+  if (character === "player") return from.player.inventory;
+  const bag = from.npcBags.get(character) ?? createInventory();
+  from.npcBags.set(character, bag);
+  return bag;
+}
 
 /**
  * Reset the live `session` object back to a fresh-boot state. Mutates the

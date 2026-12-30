@@ -48,7 +48,7 @@ describe("Trainer battle restrictions", () => {
 
   it("capture is blocked in trainer battles", () => {
     const events = machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
-    expect(events.some((e) => e.message === "Can't use that in a trainer battle!")).toBe(true);
+    expect(events).toEqual([]);
     expect(machine.state).toBe("DECISION");
     expect(machine.outcome).toBeNull();
   });
@@ -57,6 +57,7 @@ describe("Trainer battle restrictions", () => {
     machine.submitAction({ type: "run" });
     machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
     expect(machine.turns).toBe(0);
+    player.currentHp--; // A potion is refused at full health.
     drainEvents(machine.submitAction({ type: "item", itemSlug: "potion", targetIndex: 0 }));
     expect(machine.turns).toBe(1);
     enemy.currentHp = 1;
