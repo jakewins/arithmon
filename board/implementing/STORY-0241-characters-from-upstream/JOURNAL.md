@@ -51,3 +51,12 @@ inventory or the upstream commit changes.
   `spawnNpc`; B1, B3, B4 and B5 need STORY-0238, 0245 and 0286.
 - `qa/route2-trainers-test.ts` stops at Marion and at Graf with "Battle did not end within 30s". It does the same
   on `main` at f8de054.
+
+## 2026-12-30: reviewed, needs fix
+
+- `QA.md` has the evidence. The data is right: all 431 characters, their pictures and texts agree with upstream in a
+  check that shares no code with the generator.
+- Main reason: a character created by an event from outside the map's file shows as a black box. On main it is drawn
+  (todo 01). Its criterion is no longer ticked.
+- Smaller: animations after an interrupted load (02), attribution (03), a leftover party (04).
+- For the coordinator: defer Drokoro B1 to STORY-0310, and decide on the picture of `spyder_shopassistant`.
