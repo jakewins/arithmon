@@ -1,12 +1,12 @@
 # Team rules
 
-One agent builds a story, another checks and lands it. Both work in the same worktree, `trees/<name>`, one after the other. The coordinator assigns stories, worktrees and ports.
+One agent builds a story, another checks it, and the coordinator lands it. Both work in the same worktree, `trees/<name>`, one after the other. The coordinator assigns stories, worktrees and ports.
 
 ## Everyone
 
 - Read `CLAUDE.md` and the `code-ethos`, `baseline`, `qa` and `puppeteer` skills in `.claude/skills/` first.
 - Work only in your worktree. `upstream/` is shared and pinned: never write to it. Only the `spyder` campaign is in scope.
-- Do not push by hand. `scripts/land` pushes `main`, which deploys the public site, so land only work that is safe to play. Never use `git stash`: worktrees share it.
+- Only the coordinator runs `scripts/land` or pushes. It pushes `main`, which deploys the public site, so approve only work that is safe to play. Never use `git stash`: worktrees share it.
 - Run games with `HEADLESS=1` and your own server: `ARITHMON_PORT=<port> npm run dev -- --strictPort`. Stop only processes you started.
 - Reuse one browser across checks. Run independent checks side by side, at most 4 at once. Keep a script to about a minute.
 - Throwaway scripts go in `qa/local/`.
@@ -30,5 +30,5 @@ You did not write the change. Try to break it: a false pass costs more than a bo
 2. Read the diff against the story, `code-ethos` and the upstream source. Check that baselines were observed and not guessed, and that no check or test was weakened.
 3. Run the `qa` skill on each baseline and write `QA.md`. Verify the criteria yourself. Do not rely on the journal.
 4. Fix nothing except trivial slips, and list those.
-5. Pass: regenerate the campaign inventory if the story asks for it, tick the criteria you verified, add a journal entry, move the story to `board/done/`, commit and run `scripts/land`. If `main` moved in a way that touches this work, check again before landing.
-6. Needs fix: write todos in `todos/open/`, add a journal entry, move the story to `board/implementing/` and commit. Do not land. Its builder continues in the same worktree.
+5. Pass: regenerate the campaign inventory if the story asks for it, tick the criteria you verified, add a journal entry, move the story to `board/done/` and commit. Report that it is ready to land.
+6. Needs fix: write todos in `todos/open/`, add a journal entry, move the story to `board/implementing/` and commit. Its builder continues in the same worktree.
