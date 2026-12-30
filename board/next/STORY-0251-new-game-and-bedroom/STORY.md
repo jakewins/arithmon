@@ -35,9 +35,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Variable states to check for walkability
 
-These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
-
-- `spyder_bedroom`: `spyder_intro:yes`
+- None. While `spyder_intro` is not set the player cannot walk: the question covers the bedroom and both answers lead to the scoop (`baseline/map/spyder_bedroom` B15). The default state is enough.
 
 ## Baselines to capture
 

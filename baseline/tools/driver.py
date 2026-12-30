@@ -109,7 +109,7 @@ def upstream_commit() -> str:
     ).strip()
 
 
-def _prepare_process(scale: int) -> None:
+def _prepare_process(scale: int, title: bool) -> None:
     """Point upstream at a throwaway home and at our clock. Must run before the first import."""
     if "tuxemon" in sys.modules:
         raise DriverError("make one Game per process")
@@ -131,7 +131,7 @@ def _prepare_process(scale: int) -> None:
             "splash": False,
             "vsync": False,
         },
-        "game": {"recompile_translations": False, "skip_titlescreen": True},
+        "game": {"recompile_translations": False, "skip_titlescreen": not title},
     }
     (user / "tuxemon.yaml").write_text(json.dumps(config))
     # Upstream reads "mods" from the working directory, and its stray writes must not go upstream.
@@ -170,6 +170,7 @@ class Game:
     `variables` adds to POST_INTRO; use None to remove a variable, or intro=True for no defaults.
     `party` holds (slug, level). `hour` is the game's hour of day. `scale` is upstream's display
     scale: 1 is fast, 5 is what players get by default and lays out menus a little differently.
+    `title=True` ignores all but `seed` and `scale`, and starts at the title: see new_game().
     """
 
     def __init__(
@@ -190,9 +191,10 @@ class Game:
         scale: int = 1,
         out: str | Path | None = None,
         settle: bool = True,
+        title: bool = False,
     ) -> None:
         self.out = (Path(out) if out else Path(sys.argv[0]).parent).resolve()
-        _prepare_process(scale)
+        _prepare_process(scale, title)
         self.frame = 0
         self.drawing = True
         self.dialog_log: list[dict[str, Any]] = []
@@ -231,6 +233,10 @@ class Game:
 
         # From here on this follows upstream's GameLauncher.launch.
         self.client.push_state("BackgroundState")
+        if title:
+            self.client.push_state("IntroState")
+            self.step(30)
+            return
         self.player = NPC.create_player(local_session, slug="npc_red")
         chosen = {**({} if intro else POST_INTRO), **(variables or {})}
         self.set_variables(chosen)
@@ -250,6 +256,13 @@ class Game:
         if settle:
             # The map creates its NPCs, and the teleport state ends.
             self.step(30)
+
+    def new_game(self) -> None:
+        """From the title, press a key and choose New Game, as a player does. Needs title=True."""
+        self.press("a", after=30)
+        self.choose("new game")
+        self.player = self.session.player
+        self.start_variables = {}
 
     def __enter__(self) -> Game:
         return self
@@ -888,4 +901,7 @@ def _box_tiles(box: Any) -> list[Tile]:
 
 def _item_label(item: Any) -> str:
     thing = item.game_object
+    if type(thing).__name__ == "InputMenuObj":  # A key of the name entry screen.
+        keys = {"backspace": "←", "confirm": "END", "pick_random": "RANDOM", "empty": ""}
+        return str(thing.char or keys[thing.action.__name__])
     return str(item.label or getattr(thing, "name", None) or thing)
