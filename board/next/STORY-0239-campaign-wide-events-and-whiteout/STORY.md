@@ -43,6 +43,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
+- [ ] Deferred from STORY-0241: fact B8 of `baseline/npc/spyder_route2_roddick` passes. After losing to him the player is moved away and he says nothing.
 - [ ] Lose to Billie in Paper Town and to a wild monster on Route 1. Both times the player wakes where upstream puts them and can walk on.
 - [ ] The campaign file's events run after a map change and after loading a save.
 - [ ] No event from the file logs an unknown name except those owned by later stories. The story journal lists them with their story.

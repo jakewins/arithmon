@@ -10,6 +10,8 @@ One agent builds a story, another checks it, and the coordinator lands it. Both 
 - Run games with `HEADLESS=1` and your own server: `ARITHMON_PORT=<port> npm run dev -- --strictPort`. Stop only processes you started.
 - Reuse one browser across checks. Run independent checks side by side, at most 4 at once. Keep a script to about a minute.
 - Throwaway scripts go in `qa/local/`.
+- The scratchpad directory is shared. Use only a subfolder named after your worktree.
+- If a baseline fact needs a feature that another story builds, the coordinator may defer it: it becomes an acceptance criterion of that story. Only the coordinator defers.
 - Report what you did not check. Never count it as passing.
 - End commit messages with `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`.
 
