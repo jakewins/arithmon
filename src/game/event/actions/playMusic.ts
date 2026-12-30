@@ -1,12 +1,8 @@
-import type { EventAction, EventContext } from "../types";
+import { playMusic } from "../../audio";
+import type { EventAction } from "../types";
 import { registerAction } from "../registry";
 
-/**
- * `play_music <key>` — we don't have an audio engine yet, but we still record
- * the current track on the session so the `music_playing` condition can gate
- * the "Play Music" trigger to fire only once per map (otherwise paper_town
- * would re-fire it every frame, flooding the log).
- */
+/** `play_music <name>` fades to another tune. An unknown name gives silence, as upstream. */
 class PlayMusicAction implements EventAction {
   type = "play_music";
   done = false;
@@ -16,11 +12,8 @@ class PlayMusicAction implements EventAction {
     this.key = args[0];
   }
 
-  start(ctx: EventContext): void {
-    if (ctx.session.musicPlaying !== this.key) {
-      console.log(`[play_music] ${this.key} (stub — no audio yet)`);
-    }
-    ctx.session.musicPlaying = this.key;
+  start(): void {
+    playMusic(this.key, { fadePrevious: true });
     this.done = true;
   }
 

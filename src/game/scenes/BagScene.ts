@@ -1,4 +1,5 @@
 import { Scene } from "phaser";
+import { playMenuSound } from "../audio";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { session } from "../session";
 import { getInventoryItems, removeItem } from "../item/inventory";
@@ -159,6 +160,8 @@ export class BagScene extends Scene implements DebugStateProvider {
   }
 
   update() {
+    playMenuSound(this.keys, this.prevKeys);
+
     if (this.mode === "browse") {
       this.updateBrowse();
     } else if (this.mode === "target") {

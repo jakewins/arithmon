@@ -1,4 +1,5 @@
 import { Scene } from "phaser";
+import { playMenuSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { session } from "../session";
 import { PARTY_LIMIT } from "../model/Monster";
@@ -185,6 +186,8 @@ export class PartyScreen extends Scene implements DebugStateProvider, DebugComma
   }
 
   update() {
+    if (this.mode !== "summary") playMenuSound(this.keys, this.prevKeys);
+
     if (this.mode === "browse") {
       this.updateBrowse();
     } else if (this.mode === "context") {

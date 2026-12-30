@@ -1,4 +1,5 @@
 import { Scene } from "phaser";
+import { playMenuSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { session } from "../session";
 import { MONSTERS, type MonsterDef } from "../data/monsters";
@@ -157,6 +158,8 @@ export class JournalScene extends Scene implements DebugStateProvider, DebugComm
   }
 
   update() {
+    playMenuSound(this.keys, this.prevKeys);
+
     if (this.mode === "list") {
       this.updateList();
     } else if (this.mode === "detail") {

@@ -27,7 +27,7 @@ describe("CombatMachine", () => {
   it("intro transitions to DECISION and emits intro event", () => {
     const events = machine.intro();
     expect(machine.state).toBe("DECISION");
-    expect(events).toHaveLength(1);
+    expect(events.filter((e) => e.message !== "")).toHaveLength(1);
     expect(events[0].type).toBe("intro");
     expect(events[0].message).toContain("Rockitten");
   });

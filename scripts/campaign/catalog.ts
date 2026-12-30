@@ -1,6 +1,7 @@
 /** Compares monsters, techniques, items and other records the campaign uses. */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { MUSIC_FILES, SOUND_FILES } from "../../src/game/data/audio";
 import { getEncounterTable } from "../../src/game/data/encounters";
 import { ITEMS } from "../../src/game/data/items";
 import { MONSTERS } from "../../src/game/data/monsters";
@@ -357,10 +358,12 @@ export function buildCatalog(events: Placed) {
   };
   const sound = (folder: string, records: Map<string, FileRecord>) => (slug: string) =>
     `${folder}/${records.get(slug)?.file ?? "unknown"}`;
-  const silent =
-    (records: Map<string, FileRecord>) =>
-    (slug: string): [Status, string[]] =>
-      records.has(slug) ? ["missing", []] : ["unverified", ["upstream has no such record"]];
+  const shipped =
+    (records: Map<string, FileRecord>, files: Record<string, string | null>) =>
+    (slug: string): [Status, string[]] => {
+      if (!records.has(slug)) return ["unverified", ["upstream has no such record"]];
+      return files[slug] ? ["matches", []] : ["missing", ["no file with a clear licence"]];
+    };
   const haveStatus = (s: string) =>
     STATUS_SLUGS.some((o) => o === s || (o === "poisoned" && s === "poison"));
   return {
@@ -377,7 +380,7 @@ export function buildCatalog(events: Placed) {
     encounters: uses.encounter.entries(file("encounter"), (s) =>
       judgeTable(db.encounter.get(s), s),
     ),
-    music: uses.music.entries(sound("music", db.music), silent(db.music)),
-    sounds: uses.sounds.entries(sound("sounds", db.sounds), silent(db.sounds)),
+    music: uses.music.entries(sound("music", db.music), shipped(db.music, MUSIC_FILES)),
+    sounds: uses.sounds.entries(sound("sounds", db.sounds), shipped(db.sounds, SOUND_FILES)),
   };
 }

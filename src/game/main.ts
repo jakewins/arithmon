@@ -13,6 +13,7 @@ import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
 import { LevelUpPopupScene } from "./scenes/LevelUpPopupScene";
 import { ShopScene } from "./scenes/ShopScene";
 import { BagScene } from "./scenes/BagScene";
+import { unlockAudioOnInput } from "./audio";
 import { debugBridge } from "./debug";
 import { loadGame } from "./save";
 
@@ -27,6 +28,8 @@ const config: Phaser.Types.Core.GameConfig = {
   parent: "game-container",
   backgroundColor: "#1a1a2e",
   pixelArt: true,
+  // audio.ts plays all sound. Phaser would open a second audio context.
+  audio: { noAudio: true },
   scale: {
     // We size the canvas ourselves on every parent resize (see
     // snapToIntegerZoom below) so pixel art lands on whole pixels.
@@ -93,6 +96,7 @@ const StartGame = async (parent: string): Promise<Game> => {
   // still boots the game (with a fallback face).
   await ensureUiFontLoaded();
 
+  unlockAudioOnInput();
   const game = new Game({ ...config, parent });
 
   const apply = () => snapToIntegerZoom(game);

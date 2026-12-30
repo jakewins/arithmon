@@ -2,6 +2,7 @@ import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { t } from "../../i18n";
 import { formatText } from "../../textFormatter";
+import { playSound } from "../../audio";
 import { debugBridge } from "../../debug";
 import { SCREEN_W, SCREEN_H } from "../../screen";
 import { addText, BODY } from "../../ui/textStyle";
@@ -107,6 +108,7 @@ class TranslatedDialogChoiceAction implements EventAction {
       this.selected = (this.selected + 1) % this.options.length;
     }
 
+    if ((upDown && !this.prevUp) || (downDown && !this.prevDown)) playSound("sound_menu_select");
     this.prevUp = upDown;
     this.prevDown = downDown;
 

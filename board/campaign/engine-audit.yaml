@@ -52,8 +52,11 @@ actions:
   open_shop:
     { status: differs, note: "Knows three shops, items only. No monster shop and no stock limits." }
   play_music:
-    { status: differs, note: "Remembers the name so music_playing works. Nothing is heard." }
-  play_sound: { status: differs, note: "Writes to the log. Nothing is heard." }
+    {
+      status: matches,
+      note: "The player's volume also applies in battle, where upstream ignores it.",
+    }
+  play_sound: { status: matches, note: "The campaign's one sound here is coinecho." }
   random_encounter:
     {
       status: differs,
@@ -210,7 +213,7 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "Has Tuxemon, Journal, Bag, Save and Close. Upstream adds missions, phone, player card and options.",
+      note: "Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card.",
     }
   party: { status: unverified, note: "PartyScreen" }
   monster-info: { status: unverified, note: "MonsterInfoScene" }

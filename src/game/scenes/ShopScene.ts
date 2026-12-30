@@ -3,6 +3,7 @@ import { type ShopInventory } from "../data/shops";
 import { ITEMS } from "../data/items";
 import { session } from "../session";
 import { addItem, removeItem, getInventoryItems } from "../item/inventory";
+import { playMenuSound } from "../audio";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addText, BODY, withColor } from "../ui/textStyle";
@@ -129,6 +130,8 @@ export class ShopScene extends Scene implements DebugStateProvider {
   }
 
   update() {
+    playMenuSound(this.keys, this.prevKeys);
+
     // Navigation
     if (this.justPressed("left") || this.justPressed("right")) {
       this.tab = this.tab === "buy" ? "sell" : "buy";

@@ -1,6 +1,7 @@
 import type { Direction } from "./event/types";
 import type { PerseusProblem } from "./data/problems";
 import type { ProbedMoves } from "./moveProbe";
+import { getAudioState } from "./audio";
 import { session } from "./session";
 import { Monster, PARTY_LIMIT } from "./model/Monster";
 import { xpForLevel } from "./combat/formula";
@@ -213,6 +214,7 @@ export class DebugBridge {
     const p = session.player;
     return {
       scene: this.activeScene?.scene.key ?? null,
+      audio: getAudioState(),
       session: {
         name: p.name,
         gender: p.gender,
@@ -226,6 +228,7 @@ export class DebugBridge {
         // (`set_environment`) override the static `mapDef` default, plus the
         // current `timeStage` (controlled via `A.setTimeStage`).
         environment: session.environment,
+        musicPlaying: session.musicPlaying,
         timeStage: session.timeStage,
         monsters: p.monsters.map((m) => ({
           id: m.id,

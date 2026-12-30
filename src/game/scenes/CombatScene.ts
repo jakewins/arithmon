@@ -7,6 +7,7 @@ import { ELEMENT_SLUGS } from "../data/elements";
 import { type ItemDef } from "../item/item";
 import { type Inventory, getInventoryItems } from "../item/inventory";
 import { canUseItem } from "../item/validation";
+import { playMenuSound, playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { session } from "../session";
 import { markSeen, markCaught } from "../model/monsterRegistry";
@@ -717,6 +718,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.updateNameLabels();
 
     // Start combat
+    playMusic("music_battle_loop", { level: "battle" });
     this.queueEvents(this.machine.intro());
 
     debugBridge.setScene(this);
@@ -727,11 +729,15 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       // starts where this one ended (covers win, lose, fled, and any debug
       // teardown path). The machine clamps DP into [0, maxDarkPower] already.
       session.player.darkPower = this.machine.darkPower;
+      stopMusic();
+      resumePreviousMusic();
       debugBridge.emit("scene_stopped", { scene: "CombatScene" });
     });
   }
 
   update() {
+    if (this.menuMode !== "hidden") playMenuSound(this.keys, this.prevKeys);
+
     if (this.menuMode === "main") {
       this.updateMainMenu();
     } else if (this.menuMode === "techniques") {
@@ -1718,6 +1724,11 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
   }
 
+  private playEventAudio({ sounds, music }: CombatEvent) {
+    for (const sound of sounds ?? []) playSound(sound, "battle");
+    if (music) playMusic(music, { level: "battle" });
+  }
+
   private processNextEvent() {
     if (this.eventQueue.length === 0) {
       this.processing = false;
@@ -1741,6 +1752,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // Fire it the moment the corresponding message is displayed so the
     // HUD tween (below) animates the bar to the freshly-mutated value.
     event.apply?.();
+    this.playEventAudio(event);
 
     // Quiet decrement-only events (e.g. sleep mid-duration) carry an
     // empty message; skip narration entirely and advance immediately.
@@ -1810,6 +1822,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     if (this.eventQueue.length === 0) return null;
     const event = this.eventQueue.shift()!;
     event.apply?.();
+    this.playEventAudio(event);
     if (event.message !== "") {
       this.messageText.setText(event.message);
       this.tweenHpBars();

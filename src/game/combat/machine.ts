@@ -8,6 +8,7 @@ import { calculateXpReward, rollFleeChance, shakeCheck, attemptCapture } from ".
 import { executeTechnique, type ExecutorEvent } from "./techniqueExecutor";
 import { gatesAction, tickStatuses } from "./statusHandler";
 import { STATUSES } from "../data/statuses";
+import { MONSTER_SOUNDS, TECHNIQUE_SOUNDS } from "../data/audio";
 import { debugBridge } from "../debug";
 
 export type CombatState = "INTRO" | "DECISION" | "ACTION" | "RESOLVE" | "FORCE_SWAP" | "END";
@@ -84,7 +85,13 @@ export interface CombatEvent {
    * caller's responsibility — `apply` is invoked exactly once per event.
    */
   apply?: () => void;
+  /** Upstream's names of the sounds and the tune that start with `message`. */
+  sounds?: string[];
+  music?: string;
 }
+
+/** Upstream plays this for a swap and for what a status does. */
+const PULSE_SOUND = "sfx_pulse";
 
 export const MAX_DARK_POWER = 5;
 
@@ -148,7 +155,12 @@ export class CombatMachine {
     const message = this.trainerName
       ? `Trainer ${this.trainerName} wants to battle!`
       : `A wild ${this.enemy.name} appeared!`;
-    return [{ type: "intro", message }];
+    const calls = [callOf(this.enemy), callOf(this.player)];
+    // The wild monster calls at once and the player's when it comes out. Trainers' come out together.
+    return [
+      { type: "intro", message, sounds: this.isWild ? calls.slice(0, 1) : [] },
+      { type: "intro", message: "", sounds: this.isWild ? calls.slice(1) : calls },
+    ];
   }
 
   /** Check if a party index is valid for swapping to. */
@@ -223,6 +235,7 @@ export class CombatMachine {
       events.push({
         type: "swap_out",
         message: `${oldPlayer.name}, come back!`,
+        sounds: [PULSE_SOUND, callOf(oldPlayer)],
         apply: () => {
           oldPlayer.resetStatStages();
         },
@@ -230,6 +243,7 @@ export class CombatMachine {
       events.push({
         type: "swap_in",
         message: `Go, ${target.name}!`,
+        sounds: [callOf(target)],
         apply: () => {
           this.player = target;
           target.resetStatStages();
@@ -365,14 +379,17 @@ export class CombatMachine {
     action: PlayerAction,
     defender: Monster,
   ): CombatEvent[] {
+    const isLost = !this.hasSwapTargets();
     events.push({
       type: "faint",
       message: `${defender.name} fainted!`,
+      sounds: [MONSTER_SOUNDS[defender.slug].faint],
+      music: isLost ? "music_gameover" : undefined,
       // No apply: HP is already at 0 from the preceding damage/tick
       // closure. `fainted` is a getter on `currentHp <= 0`. The event
       // exists purely as a narration + party-tray repaint gate.
     });
-    if (this.hasSwapTargets()) {
+    if (!isLost) {
       this.state = "FORCE_SWAP";
       events.push({ type: "force_swap", message: "Choose a monster to send out!" });
       debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
@@ -388,16 +405,22 @@ export class CombatMachine {
 
   private handleEnemyFaint(events: CombatEvent[], action: PlayerAction): CombatEvent[] {
     const fainter = this.enemy;
-    events.push({ type: "faint", message: `${fainter.name} fainted!` });
+    const nextEnemy = this.enemyParty.find((m) => m !== fainter && !m.fainted);
+    events.push({
+      type: "faint",
+      message: `${fainter.name} fainted!`,
+      sounds: [MONSTER_SOUNDS[fainter.slug].faint],
+      music: nextEnemy ? undefined : "music_win_battle_boss",
+    });
     events.push(...this.awardXp());
 
-    const nextEnemy = this.enemyParty.find((m) => m !== fainter && !m.fainted);
     if (nextEnemy) {
       events.push({
         type: "swap_in",
         message: this.trainerName
           ? `${this.trainerName} sent out ${nextEnemy.name}!`
           : `A new ${nextEnemy.name} appeared!`,
+        sounds: [callOf(nextEnemy)],
         apply: () => {
           this.enemy = nextEnemy;
           nextEnemy.resetStatStages();
@@ -427,6 +450,7 @@ export class CombatMachine {
       {
         type: "swap_in",
         message: `Go, ${target.name}!`,
+        sounds: [callOf(target)],
         apply: () => {
           this.player = target;
           target.resetStatStages();
@@ -564,7 +588,11 @@ export class CombatMachine {
       this.outcome = "win";
       debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
     } else {
-      events.push({ type: "capture_fail", message: `${this.enemy.name} broke free!` });
+      events.push({
+        type: "capture_fail",
+        message: `${this.enemy.name} broke free!`,
+        sounds: [callOf(this.enemy)],
+      });
     }
 
     return events;
@@ -660,8 +688,13 @@ export class CombatMachine {
 
     const label = isPlayer ? "player_attack" : "enemy_attack";
     const executorEvents = executeTechnique(attacker, defender, technique, isPlayer);
+    // Upstream is silent on a miss. Techniques we made up have no sound.
+    const isMiss = executorEvents.some((ev) => ev.type === "miss");
+    const sound = isMiss ? undefined : TECHNIQUE_SOUNDS[technique.slug];
     for (const ev of executorEvents) {
-      events.push(mapExecutorEvent(ev, label));
+      const event = mapExecutorEvent(ev, label);
+      if (ev.type === "attack_use" && sound) event.sounds = [sound];
+      events.push(event);
       if (ev.type === "damage" && typeof ev.amount === "number") {
         projectedDefenderHp = Math.max(0, projectedDefenderHp - ev.amount);
       } else if (ev.type === "heal" && typeof ev.amount === "number") {
@@ -717,6 +750,7 @@ export class CombatMachine {
           type: se.type,
           message: se.message,
           apply: se.apply,
+          sounds: se.type === "status_tick" ? [PULSE_SOUND] : [],
         };
         events.push(event);
         if (se.type === "status_tick" && typeof se.damage === "number") {
@@ -730,6 +764,10 @@ export class CombatMachine {
     }
     return { events, projectedPlayerHp, projectedEnemyHp };
   }
+}
+
+function callOf(monster: Monster): string {
+  return MONSTER_SOUNDS[monster.slug].call;
 }
 
 function mapExecutorEvent(

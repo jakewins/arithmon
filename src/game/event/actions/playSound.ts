@@ -1,3 +1,4 @@
+import { playSound } from "../../audio";
 import type { EventAction } from "../types";
 import { registerAction } from "../registry";
 
@@ -11,7 +12,7 @@ class PlaySoundAction implements EventAction {
   }
 
   start(): void {
-    console.log(`[play_sound] ${this.key} (stub — no audio yet)`);
+    playSound(this.key);
     this.done = true;
   }
 

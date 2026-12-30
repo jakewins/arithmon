@@ -42,10 +42,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Bedroom, Paper Town, Route 1 and a battle each play upstream's tune. `music_playing` stays true for the current one.
-- [ ] Healing at the cafe plays `coinecho`, and a technique plays its own sound.
-- [ ] Mute survives a reload. No error is logged when sound is not allowed yet.
-- [ ] `CREDITS.md` names the source of each file shipped.
+- [x] Bedroom, Paper Town, Route 1 and a battle each play upstream's tune. `music_playing` stays true for the current one.
+- [x] Healing at the cafe plays `coinecho`, and a technique plays its own sound.
+- [x] Mute survives a reload. No error is logged when sound is not allowed yet.
+- [x] `CREDITS.md` names the source of each file shipped.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

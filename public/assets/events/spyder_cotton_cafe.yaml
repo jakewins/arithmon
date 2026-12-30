@@ -97,6 +97,7 @@ events:
       - dialog Okay! Just give me a second and I'll heal your Tuxemon!
       - screen_transition 1
       - wait 0.5
+      - play_sound coinecho
       - set_monster_health
       - set_monster_status
       - set_teleport_faint player,spyder_cotton_cafe.tmx,1,10
