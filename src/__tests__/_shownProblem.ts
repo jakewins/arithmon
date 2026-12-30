@@ -276,6 +276,15 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     (_, __, [, , difference, word, , other]) =>
       Number(other) + (word === "more" ? 1 : -1) * Number(difference),
   ],
+  // The harder wording: the known child is the one with "more" or "fewer".
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) (more|fewer) ${OBJECT} than (\w+)\. \1 has (\d+) ${OBJECT}\. ` +
+        String.raw`How many ${OBJECT} does \4 have\?$`,
+    ),
+    (_, __, [, , difference, word, , known]) =>
+      Number(known) + (word === "more" ? -1 : 1) * Number(difference),
+  ],
   // Three numbers to add: groups, children, or a group that grows twice.
   [
     new RegExp(
@@ -332,6 +341,10 @@ export function falseStatements(text: string, answer: string): string[] {
   check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
   check(new RegExp(`${n} is (${PLACES})`, "g"), ([a, b]) => Number(a) === placesValue(b));
   check(new RegExp(`(${PLACES}) is ${n}`, "g"), ([a, b]) => placesValue(a) === Number(b));
+  check(
+    /take away (\d+)(?: more)?:\s+first (\d+), then (\d+)/gi,
+    ([n, first, rest]) => Number(n) === Number(first) + Number(rest),
+  );
   check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
   check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));
   check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));

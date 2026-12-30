@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   allCasts,
+  allCastsOfMany,
+  HARD_COMPARISONS,
   makeThreeNumberProblem,
   makeWordProblem,
   SITUATIONS,
@@ -19,10 +21,16 @@ const NUMBERS = [
   [45, 55],
 ];
 
+/** The things of grade 1, then those of grade 2, where the child with less can come first. */
+const CASTS = [
+  ...allCasts(["Ana", "Ben"]),
+  ...allCastsOfMany(["Lily", "Omar"]).map((cast) => ({ ...cast, isFewerFirst: true })),
+];
+
 /** Every story there is, but for the names and the words picked at random. */
-const STORIES = SITUATIONS.flatMap((situation) =>
-  allCasts(["Ana", "Ben"])
-    .filter(({ thing }) => !situation.startsWith("compare") || !thing.place)
+const STORIES = [...SITUATIONS, ...HARD_COMPARISONS].flatMap((situation) =>
+  CASTS.filter(({ thing }) => !situation.startsWith("compare") || !thing.place)
+    .filter(({ thing }) => !situation.startsWith("put_together") || thing.kinds.length > 1)
     .flatMap((cast) =>
       NUMBERS.filter(([, b]) => situation !== "put_together_part" || b > 1).map(([a, b]) => ({
         situation,
@@ -110,9 +118,7 @@ describe("makeWordProblem", () => {
   });
 
   it("uses only verbs that suit the thing", () => {
-    const pairs = allCasts(["Ana", "Ben"]).map(
-      ({ thing, gain, loss }) => `${thing.one}: ${gain.past}, ${loss.past}`,
-    );
+    const pairs = CASTS.map(({ thing, gain, loss }) => `${thing.one}: ${gain.past}, ${loss.past}`);
     expect(pairs).toMatchInlineSnapshot(`
       [
         "shell: found, lost",
@@ -138,6 +144,37 @@ describe("makeWordProblem", () => {
         "frog: came, hopped away",
         "fish: came, swam away",
         "sheep: came, ran away",
+        "shell: found, lost",
+        "shell: found, gave away",
+        "gem: found, lost",
+        "gem: found, gave away",
+        "marble: found, lost",
+        "marble: found, gave away",
+        "marble: got, lost",
+        "marble: got, gave away",
+        "sticker: got, used",
+        "sticker: got, gave away",
+        "card: got, lost",
+        "card: got, gave away",
+        "bead: found, used",
+        "bead: found, lost",
+        "bead: got, used",
+        "bead: got, lost",
+        "block: got, lost",
+        "block: got, gave away",
+        "coin: found, lost",
+        "coin: found, gave away",
+        "stamp: got, used",
+        "stamp: got, gave away",
+        "button: found, used",
+        "button: found, lost",
+        "bird: came, flew away",
+        "ant: came, ran away",
+        "bee: came, flew away",
+        "fish: came, swam away",
+        "sheep: came, ran away",
+        "kid: came, went home",
+        "person: got on, got off",
       ]
     `);
   });

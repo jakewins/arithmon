@@ -59,10 +59,10 @@ Stories 0500-0506, 0511, 0524. In the 2.OA lane, do one story at a time, in numb
 
 ## Acceptance criteria
 
-- [ ] All 11 pairs appear, with no pair under 5%.
-- [ ] Compare stories also use the harder wording of the standards' Table 1, which the builder does not have yet: "Leo has 3 fewer than Mia. Leo has 9. How many does Mia have?" (12) and "Mia has 3 more than Leo. Mia has 12. How many does Leo have?" (9). At least a third of the stories with the bigger or smaller number unknown use it. 1.OA.A.1 stays as it is.
-- [ ] In stories that ask for the difference, the child with more comes first in about half.
-- [ ] At most 5 lines each.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.OA.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] All 11 pairs appear, with no pair under 5%.
+- [x] Compare stories also use the harder wording of the standards' Table 1, which the builder does not have yet: "Leo has 3 fewer than Mia. Leo has 9. How many does Mia have?" (12) and "Mia has 3 more than Leo. Mia has 12. How many does Leo have?" (9). At least a third of the stories with the bigger or smaller number unknown use it. 1.OA.A.1 stays as it is.
+- [x] In stories that ask for the difference, the child with more comes first in about half.
+- [x] At most 5 lines each.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.OA.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

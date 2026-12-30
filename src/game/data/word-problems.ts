@@ -18,7 +18,10 @@ export const SITUATIONS = [
   "compare_smaller",
 ] as const;
 
-export type Situation = (typeof SITUATIONS)[number];
+/** The second, harder wording of Table 1: "fewer" leads to the bigger number, "more" to the smaller. */
+export const HARD_COMPARISONS = ["compare_bigger_fewer", "compare_smaller_more"] as const;
+
+export type Situation = (typeof SITUATIONS)[number] | (typeof HARD_COMPARISONS)[number];
 
 /** Stories with three numbers to add. */
 export const THREE_NUMBER_SITUATIONS = ["three_groups", "three_children", "add_to_twice"] as const;
@@ -29,6 +32,10 @@ export interface WordProblem {
   text: string;
   answer: number;
   hints: string[];
+  /** Leads to the equation, in words. */
+  lead: string;
+  /** With "?" for the answer. */
+  equation: string;
   /** Likely wrong answers. Some can be out of the range of the skill. */
   mistakes: number[];
 }
@@ -56,9 +63,12 @@ export interface Cast {
   loss: Verb;
   /** The second child is only in stories that compare. */
   names: [string, string];
+  /** In a story that asks for the difference, the child with less can come first. */
+  isFewerFirst?: boolean;
 }
 
 const NAMES = ["Sam", "Ana", "Ben", "Mia", "Leo", "Zoe", "Max", "Ivy"];
+const MORE_NAMES = [...NAMES, "Kim", "Tom", "Eva", "Kai", "Nia", "Raj", "Lily", "Omar"];
 
 const FOUND = { past: "found", base: "find" };
 const GOT = { past: "got", base: "get" };
@@ -72,6 +82,10 @@ const FLEW_AWAY = { past: "flew away", base: "fly away" };
 const SWAM_AWAY = { past: "swam away", base: "swim away" };
 const RAN_AWAY = { past: "ran away", base: "run away" };
 const HOPPED_AWAY = { past: "hopped away", base: "hop away" };
+
+const GOT_ON = { past: "got on", base: "get on" };
+const GOT_OFF = { past: "got off", base: "get off" };
+const WENT_HOME = { past: "went home", base: "go home" };
 
 const COLORS = ["red", "blue", "green", "yellow"];
 const SIZES = ["big", "small"];
@@ -97,15 +111,57 @@ const THINGS: Thing[] = [
   { ...thing("sheep", ["white", "black"], [CAME], [RAN_AWAY]), many: "sheep", place: "on a hill" },
 ];
 
+/** Things that make sense in numbers up to 100. */
+const MANY_THINGS: Thing[] = [
+  thing("shell", SIZES, [FOUND], [LOST, GAVE_AWAY]),
+  thing("gem", COLORS, [FOUND], [LOST, GAVE_AWAY]),
+  thing("marble", COLORS, [FOUND, GOT], [LOST, GAVE_AWAY]),
+  thing("sticker", COLORS, [GOT], [USED, GAVE_AWAY]),
+  thing("card", COLORS, [GOT], [LOST, GAVE_AWAY]),
+  thing("bead", COLORS, [FOUND, GOT], [USED, LOST]),
+  thing("block", COLORS, [GOT], [LOST, GAVE_AWAY]),
+  thing("coin", ["old", "new"], [FOUND], [LOST, GAVE_AWAY]),
+  thing("stamp", ["old", "new"], [GOT], [USED, GAVE_AWAY]),
+  thing("button", COLORS, [FOUND], [USED, LOST]),
+  { ...thing("bird", ["white", "black"], [CAME], [FLEW_AWAY]), place: "on a beach" },
+  { ...thing("ant", ["red", "black"], [CAME], [RAN_AWAY]), place: "on a log" },
+  { ...thing("bee", SIZES, [CAME], [FLEW_AWAY]), place: "in a garden" },
+  { ...thing("fish", COLORS, [CAME], [SWAM_AWAY]), many: "fish", place: "in a lake" },
+  { ...thing("sheep", ["white", "black"], [CAME], [RAN_AWAY]), many: "sheep", place: "on a hill" },
+  { ...thing("kid", [], [CAME], [WENT_HOME]), place: "in a park" },
+  { ...thing("person", [], [GOT_ON], [GOT_OFF]), many: "people", place: "on a train" },
+];
+
 function pick<T>(from: readonly T[]): T {
   return from[Math.floor(Math.random() * from.length)];
 }
 
 /** Every thing with each of its verbs. */
-export function allCasts(names: [string, string]): Cast[] {
-  return THINGS.flatMap((thing) =>
+export function allCasts(names: [string, string], things = THINGS): Cast[] {
+  return things.flatMap((thing) =>
     thing.gains.flatMap((gain) => thing.losses.map((loss) => ({ thing, gain, loss, names }))),
   );
+}
+
+export function allCastsOfMany(names: [string, string]): Cast[] {
+  return allCasts(names, MANY_THINGS);
+}
+
+/** Who and what a story with numbers up to 100 is about. */
+export function pickCastOfMany(situation: Situation): Cast {
+  const name = pick(MORE_NAMES);
+  const other = pick(MORE_NAMES.filter((n) => n !== name));
+  const isAboutChildren = situation.startsWith("compare") || Math.random() < 0.6;
+  const casts = allCastsOfMany([name, other]).filter(
+    ({ thing }) =>
+      !thing.place === isAboutChildren &&
+      (thing.kinds.length > 0 || !situation.startsWith("put_together")),
+  );
+  const chosen = pick(casts.map((cast) => cast.thing));
+  return {
+    ...pick(casts.filter((cast) => cast.thing === chosen)),
+    isFewerFirst: Math.random() < 0.5,
+  };
 }
 
 function pickCast(isAboutChildren: boolean, minKinds = 2): Cast {
@@ -169,7 +225,8 @@ function putTogetherText(isTotal: boolean, a: number, b: number, { thing, names 
 }
 
 /** The first child has more. */
-function compareText(situation: Situation, a: number, b: number, { thing, names }: Cast): string {
+function compareText(situation: Situation, a: number, b: number, cast: Cast): string {
+  const { thing, names, isFewerFirst } = cast;
   const [more, fewer] = names;
   const { many } = thing;
   switch (situation) {
@@ -177,12 +234,17 @@ function compareText(situation: Situation, a: number, b: number, { thing, names 
       return `${more} has ${count(b, thing, "more")} than ${fewer}. ${fewer} has ${count(a, thing)}. How many ${many} does ${more} have?`;
     case "compare_smaller":
       return `${fewer} has ${count(b, thing, "fewer")} than ${more}. ${more} has ${count(a + b, thing)}. How many ${many} does ${fewer} have?`;
+    case "compare_bigger_fewer":
+      return `${fewer} has ${count(b, thing, "fewer")} than ${more}. ${fewer} has ${count(a, thing)}. How many ${many} does ${more} have?`;
+    case "compare_smaller_more":
+      return `${more} has ${count(b, thing, "more")} than ${fewer}. ${more} has ${count(a + b, thing)}. How many ${many} does ${fewer} have?`;
     default: {
       const ask = pick([
         `How many more ${many} does ${more} have than ${fewer}?`,
         `How many fewer ${many} does ${fewer} have than ${more}?`,
       ]);
-      return `${more} has ${count(a + b, thing)}. ${fewer} has ${count(a, thing)}. ${ask}`;
+      const known = [`${more} has ${count(a + b, thing)}.`, `${fewer} has ${count(a, thing)}.`];
+      return [...(isFewerFirst ? known.reverse() : known), ask].join(" ");
     }
   }
 }
@@ -212,7 +274,12 @@ function makeText(situation: Situation, a: number, b: number, cast: Cast): strin
 }
 
 /** The answer, the equation with "?" for the answer, and a hint that leads to the equation. */
-function solve(situation: Situation, a: number, b: number): [number, string, string] {
+function solve(
+  situation: Situation,
+  a: number,
+  b: number,
+  [more, fewer]: [string, string],
+): [number, string, string] {
   const whole = a + b;
   switch (situation) {
     case "add_to_result":
@@ -236,6 +303,10 @@ function solve(situation: Situation, a: number, b: number): [number, string, str
       return [whole, `${a} + ${b} = ?`, `Find ${b} more than ${a}.`];
     case "compare_smaller":
       return [a, `${whole} - ${b} = ?`, `Find ${b} fewer than ${whole}.`];
+    case "compare_bigger_fewer":
+      return [whole, `${a} + ${b} = ?`, `${more} has more.\nFind ${b} more than ${a}.`];
+    case "compare_smaller_more":
+      return [a, `${whole} - ${b} = ?`, `${fewer} has fewer.\nFind ${b} fewer than ${whole}.`];
   }
 }
 
@@ -250,11 +321,13 @@ export function makeWordProblem(
   cast: Cast = pickCast(situation.startsWith("compare") || Math.random() < 0.7),
 ): WordProblem {
   const whole = a + b;
-  const [answer, equation, lead] = solve(situation, a, b);
+  const [answer, equation, lead] = solve(situation, a, b, cast.names);
   const known = answer === a ? b : a;
   return {
     text: makeText(situation, a, b, cast),
     answer,
+    lead,
+    equation,
     hints: [
       "What do you know?\nWhat do you need to find?",
       `${lead}\n$${equation}$`,
@@ -305,7 +378,7 @@ export function makeThreeNumberProblem(
     situation === "three_children" || Math.random() < 0.7,
     situation === "three_groups" ? 3 : 2,
   ),
-): WordProblem {
+): Omit<WordProblem, "lead" | "equation"> {
   const [a, b, c] = numbers;
   const answer = a + b + c;
   const orders = [
