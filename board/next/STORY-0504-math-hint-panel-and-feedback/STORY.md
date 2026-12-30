@@ -33,6 +33,7 @@ Showing the worked answer after a miss.
 ## Acceptance criteria
 
 - [ ] `qa/math-variants.ts` reports no text outside the panel and no overlap with a hint open, for all 14 skills, except four-line radio questions (STORY-0505).
+- [ ] The hint and the feedback never overlap. `qa/math-variants.ts` takes a picture of each problem after one hint and a wrong answer, and checks it. Today they overlap in 23 of the 33 variant and widget pairs that show hints.
 - [ ] Every widget type can open every hint by mouse and by `H`.
 - [ ] Typing an answer still works after the hint panel closes, and the digits typed before it opened are kept.
 - [ ] `qa/combat-recharge-math.ts` passes.

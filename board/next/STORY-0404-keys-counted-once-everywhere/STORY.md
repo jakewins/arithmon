@@ -2,13 +2,14 @@
 
 ## Description
 
-STORY-0544 fixed the math screen, where keys that arrive within one slow frame were handled more than once. It found two related faults elsewhere:
+STORY-0544 fixed the math screen, where keys that arrive within one slow frame were handled more than once. It found three related faults:
 
 - **Name entry (`rename_player`) repeats letters.** "Sam" typed in one frame gives "SSaSaSamSam". Same cause: Phaser goes through its whole key queue again for each new event.
+- **A held key answers a math problem.** If the key that chose RECHARGE is still down when the problem opens, its repeats answer it. A radio problem is answered at once, usually wrong, which puts the skill back to the start.
 - **Menus lose quick taps.** Scenes that look at keys once per frame miss a tap that starts and ends within one frame. Seen in the pause menu. From reading the code, the same goes for title, shop, bag, party, journal, monster info, level-up, combat and the choice menus.
 
 Depends on: 0544, 0237, 0243, 0244, 0257 (they change several of these files)
-Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/event/ui/
+Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/scenes/math/*.ts, src/game/event/ui/
 
 ## What to build
 
@@ -22,5 +23,6 @@ Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/
 ## Acceptance Criteria
 
 - [ ] At normal and at slow frame rates, each press counts exactly once in name entry and in every menu listed. A check in the running game covers each one, and fails on the old code.
+- [ ] A key still held from choosing RECHARGE does not answer the problem, for every widget. It works again after it is released and pressed.
 - [ ] Opening and closing screens quickly never triggers a choice the player did not make, above all in shops, saving and battles.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
