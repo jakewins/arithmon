@@ -79,4 +79,15 @@ describe("sounds of a battle", () => {
     expect(isHit).toBe(true);
     expect(machine.outcome).toBe("win");
   });
+
+  it("plays the status sound when a sleeping monster misses its turn", () => {
+    const machine = new CombatMachine(
+      Monster.spawn("rockitten", 5),
+      Monster.spawn("pairagrin", 40),
+    );
+    machine.intro();
+    machine.enemy.status = [{ slug: "sleep", turnsRemaining: 3 }];
+    const events = machine.submitAction({ type: "fight", technique: "ram" });
+    expect(events.find((e) => e.type === "status_gated")?.sounds).toEqual(["sfx_pulse"]);
+  });
 });

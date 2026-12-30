@@ -1,9 +1,9 @@
 events:
   Play Music:
     conditions:
-      - not music_playing music_the_wild_places
+      - not music_playing music_mystic_island
     actions:
-      - play_music music_the_wild_places
+      - play_music music_mystic_island
 
   # --- Encounter zones ---
 

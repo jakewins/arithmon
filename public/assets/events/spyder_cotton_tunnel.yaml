@@ -1,10 +1,4 @@
 events:
-  Play Music:
-    conditions:
-      - not music_playing music_the_wild_places
-    actions:
-      - play_music music_the_wild_places
-
   # --- Encounter zones ---
 
   Encounters:

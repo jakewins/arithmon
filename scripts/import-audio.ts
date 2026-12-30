@@ -104,13 +104,13 @@ const CREDITS: Credit[] = [
     files: ["07 - Town", "10 - The Empire", "18 - Nighttide Waltz"],
   },
   {
-    work: "Kelvin Shadewing's Soundpacks Vol. 2 and 3",
+    work: "Kelvin Shadewing's Soundpacks Vol. 1, 2 and 3",
     author: "Kelvin Shadewing",
     licence: "CC BY 3.0",
     link: "http://www.kelvinshadewing.net/res/sounds",
     // The packs on that page hold these sounds as WAV files with the same names.
     files:
-      words(`babyAnimal babyPony birdSad bugThing cry1 cry2 frog iceBug oddGrowl owo robot robot2
+      words(`pulse1 tornado1 bite1 blaster1 lightning1 babyAnimal babyPony birdSad bugThing cry1 cry2 frog iceBug oddGrowl owo robot robot2
       whistle boioing bounce bubble crumble crumble1 crumble2 drill flamethrower flamey flamey2
       forcefield freeze growl hop kick laser lightning sand shiney shpring squeak techyBeep`),
   },

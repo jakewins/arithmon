@@ -37,6 +37,8 @@ interface Tune {
 }
 
 let tune: Tune | null = null;
+/** The tune that still fades out. */
+let fading: Tune | null = null;
 let previousSlug: string | null = null;
 let context: AudioContext | null = null;
 /** Time on the audio clock when the last tune has faded out. Tunes never overlap. */
@@ -63,7 +65,9 @@ function toVolume(value: unknown, fallback: number): number {
 
 export function changeAudioSettings(change: Partial<AudioSettings>): void {
   Object.assign(audioSettings, change);
-  if (tune?.volume) tune.volume.gain.value = musicGain(tune.level);
+  for (const heard of [tune, fading]) {
+    if (heard?.volume) heard.volume.gain.value = musicGain(heard.level);
+  }
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(audioSettings));
   } catch {
@@ -144,6 +148,7 @@ function endTune(old: Tune, fades: boolean): void {
   old.fade.gain.linearRampToValueAtTime(0, now + FADE_S);
   quietAt = now + FADE_S;
   old.source.stop(quietAt);
+  fading = old;
 }
 
 /** Plays a sound once. Before the first key press or click the browser allows none, so it is dropped. */

@@ -1,13 +1,11 @@
 events:
   # --- Music & environment ---
 
-  # TODO(STORY-0215): upstream uses `music_omnichannel`. We use the cathedral
-  # stub until audio is wired up; the play_music handler is a no-op logger.
   Play Music:
     conditions:
-      - not music_playing music_cathedral_theme
+      - not music_playing music_omnichannel
     actions:
-      - play_music music_cathedral_theme
+      - play_music music_omnichannel
 
   Set Environment:
     conditions:

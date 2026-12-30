@@ -1,12 +1,4 @@
 events:
-  # --- Music ---
-
-  Play Music:
-    conditions:
-      - not music_playing music_cathedral_theme
-    actions:
-      - play_music music_cathedral_theme
-
   # --- NPC spawns ---
 
   Create Homemaker:

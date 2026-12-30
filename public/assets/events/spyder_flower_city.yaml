@@ -1,9 +1,9 @@
 events:
   Play Music:
     conditions:
-      - not music_playing music_town_theme
+      - not music_playing music_07_town
     actions:
-      - play_music music_town_theme
+      - play_music music_07_town
 
   Go Leather Town 13:
     x: 0

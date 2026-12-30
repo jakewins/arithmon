@@ -682,6 +682,7 @@ export class CombatMachine {
       events.push({
         type: "status_gated",
         message: `${attacker.name} is ${def.displayName.toLowerCase()}!`,
+        sounds: [PULSE_SOUND],
       });
       return { events, projectedAttackerHp, projectedDefenderHp };
     }
