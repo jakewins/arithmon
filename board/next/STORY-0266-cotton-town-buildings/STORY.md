@@ -71,6 +71,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Replace our events with upstream's. Upstream's art shop calls `remove_noc` by mistake. The player sees the sold painting stay on the wall until the next visit (`baseline/event/buy-a-painting` B3, B4). Keep that.
 - Upstream crashes when the player says YES without enough money, for the $50 fee and for the paintings, as its `money_is` misreads written numbers. Do what its events mean instead: see "Looks like a fault upstream" in `baseline/event/buy-a-painting` and `baseline/event/gallery-fee`.
 
+- The five free Tuxeballs can't be lost: cancelling the question asks again, and only an answer sets `visitcottonmart`. Upstream sets it before the answer. Ours has this already in `public/assets/events/spyder_cotton_scoop.yaml`: keep it when the events are replaced.
+
 ## Variable states to check for walkability
 
 These open, close or fill tiles. Export the baseline and run the check with each one set and not set.

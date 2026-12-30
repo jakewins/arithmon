@@ -73,6 +73,8 @@ events:
   # --- Tuxeball-tutorial cutscene ---
   # Walking onto the counter row (y=8) for the first time triggers the offer;
   # `Devices, no/explain` fire on the next tick depending on the yes/no answer.
+  # Upstream sets `visitcottonmart` before the answer, so cancelling loses the five
+  # Tuxeballs for good. Here only an answer sets it, and cancelling asks again.
 
   Receive capture device:
     x: 0
@@ -82,19 +84,20 @@ events:
     conditions:
       - is char_at player
       - not variable_set visitcottonmart:yes
+      - not variable_set heardcapture
     actions:
       - char_stop player
       - lock_controls
       - char_face spyder_shopkeeper,down
       - dialog Here at Cotton Scoop, every adventurer needs a few capture devices. Want me to walk you through how they work?
       - translated_dialog_choice yes:no,heardcapture
-      - set_variable visitcottonmart:yes
       - unlock_controls
 
   Devices, no explain:
     conditions:
       - is variable_set heardcapture:yes
     actions:
+      - set_variable visitcottonmart:yes
       - pathfind spyder_shopkeeper,1,6
       - clear_variable heardcapture
       - add_item tuxeball
@@ -110,6 +113,7 @@ events:
     conditions:
       - is variable_set heardcapture:no
     actions:
+      - set_variable visitcottonmart:yes
       - char_stop player
       - dialog Let my assistant introduce you.
       - pathfind_to_char player,spyder_shopassistant
