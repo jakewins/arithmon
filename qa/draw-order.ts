@@ -331,7 +331,8 @@ async function checkLive(browser: Browser): Promise<string[]> {
 
   await holdArrow(page, "left", 2, 7);
   await page.evaluate(() => {
-    if (!(window.A!.getActiveScene() as unknown as { saveHere(): boolean }).saveHere()) {
+    const world = window.A!.getActiveScene() as unknown as { saveHere(slot: number): boolean };
+    if (!world.saveHere(1)) {
       throw new Error("the game did not save");
     }
   });
@@ -339,6 +340,11 @@ async function checkLive(browser: Browser): Promise<string[]> {
   await page.waitForFunction(() => window.A?.ready);
   await page.waitForFunction(() => window.A!.getState().scene === "TitleScene");
   // The title screen looks at its keys once a frame.
+  await page.keyboard.press("Enter", { delay: 100 });
+  // Then the list of saves, on slot 1.
+  await page.waitForFunction(
+    () => (window.A!.getState().saveSlots as { ready: boolean } | undefined)?.ready,
+  );
   await page.keyboard.press("Enter", { delay: 100 });
   await page.waitForFunction(() => window.A!.getState().scene === "OverworldScene");
   await page.evaluate(installChecker);
