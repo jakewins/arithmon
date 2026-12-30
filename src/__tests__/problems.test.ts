@@ -103,6 +103,7 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   "1.NBT.C.6": 90,
   "2.OA.B.2": 20,
   "2.OA.C.3": 20,
+  "2.OA.C.4": 25,
 };
 
 const FONT = fontCharacters("public/assets/font/PressStart2P.ttf");

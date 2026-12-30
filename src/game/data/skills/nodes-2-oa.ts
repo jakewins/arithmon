@@ -1,8 +1,9 @@
 import type { GameSkill, SkillNodeId } from "../../skilltree";
 import { generate as generate2OAB2 } from "./2-oa-b2";
 import { generate as generate2OAC3 } from "./2-oa-c3";
+import { generate as generate2OAC4 } from "./2-oa-c4";
 
-export type Node2OaId = "2.OA.B.2" | "2.OA.C.3";
+export type Node2OaId = "2.OA.B.2" | "2.OA.C.3" | "2.OA.C.4";
 
 export const NODES_2_OA: GameSkill<Node2OaId, SkillNodeId>[] = [
   {
@@ -18,5 +19,12 @@ export const NODES_2_OA: GameSkill<Node2OaId, SkillNodeId>[] = [
     example: "Is 14 odd or even?",
     prerequisites: ["1.OA.D.7"],
     generate: generate2OAC3,
+  },
+  {
+    id: "2.OA.C.4",
+    name: "Add equal rows",
+    example: "3 rows of 4 stars. How many stars?",
+    prerequisites: ["1.OA.D.7"],
+    generate: generate2OAC4,
   },
 ];

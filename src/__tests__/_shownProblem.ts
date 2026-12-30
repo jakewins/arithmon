@@ -123,6 +123,25 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
       return right[0];
     },
   ],
+  [/^How many ([a-z]+)\?$/, (_, shown, [, name]) => countShown(shown, name)],
+  [
+    /^Which adds up the rows\?$/,
+    (_, { figure, choices }) => {
+      if (figure?.type !== "array") throw new Error("no rows");
+      const right = choices.filter((choice) => {
+        const terms = choice.split(" + ").map(Number);
+        return terms.length === figure.rows && terms.every((term) => term === figure.columns);
+      });
+      // Another sum with the right total, such as that of the columns, would be fair too.
+      if (right[0] !== choiceWorth(figure.rows * figure.columns, choices))
+        throw new Error("no sum");
+      return right[0];
+    },
+  ],
+  [
+    /^There are (\d+) rows\.\nEach row has (\d+) ([a-z]+)\.\nHow many \3\?$/,
+    ([rows, inRow]) => rows * inRow,
+  ],
   [/^Which pair of numbers makes (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
   [/^What is 10 more than (\d+)\?$/, ([n]) => n + 10],
   [/^What is 10 less than (\d+)\?$/, ([n]) => n - 10],
@@ -291,6 +310,9 @@ export function falseStatements(text: string, answer: string): string[] {
   });
   check(new RegExp(`${n} ([<>]) ${n}`, "g"), ([a, sign, b]) => {
     return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
+  });
+  check(/(\d+) rows of (\d+) is\s+(\d+(?: \+ \d+)*)/g, ([rows, inRow, sum]) => {
+    return sum === Array(Number(rows)).fill(inRow).join(" + ");
   });
   check(/(\d+) makes (\d+) pairs?\s+with (none|1) left over/g, ([a, pairs, left]) => {
     return 2 * Number(pairs) + (left === "1" ? 1 : 0) === Number(a);
