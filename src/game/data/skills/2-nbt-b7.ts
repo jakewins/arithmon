@@ -7,8 +7,8 @@ import type { PerseusProblem, ProblemWidget } from "../problems";
 import { makeRadioWidget, shuffle } from "../radio-helpers";
 
 const WHOLE_SHARE = 0.3;
-const UNIT_NAMES = { 100: "hundred", 10: "ten", 1: "one" };
-type Unit = keyof typeof UNIT_NAMES;
+export const UNIT_NAMES = { 100: "hundred", 10: "ten", 1: "one" };
+export type Unit = keyof typeof UNIT_NAMES;
 const UNITS: Unit[] = [100, 10, 1];
 
 /** `a + b` or `a - b`. */

@@ -38,8 +38,8 @@ For one of the examples. Follow this order: a way to start, a step, then the wor
 
 1. 126 is 100 + 20 + 6. First take away 1 hundred: 403 - 100.
 2. 403 - 100 = 303. Now take away 2 tens: 303 - 20.
-3. There are no tens. Take a hundred apart: it is 10 tens.
-4. Take 2 tens away. Then 8 tens are left.
+3. There are no tens. Take 1 hundred apart: it is 10 tens.
+4. 2 hundreds are left. Take 2 tens away. Then 8 tens are left.
 5. 303 - 20 = 283. Now take away 6 ones: first 3 to get to 280, then 3 more.
 6. 283 - 3 = 280. 280 - 3 = 277.
 

@@ -41,3 +41,16 @@ At least two problems of the easier skill always come before.
 - `qa/math-variants.ts 2.NBT.B.7-new-tens`: 0 of 12 have faults. Looked at the six kinds, typed and picked, at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.NBT.B.7-new-tens-` with `plus_` or `minus_` and `ten`, `hundred` or `hardest`.
 - `qa/math-keys.ts`: all 40 cases pass.
 - The limits of `skilltree.test.ts` hold, with 32 and with all 37 skills. The rule of STORY-0550 is unchanged.
+
+## 2026-12-30: Review passed
+
+Rebased onto `main` with STORY-0533, 0536 and 0550. The checks are in `QA.md`.
+
+**Changed in the review:** the hints use the new words of STORY-0533, so that 403 - 20 and 305 - 10 are explained alike. The examples under "Hints" above are from before.
+
+- 403 - 20: "There are no tens. Take 1 hundred apart: it is 10 tens." and "3 hundreds are left. Take 2 tens away. Then 8 tens are left."
+- 425 - 183: "There are only 2 tens. Take 1 hundred apart: it is 10 tens." and "2 hundreds are left. Now there are 12 tens. Take 8 tens away. Then 4 tens are left." "Now there are 12 tens" replaces "10 tens and 2 more is 12 tens", so there is no extra hint.
+- 820 - 205: a ten in the same way. "There are no ones. Take 1 ten apart: it is 10 ones." and "1 ten is left. Take 5 ones away. Then 5 ones are left." Without it, 625 was an easy mistake.
+- 372 + 250: "That is a new hundred. Now there are 6 hundreds and 2 tens."
+
+The number of hints is the same. Tests cover what is left of the hundreds and tens. Four planted faults each made one fail.

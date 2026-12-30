@@ -16,9 +16,11 @@ import {
   resultOf,
   toProblem,
   toSum,
+  UNIT_NAMES,
   workOutEasyStep,
   type Step,
   type Task,
+  type Unit,
   type Work,
 } from "./2-nbt-b7";
 
@@ -51,29 +53,39 @@ function pickTask(isPlus: boolean, kind: Kind): Task {
   }
 }
 
-/** The new hundred, in the words of 2.NBT.B.8. */
-function makeHundred(tens: number, more: number): string[] {
-  const rest = tens + more - 10;
+/** The new hundred, in the words of 2.NBT.B.8. `end` has it already. */
+function makeHundred(tens: number, more: number, end: number): string[] {
+  const rest = digitOf(end, 10);
   return [
     `${count(tens, 10)} and $${more}$ more\nis $${tens + more}$ tens.`,
-    rest === 0
-      ? "That is a new hundred,\nand no tens are left."
-      : `That is a new hundred\nand ${count(rest, 10)}.`,
+    `That is a new hundred.\nNow there are ${count(digitOf(end, 100), 100)}\n` +
+      `and ${rest === 0 ? "no tens" : count(rest, 10)}.`,
   ];
 }
 
-/** "Then $1$ ten is left." */
-function tellLeft(n: number, unit: 10 | 1): string {
-  return `Then ${count(n, unit)} ${n === 1 ? "is" : "are"} left.`;
+/** "$1$ ten is left." */
+function tellLeft(n: number, unit: Unit): string {
+  return `${n === 0 ? `No ${UNIT_NAMES[unit]}s` : count(n, unit)} ${n === 1 ? "is" : "are"} left.`;
 }
 
 /** Takes a hundred apart, in the words of 2.NBT.B.8. */
-function openHundred(tens: number, away: number): string[] {
+function openHundred({ start, digit }: Step): string[] {
+  const tens = digitOf(start, 10);
   const few = tens === 0 ? "are no tens" : `${tens === 1 ? "is" : "are"} only ${count(tens, 10)}`;
-  const all = tens === 0 ? "" : `$10$ tens and $${tens}$ more\nis $${10 + tens}$ tens.\n`;
   return [
-    `There ${few}.\nTake a hundred apart:\nit is $10$ tens.`,
-    `${all}Take ${count(away, 10)} away.\n${tellLeft(10 + tens - away, 10)}`,
+    `There ${few}.\nTake $1$ hundred apart:\nit is $10$ tens.`,
+    `${tellLeft(digitOf(start, 100) - 1, 100)}\n` +
+      (tens === 0 ? "" : `Now there are $${10 + tens}$ tens.\n`) +
+      `Take ${count(digit, 10)} away.\nThen ${tellLeft(10 + tens - digit, 10)}`,
+  ];
+}
+
+/** Takes a ten apart when there are no ones, as in 210 - 7. */
+function openTen({ start, digit }: Step): string[] {
+  return [
+    "There are no ones.\nTake $1$ ten apart:\nit is $10$ ones.",
+    `${tellLeft(digitOf(start, 10) - 1, 10)}\n` +
+      `Take ${count(digit, 1)} away.\nThen ${tellLeft(10 - digit, 1)}`,
   ];
 }
 
@@ -84,13 +96,9 @@ function workOutOnes(step: Step): Work {
   if (isPlus && ones + digit === 10) {
     const newTen = `${count(ones, 1)} and $${digit}$ more\nmake a new ten.`;
     const tens = digitOf(start, 10);
-    return { ...easy, between: [newTen, ...(tens === 9 ? makeHundred(tens, 1) : [])] };
+    return { ...easy, between: [newTen, ...(tens === 9 ? makeHundred(tens, 1, endOf(step)) : [])] };
   }
-  if (!isPlus && ones === 0) {
-    const open = "There are no ones.\nTake a ten apart:\nit is $10$ ones.";
-    const take = `Take ${count(digit, 1)} away.\n${tellLeft(10 - digit, 1)}`;
-    return { ...easy, between: [open, take] };
-  }
+  if (!isPlus && ones === 0) return { ...easy, between: openTen(step) };
   const first = isPlus ? 10 - ones : ones;
   if (digit <= first) return easy;
 
@@ -110,8 +118,9 @@ function workOut(step: Step): Work {
   const easy = workOutEasyStep(step);
   if (unit === 100) return easy;
   const tens = digitOf(start, 10);
-  if (isPlus) return tens + digit < 10 ? easy : { ...easy, between: makeHundred(tens, digit) };
-  return tens >= digit ? easy : { ...easy, between: openHundred(tens, digit) };
+  if (isPlus)
+    return tens + digit < 10 ? easy : { ...easy, between: makeHundred(tens, digit, endOf(step)) };
+  return tens >= digit ? easy : { ...easy, between: openHundred(step) };
 }
 
 /** Each digit on its own, the smaller from the bigger: 571 - 225 = 354. */

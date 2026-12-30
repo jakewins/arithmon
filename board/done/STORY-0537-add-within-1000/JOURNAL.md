@@ -40,3 +40,7 @@ Median problem, and 10 to 90% of 300 players:
 - Radio, 60,000 problems: the right answer is the smallest to the largest of four in 25% each.
 - `qa/math-variants.ts 2.NBT.B.7`: 0 of 8 have faults. Looked at the four kinds, typed and picked, at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.NBT.B.7-` with `plus`, `minus`, `whole_plus` or `whole_minus`.
 - The limits of `skilltree.test.ts` hold, with 31 and with all 37 skills.
+
+## 2026-12-30: Review passed
+
+Rebased onto `main` with STORY-0533, 0536 and 0550. No fault found and nothing changed in the problems or hints. The checks are in `QA.md`.
