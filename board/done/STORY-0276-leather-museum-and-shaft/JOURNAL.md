@@ -30,3 +30,11 @@ All was played in the running game, coming in through the town's doors.
 ### Seen in upstream now
 
 - From the side tiles, a refused player ends on (1,10) sideways and stays inside, before the line. Ours does the same.
+
+## 2026-12-30: review, pass
+
+- `QA.md` has what was checked. The decision on the wall of Shaft 1 is now in STORY.md in place of the old one.
+- Upstream does charge again and again when somebody stands on (1,8).
+- A cure in the ticket line itself would be simpler than boxes for five people: STORY-0266 (on `wip/cottonhouses`) sets the variable of the
+  art shop to `paid` before the walk, and clears it once the player is off the line.
+- The walk past the question is STORY-0416.

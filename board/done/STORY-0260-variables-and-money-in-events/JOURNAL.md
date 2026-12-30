@@ -26,3 +26,7 @@ on `keep/clinic-with-money` still has that fault.
 - `variable_math` counts a variable that is not set as 0. Upstream ends the game. No event comes to that.
 
 The art shop of ours is still an older port with three lines of its own ("You can't afford it right now"): STORY-0266.
+
+## 2026-12-30: review, pass
+
+`QA.md` has what was checked. Nothing was changed.

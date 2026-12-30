@@ -32,12 +32,12 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 68 | 30 | 0 | 0 |
-| Events | 2449 | 2238 | 96 | 115 | 0 |
+| Maps | 98 | 67 | 31 | 0 | 0 |
+| Events | 2449 | 2232 | 102 | 115 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 40 | 22 | 15 | 10 |
-| Conditions | 39 | 14 | 7 | 2 | 16 |
+| Actions | 87 | 39 | 21 | 17 | 10 |
+| Conditions | 39 | 13 | 8 | 3 | 15 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
@@ -91,7 +91,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
 | leather_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
-| leather_museum | matches |  | 34 | 34 / 0 / 0 | matches |  |
+| leather_museum | differs |  | 34 | 28 / 6 / 0 | matches |  |
 | leather_gym | differs |  | 21 | 19 / 0 / 2 | matches |  |
 | leather_shaft1 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | leather_shaft2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
@@ -255,21 +255,21 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | char_wander | matches | 9 | downstairs, cotton_cafe, leather_museum and 1 more | src/game/world/wander.ts. See npc-wander. |
 | choice_monster | matches | 1 | paper_scoop | Checked with one list of five names. The map shows around the window, and keys only, no mouse. |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
-| copy_variable | matches | 2 | clinics | By its code. STORY-0260 still compares each line of the campaign. |
+| copy_variable | missing | 2 | clinics | Not registered. An event that names it breaks. |
 | create_kennel | matches | 1 | every map | Ours also keeps to the limit of a box. |
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
 | evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
-| format_variable | matches | 10 | leather_gym, every map, clinics | By its code. STORY-0260 still compares each line of the campaign. |
+| format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
 | get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | Always takes the first monster. Upstream opens a picker, with an optional filter. |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
-| modify_bill | differs | 3 | clinics | No amount from a variable. Nothing uses it: healing is free on purpose (0262). |
-| modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | Stops at 0. Upstream stops the event with an error. |
+| modify_bill | missing | 3 | clinics | Not registered. An event that names it breaks. |
+| modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable, which only the cathedral has (0262). Stops at 0. Upstream ends the game with an error, as the campaign asks for money that is not there (0260). |
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
@@ -317,7 +317,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
 | update_time | unverified | 1 | every map |  |
-| variable_math | matches | 5 | leather_gym, clinics | By its code. STORY-0260 still compares each line of the campaign. |
+| variable_math | matches | 5 | leather_gym, clinics | Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game. |
 | wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
 | wild_encounter | differs | 18 | dryadsgrove, scoop4, dragonscave and 1 more | With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them. |
 
@@ -328,7 +328,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | battle_outcome | matches | 505 | paper_scoop, downstairs, cotton_town and 43 more | The player only. No campaign event asks about another fighter. |
 | battle_outcome_count | matches | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | The player only. |
 | bill_exists | unverified | 1 | every map |  |
-| bill_is | unverified | 2 | clinics |  |
+| bill_is | missing | 2 | clinics | Not registered. An event that names it breaks. |
 | button_pressed | matches | 769 | bedroom, paper_scoop, downstairs and 91 more | INTERACT only. The campaign asks for no other. |
 | char_at | matches | 815 | bedroom, paper_scoop, downstairs and 95 more | The player only. No campaign event asks about another. |
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
@@ -355,7 +355,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | kennel | matches | 3 | every map |  |
 | location_inside | unverified | 3 | every map |  |
 | location_type | unverified | 1 | every map |  |
-| money_is | matches | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | By its code. STORY-0260 still compares each line of the campaign. |
+| money_is | differs | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260). |
 | music_playing | unverified | 75 | bedroom, paper_scoop, downstairs and 71 more |  |
 | party_infected | missing | 3 | candy_town | Not registered. An event that names it breaks. |
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |

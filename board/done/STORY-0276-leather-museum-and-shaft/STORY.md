@@ -67,15 +67,10 @@ Where the baselines list a fault of upstream, we do this instead:
 - **With too little money the game goes on and does what upstream's data means**: YES leads the player out of the door. With less
   than $50 it also sets `notpaidmuseum:yes`, so the price is $100 from then on. (`baseline/event/museum-ticket`, faults)
 - **The first NO still lets the player in free**, as upstream. (`baseline/event/museum-ticket` B4)
-- **The wall below the machine in Shaft 1 is closed.** The walkability check gets an exception for these 16 tiles, by name, and no
-  others: (0,9), (1,9), (2,9), (3,9), (4,9), (5,9), (6,9), (7,9), (0,10), (1,10), (2,10), (3,10), (4,10), (5,10), (6,10), (7,10). (`baseline/map/spyder_leather_shaft1`, its fault)
+- **The wall below the machine in Shaft 1 stays open**, as upstream and as before: (0..7,9) and (0..7,10). It is the only way into the
+  west half, past Beryll (8,8) and Rutherford (8,4), who stand in its two openings. With the 16 tiles closed, 29 floor tiles and Cole
+  cannot be reached (computed again in the review). (`baseline/map/spyder_leather_shaft1`, its fault)
 - **Davie wanders**, as upstream means it (0.6). (`baseline/map/spyder_leather_museum`, faults)
-
-## Open: the wall in Shaft 1
-
-The wall is **not** closed. It is the only way into the west half: Beryll (8,8) and Rutherford (8,4) stand in the two openings. With the 16
-tiles closed, 29 floor tiles and Cole cannot be reached, and a save in there is shut in. Moving Beryll does not help, because Cole (4,8)
-stands in a corridor of one tile. So the tiles stay open, as upstream and as before, until the coordinator decides again.
 
 ## Out of scope
 
@@ -89,6 +84,6 @@ stands in a corridor of one tile. So the tiles stay open, as upstream and as bef
 - [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [x] Pay at once, and refuse then pay. Each matches upstream. With too little money the game goes on (upstream stops).
 - [x] All plaques can be read, with upstream's words.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

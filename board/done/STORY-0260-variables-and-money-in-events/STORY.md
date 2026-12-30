@@ -55,6 +55,6 @@ All of it is still on the branch `keep/clinic-with-money`. These stay: `format_v
 
 - [x] Tests run every line of the campaign that uses these five names, except the money events of the cathedral (see "Taken out again"), and compare the result with what upstream's code gives.
 - [x] Money never drops below what upstream allows.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
