@@ -599,7 +599,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   /** False while a text, a lock or a map change holds the arrow keys. */
   private canUseKeys(): boolean {
     const { locked, pendingTeleport } = this.controlsState;
-    return !this.eventEngine.blocking && !locked && !pendingTeleport && !this.teleporting;
+    const isTravelling = pendingTeleport !== undefined || this.teleporting || this.isArriving;
+    return !this.eventEngine.blocking && !locked && !isTravelling;
   }
 
   /**
