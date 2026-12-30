@@ -141,6 +141,12 @@ export class Monster {
     return xpForLevel(this.level + 1);
   }
 
+  /** What it earned since its last level, and what the whole level needs. */
+  get levelXp(): { earned: number; needed: number } {
+    const start = xpForLevel(this.level);
+    return { earned: this.totalXp - start, needed: this.xpToNextLevel - start };
+  }
+
   /** Progress toward next level as a fraction 0.0–1.0. */
   get xpProgress(): number {
     const currentLevelXp = xpForLevel(this.level);

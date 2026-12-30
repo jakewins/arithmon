@@ -13,6 +13,9 @@ import { PauseMenuScene } from "./scenes/PauseMenuScene";
 import { PartyScreen } from "./scenes/PartyScreen";
 import { JournalScene } from "./scenes/JournalScene";
 import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
+import { PartyMonsterScene } from "./scenes/PartyMonsterScene";
+import { PlayerCardScene } from "./scenes/PlayerCardScene";
+import { TechniquesScene } from "./scenes/TechniquesScene";
 import { LevelUpPopupScene } from "./scenes/LevelUpPopupScene";
 import { StorageScene } from "./scenes/StorageScene";
 import { ShopScene } from "./scenes/ShopScene";
@@ -54,6 +57,9 @@ const config: Phaser.Types.Core.GameConfig = {
     JournalScene,
     StorageScene,
     MonsterInfoScene,
+    PartyMonsterScene,
+    TechniquesScene,
+    PlayerCardScene,
     LevelUpPopupScene,
     ShopScene,
     BagScene,

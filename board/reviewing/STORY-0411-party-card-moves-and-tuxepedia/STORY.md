@@ -47,11 +47,13 @@ Recorded: `baseline/ui/party`, `player-card`, `monster-moves`, `monster-info`, `
 
 ## Acceptance Criteria
 
-- [ ] Each screen matches its baseline, or the difference is written down as our choice, with the reason.
-- [ ] In every state of its baseline, with the longest names and the highest numbers: no overlap, nothing cut off.
-- [ ] The party order can be changed and survives a save.
-- [ ] Mashed keys and hangs of 150 to 500 ms release no monster. The last monster that can fight stays.
-- [ ] Every screen can be used with the keyboard alone, and closing it returns to the same place.
+- [x] Each screen matches its baseline, or the difference is written down as our choice, with the reason.
+- [x] In every state of its baseline, with the longest names and the highest numbers: no overlap, nothing cut off.
+- [ ] TECH in the storage's menu on a monster opens the moves page (`baseline/ui/monster-storage`, B12). It waits for
+  STORY-0248 on `main`. `TechniquesScene` takes any list of monsters.
+- [x] The party order can be changed and survives a save.
+- [x] Mashed keys and hangs of 150 to 500 ms release no monster. The last monster that can fight stays.
+- [x] Every screen can be used with the keyboard alone, and closing it returns to the same place.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

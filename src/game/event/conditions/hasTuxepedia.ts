@@ -1,22 +1,16 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { getStatus } from "../../model/monsterRegistry";
 
+/** Syntax: has_tuxepedia player,monster,seen|caught. A caught monster is not `seen`, as upstream. */
 class HasTuxepediaCondition implements EventCondition {
   type = "has_tuxepedia";
-  private slug: string;
-  private check: string;
 
-  constructor(args: string[]) {
-    // Format: slug,caught|seen (or just slug)
-    this.slug = args[0] ?? "";
-    this.check = args[1] ?? "caught";
-  }
+  constructor(private args: string[]) {}
 
   test(ctx: EventContext): boolean {
-    const reg = ctx.session.monsterRegistry;
-    if (this.check === "caught") return reg.caught.has(this.slug);
-    if (this.check === "seen") return reg.seen.has(this.slug);
-    return reg.caught.has(this.slug) || reg.seen.has(this.slug);
+    const [, monster, label] = this.args;
+    return getStatus(ctx.session.monsterRegistry, monster) === label;
   }
 }
 

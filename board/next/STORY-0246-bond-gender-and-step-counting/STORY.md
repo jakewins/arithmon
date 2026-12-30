@@ -36,6 +36,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - The campaign file is loaded since STORY-0239, but `WAITING_EVENTS` in `src/game/event/campaignEvents.ts` holds back this story's events. Take its lines out.
 - Give each monster a gender by upstream's weights, a bond value and a warm and cold taste, and save them.
 - Show gender, tastes and bond on the monster's page where upstream does.
+- Show gender in the party, and steps and the bond bars on the player's card (`baseline/ui/party`, `player-card`).
 - Count steps by tile, in every direction, and save the count.
 - Apply taste to stats by upstream's rule.
 

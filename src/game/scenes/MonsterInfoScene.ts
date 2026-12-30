@@ -11,7 +11,9 @@ import { MONSTERS, type MonsterDef } from "../data/monsters";
 import { t } from "../i18n";
 import { formatText } from "../textFormatter";
 import { SCREEN_W, SCREEN_H } from "../screen";
-import { onMenuKey } from "../ui/keys";
+import { heightText, weightText } from "../units";
+import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addText, BODY, MINIMAL, SMALL, withWrap } from "../ui/textStyle";
 
 const PICTURE = { x: 49, y: 8 };
@@ -52,29 +54,19 @@ const PANEL_FONTS = [
   [THIN, THIN],
 ] as const;
 
-// Element-type icons are 12×12; loaded once per type slug as `elem-<slug>`.
-const ELEMENT_ICONS = [
-  "cosmic",
-  "earth",
-  "fire",
-  "frost",
-  "heroic",
-  "lightning",
-  "metal",
-  "normal",
-  "shadow",
-  "sky",
-  "venom",
-  "water",
-  "wood",
-] as const;
-
 export interface MonsterInfoSceneData {
   slug: string;
+  /** From the tuxepedia: every monster that the player knows. The arrow keys go through them. */
+  known?: { slug: string; isCaught: boolean }[];
 }
+
+/** Stands for a fact about a monster that the player has only seen. */
+const UNKNOWN = "-----";
 
 export class MonsterInfoScene extends Scene implements DebugStateProvider {
   private slug = "";
+  private known: NonNullable<MonsterInfoSceneData["known"]> = [];
+  private page?: Phaser.GameObjects.Container;
   private previousScene: Phaser.Scene | null = null;
 
   constructor() {
@@ -85,24 +77,20 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
     if (!this.textures.exists("tux_info")) {
       this.load.image("tux_info", "assets/ui/background/tux_info.png");
     }
-    for (const slug of ELEMENT_ICONS) {
-      const key = `elem-${slug}`;
-      if (!this.textures.exists(key)) {
-        this.load.image(key, `assets/ui/icons/element/${slug}_type_small.png`);
-      }
-    }
+    preloadElementIcons(this);
   }
 
   init(data: MonsterInfoSceneData) {
     this.slug = data?.slug ?? "";
+    this.known = data?.known ?? [];
+    this.page = undefined;
   }
 
   create() {
     this.add.image(SCREEN_W / 2, SCREEN_H / 2, "tux_info").setDepth(1);
 
-    const def = MONSTERS[this.slug];
-    if (def) {
-      this.renderMonster(def);
+    if (MONSTERS[this.slug]) {
+      this.draw();
     } else {
       // Unknown slug — render a placeholder rather than crashing.
       this.add
@@ -112,7 +100,7 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
     }
 
     const stopListening = onMenuKey(this, (key) => {
-      if (key !== "confirm" && key !== "back") return;
+      if (key !== "confirm" && key !== "back") return this.turn(key);
       stopListening();
       this.scene.stop();
     });
@@ -136,29 +124,58 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
 
   // --- Rendering ---
 
-  private renderMonster(def: MonsterDef) {
+  private turn(key: MenuKey) {
+    const count = this.known.length;
+    if (count < 2) return;
+    const at = this.known.findIndex(({ slug }) => slug === this.slug);
+    const step = key === "up" || key === "left" ? count - 1 : 1;
+    this.slug = this.known[(at + step) % count].slug;
+    this.draw();
+  }
+
+  private draw() {
+    this.page?.destroy();
+    this.page = this.add.container(0, 0).setDepth(5);
+    const entry = this.known.find(({ slug }) => slug === this.slug);
+    this.renderMonster(MONSTERS[this.slug], entry?.isCaught ?? true);
+  }
+
+  private renderMonster(def: MonsterDef, isCaught: boolean) {
     const picture = `${def.slug}-battle`;
     if (this.textures.exists(picture)) {
-      this.add.image(PICTURE.x, PICTURE.y, picture, 0).setOrigin(0, 0).setDepth(5);
+      this.page!.add(this.add.image(PICTURE.x, PICTURE.y, picture, 0).setOrigin(0, 0));
     }
     this.addLabel(NUMBER.x, NUMBER.y, String(def.txmnId).padStart(3, "0"), TINY);
 
     const name = this.addLabel(FACTS_X, 8, def.name, LARGE);
-    this.add.rectangle(FACTS_X, 17, name.width, 1, NAME_LINE_COLOR).setOrigin(0, 0).setDepth(5);
-    const species = formatText(`${t(`cat_${def.species}`)} ${t("monster_menu_species")}`);
+    this.page!.add(this.add.rectangle(FACTS_X, 17, name.width, 1, NAME_LINE_COLOR).setOrigin(0, 0));
+    const species = formatText(
+      `${isCaught ? t(`cat_${def.species}`) : UNKNOWN} ${t("monster_menu_species")}`,
+    );
     this.addLabel(FACTS_X, 21, species, THIN);
-    this.addLabel(FACTS_X, 32, `${t("weight")}: ${roundHalfToEven(def.weightKg)} kg`, TINY);
-    this.addLabel(FACTS_X, 39, `${t("height")}: ${roundHalfToEven(def.heightCm)} cm`, TINY);
+    const weight = weightText(def.weightKg);
+    const height = heightText(def.heightCm);
+    this.addLabel(FACTS_X, 32, `${t("weight")}: ${weight.value} ${weight.unit}`, TINY);
+    this.addLabel(FACTS_X, 39, `${t("height")}: ${height.value} ${height.unit}`, TINY);
 
     const places = def.types.length > 1 ? TWO_TYPES : ONE_TYPE;
-    def.types.forEach((type, i) => {
+    if (!isCaught) {
+      this.addLabel(
+        places[0].textX,
+        51,
+        `${UNKNOWN}${t("monster_menu_type_suffix").slice(1)}`,
+        TINY,
+      );
+    }
+    (isCaught ? def.types : []).forEach((type, i) => {
       const { iconX, iconY, textX, textY } = places[i];
-      this.add.image(iconX, iconY, `elem-${type}`).setOrigin(0, 0).setDepth(5);
+      this.page!.add(addElementIcon(this, iconX, iconY, type));
       this.addLabel(textX, textY, `${t(type)}${t("monster_menu_type_suffix")}`, TINY);
     });
     this.addLabel(FACTS_X, 66, `${t(def.shape)} ${t("monster_menu_shape_short")}`, THIN);
 
-    this.renderPanel(formatText(t(def.descriptionKey)), evolutionText(def));
+    if (isCaught) this.renderPanel(formatText(t(def.descriptionKey)), evolutionText(def));
+    else this.renderPanel(UNKNOWN, UNKNOWN);
   }
 
   /** Long texts get the thin font, so that the evolutions stay clear of the description. */
@@ -187,15 +204,10 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
   /** `y` is where the letters begin. */
   private addLabel(x: number, y: number, text: string, font: Font, width?: number) {
     const style = width ? withWrap(font.style, width) : font.style;
-    return addText(this, x, y - font.lift, text, style)
-      .setLineSpacing(font.lineSpacing)
-      .setDepth(5);
+    const label = addText(this, x, y - font.lift, text, style).setLineSpacing(font.lineSpacing);
+    this.page!.add(label);
+    return label;
   }
-}
-
-/** Python's rounding, which upstream uses: 0.5 gives 0, and 3.5 gives 4. */
-function roundHalfToEven(value: number): number {
-  return value % 1 === 0.5 ? 2 * Math.round(value / 2) : Math.round(value);
 }
 
 function evolutionText(def: MonsterDef): string {

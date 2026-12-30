@@ -153,6 +153,8 @@ actions:
       status: matches,
       note: "Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5).",
     }
+  set_tuxepedia:
+    { status: matches, note: "The player only. A wrong label is a warning, not a crash." }
   set_template:
     {
       status: differs,
@@ -202,6 +204,8 @@ conditions:
   char_sprite:
     { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
+  has_tuxepedia:
+    { status: matches, note: "The player only. A caught monster is not `seen`, as upstream." }
   has_item:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
@@ -243,11 +247,7 @@ mechanics:
       status: differs,
       note: "maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back eight of its 25 events until their stories: 0240, 0246, 0258, 0259.",
     }
-  event-loop:
-    {
-      status: matches,
-      note: "Events pause while a battle or menu is open.",
-    }
+  event-loop: { status: matches, note: "Events pause while a battle or menu is open." }
   init-events:
     {
       status: matches,
@@ -310,7 +310,11 @@ screens:
       status: differs,
       note: "IntroScene, TitleScene and OptionsScene, as baseline/ui/title and options. No Battle, Minigame, Exit, keys or language. Shows the names of the game.",
     }
-  character-creation: { status: differs, note: "baseline/event/new-game. No question about the campaign, because there is only spyder." }
+  character-creation:
+    {
+      status: differs,
+      note: "baseline/event/new-game. No question about the campaign, because there is only spyder.",
+    }
   dialog: { status: matches, note: "baseline/ui/dialog-box" }
   choice-menu: { status: matches, note: "baseline/ui/choice-menu" }
   name-entry: { status: differs, note: "baseline/ui/name-entry. See rename_player." }
@@ -318,20 +322,28 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The player card (0411), phone (0265) and missions (0275) are missing.",
+      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The phone (0265) and missions (0275) are missing.",
     }
-  party: { status: unverified, note: "PartyScreen" }
+  party:
+    {
+      status: differs,
+      note: "As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet.",
+    }
   monster-info:
     {
       status: differs,
-      note: "Laid out as upstream, but long texts use the thin font instead of overlapping.",
+      note: "The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and origin (0246).",
     }
   bag:
     {
       status: differs,
       note: "BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since.",
     }
-  journal: { status: unverified, note: "JournalScene" }
+  journal:
+    {
+      status: differs,
+      note: "As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off.",
+    }
   shop:
     {
       status: differs,

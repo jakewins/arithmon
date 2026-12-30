@@ -56,3 +56,12 @@ function titleCase(key: string): string {
 export function t(key: string): string {
   return translations.get(key) ?? titleCase(key);
 }
+
+/** `t` for a text with places like `{name}`. */
+export function fill(key: string, values: Record<string, string | number>): string {
+  return t(key).replace(/\{(\w+)\}/g, (place, name: string) => String(values[name] ?? place));
+}
+
+export function hasText(key: string): boolean {
+  return translations.has(key);
+}

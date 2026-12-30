@@ -2,14 +2,15 @@ import { Scene } from "phaser";
 import { audioSettings, changeAudioSettings, playSound } from "../audio";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { t } from "../i18n";
+import { getUnits, setUnits } from "../units";
 import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addArrow, addLine, openWindow, preloadPopupArt } from "../ui/popup";
 import { addText, MINIMAL } from "../ui/textStyle";
 
 // The options, as upstream/tuxemon/states/control_state.py, but only those that work here.
 
-const WINDOW = { x: 58, y: 42, w: 128, h: 60 };
-const ROW_YS = [53, 67, 83];
+const WINDOW = { x: 58, y: 35, w: 128, h: 74 };
+const ROW_YS = [46, 60, 76, 92];
 const LABEL_X = 74;
 const LETTER_H = 5;
 
@@ -19,8 +20,8 @@ const LINE_COLOR = 0x000000;
 const KNOB_COLOR = 0x808080;
 const VOLUME_STEP = 10;
 
-type Row = "mute" | "musicVolume" | "soundVolume";
-const ROWS: Row[] = ["mute", "musicVolume", "soundVolume"];
+type Row = "mute" | "musicVolume" | "soundVolume" | "units";
+const ROWS: Row[] = ["mute", "musicVolume", "soundVolume", "units"];
 
 export interface OptionsData {
   /** The paused scene that opened this one. */
@@ -72,6 +73,10 @@ export class OptionsScene extends Scene implements DebugStateProvider {
       case "left":
       case "right":
         if (row === "mute") return;
+        if (row === "units") {
+          setUnits(getUnits() === "metric" ? "imperial" : "metric");
+          break;
+        }
         changeAudioSettings({
           [row]: Math.min(
             100,
@@ -102,6 +107,8 @@ export class OptionsScene extends Scene implements DebugStateProvider {
       ...this.addSlider(ROW_YS[1], musicVolume),
       addLine(this, LABEL_X, ROW_YS[2], t("menu_sound_volume").toUpperCase()),
       ...this.addSlider(ROW_YS[2], soundVolume),
+      addLine(this, LABEL_X, ROW_YS[3], "UNIT"),
+      addLine(this, SLIDER_X + SLIDER_W, ROW_YS[3], getUnits().toUpperCase()).setOrigin(1, 0),
       addArrow(this, LABEL_X - 3, ROW_YS[this.selected] + LETTER_H / 2),
     ]);
   }

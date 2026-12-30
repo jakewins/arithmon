@@ -20,6 +20,7 @@ import "./conditions/charAt";
 import "./conditions/charExists";
 import "./conditions/charFacingChar";
 import "./actions/dialog";
+import "./actions/setTuxepedia";
 import "./actions/setVariable";
 import "./actions/createNpc";
 import "./actions/charFace";

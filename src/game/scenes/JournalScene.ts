@@ -1,500 +1,226 @@
 import { Scene } from "phaser";
-import { playMenuSound } from "../audio";
-import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
+import { playSound } from "../audio";
+import type { DebugStateProvider } from "../debug";
+import {
+  countKnown,
+  knownMonsters,
+  PAGE_COUNT,
+  pageNumbers,
+  pageRows,
+  type PageRow,
+} from "../model/tuxepedia";
 import { session } from "../session";
-import { MONSTERS, type MonsterDef } from "../data/monsters";
-import { getStatus, type RegistrationStatus } from "../model/monsterRegistry";
-import { SCREEN_W, SCREEN_H } from "../screen";
-import { addText, BODY, withColor } from "../ui/textStyle";
+import { onMenuKey, type MenuKey } from "../ui/keys";
+import { addArrow, addLine, preloadPopupArt } from "../ui/popup";
+import { announceScreen, openAbove } from "../ui/screens";
+import { addText, BODY, MINIMAL, withColor } from "../ui/textStyle";
+import type { MonsterInfoSceneData } from "./MonsterInfoScene";
 
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
+// The tuxepedia: ranges of 20 numbers, and a page for each. As upstream/tuxemon/states/journal_choice.py and
+// journal_state.py. baseline/ui/journal has the places. MonsterInfoScene is the page of one monster.
 
-const TEXT_COLOR = "#1a1a1a";
-const GRAY_COLOR = "#999999";
-const CAUGHT_COLOR = "#338833";
-const CURSOR_CHAR = "\u25b6";
+const SIDE = 0xd0d0d8;
+const EDGE = 0x90a8b0;
+const GRAY = "#888888";
+const CAUGHT_LINE = 0x006994;
 
-// Key codes
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_LEFT = 37;
-const KEY_RIGHT = 39;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
+/** Both lists have two columns of ten. */
+const ROWS = 10;
+const ROW_H = 12;
+const RANGES = { xs: [54, 166], y: 11 };
+const PAGE = { xs: [16, 138], y: 17 };
 
-// Layout — list spans almost the full 144 px height; 10 px per row fits ~12 rows.
-const LIST_ITEM_H = 10;
-const LIST_X = 12;
-const LIST_Y = 18;
-const MAX_VISIBLE = Math.floor((HEIGHT - LIST_Y - 6) / LIST_ITEM_H);
-
-type JournalMode = "list" | "detail";
-
-interface MonsterEntry {
-  index: number;
-  slug: string;
-  def: MonsterDef;
-  status: RegistrationStatus;
-}
-
-export class JournalScene extends Scene implements DebugStateProvider, DebugCommandHandler {
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
-
-  private mode: JournalMode = "list";
-  private entries: MonsterEntry[] = [];
-  private selected = 0;
-  private scrollOffset = 0;
-
-  // List mode UI
-  private listLabels: Phaser.GameObjects.Text[] = [];
-  private listCursor!: Phaser.GameObjects.Text;
-  private titleText!: Phaser.GameObjects.Text;
-  private countText!: Phaser.GameObjects.Text;
-
-  // Detail mode UI
-  private detailContainer!: Phaser.GameObjects.Container;
-  private detailSprite: Phaser.GameObjects.Image | null = null;
-  private detailBobTween: Phaser.Tweens.Tween | null = null;
-
-  // Background
-  private overlay!: Phaser.GameObjects.Rectangle;
-  private panel!: Phaser.GameObjects.NineSlice;
-
-  // Index of the currently viewed monster in the registered list (for LEFT/RIGHT cycling)
-  private registeredIndices: number[] = [];
+export class JournalScene extends Scene implements DebugStateProvider {
+  /** The page that is open, or null in the ranges. */
+  private page: number | null = null;
+  /** Index of a range, or of a row on the page. -1 if nothing there is known. */
+  private selected = -1;
+  private knownPages: number[] = [];
+  private rows: PageRow[] = [];
+  private content?: Phaser.GameObjects.Container;
+  private stopKeys = () => {};
 
   constructor() {
     super("JournalScene");
   }
 
+  preload() {
+    preloadPopupArt(this);
+  }
+
   create() {
-    this.selected = 0;
-    this.scrollOffset = 0;
-    this.mode = "list";
-    this.prevKeys = {};
-    this.listLabels = [];
-    this.detailSprite = null;
-    this.detailBobTween = null;
-
-    this.buildEntries();
-
-    // Background
-    this.overlay = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0xe8e0d0);
-    this.overlay.setDepth(0);
-
-    this.panel = this.add.nineslice(
-      WIDTH / 2,
-      HEIGHT / 2,
-      BORDER_TEXTURE,
-      undefined,
-      WIDTH,
-      HEIGHT,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
+    announceScreen(this);
+    this.content = undefined;
+    this.knownPages = Array.from({ length: PAGE_COUNT }, (_, page) => page).filter((page) =>
+      pageRows(session.monsterRegistry, page).some(({ monster }) => monster),
     );
-    this.panel.setDepth(1);
+    this.showRanges(this.knownPages[0] ?? -1);
+    this.listen();
+  }
 
-    // Title — anchored left so it can't collide with the longer count text
-    // on the right. At 256 px wide there isn't room to centre both.
-    this.titleText = addText(this, 6, 4, "Journal", BODY);
-    this.titleText.setDepth(5);
-
-    // Seen/caught count
-    const seenCount = session.monsterRegistry.seen.size;
-    const caughtCount = session.monsterRegistry.caught.size;
-    const totalCount = this.entries.length;
-    this.countText = addText(
-      this,
-      WIDTH - 6,
-      4,
-      `${seenCount}/${totalCount} seen, ${caughtCount} caught`,
-      withColor(BODY, GRAY_COLOR),
-    );
-    this.countText.setOrigin(1, 0);
-    this.countText.setDepth(5);
-
-    // List cursor
-    this.listCursor = addText(this, LIST_X - 8, LIST_Y, CURSOR_CHAR, BODY);
-    this.listCursor.setDepth(5);
-
-    // Detail container
-    this.detailContainer = this.add.container(0, 0);
-    this.detailContainer.setDepth(5);
-    this.detailContainer.setVisible(false);
-
-    this.buildListLabels();
-    this.updateListCursor();
-
-    // Keys
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      left: this.input.keyboard!.addKey(KEY_LEFT),
-      right: this.input.keyboard!.addKey(KEY_RIGHT),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-    };
-
-    debugBridge.setScene(this);
-    debugBridge.emit("scene_started", { scene: "JournalScene" });
-
-    this.events.once("shutdown", () => {
-      debugBridge.emit("scene_stopped", { scene: "JournalScene" });
+  private listen(): void {
+    this.stopKeys = onMenuKey(this, (key) => {
+      if (this.page === null) this.pressInRanges(key);
+      else this.pressOnPage(key, this.page);
     });
   }
 
-  update() {
-    playMenuSound(this.keys, this.prevKeys);
+  // --- The ranges ---
 
-    if (this.mode === "list") {
-      this.updateList();
-    } else if (this.mode === "detail") {
-      this.updateDetail();
-    }
+  private showRanges(selected: number): void {
+    this.page = null;
+    this.selected = selected;
+    this.drawRanges();
+  }
 
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
+  private pressInRanges(key: MenuKey): void {
+    const known = this.knownPages;
+    if (key === "back") {
+      this.stopKeys();
+      this.scene.stop();
+      this.scene.resume("PauseMenuScene");
+    } else if (known.length === 0) {
+      return;
+    } else if (key === "confirm") {
+      this.showPage(this.selected, "first");
+    } else if (key === "up" || key === "down") {
+      const at = known.indexOf(this.selected);
+      this.selected = known[(at + (key === "up" ? known.length - 1 : 1)) % known.length];
+      if (known.length > 1) playSound("sound_menu_select");
+      this.drawRanges();
+    } else {
+      this.selected = nearestInOtherColumn(this.selected, known);
+      this.drawRanges();
     }
   }
 
-  // --- Debug ---
+  private drawRanges(): void {
+    const content = this.clear();
+    const paper = this.add.graphics();
+    paper.fillStyle(SIDE).fillRect(0, 0, 256, 144);
+    paper.fillStyle(0xffffff).fillRect(41, 3, 212, 141);
+    paper.lineStyle(1, EDGE).strokeRect(40.5, 2.5, 213, 145);
+    content.add(paper);
+
+    const { seen, caught, all } = countKnown(session.monsterRegistry);
+    const totals = { Featured: caught, Stubs: seen, Missing: all - seen - caught };
+    for (const [i, [label, count]] of Object.entries(totals).entries()) {
+      content.add(addText(this, 4, 92 + i * 16, `${label}\n  ${count}`, MINIMAL));
+    }
+    for (let page = 0; page < PAGE_COUNT; page++) {
+      const { first, last } = pageNumbers(page);
+      const { x, y } = place(RANGES, page);
+      const style = this.knownPages.includes(page) ? BODY : withColor(BODY, GRAY);
+      content.add(addText(this, x, y, `ID ${first}-${last}`, style));
+    }
+    if (this.selected >= 0) this.addCursor(RANGES);
+  }
+
+  // --- A page of 20 ---
+
+  private showPage(page: number, cursor: "first" | "last"): void {
+    this.page = page;
+    this.rows = pageRows(session.monsterRegistry, page);
+    const known = this.knownRows();
+    this.selected = (cursor === "first" ? known[0] : known[known.length - 1]) ?? -1;
+    this.drawPage();
+  }
+
+  private knownRows(): number[] {
+    return this.rows.flatMap(({ monster }, i) => (monster ? [i] : []));
+  }
+
+  private pressOnPage(key: MenuKey, page: number): void {
+    const turn = (step: number, cursor: "first" | "last") =>
+      this.showPage((page + step + PAGE_COUNT) % PAGE_COUNT, cursor);
+    switch (key) {
+      case "back":
+        return this.showRanges(this.knownPages.includes(page) ? page : this.knownPages[0]);
+      case "left":
+        return turn(-1, "first");
+      case "right":
+        return turn(1, "first");
+      case "confirm":
+        return this.openMonster();
+      case "up":
+      case "down": {
+        const known = this.knownRows();
+        const next = known.indexOf(this.selected) + (key === "up" ? -1 : 1);
+        if (known.length === 0 || next < 0 || next >= known.length) {
+          return key === "up" ? turn(-1, "last") : turn(1, "first");
+        }
+        this.selected = known[next];
+        playSound("sound_menu_select");
+        this.drawPage();
+      }
+    }
+  }
+
+  private openMonster(): void {
+    const slug = this.rows[this.selected]?.monster?.slug;
+    if (!slug) return;
+    this.stopKeys();
+    const known = knownMonsters(session.monsterRegistry);
+    openAbove(this, "MonsterInfoScene", { slug, known } satisfies MonsterInfoSceneData, () =>
+      this.listen(),
+    );
+  }
+
+  private drawPage(): void {
+    const content = this.clear();
+    const paper = this.add.graphics();
+    paper.fillStyle(SIDE).fillRect(0, 0, 256, 144);
+    paper.fillStyle(0xffffff).fillRect(4, 3, 249, 141);
+    paper.lineStyle(1, EDGE).strokeRect(3.5, 2.5, 250, 145);
+    content.add(paper);
+    for (const [i, { number, monster, isCaught }] of this.rows.entries()) {
+      const { x, y } = place(PAGE, i);
+      // The small font, because long names do not fit beside each other in the large one.
+      const line = addLine(this, x, y, `${number}. ${monster?.name ?? "-----"}`);
+      if (!monster) line.setColor(GRAY);
+      content.add(line);
+      if (!isCaught) continue;
+      const ball = this.add.graphics();
+      const ballX = x + Math.ceil(line.width) + 5;
+      ball.fillStyle(0x1a1a1a).fillCircle(ballX, y + 2.5, 3.5);
+      ball.fillStyle(0xffffff).fillCircle(ballX, y + 2.5, 2.5);
+      ball.fillStyle(0xd03030).fillRect(ballX - 2, y + 0.5, 4, 2);
+      const width = Math.ceil(line.width) + 9;
+      content.add([ball, this.add.rectangle(x, y + 8, width, 1, CAUGHT_LINE).setOrigin(0)]);
+    }
+    if (this.selected >= 0) this.addCursor(PAGE);
+  }
+
+  // --- Both ---
+
+  private clear(): Phaser.GameObjects.Container {
+    this.content?.destroy();
+    this.content = this.add.container(0, 0);
+    return this.content;
+  }
+
+  private addCursor(list: typeof RANGES): void {
+    const { x, y } = place(list, this.selected);
+    this.content!.add(addArrow(this, x - 4, y + 3));
+  }
 
   getDebugState(): Record<string, unknown> {
-    return {
-      journal: {
-        mode: this.mode,
-        selected: this.selected,
-        scrollOffset: this.scrollOffset,
-        entryCount: this.entries.length,
-        selectedSlug: this.entries[this.selected]?.slug ?? null,
-      },
-    };
+    const monster = this.page === null ? undefined : this.rows[this.selected]?.monster?.slug;
+    return { journal: { page: this.page, selected: this.selected, monster } };
   }
+}
 
-  debugSelectChoice(index: number): void {
-    if (this.mode === "list") {
-      if (index >= 0 && index < this.entries.length) {
-        this.selected = index;
-        this.ensureVisible();
-        this.buildListLabels();
-        this.updateListCursor();
-        const entry = this.entries[this.selected];
-        if (entry.status !== "unknown") {
-          this.openDetail();
-        }
-      }
-    }
-  }
+function place(list: typeof RANGES, index: number): { x: number; y: number } {
+  return {
+    x: list.xs[Math.floor(index / ROWS)],
+    y: list.y + (index % ROWS) * ROW_H,
+  };
+}
 
-  // --- Entry building ---
-
-  private buildEntries() {
-    const registry = session.monsterRegistry;
-    const allSlugs = Object.keys(MONSTERS);
-    this.entries = allSlugs.map((slug, i) => ({
-      index: i + 1,
-      slug,
-      def: MONSTERS[slug],
-      status: getStatus(registry, slug),
-    }));
-
-    // Build registered indices for LEFT/RIGHT cycling in detail view
-    this.registeredIndices = this.entries
-      .filter((e) => e.status !== "unknown")
-      .map((e) => this.entries.indexOf(e));
-  }
-
-  // --- List mode ---
-
-  private buildListLabels() {
-    for (const label of this.listLabels) label.destroy();
-    this.listLabels = [];
-
-    const visibleCount = Math.min(MAX_VISIBLE, this.entries.length);
-    for (let i = 0; i < visibleCount; i++) {
-      const entryIdx = this.scrollOffset + i;
-      if (entryIdx >= this.entries.length) break;
-
-      const entry = this.entries[entryIdx];
-      const num = String(entry.index).padStart(2, "0");
-      let text: string;
-      let color: string;
-
-      if (entry.status === "unknown") {
-        text = `${num}. ???`;
-        color = GRAY_COLOR;
-      } else if (entry.status === "seen") {
-        text = `${num}. ${entry.def.name}`;
-        color = TEXT_COLOR;
-      } else {
-        // caught
-        text = `${num}. ${entry.def.name} \u2714`;
-        color = CAUGHT_COLOR;
-      }
-
-      const label = addText(this, LIST_X, LIST_Y + i * LIST_ITEM_H, text, withColor(BODY, color));
-      label.setDepth(5);
-      this.listLabels.push(label);
-    }
-  }
-
-  private updateListCursor() {
-    const visualIndex = this.selected - this.scrollOffset;
-    this.listCursor.setY(LIST_Y + visualIndex * LIST_ITEM_H);
-  }
-
-  private ensureVisible() {
-    if (this.selected < this.scrollOffset) {
-      this.scrollOffset = this.selected;
-    } else if (this.selected >= this.scrollOffset + MAX_VISIBLE) {
-      this.scrollOffset = this.selected - MAX_VISIBLE + 1;
-    }
-  }
-
-  private updateList() {
-    if (this.justPressed("up")) {
-      this.selected = (this.selected - 1 + this.entries.length) % this.entries.length;
-      this.ensureVisible();
-      this.buildListLabels();
-      this.updateListCursor();
-    }
-
-    if (this.justPressed("down")) {
-      this.selected = (this.selected + 1) % this.entries.length;
-      this.ensureVisible();
-      this.buildListLabels();
-      this.updateListCursor();
-    }
-
-    if (this.isConfirmPressed()) {
-      const entry = this.entries[this.selected];
-      if (entry.status !== "unknown") {
-        this.openDetail();
-      }
-    }
-
-    if (this.isBackPressed()) {
-      this.closeScreen();
-    }
-  }
-
-  // --- Detail mode ---
-
-  private openDetail() {
-    this.mode = "detail";
-    this.setListVisible(false);
-    this.buildDetail();
-    debugBridge.emit("journal_detail", { slug: this.entries[this.selected].slug });
-  }
-
-  private closeDetail() {
-    this.mode = "list";
-    this.clearDetail();
-    this.detailContainer.setVisible(false);
-    this.setListVisible(true);
-    this.buildEntries();
-    this.buildListLabels();
-    this.updateListCursor();
-  }
-
-  private setListVisible(visible: boolean) {
-    for (const label of this.listLabels) label.setVisible(visible);
-    this.listCursor.setVisible(visible);
-    this.countText.setVisible(visible);
-    this.titleText.setVisible(visible);
-  }
-
-  private clearDetail() {
-    if (this.detailBobTween) {
-      this.detailBobTween.destroy();
-      this.detailBobTween = null;
-    }
-    this.detailSprite = null;
-    this.detailContainer.removeAll(true);
-  }
-
-  private buildDetail() {
-    this.clearDetail();
-    this.detailContainer.setVisible(true);
-
-    const entry = this.entries[this.selected];
-    const isCaught = entry.status === "caught";
-
-    // Title
-    const title = addText(
-      this,
-      WIDTH / 2,
-      2,
-      `#${String(entry.index).padStart(2, "0")} ${entry.def.name}`,
-      BODY,
-    );
-    title.setOrigin(0.5, 0);
-    this.detailContainer.add(title);
-
-    // Sprite (front-facing, frame 0) — 64×64 source rendered at 1× fits the
-    // upper-left of the 144 px viewport; the rest of the screen is stats/moves.
-    const spriteY = 44;
-    const texture = `${entry.slug}-battle`;
-    if (this.textures.exists(texture)) {
-      this.detailSprite = this.add.image(40, spriteY, texture, 0);
-      this.detailContainer.add(this.detailSprite);
-
-      this.detailBobTween = this.tweens.add({
-        targets: this.detailSprite,
-        y: spriteY - 2,
-        duration: 1200,
-        yoyo: true,
-        repeat: -1,
-        ease: "Sine.easeInOut",
-      });
-    }
-
-    // Stats section — left column under the sprite.
-    const statsX = 6;
-    const statsY = 82;
-    const lineH = 9;
-
-    if (isCaught) {
-      const statLines = [
-        `Base HP:  ${entry.def.baseStats.hp}`,
-        `Base MEL: ${entry.def.baseStats.melee}`,
-        `Base RNG: ${entry.def.baseStats.ranged}`,
-        `Base ARM: ${entry.def.baseStats.armor}`,
-        `Base DDG: ${entry.def.baseStats.dodge}`,
-        `Base SPD: ${entry.def.baseStats.speed}`,
-      ];
-      for (let i = 0; i < statLines.length; i++) {
-        const label = addText(this, statsX, statsY + i * lineH, statLines[i], BODY);
-        this.detailContainer.add(label);
-      }
-    } else {
-      // Seen but not caught — hide stats
-      const statLines = ["Base HP:  ???", "Base ATK: ???", "Base DEF: ???", "Base SPD: ???"];
-      for (let i = 0; i < statLines.length; i++) {
-        const label = addText(
-          this,
-          statsX,
-          statsY + i * lineH,
-          statLines[i],
-          withColor(BODY, GRAY_COLOR),
-        );
-        this.detailContainer.add(label);
-      }
-    }
-
-    // Moves section — right column.
-    const movesX = 90;
-    const movesY = 16;
-    const movesHeader = addText(this, movesX, movesY, "Moves:", BODY);
-    this.detailContainer.add(movesHeader);
-
-    if (isCaught) {
-      for (let i = 0; i < entry.def.moveset.length; i++) {
-        const move = entry.def.moveset[i];
-        const label = addText(
-          this,
-          movesX,
-          movesY + (i + 1) * 8,
-          `Lv${move.learnedAt}: ${move.slug}`,
-          BODY,
-        );
-        this.detailContainer.add(label);
-      }
-    } else {
-      const hidden = addText(this, movesX, movesY + 9, "???", withColor(BODY, GRAY_COLOR));
-      this.detailContainer.add(hidden);
-    }
-
-    // Catch rate (only if caught) \u2014 under the stat column.
-    const infoY = statsY + 6 * lineH + 2;
-    if (isCaught) {
-      const catchLabel = addText(
-        this,
-        statsX,
-        infoY,
-        `Catch: ${entry.def.catchRate}`,
-        withColor(BODY, GRAY_COLOR),
-      );
-      this.detailContainer.add(catchLabel);
-    }
-
-    // Navigation hint
-    const navHint = addText(
-      this,
-      WIDTH / 2,
-      HEIGHT - 8,
-      "\u25c4 \u25ba Cycle   ESC Back",
-      withColor(BODY, GRAY_COLOR),
-    );
-    navHint.setOrigin(0.5, 0.5);
-    this.detailContainer.add(navHint);
-  }
-
-  private updateDetail() {
-    if (this.isBackPressed()) {
-      this.closeDetail();
-      return;
-    }
-
-    // LEFT/RIGHT to cycle through registered (seen/caught) monsters
-    if (this.justPressed("left")) {
-      this.cycleDetail(-1);
-    }
-    if (this.justPressed("right")) {
-      this.cycleDetail(1);
-    }
-  }
-
-  private cycleDetail(direction: number) {
-    if (this.registeredIndices.length <= 1) return;
-
-    const currentRegIdx = this.registeredIndices.indexOf(this.selected);
-    if (currentRegIdx === -1) return;
-
-    const newRegIdx =
-      (currentRegIdx + direction + this.registeredIndices.length) % this.registeredIndices.length;
-    this.selected = this.registeredIndices[newRegIdx];
-    this.ensureVisible();
-    this.buildDetail();
-    debugBridge.emit("journal_detail", { slug: this.entries[this.selected].slug });
-  }
-
-  // --- Input helpers ---
-
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
-  }
-
-  private isConfirmPressed(): boolean {
-    return (
-      this.justPressed("confirm") ||
-      this.justPressed("confirmZ") ||
-      this.justPressed("confirmEnter")
-    );
-  }
-
-  private isBackPressed(): boolean {
-    return this.justPressed("back") || this.justPressed("backX") || this.justPressed("backspace");
-  }
-
-  // --- Close ---
-
-  private closeScreen() {
-    this.scene.stop("JournalScene");
-    this.scene.resume("PauseMenuScene");
-  }
+function nearestInOtherColumn(selected: number, known: number[]): number {
+  const isLeft = selected < ROWS;
+  const wanted = selected + (isLeft ? ROWS : -ROWS);
+  const others = known.filter((page) => page < ROWS !== isLeft);
+  const distance = (page: number) => Math.abs(page - wanted);
+  return others.sort((a, b) => distance(a) - distance(b))[0] ?? selected;
 }

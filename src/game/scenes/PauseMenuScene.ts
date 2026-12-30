@@ -77,6 +77,7 @@ export class PauseMenuScene extends Scene {
       },
       monsters.length > 0 && { label: "TUXEMON", open: () => this.openScreen("PartyScreen") },
       inventory.size > 0 && { label: "BAG", open: () => this.openScreen("BagScene") },
+      { label: "PLAYER", open: () => this.openScreen("PlayerCardScene") },
       { label: "SAVE", open: () => this.openSlots("save") },
       { label: "LOAD", open: () => this.openSlots("load") },
       // Ours. So far down that upstream's lines keep their places at the top.
