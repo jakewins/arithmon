@@ -2,7 +2,11 @@
 
 ## Description
 
-Drokoro, volcoli, the kernel and Scoop's runaway animals are wild monsters an event starts. A gardener gives a random present once a day. The actions for this do not exist.
+Drokoro, volcoli, the kernel and Scoop's runaway animals are wild monsters an event starts. A gardener is meant to give a random present once a day. The actions for this do not exist.
+
+In upstream the gardener never gives anything: `cooldown_days` starts the wait whenever it is tested, which is at every
+frame, so the wait has always begun before the player talks (`baseline/mechanic/scripted-wild-battle`, B15 to B17).
+Whether our gardener gives the present as meant is our choice.
 
 Covers: action:wild_encounter, action:random_integer, action:set_random_variable, condition:cooldown_days
 Depends on: STORY-0237, STORY-0249
@@ -24,8 +28,11 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- `wild_encounter drokoro,50,3,,cave` with experience and money factors, colour, held item and background.
-- The event goes on after the battle, whether won, caught, lost or fled, as upstream does.
+- `wild_encounter drokoro,50,3,,cave` with experience and money factors, colour and held item. Upstream reads
+  the background (`cave`) but does not use it: the battle has the background of the map (B10). The money factor changes
+  nothing either (B5).
+- The event goes on after the battle, whether won, caught, lost or fled, as upstream does. So Drokoro and Volcoli are
+  gone for good after running away (B6).
 
 ## Baselines to capture
 
