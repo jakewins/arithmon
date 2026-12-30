@@ -1,6 +1,7 @@
 import type { GameSession } from "../session";
 import type { Collision } from "../world/collision";
 import type { Walker } from "../world/walker";
+import type { Wander } from "../world/wander";
 
 export type Direction = "up" | "down" | "left" | "right";
 
@@ -86,6 +87,7 @@ export interface Turnaround {
 export interface NpcState extends Walker {
   slug: string;
   sprite: Phaser.GameObjects.Sprite;
+  wander?: Wander;
 }
 
 export interface GameVariables {

@@ -21,6 +21,12 @@ export interface Step {
   progress: number;
 }
 
+/** A walk of more than one step that goes on by itself, frame after frame. */
+export type Walk =
+  | { type: "to"; goal: Tile }
+  /** These steps and no others. It waits as long as something is in the way. */
+  | { type: "along"; steps: Direction[] };
+
 /** The player or a character of the map. */
 export interface Walker {
   /**
@@ -31,6 +37,9 @@ export interface Walker {
   tileY: number;
   facing: Direction;
   step?: Step;
+  walk?: Walk;
+  /** Set by `char_run`. Lasts until the walker stops. */
+  speed?: number;
   /** The rest of the path that `walkTowards` found. It is left only if something is in the way. */
   route?: Route;
 }
@@ -86,7 +95,7 @@ export function startStep(
   return true;
 }
 
-const isOccupiedBy =
+export const isOccupiedBy =
   (others: Walker[]) =>
   ({ x, y }: Tile): boolean =>
     others.some((other) => restTile(other).x === x && restTile(other).y === y);
@@ -115,13 +124,28 @@ export function advanceStep(world: Surroundings, walker: Walker, seconds: number
   return true;
 }
 
+/** Where a walker that comes onto `tile` stops. A ledge carries it on, other tiles do not. */
+export function landingTile(collision: Collision, tile: Tile, facing: Direction): Tile {
+  let end = tile;
+  let dir = carriedDirection(collision, end, facing);
+  while (dir && canStep(collision, end, dir)) {
+    end = neighbor(end, dir);
+    dir = carriedDirection(collision, end, dir);
+  }
+  return end;
+}
+
+const isSameTile = (a: Tile, b: Tile) => a.x === b.x && a.y === b.y;
+
 export type WalkStatus = "walking" | "arrived" | "no_path";
 
 /** Call each frame. Starts the next step of the shortest path to `goal` when it is time for one. */
 export function walkTowards(world: Surroundings, walker: Walker, goal: Tile): WalkStatus {
   if (walker.step) return "walking";
   const from = restTile(walker);
-  if (from.x === goal.x && from.y === goal.y) return "arrived";
+  if (isSameTile(from, goal)) return "arrived";
+  // On a goal such as a ledge, no one can stand.
+  if (isSameTile(from, landingTile(world.collision, goal, walker.facing))) return "arrived";
   const others = world.walkers.filter((other) => other !== walker);
   if (walker.route && isSameTile(walker.route.goal, goal) && isSameTile(walker.route.from, from)) {
     if (followRoute(world, walker, walker.route)) return "walking";
@@ -135,11 +159,46 @@ export function walkTowards(world: Surroundings, walker: Walker, goal: Tile): Wa
 function followRoute(world: Surroundings, walker: Walker, route: Route): boolean {
   const [dir, ...steps] = route.steps;
   walker.route = undefined;
-  if (!dir || !startStep(world, walker, dir)) return false;
+  if (!dir || !takeStep(world, walker, dir)) return false;
   if (steps.length > 0) {
     walker.route = { goal: route.goal, from: neighbor(route.from, dir), steps };
   }
   return true;
 }
 
-const isSameTile = (a: Tile, b: Tile) => a.x === b.x && a.y === b.y;
+/** As upstream: a walker that has to wait stops running. */
+function takeStep(world: Surroundings, walker: Walker, dir: Direction): boolean {
+  if (startStep(world, walker, dir, walker.speed)) return true;
+  walker.speed = undefined;
+  return false;
+}
+
+/** Start a walk in place of the one that the walker is on. */
+export function beginWalk(world: Surroundings, walker: Walker, walk: Walk): WalkStatus {
+  if (!walker.step) walker.speed = undefined;
+  walker.walk = walk;
+  return continueWalk(world, walker);
+}
+
+/** Call each frame. A walk that has no path, for example because the goal is taken, ends. */
+export function continueWalk(world: Surroundings, walker: Walker): WalkStatus {
+  const { walk } = walker;
+  const status = walk ? nextOf(world, walker, walk) : "arrived";
+  if (status !== "walking") {
+    walker.walk = undefined;
+    if (!walker.step) walker.speed = undefined;
+  }
+  return status;
+}
+
+function nextOf(world: Surroundings, walker: Walker, walk: Walk): WalkStatus {
+  switch (walk.type) {
+    case "to":
+      return walkTowards(world, walker, walk.goal);
+    case "along":
+      if (walker.step) return "walking";
+      if (walk.steps.length === 0) return "arrived";
+      if (takeStep(world, walker, walk.steps[0])) walk.steps.shift();
+      return "walking";
+  }
+}

@@ -1,3 +1,4 @@
+import { wanderDebugFlags } from "./world/wander";
 import type { Direction } from "./event/types";
 import type { PerseusProblem } from "./data/problems";
 import type { ProbedMoves } from "./moveProbe";
@@ -379,6 +380,11 @@ export class DebugBridge {
    */
   setSuppressEncounters(on: boolean): void {
     encounterDebugFlags.suppress = on;
+  }
+
+  /** Stop all characters from wandering, on this map and the next ones. */
+  setSuppressWander(on: boolean): void {
+    wanderDebugFlags.suppress = on;
   }
 
   /** Trigger a wild combat encounter immediately. */

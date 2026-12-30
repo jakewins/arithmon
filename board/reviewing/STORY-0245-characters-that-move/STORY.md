@@ -42,9 +42,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Mom paces inside upstream's box and never onto furniture. Talking to her stops her and turns her to the player.
-- [ ] Two characters never share a tile, and none enters the player's tile.
-- [ ] A path that is blocked by the player waits or goes round, as upstream does, and the event does not hang.
+- [x] Mom paces inside upstream's box and never onto furniture. Talking to her stops her and turns her to the player.
+- [x] Two characters never share a tile, and none enters the player's tile.
+- [x] A path that is blocked by the player waits or goes round, as upstream does, and the event does not hang.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

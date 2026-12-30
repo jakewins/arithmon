@@ -1,7 +1,8 @@
 import type { Direction, EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { OPPOSITE, neighbor, type Tile } from "../../world/collision";
-import { restTile, walkTowards } from "../../world/walker";
+import { restTile } from "../../world/walker";
+import { findWalker, isOnWalk, sendWalker } from "../walkers";
 import { directionFromTo } from "./charFace";
 
 /**
@@ -18,7 +19,6 @@ class PathfindToCharAction implements EventAction {
   private slug: string;
   private side?: Direction;
   private distance: number;
-  private goal?: Tile;
 
   constructor(args: string[]) {
     this.targetSlug = args[0];
@@ -28,8 +28,8 @@ class PathfindToCharAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    const mover = ctx.npcs.get(this.slug);
-    const target = this.targetSlug === "player" ? ctx.player : ctx.npcs.get(this.targetSlug);
+    const mover = findWalker(ctx, this.slug);
+    const target = findWalker(ctx, this.targetSlug);
     if (!mover || !target) {
       this.done = true;
       return;
@@ -37,28 +37,18 @@ class PathfindToCharAction implements EventAction {
     const from = restTile(mover);
     const to = restTile(target);
     const side = this.side ?? OPPOSITE[directionFromTo(from.x, from.y, to.x, to.y)];
-    let goal = to;
+    let goal: Tile = to;
     for (let i = 0; i < this.distance; i++) goal = neighbor(goal, side);
-    this.goal = goal;
     // Upstream turns a mover that is already there down. Most events turn it back next.
     mover.facing = from.x === goal.x && from.y === goal.y ? "down" : side;
-    this.update(ctx);
+    if (!sendWalker(ctx, mover, { type: "to", goal })) {
+      console.warn(`[pathfind_to_char] "${this.slug}" has no path to ${goal.x},${goal.y}`);
+    }
   }
 
   update(ctx: EventContext): void {
-    const mover = ctx.npcs.get(this.slug);
-    if (!mover || !ctx.collision || !this.goal) {
-      this.done = true;
-      return;
-    }
-    const world = { collision: ctx.collision, walkers: [ctx.player, ...ctx.npcs.values()] };
-    const status = walkTowards(world, mover, this.goal);
-    if (status === "no_path") {
-      console.warn(
-        `[pathfind_to_char] "${this.slug}" has no path to ${this.goal.x},${this.goal.y}`,
-      );
-    }
-    this.done = status !== "walking";
+    const mover = findWalker(ctx, this.slug);
+    this.done = !mover || !isOnWalk(mover);
   }
 
   cleanup(): void {}

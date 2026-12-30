@@ -1,15 +1,20 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { walkTowards } from "../../world/walker";
+import { findWalker, isOnWalk, sendWalker } from "../walkers";
+import type { Tile } from "../../world/collision";
 
-/** Tuxemon syntax: pathfind <character>,<x>,<y>. Blocks until the character is there. */
+/**
+ * Tuxemon syntax: pathfind <character>,<x>,<y>
+ *
+ * Blocks until the character stops, at the goal or where the way is shut.
+ */
 class PathfindAction implements EventAction {
   type = "pathfind";
   done = false;
   movesPlayer = false;
 
   private slug: string;
-  private goal: { x: number; y: number };
+  private goal: Tile;
 
   constructor(args: string[]) {
     this.slug = args[0];
@@ -18,24 +23,19 @@ class PathfindAction implements EventAction {
 
   start(ctx: EventContext): void {
     this.movesPlayer = this.slug === "player";
-    this.update(ctx);
-  }
-
-  update(ctx: EventContext): void {
-    const walker = this.slug === "player" ? ctx.player : ctx.npcs.get(this.slug);
-    if (!walker || !ctx.collision) {
-      this.done = true;
-      return;
-    }
-    const world = { collision: ctx.collision, walkers: [ctx.player, ...ctx.npcs.values()] };
-    const status = walkTowards(world, walker, this.goal);
-    if (status === "no_path") {
+    const walker = findWalker(ctx, this.slug);
+    if (!walker) return;
+    if (!sendWalker(ctx, walker, { type: "to", goal: this.goal })) {
       const { tileX, tileY } = walker;
       console.warn(
         `[pathfind] "${this.slug}" has no path from ${tileX},${tileY} to ${this.goal.x},${this.goal.y}`,
       );
     }
-    this.done = status !== "walking";
+  }
+
+  update(ctx: EventContext): void {
+    const walker = findWalker(ctx, this.slug);
+    this.done = !walker || !isOnWalk(walker);
   }
 
   cleanup(): void {

@@ -52,6 +52,9 @@ import "./actions/removeMonster";
 import "./actions/renamePlayer";
 import "./actions/charPosition";
 import "./actions/charStop";
+import "./actions/charMove";
+import "./actions/charRun";
+import "./actions/charWander";
 import "./actions/pathfindToChar";
 import "./actions/playSound";
 import "./actions/openJournal";
@@ -157,6 +160,11 @@ export class EventEngine {
   /** Upstream's WorldState: no dialog, battle, menu or lock is open. One that just ended is closed. */
   get isWorldOnTop(): boolean {
     return this.screens.every((s) => s.action?.done);
+  }
+
+  /** True while a dialog or a choice is open. Characters do not wander then. */
+  get showsText(): boolean {
+    return this.screens.some(({ state }) => state === "DialogState" || state === "ChoiceState");
   }
 
   update(ctx: EventContext, dt: number): void {

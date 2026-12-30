@@ -40,11 +40,30 @@ actions:
       status: matches,
       note: "Checked with one list of five names. The map shows around the window, and keys only, no mouse.",
     }
-  create_npc:
+  char_face:
     {
-      status: differs,
-      note: "Ignores the wander argument.",
+      status: matches,
+      note: "Turns to a direction or a character. During a map change the player turns on arrival.",
     }
+  char_move:
+    {
+      status: matches,
+      note: "Takes fixed steps and waits if something is in the way. The campaign has one, in Greenwash.",
+    }
+  char_position: { status: matches, note: "Does not check that the tile is on the map." }
+  char_run:
+    {
+      status: matches,
+      note: "As upstream, a character that stands still does not start to run, so Bjorn never runs.",
+    }
+  char_stop:
+    {
+      status: matches,
+      note: "Ends the walk after the step. A key that stays down walks the player on.",
+    }
+  char_wander: { status: matches, note: "src/game/world/wander.ts. See npc-wander." }
+  create_npc:
+    { status: matches, note: "The fourth argument can also be a direction, for the debug bridge." }
   evolution:
     {
       status: differs,
@@ -76,6 +95,12 @@ actions:
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
   open_shop:
     { status: differs, note: "Knows three shops, items only. No monster shop and no stock limits." }
+  pathfind:
+    {
+      status: matches,
+      note: "Goes round what is in the way. Without a way it ends, and the event goes on.",
+    }
+  pathfind_to_char: { status: matches, note: "As pathfind." }
   play_music:
     {
       status: matches,
@@ -146,10 +171,27 @@ actions:
       note: "Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result.",
     }
   wait: { status: matches }
+  unlock_controls: { status: matches, note: "Takes away one lock." }
 conditions:
   battle_outcome:
     { status: matches, note: "The player only. No campaign event asks about another fighter." }
   battle_outcome_count: { status: matches, note: "The player only." }
+  button_pressed: { status: matches, note: "INTERACT only. The campaign asks for no other." }
+  char_at: { status: matches, note: "The player only. No campaign event asks about another." }
+  char_exists: { status: matches }
+  char_facing: { status: matches }
+  char_facing_char:
+    {
+      status: differs,
+      note: "Also true two tiles away from a character that does not wander, for our nurse behind her counter (0262). The first character is always the player, as in the campaign.",
+    }
+  char_facing_tile:
+    { status: differs, note: "Ignores a tile kind such as surfable. One campaign event uses it." }
+  char_moved:
+    {
+      status: matches,
+      note: "The player only, once for each step. No campaign event asks about another.",
+    }
   char_in: { status: differs, note: "Always false." }
   char_sprite: { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
@@ -229,8 +271,8 @@ mechanics:
     }
   npc-wander:
     {
-      status: missing,
-      note: "Characters stand still. Affects create_npc with wander and char_wander.",
+      status: differs,
+      note: "Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them.",
     }
   plague:
     {

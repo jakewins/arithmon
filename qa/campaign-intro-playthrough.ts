@@ -24,6 +24,7 @@ import {
   interact,
   selectChoice,
   walkTo,
+  walkToNpc,
   waitForIdle,
   screenshot,
 } from "./harness";
@@ -476,8 +477,8 @@ async function phase6_martAndDante(page: Page): Promise<void> {
     `expected scoop (6,10), got (${s.player?.tileX},${s.player?.tileY})`,
   );
 
-  // 21. Walk west toward Dante at (11,6). Face right and INTERACT.
-  await walkTo(page, 10, 6, "right").catch(() => undefined);
+  // 21. Walk to Dante, who wanders, and INTERACT.
+  await walkToNpc(page, "spyder_dante");
   await waitForIdle(page);
   await page.evaluate(() => window.A!.clearEvents?.());
   await interact(page);

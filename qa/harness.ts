@@ -59,6 +59,7 @@ interface DebugBridgeAPI {
   setForceStatusApply(on: boolean): void;
   setForceEncounterRoll(on: boolean): void;
   setSuppressEncounters(on: boolean): void;
+  setSuppressWander(on: boolean): void;
   spawnBattle(
     playerSlug: string,
     enemySlug: string,
@@ -216,6 +217,38 @@ export async function walkTo(page: Page, x: number, y: number, facing?: string):
     ({ x, y, facing }) => window.A!.walkTo(x, y, facing as "up" | "down" | "left" | "right"),
     { x, y, facing },
   );
+}
+
+const SIDES = [
+  { dx: 0, dy: 1, facing: "up" },
+  { dx: 0, dy: -1, facing: "down" },
+  { dx: 1, dy: 0, facing: "left" },
+  { dx: -1, dy: 0, facing: "right" },
+];
+
+/** Walk next to a character and look at it. One that wanders stands still from then on. */
+export async function walkToNpc(page: Page, slug: string): Promise<void> {
+  const look = async () => {
+    const { npcs, player } = (await getState(page)) as {
+      npcs: { slug: string; tileX: number; tileY: number }[];
+      player: { tileX: number; tileY: number; facing: string };
+    };
+    const npc = npcs.find((n) => n.slug === slug);
+    if (!npc) throw new Error(`${slug} is not on the map`);
+    return { npc, player };
+  };
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const { npc } = await look();
+    const { dx, dy, facing } = SIDES[attempt % SIDES.length];
+    // No path, or the character is there: try the next side.
+    await walkTo(page, npc.tileX + dx, npc.tileY + dy, facing).catch(() => {});
+    await page.waitForTimeout(300); // It finishes a step that it had begun.
+    const now = await look();
+    const isBeside =
+      now.npc.tileX + dx === now.player.tileX && now.npc.tileY + dy === now.player.tileY;
+    if (isBeside && now.player.facing === facing) return;
+  }
+  throw new Error(`cannot get next to ${slug}`);
 }
 
 /** Simulate pressing the interact button. */

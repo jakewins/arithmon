@@ -3,6 +3,7 @@ import { registerAction } from "../registry";
 import { getNpc, npcHasFacings } from "../../data/npcs";
 import { ART_WAIT, createWalkAnims, hasCharacterArt, loadCharacterArt } from "../characterArt";
 import { sortByFeet } from "../../world/drawOrder";
+import { newWander } from "../../world/wander";
 
 const TILE_SIZE = 16;
 
@@ -13,12 +14,7 @@ const FACING_FRAMES: Record<Direction, number> = {
   up: 10,
 };
 
-/**
- * Upstream's `create_npc` accepts an optional 4th argument that may be either
- * a facing direction (down/left/right/up) or a behavior keyword (wander, path,
- * none, etc.). Behaviors aren't implemented yet — we accept and ignore them so
- * the action doesn't crash and the NPC defaults to facing down.
- */
+/** Ours alone, for the debug bridge: a direction where upstream takes a behaviour. */
 const KNOWN_DIRECTIONS = new Set<Direction>(["up", "down", "left", "right"]);
 
 /** Phaser's own "missing" picture. */
@@ -41,6 +37,7 @@ function showNpc(scene: Phaser.Scene, npc: NpcState): void {
   sprite.setVisible(true);
 }
 
+/** Tuxemon syntax: create_npc <character>,<x>,<y>[,wander] */
 class CreateNpcAction implements EventAction {
   type = "create_npc";
   done = false;
@@ -49,6 +46,7 @@ class CreateNpcAction implements EventAction {
   private tileX: number;
   private tileY: number;
   private facing: Direction;
+  private wanders = false;
   private waited = 0;
 
   constructor(args: string[]) {
@@ -59,8 +57,8 @@ class CreateNpcAction implements EventAction {
     if (fourth && KNOWN_DIRECTIONS.has(fourth as Direction)) {
       this.facing = fourth as Direction;
     } else {
-      // Unknown/behavior keyword (e.g. "wander") — fall back to facing down.
       this.facing = "down";
+      this.wanders = fourth === "wander";
     }
   }
 
@@ -79,6 +77,7 @@ class CreateNpcAction implements EventAction {
       tileY: this.tileY,
       facing: this.facing,
       sprite,
+      wander: this.wanders ? newWander() : undefined,
     };
     // The character is on its tile from here on, also while its picture loads.
     ctx.npcs.set(this.slug, npc);

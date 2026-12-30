@@ -25,11 +25,12 @@ import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble"
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
 import { followPlayer } from "../event/actions/cameraPosition";
-import { DIRECTIONS, buildCollision, type Collision } from "../world/collision";
+import { DIRECTIONS, buildCollision, type Collision, type Tile } from "../world/collision";
 import {
   RUN_SPEED,
   WALK_SPEED,
   advanceStep,
+  continueWalk,
   placeWalker,
   restTile,
   startStep,
@@ -44,7 +45,8 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame } from "../save";
 import { onSceneEvent } from "../sceneEvents";
-import { rescueTile } from "../world/rescue";
+import { exitTiles, rescueTile } from "../world/rescue";
+import { updateWander } from "../world/wander";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
 
 const TILE_SIZE = 16;
@@ -126,6 +128,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private interactPressed = false;
   private eventEngine!: EventEngine;
   private npcs = new Map<string, NpcState>();
+  /** "x,y" of each tile that leads to another map. */
+  private doors = new Set<string>();
   private controlsState: { locked: boolean; pendingTeleport?: PendingTeleport } = {
     locked: false,
   };
@@ -294,6 +298,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     });
 
     this.eventEngine = new EventEngine(events);
+    this.doors = new Set(exitTiles(events, () => true).map(({ x, y }) => `${x},${y}`));
     if (this.isArrival) this.leaveClosedTile(events);
     void loadAhead(this.game, events);
 
@@ -343,6 +348,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         tileX: npc.tileX,
         tileY: npc.tileY,
         facing: npc.facing,
+        wanders: npc.wander !== undefined,
       })),
       blocking: this.eventEngine.blocking || this.controlsState.locked,
     };
@@ -463,6 +469,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const stepSpeed = this.playerWalker.step?.speed;
     const hasArrived = this.advancePlayer(seconds, held);
     for (const npc of this.npcs.values()) advanceStep(this.surroundings(), npc, seconds);
+    for (const walker of this.surroundings().walkers) continueWalk(this.surroundings(), walker);
     const hasPushed = this.pushDir !== undefined && this.pushDir !== held[held.length - 1];
 
     const { tileX, tileY } = this.playerWalker;
@@ -493,6 +500,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     };
 
     this.eventEngine.update(ctx, seconds);
+    this.wander(seconds);
     if (!this.teleporting && this.scene.isActive("PictureScene")) this.scene.stop("PictureScene");
 
     // Tick any debug-driven actions (e.g. QA-spawned pathfind_to_char)
@@ -525,6 +533,16 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // Teleport request from an action (e.g. transition_teleport)?
     if (this.controlsState.pendingTeleport && !this.teleporting) {
       this.beginTeleport(this.controlsState.pendingTeleport);
+    }
+  }
+
+  private wander(seconds: number): void {
+    const rules = {
+      isPaused: this.eventEngine.showsText,
+      isDoor: ({ x, y }: Tile) => this.doors.has(`${x},${y}`),
+    };
+    for (const npc of this.npcs.values()) {
+      updateWander(this.surroundings(), npc, this.playerWalker, seconds, rules);
     }
   }
 
@@ -690,7 +708,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   debugPathfindNpc(slug: string, target: string): Promise<void> {
     return new Promise((resolve) => {
-      const action = createAction("pathfind_to_char", [slug, target]);
+      const action = createAction("pathfind_to_char", [target, slug]);
       action.start(this.buildDebugContext());
       if (action.done) {
         resolve();

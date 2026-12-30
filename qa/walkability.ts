@@ -22,7 +22,7 @@ import {
   type WalkabilityDiff,
 } from "./walkabilityDiff";
 
-const LIVE_PAGES = 4;
+const LIVE_PAGES = 3;
 const ARROWS: Record<DirKey, string> = {
   u: "ArrowUp",
   d: "ArrowDown",
@@ -35,7 +35,7 @@ interface OverworldState {
   mapKey: string;
   blocking: boolean;
   player: { tileX: number; tileY: number; isMoving: boolean; pixelX: number; pixelY: number };
-  npcs: { slug: string; tileX: number; tileY: number }[];
+  npcs: { slug: string; tileX: number; tileY: number; wanders: boolean }[];
   session: { variables: Record<string, string> };
 }
 
@@ -118,6 +118,8 @@ const longMoveText = ({ x, y, dir, toX, toY }: Omit<LongMove, "dir"> & { dir: st
 async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, tile: Tile) {
   await setupGame(page, { map: baseline.map, tileX: tile.x, tileY: tile.y });
   const { variables } = (await overworldState(page)).session;
+  // A character that walks into the way would look like a wall.
+  await page.evaluate(() => window.A!.setSuppressWander(true));
   const unset = Object.fromEntries(Object.keys(variables).map((name) => [name, null]));
   await page.evaluate(() => window.A!.clearParty());
   await setupGame(page, {
@@ -643,6 +645,12 @@ async function main(): Promise<number> {
     const slow = await page.evaluate(() => window.A!.probeMoves(30));
     const probeMs = Date.now() - startedAt;
     const npcs = state.npcs.map((npc) => ({ slug: npc.slug, x: npc.tileX, y: npc.tileY }));
+    // Where a character that wanders was during the export is chance. That it exists is not.
+    const wanderers = new Set(state.npcs.filter((npc) => npc.wanders).map((npc) => npc.slug));
+    for (const npc of npcs) {
+      const upstream = baseline.npcs.find(({ slug }) => slug === npc.slug);
+      if (upstream && wanderers.has(npc.slug)) Object.assign(npc, { x: upstream.x, y: upstream.y });
+    }
     const diff = diffWalkability(baseline, probed, npcs, starts);
     const slowDiff = diffWalkability(baseline, slow, npcs, starts);
 
@@ -652,6 +660,7 @@ async function main(): Promise<number> {
     );
     console.log(`Tiles in play: ${diff.tilesInPlay.length}.`);
     printDiff(diff);
+    printList("Characters that wander, place not compared", [...wanderers]);
     const known = new Set([...diff.extra, ...diff.missing].map(moveText));
     const slowOnly = [...slowDiff.extra, ...slowDiff.missing]
       .map(moveText)

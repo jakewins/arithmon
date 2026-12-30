@@ -1,8 +1,8 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { FACING_FRAMES } from "./charFace";
-import { npcHasFacings } from "../../data/npcs";
+import { findWalker } from "../walkers";
 
+/** Tuxemon syntax: char_stop <character>. It finishes its step. It can wander off again later. */
 class CharStopAction implements EventAction {
   type = "char_stop";
   done = false;
@@ -14,18 +14,8 @@ class CharStopAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    if (this.target === "player") {
-      const scene = ctx.scene as { player?: Phaser.GameObjects.Sprite };
-      if (scene.player) {
-        scene.player.setFrame(FACING_FRAMES[ctx.player.facing]);
-      }
-    } else {
-      const npc = ctx.npcs.get(this.target);
-      if (npc && npcHasFacings(npc.slug)) {
-        npc.sprite.anims.stop();
-        npc.sprite.setFrame(FACING_FRAMES[npc.facing]);
-      }
-    }
+    const walker = findWalker(ctx, this.target);
+    if (walker) walker.walk = undefined;
     this.done = true;
   }
 

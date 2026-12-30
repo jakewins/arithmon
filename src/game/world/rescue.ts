@@ -6,7 +6,8 @@ const keyOf = ({ x, y }: Tile) => `${x},${y}`;
 /**
  * Where to put a player who arrives on `start`. That is `start` itself if they can walk from there
  * to an exit, or else the nearest such tile. Saves from before the walls worked can be on a roof.
- * Characters and story conditions do not count, as those can change.
+ * A tile where an event puts a character is only right if the player is already there. Otherwise
+ * characters and story conditions do not count, as those can change.
  */
 export function rescueTile(
   collision: Collision,
@@ -21,7 +22,11 @@ export function rescueTile(
   const open = tiles.filter((tile) => isOpen(collision, tile));
   const canLeave = ableToReach(collision, open, exitTiles(events, isMap));
   // On a map that only the story takes the player out of, any open tile will do.
-  const safe = canLeave.size > 0 ? open.filter((tile) => canLeave.has(keyOf(tile))) : open;
+  const taken = new Set(characterTiles(events).map(keyOf));
+  taken.delete(keyOf(start));
+  const safe = open.filter(
+    (tile) => (canLeave.size === 0 || canLeave.has(keyOf(tile))) && !taken.has(keyOf(tile)),
+  );
   const distance = ({ x, y }: Tile) => Math.abs(x - start.x) + Math.abs(y - start.y);
   return safe.reduce(
     (best, tile) => (distance(tile) < distance(best) ? tile : best),
@@ -34,8 +39,16 @@ function isOpen(collision: Collision, tile: Tile): boolean {
   return collision.regions.get(keyOf(tile))?.enterFrom.length !== 0;
 }
 
+/** The tiles where events put characters. */
+function characterTiles(events: EventDef[]): Tile[] {
+  return events
+    .flatMap(({ actions }) => actions)
+    .filter(({ type }) => type === "create_npc")
+    .map(({ args }) => ({ x: Number(args[1]), y: Number(args[2]) }));
+}
+
 /** The tiles where an event takes the player to another map. */
-function exitTiles(events: EventDef[], isMap: (mapKey: string) => boolean): Tile[] {
+export function exitTiles(events: EventDef[], isMap: (mapKey: string) => boolean): Tile[] {
   return events.flatMap(({ x, y, width = 1, height = 1, conditions, actions }) => {
     const leads = actions.some(
       ({ type, args }) => type === "transition_teleport" && isMap(args[1].replace(/\.tmx$/, "")),

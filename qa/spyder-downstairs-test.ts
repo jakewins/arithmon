@@ -14,6 +14,7 @@ import {
   launchGame,
   setupGame,
   walkTo,
+  walkToNpc,
   waitForIdle,
   waitForEvent,
   getState,
@@ -69,20 +70,18 @@ async function testMomSpawnsAndTalks(): Promise<void> {
       `expected Create Homemaker to spawn mom at (5,5), got npcs=${JSON.stringify(initial.npcs)}`,
     );
     assert(
-      mom!.tileX === 5 && mom!.tileY === 5,
-      `expected mom at (5,5), got (${mom!.tileX},${mom!.tileY})`,
+      mom!.tileX >= 1 && mom!.tileX <= 7 && mom!.tileY >= 2 && mom!.tileY <= 5,
+      `expected mom between (1,2) and (7,5), got (${mom!.tileX},${mom!.tileY})`,
     );
 
-    // Walk up to the mom and face her. She's at (5,5); approach from (5,4)
-    // facing down so char_facing_char sees the player looking at her.
-    await walkTo(page, 5, 4, "down");
+    await walkToNpc(page, "spyder_papertown_mom");
     await waitForIdle(page);
 
     // First interact triggers Talk mom1 (it's the only variant where
     // `not variable_set spokenmom:yes` holds — the variants are mutually
     // exclusive on that flag). mom1 sets spokenmom=yes as a side effect.
-    await interact(page);
-    const firstOpen = await waitForEvent(page, "dialog_opened");
+    // Listen first: the event can come before the next call to the page.
+    const [firstOpen] = await Promise.all([waitForEvent(page, "dialog_opened"), interact(page)]);
     assert(
       String(firstOpen.data.text).includes("Good morning sunshine"),
       `expected mom1 dialog, got "${firstOpen.data.text}"`,
@@ -100,8 +99,8 @@ async function testMomSpawnsAndTalks(): Promise<void> {
 
     // Second interact: setupGame leaves us with a monster and Zoolander
     // unbeaten, so the Talk mom3 variant fires.
-    await interact(page);
-    const secondOpen = await waitForEvent(page, "dialog_opened");
+    // Listen first: the event can come before the next call to the page.
+    const [secondOpen] = await Promise.all([waitForEvent(page, "dialog_opened"), interact(page)]);
     assert(
       String(secondOpen.data.text).includes("found yourself a tuxemon"),
       `expected mom3 dialog, got "${secondOpen.data.text}"`,
@@ -117,6 +116,8 @@ async function testGoOutsideToPaperTown(): Promise<void> {
   console.log("[go outside] launching...");
   const { page, close } = await launchGame();
   try {
+    // Mom on the move next to the door has the right of way, and walkStep tries only once.
+    await page.evaluate(() => window.A!.setSuppressWander(true));
     await setupGame(page, { map: "spyder_downstairs", tileX: 4, tileY: 5 });
     await waitForIdle(page);
 

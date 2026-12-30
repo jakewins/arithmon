@@ -12,8 +12,12 @@ import {
 } from "../game/world/collision";
 import { rescueTile } from "../game/world/rescue";
 import {
+  RUN_SPEED,
   WALK_SPEED,
   advanceStep,
+  beginWalk,
+  continueWalk,
+  placeWalker,
   restTile,
   startStep,
   walkTowards,
@@ -190,6 +194,19 @@ describe("rescueTile", () => {
     }
   });
 
+  it("does not put the player on a character", () => {
+    const collision = buildCollision(mapWith({ line }));
+    const guard: EventDef = {
+      id: 2,
+      name: "guard",
+      conditions: [{ operator: "not", type: "char_exists", args: ["guard"] }],
+      actions: [{ type: "create_npc", args: ["guard", "1", "1"] }],
+    };
+    const events = [door(2, 2), guard];
+    expect(rescueTile(collision, events, { x: 1, y: 0 }, isTown)).not.toEqual(MIDDLE);
+    expect(rescueTile(collision, events, MIDDLE, isTown)).toEqual(MIDDLE);
+  });
+
   it("does not count a door to a map that we do not have", () => {
     const collision = buildCollision(mapWith({ line }));
     expect(rescueTile(collision, [door(0, 0)], { x: 1, y: 2 }, () => false)).toEqual({
@@ -299,5 +316,52 @@ describe("walker", () => {
     }
     expect(walkTowards(world, walker, goal)).toBe("arrived");
     expect(walkTowards(world, walker, MIDDLE)).toBe("no_path");
+  });
+
+  it("ends a walk to a ledge where the ledge puts it", () => {
+    const map = mapWith({ box: { enter_from: "up", endure: "down" } });
+    const walker = at(1, 0);
+    const world = { collision: buildCollision(map), walkers: [walker] };
+    beginWalk(world, walker, { type: "to", goal: MIDDLE });
+    for (let frame = 0; frame < 60; frame++) {
+      advanceStep(world, walker, 1 / 60);
+      continueWalk(world, walker);
+    }
+    expect(walker).toEqual(at(1, 2));
+  });
+
+  it("waits on fixed steps until the way is free", () => {
+    const [walker, other] = [at(0, 1), at(1, 1)];
+    const world = { collision: buildCollision(mapWith({})), walkers: [walker, other] };
+    const run = (frames: number) => {
+      for (let frame = 0; frame < frames; frame++) {
+        advanceStep(world, walker, 1 / 60);
+        continueWalk(world, walker);
+      }
+    };
+    beginWalk(world, walker, { type: "along", steps: ["right", "down"] });
+    run(60);
+    expect(walker).toMatchObject({ tileX: 0, tileY: 1, walk: { steps: ["right", "down"] } });
+    placeWalker(other, { x: 2, y: 2 });
+    run(60);
+    expect(walker).toEqual(at(1, 2));
+  });
+
+  it("runs until it stops", () => {
+    const walker = at(0, 0);
+    const world = { collision: buildCollision(mapWith({})), walkers: [walker] };
+    const speeds: (number | undefined)[] = [];
+    const walkTo = (x: number, y: number) => {
+      beginWalk(world, walker, { type: "to", goal: { x, y } });
+      while (walker.walk) {
+        speeds.push(walker.step?.speed);
+        walker.speed ??= speeds.length === 1 ? RUN_SPEED : undefined;
+        advanceStep(world, walker, 1);
+        continueWalk(world, walker);
+      }
+    };
+    walkTo(2, 0);
+    walkTo(2, 1);
+    expect(speeds).toEqual([WALK_SPEED, RUN_SPEED, WALK_SPEED]);
   });
 });
