@@ -513,20 +513,23 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       this.interactPressed = true;
     });
 
-    // Debug: press C to force a combat encounter
-    this.input.keyboard!.on("keydown-C", () => {
-      if (!this.inCombat) this.startCombat();
-    });
+    // Shortcuts for development. Players must not reach them by a stray key press.
+    if (import.meta.env.DEV) {
+      // Debug: press C to force a combat encounter
+      this.input.keyboard!.on("keydown-C", () => {
+        if (!this.inCombat) this.startCombat();
+      });
 
-    // Debug: press P to launch a math problem
-    this.input.keyboard!.on("keydown-P", () => {
-      if (!this.inCombat) this.startMathProblem();
-    });
+      // Debug: press P to launch a math problem
+      this.input.keyboard!.on("keydown-P", () => {
+        if (!this.inCombat) this.startMathProblem();
+      });
 
-    // Debug: press V to launch a sample cutscene
-    this.input.keyboard!.on("keydown-V", () => {
-      if (!this.inCombat) this.startCutscene();
-    });
+      // Debug: press V to launch a sample cutscene
+      this.input.keyboard!.on("keydown-V", () => {
+        if (!this.inCombat) this.startCutscene();
+      });
+    }
 
     // Pause menu
     this.input.keyboard!.on("keydown-ESC", () => {
