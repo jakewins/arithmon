@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run from a worktree: rebase on main, run the pre-commit checks, fast-forward main.
-# A lock lets one worktree land at a time. Never pushes.
+# A lock lets one worktree land at a time. Then push main, which deploys the public site.
 set -euo pipefail
 TREE="$(git rev-parse --show-toplevel)"
 ROOT="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
@@ -18,10 +18,13 @@ npm run format:check >"$LOGS/format" 2>&1 & P1=$!
 npm run lint >"$LOGS/lint" 2>&1 & P2=$!
 npx tsc --noEmit >"$LOGS/tsc" 2>&1 & P3=$!
 npm test >"$LOGS/test" 2>&1 & P4=$!
+npm run build -- --outDir "$LOGS/dist" >"$LOGS/build" 2>&1 & P5=$!
 FAILED=0
 wait $P1 || { cat "$LOGS/format"; FAILED=1; }
 wait $P2 || { cat "$LOGS/lint"; FAILED=1; }
 wait $P3 || { cat "$LOGS/tsc"; FAILED=1; }
 wait $P4 || { cat "$LOGS/test"; FAILED=1; }
+wait $P5 || { cat "$LOGS/build"; FAILED=1; }
 [ $FAILED = 0 ] || { echo "land: checks failed, main is unchanged" >&2; exit 1; }
 git -C "$ROOT" merge --ff-only "$(git symbolic-ref --short HEAD)"
+git -C "$ROOT" push -q origin main || { echo "land: main is merged locally but the push failed, tell the coordinator" >&2; exit 1; }

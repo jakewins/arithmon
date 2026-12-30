@@ -6,7 +6,7 @@ One agent builds a story, another checks and lands it. Both work in the same wor
 
 - Read `CLAUDE.md` and the `code-ethos`, `baseline`, `qa` and `puppeteer` skills in `.claude/skills/` first.
 - Work only in your worktree. `upstream/` is shared and pinned: never write to it. Only the `spyder` campaign is in scope.
-- Never push. Pushing `main` deploys the public site. Never use `git stash`: worktrees share it.
+- Do not push by hand. `scripts/land` pushes `main`, which deploys the public site, so land only work that is safe to play. Never use `git stash`: worktrees share it.
 - Run games with `HEADLESS=1` and your own server: `ARITHMON_PORT=<port> npm run dev -- --strictPort`. Stop only processes you started.
 - Reuse one browser across checks. Run independent checks side by side, at most 4 at once. Keep a script to about a minute.
 - Throwaway scripts go in `qa/local/`.
