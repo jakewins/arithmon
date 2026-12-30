@@ -69,3 +69,7 @@ The first criterion is now ticked, with the differences that the coordinator acc
 The flashbacks, the four looks in five cases, the bubbles, the camera, the advert and the character creation were run again on this branch. All but the character creation were also run on the scratch copy with STORY-0237.
 
 Merging with STORY-0400 (402a3df) gives two small conflicts in `OverworldScene.ts`: the imports, and the line after `eventEngine.update`, where both sides must stay.
+
+## 2026-12-30: Second review, passed
+
+`QA.md` has the evidence. The reviewer closed one hole in `PictureScene`: an old picture could show again at a later door, though in no campaign scene. Flashback B19 waits for STORY-0237.

@@ -55,9 +55,10 @@ type SceneStash = Record<string, Phaser.GameObjects.GameObject | undefined>;
 
 const shown = new WeakMap<Phaser.Scene, FullScreenPicture>();
 
-/** The full-screen picture that covers this scene now. */
+/** The full-screen picture that covers this scene now. A restart of the scene destroys it. */
 export function shownPicture(scene: Phaser.Scene): FullScreenPicture | undefined {
-  return shown.get(scene);
+  const backdrop = (scene as unknown as SceneStash)[BACKDROP_KEY];
+  return backdrop?.active ? shown.get(scene) : undefined;
 }
 
 const GRADIENT_TOP = [200, 233, 235];

@@ -36,8 +36,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 87 | 139 | 208 | 0 |
 | Walkability of maps | 98 | 13 | 60 | 25 | 0 |
-| Actions | 87 | 3 | 29 | 25 | 30 |
-| Conditions | 39 | 0 | 8 | 5 | 26 |
+| Actions | 87 | 7 | 31 | 25 | 24 |
+| Conditions | 39 | 0 | 9 | 5 | 25 |
 | Mechanics | 17 | 0 | 7 | 9 | 1 |
 | Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
@@ -279,10 +279,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
 | add_tech | missing | 12 | dojo2 | Not registered. An event that names it breaks. |
 | add_tracker | missing | 7 | cotton_town, leather_town, flower_city and 2 more | Not registered. An event that names it breaks. |
-| camera_position | unverified | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
-| change_bg | unverified | 14 | new game, bedroom, paper_scoop and 1 more |  |
-| change_bg_char | unverified | 3 | bedroom, omnichannel4 |  |
-| change_bg_monster | unverified | 5 | bedroom |  |
+| camera_position | matches | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
+| change_bg | differs | 14 | new game, bedroom, paper_scoop and 1 more | An R:G:B background becomes black, and there is no `item` category. The campaign uses neither. |
+| change_bg_char | differs | 3 | bedroom, omnichannel4 | 153 of 431 characters have no battle picture here and show their map picture at twice its size. The campaign shows only the CEO, who has one. |
+| change_bg_monster | matches | 5 | bedroom |  |
 | change_taste | missing | 2 | dojo1 | Registered, but only logs a warning. |
 | char_face | unverified | 1372 | bedroom, paper_scoop, downstairs and 96 more |  |
 | char_move | missing | 1 | greenwash | Not registered. An event that names it breaks. |
@@ -328,9 +328,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | remove_step_tracker | missing | 1 | every map | Registered, but only logs a warning. |
 | remove_tech | unverified | 1 | every map |  |
 | rename_player | unverified | 1 | paper_scoop |  |
-| screen_transition | unverified | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
+| screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
 | set_bill | differs | 2 | every map | Ignores the interest and limit arguments. |
-| set_bubble | differs | 8 | candy_inn2, greenwash_level3 | Draws text instead of upstream's bubble pictures. |
+| set_bubble | differs | 8 | candy_inn2, greenwash_level3 | The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this. |
 | set_char_attribute | unverified | 3 | new game |  |
 | set_economy | differs | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three of the campaign's nine shops. |
 | set_environment | unverified | 72 | paper_town, route1, cotton_town and 49 more |  |
@@ -343,7 +343,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_party_status | differs | 1 | every map | Does nothing. Upstream records whether the party is healthy and what was lost. |
 | set_random_variable | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
-| set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Changes the session but not the sprite on screen. No default and no invisible. |
+| set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
 | set_tuxepedia | missing | 6 | dojo4 | Not registered. An event that names it breaks. |
 | set_variable | unverified | 334 | bedroom, paper_scoop, downstairs and 64 more |  |
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
@@ -357,7 +357,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
 | update_time | unverified | 1 | every map |  |
 | variable_math | differs | 5 | leather_gym, clinics | Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result. |
-| wait | unverified | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
+| wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
 | wild_encounter | missing | 18 | dryadsgrove, scoop4, dragonscave and 1 more | Not registered. An event that names it breaks. |
 
 ## Engine: conditions
@@ -378,7 +378,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_healed | missing | 2 | dryadsgrove | Not registered. An event that names it breaks. |
 | char_in | differs | 3 | every map | Always false. |
 | char_moved | unverified | 223 | route1, route2, citypark and 7 more |  |
-| char_sprite | unverified | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more |  |
+| char_sprite | differs | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more | Always looks at the player. The campaign asks about no one else. |
 | check_char_parameter | unverified | 15 | wayfarer_inn1, mansion_basement, mansion_top and 9 more |  |
 | check_evolution | unverified | 1 | every map |  |
 | check_max_tech | unverified | 1 | every map |  |

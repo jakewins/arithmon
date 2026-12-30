@@ -32,7 +32,10 @@ export function preloadBubbles(scene: Phaser.Scene): void {
 const EPSILON = 0.01;
 const TILE_SIZE = 16;
 
-/** Shows a bubble on the tile of the character: as upstream, it jumps from tile to tile. Returns a function that removes it. */
+/**
+ * Shows a bubble on the tile of the character: as upstream, it jumps from tile to tile.
+ * Returns a function that removes it.
+ */
 function showBubble(character: Phaser.GameObjects.Sprite, name: string): () => void {
   const { scene } = character;
   const bubble = scene.add.image(0, 0, `bubble-${name}`).setOrigin(0.5, 1).setDepth(DEPTH);

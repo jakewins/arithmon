@@ -157,6 +157,7 @@ function createSession(): GameSession {
     timeStage: "day",
     kennels: { Kennel: { monsters: [], visible: true } },
     musicPlaying: null,
+    playerBubble: undefined,
   };
 }
 
