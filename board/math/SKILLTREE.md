@@ -153,7 +153,8 @@ All 70,000 marked answers are right, except in the 1.OA.B.4 dropdown (1,227 of i
 ## Unlocking and saves
 
 - **A skill opens** when its prerequisites are passed (box 2 once), and stays open. A miss still puts its box back to 0.
-- **Before STORY-0502** a miss closed what depends on the skill, 11 to 17 times per 100 problems. With the full planned tree, the median player at 50% right had not seen every skill after about 3,000 problems. Now it takes about 770. The first grade 2 problem comes after about 32 problems at 80% right.
+- **Before STORY-0502** a miss closed what depends on the skill, 11 to 17 times per 100 problems. With the full planned tree, the median player at 50% right had not seen every skill after about 3,000 problems. Now it takes about 850. The first grade 2 problem comes after about 27 problems at 80% right.
+- **How often a skill is asked** depends on its box (STORY-0545). A missed skill waits longer than one just answered right, so a child who finds grade 1 hard still gets enough Kindergarten problems.
 - **Old saves:** a skill that was asked before stays open. A new skill that comes before one of those starts passed. Other new skills start at box 0.
 
 The simulation asks problems with the game's own priority rule. It assumes the same chance of a right answer for every skill, which is not true of a real child.

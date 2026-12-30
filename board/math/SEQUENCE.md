@@ -18,7 +18,7 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 1 | 0500 |
 | 2 | 0501 |
 | 3 | 0502, 0503 |
-| 4 | 0504, 0506 |
+| 4 | 0504, 0506, 0545 |
 | 5 | 0505, 0507 |
 | 6 | 0508, 0509, 0510, 0513 |
 | 7 | 0511, 0525, 0526 |
@@ -87,3 +87,4 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0541 | Stories about length | 2.MD.B.5 | 2.MD | 0500-0506, 0535, 0540 |
 | 0542 | Stories about money | 2.MD.C.8 | 2.MD | 0500-0506, 0529, 0535 |
 | 0543 | Which way works? | 2.NBT.B.9 | 2.NBT | 0500-0506, 0521, 0534 |
+| 0545 | Enough easy problems for players who struggle | - | Shared | 0502 |

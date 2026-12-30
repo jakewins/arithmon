@@ -299,6 +299,49 @@ describe("SkillTree.restore", () => {
   });
 });
 
+/** Plays the game's own skills with stub problems. `chance` is the chance of a right answer. */
+function playSkills(problems: number, chance: (id: SkillNodeId) => number): SkillNodeId[] {
+  const tree = new SkillTree(makeSession());
+  for (const node of SKILL_NODES) tree.register({ ...node, generate: makeGenerator(node.id) });
+  return Array.from({ length: problems }, () => {
+    const { id, standard } = tree.getNextProblem();
+    const skill = standard as SkillNodeId;
+    tree.gradeAnswer(id, Math.random() < chance(skill) ? 2 : 999);
+    return skill;
+  });
+}
+
+function mean(values: number[]): number {
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+// The limits are what the game did before skills stayed open after a miss (STORY-0545).
+describe("choice of skills", () => {
+  const RUNS = 150;
+  const isEasy = (id: SkillNodeId) => id.startsWith("K.");
+
+  it("gives a player who finds grade 1 hard enough Kindergarten problems", () => {
+    const games = Array.from({ length: RUNS }, () =>
+      playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4)),
+    );
+    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.225);
+
+    const hardRuns = games.map((asked) => {
+      const runs = asked.map((id) => (isEasy(id) ? " " : "x")).join("");
+      return Math.max(...runs.split(" ").map((run) => run.length));
+    });
+    expect(mean(hardRuns)).toBeLessThan(27);
+  });
+
+  it("shows new skills to a player with 80% right as soon as before", () => {
+    const lastSkill = Array.from({ length: RUNS }, () => {
+      const asked = playSkills(400, () => 0.8);
+      return 1 + Math.max(...SKILL_NODES.map(({ id }) => asked.indexOf(id)));
+    });
+    expect(mean(lastSkill)).toBeLessThan(57);
+  });
+});
+
 describe("SKILL_NODES", () => {
   it("opens only the nodes without prerequisites in a new game", () => {
     const tree = createSkillTree(makeSession());

@@ -30,7 +30,11 @@ export const SKILL_NODES: SkillNode[] = [
   ...NODES_2_MD,
 ];
 
-const BOX_WEIGHT = [1, 2, 4, 8, 16] as const;
+/**
+ * How long a skill waits in each box before it is asked again. A missed skill (box 0) waits
+ * longer than one just answered right (box 1), so hard skills do not push out the easy ones.
+ */
+const BOX_WEIGHT = [2, 1, 6, 7, 7] as const;
 const PASS_BOX = 2;
 
 function isCount(value: unknown): value is number {
@@ -150,7 +154,8 @@ export class SkillTree<Id extends string = SkillNodeId> {
       if (!this.isUnlocked(nodeId)) continue;
       const s = this.session.skillStates[nodeId];
       const encountersSinceLastSeen = this.session.skillEncounter - s.lastSeen;
-      const priority = encountersSinceLastSeen / BOX_WEIGHT[s.box];
+      const isNew = s.lastSeen === 0;
+      const priority = encountersSinceLastSeen / (isNew ? 1 : BOX_WEIGHT[s.box]);
       candidates.push({ nodeId, priority });
     }
 
