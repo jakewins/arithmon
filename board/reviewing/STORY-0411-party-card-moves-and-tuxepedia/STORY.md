@@ -47,9 +47,9 @@ Recorded: `baseline/ui/party`, `player-card`, `monster-moves`, `monster-info`, `
 
 ## Acceptance Criteria
 
-- [ ] Each screen matches its baseline, or the difference is written down as our choice, with the reason.
-- [ ] In every state of its baseline, with the longest names and the highest numbers: no overlap, nothing cut off.
-- [ ] TECH in the storage's menu on a monster opens the moves page (`baseline/ui/monster-storage`, B12). It waits for
+- [x] Each screen matches its baseline, or the difference is written down as our choice, with the reason.
+- [x] In every state of its baseline, with the longest names and the highest numbers: no overlap, nothing cut off.
+- [ ] In the storage's menu on a monster, INFO opens `PartyMonsterScene` and TECH the moves page (`baseline/ui/monster-storage`, B12). It waits for
       STORY-0248 on `main`. `TechniquesScene` takes any list of monsters.
 - [x] The party order can be changed and survives a save.
 - [x] Mashed keys and hangs of 150 to 500 ms release no monster. The last monster that can fight stays.

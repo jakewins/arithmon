@@ -33,6 +33,8 @@ const PAGE = { xs: [16, 138], y: 17 };
 export class JournalScene extends Scene implements DebugStateProvider {
   /** The page that is open, or null in the ranges. */
   private page: number | null = null;
+  /** The range that was opened. Turning pages does not change it, as upstream. */
+  private openedRange = -1;
   /** Index of a range, or of a row on the page. -1 if nothing there is known. */
   private selected = -1;
   private knownPages: number[] = [];
@@ -82,6 +84,7 @@ export class JournalScene extends Scene implements DebugStateProvider {
     } else if (known.length === 0) {
       return;
     } else if (key === "confirm") {
+      this.openedRange = this.selected;
       this.showPage(this.selected, "first");
     } else if (key === "up" || key === "down") {
       const at = known.indexOf(this.selected);
@@ -135,7 +138,7 @@ export class JournalScene extends Scene implements DebugStateProvider {
       this.showPage((page + step + PAGE_COUNT) % PAGE_COUNT, cursor);
     switch (key) {
       case "back":
-        return this.showRanges(this.knownPages.includes(page) ? page : this.knownPages[0]);
+        return this.showRanges(this.openedRange);
       case "left":
         return turn(-1, "first");
       case "right":

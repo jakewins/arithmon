@@ -388,7 +388,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       data.trainerName,
       session.player.darkPower,
     );
-    // Mark enemy species as seen in the journal
     markSeen(session.monsterRegistry, data.enemyMonster.slug);
 
     this.machine.playerName = session.player.name;
@@ -1539,6 +1538,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.tweenHpBars();
     this.updateDpPips();
     if (event.type === "swap_in") {
+      // As upstream, each opponent counts as seen when it comes out.
+      markSeen(session.monsterRegistry, this.machine.enemy.slug);
       this.updatePlayerSprite();
       this.updateEnemySprite();
       this.updateNameLabels();

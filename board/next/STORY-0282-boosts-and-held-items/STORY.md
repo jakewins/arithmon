@@ -27,7 +27,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Effects `change_stat`, `buff`, `switch_type`, `gain_xp` and `food_preference`.
 - A monster holds one item, given in the bag, used in battle by its rule.
 - EQUIP, UNEQUIP and SWAP ITEM in the party's menu, `baseline/ui/party` B15 to B18. EQUIP must not destroy the old
-  item and RELEASE must give the held one back.
+  item and RELEASE must give the held one back. The picture of the held item stands beside the name in the slot (B15).
 
 ## Baselines to capture
 

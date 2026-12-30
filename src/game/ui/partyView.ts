@@ -2,8 +2,8 @@ import type { Scene } from "phaser";
 import { PARTY_LIMIT, type Monster } from "../model/Monster";
 import { addText, SMALL } from "./textStyle";
 
-/** Two pixels taller than upstream's, whose level stands on the lower edge. */
-const SLOT = { x: 114, y: 11, width: 128, height: 18, pitch: 20 };
+/** Four pixels taller than upstream's, so that the tail of a "g" ends above the level. */
+const SLOT = { x: 114, y: 9, width: 128, height: 20, pitch: 21 };
 const BAR = { width: 42, height: 8, left: 9, inset: 2 };
 const ICON_X = 249;
 const ICON_SIZE = 24;
@@ -61,14 +61,14 @@ export class PartyView {
 
     this.content.add([
       addText(this.scene, x + 4, y - 1, monster.name, SMALL),
-      addText(this.scene, x + 1, y + 6, `  Lv ${monster.level}`, SMALL),
+      addText(this.scene, x + 1, y + 8, `  Lv ${monster.level}`, SMALL),
       this.scene.add
-        .sprite(ICON_X, y + 6, `${monster.slug}-battle`)
+        .sprite(ICON_X, y + 7, `${monster.slug}-battle`)
         .setScale(0.5)
         .play({ key: menuIcon(this.scene, monster), startFrame: this.iconFrame() }),
     ]);
     this.drawHpBar(monster, x + width - 3 - BAR.width, y + (height - BAR.height) / 2);
-    if (isSelected) this.content.add(addText(this.scene, x - 6, y + 2, "\u25b6", SMALL));
+    if (isSelected) this.content.add(addText(this.scene, x - 6, y + 3, "\u25b6", SMALL));
   }
 
   /** A redraw goes on with the frame that was shown, so holding a key does not freeze the icons. */

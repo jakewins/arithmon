@@ -26,6 +26,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - A script that writes the technique records with element, power, accuracy, range, potency, speed and effects as data.
 - Damage by range with upstream's stats.
+- The 20 techniques with our old names (scratch, tackle, ember and others) have no text on the page of the techniques.
+  Give them upstream's technique, or a text. Show the icon of the speed there (`baseline/ui/monster-moves`, B3).
 - Turn upstream's recharge into a Dark Power cost by one written rule, so all costs follow it.
 - Until 0268 to 0270 land, an effect we lack does nothing and is listed by a test.
 

@@ -2,6 +2,7 @@ import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { MONSTERS, evolutionAtLevel } from "../../data/monsters";
 import { Monster } from "../../model/Monster";
+import { markCaught } from "../../model/monsterRegistry";
 
 class EvolutionAction implements EventAction {
   type = "evolution";
@@ -21,6 +22,7 @@ class EvolutionAction implements EventAction {
       evolved.totalXp = mon.totalXp;
       evolved.bond = mon.bond;
       party[i] = evolved;
+      markCaught(ctx.session.monsterRegistry, evolved.slug);
       console.log(`${mon.name} evolved into ${evolved.name}!`);
     }
     this.done = true;

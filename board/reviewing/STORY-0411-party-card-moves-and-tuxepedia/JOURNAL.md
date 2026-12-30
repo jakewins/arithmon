@@ -12,7 +12,7 @@ techniques take a list of monsters, so that the storage can open them too.
 
 | Fact             | Result                                                                        |
 | ---------------- | ----------------------------------------------------------------------------- |
-| B1 slots         | As upstream. The slot is 2 pixels taller, so "Lv" does not stand on its edge. |
+| B1 slots         | As upstream. The slot is 4 pixels taller, so the name does not touch the level.  |
 | B2 a slot        | Name, level, bar and small moving picture. No gender yet (0246).              |
 | B3 left side     | As upstream, with the picture going up and down.                              |
 | B4 numbers       | Three digits fit, seen at level 100.                                          |
@@ -36,7 +36,7 @@ techniques take a list of monsters, so that the storage can open them too.
 | B9 own size                      | We show the species' height and weight: ours have none of their own (0246). |
 | B10 experience                   | As upstream: 0 of 91 at level 5, 29,700 of 29,701 at level 99.              |
 | B11 tastes, B13 bond, B16 gender | STORY-0246.                                                                 |
-| B12 ball and origin              | Left out: our saves do not record them.                                     |
+| B12 ball and origin              | Left out: our saves do not record them (0412).                                     |
 | B14 keys                         | As upstream.                                                                |
 | B15 units                        | As upstream. Height and weight use the small font, so that the longest fit. |
 
@@ -58,7 +58,7 @@ B1 to B7 are the tuxepedia's page, below.
 
 | Fact              | Result                                                                                                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| B1 card           | The same lines in a larger font, without playtime and distance: we count neither (0246 counts steps). The map figure stands for the battle picture, which has no named artist. |
+| B1 card           | The same lines in a larger font, without playtime (0412) and distance (0246): we count neither. The map figure stands for the battle picture, which has no named artist. |
 | B2 seen           | As upstream.                                                                                                                                                                   |
 | B3 empty          | As upstream.                                                                                                                                                                   |
 | B4 battles        | As upstream.                                                                                                                                                                   |
@@ -112,4 +112,17 @@ By an agent that did not write it. `QA.md` has the facts, `todos/open/` four sma
 trainer's later monsters that are not seen, the cursor in the tuxepedia, and left-out things that no story names. Two criteria are
 open again. No monster was lost under random and mashed keys. TECH in the storage still waits for STORY-0248.
 
-Rebase on `wip/menus-review` when STORY-0250 has passed: that branch joins the pause menu with STORY-0239.
+## 2026-12-30: the four todos
+
+Rebased on `main` with STORY-0250.
+
+- 01: the slots are 20 high at a pitch of 21 (upstream 16 at 20), in `partyView.ts`. The ink of all 261 names was measured, with
+  every level from 1 to 100: at least one free pixel between the lines, and nothing reaches the health bar or the edge. In the party
+  at 1920x1080, 1280x720, 844x390 and 390x844, in the bag at 1280x720 and 390x844, and with the storage of STORY-0248 merged in, at
+  1280x720 and 844x390.
+- 02: a trainer's monster counts as seen when it is sent out. Played with three: one, then two, then three seen. A species reached by
+  evolution counts as caught.
+- 03: cancel on a page goes to the range that was opened, also after turning pages.
+- 04: the left-out things are in 0246, 0267 and 0282. Playtime and a monster's origin are the new STORY-0412.
+
+TECH and INFO in the storage still wait for STORY-0248. INFO there should open `PartyMonsterScene`, TECH `TechniquesScene`.
