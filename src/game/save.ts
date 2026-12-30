@@ -91,6 +91,8 @@ interface SaveData {
   battleOutcomes?: Record<string, string>;
   /** Not in saves from before the slots. */
   bills?: Record<string, number>;
+  /** Not in saves from before the shops had an end to their stock. */
+  shopStock?: Record<string, number>;
   kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
 }
 
@@ -210,6 +212,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     },
     battleResults: session.battleResults,
     bills: session.bills,
+    shopStock: session.shopStock,
     kennels: Object.fromEntries(
       Object.entries(session.kennels).map(([name, { monsters, visible, limit }]) => [
         name,
@@ -343,6 +346,7 @@ export function loadGame(slot: number): boolean {
   session.battleResults = parts.battleResults;
   session.npcBags = parts.npcBags;
   session.bills = data.bills ?? {};
+  session.shopStock = data.shopStock ?? {};
   session.kennels = parts.kennels;
 
   pendingSavedLocation = parts.location;

@@ -43,8 +43,7 @@ interface State {
   };
   npcs: NpcSnapshot[];
   // ShopScene's getDebugState fields when active
-  tab?: string;
-  shopItems?: { slug: string; price: number }[];
+  shop?: { offers: { slug: string; price: number }[] };
 }
 
 function assert(cond: boolean, msg: string): void {
@@ -65,6 +64,28 @@ async function pressKey(page: Page, keyCode: number): Promise<void> {
     document.dispatchEvent(new KeyboardEvent("keyup", { keyCode: kc, bubbles: true }));
   }, keyCode);
   await page.waitForTimeout(80);
+}
+
+/** The shop asks first: buy or sell. */
+async function chooseBuy(page: Page): Promise<void> {
+  await pressKey(page, KEY_SPACE);
+  await page.waitForTimeout(500);
+}
+
+/** Once for the ware, once for the number. */
+async function confirmTwice(page: Page): Promise<void> {
+  for (let i = 0; i < 2; i++) {
+    await pressKey(page, KEY_SPACE);
+    await page.waitForTimeout(500);
+  }
+}
+
+/** Back to the question, then out. */
+async function leaveShop(page: Page): Promise<void> {
+  for (let i = 0; i < 2; i++) {
+    await pressKey(page, KEY_ESC);
+    await page.waitForTimeout(300);
+  }
 }
 
 const EXPECTED_NPCS: ReadonlyArray<{ slug: string; tileX: number; tileY: number }> = [
@@ -239,30 +260,29 @@ async function openShopAtCounter(page: Page): Promise<void> {
   await drainDialogs(page);
   await page.waitForTimeout(400);
 
+  await chooseBuy(page);
   let st = (await getState(page)) as State;
   assert(st.scene === "ShopScene", `expected ShopScene, got ${st.scene}`);
   assert(
-    st.shopItems !== undefined && st.shopItems.length === 3,
-    `expected 3 shop items, got ${JSON.stringify(st.shopItems)}`,
+    st.shop?.offers.length === 3,
+    `expected 3 shop items, got ${JSON.stringify(st.shop?.offers)}`,
   );
-  const slugs = st.shopItems!.map((i) => i.slug);
+  const slugs = st.shop!.offers.map((i) => i.slug);
   assert(
     slugs[0] === "potion" && slugs[1] === "revive" && slugs[2] === "tuxeball",
     `expected potion/revive/tuxeball order, got ${slugs}`,
   );
-  const potion = st.shopItems!.find((i) => i.slug === "potion");
+  const potion = st.shop!.offers.find((i) => i.slug === "potion");
   assert(potion!.price === 20, `potion price ${potion!.price} != 20`);
-  const tuxeball = st.shopItems!.find((i) => i.slug === "tuxeball");
+  const tuxeball = st.shop!.offers.find((i) => i.slug === "tuxeball");
   assert(tuxeball!.price === 50, `tuxeball price ${tuxeball!.price} != 50`);
 
   await screenshot(page, "cotton-scoop-shop-open");
 
-  // Buy a potion — selection defaults to index 0 (potion). Press Enter to
-  // confirm. Track inventory + money.
+  // Buy a potion — selection defaults to index 0 (potion). Confirm it and the number. Track inventory + money.
   const moneyBefore = st.session?.money ?? 0;
   const potionsBefore = st.session?.inventory?.find((e) => e.slug === "potion")?.count ?? 0;
-  await pressKey(page, KEY_SPACE);
-  await page.waitForTimeout(300);
+  await confirmTwice(page);
 
   st = (await getState(page)) as State;
   const potionsAfter = st.session?.inventory?.find((e) => e.slug === "potion")?.count ?? 0;
@@ -276,8 +296,7 @@ async function openShopAtCounter(page: Page): Promise<void> {
   );
 
   // Close the shop with ESC.
-  await pressKey(page, KEY_ESC);
-  await page.waitForTimeout(300);
+  await leaveShop(page);
 
   st = (await getState(page)) as State;
   assert(st.scene === "OverworldScene", `expected OverworldScene after close, got ${st.scene}`);
@@ -296,15 +315,15 @@ async function openShopSideCounter(page: Page): Promise<void> {
   await drainDialogs(page);
   await page.waitForTimeout(400);
 
+  await chooseBuy(page);
   const st = (await getState(page)) as State;
   assert(st.scene === "ShopScene", `Open Shop B: expected ShopScene, got ${st.scene}`);
   assert(
-    st.shopItems !== undefined && st.shopItems.length === 3,
-    `Open Shop B: expected 3 items, got ${JSON.stringify(st.shopItems)}`,
+    st.shop?.offers.length === 3,
+    `Open Shop B: expected 3 items, got ${JSON.stringify(st.shop?.offers)}`,
   );
 
-  await pressKey(page, KEY_ESC);
-  await page.waitForTimeout(300);
+  await leaveShop(page);
 }
 
 async function openTechShop(page: Page): Promise<void> {
@@ -330,19 +349,20 @@ async function openTechShop(page: Page): Promise<void> {
   await drainDialogs(page);
   await page.waitForTimeout(400);
 
+  await chooseBuy(page);
   let st = (await getState(page)) as State;
   assert(st.scene === "ShopScene", `Tech: expected ShopScene, got ${st.scene}`);
   assert(
-    st.shopItems !== undefined && st.shopItems.length === 5,
-    `Tech: expected 5 items, got ${JSON.stringify(st.shopItems)}`,
+    st.shop?.offers.length === 5,
+    `Tech: expected 5 items, got ${JSON.stringify(st.shop?.offers)}`,
   );
-  const expectedSlugs = ["miaow_milk", "pyramidion", "ox_stick", "tm_avalanche", "tm_blossom"];
-  const slugs = st.shopItems!.map((i) => i.slug);
+  const expectedSlugs = ["miaow_milk", "ox_stick", "pyramidion", "tm_avalanche", "tm_blossom"];
+  const slugs = st.shop!.offers.map((i) => i.slug);
   assert(
     JSON.stringify(slugs) === JSON.stringify(expectedSlugs),
     `Tech slugs ${slugs} != ${expectedSlugs}`,
   );
-  const blossom = st.shopItems!.find((i) => i.slug === "tm_blossom");
+  const blossom = st.shop!.offers.find((i) => i.slug === "tm_blossom");
   assert(blossom!.price === 1000, `tm_blossom price ${blossom!.price} != 1000`);
 
   await screenshot(page, "cotton-scoop-tech-shop");
@@ -352,8 +372,7 @@ async function openTechShop(page: Page): Promise<void> {
   for (let i = 0; i < 4; i++) {
     await pressKey(page, KEY_DOWN);
   }
-  await pressKey(page, KEY_SPACE);
-  await page.waitForTimeout(300);
+  await confirmTwice(page);
 
   st = (await getState(page)) as State;
   const blossomCount = st.session?.inventory?.find((e) => e.slug === "tm_blossom")?.count ?? 0;
@@ -363,8 +382,7 @@ async function openTechShop(page: Page): Promise<void> {
     `expected money ${moneyBefore - 1000}, got ${st.session!.money}`,
   );
 
-  await pressKey(page, KEY_ESC);
-  await page.waitForTimeout(300);
+  await leaveShop(page);
 }
 
 async function exitRoundtrip(page: Page): Promise<void> {

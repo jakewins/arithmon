@@ -78,7 +78,7 @@ export function toPages(text: string): string[] {
 }
 
 /** Break one page into lines, as upstream's break_text_into_lines. */
-export function wrapLines(page: string): string[] {
+export function wrapLines(page: string, lettersPerLine = LETTERS_PER_LINE): string[] {
   const lines: string[] = [];
   for (const [i, paragraph] of page.split("\n").entries()) {
     const words = paragraph.split(" ").filter((word) => word.trim() !== "");
@@ -88,7 +88,7 @@ export function wrapLines(page: string): string[] {
     }
     let line = words[0];
     for (const word of words.slice(1)) {
-      if (line.length + 1 + word.length > LETTERS_PER_LINE) {
+      if (line.length + 1 + word.length > lettersPerLine) {
         lines.push(line);
         line = word;
       } else {

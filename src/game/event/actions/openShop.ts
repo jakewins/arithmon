@@ -1,71 +1,40 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { getShop } from "../../data/shops";
+import type { ShopMenu, ShopSceneData } from "../../scenes/ShopScene";
 
-/**
- * Tuxemon syntax:
- *   open_shop <economy_slug>            (our legacy back-compat form)
- *   open_shop <npc_slug>,<menu_flag>    (upstream form; e.g.
- *                                        `open_shop spyder_shopkeeper,both_item`)
- *
- * Upstream pairs `set_economy <npc>,<economy>` (which stores
- * `economy_<npc> -> economy_slug` in the variable map) with a later
- * `open_shop <npc>,both_item` interact event. We mirror that: if a second
- * positional arg is present, treat the first as an NPC slug and look up the
- * economy from variables. With no second arg, treat the first as the economy
- * slug directly.
- *
- * The `both_item` flag in upstream toggles whether the shop also sells
- * monsters (a vendor-of-monsters concept we don't support yet). All current
- * cotton/paper economies have `monsters: []` anyway, so the flag is accepted
- * and ignored. Tracked as a known stub for follow-up.
- *
- * Multi-frame action: stays `done: false` until ShopScene shuts down.
- */
+/** The menus that the campaign uses, and their two halves. Upstream has more. */
+const MENUS: ShopMenu[] = ["both_item", "buy_item", "sell_item", "buy_monster"];
+
+/** `open_shop <npc>,<menu>`: the shop that `set_economy` gave to this character. */
 class OpenShopAction implements EventAction {
   type = "open_shop";
   screen = "ShopState";
   done = false;
 
-  private firstArg: string;
-  private hasSecondArg: boolean;
-
-  constructor(args: string[]) {
-    this.firstArg = args[0] ?? "";
-    this.hasSecondArg = args.length > 1 && args[1] !== "";
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const shopSlug = this.hasSecondArg
-      ? (ctx.variables.get(`economy_${this.firstArg}`) ?? "")
-      : this.firstArg;
-    const shop = shopSlug ? getShop(shopSlug) : undefined;
-    if (!shop) {
-      console.warn(
-        `open_shop: no shop found for "${shopSlug}" (arg="${this.firstArg}", upstream-form=${this.hasSecondArg})`,
-      );
+    const [npc, menuName] = this.args;
+    const shop = getShop(ctx.variables.get(`economy_${npc}`) ?? "");
+    const menu = MENUS.find((name) => name === menuName);
+    if (!shop || !menu) {
+      console.warn(`open_shop: no shop for "${this.args.join(",")}"`);
       this.done = true;
       return;
     }
 
-    ctx.scene.scene.pause();
-    ctx.scene.scene.launch("ShopScene", {
-      shop,
-      callerScene: ctx.scene.scene.key,
-    });
-
-    ctx.scene.scene.get("ShopScene").events.once("shutdown", () => {
+    const { scene } = ctx.scene;
+    scene.pause();
+    scene.launch("ShopScene", { shop, menu } satisfies ShopSceneData);
+    scene.get("ShopScene").events.once("shutdown", () => {
+      scene.resume();
       this.done = true;
     });
   }
 
-  update(): void {
-    // Waits for shutdown listener
-  }
-
-  cleanup(): void {
-    // nothing to clean up
-  }
+  update(): void {}
+  cleanup(): void {}
 }
 
 registerAction("open_shop", (args) => new OpenShopAction(args));

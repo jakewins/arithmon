@@ -37,6 +37,7 @@ function makeSession(): GameSession {
     battleResults: [],
     npcParties: new Map(),
     npcBags: new Map(),
+    shopStock: {},
     bills: {},
     environment: "grass",
     inside: false,

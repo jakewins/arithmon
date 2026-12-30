@@ -100,7 +100,7 @@ actions:
     { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
   open_shop:
-    { status: differs, note: "Knows three shops, items only. No monster shop and no stock limits." }
+    { status: matches, note: "The menus of the campaign: both_item and buy_monster, and buy_item and sell_item." }
   pathfind:
     {
       status: matches,
@@ -145,7 +145,7 @@ actions:
       status: differs,
       note: "Stores the player's gender. Upstream means to, but skips an attribute that has no value yet.",
     }
-  set_economy: { status: differs, note: "Knows three of the campaign's nine shops." }
+  set_economy: { status: matches, note: "All shops of the campaign, from upstream's data." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
   set_monster_health:
     {
@@ -359,8 +359,8 @@ screens:
     }
   shop:
     {
-      status: differs,
-      note: "ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop.",
+      status: matches,
+      note: "As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller.",
     }
   combat:
     {

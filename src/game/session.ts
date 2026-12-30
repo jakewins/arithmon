@@ -91,6 +91,8 @@ export interface GameSession {
   npcParties: Map<string, Monster[]>;
   /** Items of other characters, by NPC slug. Use `bagOf` to read or change one. */
   npcBags: Map<string, Inventory>;
+  /** What is left in the shops, by `shop:ware`. A ware that is not here has its first stock. */
+  shopStock: Record<string, number>;
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
   /** The battle background that `set_environment` chose. It stays on maps that choose none. */
@@ -164,6 +166,7 @@ function createSession(): GameSession {
     battleResults: [],
     npcParties: new Map(),
     npcBags: new Map(),
+    shopStock: {},
     bills: {},
     environment: "grass",
     inside: false,

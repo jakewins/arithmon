@@ -5,16 +5,16 @@ import { t } from "../i18n";
 import { SCREEN_H, SCREEN_W } from "../screen";
 import { ArrowRepeat, type ArrowKey, type MenuKey } from "./keys";
 
-// What the PC shows, except its small menus. Sizes are for the 256x144 screen, from
+// What the PC and the shops show, except the small menus of the PC. Sizes are for the 256x144 screen, from
 // baseline/ui/monster-storage and baseline/ui/item-storage.
 
-const MOVE_SOUND = "sound_menu_select";
+export const MOVE_SOUND = "sound_menu_select";
 const BLACK = "#000000";
 const SHADOW = "#c0c0c0";
 const BACKGROUND = "gradient_blue";
 const SCREEN: Rect = { x: 0, y: 0, w: SCREEN_W, h: SCREEN_H };
-const HEADING_LETTER = 6;
-const SMALL_LETTER = 4;
+export const HEADING_LETTER = 6;
+export const SMALL_LETTER = 4;
 const BORDER = 6;
 
 /**
@@ -38,7 +38,7 @@ export class FirstLook {
 }
 
 /** A screen with its own keys. It takes none before the player had time to see it. */
-abstract class PcScreen {
+export abstract class PcScreen {
   protected canvas: WindowCanvas;
   protected openFor = 0;
   private firstLook = new FirstLook();
@@ -78,6 +78,19 @@ abstract class PcScreen {
   protected background({ x, y, w, h }: Rect, zoom: number): void {
     const area = { x: x * zoom, y: y * zoom, w: w * zoom, h: h * zoom };
     this.canvas.picture(BACKGROUND, SCREEN, area);
+  }
+
+  /** An empty window with a border around `inner`. */
+  protected window(inner: Rect, zoom: number): void {
+    const { x, y, w, h } = inner;
+    this.background(inner, zoom);
+    const outer = {
+      x: (x - BORDER) * zoom,
+      y: (y - BORDER) * zoom,
+      w: (w + 2 * BORDER) * zoom,
+      h: (h + 2 * BORDER) * zoom,
+    };
+    this.canvas.border("borders", outer, zoom);
   }
 
   protected text(text: string, x: number, y: number, letter: number, zoom: number): void {
@@ -342,12 +355,17 @@ export class StoragePage extends PcScreen {
   }
 }
 
+/** Upstream names the button "A". Our keyboard has none. */
+export function pickerHelp(): string[] {
+  return t("number_picker_instructions").replace("A:", "Space:").split("\n");
+}
+
 const PICKER: Rect = { x: 64, y: 36, w: 128, h: 72 };
 
 /** Asks for a number from 1 to `max`. */
 export class NumberPicker extends PcScreen {
   result?: number | "back";
-  private count = 1;
+  protected count = 1;
 
   constructor(
     scene: Scene,
@@ -370,16 +388,9 @@ export class NumberPicker extends PcScreen {
     this.canvas.paint(`${this.count}`, (zoom) => this.draw(zoom));
   }
 
-  private draw(zoom: number): void {
-    const { x, y, w, h } = PICKER;
-    const outer = {
-      x: (x - BORDER) * zoom,
-      y: (y - BORDER) * zoom,
-      w: (w + 2 * BORDER) * zoom,
-      h: (h + 2 * BORDER) * zoom,
-    };
-    this.background(PICKER, zoom);
-    this.canvas.border("borders", outer, zoom);
+  protected draw(zoom: number): void {
+    const { x, y } = PICKER;
+    this.window(PICKER, zoom);
     this.text(t("select_number"), x + 1, y + 1, HEADING_LETTER, zoom);
 
     const middle = SCREEN_W / 2;
@@ -388,9 +399,7 @@ export class NumberPicker extends PcScreen {
     this.centered("-", middle - toSign, y + 24.5, LETTER, zoom);
     this.centered(number, middle, y + 24, HEADING_LETTER, zoom);
     this.centered("+", middle + toSign, y + 24.5, LETTER, zoom);
-    // Upstream names the button "A". Our keyboard has none.
-    const help = t("number_picker_instructions").replace("A:", "Space:").split("\n");
-    for (const [row, line] of help.entries()) {
+    for (const [row, line] of pickerHelp().entries()) {
       this.centered(line, middle + 2.6, y + 36.4 + row * 8, SMALL_LETTER, zoom);
     }
   }

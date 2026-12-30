@@ -1,270 +1,155 @@
 import { Scene } from "phaser";
-import { resalePrice, type ShopInventory } from "../data/shops";
 import { ITEMS } from "../data/items";
-import { session } from "../session";
-import { addItem, removeItem, getInventoryItems } from "../item/inventory";
-import { playSound } from "../audio";
+import type { ShopDef } from "../data/shops";
 import { debugBridge, type DebugStateProvider } from "../debug";
-import { SCREEN_W, SCREEN_H } from "../screen";
-import { onMenuKey, type MenuKey } from "../ui/keys";
-import { addText, BODY, withColor } from "../ui/textStyle";
+import { t } from "../i18n";
+import { getInventoryItems } from "../item/inventory";
+import { buy, mostToBuy, offersToBuy, offersToSell, sell, type Offer } from "../item/shop";
+import { session } from "../session";
+import { itemTexture, loadItemPictures } from "../ui/itemPicture";
+import { onMenuKey } from "../ui/keys";
+import type { PcScreen } from "../ui/pcScreens";
+import { announceScreen } from "../ui/screens";
+import { ShopChoice, ShopList, TradePicker } from "../ui/shopScreens";
 
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
-const GRAY_COLOR = "#999999";
-const TEXT_COLOR = "#1a1a1a";
-const CURSOR_CHAR = "\u25b6";
+/** What the player can do in the shop. `both_item` asks first. */
+export type ShopMenu = "both_item" | "buy_item" | "sell_item" | "buy_monster";
 
-type ShopTab = "buy" | "sell";
+export interface ShopSceneData {
+  shop: ShopDef;
+  menu: ShopMenu;
+}
 
+type Trade = Exclude<ShopMenu, "both_item">;
+
+/** A shop. The world is behind it. The last screen that is open gets the keys. */
 export class ShopScene extends Scene implements DebugStateProvider {
-  private shop!: ShopInventory;
-  private callerScene!: string;
-  private tab: ShopTab = "buy";
-  private selected = 0;
-
-  // UI elements
-  private panel!: Phaser.GameObjects.NineSlice;
-  private tabLabels: Phaser.GameObjects.Text[] = [];
-  private itemLabels: Phaser.GameObjects.Text[] = [];
-  private cursor!: Phaser.GameObjects.Text;
-  private goldLabel!: Phaser.GameObjects.Text;
-  private messageLabel!: Phaser.GameObjects.Text;
-  private messageTimer?: Phaser.Time.TimerEvent;
-
-  private stopKeys: () => void = () => {};
+  private shop!: ShopDef;
+  private menu!: ShopMenu;
+  private trade: Trade = "buy_item";
+  private choice?: ShopChoice;
+  private list?: ShopList;
+  private picker?: TradePicker;
+  private stopKeys = () => {};
 
   constructor() {
     super("ShopScene");
   }
 
-  init(data: { shop: ShopInventory; callerScene: string }) {
-    this.shop = data.shop;
-    this.callerScene = data.callerScene;
-    this.tab = "buy";
-    this.selected = 0;
+  init({ shop, menu }: ShopSceneData) {
+    this.shop = shop;
+    this.menu = menu;
+    this.choice = this.list = this.picker = undefined;
+  }
+
+  preload() {
+    this.load.image("item_menu_bg", "assets/ui/item/item_menu_bg.png");
+    const forSale = this.shop.items.map(({ slug }) => ITEMS[slug]);
+    const owned = getInventoryItems(session.player.inventory).map(({ item }) => item);
+    loadItemPictures(this, [...forSale, ...owned]);
   }
 
   create() {
-    debugBridge.setScene(this);
-    debugBridge.emit("scene_started", { scene: "ShopScene" });
-
-    this.events.once("shutdown", () => {
-      debugBridge.emit("scene_stopped", { scene: "ShopScene" });
-    });
-
-    // Background
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0xe8e0d0);
-
-    // Main panel
-    this.panel = this.add.nineslice(
-      WIDTH / 2,
-      HEIGHT / 2,
-      BORDER_TEXTURE,
-      undefined,
-      WIDTH - 8,
-      HEIGHT - 8,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.panel.setDepth(1);
-
-    // Tab labels
-    const buyTab = addText(this, 12, 8, "BUY", BODY);
-    buyTab.setDepth(2);
-    const sellTab = addText(this, 40, 8, "SELL", withColor(BODY, GRAY_COLOR));
-    sellTab.setDepth(2);
-    this.tabLabels = [buyTab, sellTab];
-
-    // Gold display
-    this.goldLabel = addText(this, WIDTH - 12, 8, "", BODY);
-    this.goldLabel.setOrigin(1, 0);
-    this.goldLabel.setDepth(2);
-
-    // Cursor
-    this.cursor = addText(this, 8, 22, CURSOR_CHAR, BODY);
-    this.cursor.setDepth(2);
-
-    // Message area at bottom
-    this.messageLabel = addText(this, 12, HEIGHT - 22, "", BODY);
-    this.messageLabel.setDepth(2);
-
-    // Hint
-    const hint = addText(this, WIDTH - 12, HEIGHT - 22, "ESC: Close", withColor(BODY, GRAY_COLOR));
-    hint.setOrigin(1, 0);
-    hint.setDepth(2);
-
-    this.stopKeys = onMenuKey(this, (key) => this.handleKey(key));
-
-    this.rebuildItemList();
-    this.updateGold();
-  }
-
-  private handleKey(key: MenuKey) {
-    if (key !== "back") playSound("sound_menu_select");
-    switch (key) {
-      case "left":
-      case "right":
-        this.tab = this.tab === "buy" ? "sell" : "buy";
-        this.selected = 0;
-        this.rebuildItemList();
-        break;
-      case "up":
-        this.moveCursor(-1);
-        break;
-      case "down":
-        this.moveCursor(1);
-        break;
-      case "confirm":
-        if (this.tab === "buy") this.buyItem();
-        else this.sellItem();
-        break;
-      case "back":
-        this.closeShop();
-        break;
-    }
-  }
-
-  private moveCursor(step: 1 | -1) {
-    const count = this.itemLabels.length;
-    if (count === 0) return;
-    this.selected = (this.selected + step + count) % count;
-    this.updateCursor();
-  }
-
-  private rebuildItemList() {
-    // Clear old labels
-    for (const label of this.itemLabels) label.destroy();
-    this.itemLabels = [];
-
-    const startY = 22;
-    const lineH = 10;
-
-    if (this.tab === "buy") {
-      for (let i = 0; i < this.shop.items.length; i++) {
-        const entry = this.shop.items[i];
-        const def = ITEMS[entry.slug];
-        if (!def) continue;
-        const canAfford = session.player.money >= entry.price;
-        const label = addText(
-          this,
-          18,
-          startY + i * lineH,
-          `${def.name}  ${entry.price}G`,
-          canAfford ? BODY : withColor(BODY, GRAY_COLOR),
-        );
-        label.setDepth(2);
-        this.itemLabels.push(label);
-      }
+    announceScreen(this);
+    this.stopKeys = onMenuKey(this, (key) => this.topScreen()?.press(key));
+    if (this.menu === "both_item") {
+      const canSell = session.player.inventory.size > 0;
+      const lines = canSell ? ["buy", "sell"] : ["buy"];
+      this.choice = new ShopChoice(
+        this,
+        lines.map((line) => t(line).toUpperCase()),
+      );
     } else {
-      const playerItems = this.sellableItems();
-      for (let i = 0; i < playerItems.length; i++) {
-        const { item, count } = playerItems[i];
-        const sellPrice = resalePrice(this.shop, item);
-        const label = addText(
-          this,
-          18,
-          startY + i * lineH,
-          `${item.name} x${count}  ${sellPrice}G`,
-          BODY,
-        );
-        label.setDepth(2);
-        this.itemLabels.push(label);
-      }
+      this.openList(this.menu);
     }
+  }
 
-    // Clamp selection
-    if (this.selected >= this.itemLabels.length) {
-      this.selected = Math.max(0, this.itemLabels.length - 1);
+  update(_time: number, delta: number) {
+    const top = this.topScreen();
+    for (const screen of [this.choice, this.list, this.picker]) {
+      screen?.update(delta / 1000, screen === top);
     }
-
-    this.updateCursor();
-    this.updateTabs();
+    if (this.picker) this.readPicker(this.picker);
+    else if (this.list) this.readList(this.list);
+    else if (this.choice) this.readChoice(this.choice);
   }
 
-  private updateCursor() {
-    if (this.itemLabels.length === 0) {
-      this.cursor.setVisible(false);
-      return;
+  private topScreen(): PcScreen | undefined {
+    return this.picker ?? this.list ?? this.choice;
+  }
+
+  private readChoice(choice: ShopChoice): void {
+    const { result } = choice;
+    choice.result = undefined;
+    if (result === "back") this.leave();
+    else if (result !== undefined) this.openList(result === 0 ? "buy_item" : "sell_item");
+  }
+
+  private openList(trade: Trade): void {
+    this.trade = trade;
+    this.list = new ShopList(this);
+    this.showOffers(this.list);
+  }
+
+  private showOffers(list: ShopList): void {
+    list.show(
+      this.offers().map((offer) => ({
+        offer,
+        picture:
+          offer.type === "item"
+            ? { key: itemTexture(ITEMS[offer.slug]), size: 24 }
+            : { key: `${offer.slug}-battle`, size: 64 },
+      })),
+    );
+  }
+
+  private offers(): Offer[] {
+    if (this.trade === "sell_item") return offersToSell(session, this.shop);
+    return offersToBuy(session, this.shop, this.trade === "buy_item" ? "item" : "monster");
+  }
+
+  private readList(list: ShopList): void {
+    const { result } = list;
+    list.result = undefined;
+    if (result === "back") {
+      list.destroy();
+      this.list = undefined;
+      if (!this.choice) this.leave();
+    } else if (result) {
+      const most = this.trade === "sell_item" ? result.count! : mostToBuy(session, result);
+      this.picker = new TradePicker(this, most, result.price, session.player.money);
     }
-    this.cursor.setVisible(true);
-    const y = this.itemLabels[this.selected].y;
-    this.cursor.setY(y);
   }
 
-  private updateTabs() {
-    this.tabLabels[0].setColor(this.tab === "buy" ? TEXT_COLOR : GRAY_COLOR);
-    this.tabLabels[1].setColor(this.tab === "sell" ? TEXT_COLOR : GRAY_COLOR);
+  private readPicker(picker: TradePicker): void {
+    const { result } = picker;
+    if (result === undefined) return;
+    picker.destroy();
+    this.picker = undefined;
+    const offer = this.list?.chosen;
+    if (result === "back" || !offer) return;
+
+    const isSale = this.trade === "sell_item";
+    if (!(isSale ? sell : buy)(session, this.shop, offer, result)) return;
+    const event = isSale ? "shop_sell" : "shop_buy";
+    debugBridge.emit(event, { slug: offer.slug, count: result, price: offer.price });
+    this.showOffers(this.list!);
   }
 
-  private updateGold() {
-    this.goldLabel.setText(`${session.player.money}G`);
-  }
-
-  private showMessage(text: string) {
-    this.messageLabel.setText(text);
-    if (this.messageTimer) this.messageTimer.destroy();
-    this.messageTimer = this.time.delayedCall(2000, () => {
-      this.messageLabel.setText("");
-    });
-  }
-
-  private buyItem() {
-    const entry = this.shop.items[this.selected];
-    if (!entry) return;
-
-    const def = ITEMS[entry.slug];
-    if (!def) return;
-
-    if (session.player.money < entry.price) {
-      this.showMessage("Not enough gold!");
-      return;
-    }
-
-    session.player.money -= entry.price;
-    addItem(session.player.inventory, entry.slug);
-    this.showMessage(`Bought ${def.name}!`);
-    this.updateGold();
-    this.rebuildItemList();
-
-    debugBridge.emit("shop_buy", { item: entry.slug, price: entry.price });
-  }
-
-  private sellableItems() {
-    return getInventoryItems(session.player.inventory).filter((e) => e.item.resellable);
-  }
-
-  private sellItem() {
-    const playerItems = this.sellableItems();
-    const entry = playerItems[this.selected];
-    if (!entry) return;
-
-    const sellPrice = resalePrice(this.shop, entry.item);
-    if (!removeItem(session.player.inventory, entry.item.slug)) return;
-
-    session.player.money += sellPrice;
-    this.showMessage(`Sold ${entry.item.name} for ${sellPrice}G!`);
-    this.updateGold();
-    this.rebuildItemList();
-
-    debugBridge.emit("shop_sell", { item: entry.item.slug, price: sellPrice });
-  }
-
-  private closeShop() {
+  private leave(): void {
     this.stopKeys();
-    this.scene.stop("ShopScene");
-    this.scene.resume(this.callerScene);
+    this.scene.stop();
   }
 
   getDebugState(): Record<string, unknown> {
+    const screen = this.picker ? "number" : this.list ? this.trade : "choice";
     return {
-      tab: this.tab,
-      selected: this.selected,
-      shopItems: this.shop.items,
+      shop: {
+        screen,
+        offers: this.list ? this.offers() : [],
+        selected: this.list ? this.list.chosen?.slug : this.choice?.selected,
+        number: this.picker?.number,
+      },
     };
   }
 }

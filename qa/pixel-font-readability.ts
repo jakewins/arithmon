@@ -212,34 +212,18 @@ async function checkMonsterInfo(page: Page): Promise<void> {
   await page.waitForTimeout(150);
 }
 
-/**
- * ShopScene — spyder_papermart has a working shop. We launch it directly via
- * the scene manager (the real entry point is an `open_shop` event which is
- * easier to bypass for a screenshot).
- */
+/** ShopScene, as an `open_shop` event starts it. */
 async function checkShopScene(page: Page): Promise<void> {
-  // Launch ShopScene from the active OverworldScene (mirrors what the
-  // `open_shop` event action does, just without going through the YAML).
   await page.evaluate(() => {
     const bridge = window.A as unknown as {
-      getActiveScene: () => {
-        scene: { pause: () => void; launch: (k: string, data: unknown) => void };
-      } | null;
+      getActiveScene: () => { scene: { launch: (key: string, data: unknown) => void } };
     };
-    const active = bridge.getActiveScene()!;
-    const shop = {
-      items: [
-        { slug: "potion", price: 50 },
-        { slug: "super_potion", price: 150 },
-        { slug: "tuxeball", price: 100 },
-      ],
-      sellMultiplier: 0.5,
-    };
-    active.scene.pause();
-    active.scene.launch("ShopScene", { shop, callerScene: "OverworldScene" });
+    const items = ["potion", "super_potion", "tuxeball"].map((slug) => ({ slug, price: 50 }));
+    const shop = { slug: "qa", items, monsters: [], sellMultiplier: 0.5 };
+    bridge.getActiveScene().scene.launch("ShopScene", { shop, menu: "buy_item" });
   });
   await waitForScene(page, "ShopScene");
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(500);
   await screenshot(page, "font-09-shop-scene");
   await pressKey(page, KEY_ESC);
   await waitForScene(page, "OverworldScene");

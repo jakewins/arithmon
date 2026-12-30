@@ -6,7 +6,7 @@ import { getEncounterTable } from "../../src/game/data/encounters";
 import { ITEMS } from "../../src/game/data/items";
 import { MONSTERS } from "../../src/game/data/monsters";
 import { getNpc } from "../../src/game/data/npcs";
-import { getShop } from "../../src/game/data/shops";
+import { getShop, type ShopItem, type ShopMonster } from "../../src/game/data/shops";
 import { STATUS_SLUGS } from "../../src/game/data/statuses";
 import { TECHNIQUES } from "../../src/game/data/techniques";
 import type { ItemCondition, ItemEffect } from "../../src/game/item/item";
@@ -68,10 +68,19 @@ interface NpcRecord {
   template?: { sprite_name?: string };
   speech?: { profile?: { default?: Record<string, string | null> } };
 }
+interface ShopRecord {
+  slug: string;
+  price: number;
+  cost: number;
+  inventory?: number;
+  level?: number;
+  variables?: { key: string; value: string }[];
+}
 interface EconomyRecord {
   slug: string;
-  items?: { slug: string; price: number }[];
-  monsters?: { slug: string; price: number; level: number }[];
+  resale_multiplier: number;
+  items: ShopRecord[];
+  monsters: ShopRecord[];
 }
 interface EncounterRecord {
   slug: string;
@@ -292,14 +301,18 @@ function judgeShop(up: EconomyRecord | undefined, slug: string): [Status, string
   const ours = getShop(slug);
   if (!up) return ["unverified", ["not in upstream's economy folder"]];
   if (!ours) return ["missing", []];
-  const list = (items: { slug: string; price: number }[]) =>
-    items
-      .map((i) => `${i.slug}@${i.price}`)
-      .sort()
-      .join(" ");
+  const listed = (wares: string[]) => wares.sort().join(" ");
   const notes: string[] = [];
-  differ(notes, "items", list(up.items ?? []), list(ours.items));
-  if (up.monsters?.length) notes.push("monsters for sale are not ported");
+  const upItem = (i: ShopRecord) =>
+    `${i.slug}@${i.price}/${i.cost} x${i.inventory ?? -1} ${i.variables?.[0].value ?? "any"}`;
+  const ourItem = (i: ShopItem) =>
+    `${i.slug}@${i.price}/${i.cost} x${i.stock ?? -1} ${i.daytime ?? "any"}`;
+  differ(notes, "items", listed(up.items.map(upItem)), listed(ours.items.map(ourItem)));
+  const upMonster = (m: ShopRecord) => `${m.slug}@${m.price} lv${m.level} x${m.inventory ?? 1}`;
+  const ourMonster = (m: ShopMonster) => `${m.slug}@${m.price} lv${m.level} x${m.stock}`;
+  const [upMonsters, ourMonsters] = [up.monsters.map(upMonster), ours.monsters.map(ourMonster)];
+  differ(notes, "monsters", listed(upMonsters), listed(ourMonsters));
+  differ(notes, "resale share", String(up.resale_multiplier), String(ours.sellMultiplier));
   return verdict(notes);
 }
 
