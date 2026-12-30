@@ -32,11 +32,11 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 70 | 28 | 0 | 0 |
-| Events | 2449 | 2301 | 49 | 99 | 0 |
+| Maps | 98 | 72 | 26 | 0 | 0 |
+| Events | 2449 | 2303 | 53 | 93 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 39 | 21 | 17 | 10 |
+| Actions | 87 | 41 | 21 | 15 | 10 |
 | Conditions | 39 | 13 | 8 | 3 | 15 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
@@ -46,8 +46,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
-| Items | 73 | 31 | 42 | 0 | 0 |
-| Monsters | 261 | 261 | 0 | 0 | 0 |
+| Items | 73 | 33 | 40 | 0 | 0 |
+| Monsters | 275 | 275 | 0 | 0 | 0 |
 | Techniques | 235 | 37 | 190 | 8 | 0 |
 | Statuses | 30 | 0 | 0 | 28 | 2 |
 | Music | 13 | 12 | 0 | 0 | 1 |
@@ -95,7 +95,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | leather_gym | differs |  | 21 | 19 / 0 / 2 | matches |  |
 | leather_shaft1 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | leather_shaft2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
-| route3 | differs |  | 77 | 75 / 0 / 2 | matches |  |
+| route3 | differs |  | 77 | 74 / 3 / 0 | matches |  |
 | wayfarer_inn1 | matches |  | 43 | 43 / 0 / 0 | matches |  |
 | wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | route4 | matches |  | 56 | 56 / 0 / 0 | matches |  |
@@ -118,7 +118,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | nimrod_middle | differs |  | 38 | 36 / 0 / 2 | matches |  |
 | nimrod_top | matches |  | 23 | 23 / 0 / 0 | matches |  |
 | routed | matches |  | 10 | 10 / 0 / 0 | matches |  |
-| dryadsgrove | differs |  | 102 | 99 / 0 / 3 | matches |  |
+| dryadsgrove | differs |  | 102 | 100 / 0 / 2 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
 | timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
@@ -149,11 +149,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_center | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
-| candy_hospital3 | differs |  | 13 | 12 / 0 / 1 | matches |  |
+| candy_hospital3 | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
-| dragonscave | differs |  | 42 | 41 / 0 / 1 | matches |  |
+| dragonscave | matches |  | 42 | 42 / 0 / 0 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
-| omnichannel1 | differs |  | 19 | 2 / 13 / 4 | matches | 2 |
+| omnichannel1 | differs |  | 19 | 2 / 14 / 3 | matches | 2 |
 | omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | omnichannel3 | matches |  | 15 | 15 / 0 / 0 | matches |  |
 | omnichannel4 | matches |  | 16 | 16 / 0 / 0 | matches |  |
@@ -278,11 +278,11 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
-| play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
+| play_tile_animation | matches | 1 | route3 | If the picture does not load, the event goes on without it. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
 | random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). `interior` has no picture here, so it shows grass. |
 | random_integer | matches | 1 | candy_town |  |
-| remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
+| remove_collision | matches | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more |  |
 | remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
 | remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
@@ -381,7 +381,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
-| item-effects | differs | Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet. |
+| item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
@@ -1138,8 +1138,8 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | potion | matches | citypark | db/item/potion.yaml |  |
 | restoration | matches | citypark | db/item/restoration.yaml |  |
 | book_wishes | matches | citypark_house1 | db/item/book_wishes.yaml |  |
-| sledgehammer | differs | route3 | db/item/sledgehammer.yaml | effect not ported: remove_entity |
-| fishing_rod | differs | route3 | db/item/fishing_rod.yaml | effect not ported: fishing |
+| sledgehammer | matches | route3 | db/item/sledgehammer.yaml |  |
+| fishing_rod | matches | route3 | db/item/fishing_rod.yaml |  |
 | super_potion | matches | route4 | db/item/super_potion.yaml |  |
 | boost_ranged | differs | route4 | db/item/boost_ranged.yaml | effect not ported: buff ranged 0.2 |
 | dojo_pass | matches | flower_city | db/item/dojo_pass.yaml |  |
@@ -1419,6 +1419,12 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | furnursus | matches | cotton_tunnel | db/monster/furnursus.yaml |  |
 | metesaur | matches | cotton_tunnel | db/monster/metesaur.yaml |  |
 | xeon_2 | matches | omnichannel1 | db/monster/xeon_2.yaml |  |
+| fluoresfin | matches | route3 | db/monster/fluoresfin.yaml |  |
+| gupphish | matches | route3 | db/monster/gupphish.yaml |  |
+| lesmagu | matches | route3 | db/monster/lesmagu.yaml |  |
+| nebufin | matches | route3 | db/monster/nebufin.yaml |  |
+| sheye | matches | route3 | db/monster/sheye.yaml |  |
+| tadcool | matches | route3 | db/monster/tadcool.yaml |  |
 | delfeco | matches | paper_scoop | db/monster/delfeco.yaml |  |
 | mauai | matches | paper_scoop | db/monster/mauai.yaml |  |
 | bolt | matches | paper_town | db/monster/bolt.yaml |  |
@@ -1460,6 +1466,11 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | bricgard | matches | route3 | db/monster/bricgard.yaml |  |
 | crankus | matches | route4 | db/monster/crankus.yaml |  |
 | qetzlrokilus | matches | cotton_tunnel | db/monster/qetzlrokilus.yaml |  |
+| gupphire | matches | route3 | db/monster/gupphire.yaml |  |
+| shelagu | matches | route3 | db/monster/shelagu.yaml |  |
+| galasces | matches | route3 | db/monster/galasces.yaml |  |
+| shrab | matches | route3 | db/monster/shrab.yaml |  |
+| fribbit | matches | route3 | db/monster/fribbit.yaml |  |
 | gryfix | matches | wayfarer_inn2 | db/monster/gryfix.yaml |  |
 | bugnin | matches | route4 | db/monster/bugnin.yaml |  |
 | gladiatorbug | matches | route4 | db/monster/gladiatorbug.yaml |  |
@@ -1467,6 +1478,9 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | tobishimi | matches | dojo2 | db/monster/tobishimi.yaml |  |
 | tornicane | matches | route3 | db/monster/tornicane.yaml |  |
 | brickhemoth | matches | route3 | db/monster/brickhemoth.yaml |  |
+| golnagi | matches | route3 | db/monster/golnagi.yaml |  |
+| crustagu | matches | route3 | db/monster/crustagu.yaml |  |
+| novaquarius | matches | route3 | db/monster/novaquarius.yaml |  |
 
 ## Techniques
 

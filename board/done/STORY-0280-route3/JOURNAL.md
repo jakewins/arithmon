@@ -41,3 +41,7 @@ deliberate differences.
 - The inventory shows 17 events that are only ours and three that differ. These are the ones above. Not each event was triggered in the game.
 - A child who loaded behind the boulder without having met Zoolander sees Shaft's plan, and then Zoolander is gone, with no hammer. It is not needed any more.
 - The boulder says "if only I had the right item" also when the hammer is in the bag, as upstream.
+
+## 2026-12-30: review
+
+PASS, see QA.md. One fix: a save that beat the old Zoolander, who gave no hammer, gets it on loading (`giveMissingSledgehammer` in `save.ts`).

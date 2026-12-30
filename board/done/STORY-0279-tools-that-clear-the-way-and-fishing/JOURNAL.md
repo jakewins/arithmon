@@ -40,3 +40,7 @@
 - A save in either cave still opens at Leather Town, as `CUT_OFF_MAPS` says, because nobody can get there yet. The load on Drokoro's tile
   was tried with that rule off. Volcoli's shore can't be reached on foot in upstream either, so there a load moves the player inland.
 - `generate-monsters.ts --check` needs a new `inventory.json`, which the coordinator commits.
+
+## 2026-12-30: review
+
+PASS, see QA.md. The comment of `CUT_OFF_MAPS` is corrected, and STORY-0307 says what surfing must change there.
