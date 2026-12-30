@@ -10,6 +10,9 @@ const FACING_ROWS: ReadonlyArray<[Direction, number]> = [
   ["up", 3],
 ];
 
+/** Seconds that an action waits for a picture. After that the picture still appears when it arrives. */
+export const ART_WAIT = 1;
+
 /** Animations are shared by all scenes, so this makes each one only once. */
 export function createWalkAnims(scene: Scene, keyPrefix: string, textureKey: string): void {
   for (const [dir, row] of FACING_ROWS) {
@@ -32,9 +35,6 @@ function queueCharacterArt(scene: Scene, slugs: string[]): void {
     const path = `assets/sprites/${sheet}.png`;
     if (npcHasFacings(slug)) {
       scene.load.spritesheet(sheet, path, { frameWidth: 16, frameHeight: 32 });
-      scene.load.once(`filecomplete-spritesheet-${sheet}`, () =>
-        createWalkAnims(scene, `npc-walk-${sheet}`, sheet),
-      );
     } else {
       scene.load.image(sheet, path);
     }
@@ -54,12 +54,22 @@ export function preloadMapCharacters(scene: Scene, mapKey: string): void {
   }
 }
 
-/** Loads the art of one character while the scene runs. */
-export function loadCharacterArt(scene: Scene, slug: string): Promise<void> {
+export function hasCharacterArt(scene: Scene, slug: string): boolean {
+  const sheet = getNpc(slug)?.spritesheet;
+  return sheet !== undefined && scene.textures.exists(sheet);
+}
+
+/** Loads one character's map picture while the scene runs. False if there is none to be had. */
+export function loadCharacterArt(scene: Scene, slug: string): Promise<boolean> {
+  const sheet = getNpc(slug)?.spritesheet;
+  if (!sheet || hasCharacterArt(scene, slug)) return Promise.resolve(sheet !== undefined);
   queueCharacterArt(scene, [slug]);
-  if (scene.load.list.size === 0) return Promise.resolve();
   return new Promise((resolve) => {
-    scene.load.once("complete", () => resolve());
+    const finish = () => resolve(hasCharacterArt(scene, slug));
+    const type = npcHasFacings(slug) ? "spritesheet" : "image";
+    scene.load.once(`filecomplete-${type}-${sheet}`, finish);
+    // A file that fails has no event of its own that covers each cause.
+    scene.load.once("complete", finish);
     scene.load.start();
   });
 }

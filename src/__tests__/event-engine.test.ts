@@ -21,6 +21,7 @@ function stubSceneWithUI(): Phaser.Scene {
       setDepth: vi.fn().mockReturnThis(),
       setScrollFactor: vi.fn().mockReturnThis(),
       setVisible: vi.fn().mockReturnThis(),
+      setScale: vi.fn().mockReturnThis(),
       setY: vi.fn().mockReturnThis(),
       setText: vi.fn().mockReturnThis(),
       destroy: vi.fn(),
@@ -37,6 +38,7 @@ function stubSceneWithUI(): Phaser.Scene {
   return {
     add: {
       rectangle: vi.fn(() => makeObj()),
+      sprite: vi.fn(() => makeObj()),
       text: vi.fn(() => makeObj()),
       nineslice: vi.fn(() => makeObj()),
     },
@@ -1583,7 +1585,7 @@ describe("change_bg_char action", () => {
       main: { setBackgroundColor: mockSetBg },
     };
     (scene as unknown as Record<string, unknown>).textures = {
-      exists: vi.fn(() => false),
+      exists: vi.fn((key: string) => key === "ceo"),
     };
 
     const event: EventDef = {
@@ -1694,7 +1696,7 @@ events:
       main: { setBackgroundColor: vi.fn() },
     };
     (scene as unknown as Record<string, unknown>).textures = {
-      exists: vi.fn(() => false),
+      exists: vi.fn((key: string) => key === "ceo"),
     };
 
     const tick = (interact = false) => {

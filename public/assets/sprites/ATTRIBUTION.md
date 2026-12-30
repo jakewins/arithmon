@@ -18,10 +18,18 @@ The following UI and map assets are also from Tuxemon (CC BY-SA 4.0):
 
 ## Characters
 
-`scripts/generate-npcs.ts` copies these from Tuxemon, without changes. Upstream's
-[ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/development/ATTRIBUTIONS.md) names the artists, and the
-license where it is not CC BY-SA 4.0.
+`scripts/generate-npcs.ts` copies these from Tuxemon, without changes:
 
 - `trainers/*.png`: the pictures of characters in battle (upstream: `mods/tuxemon/gfx/sprites/player/`)
 - The `spritesheet` pictures that `src/game/data/npcs.json` names (upstream: `mods/tuxemon/sprites/`, or
   `mods/tuxemon/sprites_obj/` for those with `staticProp`)
+
+Upstream's [ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/development/ATTRIBUTIONS.md) credits each picture in
+`trainers/` under its own name or the name of its character. It states the license of some pictures only.
+
+It has no entry that we could find for these map pictures: `37707_female`, `boulder`, `box`, `fashionista`, `log`,
+`screen`, `screen_small`, `volcoli`.
+
+We do not publish these battle pictures: `adventurer`, `childactor`, `cochini`, `enforcer_rookie`, `fashionista`,
+`lapinou`, `noclass`, `nurse`, `professor`, `riddler`. Upstream does not clearly say who made them, and has no general
+license for art: its README licenses the code only.

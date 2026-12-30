@@ -16,7 +16,10 @@ export interface NpcSpeech {
 export interface NpcDef {
   /** Picture on the map: `sprites/<name>.png`, 3 columns by 4 rows of 16x32. */
   spritesheet: string;
-  /** Picture in battle: `sprites/trainers/<name>.png`, back and front, 64x64 each. */
+  /**
+   * Picture in battle: `sprites/trainers/<name>.png`, back and front, 64x64 each. Absent if upstream
+   * does not say who made it (`WITHHELD` in scripts/generate-npcs.ts).
+   */
   combatSheet?: string;
   /** The map picture is one image of any size, without facings. */
   staticProp?: boolean;

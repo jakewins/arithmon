@@ -5,7 +5,7 @@
  *
  * Takes each character that board/campaign/inventory.json lists.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NpcDef, NpcSpeech } from "../src/game/data/npcs";
 import { MOD, ROOT, readDb } from "./campaign/upstream";
@@ -15,6 +15,23 @@ interface NpcRecord {
   speech: { profile: Record<string, Record<string, string | string[] | null> | null> };
   template: { sprite_name: string; combat_sheet: string; is_static_prop?: boolean };
 }
+
+/**
+ * Battle pictures whose artist or license upstream does not state, so we do not publish them.
+ * public/assets/sprites/ATTRIBUTION.md lists them too.
+ */
+const WITHHELD = new Set([
+  "adventurer",
+  "childactor",
+  "cochini",
+  "enforcer_rookie",
+  "fashionista",
+  "lapinou",
+  "noclass",
+  "nurse",
+  "professor",
+  "riddler",
+]);
 
 const SPRITES = join(ROOT, "public/assets/sprites");
 const TRAINERS = join(SPRITES, "trainers");
@@ -36,16 +53,17 @@ function toNpcDef(record: NpcRecord): NpcDef {
   const speech = toSpeech(record);
   return {
     spritesheet: sprite_name,
-    combatSheet: combat_sheet,
+    ...(WITHHELD.has(combat_sheet) ? {} : { combatSheet: combat_sheet }),
     ...(is_static_prop ? { staticProp: true } : {}),
     ...(Object.keys(speech).length ? { speech } : {}),
   };
 }
 
-const inventory = JSON.parse(
-  readFileSync(join(ROOT, "board/campaign/inventory.json"), "utf8"),
-) as { catalog: { npcs: { slug: string }[] } };
+const inventory = JSON.parse(readFileSync(join(ROOT, "board/campaign/inventory.json"), "utf8")) as {
+  catalog: { npcs: { slug: string }[] };
+};
 const records = readDb<NpcRecord>("npc");
+rmSync(TRAINERS, { recursive: true, force: true });
 mkdirSync(TRAINERS, { recursive: true });
 
 const lines = inventory.catalog.npcs
@@ -60,8 +78,10 @@ const lines = inventory.catalog.npcs
       join(MOD, folder, `${def.spritesheet}.png`),
       join(SPRITES, `${def.spritesheet}.png`),
     );
-    const battle = `${def.combatSheet}.png`;
-    copyFileSync(join(MOD, "gfx/sprites/player", battle), join(TRAINERS, battle));
+    if (def.combatSheet) {
+      const battle = `${def.combatSheet}.png`;
+      copyFileSync(join(MOD, "gfx/sprites/player", battle), join(TRAINERS, battle));
+    }
     return `  ${JSON.stringify(slug)}: ${JSON.stringify(def)}`;
   });
 writeFileSync(TARGET, `{\n${lines.join(",\n")}\n}\n`);

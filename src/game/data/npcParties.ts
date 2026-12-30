@@ -117,15 +117,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
     ],
     goldReward: 350,
   },
-  spyder_citypark_ranger: {
-    name: "Ranger",
-    monsters: [
-      { slug: "aardorn", level: 8 },
-      { slug: "cataspike", level: 7 },
-      { slug: "axolightl", level: 9 },
-    ],
-    goldReward: 400,
-  },
   spyder_omnichannel_enforcer: {
     name: "Enforcer",
     monsters: [{ slug: "rabbitosaur", level: 35 }],

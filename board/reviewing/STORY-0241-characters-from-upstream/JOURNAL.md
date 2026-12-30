@@ -60,3 +60,31 @@ inventory or the upstream commit changes.
   (todo 01). Its criterion is no longer ticked.
 - Smaller: animations after an interrupted load (02), attribution (03), a leftover party (04).
 - For the coordinator: defer Drokoro B1 to STORY-0310, and decide on the picture of `spyder_shopassistant`.
+
+## 2026-12-30: todos 01 to 04 fixed
+
+- **01** `create_npc` loads a picture that the game lacks. The character is on its tile at once: it blocks the player
+  and `char_exists` is true. It is invisible until the picture arrives, then faces the way it faces by then. The event
+  waits for the picture, but at most 1 second. A picture that does not load gives one error and Phaser's "missing"
+  picture. `change_bg_char` works the same way.
+  - `src/__tests__/create-npc.test.ts` adds the event with `mergeEvents`. All four tests fail on the code before this.
+  - In the browser on `qa_npc_stage`, `create_npc spyder_route6_richard` from an outside event, 3 s delay: event free
+    after 1 s, the player walking up stops at (5,5) below the invisible character, picture and
+    `npc-walk-magician_grey-up` there after 3.2 s. Without a delay, three such creations took 0.3 s in all.
+  - `change_bg_char` from an outside event on the same slow network shows `ceo`.
+- **02** `create_npc` makes the walk animations, not the load. With the todo's three teleports at 300 ms and 40 KB/s, all
+  three trainers of Route 2 have them.
+- **03** Upstream has no general license for art: its README licenses "all code" only, and `CONTRIBUTING.md` asks for "a
+  free license" without naming one. So the ten battle pictures are out, and the generator (`WITHHELD`) and
+  `ATTRIBUTION.md` list them. 153 characters have no `combatSheet` now, 50 of them objects. The story that shows battle
+  pictures must handle that.
+- **03, more** Eight map pictures have no entry upstream either: `37707_female`, `boulder`, `box`, `fashionista`, `log`,
+  `screen`, `screen_small`, `volcoli`. They were in the game before this story and maps use them. They stay, and
+  `ATTRIBUTION.md` says so. The coordinator should decide.
+- **04** The party of `spyder_citypark_ranger` is removed.
+- `spyder_shopassistant` is now `shopkeeper`, by the coordinator's decision: five of upstream's six definitions and the
+  running game show it. `CHOSEN_FILES` in `scripts/campaign/upstream.ts` fixes the choice for the generator and the
+  inventory. This replaces the choice above. Seen in the Cotton Town shop.
+- Run again: 431 `matches`, the generator gives the same file twice, first load 13 character sheets (26 KB), 78 maps
+  opened without a missing picture, Roddick B1 to B7.
+- Two older tests of `change_bg_char` said that no picture is loaded. They now have the one they show, as in the game.

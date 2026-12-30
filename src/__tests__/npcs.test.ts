@@ -14,7 +14,7 @@ describe("campaign characters", () => {
   it("have their pictures", () => {
     const paths = campaign.flatMap(([, npc]) => [
       `${ASSETS}/sprites/${npc.spritesheet}.png`,
-      `${ASSETS}/sprites/trainers/${npc.combatSheet}.png`,
+      ...(npc.combatSheet ? [`${ASSETS}/sprites/trainers/${npc.combatSheet}.png`] : []),
     ]);
     expect(paths.filter((p) => !existsSync(p))).toEqual([]);
   });

@@ -1,6 +1,7 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { getNpc } from "../../data/npcs";
+import { ART_WAIT, loadCharacterArt } from "../characterArt";
 import { destroyOverlay, setOverlay, NAMED_COLORS, SPRITE_Y } from "./changeBgShared";
 import { SCREEN_W, SCREEN_H } from "../../screen";
 
@@ -25,6 +26,7 @@ class ChangeBgCharAction implements EventAction {
 
   private color: number;
   private rawKey: string;
+  private waited = 0;
 
   constructor(args: string[]) {
     const name = args[0];
@@ -46,34 +48,39 @@ class ChangeBgCharAction implements EventAction {
     );
     backdrop.setDepth(49).setScrollFactor(0);
 
-    // Prefer the NPC-registry spritesheet; fall back to raw key.
-    const resolvedKey = resolveTextureKey(ctx, this.rawKey);
+    setOverlay(ctx.scene, backdrop, null);
 
-    let sprite: Phaser.GameObjects.Sprite | null = null;
-    if (resolvedKey && ctx.scene.textures?.exists(resolvedKey)) {
+    // Prefer the NPC-registry spritesheet; fall back to raw key.
+    const key = getNpc(this.rawKey)?.spritesheet ?? this.rawKey;
+    const show = () => {
       // setScale(2) — NPC walking spritesheets are 16-px frames; scale 4 was
       // sized for the old 320×240 canvas and would overflow the new 256×144.
-      sprite = ctx.scene.add.sprite(SCREEN_W / 2, SPRITE_Y, resolvedKey, 0);
+      const sprite = ctx.scene.add.sprite(SCREEN_W / 2, SPRITE_Y, key, 0);
       sprite.setDepth(50).setScrollFactor(0).setScale(2);
-    }
+      setOverlay(ctx.scene, null, sprite);
+    };
 
-    setOverlay(ctx.scene, backdrop, sprite);
-    this.done = true;
+    if (!key || ctx.scene.textures.exists(key)) {
+      if (key) show();
+      this.done = true;
+      return;
+    }
+    void loadCharacterArt(ctx.scene, this.rawKey).then((loaded) => {
+      if (!loaded) console.error(`change_bg_char: no picture for "${this.rawKey}"`);
+      // A later change_bg may have replaced this background meanwhile.
+      else if (backdrop.active) show();
+      this.done = true;
+    });
   }
 
-  update(): void {
-    // single-frame
+  update(_ctx: EventContext, dt: number): void {
+    this.waited += dt;
+    if (this.waited >= ART_WAIT) this.done = true;
   }
 
   cleanup(): void {
     // overlay persists until next change_bg* or scene end
   }
-}
-
-function resolveTextureKey(ctx: EventContext, rawKey: string): string {
-  if (!rawKey) return "";
-  const sheet = getNpc(rawKey)?.spritesheet;
-  return sheet && ctx.scene.textures?.exists(sheet) ? sheet : rawKey;
 }
 
 registerAction("change_bg_char", (args) => new ChangeBgCharAction(args));

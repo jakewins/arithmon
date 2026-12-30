@@ -153,8 +153,16 @@ export function scenarioEvents(): GameEvent[] {
 }
 
 /**
+ * Characters with definitions that differ. Upstream uses the file it reads last, in the order of
+ * the disk. Our choice: five of the six files and the running game show the shop assistant so.
+ */
+const CHOSEN_FILES: Record<string, string> = {
+  spyder_shopassistant: "spyder_paper_town_npcs.yaml",
+};
+
+/**
  * All records of a db folder by slug. A file holds one record or a list.
- * If a slug is there twice, the last file by name wins. Upstream uses the order on disk.
+ * If a slug is there twice, the last file by name wins, except for CHOSEN_FILES.
  */
 export function readDb<T extends { slug: string }>(folder: string): Map<string, T> {
   const out = new Map<string, T>();
@@ -163,7 +171,10 @@ export function readDb<T extends { slug: string }>(folder: string): Map<string, 
     .filter((f) => f.endsWith(".yaml"))
     .sort()) {
     const data = parse(readFileSync(join(dir, file), "utf8")) as T | T[] | null;
-    for (const record of [data ?? []].flat() as T[]) if (record.slug) out.set(record.slug, record);
+    for (const record of [data ?? []].flat() as T[]) {
+      const chosen = CHOSEN_FILES[record.slug];
+      if (record.slug && (!chosen || chosen === file)) out.set(record.slug, record);
+    }
   }
   return out;
 }
