@@ -25,7 +25,7 @@ class TeleportFaintAction implements EventAction {
     if (isThere && this.isHealing) {
       for (const monster of session.player.monsters) {
         monster.currentHp = monster.maxHp;
-        monster.status = [];
+        monster.status = null;
       }
     }
     // Upstream's second journey to the same tile cannot be seen.

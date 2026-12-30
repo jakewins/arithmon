@@ -8,7 +8,7 @@ import { ITEMS } from "../../src/game/data/items";
 import { MONSTERS } from "../../src/game/data/monsters";
 import { getNpc } from "../../src/game/data/npcs";
 import { getShop, type ShopItem, type ShopMonster } from "../../src/game/data/shops";
-import { STATUS_SLUGS } from "../../src/game/data/statuses";
+import { STATUSES } from "../../src/game/data/statuses";
 import { TECHNIQUES } from "../../src/game/data/techniques";
 import type { ItemCondition, ItemEffect } from "../../src/game/item/item";
 import type { Status } from "./compare";
@@ -466,15 +466,14 @@ export function buildCatalog(events: Placed) {
       if (!records.has(slug)) return ["unverified", ["upstream has no such record"]];
       return files[slug] ? ["matches", []] : ["missing", ["no file with a clear licence"]];
     };
-  const haveStatus = (s: string) =>
-    STATUS_SLUGS.some((o) => o === s || (o === "poisoned" && s === "poison"));
   return {
     monsters: uses.monster.entries(file("monster"), (s) => judgeMonster(db.monster.get(s), s)),
     techniques: uses.technique.entries(file("technique"), (s) =>
       judgeTechnique(db.technique.get(s), s),
     ),
     statuses: uses.status.entries(file("status"), (s) =>
-      haveStatus(s) ? ["unverified", ["ours is written by hand"]] : ["missing", []],
+      // generate-monsters.ts writes ours from the same records.
+      STATUSES[s] ? ["matches", []] : ["missing", []],
     ),
     items: uses.item.entries(file("item"), (s) => judgeItem(db.item.get(s), s, texts)),
     npcs: uses.npc.entries(file("npc"), (s) => judgeNpc(db.npc.get(s), s)),

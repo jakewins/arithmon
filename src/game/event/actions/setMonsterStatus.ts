@@ -10,7 +10,7 @@ class SetMonsterStatusAction implements EventAction {
   constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    for (const monster of monstersOf(ctx, this.args[0])) monster.status = [];
+    for (const monster of monstersOf(ctx, this.args[0])) monster.status = null;
     this.done = true;
   }
 

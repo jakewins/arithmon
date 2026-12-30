@@ -1,10 +1,10 @@
 import { Monster } from "../model/Monster";
+import { STATUSES, type BattleStat } from "../data/statuses";
 import type { TechniqueDef, TechniqueRange } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { experienceFactor } from "../model/bond";
 import { roundHalfToEven } from "../units";
 import { effectivenessMultiplier } from "./elements";
-import { meleeMultiplier } from "./statusHandler";
 
 /** Cumulative XP required to reach a given level. Uses medium-fast cubic curve. */
 export function xpForLevel(level: number): number {
@@ -25,8 +25,26 @@ export function prizeFor(loser: Monster): number {
   return Math.floor(loser.level * loser.moneyModifier);
 }
 
+/**
+ * A stat with the change by the monster's status. Upstream works these out and then never uses them, by mistake.
+ * We follow its records, as a technique such as Boulder would do nothing: baseline/battle/status-damage B6.
+ */
+export function battleStat(monster: Monster, stat: BattleStat): number {
+  const { status } = monster;
+  const factor = status?.isSettled ? (STATUSES[status.slug].stats[stat] ?? 1) : 1;
+  return Math.max(1, Math.round(monster[stat] * factor));
+}
+
+/** A held monster has half the power and potency with some ranges. */
+export function heldFactor({ status }: Monster, { range }: TechniqueDef): number {
+  if (status?.slug !== "grabbed" || !status.isSettled) return 1;
+  const { ranges, amount } = STATUSES[status.slug];
+  return ranges!.includes(range) ? 1 / amount! : 1;
+}
+
 /** Of two attackers, the one with the LOWER value acts first. Upstream has it so: speed_monster. */
-export function actionSpeed({ speed, dodge }: Monster, technique: TechniqueDef): number {
+export function actionSpeed(monster: Monster, technique: TechniqueDef): number {
+  const [speed, dodge] = [battleStat(monster, "speed"), battleStat(monster, "dodge")];
   return Math.floor(Math.max(speed * (1 + 0.25 * technique.speed), 1) + dodge * 0.01);
 }
 
@@ -46,20 +64,22 @@ export interface DamageResult {
   effectiveness: number;
 }
 
-/** What a technique takes if it hits: baseline/mechanic/damage-ranges. Our burn halves what `melee` gives. */
+/** What a technique takes if it hits: baseline/mechanic/damage-ranges. */
 export function calculateDamage(
   attacker: Monster,
-  { range, types, power }: TechniqueDef,
+  technique: TechniqueDef,
   defender: Monster,
 ): DamageResult {
-  const effectiveness = effectivenessMultiplier(types, MONSTERS[defender.slug].types);
+  const { range, types } = technique;
+  const power = technique.power * heldFactor(attacker, technique);
+  const effectiveness = effectivenessMultiplier(types, defender.elements);
   if (range === "special") return { damage: 0, effectiveness };
   let strength = 7 + attacker.level;
   let resistance = 1;
   if (range !== "reliable") {
     const [own, other] = RANGE_STATS[range];
-    strength *= attacker[own] * (own === "melee" ? meleeMultiplier(attacker) : 1);
-    resistance = Math.max(1, defender[other]);
+    strength *= battleStat(attacker, own);
+    resistance = battleStat(defender, other);
   }
   return {
     damage: Math.floor((strength * power * effectiveness) / resistance),
@@ -70,6 +90,13 @@ export function calculateDamage(
 /** Upstream's simple_heal. */
 export function healingOf(monster: Monster, { healingPower }: TechniqueDef): number {
   return Math.floor(7 + monster.level * healingPower);
+}
+
+/** Upstream's photogenesis: most at noon, nothing before 6 and after 18. */
+export function sunHealingOf(monster: Monster, technique: TechniqueDef, hour: number): number {
+  const strongest = MONSTERS[monster.slug].baseStats.hp / 2;
+  const sun = Math.max(0, 1 - ((hour - 12) / 6) ** 2);
+  return Math.floor((7 + monster.level * technique.healingPower) * strongest * sun);
 }
 
 export function rollAccuracy(accuracy: number): boolean {

@@ -1,4 +1,5 @@
 import { createAction } from "../game/event/registry";
+import { applyStatus } from "../game/combat/statusHandler";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
@@ -1257,11 +1258,8 @@ describe("set_monster_status action", () => {
   it("clears all status effects from party monsters", () => {
     const m1 = Monster.spawn("rockitten", 5);
     const m2 = Monster.spawn("rockitten", 3);
-    m1.status = [
-      { slug: "poisoned", turnsRemaining: 4 },
-      { slug: "sleep", turnsRemaining: 2 },
-    ];
-    m2.status = [{ slug: "burn", turnsRemaining: 4 }];
+    applyStatus(m1, "poison");
+    applyStatus(m2, "burn");
     session.player.monsters = [m1, m2];
 
     const event: EventDef = {
@@ -1277,8 +1275,8 @@ describe("set_monster_status action", () => {
     const engine = new EventEngine([event]);
     engine.update(makeCtx({ player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
 
-    expect(m1.status).toEqual([]);
-    expect(m2.status).toEqual([]);
+    expect(m1.status).toBeNull();
+    expect(m2.status).toBeNull();
   });
 });
 

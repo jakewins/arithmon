@@ -1,17 +1,26 @@
+import { ELEMENT_SLUGS } from "../data/elements";
+import { STATUSES } from "../data/statuses";
+import type { Target, TechniqueDef } from "../data/techniques";
 import type { Monster } from "../model/Monster";
-import type { TechniqueDef, TechniqueEffect } from "../data/techniques";
-import { calculateDamage, healingOf, rollAccuracy } from "./formula";
-import { previewApplyStatus } from "./statusHandler";
+import { calculateDamage, healingOf, heldFactor, rollAccuracy, sunHealingOf } from "./formula";
+import { applyStatus } from "./statusHandler";
 
-/** One text about a technique. The first of a technique is always `attack`. */
-export interface ExecutorEvent {
-  type: "attack" | "status_apply";
-  message: string;
-  /** On `attack`: whether it did what it is for, and the health that it takes. */
-  hit?: boolean;
-  damage?: number;
-  /** Changes the monsters. See CombatEvent. */
-  apply?: () => void;
+export interface TechniqueUse {
+  user: Monster;
+  foe: Monster;
+  technique: TechniqueDef;
+  /** The hour of the day, or null inside. */
+  sunHour: number | null;
+}
+
+export interface TechniqueResult {
+  /** The accuracy was enough. */
+  hit: boolean;
+  /** At least one effect did what it is for. */
+  worked: boolean;
+  damage: number;
+  /** What to say after "... used ...!". */
+  texts: string[];
 }
 
 /** Makes each status take hold, for QA scripts. */
@@ -19,66 +28,94 @@ export const debugFlags = {
   forceStatusApply: false,
 };
 
+const FULL_HEALTH = "But it's already at full health.";
+
 /** Upstream's words for each multiplier, from tuxemon/combat/utils.py. */
-function describeEffectiveness(effectiveness: number): string {
-  if (effectiveness >= 4) return "\nThe attack did a lot of extra damage!";
-  if (effectiveness > 1) return "\nThe attack did extra damage!";
-  if (effectiveness <= 0.25) return "\nThe attack was strongly resisted!";
-  if (effectiveness < 1) return "\nThe attack was resisted!";
-  return "";
+function describeEffectiveness(effectiveness: number): string[] {
+  if (effectiveness >= 4) return ["The attack did a lot of extra damage!"];
+  if (effectiveness > 1) return ["The attack did extra damage!"];
+  if (effectiveness <= 0.25) return ["The attack was strongly resisted!"];
+  if (effectiveness < 1) return ["The attack was resisted!"];
+  return [];
 }
 
 /**
- * Roll and work out a technique, without a change to the monsters: each event has its own `apply`.
- * The rules are in baseline/mechanic/damage-ranges. What is in `unbuilt` does nothing, and no text speaks of it.
+ * Use a technique: this changes the monsters. The rules are in baseline/mechanic/damage-ranges and
+ * baseline/battle/technique-special-effects. What is in `unbuilt` does nothing, and no text speaks of it.
  */
-export function executeTechnique(
-  attacker: Monster,
-  defender: Monster,
-  technique: TechniqueDef,
-): ExecutorEvent[] {
+export function executeTechnique({ user, foe, technique, sunHour }: TechniqueUse): TechniqueResult {
   const hit = rollAccuracy(technique.accuracy);
-  const { damage: full, effectiveness } = calculateDamage(attacker, technique, defender);
+  const { damage: full, effectiveness } = calculateDamage(user, technique, foe);
+  const potency = technique.potency * heldFactor(user, technique);
+  const takesHold = () => hit && (debugFlags.forceStatusApply || Math.random() <= potency);
+  const monstersOf = (targets: Target[]) => targets.map((t) => (t === "user" ? user : foe));
+  const texts: string[] = [];
+  let worked = hit && technique.unbuilt.length > 0;
   let damage = 0;
-  let healing = 0;
-  const statuses: Extract<TechniqueEffect, { kind: "status" }>[] = [];
+  const heal = (health: number) => {
+    if (user.currentHp >= user.maxHp) texts.push(FULL_HEALTH);
+    user.currentHp = Math.min(user.maxHp, user.currentHp + health);
+    worked = true;
+  };
+
   for (const effect of technique.effects) {
-    if (effect.kind === "splash") damage += hit ? full : Math.floor(full / effect.divisor);
-    if (!hit) continue;
-    if (effect.kind === "damage") damage += full;
-    if (effect.kind === "heal") healing += healingOf(attacker, technique);
-    if (effect.kind === "healShare") healing += Math.floor(attacker.maxHp * effect.share);
-    if (effect.kind === "status" && takesHold(technique)) statuses.push(effect);
+    switch (effect.kind) {
+      case "damage":
+        if (hit) damage += full;
+        break;
+      case "splash":
+        damage += hit ? full : Math.floor(full / effect.divisor);
+        break;
+      case "heal":
+        if (hit) heal(healingOf(user, technique));
+        break;
+      case "healShare":
+        if (hit) heal(Math.floor(user.maxHp * effect.share));
+        break;
+      case "sunHeal": {
+        const health = sunHour === null ? 0 : sunHealingOf(user, technique, sunHour);
+        if (hit && health > 0) heal(health);
+        break;
+      }
+      case "status":
+        if (!takesHold()) break;
+        for (const monster of monstersOf(effect.targets)) applyStatus(monster, effect.status, user);
+        worked = true;
+        break;
+      case "cure":
+        if (!takesHold()) break;
+        for (const monster of monstersOf(effect.targets)) {
+          const category = monster.status && STATUSES[monster.status.slug].category;
+          if (effect.which === "all" || effect.which === category) monster.status = null;
+        }
+        worked = true;
+        break;
+      case "element": {
+        if (!hit) break;
+        const { element } = effect;
+        const next =
+          element === "random"
+            ? ELEMENT_SLUGS[Math.floor(Math.random() * ELEMENT_SLUGS.length)]
+            : element;
+        for (const monster of monstersOf(effect.targets)) {
+          const isAlready = monster.elements.includes(next);
+          if (!isAlready) monster.elements = [next];
+          const name = monster.name.toUpperCase();
+          const type = next.toUpperCase();
+          texts.push(isAlready ? `${name} is already ${type}!` : `${name} is ${type} type!`);
+        }
+        worked = true;
+        break;
+      }
+    }
   }
 
-  const isHealthy = attacker.currentHp >= attacker.maxHp;
-  const worked =
-    damage > 0 || healing > 0 || statuses.length > 0 || (hit && technique.unbuilt.length > 0);
-  let result = worked ? "" : "\nIt missed...";
-  if (damage > 0) result = describeEffectiveness(effectiveness);
-  else if (healing > 0 && isHealthy) result = "\nBut it's already at full health.";
-
-  const attack: ExecutorEvent = {
-    type: "attack",
-    message: `${attacker.name} used ${technique.name}!${result}`,
-    hit: worked,
-    damage,
-    apply: () => {
-      defender.currentHp = Math.max(0, defender.currentHp - damage);
-      attacker.currentHp = Math.min(attacker.maxHp, attacker.currentHp + healing);
-    },
-  };
-  const isFatal = damage >= defender.currentHp;
-  const applied = statuses.flatMap(({ status, targets }) =>
-    targets.flatMap((target): ExecutorEvent[] => {
-      if (target === "foe" && isFatal) return [];
-      const preview = previewApplyStatus(target === "user" ? attacker : defender, status);
-      return preview ? [{ type: "status_apply", ...preview }] : [];
-    }),
-  );
-  return [attack, ...applied];
-}
-
-function takesHold({ potency }: TechniqueDef): boolean {
-  return debugFlags.forceStatusApply || Math.random() <= potency;
+  if (damage > 0) {
+    foe.currentHp = Math.max(0, foe.currentHp - damage);
+    worked = true;
+    texts.push(...describeEffectiveness(effectiveness));
+  }
+  const ownText = worked ? technique.successText : (technique.failText ?? "It missed...");
+  if (ownText?.trim()) texts.unshift(ownText.replace("{user}", user.name));
+  return { hit, worked, damage, texts };
 }

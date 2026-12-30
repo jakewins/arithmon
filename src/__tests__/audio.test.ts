@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { applyStatus } from "../game/combat/statusHandler";
 import { beforeEach, describe, expect, it } from "vitest";
 import { playMusic, resumePreviousMusic, stopMusic } from "../game/audio";
 import { CombatMachine } from "../game/combat/machine";
@@ -86,8 +87,8 @@ describe("sounds of a battle", () => {
       Monster.spawn("pairagrin", 40),
     );
     machine.intro();
-    machine.enemy.status = [{ slug: "sleep", turnsRemaining: 3 }];
+    applyStatus(machine.enemy, "noddingoff");
     const events = machine.submitAction({ type: "fight", technique: "ram" });
-    expect(events.find((e) => e.type === "status_gated")?.sounds).toEqual(["sfx_pulse"]);
+    expect(events.find((e) => e.type === "turn_lost")?.sounds).toEqual(["sfx_pulse"]);
   });
 });

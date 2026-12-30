@@ -302,7 +302,7 @@ mechanics:
       status: missing,
       note: "Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters.",
     }
-  statuses: { status: differs, note: "Three of upstream's 35 statuses exist." }
+  statuses: { status: differs, note: "Written from upstream's records: 19 of 35 (0268), the rest with 0269. Changes of stats, Elemental Shield and Die Hard work here as the records say; upstream never uses them, by mistake." }
   item-effects:
     {
       status: differs,
@@ -386,7 +386,7 @@ screens:
   combat:
     {
       status: differs,
-      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267), apart from the effects in the `unbuilt` lists (0268 to 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268).",
+      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267), apart from the effects in the `unbuilt` lists (0269 and 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the icons of statuses.",
     }
   level-up:
     {

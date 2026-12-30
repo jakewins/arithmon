@@ -202,12 +202,12 @@ describe("Teleport Faint", () => {
 
   it("heals health and statuses on the map of the stored place, without going there again", () => {
     faint();
-    applyStatus(session.player.monsters[0], "poisoned");
+    applyStatus(session.player.monsters[0], "poison");
     session.faintTeleport = { mapKey: "spyder_cotton_cafe", tileX: 1, tileY: 1 };
     session.mapKey = "spyder_cotton_cafe";
     expect(run([])).toBeUndefined();
     expect(health()).toEqual(full());
-    expect(session.player.monsters.map((m) => m.status)).toEqual([[], []]);
+    expect(session.player.monsters.map((m) => m.status)).toEqual([null, null]);
   });
 
   it("goes to the stored tile of the same map", () => {

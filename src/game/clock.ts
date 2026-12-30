@@ -5,7 +5,7 @@ export function setClock(time?: Date): void {
   fixedTime = time;
 }
 
-const now = (): Date => fixedTime ?? new Date();
+export const now = (): Date => fixedTime ?? new Date();
 
 /** Upstream's `daytime`: 6:00 to 17:59. The tint and `stage_of_day` have other hours. */
 export function isDaytime(): boolean {

@@ -1,5 +1,5 @@
 /**
- * Writes the campaign's monsters, encounter tables and techniques from upstream's records, and copies the monsters'
+ * Writes the campaign's monsters, encounter tables, techniques and statuses from upstream's records, and copies the monsters'
  * battle sheets:
  *
  *   npx tsx scripts/campaign/generate-monsters.ts          write them
@@ -13,7 +13,8 @@ import { format, resolveConfig } from "prettier";
 import { parse } from "yaml";
 import type { MonsterEvolution, MonsterDef } from "../../src/game/data/monsters";
 import type { EncounterEntry } from "../../src/game/data/encounters";
-import type { StatusSlug } from "../../src/game/data/statuses";
+import type { ElementSlug } from "../../src/game/data/elements";
+import type { StatusRecord } from "../../src/game/data/statuses";
 import {
   techniqueKey,
   type TechniqueEffect,
@@ -61,6 +62,20 @@ interface UpstreamTechnique {
   recharge: number;
   effects: Part[];
   conditions?: Part[];
+  use_success: string | null;
+  use_failure: string | null;
+}
+interface UpstreamStatus {
+  slug: string;
+  category: string;
+  effects: Part[];
+  on_positive_status?: string;
+  on_negative_status?: string;
+  duration?: number;
+  bond?: boolean;
+  behaviors: { persists_after_combat?: boolean };
+  stat_modifiers?: Record<string, { value: number; operation: string }>;
+  use_success: string | null;
 }
 interface ShapeRecord {
   slug: string;
@@ -159,12 +174,11 @@ const SPEEDS = "extremely_slow very_slow slow normal fast very_fast extremely_fa
 
 const RANGES = ["melee", "touch", "ranged", "reach", "reliable", "special"];
 
-/** Upstream's names of the statuses that we have. */
-const STATUSES: Record<string, StatusSlug> = {
-  poison: "poisoned",
-  burn: "burn",
-  noddingoff: "sleep",
-};
+/** The statuses that we have. */
+const STATUSES = (
+  "blinded burn chargedup charging diehard elementalshield enraged exhausted festering focused grabbed hardshell " +
+  "lifeleech noddingoff poison recover slow sniping softened"
+).split(" ");
 
 /** Upstream's targets. Each side has one monster in battle, so a team is that monster. */
 const TARGETS: Record<string, "user" | "foe"> = {
@@ -176,6 +190,10 @@ const TARGETS: Record<string, "user" | "foe"> = {
 
 function partText({ type, parameters = [], operator }: Part): string {
   return [operator, type, ...parameters].filter(Boolean).join(" ");
+}
+
+function toTargets(text: string): ("user" | "foe")[] {
+  return text.split(":").map((t) => find(new Map(Object.entries(TARGETS)), t));
 }
 
 /** null: we do not have it yet. */
@@ -191,19 +209,29 @@ function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
     case "prop_healing":
       return first === "own_monster" ? { kind: "healShare", share: Number(second) } : null;
     case "give":
-      return STATUSES[first]
-        ? {
-            kind: "status",
-            status: STATUSES[first],
-            targets: second.split(":").map((t) => find(new Map(Object.entries(TARGETS)), t)),
-          }
+      return STATUSES.includes(first)
+        ? { kind: "status", status: first, targets: toTargets(second) }
         : null;
+    case "switch":
+      return {
+        kind: "element",
+        element: second as ElementSlug | "random",
+        targets: toTargets(first),
+      };
+    case "photogenesis":
+      return { kind: "sunHeal" };
+    case "remove":
+      return { kind: "cure", which: first as "all", targets: toTargets(second) };
     default:
       return null;
   }
 }
 
+/** What each technique says. Only the others have their own text. */
+const COMMON_TEXTS = [null, "combat_miss"];
+
 function toTechnique(up: UpstreamTechnique, names: Map<string, string>): TechniqueRecord {
+  const textOf = (key: string | null) => (COMMON_TEXTS.includes(key) ? undefined : names.get(key!));
   const name = names.get(up.slug);
   if (!name) throw new Error(`${up.slug}: no name in base.po`);
   if (!SPEEDS.includes(up.speed)) throw new Error(`${up.slug}: unknown speed ${up.speed}`);
@@ -219,6 +247,8 @@ function toTechnique(up: UpstreamTechnique, names: Map<string, string>): Techniq
     healingPower: up.healing_power ?? 0,
     speed: SPEEDS.indexOf(up.speed) - 3,
     recharge: up.recharge,
+    successText: textOf(up.use_success),
+    failText: textOf(up.use_failure),
     effects: up.effects.flatMap((e) => toEffect(e) ?? []),
     unbuilt: [...up.effects.filter((e) => !toEffect(e)), ...(up.conditions ?? [])].map(partText),
   };
@@ -232,6 +262,42 @@ function techniquesSource(slugs: string[]): string {
     import type { TechniqueRecord } from "../techniques";
 
     export const TECHNIQUE_RECORDS: TechniqueRecord[] = ${JSON.stringify(records)};`;
+}
+
+function toStatus(up: UpstreamStatus, names: Map<string, string>): StatusRecord {
+  const { effects, stat_modifiers: stats = {} } = up;
+  if (Object.values(stats).some((s) => s.operation !== "*")) throw new Error(`${up.slug}: not *`);
+  const [amount, words] = effects.find((e) => e.parameters)?.parameters ?? [];
+  const ranges = words?.split(":").filter((w) => RANGES.includes(w));
+  return {
+    slug: up.slug,
+    name: find(names, up.slug),
+    category: up.category as StatusRecord["category"],
+    text: find(names, up.use_success!),
+    onPositive: up.on_positive_status as StatusRecord["onPositive"],
+    onNegative: up.on_negative_status as StatusRecord["onNegative"],
+    duration: up.duration,
+    persists: up.behaviors.persists_after_combat,
+    isBond: up.bond,
+    amount: amount === undefined ? undefined : Number(amount),
+    ranges: (ranges?.length ? ranges : undefined) as StatusRecord["ranges"],
+    stats: Object.fromEntries(
+      Object.entries(stats).map(([stat, { value }]) => [stat === "armour" ? "armor" : stat, value]),
+    ),
+  };
+}
+
+function statusesSource(): string {
+  const db = readDb<UpstreamStatus>("status");
+  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const records = STATUSES.map((slug): [string, unknown] => [
+    slug,
+    toStatus(find(db, slug), names),
+  ]);
+  return `${HEADER}
+    import type { StatusRecord } from "../statuses";
+
+    export const STATUSES: Record<string, StatusRecord> = ${record(records)};`;
 }
 
 function record(entries: [string, unknown][]): string {
@@ -300,6 +366,7 @@ async function main(): Promise<void> {
     [`${data}/monsters.ts`]: monstersSource(monsters),
     [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters"), slugsOf("items")),
     [`${data}/techniques.ts`]: techniquesSource(slugsOf("techniques")),
+    [`${data}/statuses.ts`]: statusesSource(),
   };
   const files = new Map<string, Buffer>();
   for (const [path, source] of Object.entries(sources)) {

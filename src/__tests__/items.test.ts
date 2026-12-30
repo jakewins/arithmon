@@ -53,20 +53,20 @@ describe("healing items", () => {
     "$slug takes 550 max HP from $from to $to",
     ({ slug, price, from, to, cures }) => {
       const monster = budaye(from);
-      applyStatus(monster, "poisoned");
+      applyStatus(monster, "poison");
       expect(ITEMS[slug].buyPrice).toBe(price);
       expect(canUseItem(ITEMS[slug], monster)).toBe(true);
 
       applyItemResult(monster, itemResult(ITEMS[slug], monster));
 
       expect(monster.currentHp).toBe(to);
-      expect(monster.status).toHaveLength(cures ? 0 : 1);
+      expect(monster.status === null).toBe(cures);
     },
   );
 
   it.each(HEALING)("$slug is refused at full HP, also with a status", ({ slug }) => {
     const monster = budaye();
-    applyStatus(monster, "poisoned");
+    applyStatus(monster, "poison");
     expect(canUseItem(ITEMS[slug], monster)).toBe(false);
   });
 
@@ -216,15 +216,15 @@ describe("items in a battle", () => {
 
   it("the cured poison does no damage at the end of the turn", () => {
     const party = [budaye(500)];
-    applyStatus(party[0], "poisoned");
+    applyStatus(party[0], "poison");
     const machine = start(party, new Map([["cureall", 1]]));
 
     const events = machine.submitAction({ type: "item", itemSlug: "cureall", targetIndex: 0 });
-    expect(party[0].status).toHaveLength(1);
+    expect(party[0].status?.slug).toBe("poison");
     drainEvents(events);
 
-    expect(events.map((e) => e.type)).not.toContain("status_tick");
-    expect(party[0].status).toHaveLength(0);
+    expect(events.map((e) => e.type)).not.toContain("status");
+    expect(party[0].status).toBeNull();
   });
 
   it.each(["potion", "revive", "boost_ranged"])("refuses %s on a healthy monster", (itemSlug) => {

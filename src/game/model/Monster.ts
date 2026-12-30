@@ -1,5 +1,6 @@
 import { MONSTERS, type Gender, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
+import type { ElementSlug } from "../data/elements";
 import type { StatusInstance } from "../data/statuses";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 import { MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
@@ -67,7 +68,10 @@ export class Monster {
   techniques: TechniqueDef[];
   totalXp: number;
   currentHp: number;
-  status: StatusInstance[] = [];
+  /** As upstream, no more than one. */
+  status: StatusInstance | null = null;
+  /** A technique can change them until the end of the battle. */
+  elements: ElementSlug[];
   /** From 0 to MAX_BOND. */
   bond = START_BOND;
   acquisition: Acquisition = "unknown";
@@ -90,6 +94,7 @@ export class Monster {
   ) {
     this.id = `${ID_PREFIX}-${nextMonsterId++}`;
     this.slug = slug;
+    this.elements = MONSTERS[slug].types;
     this.name = name;
     this.level = level;
     this.traits = traits;

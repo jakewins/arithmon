@@ -8,7 +8,9 @@ export interface ItemResult {
   /** False if the item did nothing at all. Upstream then says "It failed!". */
   success: boolean;
   currentHp: number;
-  status: StatusInstance[];
+  status: StatusInstance | null;
+  /** In place of "It failed!". */
+  problem?: string;
 }
 
 /** Its effect is still to be built, so it must not be used up. */
@@ -66,6 +68,10 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
   for (const effect of item.effects) {
     switch (effect.type) {
       case "heal": {
+        if (item.category === "potion" && target.status?.slug === "festering") {
+          result.problem = "The healing fails. The wound festers.";
+          break;
+        }
         const gain =
           effect.unit === "fixed" ? effect.amount : Math.floor(target.maxHp * effect.amount);
         result.currentHp = Math.min(target.maxHp, result.currentHp + gain);
@@ -73,7 +79,7 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
         break;
       }
       case "restore":
-        result.status = [];
+        result.status = null;
         result.success = true;
         break;
       case "capture":
@@ -88,10 +94,9 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
 
 export function applyItemResult(target: Monster, result: ItemResult): void {
   target.currentHp = result.currentHp;
-  // A copy, because the machine applies one result twice.
-  target.status = [...result.status];
+  target.status = result.status;
 }
 
 export function itemResultText(result: ItemResult): string {
-  return result.success ? "It worked!" : "It failed!";
+  return result.success ? "It worked!" : (result.problem ?? "It failed!");
 }

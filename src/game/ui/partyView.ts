@@ -1,5 +1,6 @@
 import type { Scene } from "phaser";
 import { PARTY_LIMIT, type Monster } from "../model/Monster";
+import { addStatusIcon } from "./statusIcons";
 import { addText, SMALL } from "./textStyle";
 
 /** Four pixels taller than upstream's, so that the tail of a "g" ends above the level. */
@@ -67,6 +68,9 @@ export class PartyView {
         .setScale(0.5)
         .play({ key: menuIcon(this.scene, monster), startFrame: this.iconFrame() }),
     ]);
+    if (monster.status) {
+      this.content.add(addStatusIcon(this.scene, x + 60, y + 9, monster.status.slug));
+    }
     this.drawHpBar(monster, x + width - 3 - BAR.width, y + (height - BAR.height) / 2);
     if (isSelected) this.content.add(addText(this.scene, x - 6, y + 3, "\u25b6", SMALL));
   }

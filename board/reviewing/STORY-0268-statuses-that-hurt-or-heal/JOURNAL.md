@@ -1,0 +1,35 @@
+# Journal
+
+## 2026-12-30: built
+
+- Baselines recorded first: `battle/status-damage`, `ui/status-icons`, and for the next two stories
+  `battle/status-control` and `battle/technique-special-effects`.
+- `scripts/campaign/generate-monsters.ts` writes `generated/statuses.ts` from upstream's records. Our three made-up
+  statuses are gone: `poisoned` is `poison`, `sleep` is `noddingoff`, and burn no longer halves melee. Poison and burn now
+  last until something ends them, as upstream. Ours ended after four turns.
+- A monster has one status or none. The turn is worked out with real changes, and each event remembers the state after it.
+  The scene puts that state in place when it shows the event, so chance is rolled only once.
+- Also here, because the monsters up to City Park need it: Grabbed, Die Hard, a new element, healing by the sun, and the
+  end of a good status (parts of STORY-0269 and STORY-0270).
+
+### Upstream's records against what upstream plays
+
+- Upstream never uses the changes of stats, never strikes back, and Die Hard never saves a monster (baselines
+  `status-damage` B6 and B7, `status-control` B11). Followed to the letter, Boulder, Fume, Take Cover, Evasion, Eyebite,
+  Static Field, Frighten, Arcane Eye and others would cost Dark Power and do nothing. So here the records count: Hard Shell
+  gives half as much armor again, and so on. To go back to upstream's play, let `battleStat` return the plain stat.
+- Speed keeps upstream's odd rule that the lower number acts first, so a slowed or softened monster acts earlier.
+- **Poison takes no health on the way.** Upstream takes 1 health at the tenth step of a monster's life and never again
+  (B11), although its record says 1 for each 10 steps. The criterion about walking stays open for a decision.
+- Fire monsters can burn and venom ones can be poisoned, as upstream plays.
+- A monster that loses its turn pays no Dark Power.
+- The text of Elemental Shield also shows once when it comes, so that the player learns what it is.
+
+### Checked
+
+- Tests: five turns of each kind of status with upstream's numbers, the damage with each change of stats, what replaces
+  what, both sides asleep, and what is left after the battle.
+- Running game: Boulder, Static Field, Geyser, Clamp On, Frighten, Fluff Up, Solar Synthesis and Eyebite in battles, the
+  refusal to swap while grabbed, icons in battle and in the party.
+- Simulation, 48,000 battles against Billie to Bobette and City Park's wild monsters: none got stuck.
+- Old saves: a list with `poisoned` and turns becomes poison, and sleep is dropped.

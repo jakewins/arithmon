@@ -47,7 +47,7 @@ function ballModifier(ballSlug: string, isDaytime: boolean): number {
 }
 
 function statusModifier(target: Monster): number {
-  return target.status.reduce((m, s) => m * STATUS_MODIFIERS[STATUSES[s.slug].category], 1);
+  return target.status ? STATUS_MODIFIERS[STATUSES[target.status.slug].category] : 1;
 }
 
 /** Throw a ball: shake_check and capture in upstream's tuxemon/formula.py. */

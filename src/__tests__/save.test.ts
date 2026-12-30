@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { applyStatus } from "../game/combat/statusHandler";
 import { getAudioState, playMusic } from "../game/audio";
 import "../game/event/engine";
 import { createAction } from "../game/event/registry";
@@ -76,7 +77,7 @@ describe("saves", () => {
     player.gameVariables.set("firstfightdue", "no");
     const monster = Monster.spawn("budaye", 5);
     monster.currentHp = 7;
-    monster.status = [{ slug: "poisoned", turnsRemaining: 3 }];
+    applyStatus(monster, "poison");
     player.monsters = [monster];
     session.skillEncounter = 42;
     session.skillStates["K.OA.A.2"] = { box: 3, lastSeen: 41 };
@@ -92,7 +93,7 @@ describe("saves", () => {
     expect(session.player).toMatchObject({ name: "Frodo", money: 9999, darkPower: 2 });
     expect(session.player.gameVariables.toRecord()).toEqual({ firstfightdue: "no" });
     expect(session.player.monsters).toMatchObject([
-      { slug: "budaye", currentHp: 7, status: [{ slug: "poisoned" }] },
+      { slug: "budaye", currentHp: 7, status: { slug: "poison" } },
     ]);
     expect(session.skillEncounter).toBe(42);
     expect(session.skillStates["K.OA.A.2"].box).toBe(3);
@@ -116,6 +117,19 @@ describe("saves", () => {
     expect(names).toEqual(["Player 1", false, "Player 3", "Player 4", "Player 5", "Player 6"]);
   });
 
+  it.each([
+    [[{ slug: "poisoned", turnsRemaining: 3 }], "poison"],
+    [[{ slug: "burn", turnsRemaining: 1 }], "burn"],
+    [[{ slug: "sleep", turnsRemaining: 2 }], undefined],
+    [[{ slug: "gone" }], undefined],
+  ])("loads the statuses of older versions: %j", (status, expected) => {
+    const save = JSON.parse(SAVE_BEFORE_SLOTS) as { player: { monsters: { status: unknown }[] } };
+    save.player.monsters[0].status = status;
+    storage.setItem("arithmon_save", JSON.stringify(save));
+    expect(loadGame(1)).toBe(true);
+    expect(session.player.monsters[0].status?.slug).toBe(expected);
+  });
+
   it("has the save from before the slots in slot 1, and does not change it", () => {
     storage.setItem("arithmon_save", SAVE_BEFORE_SLOTS);
 
@@ -125,7 +139,7 @@ describe("saves", () => {
     expect(session.player).toMatchObject({ money: 734, darkPower: 3, template: "adventurer" });
     expect(session.player.monsters).toMatchObject([
       { slug: "budaye", level: 7, totalXp: 400, currentHp: 12, techniques: [{ slug: "ram" }] },
-      { slug: "nut", level: 3, currentHp: 0, status: [] },
+      { slug: "nut", level: 3, currentHp: 0, status: null },
     ]);
     expect(Object.fromEntries(session.player.inventory)).toEqual({ potion: 2, tuxeball: 1 });
     expect(session.battleResults).toEqual([{ opponent: "spyder_billie", outcome: "won" }]);

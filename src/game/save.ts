@@ -12,8 +12,9 @@ import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kenne
 import { Monster } from "./model/Monster";
 import { START_BOND, type Acquisition } from "./model/bond";
 import type { StepTracker } from "./model/steps";
-import type { StatusInstance } from "./data/statuses";
 import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
+import { applyStatus, lastingStatus } from "./combat/statusHandler";
+import { currentStatusName, STATUSES } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
 import { MAP_REGISTRY } from "./data/maps";
 import { MONSTERS } from "./data/monsters";
@@ -41,7 +42,8 @@ interface SavedMonster {
   /** Technique slugs the player has equipped (may differ from default moveset). */
   techniques: string[];
   /** Not in saves from before the slots. */
-  status?: StatusInstance[];
+  /** Older saves can name statuses that we no longer have, and turns. */
+  status?: { slug: string }[];
   /** Not in saves from before monsters had tastes. */
   traits?: Traits;
   /** Only if it has its own. */
@@ -124,13 +126,14 @@ export type SlotContent =
   | { state: "used"; name: string; time?: string; screenshot?: string };
 
 function serializeMonster(m: Monster): SavedMonster {
+  const lasting = lastingStatus(m);
   return {
     slug: m.slug,
     level: m.level,
     totalXp: m.totalXp,
     currentHp: m.currentHp,
     techniques: m.techniques.map((t) => t.slug),
-    status: m.status,
+    status: lasting ? [{ slug: lasting.slug }] : [],
     traits: m.traits,
     name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
     bond: m.bond,
@@ -190,7 +193,11 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   // Restore specific technique loadout
   const techniques = savedTechniques(s.techniques);
   if (techniques.length > 0) m.techniques = techniques;
-  m.status = s.status ?? [];
+  for (const { slug } of s.status ?? []) {
+    const name = currentStatusName(slug);
+    if (STATUSES[name]) applyStatus(m, name);
+  }
+  m.status = lastingStatus(m);
   m.name = s.name ?? m.name;
   m.bond = s.bond ?? START_BOND;
   m.acquisition = s.acquisition ?? "unknown";

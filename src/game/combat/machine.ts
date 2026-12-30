@@ -7,7 +7,17 @@ import { BOND_FOR_FAINT, BOND_FOR_WIN, FRIENDSHIP_SCROLL } from "../model/bond";
 import { levelsGainedByBall, rollCapture } from "./capture";
 import { actionSpeed, experienceFor, MAX_LEVEL, prizeFor, rollFlee } from "./formula";
 import { executeTechnique } from "./techniqueExecutor";
-import { gatesAction, tickStatuses } from "./statusHandler";
+import {
+  afterAction,
+  afterHealthChange,
+  endBonds,
+  endTurnStatus,
+  hasStatus,
+  lastingStatus,
+  losesTurn,
+  type Hit,
+} from "./statusHandler";
+import { MONSTERS } from "../data/monsters";
 import { STATUSES } from "../data/statuses";
 import { MONSTER_SOUNDS, TECHNIQUE_SOUNDS } from "../data/audio";
 import { debugBridge } from "../debug";
@@ -44,10 +54,8 @@ export interface CombatEvent {
     | "capture_shake"
     | "capture_success"
     | "capture_fail"
-    | "status_apply"
-    | "status_tick"
-    | "status_wear_off"
-    | "status_gated";
+    | "status"
+    | "turn_lost";
   /** Empty: nothing to read, go on at once. */
   message: string;
   /** On `level_up`: what the summary screen shows. */
@@ -89,6 +97,8 @@ export class CombatMachine {
   playerName = "Player";
   /** Diurnal and Nocturnal Tuxeballs depend on it. */
   isDaytime = true;
+  /** The hour of the day for techniques that need the sun, or null inside. */
+  sunHour: number | null = null;
   state: CombatState = "INTRO";
   outcome: CombatOutcome | null = null;
   /** Turns fought. A refused action or a forced swap is not a turn. */
@@ -103,6 +113,8 @@ export class CombatMachine {
   private readonly attackers = new Map<Monster, Set<Monster>>();
   /** Monsters whose fainting has been told. */
   private readonly fallen = new Set<Monster>();
+  /** By monster: the last technique in this turn that hit it. */
+  private readonly hits = new Map<Monster, Hit>();
   /** By monster of the other side: the turn in which each technique is ready again. */
   private readonly readyTurns = new Map<Monster, Map<string, number>>();
 
@@ -153,13 +165,21 @@ export class CombatMachine {
     ];
   }
 
+  /** Why the player's monster cannot go back now, or null. Upstream's words. */
+  swapProblem(): string | null {
+    const { player } = this;
+    if (this.state === "FORCE_SWAP" || !hasStatus(player, "grabbed")) return null;
+    const status = STATUSES[player.status!.slug].name.toLowerCase();
+    return `Can't switch monsters.\n${player.name.toUpperCase()} is ${status}!`;
+  }
+
   /** Check if a party index is valid for swapping to. */
   canSwapTo(partyIndex: number): boolean {
     const target = this.party[partyIndex];
     if (!target) return false;
     if (target === this.player) return false;
     if (target.fainted) return false;
-    return true;
+    return this.swapProblem() === null;
   }
 
   /** Returns true if the party has non-fainted monsters other than the active one. */
@@ -224,32 +244,36 @@ export class CombatMachine {
     this.state = state;
   }
 
+  /** Remember all that a turn can change. The result puts it back. */
   private snapshot(): () => void {
     const { player, enemy, darkPower } = this;
-    const monsters = [...this.party, ...this.enemyParty].map((monster) => ({
-      monster,
-      currentHp: monster.currentHp,
-      status: [...monster.status],
-      turnsRemaining: monster.status.map((s) => s.turnsRemaining),
-    }));
+    const monsters = [...this.party, ...this.enemyParty].map((monster) => {
+      const { currentHp, status, elements } = monster;
+      return { monster, values: { currentHp, status, elements } };
+    });
     return () => {
       Object.assign(this, { player, enemy, darkPower });
-      for (const { monster, turnsRemaining, ...values } of monsters) {
-        Object.assign(monster, values);
-        monster.status.forEach((s, i) => (s.turnsRemaining = turnsRemaining[i]));
-      }
+      for (const { monster, values } of monsters) Object.assign(monster, values);
     };
   }
 
-  /** Add an event and make its change now, for the rest of the turn. */
+  /** Add an event for what has just changed. The scene makes the same change again when it shows the event. */
   private tell(events: CombatEvent[], event: CombatEvent): void {
-    event.apply?.();
-    events.push(event);
+    events.push({ ...event, apply: this.snapshot() });
+  }
+
+  /** For the scene, when all events have been shown. */
+  leaveBattle(): void {
+    for (const monster of [...this.party, ...this.enemyParty]) {
+      monster.status = lastingStatus(monster);
+      monster.elements = MONSTERS[monster.slug].types;
+    }
   }
 
   /** Items, runs and swaps come before any attack. */
   private resolveTurn(action: PlayerAction): CombatEvent[] {
     const events: CombatEvent[] = [];
+    this.hits.clear();
     const enemyTechnique = this.chooseEnemyTechnique();
     switch (action.type) {
       case "run":
@@ -319,28 +343,25 @@ export class CombatMachine {
       sounds: [PULSE_SOUND],
     };
     // Upstream leaves the second text out in the first turn.
-    if (this.turns === 0) {
-      const { apply, sounds } = this.sendOut(target);
-      this.tell(events, { ...go, type: "swap_in", apply, sounds: [PULSE_SOUND, ...sounds!] });
-    } else {
-      this.tell(events, go);
-      this.tell(events, this.sendOut(target));
-    }
+    const isFirst = this.turns === 0;
+    if (!isFirst) this.tell(events, go);
+    const sent = this.sendOut(target);
+    this.tell(
+      events,
+      isFirst ? { ...go, type: "swap_in", sounds: [PULSE_SOUND, ...sent.sounds!] } : sent,
+    );
   }
 
+  /** Put a monster into play. Returns what to tell. */
   private sendOut(target: Monster): CombatEvent {
     const isOurs = this.party.includes(target);
+    if (isOurs) this.player = target;
+    else this.enemy = target;
+    for (const monster of [this.player, this.enemy]) endBonds(monster);
     return {
       type: "swap_in",
       message: `${isOurs ? this.playerName : this.trainerName} sent out ${target.name}!`,
       sounds: [callOf(target)],
-      apply: () => {
-        if (isOurs) {
-          this.player = target;
-        } else {
-          this.enemy = target;
-        }
-      },
     };
   }
 
@@ -355,11 +376,10 @@ export class CombatMachine {
         if (item.consumable) removeItem(this.inventory, item.slug);
       },
     });
-    this.tell(events, {
-      type: "item_result",
-      message: itemResultText(result),
-      apply: () => applyItemResult(target, result),
-    });
+    applyItemResult(target, result);
+    if (hasStatus(target, "charging")) target.status = null;
+    this.tell(events, { type: "item_result", message: itemResultText(result) });
+    this.checkHealth(events);
   }
 
   /** Nothing happens if one of the two has fainted before it. */
@@ -368,26 +388,23 @@ export class CombatMachine {
     const defender = isPlayer ? this.enemy : this.player;
     if (attacker.fainted || defender.fainted) return;
 
-    if (isPlayer) {
-      const left = this.darkPower - technique.dpCost;
-      this.tell(events, {
-        type: "dp_drain",
-        message: `${technique.dpCost} Dark Power spent! (${left}/${this.maxDarkPower})`,
-        apply: () => (this.darkPower = left),
-      });
-    }
-
-    const gating = gatesAction(attacker);
-    if (gating) {
-      this.tell(events, {
-        type: "status_gated",
-        message: `${attacker.name} is ${STATUSES[gating.slug].displayName.toLowerCase()}!`,
+    // Who loses the turn does not pay.
+    if (losesTurn(attacker)) {
+      this.tellPages(events, [`${attacker.name} skips the turn!`, ...afterAction(attacker)], {
+        type: "turn_lost",
         sounds: [PULSE_SOUND],
       });
+      this.checkHealth(events);
       return;
     }
 
-    if (!isPlayer) {
+    if (isPlayer) {
+      this.darkPower -= technique.dpCost;
+      this.tell(events, {
+        type: "dp_drain",
+        message: `${technique.dpCost} Dark Power spent! (${this.darkPower}/${this.maxDarkPower})`,
+      });
+    } else {
       const readyTurns = this.readyTurns.get(attacker) ?? new Map<string, number>();
       this.readyTurns.set(
         attacker,
@@ -395,23 +412,37 @@ export class CombatMachine {
       );
     }
 
+    const { sunHour } = this;
+    const result = executeTechnique({ user: attacker, foe: defender, technique, sunHour });
+    if (result.hit && isAimedAtFoe(technique)) {
+      this.hits.set(defender, { user: attacker, technique });
+    }
+    if (result.damage) {
+      const attackers = this.attackers.get(defender) ?? new Set();
+      this.attackers.set(defender, attackers.add(attacker));
+    }
     // Upstream is silent on a miss.
-    const sound = TECHNIQUE_SOUNDS[technique.slug];
-    for (const { type, message, hit, damage, apply } of executeTechnique(
-      attacker,
-      defender,
-      technique,
-    )) {
-      if (damage) {
-        const attackers = this.attackers.get(defender) ?? new Set();
-        this.attackers.set(defender, attackers.add(attacker));
-      }
-      this.tell(events, {
-        type: type === "attack" ? (isPlayer ? "player_attack" : "enemy_attack") : type,
-        message,
-        apply,
-        sounds: hit && sound ? [sound] : undefined,
-      });
+    const sound = result.worked && TECHNIQUE_SOUNDS[technique.slug];
+    const used = `${attacker.name} used ${technique.name}!`;
+    this.tellPages(events, [used, ...afterAction(attacker), ...result.texts], {
+      type: isPlayer ? "player_attack" : "enemy_attack",
+      sounds: sound ? [sound] : undefined,
+    });
+    this.checkHealth(events);
+  }
+
+  /** Our box holds three lines, and upstream can say more in one text. */
+  private tellPages(events: CombatEvent[], lines: string[], event: Omit<CombatEvent, "message">) {
+    for (const [i, message] of toPages(lines).entries()) {
+      this.tell(events, { ...event, message, sounds: i === 0 ? event.sounds : undefined });
+    }
+  }
+
+  /** What a status does as the health changes, then who has fainted. */
+  private checkHealth(events: CombatEvent[]): void {
+    for (const monster of [this.player, this.enemy]) {
+      const lines = afterHealthChange(monster);
+      if (lines.length) this.tellPages(events, lines, { type: "status" });
     }
     this.checkFaints(events);
   }
@@ -448,13 +479,15 @@ export class CombatMachine {
     const isOver = () => [this.party, this.enemyParty].some((side) => side.every((m) => m.fainted));
     if (!isOver()) {
       for (const monster of [this.player, this.enemy]) {
-        if (monster.fainted) continue;
-        for (const { type, message, apply } of tickStatuses(monster)) {
-          const sounds = type === "status_tick" && message ? [PULSE_SOUND] : [];
-          this.tell(events, { type, message, apply, sounds });
-        }
+        if (monster.fainted || !monster.status) continue;
+        const message = endTurnStatus(monster, this.hits.get(monster));
+        this.tell(events, {
+          type: "status",
+          message: message ?? "",
+          sounds: message ? [PULSE_SOUND] : [],
+        });
+        this.checkHealth(events);
       }
-      this.checkFaints(events);
     }
 
     if (isOver()) {
@@ -473,7 +506,10 @@ export class CombatMachine {
   /** The player's choice after their monster fainted. It costs no turn. */
   submitForceSwap(partyIndex: number): CombatEvent[] {
     if (this.state !== "FORCE_SWAP" || !this.canSwapTo(partyIndex)) return [];
-    const events = [this.sendOut(this.party[partyIndex])];
+    const putBack = this.snapshot();
+    const events: CombatEvent[] = [];
+    this.tell(events, this.sendOut(this.party[partyIndex]));
+    putBack();
     this.enter("DECISION");
     debugBridge.emit("combat_action", { action: { type: "swap", partyIndex }, events });
     return events;
@@ -557,6 +593,32 @@ export class CombatMachine {
     // Not with `tell`: nothing else in this turn depends on it.
     events.push(...summaries);
   }
+}
+
+function isAimedAtFoe({ effects }: TechniqueDef): boolean {
+  return effects.some(
+    (e) =>
+      e.kind === "damage" || e.kind === "splash" || ("targets" in e && e.targets.includes("foe")),
+  );
+}
+
+const PAGE_LINES = 3;
+/** Letters in a line of the box. */
+const LINE_LENGTH = 40;
+
+function toPages(lines: string[]): string[] {
+  const pages: string[][] = [[]];
+  let height = 0;
+  for (const line of lines) {
+    const lineHeight = Math.ceil(line.length / LINE_LENGTH);
+    if (height > 0 && height + lineHeight > PAGE_LINES) {
+      pages.push([]);
+      height = 0;
+    }
+    pages[pages.length - 1].push(line);
+    height += lineHeight;
+  }
+  return pages.map((page) => page.join("\n"));
 }
 
 function callOf(monster: Monster): string {

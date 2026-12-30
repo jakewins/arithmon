@@ -3,7 +3,6 @@ import { rollCapture } from "../game/combat/capture";
 import { CombatMachine } from "../game/combat/machine";
 import { applyStatus } from "../game/combat/statusHandler";
 import { MONSTER_SOUNDS } from "../game/data/audio";
-import type { StatusSlug } from "../game/data/statuses";
 import { createInventory, addItem, getItemCount, type Inventory } from "../game/item/inventory";
 import { Monster, PARTY_LIMIT } from "../game/model/Monster";
 import { drainEvents } from "./_combatTestHelpers";
@@ -45,7 +44,7 @@ describe("rollCapture", () => {
     ["tuxeball_nocturnal", "budaye", 1, 0.094, { night: true }],
     ["tuxeball_nocturnal", "budaye", 0.25, 0.179],
     ["tuxeball_nocturnal", "budaye", 0.25, 0.257, { night: true }],
-    ["tuxeball", "budaye", 1, 0.414, { status: "poisoned" }],
+    ["tuxeball", "budaye", 1, 0.414, { status: "poison" }],
     ["tuxeball", "pairagrin", 1, 0.347],
     ["tuxeball", "nut", 1, 0.493],
     ["tuxeball", "cataspike", 1, 0.507],
@@ -54,7 +53,7 @@ describe("rollCapture", () => {
   ];
 
   it.each(RATES)("%s on %s at %d of its HP catches %d", (ball, slug, hp, share, more = {}) => {
-    const { night, status } = more as { night?: boolean; status?: StatusSlug };
+    const { night, status } = more as { night?: boolean; status?: string };
     const monster = Monster.spawn(slug, 20);
     monster.currentHp = Math.floor(monster.maxHp * hp);
     if (status) applyStatus(monster, status);

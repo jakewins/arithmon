@@ -10,7 +10,7 @@ it.each([
   { outcome: "draw", paid: 0 },
 ])("pays the prize only for a won battle: $outcome", ({ outcome, paid }) => {
   const scene = {
-    machine: { outcome, prize: 80, turns: 3, endText: () => null },
+    machine: { leaveBattle() {}, outcome, prize: 80, turns: 3, endText: () => null },
     data: { set() {} },
     time: { delayedCall() {} },
   };

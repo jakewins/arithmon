@@ -5,7 +5,7 @@ import { TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
 import { ITEMS } from "../data/items";
-import { isDaytime } from "../clock";
+import { isDaytime, now } from "../clock";
 import { getEnvironment } from "../data/environments";
 import { battleBag } from "../item/bag";
 import { type Inventory } from "../item/inventory";
@@ -17,6 +17,7 @@ import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { onMenuKey, type MenuKey } from "../ui/keys";
+import { addStatusIcon } from "../ui/statusIcons";
 import { addRangeLabel, shownPower } from "../ui/techniqueIcons";
 import type { OverworldScene } from "./OverworldScene";
 import { addText, SMALL, withColor, withWrap } from "../ui/textStyle";
@@ -122,6 +123,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private enemyIsland!: Phaser.GameObjects.Image;
   private enemySprite!: Phaser.GameObjects.Image;
   private playerSprite!: Phaser.GameObjects.Image;
+  private statusIcons: Phaser.GameObjects.Graphics[] = [];
   private enemyHudPanel!: Phaser.GameObjects.Image;
   private playerHudPanel!: Phaser.GameObjects.Image;
   private enemyHpBar!: Phaser.GameObjects.Rectangle;
@@ -280,6 +282,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     this.machine.playerName = session.player.name;
     this.machine.isDaytime = isDaytime();
+    this.machine.sunHour = session.inside ? null : now().getHours();
     this.machine.runAttempts = Number(session.player.gameVariables.get("run_attempts") ?? 0);
     this.machine.onCapture = (monster: Monster) => giveMonster(session, monster);
     this.eventQueue = [];
@@ -406,6 +409,9 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         .setDepth(4);
       this.dpPips.push(pip);
     }
+
+    this.statusIcons = [];
+    this.updateStatusIcons();
 
     // --- Party tray icons ---
     this.buildPartyTray();
@@ -624,7 +630,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       totalXp: mon.totalXp,
       xpProgress: mon.xpProgress,
       techniqueCount: mon.techniques.length,
-      status: mon.status.map((s) => ({ slug: s.slug, turnsRemaining: s.turnsRemaining })),
+      status: mon.status?.slug ?? null,
     });
     return {
       combat: {
@@ -1113,10 +1119,13 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const idx = this.partySelected;
     if (!this.machine.canSwapTo(idx)) {
       const mon = this.machine.party[idx];
+      const problem = this.machine.swapProblem();
       if (mon === this.machine.player) {
         this.messageText.setText(`${mon.name} is already in battle!`);
       } else if (mon?.fainted) {
         this.messageText.setText(`${mon.name} has fainted!`);
+      } else if (problem) {
+        this.messageText.setText(problem);
       }
       return;
     }
@@ -1162,6 +1171,19 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const e = this.machine.enemy;
     this.playerNameText.setText(`${p.nameWithSign} Lv${p.level}`);
     this.enemyNameText.setText(`${e.nameWithSign} Lv${e.level}`);
+  }
+
+  /** Beside the health bar, as upstream, but after it. */
+  private updateStatusIcons() {
+    for (const icon of this.statusIcons) icon.destroy();
+    const { player, enemy } = this.machine;
+    const places: [Monster, number, number][] = [
+      [enemy, ENEMY_HUD_X + 5 + HP_BAR_W + 4, ENEMY_HUD_Y + 13],
+      [player, PLAYER_HUD_X + 12 + PLAYER_HP_BAR_W + 4, PLAYER_HUD_Y + 18],
+    ];
+    this.statusIcons = places.flatMap(([{ status }, x, y]) =>
+      status ? [addStatusIcon(this, x, y, status.slug).setDepth(5)] : [],
+    );
   }
 
   private updateHpBars() {
@@ -1401,6 +1423,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     event.apply?.();
     this.playEventAudio(event);
     if (event.type === "level_up") this.updateNameLabels();
+    this.updateStatusIcons();
     if (event.message === "") return;
     this.messageText.setText(event.message);
     this.tweenHpBars();
@@ -1463,12 +1486,12 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       playerXpProgress: m.player.xpProgress,
       playerSlug: m.player.slug,
       playerFainted: m.player.fainted,
-      playerStatus: m.player.status.map((s) => s.slug),
+      playerStatus: m.player.status?.slug ?? null,
       enemyHp: m.enemy.currentHp,
       enemyMaxHp: m.enemy.maxHp,
       enemySlug: m.enemy.slug,
       enemyFainted: m.enemy.fainted,
-      enemyStatus: m.enemy.status.map((s) => s.slug),
+      enemyStatus: m.enemy.status?.slug ?? null,
       queueLength: this.eventQueue.length,
     };
   }
@@ -1631,6 +1654,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const text = this.machine.endText();
     if (text) this.messageText.setText(text);
     if (outcome === "win") session.player.money += prize;
+    this.machine.leaveBattle();
 
     // Store outcome in scene data so start_battle action can read it
     this.data.set("outcome", outcome);

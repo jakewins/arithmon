@@ -1,167 +1,133 @@
 import type { Monster } from "../model/Monster";
-import { STATUSES, type StatusSlug, type StatusInstance } from "../data/statuses";
+import { STATUSES, type StatusInstance } from "../data/statuses";
+import type { TechniqueDef } from "../data/techniques";
 
-/**
- * Apply a status to a monster immediately. Returns the apply message if
- * applied, or null if the monster already has it (statuses don't stack —
- * re-application is a no-op, matching upstream's `replaced` behavior for
- * negative-on-negative).
- *
- * Use {@link previewApplyStatus} from combat code that needs to defer the
- * mutation into a narration-step `apply` closure (STORY-0233).
- */
-export function applyStatus(monster: Monster, slug: StatusSlug): string | null {
-  if (hasStatus(monster, slug)) return null;
-  const def = STATUSES[slug];
-  monster.status.push({ slug, turnsRemaining: def.duration });
-  return def.applyMessage(monster);
-}
+// The rules are in baseline/battle/status-damage and baseline/battle/status-control.
 
-/**
- * Like {@link applyStatus} but does NOT mutate. Returns `{ message, apply }`
- * — the caller invokes `apply()` at the moment its narration message shows.
- * Returns null if the monster already has the status (no narration needed).
- */
-export function previewApplyStatus(
-  monster: Monster,
-  slug: StatusSlug,
-): { message: string; apply: () => void } | null {
-  if (hasStatus(monster, slug)) return null;
-  const def = STATUSES[slug];
-  // The machine runs `apply` twice, and the ticks of the same turn hold on to this object.
-  const instance: StatusInstance = { slug, turnsRemaining: def.duration };
-  return {
-    message: def.applyMessage(monster),
-    apply: () => {
-      if (hasStatus(monster, slug)) return;
-      instance.turnsRemaining = def.duration;
-      monster.status.push(instance);
-    },
-  };
-}
-
-export function hasStatus(monster: Monster, slug: StatusSlug): boolean {
-  return monster.status.some((s) => s.slug === slug);
-}
-
-export function clearStatus(monster: Monster, slug: StatusSlug): void {
-  monster.status = monster.status.filter((s) => s.slug !== slug);
-}
-
-export function clearAllStatuses(monster: Monster): void {
-  monster.status = [];
-}
-
-/**
- * Return true if any active status gates the monster's action this turn
- * (e.g. sleep). The status that gated is the first matching one.
- */
-export function gatesAction(monster: Monster): StatusInstance | null {
-  return monster.status.find((s) => STATUSES[s.slug].gatesAction()) ?? null;
-}
-
-/**
- * Melee output multiplier from all active statuses (multiplied together).
- * Used by `calculateDamage` to apply burn's melee debuff inline.
- */
-export function meleeMultiplier(monster: Monster): number {
-  let m = 1;
-  for (const s of monster.status) {
-    const mult = STATUSES[s.slug].meleeOutputMultiplier;
-    if (typeof mult === "number") m *= mult;
+/** Give a status, which replaces the one that the monster has, or ends it, by their kinds. */
+export function applyStatus(monster: Monster, slug: string, giver?: Monster): void {
+  const record = STATUSES[slug];
+  if (!record) throw new Error(`Unknown status: ${slug}`);
+  const old = monster.status;
+  if (old?.slug === slug) {
+    monster.status = { ...old, turns: 0 };
+    return;
   }
-  return m;
+  const isOldPositive = old && STATUSES[old.slug].category === "positive";
+  const outcome = old && (isOldPositive ? record.onPositive : record.onNegative);
+  monster.status = outcome === "removed" ? null : { slug, turns: 1, isSettled: false, giver };
 }
 
-export interface StatusLogEvent {
-  type: "status_tick" | "status_wear_off";
-  message: string;
-  slug: StatusSlug;
-  damage?: number;
-  /**
-   * STORY-0233: closure that performs the mutation tied to this event
-   * (tick damage + duration decrement, or status removal). The narrator
-   * runs it in lockstep with the message; `tickStatuses` itself does
-   * not mutate the monster.
-   */
-  apply: () => void;
+export function hasStatus(monster: Monster, slug: string): boolean {
+  return monster.status?.slug === slug;
 }
 
-/**
- * Compute the end-of-turn status pass for one monster without mutating.
- *
- * Per status, in apply order:
- *   - If `onTurnEnd` returns a tick: emit one `status_tick` event whose
- *     closure applies the damage AND decrements `turnsRemaining`.
- *   - If the resulting `turnsRemaining` would be ≤ 0: emit one
- *     `status_wear_off` event whose closure removes the status instance
- *     entirely. (When the status also ticks, the tick closure decrements
- *     and the wear-off closure removes — both fire in narration order.)
- *   - If the status has no tick AND no wear-off this turn (e.g. sleep
- *     mid-duration): we still need to decrement, so we fold the decrement
- *     into the wear-off closure when it eventually fires. For pure-gating
- *     statuses with multiple turns remaining we still emit a quiet tick
- *     event (empty message) carrying just the decrement — the machine
- *     filters those out before handing the queue to the narrator.
- *
- * `monster.status` and `monster.currentHp` stay unchanged until the
- * returned closures are drained.
- */
-export function tickStatuses(monster: Monster): StatusLogEvent[] {
-  const events: StatusLogEvent[] = [];
-  let projectedHp = monster.currentHp;
+/** What is left of a status when the battle is over. */
+export function lastingStatus({ status, fainted }: Monster): StatusInstance | null {
+  return status && !fainted && STATUSES[status.slug].persists ? status : null;
+}
 
-  for (const instance of monster.status) {
-    const def = STATUSES[instance.slug];
-    const tick = def.onTurnEnd(monster);
-    const after = instance.turnsRemaining - 1;
-    const wearOff = after <= 0;
+/** Any monster that comes into battle ends the holds on both sides. */
+export function endBonds(monster: Monster): void {
+  if (monster.status && STATUSES[monster.status.slug].isBond) monster.status = null;
+}
 
-    if (tick) {
-      // Cap the displayed damage at the projected HP so the message and the
-      // eventual HP-bar tween land on the same number.
-      const dmg = Math.min(tick.damage, projectedHp);
-      projectedHp = Math.max(0, projectedHp - dmg);
-      const message =
-        dmg === tick.damage ? tick.message : tick.message.replace(`${tick.damage}`, `${dmg}`);
-      events.push({
-        type: "status_tick",
-        message,
-        slug: instance.slug,
-        damage: dmg,
-        apply: () => {
-          monster.currentHp = Math.max(0, monster.currentHp - dmg);
-          instance.turnsRemaining = after;
-        },
-      });
-    } else if (!wearOff) {
-      // Pure gating status, still ticking down — emit a quiet decrement.
-      // Filtered out by the machine before narration.
-      events.push({
-        type: "status_tick",
-        message: "",
-        slug: instance.slug,
-        apply: () => {
-          instance.turnsRemaining = after;
-        },
-      });
-    }
+/** Before a monster acts. It can lose its turn. */
+export function losesTurn(monster: Monster): boolean {
+  return hasStatus(monster, "noddingoff");
+}
 
-    if (wearOff) {
-      events.push({
-        type: "status_wear_off",
-        message: def.wearOffMessage(monster),
-        slug: instance.slug,
-        apply: () => {
-          // If tick already fired its apply, turnsRemaining is already 0;
-          // if not (no-tick path), we need to decrement before removing
-          // so the live value stays consistent for any external readers.
-          instance.turnsRemaining = 0;
-          monster.status = monster.status.filter((s) => s !== instance);
-        },
-      });
-    }
+/** After a monster has acted, or lost its turn. Returns what to say. */
+export function afterAction(monster: Monster): string[] {
+  const { status, name } = monster;
+  switch (status?.slug) {
+    case "exhausted":
+      monster.status = null;
+      break;
+    case "charging":
+      monster.status = null;
+      applyStatus(monster, "chargedup");
+      break;
+    case "chargedup":
+      monster.status = null;
+      applyStatus(monster, "exhausted");
+      break;
+    case "noddingoff":
+      if (Math.random() > 0.5 || status.turns > STATUSES.noddingoff.duration!) {
+        monster.status = null;
+        return [`${name.toUpperCase()} wakes up!`];
+      }
   }
+  return [];
+}
 
-  return events;
+/** Each time that the health can have changed. Returns what to say. */
+export function afterHealthChange(monster: Monster): string[] {
+  const name = monster.name.toUpperCase();
+  if (hasStatus(monster, "recover") && monster.currentHp >= monster.maxHp) {
+    monster.status = null;
+    return [`${name} can't heal any further.`];
+  }
+  if (hasStatus(monster, "diehard") && monster.currentHp <= 1) {
+    const hasFallen = monster.fainted;
+    monster.currentHp = 1;
+    monster.status = null;
+    return [
+      hasFallen ? `${name} fights through the pain.` : `${name} is too injured to gain Diehard.`,
+    ];
+  }
+  return [];
+}
+
+/** A technique that hit a monster in this turn. */
+export interface Hit {
+  user: Monster;
+  technique: TechniqueDef;
+}
+
+/** What the status does at the end of a turn. Returns what to say, or null. */
+export function endTurnStatus(monster: Monster, hit?: Hit): string | null {
+  const { status, maxHp } = monster;
+  if (!status) return null;
+  const { duration, amount, text } = STATUSES[status.slug];
+  const share = Math.floor(maxHp / (amount ?? 1));
+  const wasSettled = status.isSettled;
+  monster.status = { ...status, turns: status.turns + (duration ? 1 : 0), isSettled: true };
+
+  switch (status.slug) {
+    case "poison":
+    case "burn":
+      monster.currentHp = Math.max(0, monster.currentHp - share);
+      break;
+    case "recover": {
+      const healing = Math.min(share, maxHp - monster.currentHp);
+      if (healing === 0) return null;
+      monster.currentHp += healing;
+      break;
+    }
+    case "lifeleech": {
+      const { giver } = status;
+      if (!giver || giver.fainted) {
+        monster.status = null;
+        return null;
+      }
+      const life = Math.min(share, monster.currentHp, giver.maxHp - giver.currentHp);
+      monster.currentHp -= life;
+      giver.currentHp += life;
+      break;
+    }
+    case "elementalshield":
+      if (!strikesBack(status, hit)) return wasSettled ? null : tell(text, monster);
+      hit.user.currentHp = Math.max(0, hit.user.currentHp - share);
+      break;
+  }
+  return tell(text, monster);
+}
+
+function strikesBack({ slug }: StatusInstance, hit?: Hit): hit is Hit {
+  return !!hit && !hit.user.fainted && STATUSES[slug].ranges!.includes(hit.technique.range);
+}
+
+function tell(text: string, { name }: Monster): string {
+  return text.replace("{target}", name);
 }

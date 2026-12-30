@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { applyStatus } from "../game/combat/statusHandler";
 import { CombatMachine } from "../game/combat/machine";
 import { Monster } from "../game/model/Monster";
 import { drainEvents } from "./_combatTestHelpers";
@@ -119,7 +120,7 @@ describe("CombatMachine", () => {
     machine.intro();
     for (const m of [player, enemy]) {
       m.currentHp = 1;
-      m.status = [{ slug: "poisoned", turnsRemaining: 3 }];
+      applyStatus(m, "poison");
     }
     vi.spyOn(Math, "random").mockReturnValue(0.99); // Both attacks miss.
     drainEvents(machine.submitAction({ type: "fight", technique: "ram" }));

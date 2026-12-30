@@ -1,5 +1,4 @@
 import type { ElementSlug } from "./elements";
-import type { StatusSlug } from "./statuses";
 import { TECHNIQUE_RECORDS } from "./generated/techniques";
 
 /** Which stats count for the damage: see RANGE_STATS in combat/formula.ts. A special technique does no damage. */
@@ -13,8 +12,15 @@ export type TechniqueEffect =
   | { kind: "heal" }
   /** A share of the user's full health. */
   | { kind: "healShare"; share: number }
-  /** Takes hold by the chance `potency`. */
-  | { kind: "status"; status: StatusSlug; targets: ("user" | "foe")[] };
+  /** Heals by the sun, outside only. */
+  | { kind: "sunHeal" }
+  /** Takes hold by the chance `potency`, as `cure` does. */
+  | { kind: "status"; status: string; targets: Target[] }
+  | { kind: "cure"; which: "all" | "positive" | "negative"; targets: Target[] }
+  /** Changes the element until the end of the battle. */
+  | { kind: "element"; element: ElementSlug | "random"; targets: Target[] };
+
+export type Target = "user" | "foe";
 
 /** A technique as upstream has it. */
 export interface TechniqueRecord {
@@ -30,6 +36,9 @@ export interface TechniqueRecord {
   speed: number;
   /** Turns until a monster of the other side can choose it again. 1 is the next turn. */
   recharge: number;
+  /** In place of nothing and of "It missed...". */
+  successText?: string;
+  failText?: string;
   effects: TechniqueEffect[];
   /** In upstream's words: effects and conditions that do nothing here yet. */
   unbuilt: string[];

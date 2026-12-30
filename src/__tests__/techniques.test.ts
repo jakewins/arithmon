@@ -28,19 +28,19 @@ describe("Dark Power for a technique", () => {
 });
 
 /** Rolls the numbers of `dice`, and says what happened to a wounded user and to the foe. */
-function use(slug: string, dice: number[], lost = 60) {
+function use(slug: string, dice: number[], lost = 60, sunHour: number | null = null) {
   const user = Monster.spawn("rockitten", 10);
   const foe = Monster.spawn("rockitten", 10);
   user.currentHp -= lost;
   const random = vi.spyOn(Math, "random").mockReturnValue(dice[dice.length - 1]);
   for (const number of dice) random.mockReturnValueOnce(number);
-  const events = executeTechnique(user, foe, TECHNIQUES[slug]);
-  for (const event of events) event.apply?.();
+  const { texts } = executeTechnique({ user, foe, technique: TECHNIQUES[slug], sunHour });
   return {
-    texts: events.map((e) => e.message),
+    texts,
     damage: foe.maxHp - foe.currentHp,
     healed: user.currentHp - (user.maxHp - lost),
-    status: [user, foe].map((m) => m.status.map((s) => s.slug).join()),
+    status: [user, foe].map((m) => m.status?.slug ?? ""),
+    elements: foe.elements,
   };
 }
 
@@ -48,44 +48,59 @@ function use(slug: string, dice: number[], lost = 60) {
 describe("what a technique does", () => {
   it("takes nothing on a miss, but splash takes half", () => {
     expect(use("ram", [0.86])).toMatchObject({
-      texts: ["Rockitten used Ram!\nIt missed..."],
+      texts: ["It missed..."],
       damage: 0,
     });
     const full = use("flow", [0.6]).damage;
     expect(full).toBeGreaterThan(1);
     const miss = use("flow", [0.61]);
     expect(miss.damage).toBe(Math.floor(full / 2));
-    expect(miss.texts[0]).not.toContain("missed");
+    expect(miss.texts).not.toContain("It missed...");
   });
 
   it("gives a status by its potency", () => {
-    expect(use("sting", [0.8, 0.4]).status).toEqual(["", "poisoned"]);
+    expect(use("sting", [0.8, 0.4]).status).toEqual(["", "poison"]);
     const failed = use("sting", [0.8, 0.41]);
     expect(failed.status).toEqual(["", ""]);
-    expect(failed.texts).toHaveLength(1);
-    expect(failed.texts[0]).not.toContain("missed");
-    expect(use("sleepingPowder", [0, 0.81]).texts).toEqual([
-      "Rockitten used Sleeping Powder!\nIt missed...",
-    ]);
-    expect(use("sleepBomb", [0.75, 1]).status).toEqual(["sleep", "sleep"]);
+    expect(failed.texts).toEqual(["The attack was resisted!"]);
+    expect(use("sleepingPowder", [0, 0.81]).texts).toEqual(["It missed..."]);
+    expect(use("sleepBomb", [0.75, 1]).status).toEqual(["noddingoff", "noddingoff"]);
   });
 
   it("heals by its healing power and the level, or by a share of full health", () => {
-    expect(use("mending", [0])).toMatchObject({ texts: ["Rockitten used Mending!"], healed: 27 });
+    expect(use("mending", [0])).toMatchObject({ texts: [], healed: 27 });
     const share = Math.floor(Monster.spawn("rockitten", 10).maxHp * 0.2);
     expect(use("blossom", [0])).toMatchObject({ healed: share });
     expect(use("mending", [0], 0)).toMatchObject({
-      texts: ["Rockitten used Mending!\nBut it's already at full health."],
+      texts: ["But it's already at full health."],
       healed: 0,
     });
   });
 
-  it("does nothing and claims nothing for an effect that we lack", () => {
-    expect(use("boulder", [0])).toEqual({
-      texts: ["Rockitten used Boulder!"],
-      damage: 0,
-      healed: 0,
-      status: ["", ""],
+  // baseline/battle/technique-special-effects B1 to B4. Upstream's numbers for level 10 and the same shape.
+  it("heals by the sun: most at noon, and not at night or inside", () => {
+    expect(use("solarSynthesis", [0], 100, 12).healed).toBe(67);
+    expect(use("solarSynthesis", [0], 100, 8).healed).toBe(37);
+    for (const hour of [20, null]) {
+      expect(use("solarSynthesis", [0], 100, hour)).toMatchObject({
+        healed: 0,
+        texts: ["The lack of sunlight prevents the healing."],
+      });
+    }
+  });
+
+  it("changes the element of the foe, once", () => {
+    expect(use("geyser", [0])).toMatchObject({
+      texts: ["ROCKITTEN is WATER type!"],
+      elements: ["water"],
+    });
+    expect(use("ants", [0]).texts).toEqual(["ROCKITTEN is already EARTH!"]);
+  });
+
+  it("gives a status to each side by itself", () => {
+    expect(use("staticField", [0])).toMatchObject({
+      texts: [],
+      status: ["hardshell", "exhausted"],
     });
   });
 });
@@ -104,31 +119,15 @@ describe("what we lack until STORY-0268 to STORY-0270", () => {
         "cooldown_modifier",
         "disappear",
         "foresight",
-        "give blinded",
-        "give chargedup",
-        "give charging",
         "give charmed",
         "give confused",
-        "give diehard",
-        "give elementalshield",
-        "give enraged",
-        "give exhausted",
         "give feedback",
-        "give festering",
         "give flinching",
-        "give focused",
-        "give grabbed",
-        "give hardshell",
         "give harpooned",
-        "give lifeleech",
         "give lockdown",
         "give prickly",
-        "give recover",
         "give retaliate",
         "give revenge",
-        "give slow",
-        "give sniping",
-        "give softened",
         "give stuck",
         "give wild",
         "is status noddingoff",
@@ -136,13 +135,10 @@ describe("what we lack until STORY-0268 to STORY-0270", () => {
         "multiattack",
         "not status grabbed",
         "not status stuck",
-        "photogenesis",
         "prop_damage",
-        "remove",
         "reverse",
         "sacrifice",
         "scope",
-        "switch",
         "transfer",
       ]
     `);
