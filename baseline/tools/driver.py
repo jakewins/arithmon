@@ -650,7 +650,9 @@ class Game:
     # --- Battles ---
 
     def start_wild(self, slug: str, level: int, environment: str = "grass") -> None:
-        """Start a wild battle and wait for the first menu."""
+        """Start a wild battle and wait for the first menu.
+
+        `environment` holds only on a map that sets none, such as spyder_downstairs. Route 1 sets its own again."""
         self.run_event(f"set_environment {environment}", f"wild_encounter {slug},{level}")
         self.wait_turn()
 
