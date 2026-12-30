@@ -537,6 +537,11 @@ describe("new conditions", () => {
     const engine2 = new EventEngine([{ ...event, id: 15 }]);
     engine2.update(makeCtx({ npcs, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
     expect(gameVariables.has("result")).toBe(false);
+
+    // Two people in a row must not both answer, so two tiles away is too far.
+    const engine3 = new EventEngine([{ ...event, id: 16 }]);
+    engine3.update(makeCtx({ npcs, player: { tileX: 20, tileY: 20, facing: "up" } }), 0.016);
+    expect(gameVariables.has("result")).toBe(false);
   });
 });
 

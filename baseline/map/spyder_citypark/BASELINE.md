@@ -53,7 +53,7 @@ to talk to, three trainers and five boxes. In the north east is the house of the
   | between x=27 and x=28 | y 18 to 24 |
   | between x=23 and x=24 | y 27 to 33 |
   | between y=17 and y=18 | x 18 to 27 |
-  | between y=27 and y=28 | x 16 to 23 |
+  | between y=27 and y=28 | x 16 to 22 |
   | between y=29 and y=30 | x 13 to 18 |
 
 - **B7** The long ledge at y=5, x 4 to 31 and 35 to 37, goes down only: from y=4 to y=6 in one step of the key (output `ledges`).

@@ -39,8 +39,9 @@ class PathfindToCharAction implements EventAction {
     const side = this.side ?? OPPOSITE[directionFromTo(from.x, from.y, to.x, to.y)];
     let goal: Tile = to;
     for (let i = 0; i < this.distance; i++) goal = neighbor(goal, side);
-    // Upstream turns a mover that is already there down. Most events turn it back next.
-    mover.facing = from.x === goal.x && from.y === goal.y ? "down" : side;
+    const isThere = from.x === goal.x && from.y === goal.y;
+    // Upstream turns a mover that is already there down, so it looks past the target. Ours looks at it.
+    mover.facing = isThere ? OPPOSITE[side] : side;
     if (!sendWalker(ctx, mover, { type: "to", goal })) {
       console.warn(`[pathfind_to_char] "${this.slug}" has no path to ${goal.x},${goal.y}`);
     }

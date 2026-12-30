@@ -22,8 +22,8 @@ class CharFacingCharCondition implements EventCondition {
     else if (facing === "left") dx = -1;
     else if (facing === "right") dx = 1;
 
-    // Upstream needs the next tile. Our nurse stands behind her counter until STORY-0262.
-    const reach = npc.wander ? 1 : 2;
+    // Upstream needs the next tile. Our nurse stands behind a counter until STORY-0262.
+    const reach = this.npcSlug === "spyder_healing_center_nurse" ? 2 : 1;
     for (let dist = 1; dist <= reach; dist++) {
       if (tileX + dx * dist === npc.tileX && tileY + dy * dist === npc.tileY) {
         return true;

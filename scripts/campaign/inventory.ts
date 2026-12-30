@@ -158,11 +158,12 @@ function engineEntries(
 
 function parties(events: GameEvent[]): Map<string, string> {
   const out = new Map<string, string>();
-  for (const e of events) {
+  // By number, because upstream often gives the talk event and the sight event the same name.
+  for (const [i, e] of events.entries()) {
     for (const a of e.actions.filter((l) => nameOf(l) === "add_monster")) {
       const [monster, level, npc] = argsOf(a);
       if (!npc || npc === "player") continue;
-      const line = `${e.name}|${npc}`;
+      const line = `${i}|${npc}`;
       out.set(line, `${out.get(line) ? `${out.get(line)} ` : ""}${monster}:${level}`);
     }
   }

@@ -30,7 +30,7 @@ Copied unchanged from `mods/tuxemon/gfx/tilesets/`. Upstream names the sets and 
 | `Office_interiors_shadowless_16x16.png` | [Modern Office](https://limezu.itch.io/modernoffice) | LimeZu (bought by Sanglorian) | "CC BY", no version given |
 | `Superpowers_Tilesheet.png` | [Superpowers Assets Ninja Tilesheet](https://wiki.tuxemon.org/index.php?title=File:Superpowers_Tilesheet.png) | Superpowers Asset Packs | [public domain (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-Upstream gives no source for `Tilesets_16x16.png`.
+Upstream gives no source for `Tilesets_16x16.png` and `oceanset_outside.tiles.png`.
 
 ### Monster battle sheets
 

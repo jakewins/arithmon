@@ -1,54 +1,85 @@
-# Verbatim port of upstream's spyder_citypark.tmx Events object layer (STORY-0223),
-# restricted to the map shell scope: route music + the five edge teleports + the
-# Maniac House door. All trainers, ~30 encounter rects, PC boxes, signs, env
-# day/night events and sight-line variants are deferred to follow-up stories
-# (STORY-0224..0230). Paired teleports that share an upstream `name` are
-# disambiguated A/B because our YAML loader uses the name as a unique key.
-
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Battle background ---
-
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is grass
-    actions:
-      - set_environment grass
-
-  Environment Night:
-    x: 2
-    y: 0
-    conditions:
-      - is time_is stage_of_day,equals,night
-      - not environment_is night_grass
-    actions:
-      - set_environment night_grass
-
-  # --- Music (upstream object id 59) ---
-
-  Route Music:
-    x: 0
-    y: 0
-    conditions:
-      - not music_playing music_city_park
-    actions:
-      - play_music music_city_park
-
-  # --- South edge -> spyder_route2 (upstream ids 39 + 38) ---
-
-  Teleport to Route 2 A:
-    x: 10
-    y: 39
+  random encounter 1:
+    x: 13
+    y: 11
+    width: 8
+    height: 2
     conditions:
       - is char_at player
-      - is char_facing player,down
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_route2.tmx,10,0,0.3
-      - char_face player,down
-
-  Teleport to Route 2 B:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 2:
+    x: 9
+    y: 9
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3:
+    x: 2
+    y: 11
+    width: 7
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter:
+    x: 30
+    y: 31
+    width: 6
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (2):
+    x: 29
+    y: 32
+    width: 8
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (3):
+    x: 36
+    y: 21
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (4):
+    x: 37
+    y: 20
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (5):
+    x: 35
+    y: 20
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  Teleport to Route 2:
     x: 11
     y: 39
     conditions:
@@ -57,10 +88,16 @@ events:
     actions:
       - transition_teleport player,spyder_route2.tmx,11,0,0.3
       - char_face player,down
-
-  # --- West edge -> spyder_leather_town (upstream ids 40 + 41) ---
-
-  Teleport to Leather Town A:
+  Teleport to Route 2 (2):
+    x: 10
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_route2.tmx,10,0,0.3
+      - char_face player,down
+  Teleport to Leather Town:
     x: 0
     y: 12
     conditions:
@@ -69,8 +106,7 @@ events:
     actions:
       - transition_teleport player,spyder_leather_town.tmx,39,32,0.3
       - char_face player,left
-
-  Teleport to Leather Town B:
+  Teleport to Leather Town (2):
     x: 0
     y: 13
     conditions:
@@ -79,9 +115,479 @@ events:
     actions:
       - transition_teleport player,spyder_leather_town.tmx,39,33,0.3
       - char_face player,left
-
-  # --- Maniac House door (upstream id 289) ---
-
+  "Sign: Achievement Maniac's House":
+    x: 32
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_citypark_achievement
+  "Sign: Leather Town":
+    x: 1
+    y: 12
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog here_to_west
+  Create Maniac:
+    x: 8
+    y: 36
+    conditions:
+      - not char_exists spyder_citypark_mack
+    actions:
+      - create_npc spyder_citypark_mack,8,36
+  Create Granny:
+    x: 9
+    y: 36
+    conditions:
+      - not char_exists spyder_citypark_magdalene
+    actions:
+      - create_npc spyder_citypark_magdalene,9,36
+  Create Florist:
+    x: 29
+    y: 11
+    conditions:
+      - not char_exists spyder_citypark_prue
+    actions:
+      - create_npc spyder_citypark_prue,29,11
+  Talk Granny:
+    x: 9
+    y: 35
+    behav:
+      - talk spyder_citypark_magdalene
+    conditions: []
+    actions:
+      - translated_dialog spyder_citypark_granny
+  Talk Maniac:
+    x: 8
+    y: 35
+    behav:
+      - talk spyder_citypark_mack
+    conditions: []
+    actions:
+      - translated_dialog spyder_citypark_maniac
+  Talk Florist:
+    x: 29
+    y: 10
+    behav:
+      - talk spyder_citypark_prue
+    conditions: []
+    actions:
+      - translated_dialog spyder_citypark_florist
+  Create Florist2:
+    x: 9
+    y: 22
+    conditions:
+      - not char_exists spyder_citypark_florist
+    actions:
+      - create_npc spyder_citypark_florist,9,21
+      - char_face spyder_citypark_florist,right
+  Talk Florist2:
+    x: 9
+    y: 21
+    behav:
+      - talk spyder_citypark_florist
+    conditions: []
+    actions:
+      - translated_dialog spyder_citypark2_florist
+  Create Frances:
+    x: 28
+    y: 24
+    conditions:
+      - not char_exists spyder_citypark_frances
+    actions:
+      - create_npc spyder_citypark_frances,28,24
+      - char_face spyder_citypark_frances,left
+  Talk Frances:
+    x: 28
+    y: 23
+    behav:
+      - talk spyder_citypark_frances
+    conditions:
+      - not battle_outcome player,won,spyder_citypark_frances
+    actions:
+      - char_talk spyder_citypark_frances,pre_battle
+      - add_monster shybulb,8,spyder_citypark_frances,5,10
+      - add_monster shybulb,8,spyder_citypark_frances,5,10
+      - start_battle player,spyder_citypark_frances
+      - char_talk spyder_citypark_frances,post_battle_lose
+  Create Bobette:
+    x: 16
+    y: 17
+    conditions:
+      - not char_exists spyder_citypark_bobette
+    actions:
+      - create_npc spyder_citypark_bobette,16,17
+      - char_face spyder_citypark_bobette,left
+  Talk Bobette:
+    x: 16
+    y: 16
+    behav:
+      - talk spyder_citypark_bobette
+    conditions:
+      - not battle_outcome player,won,spyder_citypark_bobette
+    actions:
+      - char_talk spyder_citypark_bobette,pre_battle
+      - add_monster aardorn,10,spyder_citypark_bobette,5,10
+      - start_battle player,spyder_citypark_bobette
+      - char_talk spyder_citypark_bobette,post_battle_lose
+  Create Edith:
+    x: 35
+    y: 17
+    conditions:
+      - not char_exists spyder_citypark_edith
+    actions:
+      - create_npc spyder_citypark_edith,35,17
+      - char_face spyder_citypark_edith,left
+  Talk Edith:
+    x: 38
+    y: 17
+    behav:
+      - talk spyder_citypark_edith
+    conditions:
+      - not battle_outcome player,won,spyder_citypark_edith
+    actions:
+      - char_talk spyder_citypark_edith,pre_battle
+      - add_monster squabbit,8,spyder_citypark_edith,5,10
+      - add_monster squabbit,8,spyder_citypark_edith,5,10
+      - start_battle player,spyder_citypark_edith
+      - char_talk spyder_citypark_edith,post_battle_lose
+  encounter (6):
+    x: 19
+    y: 19
+    width: 8
+    height: 8
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_city_park
+    actions:
+      - play_music music_city_park
+  encounter (7):
+    x: 36
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (8):
+    x: 37
+    y: 18
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (9):
+    x: 35
+    y: 18
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (10):
+    x: 36
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (11):
+    x: 37
+    y: 16
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (12):
+    x: 35
+    y: 16
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (13):
+    x: 36
+    y: 15
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (14):
+    x: 37
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (15):
+    x: 35
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (16):
+    x: 36
+    y: 13
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (17):
+    x: 37
+    y: 12
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (18):
+    x: 35
+    y: 12
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (19):
+    x: 36
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (20):
+    x: 37
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (21):
+    x: 35
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (22):
+    x: 36
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (23):
+    x: 37
+    y: 8
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (24):
+    x: 35
+    y: 8
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (25):
+    x: 36
+    y: 11
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (26):
+    x: 37
+    y: 10
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter (27):
+    x: 35
+    y: 10
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_citypark,11
+      - play_map_animation grass,0.1,noloop,player
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Talk Bobette (2):
+    x: 13
+    y: 17
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_citypark_bobette
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_citypark_bobette
+      - char_talk spyder_citypark_bobette,pre_battle
+      - unlock_controls
+      - add_monster aardorn,10,spyder_citypark_bobette,5,10
+      - start_battle player,spyder_citypark_bobette
+      - char_talk spyder_citypark_bobette,post_battle_lose
+  Create Box1:
+    x: 16
+    y: 3
+    conditions:
+      - not char_exists spyder_citypark_potion1
+      - not variable_set citypark_potion1:yes
+    actions:
+      - create_npc spyder_citypark_potion1,16,3
+  Box1:
+    x: 15
+    y: 3
+    behav:
+      - talk spyder_citypark_potion1
+    conditions: []
+    actions:
+      - translated_dialog potion,,center,center,center
+      - add_item potion
+      - remove_npc spyder_citypark_potion1
+      - set_variable citypark_potion1:yes
+  Create Box2:
+    x: 19
+    y: 15
+    conditions:
+      - not char_exists spyder_citypark_potion2
+      - not variable_set citypark_potion2:yes
+    actions:
+      - create_npc spyder_citypark_potion2,19,15
+  Box2:
+    x: 18
+    y: 15
+    behav:
+      - talk spyder_citypark_potion2
+    conditions: []
+    actions:
+      - translated_dialog potion,,center,center,center
+      - add_item potion
+      - remove_npc spyder_citypark_potion2
+      - set_variable citypark_potion2:yes
+  Create Box3:
+    x: 2
+    y: 6
+    conditions:
+      - not char_exists spyder_citypark_restoration
+      - not variable_set citypark_restoration:yes
+    actions:
+      - create_npc spyder_citypark_restoration,2,6
+  Box3:
+    x: 1
+    y: 6
+    behav:
+      - talk spyder_citypark_restoration
+    conditions: []
+    actions:
+      - translated_dialog restoration,,center,center,center
+      - add_item restoration
+      - remove_npc spyder_citypark_restoration
+      - set_variable citypark_restoration:yes
+  Create Box4:
+    x: 2
+    y: 16
+    conditions:
+      - not char_exists spyder_citypark_cd1
+      - not variable_set citypark_cd1:yes
+    actions:
+      - create_npc spyder_citypark_cd1,2,16
+  Box4:
+    x: 1
+    y: 16
+    behav:
+      - talk spyder_citypark_cd1
+    conditions: []
+    actions:
+      - translated_dialog tuxeball,,center,center,center
+      - add_item tuxeball
+      - remove_npc spyder_citypark_cd1
+      - set_variable citypark_cd1:yes
+  Create Box5:
+    x: 7
+    y: 24
+    conditions:
+      - not char_exists spyder_citypark_cd2
+      - not variable_set citypark_cd2:yes
+    actions:
+      - create_npc spyder_citypark_cd2,7,24
+  Box5:
+    x: 6
+    y: 24
+    behav:
+      - talk spyder_citypark_cd2
+    conditions: []
+    actions:
+      - translated_dialog tuxeball,,center,center,center
+      - add_item tuxeball
+      - remove_npc spyder_citypark_cd2
+      - set_variable citypark_cd2:yes
   Teleport to Maniac House:
     x: 36
     y: 3
@@ -91,3 +597,48 @@ events:
     actions:
       - transition_teleport player,spyder_citypark_house1.tmx,6,7,0.3
       - char_face player,up
+  Create Nurse:
+    x: 8
+    y: 31
+    conditions:
+      - not char_exists spyder_citypark_nurse
+    actions:
+      - create_npc spyder_citypark_nurse,8,31
+  Talk Nurse:
+    x: 8
+    y: 30
+    behav:
+      - talk spyder_citypark_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse1
+  Post Talk Bobette:
+    x: 16
+    y: 14
+    behav:
+      - talk spyder_citypark_bobette
+    conditions:
+      - is battle_outcome player,won,spyder_citypark_bobette
+    actions:
+      - char_talk spyder_citypark_bobette,post_battle_lose
+  Post Talk Frances:
+    x: 28
+    y: 22
+    behav:
+      - talk spyder_citypark_frances
+    conditions:
+      - is battle_outcome player,won,spyder_citypark_frances
+    actions:
+      - char_talk spyder_citypark_frances,post_battle_lose
+  Post Talk Edith:
+    x: 39
+    y: 17
+    behav:
+      - talk spyder_citypark_edith
+    conditions:
+      - is battle_outcome player,won,spyder_citypark_edith
+    actions:
+      - char_talk spyder_citypark_edith,post_battle_lose

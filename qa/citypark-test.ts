@@ -1,298 +1,139 @@
 /**
- * spyder_citypark verbatim-port smoke test (STORY-0223).
+ * The City Park (STORY-0272), with real keys: the five boxes give their item once, Bobette sees the
+ * player, loses and stays beaten, and the way leads to Route 2 and Leather Town.
  *
- * spyder_citypark is a 40x40 route that connects spyder_route2 (south),
- * spyder_leather_town (west) and spyder_citypark_house1 (east — Maniac
- * House door). This story ports only the map shell + collisions + the 7
- * shell-scope events (1 music + 5 edge teleports + 1 maniac-house door).
- * Trainers, ~30 encounter rects, PC boxes, signs, env day/night events and
- * sight-line variants are deferred to follow-up stories.
- *
- * Coverage:
- *   1. Map sanity (40x40, slug, 4 tile layers + Collisions, 5 tilesets,
- *      no Events objectgroup in JSON).
- *   2. route2 (10, 1) -> citypark (10, 39) — entry. Screenshot.
- *   3. South round-trip: citypark (10, 39) facing down -> route2 (10, 0).
- *   4. West to leather_town: citypark (1, 12) walking left fires the
- *      teleport.
- *   5. Maniac House: citypark (36, 4) walking up opens it.
- *   6. No NPCs spawn on the freshly-ported map (no `create_npc` events yet).
- *   7. No wild encounters: walk a small loop in the centre, no BattleScene.
+ *   npx tsx qa/citypark-test.ts
  */
-import {
-  launchGame,
-  setupGame,
-  walkTo,
-  waitForIdle,
-  getState,
-  getEvents,
-  screenshot,
-} from "./harness";
 import type { Page } from "@playwright/test";
+import { money, playBattle } from "./battle";
+import { getEvents, getState, launchGame, setupGame, teleport } from "./harness";
 
-interface PlayerState {
-  mapKey?: string;
-  player?: { tileX: number; tileY: number; facing: string };
-  scene?: string;
-  npcs?: { slug: string }[];
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+const PARK = "spyder_citypark";
+
+/** Where the player stands, the key that turns to the box, and what is in it. */
+const BOXES = [
+  { box: "potion1", tile: [16, 4], key: "ArrowUp", item: "potion" },
+  { box: "potion2", tile: [19, 16], key: "ArrowUp", item: "potion" },
+  { box: "restoration", tile: [2, 7], key: "ArrowUp", item: "restoration" },
+  { box: "cd1", tile: [2, 17], key: "ArrowUp", item: "tuxeball" },
+  { box: "cd2", tile: [7, 25], key: "ArrowUp", item: "tuxeball" },
+] as const;
+
+function assertEqual(what: string, actual: unknown, expected: unknown): void {
+  const [a, b] = [actual, expected].map((value) => JSON.stringify(value));
+  if (a !== b) throw new Error(`${what}: got ${a}, not ${b}`);
+  console.log(`ok: ${what}`);
 }
 
-function assert(cond: boolean, msg: string): void {
-  if (!cond) throw new Error(`Assertion failed: ${msg}`);
-}
+const state = async (page: Page) => (await getState(page)) as any;
+const people = async (page: Page): Promise<any[]> => (await state(page)).npcs;
+const countEvents = async (page: Page, type: string) =>
+  (await getEvents(page)).filter((e) => e.type === type).length;
 
-async function waitForMap(page: Page, mapKey: string, timeoutMs = 7000): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const s = (await page.evaluate(() => window.A!.getState())) as PlayerState;
-    if (s.mapKey === mapKey) return;
-    await page.waitForTimeout(120);
+async function until(page: Page, what: string, test: () => Promise<boolean>): Promise<void> {
+  const deadline = Date.now() + 15_000;
+  while (!(await test())) {
+    if (Date.now() > deadline) throw new Error(`never: ${what}`);
+    await page.waitForTimeout(50);
   }
-  throw new Error(`Timed out waiting for mapKey=${mapKey}`);
 }
 
-async function testMapSanity(): Promise<void> {
-  console.log("[citypark sanity] launching...");
-  const { page, close } = await launchGame();
-  try {
-    await setupGame(page, { map: "spyder_citypark", tileX: 20, tileY: 20 });
-    await waitForIdle(page);
+/** Confirm until no text is open and the player can walk. */
+async function closeTexts(page: Page): Promise<void> {
+  await until(page, "the texts are closed", async () => {
+    if (!(await state(page)).blocking) return true;
+    await page.keyboard.press("Space", { delay: 40 });
+    await page.waitForTimeout(150);
+    return false;
+  });
+}
 
-    const meta = (await page.evaluate(async () => {
-      const r = await fetch("/assets/maps/spyder_citypark.json");
-      const m = (await r.json()) as {
-        width: number;
-        height: number;
-        tilewidth: number;
-        properties?: { name: string; value: unknown }[];
-        layers: { name: string; type: string }[];
-        tilesets: { name: string }[];
-      };
-      return {
-        width: m.width,
-        height: m.height,
-        tilewidth: m.tilewidth,
-        slug: m.properties?.find((p) => p.name === "slug")?.value,
-        layerNames: m.layers.map((l) => l.name),
-        tilesetNames: m.tilesets.map((t) => t.name),
-      };
-    })) as {
-      width: number;
-      height: number;
-      tilewidth: number;
-      slug?: string;
-      layerNames: string[];
-      tilesetNames: string[];
-    };
+async function put(page: Page, [x, y]: readonly [number, number]): Promise<void> {
+  await teleport(page, PARK, x, y);
+  await page.waitForTimeout(500);
+}
 
-    assert(
-      meta.width === 40 && meta.height === 40,
-      `expected 40x40, got ${meta.width}x${meta.height}`,
-    );
-    assert(meta.tilewidth === 16, `expected tilewidth=16, got ${meta.tilewidth}`);
-    assert(meta.slug === "citypark", `expected slug "citypark", got "${String(meta.slug)}"`);
+async function count(page: Page, item: string): Promise<number> {
+  return page.evaluate((slug) => {
+    const { session } = (window.A as any).getActiveScene().buildDebugContext();
+    return session.player.inventory.get(slug) ?? 0;
+  }, item);
+}
 
-    // Verbatim port from upstream TMX: 4 tile layers + Collisions, no Events
-    // (events live in the YAML).
-    for (const want of ["Tile Layer 1", "Tile Layer 2", "Tile Layer 3", "Above Player"]) {
-      assert(
-        meta.layerNames.includes(want),
-        `expected layer "${want}", got ${meta.layerNames.join(",")}`,
-      );
+async function openBoxes(page: Page): Promise<void> {
+  for (const { box, tile, key, item } of BOXES) {
+    const before = await count(page, item);
+    await put(page, tile);
+    for (let presses = 0; presses < 2; presses++) {
+      await page.keyboard.press(key, { delay: 40 });
+      await page.keyboard.press("Space", { delay: 40 });
+      await page.waitForTimeout(400);
+      await closeTexts(page);
+      await put(page, tile);
     }
-    assert(
-      meta.layerNames.includes("Collisions"),
-      `expected Collisions objectgroup, got ${meta.layerNames.join(",")}`,
-    );
-    assert(
-      !meta.layerNames.includes("Events"),
-      `expected Events objectgroup stripped, got ${meta.layerNames.join(",")}`,
-    );
-
-    // 5 tilesets matching upstream — names checked, firstgids deliberately
-    // not asserted because Tiled's --embed-tilesets re-packs them. Phaser
-    // matches by name + the layer data is rewritten consistently.
-    const wantNames = [
-      "Superpowers_Tilesheet",
-      "core_outdoor",
-      "core_buildings",
-      "core_set pieces",
-      "core_outdoor_nature",
-    ];
-    assert(
-      meta.tilesetNames.length === wantNames.length,
-      `expected ${wantNames.length} tilesets, got ${meta.tilesetNames.length}: ${JSON.stringify(meta.tilesetNames)}`,
-    );
-    for (const name of wantNames) {
-      assert(
-        meta.tilesetNames.includes(name),
-        `expected tileset "${name}", got ${meta.tilesetNames.join(",")}`,
-      );
-    }
-
-    console.log("[citypark sanity] OK");
-  } finally {
-    await close();
+    assertEqual(`${box} gives one ${item}`, (await count(page, item)) - before, 1);
+    const isThere = (await people(page)).some(({ slug }) => slug === `${PARK}_${box}`);
+    assertEqual(`${box} is gone`, isThere, false);
   }
 }
 
-/** Walk north off route2 (10, 1) into citypark (10, 39). */
-async function testEntryFromRoute2(): Promise<void> {
-  console.log("[route2 north -> citypark] launching...");
-  const { page, close } = await launchGame();
-  try {
-    await setupGame(page, { map: "spyder_route2", tileX: 10, tileY: 1 });
-    await waitForIdle(page);
-    walkTo(page, 10, 0, "up").catch(() => undefined);
-    await waitForMap(page, "spyder_citypark");
+async function beatBobette(page: Page): Promise<void> {
+  const before = await money(page);
+  // On this tile, next to her, she turned away.
+  await put(page, [15, 18]);
+  await page.keyboard.press("ArrowUp", { delay: 200 });
+  await until(page, "she speaks", async () => (await countEvents(page, "dialog_opened")) > 0);
+  const bobette = (await people(page)).find(({ slug }) => slug === `${PARK}_bobette`);
+  assertEqual("she looks at the player", bobette.facing, "left");
+  await until(page, "the battle", async () => {
+    await page.keyboard.press("Space", { delay: 40 });
+    return (await countEvents(page, "trainer_battle_started")) > 0;
+  });
+  await playBattle(page);
+  await page.waitForTimeout(1000);
+  await closeTexts(page);
+  assertEqual("she pays", (await money(page)) - before, 100);
 
-    const s = (await getState(page)) as PlayerState;
-    assert(
-      s.player?.tileX === 10 && s.player?.tileY === 39,
-      `expected citypark (10,39), got (${s.player?.tileX},${s.player?.tileY})`,
-    );
-    assert(s.player?.facing === "up", `expected facing up, got ${s.player?.facing}`);
-
-    await screenshot(page, "citypark-entry-from-route2");
-    console.log("[route2 north -> citypark] OK");
-  } finally {
-    await close();
-  }
+  await put(page, [15, 18]);
+  await page.keyboard.press("ArrowUp", { delay: 200 });
+  await page.waitForTimeout(1000);
+  assertEqual("she stays beaten", await countEvents(page, "trainer_battle_started"), 1);
 }
 
-/** Walk south off citypark (10, 39) back into route2 (10, 0). */
-async function testSouthRoundTrip(): Promise<void> {
-  console.log("[citypark south -> route2] launching...");
-  const { page, close } = await launchGame();
-  try {
-    // Spawn one tile north of the south-edge teleport so we walk onto it
-    // facing down, matching the upstream condition.
-    await setupGame(page, { map: "spyder_citypark", tileX: 10, tileY: 38 });
-    await waitForIdle(page);
-    walkTo(page, 10, 39, "down").catch(() => undefined);
-    await waitForMap(page, "spyder_route2");
-
-    const s = (await getState(page)) as PlayerState;
-    assert(
-      s.player?.tileX === 10 && s.player?.tileY === 0,
-      `expected route2 (10,0), got (${s.player?.tileX},${s.player?.tileY})`,
-    );
-    assert(s.player?.facing === "down", `expected facing down, got ${s.player?.facing}`);
-
-    console.log("[citypark south -> route2] OK");
-  } finally {
-    await close();
-  }
-}
-
-/** Walk west off citypark (1, 12) to leather_town (39, 32). */
-async function testWestToLeatherTown(): Promise<void> {
-  console.log("[citypark west -> leather_town] launching...");
-  const { page, close } = await launchGame();
-  try {
-    await setupGame(page, { map: "spyder_citypark", tileX: 1, tileY: 12 });
-    await waitForIdle(page);
-    await page.evaluate(() => window.A!.clearEvents());
-    walkTo(page, 0, 12, "left").catch(() => undefined);
-    await page.waitForTimeout(800);
-
-    const evs = await getEvents(page);
-    const tele = evs.find(
-      (e) => e.type === "teleport" && (e.data as { map?: string }).map === "spyder_leather_town",
-    );
-    const teleData = tele?.data as { x?: number; y?: number } | undefined;
-    assert(
-      tele !== undefined && teleData?.x === 39 && teleData?.y === 32,
-      `expected teleport debug event to leather_town (39,32), got ${JSON.stringify(tele)}`,
-    );
-
-    await screenshot(page, "citypark-exit-to-leather-town");
-    console.log("[citypark west -> leather_town] OK");
-  } finally {
-    await close();
-  }
-}
-
-/** Walk north off citypark (36, 4) into the Maniac House. */
-async function testManiacHouseDoor(): Promise<void> {
-  console.log("[citypark maniac house door] launching...");
-  const { page, close } = await launchGame();
-  try {
-    await setupGame(page, { map: "spyder_citypark", tileX: 36, tileY: 4 });
-    await waitForIdle(page);
-    walkTo(page, 36, 3, "up").catch(() => undefined);
-    await page.waitForTimeout(2000);
-
-    const s = (await getState(page)) as PlayerState;
-    assert(
-      s.mapKey === "spyder_citypark_house1",
-      `expected the Maniac House, got mapKey=${s.mapKey}`,
-    );
-    assert(s.scene === "OverworldScene", `expected OverworldScene, got scene=${s.scene}`);
-
-    console.log("[citypark maniac house door] OK");
-  } finally {
-    await close();
-  }
-}
-
-/** No NPCs are registered for citypark in this shell-only port, and no
- *  encounter rects either. Spawn in open ground, take a small walk, assert
- *  no NPCs spawned via on-map events and no BattleScene started. */
-async function testNoNpcsOrEncounters(): Promise<void> {
-  console.log("[citypark quiescence: no npcs, no battle] launching...");
-  const { page, close } = await launchGame();
-  try {
-    // Centre of the map — well away from every edge teleport trigger.
-    await setupGame(page, { map: "spyder_citypark", tileX: 18, tileY: 20 });
-    await waitForIdle(page);
-
-    const before = (await getState(page)) as PlayerState;
-    assert(
-      (before.npcs ?? []).length === 0,
-      `expected no NPCs on citypark, got ${JSON.stringify(before.npcs)}`,
-    );
-
-    // Walk a small square. If a wild encounter rect were still wired, this
-    // would trip it; if any sight-line / "create_npc" event were still
-    // present, we'd see the NPC list grow.
-    await walkTo(page, 19, 20, "right").catch(() => undefined);
-    await walkTo(page, 19, 21, "down").catch(() => undefined);
-    await walkTo(page, 18, 21, "left").catch(() => undefined);
-    await walkTo(page, 18, 20, "up").catch(() => undefined);
-    await waitForIdle(page);
-
-    const after = (await getState(page)) as PlayerState;
-    assert(
-      after.scene === "OverworldScene",
-      `expected to stay on OverworldScene, got scene=${after.scene}`,
-    );
-    assert(
-      after.mapKey === "spyder_citypark",
-      `expected to stay on citypark, got mapKey=${after.mapKey}`,
-    );
-    assert(
-      (after.npcs ?? []).length === 0,
-      `expected no NPCs after walking, got ${JSON.stringify(after.npcs)}`,
-    );
-
-    console.log("[citypark quiescence] OK");
-  } finally {
-    await close();
-  }
+async function leave(page: Page, from: [number, number], key: string, map: string): Promise<void> {
+  await put(page, from);
+  await page.keyboard.down(key);
+  await until(page, map, async () => (await state(page)).mapKey === map);
+  await page.keyboard.up(key);
+  await page.waitForTimeout(1000);
+  console.log(`ok: ${from.join()} leads to ${map}`);
 }
 
 async function main(): Promise<void> {
-  await testMapSanity();
-  await testEntryFromRoute2();
-  await testSouthRoundTrip();
-  await testWestToLeatherTown();
-  await testManiacHouseDoor();
-  await testNoNpcsOrEncounters();
+  const { page, close } = await launchGame();
+  await setupGame(page, {
+    map: PARK,
+    tileX: 10,
+    tileY: 38,
+    monsters: [{ slug: "rockitten", level: 40 }],
+    variables: { route2billie: "yes" },
+  });
+  await page.evaluate(() => window.A!.setSuppressEncounters(true));
+  await page.evaluate(() => window.A!.clearEvents());
+  await page.waitForTimeout(500);
+  assertEqual("three trainers, five boxes and five more", (await people(page)).length, 13);
+
+  await beatBobette(page);
+  await openBoxes(page);
+  await leave(page, [10, 38], "ArrowDown", "spyder_route2");
+  await leave(page, [1, 12], "ArrowLeft", "spyder_leather_town");
+  await close();
   console.log("citypark-test: OK");
 }
 
-main().catch((err) => {
-  console.error(err);
+main().catch((error) => {
+  console.error(error);
   process.exit(1);
 });

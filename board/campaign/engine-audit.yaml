@@ -106,7 +106,11 @@ actions:
       status: matches,
       note: "Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked.",
     }
-  pathfind_to_char: { status: matches, note: "As pathfind." }
+  pathfind_to_char:
+    {
+      status: matches,
+      note: "As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272).",
+    }
   play_music:
     {
       status: matches,
@@ -196,7 +200,7 @@ conditions:
   char_facing_char:
     {
       status: differs,
-      note: "Also true two tiles away from a character that does not wander, for our nurse behind her counter (0262). The first character is always the player, as in the campaign.",
+      note: "Also true two tiles away from our nurse in the healing center, behind her counter (0262). The first character is always the player, as in the campaign.",
     }
   char_facing_tile:
     { status: differs, note: "Ignores a tile kind such as surfable. One campaign event uses it." }
