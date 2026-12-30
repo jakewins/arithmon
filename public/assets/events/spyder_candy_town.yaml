@@ -229,6 +229,26 @@ events:
     actions:
       - create_npc spyder_candy_eliane,5,1
       - char_face spyder_candy_eliane,left
+  Talk Eliane 1:
+    x: 6
+    y: 1
+    behav:
+      - talk spyder_candy_eliane
+    conditions:
+      - is cooldown_days 1,elianeflower
+    actions:
+      - translated_dialog spyder_candy_eliane1
+      - set_random_variable elianeoutput,cureall:restoration:potion:tea
+      - random_integer luckgiveegg,1,10
+  Talk Eliane 2:
+    x: 6
+    y: 2
+    behav:
+      - talk spyder_candy_eliane
+    conditions:
+      - not cooldown_days 1,elianeflower
+    actions:
+      - translated_dialog spyder_candy_eliane2
   Get cureall:
     x: 9
     y: 3

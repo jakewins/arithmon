@@ -103,6 +103,8 @@ export interface GameVariables {
 export interface EventCondition {
   type: string;
   test(ctx: EventContext, def: EventDef): boolean;
+  /** Called when an event has ended that has this condition with `is`. */
+  onEventEnd?(ctx: EventContext): void;
 }
 
 export interface EventAction {
@@ -110,6 +112,8 @@ export interface EventAction {
   done: boolean;
   /** Upstream's name for the screen that is open while the action runs. It holds the keys. */
   screen?: string;
+  /** The rest of the event does not run. */
+  endsEvent?: boolean;
   /** `event` is missing if the scene starts the action itself. */
   start(ctx: EventContext, event?: EventDef): void;
   update(ctx: EventContext, dt: number): void;

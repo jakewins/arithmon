@@ -131,6 +131,33 @@ events:
       - char_talk spyder_dragonscave_benden,post_battle_lose
       - set_monster_health
       - set_monster_status
+  Get Drokoro:
+    x: 13
+    y: 3
+    width: 4
+    height: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set dragonscavedrokoro:yes
+    actions:
+      - translated_dialog spyder_dragonscave_drokoro1
+      - wild_encounter drokoro,50,3,,cave
+      - set_variable dragonscavedrokoro:yes
+      - remove_npc spyder_drokoro
+  Get Drokoro (2):
+    x: 12
+    y: 2
+    width: 6
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set dragonscavedrokoro:yes
+    actions:
+      - translated_dialog spyder_dragonscave_drokoro1
+      - wild_encounter drokoro,50,3,,cave
+      - set_variable dragonscavedrokoro:yes
+      - remove_npc spyder_drokoro
   Create Mal:
     x: 7
     y: 10

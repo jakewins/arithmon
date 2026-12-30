@@ -1,7 +1,10 @@
 import type { ActionDef, EventAction, EventContext, EventDef, OpenScreen } from "./types";
 
+const TEXTS = ["dialog", "translated_dialog"];
+
 export class RunningEvent {
   readonly def: EventDef;
+  private actions: ActionDef[];
   private nextIndex = 0;
   private closedScreen?: string;
   private updated = false;
@@ -11,6 +14,7 @@ export class RunningEvent {
 
   constructor(def: EventDef) {
     this.def = def;
+    this.actions = def.actions;
   }
 
   get done(): boolean {
@@ -27,7 +31,13 @@ export class RunningEvent {
 
   /** The actions after the current one. */
   get rest(): ActionDef[] {
-    return this.def.actions.slice(this.nextIndex);
+    return this.actions.slice(this.nextIndex);
+  }
+
+  /** Go on without a word. */
+  dropTexts(): void {
+    this.actions = this.rest.filter(({ type }) => !TEXTS.includes(type));
+    this.nextIndex = 0;
   }
 
   /** Do nothing more. The event does not count as done, so it cannot start again before the party is healed. */
@@ -58,7 +68,7 @@ export class RunningEvent {
 
       let action = this._currentAction;
       if (!action) {
-        const def = this.def.actions[this.nextIndex++];
+        const def = this.actions[this.nextIndex++];
         action = def && createAction(def);
         if (!action) {
           this._done = true;
@@ -74,6 +84,7 @@ export class RunningEvent {
       if (!action.done) return;
 
       this._currentAction = undefined;
+      if (action.endsEvent) this._done = true;
       // Go round again: the event may have to wait for another screen of the same kind.
     }
   }

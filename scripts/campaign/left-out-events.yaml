@@ -177,29 +177,6 @@ spyder_scoop3:
           - start_battle player,spyder_scoop_donald
           - translated_dialog spyder_scoop_donald2
 
-spyder_scoop4:
-  Talk Landrace:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk LapinouA:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk LapinouB:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk LapinouC:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk CochiniA:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk CochiniB:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-  Talk CochiniC:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0300
-
 spyder_candy_town:
   Entry Candy:
     because: "Henrik would stand before the player for good: what sends him away needs `party_infected` (STORY-0281)."
@@ -215,12 +192,6 @@ spyder_candy_town:
     story: STORY-0303
   Seen Candy:
     because: "It opens the boat to this town, which the story of the town must check first."
-    story: STORY-0303
-  Talk Eliane 1:
-    because: "`cooldown_days` is missing, so it never runs. Eliane says nothing."
-    story: STORY-0303
-  Talk Eliane 2:
-    because: "`cooldown_days` is missing, so it never runs. Eliane says nothing."
     story: STORY-0303
 
 spyder_candy_house2:
@@ -270,20 +241,11 @@ spyder_candy_hospital3:
     story: STORY-0309
 
 spyder_dragonscave:
-  Get Drokoro:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0310
-  Get Drokoro (2):
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0310
   Remove Drokoro:
     because: "`remove_collision` is missing."
     story: STORY-0310
 
 spyder_dryadsgrove:
-  Get Volcoli:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0295
   Remove Volcoli:
     because: "`remove_collision` is missing."
     story: STORY-0295
@@ -296,26 +258,19 @@ spyder_dryadsgrove:
 
 spyder_datacenter:
   PC2:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC4 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC5 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC6 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
+    because: "Upstream's Kernel can be fought again and again. Ours is gone after `kernelquest:done`."
+    instead:
+      PC2:
+        x: 7
+        y: 3
+        conditions:
+          - is char_facing_tile player
+          - is button_pressed INTERACT
+          - not variable_set kernelquest:done
+        actions:
+          - translated_dialog spyder_data_pc02
+          - wild_encounter kernel,50,3
+          - set_variable kernelquest:done
   PC7 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC8 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC9 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
-    story: STORY-0313
-  PC10 No:
-    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    because: "Upstream gives it the right answer, `tallest:snarlon`. It would start a battle again without end."
     story: STORY-0313

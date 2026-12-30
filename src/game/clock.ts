@@ -13,6 +13,12 @@ export function isDaytime(): boolean {
   return hour >= 6 && hour < 18;
 }
 
+/** Counts the midnights of the computer's clock. The first day of the year 1 is 1, as upstream. */
+export function dayNumber(): number {
+  const time = now();
+  return Date.UTC(time.getFullYear(), time.getMonth(), time.getDate()) / 86_400_000 + 719_163;
+}
+
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const STAGES = ["night", "dawn", "morning", "afternoon", "dusk", "night"];
 

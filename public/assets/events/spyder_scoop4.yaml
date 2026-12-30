@@ -96,6 +96,27 @@ events:
       - not variable_set scooplandrace:yes
     actions:
       - create_npc spyder_scoop_landrace,10,8
+  Talk Landrace:
+    x: 10
+    y: 7
+    behav:
+      - talk spyder_scoop_landrace
+    conditions:
+      - not variable_set scooplandrace:yes
+    actions:
+      - translated_dialog spyder_scoop_landrace1
+      - wild_encounter sludgehog,40,3,,interior
+      - translated_dialog spyder_scoop_landrace2
+      - set_variable scooplandrace:yes
+      - remove_npc spyder_scoop_landrace
+      - pathfind spyder_scoop_weaver,11,3
+      - remove_npc spyder_scoop_weaver
+      - pathfind spyder_scoop_arachne,10,4
+      - char_face spyder_scoop_arachne,down
+      - translated_dialog spyder_scoop_landrace3
+      - pathfind spyder_scoop_arachne,10,3
+      - char_face spyder_scoop_arachne,right
+      - remove_npc spyder_scoop_arachne
   Create LapinouA:
     x: 2
     y: 4
@@ -104,6 +125,19 @@ events:
       - not variable_set scooplapinoua:yes
     actions:
       - create_npc spyder_scoop_lapinoua,2,4,wander
+  Talk LapinouA:
+    x: 1
+    y: 4
+    behav:
+      - talk spyder_scoop_lapinoua
+    conditions:
+      - not variable_set scooplapinoua:yes
+    actions:
+      - translated_dialog spyder_scoop_lapinou1
+      - wild_encounter lapinou,30,3,,interior
+      - translated_dialog spyder_scoop_lapinou2
+      - set_variable scooplapinoua:yes
+      - remove_npc spyder_scoop_lapinoua
   Create LapinouB:
     x: 10
     y: 16
@@ -112,6 +146,19 @@ events:
       - not variable_set scooplapinoub:yes
     actions:
       - create_npc spyder_scoop_lapinoub,2,4,wander
+  Talk LapinouB:
+    x: 9
+    y: 16
+    behav:
+      - talk spyder_scoop_lapinoub
+    conditions:
+      - not variable_set scooplapinoub:yes
+    actions:
+      - translated_dialog spyder_scoop_lapinou1
+      - wild_encounter lapinou,30,3,,interior
+      - translated_dialog spyder_scoop_lapinou2
+      - set_variable scooplapinoub:yes
+      - remove_npc spyder_scoop_lapinoub
   Create LapinouC:
     x: 2
     y: 16
@@ -120,6 +167,19 @@ events:
       - not variable_set scooplapinouc:yes
     actions:
       - create_npc spyder_scoop_lapinouc,2,16,wander
+  Talk LapinouC:
+    x: 1
+    y: 16
+    behav:
+      - talk spyder_scoop_lapinouc
+    conditions:
+      - not variable_set scooplapinouc:yes
+    actions:
+      - translated_dialog spyder_scoop_lapinou1
+      - wild_encounter lapinou,30,3,,interior
+      - translated_dialog spyder_scoop_lapinou2
+      - set_variable scooplapinouc:yes
+      - remove_npc spyder_scoop_lapinouc
   Create CochiniA:
     x: 5
     y: 10
@@ -128,6 +188,19 @@ events:
       - not variable_set scoopcochinia:yes
     actions:
       - create_npc spyder_scoop_cochinia,5,10,wander
+  Talk CochiniA:
+    x: 4
+    y: 10
+    behav:
+      - talk spyder_scoop_cochinia
+    conditions:
+      - not variable_set scoopcochinia:yes
+    actions:
+      - translated_dialog spyder_scoop_cochini1
+      - wild_encounter cochini,30,3,,interior
+      - translated_dialog spyder_scoop_cochini2
+      - set_variable scoopcochinia:yes
+      - remove_npc spyder_scoop_cochinia
   Create CochiniB:
     x: 2
     y: 19
@@ -136,6 +209,19 @@ events:
       - not variable_set scoopcochinib:yes
     actions:
       - create_npc spyder_scoop_cochinib,2,19,wander
+  Talk CochiniB:
+    x: 1
+    y: 19
+    behav:
+      - talk spyder_scoop_cochinib
+    conditions:
+      - not variable_set scoopcochinib:yes
+    actions:
+      - translated_dialog spyder_scoop_cochini1
+      - wild_encounter cochini,30,3,,interior
+      - translated_dialog spyder_scoop_cochini2
+      - set_variable scoopcochinib:yes
+      - remove_npc spyder_scoop_cochinib
   Create CochiniC:
     x: 10
     y: 18
@@ -144,6 +230,19 @@ events:
       - not variable_set scoopcochinic:yes
     actions:
       - create_npc spyder_scoop_cochinic,10,18,wander
+  Talk CochiniC:
+    x: 9
+    y: 18
+    behav:
+      - talk spyder_scoop_cochinic
+    conditions:
+      - not variable_set scoopcochinic:yes
+    actions:
+      - translated_dialog spyder_scoop_cochini1
+      - wild_encounter cochini,30,3,,interior
+      - translated_dialog spyder_scoop_cochini2
+      - set_variable scoopcochinic:yes
+      - remove_npc spyder_scoop_cochinic
   Environment:
     x: 1
     y: 0

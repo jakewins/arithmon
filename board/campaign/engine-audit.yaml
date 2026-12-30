@@ -116,6 +116,13 @@ actions:
       note: "The player's volume also applies in battle, where upstream ignores it.",
     }
   play_sound: { status: matches, note: "The campaign's one sound here is coinecho." }
+  random_integer: { status: matches }
+  set_random_variable: { status: matches }
+  wild_encounter:
+    {
+      status: differs,
+      note: "With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them.",
+    }
   random_encounter:
     {
       status: differs,
@@ -177,6 +184,11 @@ actions:
   wait: { status: matches }
   unlock_controls: { status: matches, note: "Takes away one lock." }
 conditions:
+  cooldown_days:
+    {
+      status: differs,
+      note: "The wait starts when the event has run, not when it is asked, so the gardener gives her present. A wait that is more than a week too long, from a wrong clock, starts again.",
+    }
   battle_outcome:
     { status: matches, note: "The player only. No campaign event asks about another fighter." }
   battle_outcome_count: { status: matches, note: "The player only." }

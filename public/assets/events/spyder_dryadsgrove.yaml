@@ -640,6 +640,20 @@ events:
       - add_monster noctalo,50,spyder_dryadsgrove_aquemini,5,10
       - start_battle player,spyder_dryadsgrove_aquemini
       - char_talk spyder_dryadsgrove_aquemini,post_battle_lose
+  Get Volcoli:
+    x: 6
+    y: 18
+    width: 2
+    height: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set dryadsgrovevolcoli:yes
+    actions:
+      - translated_dialog spyder_dryadsgrove_volcoli1
+      - wild_encounter volcoli,50,3
+      - set_variable dryadsgrovevolcoli:yes
+      - remove_npc spyder_volcoli
   Create Ignatia:
     x: 24
     y: 8

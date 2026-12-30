@@ -9,7 +9,7 @@ import {
 import { isDaytime } from "../../clock";
 import { Monster, getLeadMonster } from "../../model/Monster";
 import { session } from "../../session";
-import { debugBridge } from "../../debug";
+import { startWildBattle } from "../wildBattle";
 
 /**
  * Tuxemon syntax:
@@ -63,20 +63,7 @@ class RandomEncounterAction implements EventAction {
     }
     const enemyMonster = Monster.spawn(wild.slug, wild.level);
     enemyMonster.expModifier = wild.expModifier;
-    debugBridge.emit("encounter_started", { monster: wild.slug, level: wild.level });
-
-    ctx.scene.scene.pause();
-    ctx.scene.scene.launch("CombatScene", {
-      playerMonster: lead,
-      enemyMonster,
-      party: session.player.monsters,
-      inventory: session.player.inventory,
-      environment: session.environment,
-    });
-
-    ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {
-      this.done = true;
-    });
+    startWildBattle(ctx, lead, enemyMonster, () => (this.done = true));
   }
 
   update(): void {

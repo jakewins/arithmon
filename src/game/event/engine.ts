@@ -128,6 +128,9 @@ import "./conditions/checkMaxTech";
 import "./conditions/tilePropertyUpdated";
 import "./conditions/stepTracker";
 import "./conditions/charMoved";
+import "./actions/wildEncounter";
+import "./actions/randomVariable";
+import "./conditions/cooldownDays";
 
 /**
  * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,
@@ -208,10 +211,20 @@ export class EventEngine {
     for (const event of this.running) {
       event.step(stepCtx, dt, (def) => this.actionFor(ctx, event.def, def));
     }
+    for (const event of this.running) if (event.done) this.tellConditions(ctx, event.def);
     this.running = this.running.filter((event) => !event.done);
   }
 
-  /** The event of a battle that the player just lost ends there, and frees the controls. */
+  private tellConditions(ctx: EventContext, { conditions }: EventDef): void {
+    for (const { operator, type, args } of conditions) {
+      if (operator === "is") createCondition(type, args).onEventEnd?.(ctx);
+    }
+  }
+
+  /**
+   * The event of a battle that the player just lost ends there, and frees the controls. After `wild_encounter`
+   * it goes on as upstream, where the journey hides its texts.
+   */
   private stopLostBattles(ctx: EventContext): void {
     // No journey follows if the player stands on the stored tile. Then the trainer can be fought again.
     this.running = this.running.filter(
@@ -220,7 +233,12 @@ export class EventEngine {
     for (const event of this.running) {
       const { currentAction } = event;
       if (currentAction?.screen !== "CombatState" || !currentAction.done) continue;
-      if (!isPartyDefeated(ctx.session) || hasLoseScene(event.rest, this.events)) continue;
+      if (!isPartyDefeated(ctx.session)) continue;
+      if (currentAction.type === "wild_encounter") {
+        event.dropTexts();
+        continue;
+      }
+      if (hasLoseScene(event.rest, this.events)) continue;
       event.stop(ctx);
       this.screens = this.screens.filter((s) => s.action && s.action !== currentAction);
       ctx.controls.locked = false;

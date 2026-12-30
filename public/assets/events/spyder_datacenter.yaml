@@ -324,6 +324,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen3:yes
       - remove_npc spyder_datacenter_s3
+  PC8 No:
+    x: 15
+    y: 12
+    conditions:
+      - is variable_set smallest:squink
+      - is variable_set smallest:possessun
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen4:yes
+      - remove_npc spyder_datacenter_s4
   PC8 Yes:
     x: 14
     y: 12
@@ -333,6 +344,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen4:yes
       - remove_npc spyder_datacenter_s4
+  PC10 No:
+    x: 18
+    y: 17
+    conditions:
+      - is variable_set binary193:statursus
+      - is variable_set binary193:exclawvate
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen2:yes
+      - remove_npc spyder_datacenter_s2
   PC10 Yes:
     x: 17
     y: 17
@@ -342,6 +364,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen2:yes
       - remove_npc spyder_datacenter_s2
+  PC9 No:
+    x: 12
+    y: 17
+    conditions:
+      - is variable_set heaviest:apeoro
+      - is variable_set heaviest:mauai
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen1:yes
+      - remove_npc spyder_datacenter_s1
   PC9 Yes:
     x: 11
     y: 17
@@ -351,6 +384,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen1:yes
       - remove_npc spyder_datacenter_s1
+  PC5 No:
+    x: 12
+    y: 7
+    conditions:
+      - is variable_set binary144:rhincus
+      - is variable_set binary144:drokoro
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen6:yes
+      - remove_npc spyder_datacenter_s6
   PC5 Yes:
     x: 11
     y: 7
@@ -360,6 +404,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen6:yes
       - remove_npc spyder_datacenter_s6
+  PC6 No:
+    x: 18
+    y: 7
+    conditions:
+      - is variable_set binary77:ruption
+      - is variable_set binary77:narcileaf
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen7:yes
+      - remove_npc spyder_datacenter_s7
   PC6 Yes:
     x: 17
     y: 7
@@ -369,6 +424,17 @@ events:
       - translated_dialog generic_right
       - set_variable datascreen7:yes
       - remove_npc spyder_datacenter_s7
+  PC4 No:
+    x: 5
+    y: 7
+    conditions:
+      - is variable_set lightest:furnursus
+      - is variable_set lightest:woodoor
+    actions:
+      - translated_dialog generic_wrong
+      - wild_encounter blasdoor,40,3
+      - set_variable datascreen5:yes
+      - remove_npc spyder_datacenter_s5
   PC4 Yes:
     x: 4
     y: 7
@@ -441,3 +507,14 @@ events:
       - is battle_outcome player,won,spyder_datacenter_onnes
     actions:
       - char_talk spyder_datacenter_onnes,post_battle_lose
+  PC2:
+    x: 7
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set kernelquest:done
+    actions:
+      - translated_dialog spyder_data_pc02
+      - wild_encounter kernel,50,3
+      - set_variable kernelquest:done
