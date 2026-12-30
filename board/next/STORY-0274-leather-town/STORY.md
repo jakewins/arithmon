@@ -48,7 +48,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - maps/spyder_leather_town.tmx
 - maps/spyder_leather_scoop.tmx
-- maps/spyder_leather_center.yaml
+- maps/spyder_leather_center.tmx, maps/spyder_leather_center.yaml, maps/spyder_cathedral.yaml
+- maps/spyder_leather_house1.tmx, maps/spyder_leather_house2.tmx
+- mods/radio_data.yaml (below `upstream/`), for the radio in house 1
 - db/npc for the characters named above
 
 ## Our files
@@ -85,7 +87,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Exits north to Route 3, west to Route D and east to City Park all work.
+- [ ] Exits north to Route 3 and east to City Park work on foot. The four exits west to Route D are on the river: no way on foot, only for a swimmer (STORY-0307).
 - [ ] The open air cafe heals and becomes the place to wake up in.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
