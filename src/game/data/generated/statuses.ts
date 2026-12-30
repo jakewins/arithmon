@@ -21,6 +21,7 @@ export const STATUSES: Record<string, StatusRecord> = {
     onNegative: "replaced",
     persists: true,
     amount: 8,
+    typeFactors: { fire: 0, frost: 2 },
     stats: {},
   },
   chargedup: {
@@ -204,6 +205,7 @@ export const STATUSES: Record<string, StatusRecord> = {
     onNegative: "replaced",
     persists: true,
     amount: 8,
+    typeFactors: { venom: 0 },
     stats: {},
   },
   prickly: {

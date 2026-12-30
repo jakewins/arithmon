@@ -76,6 +76,7 @@ interface UpstreamStatus {
   bond?: boolean;
   behaviors: { persists_after_combat?: boolean };
   stat_modifiers?: Record<string, { value: number; operation: string }>;
+  modifiers: { attribute: string; values: string[]; multiplier: number }[];
   use_success: string | null;
 }
 interface ShapeRecord {
@@ -319,6 +320,8 @@ function techniquesSource(slugs: string[]): string {
 function toStatus(up: UpstreamStatus, names: Map<string, string>): StatusRecord {
   const { effects, stat_modifiers: stats = {} } = up;
   if (Object.values(stats).some((s) => s.operation !== "*")) throw new Error(`${up.slug}: not *`);
+  if (up.modifiers.some((m) => m.attribute !== "type")) throw new Error(`${up.slug}: not a type`);
+  const factors = up.modifiers.flatMap((m) => m.values.map((type) => [type, m.multiplier]));
   const [amount, words] = effects.find((e) => e.parameters)?.parameters ?? [];
   const ranges = words?.split(":").filter((w) => RANGES.includes(w));
   return {
@@ -334,6 +337,7 @@ function toStatus(up: UpstreamStatus, names: Map<string, string>): StatusRecord 
     amount: amount === undefined ? undefined : Number(amount),
     loss: Number(words) || undefined,
     ranges: (ranges?.length ? ranges : undefined) as StatusRecord["ranges"],
+    typeFactors: factors.length ? Object.fromEntries(factors) : undefined,
     stats: Object.fromEntries(
       Object.entries(stats).map(([stat, { value }]) => [stat === "armour" ? "armor" : stat, value]),
     ),

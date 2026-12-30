@@ -4,7 +4,7 @@ import type { Target, TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import type { Monster } from "../model/Monster";
 import { calculateDamage, healingOf, heldFactor, rollAccuracy, sunHealingOf } from "./formula";
-import { applyStatus } from "./statusHandler";
+import { applyStatus, immunity } from "./statusHandler";
 
 export interface TechniqueUse {
   user: Monster;
@@ -89,7 +89,11 @@ export function executeTechnique(use: TechniqueUse): TechniqueResult {
       }
       case "status":
         if (!takesHold()) break;
-        for (const monster of monstersOf(effect.targets)) applyStatus(monster, effect.status, user);
+        for (const monster of monstersOf(effect.targets)) {
+          const immune = immunity(monster, effect.status);
+          if (immune) texts.push(immune);
+          else applyStatus(monster, effect.status, user);
+        }
         worked = true;
         break;
       case "cure":
@@ -162,12 +166,15 @@ export function executeTechnique(use: TechniqueUse): TechniqueResult {
         worked = true;
         break;
       }
-      case "passOn":
+      case "passOn": {
         if (!hit || user.status?.slug !== effect.status) break;
-        foe.status = user.status;
+        const immune = immunity(foe, effect.status);
+        if (immune) texts.push(immune);
+        else foe.status = user.status;
         user.status = null;
         worked = true;
         break;
+      }
       case "scope": {
         const { armor, dodge, melee, ranged, speed } = foe;
         texts.push(`AR:${armor} DE:${dodge} ME:${melee} RD:${ranged} SD:${speed}`);

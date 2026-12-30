@@ -1,4 +1,5 @@
 import type { Monster } from "../model/Monster";
+import type { ElementSlug } from "./elements";
 import type { TechniqueRange } from "./techniques";
 
 export { STATUSES } from "./generated/statuses";
@@ -29,6 +30,8 @@ export interface StatusRecord {
   loss?: number;
   /** The techniques that it is about. */
   ranges?: TechniqueRange[];
+  /** Factors of the health that it takes, by the type of the monster. 0: it cannot get the status. */
+  typeFactors?: Partial<Record<ElementSlug, number>>;
   /** Factors. */
   stats: Partial<Record<BattleStat, number>>;
 }

@@ -21,7 +21,7 @@
 - Speed keeps upstream's odd rule that the lower number acts first, so a slowed or softened monster acts earlier.
 - **Poison takes no health on the way**, by decision. Upstream takes 1 health at the tenth step of a monster's life and never again
   (B11), although its record says 1 for each 10 steps.
-- Fire monsters can burn and venom ones can be poisoned, as upstream plays.
+- Fire monsters can burn and venom ones can be poisoned, as upstream plays. (Changed: see the end.)
 - A monster that loses its turn pays no Dark Power.
 - The text of Elemental Shield also shows once when it comes, so that the player learns what it is.
 
@@ -41,7 +41,8 @@ records count:
 
 - the changes of stats of all statuses (`battleStat`),
 - Elemental Shield, and with STORY-0269 also Prickly, Feedback, Retaliate and Revenge (`endTurnStatus`),
-- Die Hard (`afterHealthChange`).
+- Die Hard (`afterHealthChange`),
+- types that a burn or poison does not harm, or harms more (`typeFactor`; added after the review, see the end).
 
 Poison and burns last until something ends them, also after the battle. What ends them, up to Leather Town:
 
@@ -87,3 +88,18 @@ Revenge Stance (STORY-0269) to its user. A bad status still goes to the foe: Sle
   rule that the records count this would be the other way round. It needs a decision.
 - Life Surge leaves its user exhausted at once, as upstream.
 - "is having their lifeforce stolen" also shows when the thief is at full health and takes nothing, as upstream.
+
+## 2026-12-30: types that a status does not harm
+
+Decided by the coordinator, by the rule that the records count: fire monsters cannot burn, venom ones cannot be poisoned, and a burn
+takes a quarter of a frost monster's health at the end of a turn, not an eighth. With two types the lowest factor counts, as in upstream's
+code. No other record of a status or technique names types. Items that a monster holds can protect it too: STORY-0282.
+
+- Upstream has the words, "Agnite is immune to Burn", at the end of the turn, when it takes the status away again. Here the status
+  does not come at all, so they follow the technique, and there is no icon. The monster keeps the status that it had.
+- A monster that changes its type while it burns loses the burn at the end of the turn, with the same words.
+- Suck Poison against a venom monster ends the user's poison.
+- A fire monster that burns in an old save has no burn after loading.
+
+Checked in the running game: Tinder on a fire monster and Poison Courtship on a venom one show the words and no icon; a frost
+monster with 300 health lost 75.

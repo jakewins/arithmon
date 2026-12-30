@@ -75,7 +75,9 @@ The part of `capture.py` is in brackets.
 
 - Stats change by upstream's records from the end of the turn in which the status came (B6), and Elemental Shield strikes
   back by its record (B7). Otherwise techniques such as Boulder or Fume would do nothing.
-- Walking and immunity are as upstream plays: no loss of health on the way (B11), no immunity.
+- Types count as the records say: no burn on a fire monster, no poison on a venom one, and twice the harm of a burn on a frost
+  one. Of all records of statuses only burn and poison name types.
+- Walking is as upstream plays: no loss of health on the way (B11).
 
 ## Assets
 

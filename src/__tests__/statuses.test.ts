@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calculateDamage } from "../game/combat/formula";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
 import { applyStatus, itemRefusal } from "../game/combat/statusHandler";
+import type { ElementSlug } from "../game/data/elements";
 import { STATUSES } from "../game/data/statuses";
 import { TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
@@ -330,6 +331,42 @@ it("finds money, and a miss hurts the user", () => {
   dice.mockReturnValue(0.7);
   turn("goldDigger");
   expect([machine.foundMoney, mine.currentHp]).toEqual([17, 583]);
+});
+
+describe("types that a status does not harm, or harms more", () => {
+  it.each([
+    ["tinder", "fire", "Rockat is immune to Burn", undefined, 600],
+    ["spitPoison", "venom", "Rockat is immune to Poison", undefined, 600],
+    ["tinder", "frost", "Rockat takes damage from burns.", "burn", 400],
+    ["tinder", "venom", "Rockat takes damage from burns.", "burn", 500],
+  ])("%s on %s", (technique, type, text, status, health) => {
+    foe.elements = [type as ElementSlug, "earth"];
+    mine.melee = mine.ranged = 0;
+    mine.techniques = [TECHNIQUES[technique]];
+    expect(turn(technique).join()).toContain(text);
+    expect([foe.status?.slug, foe.currentHp]).toEqual([status, health]);
+  });
+
+  it("an immune monster keeps the status that it has", () => {
+    foe.elements = ["fire"];
+    applyStatus(foe, "poison");
+    applyStatus(foe, "burn");
+    expect(foe.status?.slug).toBe("poison");
+  });
+
+  it("a burn ends when its monster becomes a fire one", () => {
+    applyStatus(foe, "burn");
+    foe.elements = ["fire"];
+    expect(turn().join()).toContain("Rockat is immune to Burn");
+    expect([foe.status, foe.currentHp]).toEqual([null, 600]);
+  });
+
+  it("Suck Poison on a venom monster ends the poison", () => {
+    applyStatus(mine, "poison");
+    foe.elements = ["venom"];
+    expect(turn("suckPoison").join()).toContain("Rockat is immune to Poison");
+    expect([mine.status, foe.status]).toEqual([null, null]);
+  });
 });
 
 it("Suck Poison gives the user's poison to the foe", () => {

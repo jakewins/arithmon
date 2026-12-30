@@ -5,10 +5,24 @@ import { calculateDamage } from "./formula";
 
 // The rules are in baseline/battle/status-damage and baseline/battle/status-control.
 
+/** How much of a status's harm a monster of its types takes. The lowest factor counts. */
+function typeFactor({ elements }: Monster, slug: string): number {
+  const factors = STATUSES[slug].typeFactors ?? {};
+  const found = elements.flatMap((element) => factors[element] ?? []);
+  return found.length ? Math.min(...found) : 1;
+}
+
+/** What to say if the monster cannot get the status, or null. */
+export function immunity(monster: Monster, slug: string): string | null {
+  if (typeFactor(monster, slug) > 0) return null;
+  return `${monster.name} is immune to ${STATUSES[slug].name}`;
+}
+
 /** Give a status, which replaces the one that the monster has, or ends it, by their kinds. */
 export function applyStatus(monster: Monster, slug: string, giver?: Monster): void {
   const record = STATUSES[slug];
   if (!record) throw new Error(`Unknown status: ${slug}`);
+  if (immunity(monster, slug)) return;
   const old = monster.status;
   if (old?.slug === slug) {
     monster.status = { ...old, turns: 0 };
@@ -155,9 +169,16 @@ export function endTurnStatus(monster: Monster, hit?: Hit): string | null {
 
   switch (status.slug) {
     case "poison":
-    case "burn":
-      loseHealth(monster, share);
+    case "burn": {
+      // Its type can have changed since it got the status.
+      const immune = immunity(monster, status.slug);
+      if (immune) {
+        monster.status = null;
+        return immune;
+      }
+      loseHealth(monster, Math.floor((maxHp / amount!) * typeFactor(monster, status.slug)));
       break;
+    }
     case "recover": {
       const healing = Math.min(share, maxHp - monster.currentHp);
       if (healing === 0) return null;
