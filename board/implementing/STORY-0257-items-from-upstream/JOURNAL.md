@@ -79,3 +79,8 @@ and the sell list leaves out what upstream marks as not for resale. The rest of 
 
 - How the sounds sound. The scripts read which sounds the game asks for.
 - `qa/combat-recharge-math.ts` was not run again. It timed out before the rebase.
+
+## 2026-12-30: review, changes requested
+
+One todo: in a slow moment, fast presses use up several items or pick the wrong row. The rest passes, see QA.md.
+The faults of the shop screen that `main` has too are now a criterion of STORY-0264.

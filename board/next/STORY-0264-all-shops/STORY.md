@@ -42,6 +42,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - [ ] The inventory shows all shops as `matches`.
 - [ ] Stock runs down, is kept in the save and comes back as upstream does.
+- [ ] No text overlaps or leaves the panel. Today "Sold Revive for 750G!" runs into "ESC: Close", and the sell list runs off the screen after ten kinds of items.
 - [ ] Items upstream marks as not for resale cannot be sold.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
