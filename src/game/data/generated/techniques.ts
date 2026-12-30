@@ -15,7 +15,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "adamantine",
@@ -29,7 +28,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "airChain",
@@ -42,8 +40,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: -1,
     recharge: 1,
-    effects: [],
-    unbuilt: ["multiattack 3"],
+    effects: [{ kind: "multi", times: 3 }],
   },
   {
     slug: "allIn",
@@ -57,7 +54,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 3,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "altitude",
@@ -72,12 +68,11 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     successText: "{user} flies up high!",
     failText: "{user} fails to gain altitude!",
-    effects: [],
+    effects: [{ kind: "hide", landing: "hawk" }],
     foeConditions: [
       { status: "grabbed", isPresent: false },
       { status: "stuck", isPresent: false },
     ],
-    unbuilt: ["disappear hawk"],
   },
   {
     slug: "amnesia",
@@ -95,7 +90,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "exhausted", targets: ["foe", "user"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "ants",
@@ -109,7 +103,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "earth", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "arcaneEye",
@@ -123,7 +116,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "elementalshield", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "assault",
@@ -137,7 +129,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "avalanche",
@@ -154,7 +145,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "exhausted", targets: ["foe"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "barking",
@@ -168,7 +158,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "batteryAcid",
@@ -182,7 +171,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "batteryDischarge",
@@ -196,7 +184,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }, { kind: "healShare", share: 0.2 }],
-    unbuilt: [],
   },
   {
     slug: "beam",
@@ -210,7 +197,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "berserk",
@@ -224,7 +210,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 2,
     effects: [{ kind: "status", status: "enraged", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "bitingWinds",
@@ -238,7 +223,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 2,
     effects: [{ kind: "status", status: "softened", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "blade",
@@ -252,7 +236,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "bloodBond",
@@ -269,7 +252,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "lifeleech", targets: ["foe", "user"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "bloodNets",
@@ -283,7 +265,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "lifeleech", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "blossom",
@@ -297,7 +278,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }, { kind: "healShare", share: 0.2 }],
-    unbuilt: [],
   },
   {
     slug: "boulder",
@@ -311,7 +291,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "hardshell", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "breath",
@@ -325,7 +304,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "noddingoff", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "breatheFire",
@@ -339,7 +317,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "bubbleTrap",
@@ -353,7 +330,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe", "user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "bullet",
@@ -367,7 +343,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "burrowBlast",
@@ -382,12 +357,11 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     successText: "{user} digs a hole and hides!",
     failText: "{user} fails to dig a hole!",
-    effects: [],
+    effects: [{ kind: "hide", landing: "strike" }],
     foeConditions: [
       { status: "grabbed", isPresent: false },
       { status: "stuck", isPresent: false },
     ],
-    unbuilt: ["disappear strike"],
   },
   {
     slug: "buzz",
@@ -401,7 +375,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "canine",
@@ -415,7 +388,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "wild", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "catCalling",
@@ -429,7 +401,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "charmed", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "causticSpray",
@@ -443,7 +414,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "chameleon",
@@ -460,7 +430,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "hardshell", targets: ["user"] },
       { kind: "element", element: "wood", targets: ["user"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "changeling",
@@ -474,7 +443,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "chillMist",
@@ -488,7 +456,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 1,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "clairaudience",
@@ -502,7 +469,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "feedback", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "clampOn",
@@ -519,7 +485,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "diehard", targets: ["user"] },
       { kind: "status", status: "grabbed", targets: ["foe"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "combatClone",
@@ -532,8 +497,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: -1,
     recharge: 3,
-    effects: [{ kind: "status", status: "elementalshield", targets: ["user"] }],
-    unbuilt: ["foresight 3"],
+    effects: [
+      { kind: "foresight", turns: 3 },
+      { kind: "status", status: "elementalshield", targets: ["user"] },
+    ],
   },
   {
     slug: "conjurer",
@@ -547,7 +514,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "constrict",
@@ -561,7 +527,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "crushingBite",
@@ -575,7 +540,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "crystal",
@@ -589,7 +553,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "cuttingLeaves",
@@ -603,7 +566,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 3,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "damageDivision",
@@ -617,7 +579,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 3,
     effects: [{ kind: "healShare", share: 0.5 }],
-    unbuilt: [],
   },
   {
     slug: "demiurge",
@@ -635,7 +596,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "confused", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "depthCharge",
@@ -650,12 +610,11 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     successText: "{user} dives underwater!",
     failText: "{user} fails to submerge!",
-    effects: [],
+    effects: [{ kind: "hide", landing: "strike" }],
     foeConditions: [
       { status: "grabbed", isPresent: false },
       { status: "stuck", isPresent: false },
     ],
-    unbuilt: ["disappear strike"],
   },
   {
     slug: "diet",
@@ -669,7 +628,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "diehard", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "divinityBeam",
@@ -683,7 +641,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "dreamwalk",
@@ -698,7 +655,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     effects: [{ kind: "damage" }],
     foeConditions: [{ status: "noddingoff", isPresent: true }],
-    unbuilt: [],
   },
   {
     slug: "earthquake",
@@ -712,7 +668,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "eggSmash",
@@ -726,7 +681,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "electricMultibite",
@@ -739,8 +693,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 1,
     recharge: 3,
-    effects: [{ kind: "status", status: "slow", targets: ["foe"] }],
-    unbuilt: ["multiattack 2"],
+    effects: [
+      { kind: "status", status: "slow", targets: ["foe"] },
+      { kind: "multi", times: 2 },
+    ],
   },
   {
     slug: "electricalStorm",
@@ -754,7 +710,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "electroplate",
@@ -768,7 +723,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "metal", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "energyBeam",
@@ -782,7 +736,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "status", status: "burn", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "energyClaws",
@@ -796,7 +749,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "sniping", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "energyField",
@@ -813,7 +765,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "charging", targets: ["user"] },
       { kind: "status", status: "exhausted", targets: ["foe"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "entomb",
@@ -827,7 +778,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "evasion",
@@ -841,7 +791,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 2,
     effects: [{ kind: "status", status: "focused", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "eyebite",
@@ -855,7 +804,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 3,
     effects: [{ kind: "status", status: "exhausted", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "feint",
@@ -873,7 +821,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "cure", which: "positive", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "fester",
@@ -891,7 +838,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "festering", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "fiery",
@@ -905,7 +851,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "fire", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "fireBall",
@@ -919,7 +864,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "fireClaw",
@@ -933,7 +877,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "burn", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "fireShield",
@@ -950,7 +893,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "elementalshield", targets: ["user"] },
       { kind: "status", status: "burn", targets: ["foe"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "firestorm",
@@ -964,7 +906,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "flamethrower",
@@ -978,7 +919,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "burn", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "fledgling",
@@ -992,7 +932,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "flood",
@@ -1006,7 +945,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 1,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "flow",
@@ -1020,7 +958,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "flowerArmor",
@@ -1034,7 +971,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "elementalshield", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "flowerBloom",
@@ -1048,7 +984,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 3,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "fluffUp",
@@ -1062,7 +997,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "font",
@@ -1076,7 +1010,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "frighten",
@@ -1090,7 +1023,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 2,
     effects: [{ kind: "status", status: "sniping", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "frostbite",
@@ -1107,7 +1039,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "poison", targets: ["foe"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "fume",
@@ -1121,7 +1052,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "enraged", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "fungalSpore",
@@ -1135,7 +1065,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "lifeleech", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "geyser",
@@ -1149,7 +1078,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "water", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "giveAll",
@@ -1163,7 +1091,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "exhausted", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "glower",
@@ -1177,7 +1104,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 2,
     effects: [{ kind: "status", status: "softened", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "gnaw",
@@ -1191,7 +1117,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "goad",
@@ -1205,7 +1130,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 2,
     effects: [{ kind: "status", status: "enraged", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "goldDigger",
@@ -1218,8 +1142,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: -2,
     recharge: 1,
-    effects: [],
-    unbuilt: ["money"],
+    effects: [{ kind: "money" }],
   },
   {
     slug: "gourmet",
@@ -1233,7 +1156,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }, { kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "greenstone",
@@ -1247,7 +1169,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "grinding",
@@ -1261,7 +1182,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "gust",
@@ -1275,7 +1195,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "hallucinogenSpore",
@@ -1289,7 +1208,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "confused", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "hammerhead",
@@ -1303,7 +1221,19 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
+  },
+  {
+    slug: "hawk",
+    name: "Hawk",
+    types: ["sky"],
+    range: "touch",
+    power: 1.5,
+    accuracy: 1,
+    potency: 0,
+    healingPower: 0,
+    speed: 0,
+    recharge: 1,
+    effects: [{ kind: "damage" }],
   },
   {
     slug: "hibernate",
@@ -1320,7 +1250,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "noddingoff", targets: ["user"] },
       { kind: "healShare", share: 0.66 },
     ],
-    unbuilt: [],
   },
   {
     slug: "horn",
@@ -1334,7 +1263,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "iceClaw",
@@ -1348,7 +1276,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "iceShield",
@@ -1365,7 +1292,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "elementalshield", targets: ["user"] },
       { kind: "status", status: "slow", targets: ["foe"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "iceStorm",
@@ -1379,7 +1305,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "icicleSpear",
@@ -1393,7 +1318,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "infectiousBite",
@@ -1407,7 +1331,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 2,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "insanity",
@@ -1421,7 +1344,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "diehard", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "invictus",
@@ -1439,7 +1361,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "grabbed", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "kindlingFlame",
@@ -1453,7 +1374,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "enraged", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "kraken",
@@ -1467,7 +1387,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lantern",
@@ -1481,7 +1400,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "laserBeam",
@@ -1495,7 +1413,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 4,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lava",
@@ -1509,7 +1426,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "burn", targets: ["user", "foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "leafBarrage",
@@ -1522,8 +1438,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: -1,
     recharge: 1,
-    effects: [],
-    unbuilt: ["multiattack 2"],
+    effects: [{ kind: "multi", times: 2 }],
   },
   {
     slug: "leafStab",
@@ -1537,7 +1452,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "burn", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "levitate",
@@ -1552,7 +1466,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 2,
     successText: "{user} rose higher into the air.",
     effects: [{ kind: "status", status: "sniping", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "lickLash",
@@ -1566,7 +1479,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lifeSurge",
@@ -1580,7 +1492,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "chargedup", targets: ["user"] }, { kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "lightningSpheres",
@@ -1594,7 +1505,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lineage",
@@ -1608,7 +1518,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lockHorns",
@@ -1622,7 +1531,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "harpooned", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "lust",
@@ -1636,7 +1544,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "charmed", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "magma",
@@ -1650,7 +1557,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "magneticBody",
@@ -1664,7 +1570,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "grabbed", targets: ["user", "foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "meltdown",
@@ -1678,7 +1583,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "mending",
@@ -1692,7 +1596,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 1,
     effects: [{ kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "midnightMantle",
@@ -1706,7 +1609,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "mindExplosion",
@@ -1724,7 +1626,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "confused", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "mindVise",
@@ -1738,7 +1639,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "mobbing",
@@ -1752,7 +1652,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "muck",
@@ -1766,7 +1665,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "muddle",
@@ -1780,7 +1678,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "focused", targets: ["user", "foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "mudslide",
@@ -1794,7 +1691,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 2,
     effects: [{ kind: "status", status: "softened", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "mysticBlending",
@@ -1812,7 +1708,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "focused", targets: ["user"] },
       { kind: "heal" },
     ],
-    unbuilt: [],
   },
   {
     slug: "needle",
@@ -1826,7 +1721,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "negation",
@@ -1840,7 +1734,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "nest",
@@ -1854,7 +1747,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "sniping", targets: ["user"] }, { kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "neutralize",
@@ -1867,8 +1759,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 1,
     recharge: 1,
-    effects: [{ kind: "cure", which: "all", targets: ["user", "foe"] }],
-    unbuilt: ["reverse enemy_team:own_team"],
+    effects: [
+      { kind: "cure", which: "all", targets: ["user", "foe"] },
+      { kind: "ownElements", targets: ["foe", "user"] },
+    ],
   },
   {
     slug: "oedipus",
@@ -1886,7 +1780,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "confused", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "oneMillionTalons",
@@ -1900,7 +1793,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -1,
     recharge: 3,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "oneTwo",
@@ -1914,7 +1806,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "orbs",
@@ -1928,7 +1819,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }, { kind: "element", element: "random", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "oven",
@@ -1943,12 +1833,11 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     successText: "{user} jumps into the fiery oven, embracing the flames!",
     failText: "{user} hesitates and does not jump into the oven!",
-    effects: [],
+    effects: [{ kind: "hide", landing: "fireBall" }],
     foeConditions: [
       { status: "grabbed", isPresent: false },
       { status: "stuck", isPresent: false },
     ],
-    unbuilt: ["disappear fire_ball"],
   },
   {
     slug: "overfeed",
@@ -1962,7 +1851,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 5,
     effects: [{ kind: "status", status: "slow", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "overgrowth",
@@ -1976,7 +1864,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "panjandrum",
@@ -1989,8 +1876,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 2,
-    effects: [],
-    unbuilt: ["prop_damage enemy_monster 0.25"],
+    effects: [{ kind: "damageShare", share: 0.25, targets: ["foe"] }],
   },
   {
     slug: "peck",
@@ -2004,7 +1890,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "peregrine",
@@ -2018,7 +1903,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "perfectCut",
@@ -2032,7 +1916,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "petrify",
@@ -2046,7 +1929,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 2,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "phantasmalForce",
@@ -2060,7 +1942,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "pit",
@@ -2074,7 +1955,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 3,
     effects: [{ kind: "status", status: "harpooned", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "platinum",
@@ -2092,7 +1972,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "softened", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "poisonCourtship",
@@ -2106,7 +1985,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "pollenBlast",
@@ -2120,7 +1998,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "confused", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "pouch",
@@ -2133,8 +2010,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 2,
-    effects: [],
-    unbuilt: ["cooldown_modifier own_monster 0 sort damage"],
+    effects: [{ kind: "recharge" }],
   },
   {
     slug: "proboscis",
@@ -2151,7 +2027,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "lifeleech", targets: ["foe"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "pseudopod",
@@ -2165,7 +2040,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "punch",
@@ -2179,7 +2053,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "pyrokinesis",
@@ -2193,7 +2066,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 4,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "quicksand",
@@ -2207,7 +2079,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "radiance",
@@ -2221,7 +2092,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "ram",
@@ -2235,7 +2105,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "refresh",
@@ -2249,7 +2118,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "recover", targets: ["user"] }, { kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "revengeStance",
@@ -2263,7 +2131,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 1,
     effects: [{ kind: "status", status: "revenge", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "riftDash",
@@ -2278,12 +2145,11 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     successText: "{user} teleports behind its opponent!",
     failText: "{user} fails to teleport, leaving itself open to attack!",
-    effects: [],
+    effects: [{ kind: "hide", landing: "strike" }],
     foeConditions: [
       { status: "grabbed", isPresent: false },
       { status: "stuck", isPresent: false },
     ],
-    unbuilt: ["disappear strike"],
   },
   {
     slug: "ring",
@@ -2300,7 +2166,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "recover", targets: ["user"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "riposte",
@@ -2314,7 +2179,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 3,
     recharge: 1,
     effects: [{ kind: "status", status: "retaliate", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "rock",
@@ -2328,7 +2192,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "rockyBarrage",
@@ -2341,8 +2204,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 3,
-    effects: [],
-    unbuilt: ["multiattack 3"],
+    effects: [{ kind: "multi", times: 3 }],
   },
   {
     slug: "roll",
@@ -2356,7 +2218,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 1,
     effects: [{ kind: "status", status: "hardshell", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "rot",
@@ -2370,7 +2231,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "ruby",
@@ -2384,7 +2244,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "rustBomb",
@@ -2401,7 +2260,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "poison", targets: ["foe"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "saber",
@@ -2415,7 +2273,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "salamander",
@@ -2429,7 +2286,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "sandSpray",
@@ -2443,7 +2299,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "sandsOfTime",
@@ -2457,7 +2312,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 2,
     effects: [{ kind: "status", status: "slow", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "scope",
@@ -2471,8 +2325,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     failText: " ",
-    effects: [],
-    unbuilt: ["scope"],
+    effects: [{ kind: "scope" }],
   },
   {
     slug: "shadowBlast",
@@ -2486,7 +2339,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 4,
     effects: [{ kind: "healShare", share: 0.2 }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "shadowBoxing",
@@ -2500,7 +2352,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "shapechange",
@@ -2514,7 +2365,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }, { kind: "element", element: "random", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "shrapnel",
@@ -2528,7 +2378,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 3,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "shuriken",
@@ -2542,7 +2391,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "diehard", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "sleepBomb",
@@ -2559,7 +2407,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "noddingoff", targets: ["user", "foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "sleepingPowder",
@@ -2573,7 +2420,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "noddingoff", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "slice",
@@ -2587,7 +2433,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "slime",
@@ -2601,7 +2446,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "snowball",
@@ -2615,7 +2459,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 1,
     effects: [{ kind: "status", status: "slow", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "snowstorm",
@@ -2632,7 +2475,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "exhausted", targets: ["foe"] },
       { kind: "splash", divisor: 2 },
     ],
-    unbuilt: [],
   },
   {
     slug: "solarSynthesis",
@@ -2647,7 +2489,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 2,
     failText: "The lack of sunlight prevents the healing.",
     effects: [{ kind: "sunHeal" }],
-    unbuilt: [],
   },
   {
     slug: "spitPoison",
@@ -2661,7 +2502,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "splinter",
@@ -2675,7 +2515,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "stabilo",
@@ -2688,8 +2527,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 2,
-    effects: [],
-    unbuilt: ["multiattack 3"],
+    effects: [{ kind: "multi", times: 3 }],
   },
   {
     slug: "staffSmash",
@@ -2703,7 +2541,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "stampede",
@@ -2717,7 +2554,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "cure", which: "positive", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "starfall",
@@ -2735,7 +2571,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "cure", which: "positive", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "staticField",
@@ -2752,7 +2587,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "exhausted", targets: ["foe"] },
       { kind: "status", status: "hardshell", targets: ["user"] },
     ],
-    unbuilt: [],
   },
   {
     slug: "steelJaws",
@@ -2766,7 +2600,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "stick",
@@ -2780,7 +2613,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "sting",
@@ -2794,7 +2626,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "stoneRot",
@@ -2808,7 +2639,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 1,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "stonehenge",
@@ -2822,7 +2652,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -2,
     recharge: 2,
     effects: [{ kind: "splash", divisor: 2 }],
-    unbuilt: [],
   },
   {
     slug: "strangulation",
@@ -2836,7 +2665,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "strike",
@@ -2850,7 +2678,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: ["appear"],
   },
   {
     slug: "struggle",
@@ -2864,7 +2691,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "suckPoison",
@@ -2877,8 +2703,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 1,
-    effects: [{ kind: "damage" }],
-    unbuilt: ["transfer poison user_to_target"],
+    effects: [{ kind: "passOn", status: "poison" }, { kind: "damage" }],
   },
   {
     slug: "suddenGlow",
@@ -2896,7 +2721,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "recover", targets: ["user"] },
       { kind: "heal" },
     ],
-    unbuilt: [],
   },
   {
     slug: "sunburst",
@@ -2910,7 +2734,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "blinded", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "supernova",
@@ -2924,7 +2747,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 3,
     effects: [{ kind: "status", status: "chargedup", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "suplex",
@@ -2942,7 +2764,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "exhausted", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "surge",
@@ -2956,7 +2777,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "cure", which: "positive", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "sylvan",
@@ -2970,7 +2790,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "wood", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "tailLash",
@@ -2984,7 +2803,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "takeCover",
@@ -2998,7 +2816,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "sniping", targets: ["user"] }],
-    unbuilt: [],
   },
   {
     slug: "tenThousandFeathers",
@@ -3012,7 +2829,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "charging", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "terror",
@@ -3026,7 +2842,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "lockdown", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "thornBurst",
@@ -3040,7 +2855,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "thunderball",
@@ -3054,7 +2868,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "thunderclap",
@@ -3068,7 +2881,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "exhausted", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "timeCrisis",
@@ -3082,7 +2894,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 3,
     effects: [{ kind: "status", status: "slow", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "tinder",
@@ -3096,7 +2907,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "burn", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "tip",
@@ -3110,7 +2920,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "festering", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "tonguespear",
@@ -3124,7 +2933,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "lifeleech", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "toothForTooth",
@@ -3137,8 +2945,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 3,
-    effects: [],
-    unbuilt: ["prop_damage own_monster 0.5", "prop_damage enemy_monster 0.5"],
+    effects: [
+      { kind: "damageShare", share: 0.5, targets: ["user"] },
+      { kind: "damageShare", share: 0.5, targets: ["foe"] },
+    ],
   },
   {
     slug: "torch",
@@ -3152,7 +2962,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "status", status: "flinching", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "tornado",
@@ -3166,7 +2975,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "status", status: "slow", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "trample",
@@ -3180,7 +2988,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 3,
     effects: [{ kind: "status", status: "stuck", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "tsunami",
@@ -3194,7 +3001,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: -3,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "ubuntu",
@@ -3208,7 +3014,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 4,
     effects: [{ kind: "element", element: "random", targets: ["foe"] }],
-    unbuilt: [],
   },
   {
     slug: "undertaker",
@@ -3221,8 +3026,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: -3,
     recharge: 1,
-    effects: [{ kind: "status", status: "prickly", targets: ["foe"] }],
-    unbuilt: ["sacrifice 1"],
+    effects: [
+      { kind: "status", status: "prickly", targets: ["foe"] },
+      { kind: "sacrifice", share: 1 },
+    ],
   },
   {
     slug: "venomousTentacle",
@@ -3236,7 +3043,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "poison", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "viper",
@@ -3250,7 +3056,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 3,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "vorpal",
@@ -3264,7 +3069,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 3,
     effects: [{ kind: "status", status: "revenge", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "wallFire",
@@ -3282,7 +3086,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
       { kind: "status", status: "burn", targets: ["foe"] },
       { kind: "damage" },
     ],
-    unbuilt: [],
   },
   {
     slug: "wallOfSteel",
@@ -3296,7 +3099,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "hardshell", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "wallow",
@@ -3310,7 +3112,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "focused", targets: ["user"] }, { kind: "heal" }],
-    unbuilt: [],
   },
   {
     slug: "walls",
@@ -3324,7 +3125,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "hardshell", targets: ["user"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "waterBlast",
@@ -3338,7 +3138,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "waterBullet",
@@ -3352,7 +3151,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "web",
@@ -3366,7 +3164,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "status", status: "grabbed", targets: ["foe"] }, { kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "websWind",
@@ -3379,8 +3176,10 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 0,
     recharge: 2,
-    effects: [{ kind: "status", status: "slow", targets: ["foe"] }],
-    unbuilt: ["multiattack 5"],
+    effects: [
+      { kind: "status", status: "slow", targets: ["foe"] },
+      { kind: "multi", times: 5 },
+    ],
   },
   {
     slug: "whirlwind",
@@ -3394,7 +3193,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 2,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "wingTip",
@@ -3408,7 +3206,6 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 1,
     recharge: 1,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
   {
     slug: "woodsmash",
@@ -3422,6 +3219,5 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [{ kind: "damage" }],
-    unbuilt: [],
   },
 ];

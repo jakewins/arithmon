@@ -198,8 +198,8 @@ function toTargets(text: string): ("user" | "foe")[] {
   return text.split(":").map((t) => find(new Map(Object.entries(TARGETS)), t));
 }
 
-/** null: we do not have it yet. */
-function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
+function toEffect(part: Part): TechniqueEffect | null {
+  const { type, parameters = [] } = part;
   const [first, second] = parameters;
   switch (type) {
     case "damage":
@@ -209,11 +209,11 @@ function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
     case "healing":
       return { kind: "heal" };
     case "prop_healing":
-      return first === "own_monster" ? { kind: "healShare", share: Number(second) } : null;
+      if (first !== "own_monster") break;
+      return { kind: "healShare", share: Number(second) };
     case "give":
-      return STATUSES.includes(first)
-        ? { kind: "status", status: first, targets: toTargets(second) }
-        : null;
+      if (!STATUSES.includes(first)) break;
+      return { kind: "status", status: first, targets: toTargets(second) };
     case "switch":
       return {
         kind: "element",
@@ -224,9 +224,32 @@ function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
       return { kind: "sunHeal" };
     case "remove":
       return { kind: "cure", which: first as "all", targets: toTargets(second) };
-    default:
-      return null;
+    case "multiattack":
+      return { kind: "multi", times: Number(first) };
+    case "disappear":
+      return { kind: "hide", landing: techniqueKey(first) };
+    case "appear":
+      return null; // Whoever hides always comes back.
+    case "foresight":
+      return { kind: "foresight", turns: Number(first) };
+    case "money":
+      return { kind: "money" };
+    case "sacrifice":
+      return { kind: "sacrifice", share: Number(first) };
+    case "prop_damage":
+      return { kind: "damageShare", share: Number(second), targets: toTargets(first) };
+    case "reverse":
+      return { kind: "ownElements", targets: toTargets(first) };
+    case "transfer":
+      if (second !== "user_to_target") break;
+      return { kind: "passOn", status: first };
+    case "cooldown_modifier":
+      if (parameters.join(" ") !== "own_monster 0 sort damage") break;
+      return { kind: "recharge" };
+    case "scope":
+      return { kind: "scope" };
   }
+  throw new Error(`Unknown effect: ${partText(part)}`);
 }
 
 /**
@@ -273,7 +296,6 @@ function toTechnique(
     failText: textOf(up.use_failure),
     effects: up.effects.flatMap((e) => toEffect(e) ?? []).map((e) => aimed(e, up, good)),
     foeConditions: up.conditions?.map(toCondition),
-    unbuilt: up.effects.filter((e) => !toEffect(e)).map(partText),
   };
 }
 
@@ -282,7 +304,12 @@ function techniquesSource(slugs: string[]): string {
   const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
   const statuses = [...readDb<UpstreamStatus>("status").values()];
   const good = new Set(statuses.filter((s) => s.category === "positive").map((s) => s.slug));
-  const records = [...slugs].sort().map((slug) => toTechnique(find(db, slug), names, good));
+  // Also those that others end with, which no monster learns.
+  const landings = slugs
+    .flatMap((slug) => find(db, slug).effects)
+    .flatMap(({ type, parameters }) => (type === "disappear" ? parameters! : []));
+  const all = [...new Set([...slugs, ...landings])].sort();
+  const records = all.map((slug) => toTechnique(find(db, slug), names, good));
   return `${HEADER}
     import type { TechniqueRecord } from "../techniques";
 

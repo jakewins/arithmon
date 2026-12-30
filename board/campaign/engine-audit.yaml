@@ -386,7 +386,7 @@ screens:
   combat:
     {
       status: differs,
-      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267), apart from the effects in the `unbuilt` lists (0270). Dark Power and math problems by design. The picture is ours (0408), and so are the icons of statuses.",
+      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the icons of statuses.",
     }
   level-up:
     {

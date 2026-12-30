@@ -56,6 +56,11 @@ The part of `capture.py` is in brackets.
 
 ## Ours by design
 
+- B4: the foe gets the poison, as the record says.
+- B6: a hidden monster always comes back, and it comes back also if it cannot use its technique then.
+- B9: the second hit has the power 3 and takes health. It comes once.
+- B11: the other techniques are ready a turn earlier, as the record says. For the player that is a point of Dark Power for
+  each, as a turn of waiting costs a point.
 - B13: a good status goes to the user, on both sides. A bad one goes to the foe, as the record says.
 
 ## Assets

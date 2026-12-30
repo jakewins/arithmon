@@ -176,17 +176,17 @@ describe("a status that decides what a monster can do", () => {
     [
       "confused",
       0.4,
-      "Rockitten used Ram!\nROCKITTEN gets muddled and not SCOPE!",
+      "Rockitten used Ram!\nROCKITTEN gets muddled and not STRUGGLE!",
       600,
       "confused",
     ],
-    ["confused", 0.6, "Rockitten used Scope!", 600, "confused"],
+    ["confused", 0.6, "Rockitten used Struggle!", 600, "confused"],
   ])("%s with the die %s", (slug, die, text, health, left) => {
     mine.techniques = [TECHNIQUES.ram];
     applyStatus(mine, slug);
     // Ours only: the choice of the foe comes first.
     dice.mockReturnValueOnce(0).mockReturnValueOnce(die);
-    const texts = turn(slug === "confused" ? "scope" : "ram");
+    const texts = turn(slug === "confused" ? "struggle" : "ram");
     expect(texts.find((t) => t.startsWith("Rockitten"))).toBe(text);
     expect(mine.currentHp).toBe(health);
     expect(mine.status?.slug).toBe(left);
@@ -272,6 +272,70 @@ describe("a technique that depends on the foe's status", () => {
     expect(texts).toContain("Rockitten used Struggle!");
     expect(texts).toContain("Rockat used Struggle!");
   });
+});
+
+describe("a technique that takes longer than its turn", () => {
+  it("hides its user, who comes back with a hit at the end of the turn", () => {
+    foe.techniques = [TECHNIQUES.ram];
+    dice.mockReturnValue(0.5);
+    const events = machine.submitAction({ type: "fight", technique: "altitude" });
+    const seen = events.map((e) => {
+      e.apply?.();
+      return [e.message.split("\n")[0], mine.isHidden, mine.currentHp, foe.currentHp];
+    });
+    expect(seen.slice(1)).toEqual([
+      ["Rockitten used Altitude!", true, 600, 600],
+      ["Rockat used Ram!", true, 600, 600],
+      ["", false, 600, 600],
+      ["Rockitten used Hawk!", false, 600, 549],
+    ]);
+  });
+
+  it("brings the hidden one back, also if it falls asleep or its foe faints", () => {
+    foe.techniques = [TECHNIQUES.sleepingPowder];
+    turn("altitude");
+    expect(mine).toMatchObject({ isHidden: false });
+    mine.status = null;
+    foe.status = { slug: "wild", turns: 0, isSettled: true };
+    foe.currentHp = 1;
+    dice.mockReturnValue(0.5);
+    turn("altitude");
+    expect(foe.fainted).toBe(true);
+    expect(mine.isHidden).toBe(false);
+  });
+
+  it("hits again three turns after Combat Clone, once, if its user is still there", () => {
+    dice.mockReturnValue(0.5);
+    turn("combatClone");
+    // Its shield has struck back at Scope.
+    mine.status = null;
+    foe.currentHp = 600;
+    expect([...turn(), ...turn()].join()).not.toContain("Combat Clone");
+    expect(turn().join()).toContain("Rockitten used Combat Clone!");
+    expect(foe.currentHp).toBe(600 - 51); // Power 3, on 7 + 10 for a level.
+    for (let i = 0; i < 4; i++) turn();
+    expect(foe.currentHp).toBe(600 - 51);
+  });
+
+  it("gives back Dark Power for the other techniques", () => {
+    mine.techniques = ["pouch", "ram", "boulder", "splinter"].map((t) => TECHNIQUES[t]);
+    expect(turn("pouch")).toContain("2 Dark Power back! (5/5)");
+  });
+});
+
+it("finds money, and a miss hurts the user", () => {
+  dice.mockReturnValue(0.5);
+  expect(turn("goldDigger").join()).toContain("ROCKITTEN gets $  17!");
+  expect([machine.foundMoney, mine.currentHp, foe.currentHp]).toEqual([17, 600, 600]);
+  dice.mockReturnValue(0.7);
+  turn("goldDigger");
+  expect([machine.foundMoney, mine.currentHp]).toEqual([17, 583]);
+});
+
+it("Suck Poison gives the user's poison to the foe", () => {
+  applyStatus(mine, "poison");
+  turn("suckPoison");
+  expect([mine.status, foe.status?.slug]).toEqual([null, "poison"]);
 });
 
 it("after the battle only poison and burns are left, and elements are as before", () => {

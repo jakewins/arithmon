@@ -203,7 +203,6 @@ function judgeTechnique(up: TechniqueRecord | undefined, slug: string): [Status,
   differ(notes, "range", up.range, ours.range);
   differ(notes, "power", up.power, ours.power);
   differ(notes, "potency", up.potency, ours.potency);
-  notes.push(...ours.unbuilt.map((text) => `effect not ported: ${text}`));
   return verdict(notes);
 }
 

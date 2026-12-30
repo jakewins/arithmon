@@ -1,5 +1,5 @@
 import type { Scene } from "phaser";
-import type { TechniqueDef, TechniqueRange } from "../data/techniques";
+import { TECHNIQUES, type TechniqueDef, type TechniqueRange } from "../data/techniques";
 import { addText, SMALL, withColor } from "./textStyle";
 
 // Drawn by us: upstream names no source for its pictures of the ranges and speeds.
@@ -37,7 +37,9 @@ export function addSpeedIcon(scene: Scene, x: number, y: number, speed: number) 
   return icon;
 }
 
-/** Its power for the player to read, or 0 if it takes no health here yet. */
+/** Its power for the player to read, or 0 if its power hurts no one. */
 export function shownPower({ power, effects }: TechniqueDef): number {
-  return effects.some((e) => e.kind === "damage" || e.kind === "splash") ? power : 0;
+  const hide = effects.find((e) => e.kind === "hide");
+  if (hide) return TECHNIQUES[hide.landing].power;
+  return effects.some((e) => ["damage", "splash", "multi"].includes(e.kind)) ? power : 0;
 }

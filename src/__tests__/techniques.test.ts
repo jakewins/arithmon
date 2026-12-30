@@ -97,6 +97,28 @@ describe("what a technique does", () => {
     expect(use("ants", [0]).texts).toEqual(["ROCKITTEN is already EARTH!"]);
   });
 
+  // The first die is for the technique as a whole, then one for each hit.
+  it.each([
+    [[0], 3, "Hit 3 time(s)!"],
+    [[0, 0, 0, 0.61], 2, "Hit 2 time(s)!"],
+    [[0, 0.61], 0, "It missed..."],
+  ])("hits several times, until one misses: %j", (dice, hits, text) => {
+    const { damage, texts } = use("stabilo", dice);
+    // 17 by the level, twice for wood on earth. The foe has no more than its full health.
+    expect(damage).toBe(Math.min(hits * 34, Monster.spawn("rockitten", 10).maxHp));
+    expect(texts[0]).toBe(text);
+  });
+
+  it("takes shares of health", () => {
+    const { maxHp } = Monster.spawn("rockitten", 10);
+    const half = Math.floor(maxHp / 2);
+    expect(use("toothForTooth", [0], 0)).toMatchObject({ damage: half, healed: -half, texts: [] });
+    expect(use("panjandrum", [0]).damage).toBe(Math.floor(maxHp / 4));
+    expect(use("panjandrum", [0.76]).damage).toBe(0);
+    // Undertaker takes what its user had, and the user faints.
+    expect(use("undertaker", [0], 50)).toMatchObject({ damage: maxHp - 50, healed: 50 - maxHp });
+  });
+
   it("gives a good status to the user of a technique that is aimed at it", () => {
     expect(use("revengeStance", [0]).status).toEqual(["revenge", ""]);
     expect(use("mysticBlending", [0]).status).toEqual(["focused", ""]);
@@ -110,54 +132,9 @@ describe("what a technique does", () => {
   });
 });
 
-describe("what we lack until STORY-0268 to STORY-0270", () => {
-  const all = Object.values(TECHNIQUES);
-
-  it("is this list of effects and conditions", () => {
-    const names = all.flatMap((t) =>
-      t.unbuilt.map((text) => text.replace(/^give (\w+).*/, "give $1")),
-    );
-    const kinds = names.map((name) => (/^(give|is|not) /.test(name) ? name : name.split(" ")[0]));
-    expect([...new Set(kinds)].sort()).toMatchInlineSnapshot(`
-      [
-        "appear",
-        "cooldown_modifier",
-        "disappear",
-        "foresight",
-        "money",
-        "multiattack",
-        "prop_damage",
-        "reverse",
-        "sacrifice",
-        "scope",
-        "transfer",
-      ]
-    `);
-  });
-
-  it("leaves these techniques with power but no damage", () => {
-    const idle = all.filter(
-      (t) => t.power > 0 && !t.effects.some((e) => e.kind === "damage" || e.kind === "splash"),
-    );
-    expect(idle.map((t) => t.slug)).toMatchInlineSnapshot(`
-      [
-        "airChain",
-        "altitude",
-        "burrowBlast",
-        "combatClone",
-        "depthCharge",
-        "electricMultibite",
-        "goldDigger",
-        "leafBarrage",
-        "oven",
-        "riftDash",
-        "rockyBarrage",
-        "stabilo",
-        "undertaker",
-        "websWind",
-      ]
-    `);
-  });
+it("leaves no technique without an effect", () => {
+  const idle = Object.values(TECHNIQUES).filter((t) => t.effects.length === 0);
+  expect(idle).toEqual([]);
 });
 
 describe("techniques that old saves name", () => {

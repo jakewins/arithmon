@@ -114,10 +114,16 @@ export class CombatMachine {
   runAttempts = 0;
   /** Money for the monsters beaten so far. The trainer pays when all have fainted. */
   prize = 0;
+  /** Money that the player's monsters found. It is theirs, however the battle ends. */
+  foundMoney = 0;
+  /** Hits that come at the end of a later turn. */
+  private readonly foreseen: { user: Monster; technique: TechniqueDef; turn: number }[] = [];
   /** By monster: who hurt it, as those share its experience. */
   private readonly attackers = new Map<Monster, Set<Monster>>();
   /** Monsters whose fainting has been told. */
   private readonly fallen = new Set<Monster>();
+  /** Monsters that hide in this turn, and what they come back with. */
+  private readonly landings: { monster: Monster; landing: TechniqueDef }[] = [];
   /** By monster: the last technique in this turn that hit it. */
   private readonly hits = new Map<Monster, Hit>();
   /** By monster of the other side: the turn in which each technique is ready again. */
@@ -259,13 +265,13 @@ export class CombatMachine {
 
   /** Remember all that a turn can change. The result puts it back. */
   private snapshot(): () => void {
-    const { player, enemy, darkPower } = this;
+    const { player, enemy, darkPower, foundMoney } = this;
     const monsters = [...this.party, ...this.enemyParty].map((monster) => {
-      const { currentHp, status, elements } = monster;
-      return { monster, values: { currentHp, status, elements } };
+      const { currentHp, status, elements, isHidden } = monster;
+      return { monster, values: { currentHp, status, elements, isHidden } };
     });
     return () => {
-      Object.assign(this, { player, enemy, darkPower });
+      Object.assign(this, { player, enemy, darkPower, foundMoney });
       for (const { monster, values } of monsters) Object.assign(monster, values);
     };
   }
@@ -320,9 +326,23 @@ export class CombatMachine {
         break;
       }
     }
+    this.lateAttacks(events);
     this.turns++;
     this.endTurn(events);
     return events;
+  }
+
+  /** Whoever hides comes back with a hit, and hits foreseen in an earlier turn come true. Both are free. */
+  private lateAttacks(events: CombatEvent[]): void {
+    for (const { user, technique, turn } of [...this.foreseen]) {
+      const isActive = user === this.player || user === this.enemy;
+      if (turn === this.turns && isActive) this.attack(events, user, technique, true);
+    }
+    for (const { monster, landing } of this.landings.splice(0)) {
+      monster.isHidden = false;
+      this.tell(events, { type: "status", message: "" });
+      this.attack(events, monster, landing, true);
+    }
   }
 
   /** As upstream's AI: any technique that is ready, whether the monster is wild or a trainer's. */
@@ -408,15 +428,21 @@ export class CombatMachine {
   }
 
   /** Nothing happens if one of the two has fainted before it. */
-  private attack(events: CombatEvent[], attacker: Monster, chosen: TechniqueDef): void {
+  private attack(
+    events: CombatEvent[],
+    attacker: Monster,
+    chosen: TechniqueDef,
+    isFree = false,
+  ): void {
     const isPlayer = attacker === this.player;
     const defender = isPlayer ? this.enemy : this.player;
     if (attacker.fainted || defender.fainted) return;
 
     // As upstream, a muddled monster can hit on the chosen one, but not on one that confuses.
-    const technique = getsMuddled(attacker)
-      ? pickAny(this.readyTechniques(attacker).filter((t) => !confuses(t)))
-      : chosen;
+    const technique =
+      !isFree && getsMuddled(attacker)
+        ? pickAny(this.readyTechniques(attacker).filter((t) => !confuses(t)))
+        : chosen;
     // Who loses the turn does not pay.
     if (losesTurn(attacker) || !technique) {
       this.tellPages(events, [`${attacker.name} skips the turn!`, ...afterAction(attacker)], {
@@ -427,7 +453,9 @@ export class CombatMachine {
       return;
     }
 
-    if (isPlayer) {
+    if (isFree) {
+      // Paid for in an earlier part of the battle.
+    } else if (isPlayer) {
       this.darkPower -= technique.dpCost;
       this.tell(events, {
         type: "dp_drain",
@@ -446,9 +474,10 @@ export class CombatMachine {
     const isSmitten = isAimed && isTooSmitten(attacker);
     const use = { user: attacker, foe: defender, technique, sunHour, isSmitten };
     const result = executeTechnique(use);
-    if (result.hit && isAimed) {
+    if (result.hit && isAimed && !defender.isHidden) {
       this.hits.set(defender, { user: attacker, technique });
     }
+    if (isPlayer) this.foundMoney += result.money;
     if (result.damage) {
       const attackers = this.attackers.get(defender) ?? new Set();
       this.attackers.set(defender, attackers.add(attacker));
@@ -466,7 +495,45 @@ export class CombatMachine {
       type: isPlayer ? "player_attack" : "enemy_attack",
       sounds: sound ? [sound] : undefined,
     });
+    this.startLongEffects(events, attacker, technique);
     this.checkHealth(events);
+  }
+
+  private startLongEffects(events: CombatEvent[], user: Monster, technique: TechniqueDef): void {
+    for (const effect of technique.effects) {
+      switch (effect.kind) {
+        case "hide":
+          this.landings.push({ monster: user, landing: TECHNIQUES[effect.landing] });
+          break;
+        case "foresight": {
+          const hit = { ...technique, power: effect.turns, effects: [{ kind: "damage" as const }] };
+          this.foreseen.push({ user, technique: hit, turn: this.turns + effect.turns });
+          break;
+        }
+        case "recharge":
+          this.recharge(events, user, technique);
+          break;
+      }
+    }
+  }
+
+  /** A turn of waiting less for each other technique. For the player that is a point of Dark Power. */
+  private recharge(events: CombatEvent[], user: Monster, technique: TechniqueDef): void {
+    const others = user.techniques.filter((t) => t.slug !== technique.slug);
+    const readyTurns = this.readyTurns.get(user);
+    if (user !== this.player) {
+      for (const { slug } of others) {
+        if (readyTurns?.has(slug)) readyTurns.set(slug, readyTurns.get(slug)! - 1);
+      }
+      return;
+    }
+    const gained = Math.min(others.length, this.maxDarkPower - this.darkPower);
+    if (gained === 0) return;
+    this.darkPower += gained;
+    this.tell(events, {
+      type: "dp_drain",
+      message: `${gained} Dark Power back! (${this.darkPower}/${this.maxDarkPower})`,
+    });
   }
 
   /** Our box holds three lines, and upstream can say more in one text. */
@@ -640,10 +707,11 @@ function confuses({ effects }: TechniqueDef): boolean {
   return effects.some((e) => e.kind === "status" && e.status === "confused");
 }
 
+const AT_FOE = ["damage", "splash", "multi", "sacrifice", "passOn", "scope"];
+
 function isAimedAtFoe({ effects }: TechniqueDef): boolean {
   return effects.some(
-    (e) =>
-      e.kind === "damage" || e.kind === "splash" || ("targets" in e && e.targets.includes("foe")),
+    (e) => AT_FOE.includes(e.kind) || ("targets" in e && e.targets.includes("foe")),
   );
 }
 

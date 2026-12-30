@@ -1427,6 +1427,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.playEventAudio(event);
     if (event.type === "level_up") this.updateNameLabels();
     this.updateStatusIcons();
+    this.playerSprite.setVisible(!this.machine.player.isHidden);
+    this.enemySprite.setVisible(!this.machine.enemy.isHidden);
     if (event.message === "") return;
     this.messageText.setText(event.message);
     this.tweenHpBars();
@@ -1653,10 +1655,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   }
 
   private showEndMessage() {
-    const { outcome, prize, turns } = this.machine;
+    const { outcome, prize, foundMoney, turns } = this.machine;
     const text = this.machine.endText();
     if (text) this.messageText.setText(text);
-    if (outcome === "win") session.player.money += prize;
+    session.player.money += foundMoney + (outcome === "win" ? prize : 0);
     this.machine.leaveBattle();
 
     // Store outcome in scene data so start_battle action can read it

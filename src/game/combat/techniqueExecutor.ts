@@ -1,6 +1,7 @@
 import { ELEMENT_SLUGS } from "../data/elements";
 import { STATUSES } from "../data/statuses";
 import type { Target, TechniqueDef } from "../data/techniques";
+import { MONSTERS } from "../data/monsters";
 import type { Monster } from "../model/Monster";
 import { calculateDamage, healingOf, heldFactor, rollAccuracy, sunHealingOf } from "./formula";
 import { applyStatus } from "./statusHandler";
@@ -21,6 +22,8 @@ export interface TechniqueResult {
   /** At least one effect did what it is for. */
   worked: boolean;
   damage: number;
+  /** What the player finds, if the user is theirs. */
+  money: number;
   /** What to say after "... used ...!". */
   texts: string[];
 }
@@ -29,6 +32,9 @@ export interface TechniqueResult {
 export const debugFlags = {
   forceStatusApply: false,
 };
+
+/** Effects that take the same from each element. */
+const NO_ELEMENT = ["sacrifice", "damageShare"];
 
 const FULL_HEALTH = "But it's already at full health.";
 
@@ -43,7 +49,7 @@ function describeEffectiveness(effectiveness: number): string[] {
 
 /**
  * Use a technique: this changes the monsters. The rules are in baseline/mechanic/damage-ranges and
- * baseline/battle/technique-special-effects. What is in `unbuilt` does nothing, and no text speaks of it.
+ * baseline/battle/technique-special-effects. The machine does what takes longer: `hide`, `foresight` and `recharge`.
  */
 export function executeTechnique(use: TechniqueUse): TechniqueResult {
   const { user, foe, technique, sunHour, isSmitten } = use;
@@ -53,8 +59,9 @@ export function executeTechnique(use: TechniqueUse): TechniqueResult {
   const takesHold = () => hit && (debugFlags.forceStatusApply || Math.random() <= potency);
   const monstersOf = (targets: Target[]) => targets.map((t) => (t === "user" ? user : foe));
   const texts: string[] = [];
-  let worked = hit && technique.unbuilt.length > 0;
+  let worked = false;
   let damage = 0;
+  let money = 0;
   const heal = (health: number) => {
     if (user.currentHp >= user.maxHp) texts.push(FULL_HEALTH);
     user.currentHp = Math.min(user.maxHp, user.currentHp + health);
@@ -64,7 +71,7 @@ export function executeTechnique(use: TechniqueUse): TechniqueResult {
   for (const effect of technique.effects) {
     switch (effect.kind) {
       case "damage":
-        if (hit) damage += full;
+        if (hit && !foe.isHidden) damage += full;
         break;
       case "splash":
         damage += hit ? full : Math.floor(full / effect.divisor);
@@ -110,15 +117,74 @@ export function executeTechnique(use: TechniqueUse): TechniqueResult {
         worked = true;
         break;
       }
+      case "ownElements":
+        if (!hit) break;
+        for (const monster of monstersOf(effect.targets)) {
+          monster.elements = MONSTERS[monster.slug].types;
+        }
+        worked = true;
+        break;
+      case "multi": {
+        let hits = 0;
+        while (!isSmitten && hits < effect.times && rollAccuracy(technique.accuracy)) hits++;
+        damage += hits * full;
+        if (hits > 0) texts.push(`Hit ${hits} time(s)!`);
+        break;
+      }
+      case "hide":
+        user.isHidden = true;
+        worked = true;
+        break;
+      case "foresight":
+      case "recharge":
+        worked = true;
+        break;
+      case "money":
+        if (hit) {
+          money = full;
+          worked = true;
+          texts.push(`${user.name.toUpperCase()} gets $${String(money).padStart(4)}!`);
+        } else {
+          user.currentHp = Math.max(0, user.currentHp - full);
+        }
+        break;
+      case "sacrifice":
+        if (!hit) break;
+        damage += Math.floor(user.currentHp * effect.share);
+        user.currentHp = 0;
+        worked = true;
+        break;
+      case "damageShare": {
+        if (!hit) break;
+        const share = Math.floor(foe.maxHp * effect.share);
+        if (effect.targets.includes("foe")) damage += share;
+        if (effect.targets.includes("user")) user.currentHp = Math.max(0, user.currentHp - share);
+        worked = true;
+        break;
+      }
+      case "passOn":
+        if (!hit || user.status?.slug !== effect.status) break;
+        foe.status = user.status;
+        user.status = null;
+        worked = true;
+        break;
+      case "scope": {
+        const { armor, dodge, melee, ranged, speed } = foe;
+        texts.push(`AR:${armor} DE:${dodge} ME:${melee} RD:${ranged} SD:${speed}`);
+        worked = true;
+        break;
+      }
     }
   }
 
   if (damage > 0) {
     foe.currentHp = Math.max(0, foe.currentHp - damage);
     worked = true;
-    texts.push(...describeEffectiveness(effectiveness));
+    if (full > 0 && !NO_ELEMENT.some((kind) => technique.effects.some((e) => e.kind === kind))) {
+      texts.push(...describeEffectiveness(effectiveness));
+    }
   }
   const ownText = worked ? technique.successText : (technique.failText ?? "It missed...");
   if (ownText?.trim()) texts.unshift(ownText.replace("{user}", user.name));
-  return { hit, worked, damage, texts };
+  return { hit, worked, damage, money, texts };
 }

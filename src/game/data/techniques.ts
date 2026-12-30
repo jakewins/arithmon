@@ -18,7 +18,26 @@ export type TechniqueEffect =
   | { kind: "status"; status: string; targets: Target[] }
   | { kind: "cure"; which: "all" | "positive" | "negative"; targets: Target[] }
   /** Changes the element until the end of the battle. */
-  | { kind: "element"; element: ElementSlug | "random"; targets: Target[] };
+  | { kind: "element"; element: ElementSlug | "random"; targets: Target[] }
+  | { kind: "ownElements"; targets: Target[] }
+  /** Several hits, until one misses. */
+  | { kind: "multi"; times: number }
+  /** The user is out of reach until it uses the other technique at the end of the turn. */
+  | { kind: "hide"; landing: string }
+  /** Hits again so many turns later, with that number as its power. */
+  | { kind: "foresight"; turns: number }
+  /** Money for the player in place of damage. The user is hurt by a miss. */
+  | { kind: "money" }
+  /** The user faints, and the foe loses a share of the health that the user had. */
+  | { kind: "sacrifice"; share: number }
+  /** A share of the foe's full health. */
+  | { kind: "damageShare"; share: number; targets: Target[] }
+  /** The user's status goes to the foe. */
+  | { kind: "passOn"; status: string }
+  /** The other techniques of the user are ready a turn earlier. */
+  | { kind: "recharge" }
+  /** Tells the stats of the target. */
+  | { kind: "scope" };
 
 export type Target = "user" | "foe";
 
@@ -47,8 +66,6 @@ export interface TechniqueRecord {
   failText?: string;
   effects: TechniqueEffect[];
   foeConditions?: FoeCondition[];
-  /** In upstream's words: effects that do nothing here yet. */
-  unbuilt: string[];
 }
 
 export interface TechniqueDef extends TechniqueRecord {

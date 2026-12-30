@@ -72,6 +72,8 @@ export class Monster {
   status: StatusInstance | null = null;
   /** A technique can change them until the end of the battle. */
   elements: ElementSlug[];
+  /** Out of reach in this turn of a battle. */
+  isHidden = false;
   /** From 0 to MAX_BOND. */
   bond = START_BOND;
   acquisition: Acquisition = "unknown";
