@@ -29,12 +29,13 @@ NO to "Do you want to skip the intro?" starts an advert: a pale striped backgrou
 - **B4** The CEO and the monsters are 3 pixels left of the center of the screen. The three wide pictures are 10 left and 2 up. (Measured on advert-01, -03, -10, -12, -14 and -18.)
 - **B5** The text is that in the driver output. The page of a monster has only its name.
 - **B6** The text box covers at most the lowest few pixels of a picture (advert-14); the CEO and the monsters are clear of it.
-- **B7** After the last page the map changes to `spyder_paper_scoop`, (4,8). The last picture stays on the screen after the change (advert-19, -20).
+- **B7** After the last page the map changes to `spyder_paper_scoop`, (4,8). The last picture does not fade: it stays as it is while the map changes below it (advert-19, -20). `change_bg`, the first action of "Intro Storekeeper", takes it away on the first frame of the new map.
 
 ## Assets
 
-- `mods/tuxemon/gfx/ui/background/{gradient_blue,spyder_tumble,spyder_monsters,spyder_morph}.png`. Ours: `public/assets/ui/background/`
-- `mods/tuxemon/gfx/sprites/player/ceo.png`. Ours: comes with STORY-0241
+- `mods/tuxemon/gfx/ui/background/{spyder_tumble,spyder_monsters,spyder_morph}.png`. Ours: `public/assets/ui/background/`
+- `mods/tuxemon/gfx/ui/background/gradient_blue.png`. Ours: drawn by `createGradientBlue`
+- `mods/tuxemon/gfx/sprites/player/ceo.png`. Ours: `public/assets/sprites/trainers/ceo.png`
 
 ## Reproduce
 

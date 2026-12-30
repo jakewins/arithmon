@@ -45,6 +45,10 @@ The tile of a walking character is the one it walks to. Images with the same num
 - **B12** After 1 second there are nine pages, tv-02 to -10. Pages of the Reporter are at the top, pages of Billie at the bottom.
 - **B13** 1 second after the last page, Billie and the tint are gone, and the player has the old look at (6,8), facing left. The player can walk in all directions (tv-12, tv-after).
 
+### TV after the package (`tv-after-package-*.png`)
+
+- **B19** With `billie_grandma` at `done`, the event "Default Template" runs one frame after "TV Yes" (frames 323 and 322). So the player is visible at (6,8), facing left, and there is no tint, from the first image to the last. Billie, the texts and the end are as in B11 to B13.
+
 ### Single actions (`camera.py`, in Paper Town)
 
 - **B14** `camera_position 24,14` centers the screen on the middle of that tile at once and stops following the player (camera-to-24-14).
@@ -55,12 +59,13 @@ The tile of a walking character is the one it walks to. Images with the same num
 
 ## Assets
 
-- `mods/tuxemon/sprites/invisible.png`: an empty sheet. Ours: `public/assets/sprites/invisible.png`
+- `mods/tuxemon/sprites/invisible.png`: an empty sheet. Ours: none, `set_template` hides the sprite.
 
 ## Reproduce
 
 ```
 baseline/tools/run baseline/mechanic/flashback/capture.py grandma
 baseline/tools/run baseline/mechanic/flashback/capture.py tv
+baseline/tools/run baseline/mechanic/flashback/capture.py tv-after-package
 baseline/tools/run baseline/mechanic/flashback/camera.py
 ```

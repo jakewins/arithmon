@@ -1,4 +1,4 @@
-"""python capture.py grandma|tv [scale]: the two flashbacks of the rival's house."""
+"""python capture.py grandma|tv|tv-after-package [scale]: the flashbacks of the rival's house."""
 
 import sys
 
@@ -7,8 +7,10 @@ from timeline import watch
 
 which = sys.argv[1]
 scale = int(sys.argv[2]) if len(sys.argv) > 2 else 5
-tile, facing = {"grandma": ((7, 9), "right"), "tv": ((5, 8), "up")}[which]
-g = Game(map="spyder_paper_rival_downstairs", tile=tile, facing=facing, scale=scale)
+tile, facing = {"grandma": ((7, 9), "right"), "tv": ((5, 8), "up"),
+                "tv-after-package": ((5, 8), "up")}[which]
+g = Game(map="spyder_paper_rival_downstairs", tile=tile, facing=facing, scale=scale,
+         variables={"billie_grandma": "done"} if which == "tv-after-package" else None)
 g.shot(f"{which}-before")
 g.press("a")
 print(g.read_dialogs())

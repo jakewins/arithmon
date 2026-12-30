@@ -24,9 +24,9 @@ setup:
 - **B2** The bubble is centered above the character, its bottom just above the head (player-exclamation, npc).
 - **B3** `set_layer` tints the bubble too (tinted).
 - **B4** An invisible player keeps the bubble (invisible).
-- **B5** During a step the bubble is already above the next tile, ahead of the character (walking).
+- **B5** During a step the bubble does not slide. It is above the tile that the position rounds down to: going left or up it is ahead of the character, going right or down it waits until the step ends (walking-left, walking-right; driver output).
 - **B6** `set_bubble player` removes it (removed).
-- **B7** The player keeps the bubble on the next map (next-map).
+- **B7** The player keeps the bubble on the next map (next-map). It is above the player's tile there and moves with the player.
 - **B8** After `remove_npc`, the bubble and also the picture of the character were still on the screen 60 frames later (npc-removed). The player stood next to the character. This looks like an upstream fault, not a design.
 
 From source, not observed: no scene of the campaign moves a character with a bubble, changes the map with one, or removes a character with one.
