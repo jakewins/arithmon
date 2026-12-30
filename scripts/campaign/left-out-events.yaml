@@ -1,0 +1,341 @@
+# Events of upstream that scripts/import-maps.ts leaves out, because the game lacks something they need.
+#
+# With such an event the player could be locked in, stand before a way that never opens, or get or
+# lose something by mistake. `story` is the one that puts the event back: it deletes the entry here
+# and runs the script again. `instead` holds events that are there until then.
+
+spyder_citypark_house1:
+  Talk Maniac1:
+    because: "The answer leads to `Transfer Missions` only."
+    story: STORY-0275
+  Transfer Missions:
+    because: "`set_mission` is missing. The event stops there and starts again without end."
+    story: STORY-0275
+
+spyder_leather_town:
+  Seen Leather:
+    because: "`tracker` is missing, so it never runs. It only notes the visit."
+    story: STORY-0274
+
+spyder_leather_center:
+  Create Nurse:
+    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
+    story: STORY-0274
+    instead:
+      Create Nurse:
+        conditions:
+          - not char_exists spyder_cathedral_nurse
+        actions:
+          - create_npc spyder_cathedral_nurse,5,4
+          - set_teleport_faint player,spyder_leather_center.tmx,6,7
+      Talk Nurse: &healing
+        x: 5
+        y: 5
+        conditions:
+          - is char_facing_tile player
+          - is button_pressed INTERACT
+        actions:
+          - dialog Welcome to the healing center!
+          - dialog Let me take care of your monsters...
+          - set_monster_health
+          - set_monster_status
+          - lock_controls
+          - screen_transition 1
+          - wait 0.5
+          - unlock_controls
+          - dialog All healed up! Take care out there.
+
+spyder_flower_center:
+  Create Nurse:
+    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
+    story: STORY-0286
+    instead:
+      Create Nurse:
+        conditions:
+          - not char_exists spyder_cathedral_nurse
+        actions:
+          - create_npc spyder_cathedral_nurse,5,4
+          - set_teleport_faint player,spyder_flower_center.tmx,6,7
+      Talk Nurse: *healing
+
+spyder_timber_center:
+  Create Nurse:
+    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
+    story: STORY-0297
+    instead:
+      Create Nurse:
+        conditions:
+          - not char_exists spyder_cathedral_nurse
+        actions:
+          - create_npc spyder_cathedral_nurse,5,4
+          - set_teleport_faint player,spyder_timber_center.tmx,6,7
+      Talk Nurse: *healing
+
+spyder_candy_center:
+  Create Nurse:
+    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
+    story: STORY-0303
+    instead:
+      Create Nurse:
+        conditions:
+          - not char_exists spyder_cathedral_nurse
+        actions:
+          - create_npc spyder_cathedral_nurse,5,4
+          - set_teleport_faint player,spyder_candy_center.tmx,6,7
+      Talk Nurse: *healing
+
+spyder_leather_gym:
+  Bradfort:
+    because: "`start_battle` between two characters is missing: the player would have to fight."
+    story: STORY-0278
+  Chad:
+    because: "`start_battle` between two characters is missing: the player would have to fight."
+    story: STORY-0278
+
+spyder_route3:
+  Create Boulder:
+    because: The only way north. The sledgehammer that breaks it does nothing yet (STORY-0279).
+    story: STORY-0280
+  Shaft Plot Revealed:
+    because: "`play_tile_animation` is missing. The scene stops there and the controls stay locked."
+    story: STORY-0280
+
+spyder_flower_city:
+  Talk Mieke - Has Budaye:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0286
+  Talk Mieke - Will Trade Budaye:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0286
+  Talk Fez - Has Ignibus:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0286
+  Talk Fez - Will Trade Ignibus:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0286
+  Talk Cady - Has Grintot:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0286
+  Talk Cady - Will Trade Grintot:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0286
+  Talk Sandy - Has Tweesher:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0286
+  Talk Sandy - Will Trade Tweesher:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0286
+  Seen Flower:
+    because: "`tracker` is missing, so it never runs. It only notes the visit."
+    story: STORY-0286
+
+spyder_dojo1:
+  Talk Student1 Money:
+    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
+    story: STORY-0291
+  Talk Student2 Money:
+    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
+    story: STORY-0291
+  Talk Xiang2:
+    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
+    story: STORY-0291
+  Talk Zhu YN:
+    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
+    story: STORY-0291
+
+spyder_dojo2:
+  Talk Iroh:
+    because: "`add_tech` is missing. The event stops before the battle."
+    story: STORY-0292
+  Talk Yangchen:
+    because: "`add_tech` is missing. The event stops before the battle."
+    story: STORY-0292
+  Talk Kataro:
+    because: "`add_tech` is missing. The event stops before the battle."
+    story: STORY-0292
+  Talk Wan2:
+    because: "`add_tech` is missing. The event stops before the battle."
+    story: STORY-0292
+
+spyder_dojo4:
+  Billie encounter:
+    because: "`set_tuxepedia` is missing. The event stops before it notes the battle, so the battle repeats."
+    story: STORY-0292
+
+spyder_nimrod_middle:
+  Zircon Back:
+    because: "Leads to a battle between two characters. It also takes a monster by a name that `remove_monster` does not know."
+    story: STORY-0294
+  Post Flashback:
+    because: "`start_battle` between two characters is missing: the player would have to fight."
+    story: STORY-0294
+
+spyder_timber_town:
+  "Stop! - Scoop":
+    because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."
+    story: STORY-0297
+  Seen Timber 1:
+    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    story: STORY-0297
+  Seen Timber 2:
+    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    story: STORY-0297
+
+spyder_timber_house:
+  Talk Firefighter - Has Chillimp:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0297
+  Talk Firefighter - Will Trade Chillimp:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0297
+
+spyder_scoop3:
+  Intro:
+    because: "The answer leads to `Watch` only."
+    story: STORY-0300
+  Watch:
+    because: "`start_battle` between two characters is missing: the player would have to fight."
+    story: STORY-0300
+
+spyder_scoop4:
+  Talk Landrace:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk LapinouA:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk LapinouB:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk LapinouC:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk CochiniA:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk CochiniB:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+  Talk CochiniC:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0300
+
+spyder_candy_town:
+  Entry Candy:
+    because: "Henrik would stand before the player for good: what sends him away needs `party_infected` (STORY-0281)."
+    story: STORY-0303
+  Teleport all infected:
+    because: "`party_infected` is missing, so it never runs."
+    story: STORY-0303
+  "Seen Candy + Not Infected":
+    because: "`party_infected` is missing, so it never runs."
+    story: STORY-0303
+  "Seen Candy + Infected":
+    because: "`party_infected` is missing, so it never runs."
+    story: STORY-0303
+  Seen Candy:
+    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    story: STORY-0303
+  Talk Eliane 1:
+    because: "`cooldown_days` is missing, so it never runs. Eliane says nothing."
+    story: STORY-0303
+  Talk Eliane 2:
+    because: "`cooldown_days` is missing, so it never runs. Eliane says nothing."
+    story: STORY-0303
+
+spyder_candy_house2:
+  Talk Prof - Has Cateye:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0303
+  Talk Prof - Will Trade Cateye:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0303
+
+spyder_candy_house3:
+  Talk Catgirl - Has Rhincus:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0303
+  Talk Catgirl - Has Shammer:
+    because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.
+    story: STORY-0303
+  Talk Catgirl - Will Trade Rhincus:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0303
+  Talk Catgirl - Will Trade Shammer:
+    because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
+    story: STORY-0303
+
+spyder_greenwash:
+  Move Right:
+    because: "`char_move` is missing. The event does nothing and starts again without end."
+    story: STORY-0305
+
+spyder_greenwash_level2:
+  Talk Fossilisator Shammer:
+    because: "The answer leads to `Talk Got Shammer` or `Talk Got Both` only."
+    story: STORY-0306
+  Talk Fossilisator Both:
+    because: "The answer leads to `Talk Got Shammer` or `Talk Got Both` only."
+    story: STORY-0306
+  Talk Got Shammer:
+    because: "`set_mission` is missing. The mission would be lost for this save."
+    story: STORY-0306
+  Talk Got Both:
+    because: "`set_mission` is missing. The mission would be lost for this save."
+    story: STORY-0306
+
+spyder_candy_hospital3:
+  Remove Screen:
+    because: "`remove_collision` is missing. The screen is gone the next time the player comes in."
+    story: STORY-0309
+
+spyder_dragonscave:
+  Get Drokoro:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0310
+  Get Drokoro (2):
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0310
+  Remove Drokoro:
+    because: "`remove_collision` is missing."
+    story: STORY-0310
+
+spyder_dryadsgrove:
+  Get Volcoli:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0295
+  Remove Volcoli:
+    because: "`remove_collision` is missing."
+    story: STORY-0295
+  Talk Boy Healthy:
+    because: "`char_healed` is missing, so it never runs. The boy says nothing."
+    story: STORY-0295
+  Talk Boy Not Healthy:
+    because: "`char_healed` is missing, so it never runs. The boy says nothing."
+    story: STORY-0295
+
+spyder_datacenter:
+  PC2:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC4 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC5 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC6 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC7 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC8 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC9 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
+  PC10 No:
+    because: "`wild_encounter` is missing. The event stops there and starts again without end."
+    story: STORY-0313
