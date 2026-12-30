@@ -1,9 +1,8 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
 import { compareNumbers } from "../compare";
-import { numberOrVariable } from "../numbers";
 
-/** `money_is player,<comparison>,<number or variable>` */
+/** `money_is player,<comparison>,<number>` */
 class MoneyIsCondition implements EventCondition {
   type = "money_is";
 
@@ -11,7 +10,7 @@ class MoneyIsCondition implements EventCondition {
 
   test(ctx: EventContext): boolean {
     const [, operator, amount] = this.args;
-    return compareNumbers(ctx.session.player.money, operator, numberOrVariable(ctx, amount));
+    return compareNumbers(ctx.session.player.money, operator, Number(amount));
   }
 }
 

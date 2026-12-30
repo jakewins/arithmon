@@ -39,7 +39,7 @@ actions:
       status: matches,
       note: "Lines come from npcs.json. The place argument is ignored: no campaign event gives one.",
     }
-  copy_variable: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
+  copy_variable: { status: missing, note: "Only the money events of the cathedral use it, which stay out (0262). It is on the branch keep/clinic-with-money." }
   choice_monster:
     {
       status: matches,
@@ -74,7 +74,7 @@ actions:
       status: differs,
       note: "Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258).",
     }
-  format_variable: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
+  format_variable: { status: matches, note: "Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262)." }
   get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
   get_player_monster:
     {
@@ -93,8 +93,8 @@ actions:
     }
   lock_controls:
     { status: matches, note: "Locks count. Ours all end when the map changes, upstream's do not." }
-  modify_bill: { status: differs, note: "No amount from a variable. Nothing uses it: healing is free on purpose (0262)." }
-  modify_money: { status: differs, note: "Stops at 0. Upstream stops the event with an error." }
+  modify_bill: { status: missing, note: "Only the money events of the cathedral use it, which stay out (0262). It is on the branch keep/clinic-with-money." }
+  modify_money: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). Stops at 0. Upstream ends the game with an error, as the campaign asks for money that is not there (0260)." }
   modify_monster_bond:
     { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
@@ -180,7 +180,7 @@ actions:
   translated_dialog: { status: matches }
   translated_dialog_choice: { status: matches }
   update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
-  variable_math: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
+  variable_math: { status: matches, note: "Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game." }
   wait: { status: matches }
   unlock_controls: { status: matches, note: "Takes away one lock." }
 conditions:
@@ -218,7 +218,7 @@ conditions:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
   has_kennel: { status: matches }
-  money_is: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
+  money_is: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260)." }
   step_tracker: { status: differs, note: "Always false." }
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
   time_is:

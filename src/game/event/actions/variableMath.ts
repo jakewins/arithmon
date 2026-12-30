@@ -1,6 +1,11 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { numberOrVariable } from "../numbers";
+
+/** A number, or the value of the variable with this name. 0 for a variable that is not set. */
+function numberOrVariable({ variables }: EventContext, text: string): number {
+  const value = Number(text);
+  return Number.isNaN(value) ? Number(variables.get(text) ?? 0) : value;
+}
 
 function compute(a: number, operator: string, b: number): number {
   switch (operator) {

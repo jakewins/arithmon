@@ -1763,51 +1763,6 @@ events:
   });
 });
 
-describe("copy_variable action", () => {
-  beforeEach(() => {
-    gameVariables.remove("src_var");
-    gameVariables.remove("dest_var");
-  });
-
-  it("copies one variable to another", () => {
-    gameVariables.set("src_var", "hello");
-    const events = loadEventsFromYaml(`
-events:
-  Copy:
-    conditions:
-      - is char_at player
-    actions:
-      - copy_variable dest_var,src_var
-    x: 20
-    y: 19
-    width: 1
-    height: 1
-`);
-    const engine = new EventEngine(events);
-    engine.update(makeCtx(), 0.016);
-    expect(gameVariables.get("dest_var")).toBe("hello");
-    expect(gameVariables.get("src_var")).toBe("hello");
-  });
-
-  it("does nothing if source variable does not exist", () => {
-    const events = loadEventsFromYaml(`
-events:
-  Copy:
-    conditions:
-      - is char_at player
-    actions:
-      - copy_variable dest_var,missing
-    x: 20
-    y: 19
-    width: 1
-    height: 1
-`);
-    const engine = new EventEngine(events);
-    engine.update(makeCtx(), 0.016);
-    expect(gameVariables.has("dest_var")).toBe(false);
-  });
-});
-
 describe("modify_money action", () => {
   it("adds money to player", () => {
     session.player.money = 500;
@@ -1935,25 +1890,6 @@ events:
     expect(session.bills.bill_cathedral).toBe(0);
   });
 
-  it("modify_bill adds to existing bill", () => {
-    session.bills.bill_cathedral = 10;
-    const events = loadEventsFromYaml(`
-events:
-  Charge:
-    conditions:
-      - is char_at player
-    actions:
-      - modify_bill player,bill_cathedral,50
-    x: 20
-    y: 19
-    width: 1
-    height: 1
-`);
-    const engine = new EventEngine(events);
-    engine.update(makeCtx(), 0.016);
-    expect(session.bills.bill_cathedral).toBe(60);
-  });
-
   it("bill_exists detects existing bill", () => {
     session.bills.bill_cathedral = 0;
     const events = loadEventsFromYaml(`
@@ -1973,27 +1909,6 @@ events:
     const engine = new EventEngine(events);
     engine.update(makeCtx(), 0.016);
     expect(gameVariables.get("bill_found")).toBe("yes");
-  });
-
-  it("bill_is compares bill amount", () => {
-    session.bills.bill_cathedral = 50;
-    const events = loadEventsFromYaml(`
-events:
-  Check:
-    conditions:
-      - is char_at player
-      - is bill_is player,bill_cathedral,greater_than,0
-    actions:
-      - set_variable has_debt:yes
-    x: 20
-    y: 19
-    width: 1
-    height: 1
-`);
-    gameVariables.remove("has_debt");
-    const engine = new EventEngine(events);
-    engine.update(makeCtx(), 0.016);
-    expect(gameVariables.get("has_debt")).toBe("yes");
   });
 });
 
@@ -2088,7 +2003,7 @@ events:
   });
 });
 
-describe("actions with a value from a variable", () => {
+describe("set_monster_health with a variable", () => {
   afterEach(() => session.npcParties.clear());
 
   function runAction(line: string): void {
@@ -2107,22 +2022,5 @@ describe("actions with a value from a variable", () => {
     gameVariables.set("iid_slot_0", theirs.id);
     runAction("set_monster_health iid_slot_0");
     expect([own.currentHp, theirs.currentHp]).toEqual([1, theirs.maxHp]);
-  });
-
-  it.each([
-    ["-30", 70],
-    ["-0.5", 50],
-    ["-200", 0],
-  ])("changes money of 100 by %s", (change, left) => {
-    session.player.money = 100;
-    gameVariables.set("change", change);
-    runAction("modify_money player,,change");
-    expect(session.player.money).toBe(left);
-  });
-
-  it("turns the sign with -int", () => {
-    gameVariables.set("change", "27.9");
-    runAction("format_variable change,-int");
-    expect(gameVariables.get("change")).toBe("-27");
   });
 });

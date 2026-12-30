@@ -56,12 +56,10 @@ const UPSTREAM_ACTIONS = [
   "set_environment",
   "random_encounter",
   "variable_math",
-  "copy_variable",
   "set_economy",
   "camera_position",
   "char_talk",
   "evolution",
-  "modify_bill",
   "set_bill",
   "modify_monster_bond",
   "get_player_monster",
@@ -115,7 +113,6 @@ const UPSTREAM_CONDITIONS = [
   "char_in",
   "char_sprite",
   "bill_exists",
-  "bill_is",
   "check_evolution",
   "has_kennel",
   "kennel",
@@ -127,7 +124,7 @@ const UPSTREAM_CONDITIONS = [
 ];
 
 describe("Upstream Spyder YAML compatibility", () => {
-  it("all 69 upstream action types are registered", () => {
+  it("all 70 upstream action types are registered", () => {
     const missing: string[] = [];
     // Provide minimal args so constructors don't crash on arg parsing
     const testArgs = ["player", "0", "0", "0", "0"];
@@ -142,7 +139,7 @@ describe("Upstream Spyder YAML compatibility", () => {
       }
     }
     expect(missing).toEqual([]);
-    expect(UPSTREAM_ACTIONS).toHaveLength(72);
+    expect(UPSTREAM_ACTIONS).toHaveLength(70);
   });
 
   it("all 32 upstream condition types are registered", () => {
@@ -158,6 +155,6 @@ describe("Upstream Spyder YAML compatibility", () => {
       }
     }
     expect(missing).toEqual([]);
-    expect(UPSTREAM_CONDITIONS).toHaveLength(33);
+    expect(UPSTREAM_CONDITIONS).toHaveLength(32);
   });
 });

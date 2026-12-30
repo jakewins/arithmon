@@ -31,6 +31,18 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - `format_variable` with int, -int and float.
 - Find our own event files which use the old order and change them.
 
+## Taken out again
+
+Only the money events of the cathedral (`spyder_cathedral.yaml`) use these, of all `spyder*` map and event files of upstream. We leave those events
+out, because healing is free (STORY-0262). So this code is gone, with its tests:
+
+- `copy_variable`, `modify_bill` and `bill_is`
+- `format_variable` with `-int`
+- an amount from a variable in `modify_money` and `money_is`
+
+All of it is still on the branch `keep/clinic-with-money`. These stay: `format_variable` with `int` and `float` (Leather gym, `spyder.yaml`),
+`variable_math` (the gym), `set_bill` and `bill_exists` (`spyder.yaml`), and the bills in the bank app, which upstream's app shows.
+
 ## Baselines to capture
 
 - `baseline/mechanic/event-arithmetic`
@@ -41,8 +53,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Tests run every line of the campaign that uses these five names and compare the result with what upstream's code gives.
-- [ ] Money never drops below what upstream allows.
+- [x] Tests run every line of the campaign that uses these five names, except the money events of the cathedral (see "Taken out again"), and compare the result with what upstream's code gives.
+- [x] Money never drops below what upstream allows.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

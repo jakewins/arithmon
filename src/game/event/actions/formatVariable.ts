@@ -1,7 +1,7 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
-/** `format_variable <variable>,int|float|-int|-float`. The minus turns the sign. */
+/** `format_variable <variable>,int|float` */
 class FormatVariableAction implements EventAction {
   type = "format_variable";
   done = false;
@@ -12,9 +12,8 @@ class FormatVariableAction implements EventAction {
     const [name, format] = this.args;
     const value = ctx.variables.get(name);
     if (value !== undefined) {
-      const number = Number(value) * (format.startsWith("-") ? -1 : 1);
-      // String makes "0" of -0.
-      ctx.variables.set(name, String(format.endsWith("int") ? Math.trunc(number) : number));
+      const number = Number(value);
+      ctx.variables.set(name, String(format === "int" ? Math.trunc(number) : number));
     }
     this.done = true;
   }
