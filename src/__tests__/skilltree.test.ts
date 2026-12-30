@@ -6,8 +6,10 @@ import {
   SkillTree,
   type SkillNode,
   type SkillNodeId,
+  type SkillProgress,
 } from "../game/skilltree";
 import type { GameSession } from "../game/session";
+import { GRADE_2_SKILLS } from "./_plannedSkills";
 
 type TestId = "A" | "B" | "C";
 
@@ -310,30 +312,11 @@ describe("SkillTree.restore", () => {
   });
 });
 
-/** Skills that are planned in `board/math/SKILLTREE.md`, with their prerequisites. */
-const PLANNED_SKILLS: Record<string, string[]> = {
-  "2.OA.A.1": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "1.OA.A.1"],
-  "2.OA.C.3": ["1.OA.D.7"],
-  "2.OA.C.4": ["1.OA.D.7"],
-  "2.NBT.A.1": ["1.NBT.B.2", "2.NBT.A.2"],
-  "2.NBT.A.2": ["1.NBT.A.1"],
-  "2.NBT.A.3": ["2.NBT.A.1"],
-  "2.NBT.A.4": ["2.NBT.A.1"],
-  "2.NBT.B.5": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "2.OA.B.2"],
-  "2.NBT.B.6": ["2.NBT.A.1", "2.NBT.B.7"],
-  "2.NBT.B.7": ["2.NBT.A.1", "2.NBT.B.5"],
-  "2.NBT.B.8": ["2.NBT.A.1"],
-  "2.NBT.B.9": ["1.OA.B.3", "1.OA.B.4", "2.NBT.B.5"],
-  "2.MD.B.5": ["2.OA.A.1", "2.MD.B.6"],
-  "2.MD.B.6": ["2.NBT.B.5"],
-  "2.MD.C.8": ["2.OA.A.1", "2.NBT.A.2"],
-};
-
 type Skills = Record<string, string[]>;
 const GAME_SKILLS: Skills = Object.fromEntries(
   SKILL_NODES.map(({ id, prerequisites }) => [id, prerequisites]),
 );
-const ALL_SKILLS: Skills = { ...PLANNED_SKILLS, ...GAME_SKILLS };
+const ALL_SKILLS: Skills = { ...GRADE_2_SKILLS, ...GAME_SKILLS };
 
 /** Skills with stub problems. */
 function makeStubTree(skills = GAME_SKILLS): SkillTree<string> {
@@ -464,6 +447,69 @@ describe("choice of skills", { timeout: 30_000 }, () => {
     });
     // About 72. The rest is for luck.
     expect(mean(lastSkill)).toBeLessThan(80);
+  });
+});
+
+describe("SkillTree.getProgress", () => {
+  const A = { box: 2, lastSeen: 1, passed: true };
+  /** C needs A and B. */
+  function makeTree(states: GameSession["skillStates"]): SkillTree<TestId> {
+    const gameSession = makeSession();
+    const tree = new SkillTree<TestId>(gameSession);
+    tree.register({ id: "A", prerequisites: [], generate: makeGenerator("A") });
+    tree.register({ id: "B", prerequisites: [], generate: makeGenerator("B") });
+    tree.register({ id: "C", prerequisites: ["A", "B"], generate: makeGenerator("C") });
+    gameSession.skillStates = states;
+    return tree;
+  }
+
+  it.each<[string, GameSession["skillStates"], SkillProgress]>([
+    ["no records at all", {}, "ahead"],
+    ["one of two prerequisites passed", { A }, "ahead"],
+    ["all passed, not asked yet", { A, B: A }, "working_on"],
+    ["asked once, right", { A, B: A, C: { box: 1, lastSeen: 3 } }, "working_on"],
+    ["asked before a prerequisite was new", { C: { box: 0, lastSeen: 3 } }, "working_on"],
+    ["passed", { C: A }, "complete"],
+    ["passed, then missed", { C: { box: 0, lastSeen: 9, passed: true } }, "refreshing"],
+    ["passed, missed, then right once", { C: { box: 1, lastSeen: 9, passed: true } }, "refreshing"],
+  ])("%s", (_, states, progress) => {
+    const before = JSON.stringify(states);
+    const tree = makeTree(states);
+    expect(tree.getProgress("C")).toBe(progress);
+    expect(tree.listMissing("C")).toEqual((["A", "B"] as const).filter((id) => !states[id]));
+    expect(JSON.stringify(states)).toBe(before);
+  });
+
+  it("starts a new game with the first skill open and the others ahead", () => {
+    const tree = createSkillTree(makeSession());
+    const open = SKILL_NODES.filter(({ id }) => tree.getProgress(id) !== "ahead");
+    expect(open.map(({ id }) => id)).toEqual(["K.OA.A.5"]);
+  });
+
+  it("reads a save from before `passed` was stored", () => {
+    const tree = createSkillTree(makeSession());
+    tree.restore({ "K.OA.A.5": { box: 3, lastSeen: 4 }, "K.OA.A.2": { box: 1, lastSeen: 5 } }, 5);
+    expect(tree.getProgress("K.OA.A.5")).toBe("complete");
+    expect(tree.getProgress("K.OA.A.2")).toBe("working_on");
+    expect(tree.getProgress("K.OA.A.3")).toBe("ahead");
+  });
+
+  it("calls a skill ahead exactly as long as the game does not ask it", () => {
+    const tree = createSkillTree(makeSession());
+    const idle = new Map<SkillNodeId, number>();
+    for (let i = 0; i < 1500; i++) {
+      const progress = new Map(SKILL_NODES.map(({ id }) => [id, tree.getProgress(id)]));
+      const problem = tree.getNextProblem();
+      expect(progress.get(problem.standard as SkillNodeId)).not.toBe("ahead");
+      const { expected } = gradeProblem(problem, NaN);
+      tree.gradeAnswer(problem.id, Math.random() < 0.8 ? expected : NaN);
+      // An open skill that was never asked has its turn soon.
+      for (const { id } of SKILL_NODES) {
+        const isWaiting = progress.get(id) === "working_on" && tree.getState(id)!.lastSeen === 0;
+        idle.set(id, isWaiting ? (idle.get(id) ?? 0) + 1 : 0);
+      }
+      expect(Math.max(...idle.values())).toBeLessThan(SKILL_NODES.length);
+    }
   });
 });
 

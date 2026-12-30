@@ -316,7 +316,7 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "As baseline/ui/pause-menu, but EXIT asks first. The player card (0411), phone (0265) and missions (0275) are missing.",
+      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The player card (0411), phone (0265) and missions (0275) are missing.",
     }
   party: { status: unverified, note: "PartyScreen" }
   monster-info:
@@ -349,6 +349,11 @@ screens:
     {
       status: differs,
       note: "SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load.",
+    }
+  skill-tree:
+    {
+      status: differs,
+      note: "SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen.",
     }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
   monster-storage: { status: missing, note: "states/pc.py, pc_kennel.py, pc_locker.py" }

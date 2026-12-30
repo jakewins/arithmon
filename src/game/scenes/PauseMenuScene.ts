@@ -79,6 +79,8 @@ export class PauseMenuScene extends Scene {
       inventory.size > 0 && { label: "BAG", open: () => this.openScreen("BagScene") },
       { label: "SAVE", open: () => this.openSlots("save") },
       { label: "LOAD", open: () => this.openSlots("load") },
+      // Ours. So far down that upstream's lines keep their places at the top.
+      { label: "SKILLS", open: () => this.openScreen("SkillTreeScene") },
       {
         label: "OPTIONS",
         open: () =>

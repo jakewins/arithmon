@@ -45,10 +45,10 @@ Touches: src/game/skilltree.ts, src/game/data/skills/, src/game/scenes/PauseMenu
 
 ## Acceptance criteria
 
-- [ ] SKILLS in the pause menu opens the screen, and Escape returns to the same line.
-- [ ] Every registered skill is shown once, with the right state, plain name and example.
-- [ ] The states come from the same rule that picks problems.
-- [ ] Opening and using the screen changes nothing in the session or a save.
-- [ ] No overlap and no cut-off text in the smallest window, with 20 and with 36 skills.
-- [ ] Unit tests cover the states, a new game, old saves and the layout.
-- [ ] Format, lint, tsc and all tests pass.
+- [x] SKILLS in the pause menu opens the screen, and Escape returns to the same line.
+- [x] Every registered skill is shown once, with the right state, plain name and example.
+- [x] The states come from the same rule that picks problems.
+- [x] Opening and using the screen changes nothing in the session or a save.
+- [x] No overlap and no cut-off text in the smallest window, with 20 and with 36 skills. (The plan has 35 skills in scope, not 36.)
+- [x] Unit tests cover the states, a new game, old saves and the layout.
+- [x] Format, lint, tsc and all tests pass.

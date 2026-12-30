@@ -19,6 +19,7 @@ import { BagScene } from "./scenes/BagScene";
 import { unlockAudioOnInput } from "./audio";
 import { OptionsScene } from "./scenes/OptionsScene";
 import { SaveSlotsScene } from "./scenes/SaveSlotsScene";
+import { SkillTreeScene } from "./scenes/SkillTreeScene";
 import { debugBridge } from "./debug";
 
 const config: Phaser.Types.Core.GameConfig = {
@@ -56,6 +57,7 @@ const config: Phaser.Types.Core.GameConfig = {
     BagScene,
     SaveSlotsScene,
     OptionsScene,
+    SkillTreeScene,
     // Last, so that they are in front of the others.
     PictureScene,
     MapWaitScene,

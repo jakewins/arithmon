@@ -20,8 +20,22 @@ export interface SkillNode<Id extends string = SkillNodeId, PrerequisiteId exten
   generate: () => PerseusProblem;
 }
 
+/** A skill as the skill screen shows it. */
+export interface GameSkill<
+  Id extends string = SkillNodeId,
+  PrerequisiteId extends string = Id,
+> extends SkillNode<Id, PrerequisiteId> {
+  /** In words that a child can read, for the parents too. */
+  name: string;
+  /** A short problem of this kind. */
+  example: string;
+}
+
+/** "refreshing": passed before, but missed lately. "working_on" is open, also if not asked yet. */
+export type SkillProgress = "complete" | "refreshing" | "working_on" | "ahead";
+
 /** Every skill in the game. To add one, edit only the node list of its grade and domain. */
-export const SKILL_NODES: SkillNode[] = [
+export const SKILL_NODES: GameSkill[] = [
   ...NODES_K,
   ...NODES_1_OA,
   ...NODES_1_NBT,
@@ -140,13 +154,22 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   /** True if the player passed all prerequisites, or was asked this node before. */
   isUnlocked(nodeId: Id): boolean {
-    const node = this.nodes.get(nodeId);
-    if (!node) return false;
-    const { skillStates } = this.session;
-    return (
-      skillStates[nodeId].lastSeen > 0 ||
-      node.prerequisites.every((prerequisite) => skillStates[prerequisite]?.passed)
-    );
+    if (!this.nodes.has(nodeId)) return false;
+    const wasAsked = (this.session.skillStates[nodeId]?.lastSeen ?? 0) > 0;
+    return wasAsked || this.listMissing(nodeId).length === 0;
+  }
+
+  /** The prerequisites that the player has not passed yet. */
+  listMissing(nodeId: Id): Id[] {
+    const prerequisites = this.nodes.get(nodeId)?.prerequisites ?? [];
+    return prerequisites.filter((id) => !this.session.skillStates[id]?.passed);
+  }
+
+  /** For the skill screen. Changes nothing. */
+  getProgress(nodeId: Id): SkillProgress {
+    const state = this.session.skillStates[nodeId];
+    if (state?.passed) return state.box >= PASS_BOX ? "complete" : "refreshing";
+    return this.isUnlocked(nodeId) ? "working_on" : "ahead";
   }
 
   /** Returns the skill state for a node, or undefined if not registered. */
