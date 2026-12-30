@@ -39,6 +39,7 @@ export class SkillTreeScene extends Scene implements DebugStateProvider {
   private selected!: SkillBox<SkillNodeId>;
   private pen!: Phaser.GameObjects.Graphics;
   private windowPen!: Phaser.GameObjects.Graphics;
+  private markPen!: Phaser.GameObjects.Graphics;
   private texts?: Phaser.GameObjects.Container;
   private stopKeys = () => {};
 
@@ -72,6 +73,7 @@ export class SkillTreeScene extends Scene implements DebugStateProvider {
     addLine(this, SCREEN_W - 8, 5, `${passed.length} of ${boxes.length} complete`).setOrigin(1, 0);
     addWindow(this, WINDOW);
     this.windowPen = this.add.graphics();
+    this.markPen = this.add.graphics();
     this.texts = undefined;
     this.draw();
     this.stopKeys = onMenuKey(this, (key) => this.press(key));
@@ -142,22 +144,23 @@ export class SkillTreeScene extends Scene implements DebugStateProvider {
     };
   }
 
-  /** Small arrows where the map goes on. */
+  /** Small arrows where the map goes on. Up and down stand beside the map, so they cover no skill. */
   private drawMoreMarks(x: number, y: number): void {
-    const { pen, map } = this;
+    const { markPen: pen, map } = this;
+    pen.clear();
     const [middleX, middleY] = [SCREEN_W / 2, (VIEW.top + VIEW.bottom) / 2];
     const drawMark = (tipX: number, tipY: number, dx: number, dy: number) => {
       const [baseX, baseY] = [tipX - 5 * dx, tipY - 5 * dy];
       const [wideX, wideY] = [5 * dy, 5 * dx];
       // Clear of the box behind it.
-      pen.fillStyle(PAPER).fillCircle(tipX - 3 * dx, tipY - 3 * dy, 7);
+      if (dx !== 0) pen.fillStyle(PAPER).fillCircle(tipX - 3 * dx, tipY, 7);
       pen.fillStyle(INK);
       pen.fillTriangle(tipX, tipY, baseX - wideX, baseY - wideY, baseX + wideX, baseY + wideY);
     };
     if (x < 0) drawMark(1, middleY, -1, 0);
     if (x + map.width > SCREEN_W) drawMark(SCREEN_W - 1, middleY, 1, 0);
-    if (y < VIEW.top) drawMark(middleX, VIEW.top + 1, 0, -1);
-    if (y + map.height > VIEW.bottom) drawMark(middleX, VIEW.bottom - 1, 0, 1);
+    if (y < VIEW.top) drawMark(middleX, VIEW.top - 10, 0, -1);
+    if (y + map.height > VIEW.bottom) drawMark(middleX, VIEW.bottom + BORDER - 1, 0, 1);
   }
 
   private describeSelected(): void {
