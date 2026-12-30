@@ -90,3 +90,7 @@ Added by the reviewer, on the coordinator's decision. When the player comes onto
 Ours sends him to the right side of the player, (11,10). For a player on (11,10) he is there already. `left-out-events.yaml` holds both events for good.
 
 Played with real keys, from (10,10) and (11,10). Won: up the stairs and on to floor 4. Lost: the player wakes up and can walk. A script over all maps, for each trainer who walks up to the player, finds no second case. It takes the other characters at their first place.
+
+## Review: PASS
+
+See QA.md. Two faults were found and fixed on the way: the road that ended in Flower City, and Donald on the stairs. Not played: the upper hospital and the maps that need surfing.
