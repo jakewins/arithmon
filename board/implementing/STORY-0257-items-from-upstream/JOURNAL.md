@@ -108,3 +108,9 @@ that closes. The bag (list, choice, target, battle) and the shop use `onMenuKey`
 Rebased on 0237, 0247, 0502 and 0545, then all runs above again: 84 of 84 cases right. The text after using an
 item is an event of its own in the new event loop, and holds the player as before. The turn count test of 0237
 used a potion at full health, which this story refuses, so its monster is hurt first.
+
+## 2026-12-30: second review, changes requested
+
+The key presses are right now, in every case tried. One new todo: "It worked!" shows once for every map visited, because
+each map adds a "resume" listener to `OverworldScene`. It was there in the first review too, which only tried it
+before any map change. See QA.md.

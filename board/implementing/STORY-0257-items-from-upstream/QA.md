@@ -6,7 +6,32 @@
 - Our commit: ba51639, on main 0ad9a5c
 - QA by: the reviewer agent, who did not write the change
 
-Blocking: todo 01, fast presses in a slow moment use up several items. Everything else passes.
+Second review: 4f917a2, on main 1fa42ce. Todo 01 is fixed. Blocking now: todo 02, "It worked!" shows once for every map
+visited. The fault was already in ba51639 and the first review missed it.
+
+## Second review
+
+| Checked                                                                  | Result                                                                                                                                                    |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hangs of 0 to 500 ms, real keys                                          | pass: v_hang 6 of 6, v_keys all, hang-all 84 of 84. Its expected values are right                                                                         |
+| Held SPACE at the target, held DOWN in the list, with and without a hang | pass: one potion, one row                                                                                                                                 |
+| A second SPACE 0 to 350 ms after the one that uses the potion            | pass: one potion each time                                                                                                                                |
+| DOWN 20 to 250 ms after opening the bag                                  | pass: moves one row                                                                                                                                       |
+| C, P and DOWN in the bag, world and pause menu paused below              | pass: only the bag reacts                                                                                                                                 |
+| Shop, SPACE mashed                                                       | pass: eight presses, eight bought, money and text right after each. Four in a hang of 600 ms: four bought, shown together afterwards. Held SPACE buys one |
+| Shop from its shopkeeper, ESC, walk away                                 | pass                                                                                                                                                      |
+| math-keys, combat-recharge-math                                          | pass: 27 of 27 answers, and the recharge                                                                                                                  |
+| Healing, reviving and catching in a battle, real keys                    | pass                                                                                                                                                      |
+| Saves of c874b0f, 0ad9a5c and 1fa42ce                                    | pass: items, money and party the same                                                                                                                     |
+| Turn-count test of STORY-0237                                            | pass: still refuses two actions, then counts a potion and an attack                                                                                       |
+| Item in the world, then walk                                             | **fails** after the first map change, todo 02                                                                                                             |
+
+Format, lint, tsc and 713 tests pass. Not checked again: the catch shares, the look of the bag and the inventory.
+Not checked: the code merged with main after 1fa42ce.
+
+## First review
+
+Blocking then: todo 01, fast presses in a slow moment use up several items.
 
 | Fact              | Result             | Evidence                                                                                                                                                    |
 | ----------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
