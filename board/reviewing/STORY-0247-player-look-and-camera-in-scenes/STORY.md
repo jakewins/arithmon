@@ -52,3 +52,4 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Lands after STORY-0241. On top of it, `changeBgChar.ts` must use `getNpc(slug)?.combatSheet`; test with the real picture.
 - Accepted difference: Billie and Granny Piper may take another route than upstream if it is as short and on open tiles. Upstream's choice comes from Python's set order. Where they stand at the end must match.
 - Deferred: dialog size and place to STORY-0244. Maps narrower than the screen should be centred: STORY-0400 if it covers it, otherwise a new story.
+- Accepted difference: a bubble goes away with its character after `remove_npc` (bubbles B8). Upstream leaves it on the screen, and the baseline calls that a fault.

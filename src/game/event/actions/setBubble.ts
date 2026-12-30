@@ -1,5 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { session } from "../../session";
 
 const BUBBLES = [
   "angry",
@@ -16,7 +17,7 @@ const BUBBLES = [
   "tuxeball",
 ];
 
-/** From the middle of a character's sprite, at the top of its tile, to the bottom of the bubble. */
+/** From the top of the tile to the bottom of the bubble. */
 const GAP = 3;
 /** In front of the whole map, but behind the tint of `set_layer`. */
 const DEPTH = 40;
@@ -27,11 +28,19 @@ export function preloadBubbles(scene: Phaser.Scene): void {
   }
 }
 
-/** Shows a bubble that goes where the character goes. Returns a function that removes it. */
+/** Keeps rounding errors of a position from giving the tile before. */
+const EPSILON = 0.01;
+const TILE_SIZE = 16;
+
+/** Shows a bubble on the tile of the character: as upstream, it jumps from tile to tile. Returns a function that removes it. */
 function showBubble(character: Phaser.GameObjects.Sprite, name: string): () => void {
   const { scene } = character;
   const bubble = scene.add.image(0, 0, `bubble-${name}`).setOrigin(0.5, 1).setDepth(DEPTH);
-  const follow = () => bubble.setPosition(character.x, character.y - GAP);
+  const follow = () => {
+    const tileX = Math.floor((character.x - TILE_SIZE / 2) / TILE_SIZE + EPSILON);
+    const tileY = Math.floor(character.y / TILE_SIZE + EPSILON);
+    bubble.setPosition((tileX + 0.5) * TILE_SIZE, tileY * TILE_SIZE - GAP);
+  };
   const remove = () => {
     scene.events.off("postupdate", follow);
     character.off("destroy", remove);
@@ -45,6 +54,11 @@ function showBubble(character: Phaser.GameObjects.Sprite, name: string): () => v
 
 /** Removes the bubble of each character that has one. */
 const bubbleRemovers = new WeakMap<Phaser.GameObjects.Sprite, () => void>();
+
+/** On a new map the player still has the bubble of the last one, as upstream. */
+export function restorePlayerBubble(player: Phaser.GameObjects.Sprite): void {
+  if (session.playerBubble) bubbleRemovers.set(player, showBubble(player, session.playerBubble));
+}
 
 /** Syntax: set_bubble <player or character>[,<bubble>]. Without a bubble, it goes away. */
 class SetBubbleAction implements EventAction {
@@ -71,11 +85,13 @@ class SetBubbleAction implements EventAction {
     }
     bubbleRemovers.get(character)?.();
     bubbleRemovers.delete(character);
+    if (this.slug === "player") session.playerBubble = undefined;
     if (!this.bubble) return;
     if (!BUBBLES.includes(this.bubble)) {
       console.warn(`set_bubble: no picture for "${this.bubble}"`);
       return;
     }
+    if (this.slug === "player") session.playerBubble = this.bubble;
     bubbleRemovers.set(character, showBubble(character, this.bubble));
   }
 

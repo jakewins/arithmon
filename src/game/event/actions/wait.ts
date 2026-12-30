@@ -9,7 +9,7 @@ class WaitAction implements EventAction {
   private elapsed = 0;
 
   constructor(args: string[]) {
-    this.duration = parseFloat(args[0]) || 1;
+    this.duration = Number(args[0]);
   }
 
   start(): void {

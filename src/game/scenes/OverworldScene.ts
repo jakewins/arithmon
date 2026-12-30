@@ -17,7 +17,8 @@ import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../data/maps";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
 import { FACING_FRAMES } from "../event/actions/charFace";
-import { preloadBubbles } from "../event/actions/setBubble";
+import { createGradientBlue, shownPicture } from "../event/actions/changeBgShared";
+import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble";
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
 import { buildGrid, findPath, type CollisionRect } from "../event/pathfinding";
@@ -261,7 +262,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.load.image("spyder_tumble", "assets/ui/background/spyder_tumble.png");
     this.load.image("spyder_monsters", "assets/ui/background/spyder_monsters.png");
     this.load.image("spyder_morph", "assets/ui/background/spyder_morph.png");
-    this.load.image("gradient_blue", "assets/ui/background/gradient_blue.png");
+    createGradientBlue(this);
     preloadBubbles(this);
 
     // Monster battle sprites (64×44 frames)
@@ -340,6 +341,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.player.setDepth(5);
 
     drawLook(this.player, playerTexture, this.spawnFacing);
+    restorePlayerBubble(this.player);
 
     this.collisionBodies = this.physics.add.staticGroup();
 
@@ -886,6 +888,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     };
 
     this.eventEngine.update(ctx, delta / 1000);
+    if (!this.teleporting && this.scene.isActive("PictureScene")) this.scene.stop("PictureScene");
 
     // Tick any debug-driven actions (e.g. QA-spawned pathfind_to_char)
     if (this.debugActions.length > 0) {
@@ -919,6 +922,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.teleporting = true;
     this.player.setVelocity(0);
     this.player.anims.stop();
+
+    const picture = shownPicture(this);
+    if (picture) this.scene.launch("PictureScene", picture);
 
     const durationMs = Math.max(1, Math.round(teleport.duration * 1000));
     this.cameras.main.fadeOut(durationMs, 0, 0, 0);

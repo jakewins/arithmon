@@ -31,7 +31,7 @@ These remained at the first review:
 2. A map narrower than the screen is at the left edge, not in the center (camera, STORY-0400).
 3. Billie walks up first and then left along row 6. Upstream goes along row 7 to x=8, then up. The routes are equally long and all tiles are open. Billie's way out and Granny's walk differ in the same way. Upstream's choice comes from the order of a Python set. The new pathfinder in `wip/movement` also goes up first.
 
-By choice: the last advert picture fades out with the map change, and a bubble goes away on a map change.
+By choice: the last advert picture fades out with the map change, and a bubble goes away on a map change. (Changed below.)
 
 ## 2026-12-30: On top of STORY-0241
 
@@ -53,3 +53,19 @@ The first criterion is now ticked, with the differences that the coordinator acc
 - Todos: credits for the 14 pictures (01), `camera_position` outside the map (02), four differences that nobody accepted (03), the audit (04), a case that the baseline misses (05).
 - Changed by the reviewer, at the coordinator's request: `qa/bedroom-intro-test.ts` waits until the Scoop runs. 8 passes in a row.
 - With `wip/events` (13b5e5f) merged on top there is no text conflict. `create-npc.test.ts` fails there, and also without this branch.
+
+## 2026-12-30: The five todos of the review
+
+1. **Credits.** The page of the bubble pack was opened: BilouMaster, CC BY 4.0. Compared pixel by pixel, ten bubbles are cut from its balloon sheet. `money` and `tuxeball` are not in the pack, so CREDITS.md makes no claim about them. `gradient_blue.png` and `invisible.png` are gone: code draws the gradient (at most 3 of 255 per color away from upstream's file), and `set_template` hides the sprite.
+2. **`camera_position`** refuses a tile outside the map with an error in the log, and the camera stays with the player. Checked with 99,99, -1,3, 40,5 and 5,20; the last tile 39,19 works.
+3. **Differences.**
+   - Bubbles B5: as upstream. The baseline was wrong here: the bubble is ahead of the character going left and up only. Going right and down it waits until the step ends. Ours was checked in the four directions.
+   - Bubbles B7: as upstream. The player's bubble also moves with them on the new map, so it is no fault. It is not saved.
+   - Bubbles B8: accepted, see STORY.md.
+   - Advert B7: as upstream. `PictureScene` holds the picture while the map changes below it. A sample of each frame shows the picture unchanged through the fade and the load of the next map, then the Scoop. The picture always goes after the first events of the new map, so a scene cut short cannot leave the player behind it.
+4. **Audit.** Entries for `change_bg`, `change_bg_char`, `change_bg_monster`, `camera_position`, `screen_transition`, `wait` and `char_sprite`. `wait 0` now waits for nothing, as upstream.
+5. **TV after the package** is in the baseline (`flashback`, B19). In a scratch copy with STORY-0237 (d3f2027) merged, ours matches: visible and without tint from the first page to the last. Without STORY-0237 the player stays hidden until the end of the scene. To do when it is on `main`: rebase and check both orders again.
+
+The flashbacks, the four looks in five cases, the bubbles, the camera, the advert and the character creation were run again on this branch. All but the character creation were also run on the scratch copy with STORY-0237.
+
+Merging with STORY-0400 (402a3df) gives two small conflicts in `OverworldScene.ts`: the imports, and the line after `eventEngine.update`, where both sides must stay.

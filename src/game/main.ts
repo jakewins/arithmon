@@ -6,6 +6,7 @@ import { OverworldScene } from "./scenes/OverworldScene";
 import { CombatScene } from "./scenes/CombatScene";
 import { MathProblemScene } from "./scenes/MathProblemScene";
 import { CutsceneScene } from "./scenes/CutsceneScene";
+import { PictureScene } from "./scenes/PictureScene";
 import { PauseMenuScene } from "./scenes/PauseMenuScene";
 import { PartyScreen } from "./scenes/PartyScreen";
 import { JournalScene } from "./scenes/JournalScene";
@@ -57,6 +58,8 @@ const config: Phaser.Types.Core.GameConfig = {
     LevelUpPopupScene,
     ShopScene,
     BagScene,
+    // Last, so that it is in front of the others.
+    PictureScene,
   ],
 };
 

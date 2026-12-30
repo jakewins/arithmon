@@ -41,6 +41,17 @@ Monster and encounter data in `src/game/data/generated/` is converted from upstr
 
 Contributors: See https://github.com/Tuxemon/Tuxemon/blob/development/CONTRIBUTORS.md
 
+## Bubbles
+
+`public/assets/ui/bubbles/*.png` are copied unchanged from `mods/tuxemon/gfx/bubbles/` in Tuxemon. Upstream's
+ATTRIBUTIONS.md names their source, [RPG Asset Pack](https://opengameart.org/content/rpg-asset-pack), as "CC BY", without
+an author. The page of the pack names BilouMaster and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Ten are single pictures cut from the pack's `AH_SpriteSheet_Balloon.png`: `angry`, `confused`, `dots`, `drop`,
+  `exclamation`, `fireworks`, `heart`, `note`, `question`, `sleep`.
+- `money` and `tuxeball` are not in the pack. Upstream lists them under the same entry and does not say who made
+  them, so we make no claim about these two.
+
 ## Music and sounds
 
 Files below `public/assets/audio/`, from `mods/tuxemon/` in Tuxemon. Authors and licences are from

@@ -5,7 +5,7 @@ import { createWalkAnims } from "./characterArt";
 import { FACING_FRAMES } from "./actions/charFace";
 import type { Direction } from "./types";
 
-/** An empty sprite sheet, as upstream: scenes use it to hide the player. */
+/** Scenes use this look to hide the player. Upstream has an empty picture for it. */
 const HIDDEN_LOOK = "invisible";
 
 /** The look that the player chose at the start of the game. */
@@ -18,12 +18,13 @@ export function chosenLook(player: PlayerState): string {
  * Upstream's maps do this with a "Default Template" event, but only where a scene is meant to end.
  */
 export function restoreLook(player: PlayerState): void {
-  const isDrawable = PLAYER_SPRITE_TEMPLATES.includes(player.template);
-  if (!isDrawable || player.template === HIDDEN_LOOK) player.template = chosenLook(player);
+  if (!PLAYER_SPRITE_TEMPLATES.includes(player.template)) player.template = chosenLook(player);
 }
 
 /** Draw the player with this sprite sheet from now on, also when they walk. */
 export function drawLook(sprite: Phaser.GameObjects.Sprite, look: string, facing: Direction): void {
+  sprite.setVisible(look !== HIDDEN_LOOK);
+  if (look === HIDDEN_LOOK) return;
   if (!sprite.scene.textures.exists(look)) {
     console.warn(`the player look "${look}" has no picture`);
     return;

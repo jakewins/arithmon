@@ -1,6 +1,6 @@
 /**
  * The full-screen picture of change_bg, change_bg_char and change_bg_monster. It covers the map
- * and stays until the next of these actions, or until the map changes.
+ * and stays until the next of these actions, or until the next map has started.
  */
 
 import { SCREEN_W, SCREEN_H } from "../../screen";
@@ -45,7 +45,40 @@ export function toMapPicture(texture: string, hasFacings: boolean): Picture {
   return { texture, frame: hasFacings ? 1 : undefined, scale: 2, offsetX: 3, offsetY: 0 };
 }
 
+/** What a full-screen picture shows. */
+export interface FullScreenPicture {
+  background: string;
+  picture?: Picture;
+}
+
 type SceneStash = Record<string, Phaser.GameObjects.GameObject | undefined>;
+
+const shown = new WeakMap<Phaser.Scene, FullScreenPicture>();
+
+/** The full-screen picture that covers this scene now. */
+export function shownPicture(scene: Phaser.Scene): FullScreenPicture | undefined {
+  return shown.get(scene);
+}
+
+const GRADIENT_TOP = [200, 233, 235];
+const GRADIENT_BOTTOM = [252, 254, 254];
+
+/** Draws `gradient_blue` as upstream's file: white, and each second row blue that fades to white. */
+export function createGradientBlue(scene: Phaser.Scene): void {
+  if (scene.textures.exists("gradient_blue")) return;
+  const texture = scene.textures.createCanvas("gradient_blue", SCREEN_W, SCREEN_H)!;
+  const { context } = texture;
+  context.fillStyle = "white";
+  context.fillRect(0, 0, SCREEN_W, SCREEN_H);
+  for (let y = 1; y < SCREEN_H; y += 2) {
+    const color = GRADIENT_TOP.map((top, i) =>
+      Math.round(top + ((GRADIENT_BOTTOM[i] - top) * (y - 1)) / (SCREEN_H - 2)),
+    );
+    context.fillStyle = `rgb(${color.join(",")})`;
+    context.fillRect(0, y, SCREEN_W, 1);
+  }
+  texture.refresh();
+}
 
 export function clearPicture(scene: Phaser.Scene): void {
   const stash = scene as unknown as SceneStash;
@@ -53,6 +86,7 @@ export function clearPicture(scene: Phaser.Scene): void {
   stash[OVERLAY_KEY]?.destroy();
   delete stash[BACKDROP_KEY];
   delete stash[OVERLAY_KEY];
+  shown.delete(scene);
   scene.cameras?.main.setBackgroundColor(0x000000);
 }
 
@@ -63,6 +97,7 @@ export function showPicture(
   picture?: Picture,
 ): Phaser.GameObjects.GameObject {
   clearPicture(scene);
+  shown.set(scene, { background, picture });
   const stash = scene as unknown as SceneStash;
   const [x, y] = [SCREEN_W / 2, SCREEN_H / 2];
   if (scene.textures?.exists(background)) {

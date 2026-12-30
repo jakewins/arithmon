@@ -95,6 +95,5 @@ export const PLAYER_SPRITE_TEMPLATES = [
   "brownheroine_brown",
   "enbyasian",
   "heroine",
-  "invisible",
   "penguin",
 ];

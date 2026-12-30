@@ -50,6 +50,8 @@ export type CombatOutcome = "won" | "lost" | "fled";
 export interface GameSession {
   player: PlayerState;
   faintTeleport?: FaintTeleport;
+  /** The bubble above the player, from `set_bubble`. Not saved, as upstream. */
+  playerBubble?: string;
   /** Per-skill Leitner state, keyed by skill id (e.g. "K.OA.A.5"). */
   skillStates: Record<string, SkillState>;
   /** Global encounter counter for skill practice. */

@@ -11,6 +11,18 @@ actions:
       status: differs,
       note: "Keeps the exp and money factors on the monster, but rewards do not use them yet (0249).",
     }
+  camera_position: { status: matches }
+  change_bg:
+    {
+      status: differs,
+      note: "An R:G:B background becomes black, and there is no `item` category. The campaign uses neither.",
+    }
+  change_bg_char:
+    {
+      status: differs,
+      note: "153 of 431 characters have no battle picture here and show their map picture at twice its size. The campaign shows only the CEO, who has one.",
+    }
+  change_bg_monster: { status: matches }
   char_talk:
     {
       status: matches,
@@ -63,11 +75,12 @@ actions:
       note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
     }
   remove_monster: { status: differs, note: "No monster from a variable." }
+  screen_transition: { status: matches }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
   set_bubble:
     {
       status: differs,
-      note: "The bubble goes away on a map change and with a removed npc. No campaign scene shows this.",
+      note: "The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this.",
     }
   set_economy: { status: differs, note: "Knows three of the campaign's nine shops." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
@@ -108,6 +121,7 @@ actions:
       status: differs,
       note: "Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result.",
     }
+  wait: { status: matches }
 conditions:
   battle_outcome:
     {
@@ -115,6 +129,7 @@ conditions:
       note: "Keeps the last result only for each npc, upstream asks if it ever happened.",
     }
   char_in: { status: differs, note: "Always false." }
+  char_sprite: { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
   kennel: { status: differs, note: "Does not know hidden." }
   money_is: { status: differs, note: "No amount from a variable." }

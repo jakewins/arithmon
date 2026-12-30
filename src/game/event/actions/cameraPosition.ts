@@ -30,6 +30,13 @@ class CameraPositionAction implements EventAction {
         cam.startFollow(player, true);
       }
     } else {
+      const { width, height } = cam.getBounds();
+      const [x, y] = [this.targetX, this.targetY!];
+      if (x < 0 || y < 0 || x >= width / TILE_SIZE || y >= height / TILE_SIZE) {
+        console.error(`camera_position: ${x},${y} is outside the map`);
+        this.done = true;
+        return;
+      }
       cam.stopFollow();
       cam.centerOn(
         this.targetX * TILE_SIZE + TILE_SIZE / 2,
