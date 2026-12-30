@@ -97,6 +97,17 @@ async function advanceToChoice(page: Page): Promise<void> {
   throw new Error("Intro Question choice never appeared after 8 interact presses");
 }
 
+/** The scene has its new `mapKey` while it still loads. Until it runs, the player's tile is the old one. */
+async function waitForScoop(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () =>
+      window.A!.getState().mapKey === "spyder_paper_scoop" &&
+      window.A!.getActiveScene()?.scene.isActive(),
+    null,
+    { timeout: 10_000 },
+  );
+}
+
 /** Press interact until we leave the bedroom (mapKey changes). */
 async function advanceUntilLeaveBedroom(page: Page, maxSteps = 40): Promise<number> {
   for (let i = 0; i < maxSteps; i++) {
@@ -140,8 +151,8 @@ async function testSkipPath(): Promise<void> {
   );
 
   // The "No Intro" event fires once question_intro=yes and spyder_intro is
-  // unset, setting spyder_intro=yes and teleporting. Wait briefly for it.
-  await page.waitForTimeout(1500);
+  // unset, setting spyder_intro=yes and teleporting.
+  await waitForScoop(page);
   const final = (await getState(page)) as FullState;
   assert(
     final.session?.variables?.spyder_intro === "yes",
@@ -182,6 +193,7 @@ async function testCinematicPath(): Promise<void> {
 
   const steps = await advanceUntilLeaveBedroom(page);
   console.log(`[cinematic path] reached scoop after ${steps} interact presses`);
+  await waitForScoop(page);
 
   const final = (await getState(page)) as FullState;
   assert(

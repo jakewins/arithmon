@@ -46,3 +46,10 @@ Evidence: the advert, both flashbacks, bubbles, camera, the four looks in five c
 `bedroom-intro-test` fails in some runs, also on `main` (5 of 8 here, 2 of 5 there): it reads the player's tile while the next map still loads. Its other steps pass.
 
 The first criterion is now ticked, with the differences that the coordinator accepted or moved to other stories (see the notes in STORY.md). Billie and Granny end each walk on upstream's tile.
+
+## 2026-12-30: Review, needs fix
+
+- `QA.md` has the evidence. The scenes are safe to play: in no case was the player hidden, stuck or loaded wrongly.
+- Todos: credits for the 14 pictures (01), `camera_position` outside the map (02), four differences that nobody accepted (03), the audit (04), a case that the baseline misses (05).
+- Changed by the reviewer, at the coordinator's request: `qa/bedroom-intro-test.ts` waits until the Scoop runs. 8 passes in a row.
+- With `wip/events` (13b5e5f) merged on top there is no text conflict. `create-npc.test.ts` fails there, and also without this branch.
