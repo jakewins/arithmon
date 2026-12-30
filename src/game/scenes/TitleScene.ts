@@ -1,45 +1,36 @@
 import { Scene } from "phaser";
-import { playMusic } from "../audio";
+import { playMusic, playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { preloadWindowArt } from "../event/ui/window";
 import { AUTOSAVE_SLOT, loadGame, readSlot, resetGame, SAVE_SLOTS } from "../save";
 import { PLAYER_SPRITE_TEMPLATES } from "../data/npcs";
 import { createGradientBlue } from "../event/actions/changeBgShared";
+import { loadPO, t } from "../i18n";
+import { onSceneEvent } from "../sceneEvents";
 import { SCREEN_W } from "../screen";
-import { addText, BODY, BODY_LIGHT, TITLE } from "../ui/textStyle";
+import { onMenuKey, type MenuKey } from "../ui/keys";
+import { addArrow } from "../ui/popup";
+import { addText, BODY, SMALL } from "../ui/textStyle";
+import { addName } from "./IntroScene";
+import type { OptionsData } from "./OptionsScene";
 import type { SaveSlotsData } from "./SaveSlotsScene";
 
-// Mirrors upstream Tuxemon's StartState — the first thing the player sees on
-// boot. Shows the title plus "New Game" and (when a save exists) "Load".
-// Upstream lives at upstream/tuxemon/states/start.py.
+// The menu after the intro, as upstream/tuxemon/states/start.py. baseline/ui/title has the places.
+// Upstream shows no name here. The name of our game and of the campaign are our own.
 //
 // "New Game" hands off to CutsceneScene running start_tuxemon.yaml, which
 // asks the player for gender/race and then transition_teleports
 // into spyder_bedroom — matching upstream's flow byte-for-byte.
 
-const WIDTH = SCREEN_W;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
+const CAMPAIGN_Y = 40;
+const FIRST_OPTION_Y = 68;
+const OPTION_H = 14;
 
-// Matches `change_bg gradient_blue` (see changeBgShared.ts) so the title
-// screen sits on the same blue used by the character-creation cutscene.
-const BG_COLOR = 0x2244aa;
-
-const CURSOR_CHAR = "▶";
-
-// Key codes — same set the pause menu uses.
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-
-const PANEL_W = 88;
-const PANEL_H_PER_OPT = 12;
-const PANEL_PAD_Y = 6;
+/** After this time without a key the intro comes back. */
+const IDLE_MS = 15_000;
 
 interface MenuOption {
-  id: "new_game" | "load_game" | "autosave";
+  id: "new_game" | "load_game" | "autosave" | "options";
   label: string;
   action: () => void;
 }
@@ -47,11 +38,11 @@ interface MenuOption {
 export class TitleScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private options: MenuOption[] = [];
   private labels: Phaser.GameObjects.Text[] = [];
-  private cursor!: Phaser.GameObjects.Text;
+  private texts!: Phaser.GameObjects.Layer;
+  private arrow!: Phaser.GameObjects.Image;
   private selected = 0;
-
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
+  private stopKeys = () => {};
+  private idleTimer?: Phaser.Time.TimerEvent;
 
   constructor() {
     super("TitleScene");
@@ -62,7 +53,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     // load any assets the New Game cutscene (start_tuxemon.yaml) needs ahead
     // of CutsceneScene starting. OverworldScene preloads its own copies on
     // first start; Phaser dedupes by key so the second load is a no-op.
-    this.load.image(BORDER_TEXTURE, "assets/ui/dialog-border.png");
+    this.load.image("dialog-border", "assets/ui/dialog-border.png");
     preloadWindowArt(this);
     this.load.image("choice_gender", "assets/ui/background/choice_gender.png");
     createGradientBlue(this);
@@ -82,16 +73,15 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     playMusic("music_main_theme");
     this.selected = 0;
     this.labels = [];
-    this.prevKeys = {};
 
-    this.cameras.main.setBackgroundColor(BG_COLOR);
-
-    // Title text — sized to fit the 256×144 viewport without dominating it.
-    // PressStart2P at 16 px (TITLE) is a clean 2× of the body grid; 20 px
-    // would scale to fractional pixels and fuzz at integer zoom.
-    addText(this, WIDTH / 2, 20, "Arithmon", TITLE).setOrigin(0.5, 0);
-
-    addText(this, WIDTH / 2, 48, "A Tuxemon clone with math", BODY_LIGHT).setOrigin(0.5, 0);
+    this.add.image(0, 0, "gradient_blue").setOrigin(0);
+    const poText = this.cache.text.get("i18n-en") as string | undefined;
+    if (poText) loadPO(poText);
+    const centerX = SCREEN_W / 2;
+    this.texts = this.add.layer([
+      addName(this),
+      addText(this, centerX, CAMPAIGN_Y, t("spyder_campaign"), SMALL).setOrigin(0.5, 0),
+    ]);
 
     // Build menu options. As upstream, an autosave alone gives neither "Load" nor "Autosave".
     this.options = [];
@@ -115,46 +105,26 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
       action: () => this.onNewGame(),
     });
 
-    const panelH = this.options.length * PANEL_H_PER_OPT + PANEL_PAD_Y * 2;
-    const panelX = WIDTH / 2;
-    const panelY = 80 + panelH / 2;
+    this.options.push({
+      id: "options",
+      label: "Options",
+      action: () => this.openAbove("OptionsScene", { opener: "TitleScene" } satisfies OptionsData),
+    });
 
-    this.add.nineslice(
-      panelX,
-      panelY,
-      BORDER_TEXTURE,
-      undefined,
-      PANEL_W,
-      panelH,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-
-    // Labels
-    const optionsStartY = panelY - panelH / 2 + PANEL_PAD_Y;
-    const labelX = panelX - PANEL_W / 2 + 16;
-    for (let i = 0; i < this.options.length; i++) {
-      const label = addText(
-        this,
-        labelX,
-        optionsStartY + i * PANEL_H_PER_OPT,
-        this.options[i].label,
-        BODY,
-      );
-      this.labels.push(label);
+    for (const [i, { label }] of this.options.entries()) {
+      const y = FIRST_OPTION_Y + i * OPTION_H;
+      this.labels.push(addText(this, centerX, y, label, BODY).setOrigin(0.5, 0));
     }
+    this.arrow = addArrow(this, 0, 0);
+    this.texts.add([...this.labels, this.arrow]);
+    this.updateCursor();
 
-    this.cursor = addText(this, labelX - 8, optionsStartY, CURSOR_CHAR, BODY);
-
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-    };
+    this.takeKeys();
+    // The screen above has closed.
+    onSceneEvent(this, "resume", () => {
+      this.showTexts(true);
+      this.takeKeys();
+    });
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "TitleScene" });
@@ -164,37 +134,58 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     });
   }
 
-  update() {
-    const justPressed = (name: string): boolean => {
-      const key = this.keys[name];
-      const wasDown = this.prevKeys[name] ?? false;
-      const isDown = key.isDown;
-      this.prevKeys[name] = isDown;
-      return isDown && !wasDown;
+  private takeKeys(): void {
+    this.stopKeys();
+    const stop = onMenuKey(this, (key) => this.press(key));
+    // Any key counts, also one that does nothing here.
+    const waitAgain = () => {
+      this.idleTimer?.remove();
+      this.idleTimer = this.time.delayedCall(IDLE_MS, () => {
+        this.stopKeys();
+        this.scene.start("IntroScene");
+      });
     };
+    waitAgain();
+    const keyboard = this.input.keyboard!;
+    keyboard.on("keydown", waitAgain);
+    this.stopKeys = () => {
+      stop();
+      keyboard.off("keydown", waitAgain);
+      this.idleTimer?.remove();
+    };
+  }
 
-    // Read all keys up-front so prevKeys is updated even for keys not pressed.
-    const up = justPressed("up");
-    const down = justPressed("down");
-    const confirm =
-      justPressed("confirm") || justPressed("confirmZ") || justPressed("confirmEnter");
-
-    if (up) {
-      this.selected = (this.selected - 1 + this.options.length) % this.options.length;
+  private press(key: MenuKey): void {
+    if (key === "up" || key === "down") {
+      const count = this.options.length;
+      this.selected = (this.selected + (key === "up" ? count - 1 : 1)) % count;
+      playSound("sound_menu_select");
       this.updateCursor();
-    }
-    if (down) {
-      this.selected = (this.selected + 1) % this.options.length;
-      this.updateCursor();
-    }
-    if (confirm) {
-      this.options[this.selected].action();
+    } else if (key === "confirm") {
+      this.choose();
     }
   }
 
+  /** Stops listening first, so that keys in the same slow frame do not choose again. */
+  private choose(): void {
+    this.stopKeys();
+    this.options[this.selected].action();
+  }
+
   private updateCursor() {
-    const optionsStartY = this.labels[0]?.y ?? 0;
-    this.cursor.setY(optionsStartY + this.selected * PANEL_H_PER_OPT);
+    const label = this.labels[this.selected];
+    this.arrow.setPosition(label.x - label.width / 2 - 4, label.y + label.height / 2);
+  }
+
+  private showTexts(isShown: boolean): void {
+    this.texts.setVisible(isShown);
+  }
+
+  /** As upstream, no text shows behind the screen that it opens. */
+  private openAbove(scene: string, data: object): void {
+    this.showTexts(false);
+    this.scene.pause();
+    this.scene.launch(scene, data);
   }
 
   private onNewGame() {
@@ -211,14 +202,16 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
   private onLoadGame() {
     debugBridge.emit("title_menu_selected", { option: "load_game" });
-    this.scene.pause();
-    const data: SaveSlotsData = { mode: "load", opener: "TitleScene" };
-    this.scene.launch("SaveSlotsScene", data);
+    this.openAbove("SaveSlotsScene", {
+      mode: "load",
+      opener: "TitleScene",
+    } satisfies SaveSlotsData);
   }
 
   private onAutosave() {
     debugBridge.emit("title_menu_selected", { option: "autosave" });
     if (loadGame(AUTOSAVE_SLOT)) this.scene.start("OverworldScene", {});
+    else this.takeKeys();
   }
 
   getDebugState(): Record<string, unknown> {
@@ -234,7 +227,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
   // --- DebugCommandHandler ---
 
   debugSetInteract(): void {
-    this.options[this.selected]?.action();
+    this.choose();
   }
 
   debugSelectChoice(index: number): void {

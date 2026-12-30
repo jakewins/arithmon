@@ -1,4 +1,4 @@
-import { launchGame, getState, screenshot } from "./harness";
+import { launchGame, getState, screenshot, reloadGame } from "./harness";
 import type { Page } from "@playwright/test";
 
 /** Press a key via document dispatch (Phaser listens on document). */
@@ -38,8 +38,7 @@ async function bootIntoBedroom(): Promise<{ page: Page; close: () => Promise<voi
 
   // Clear any leftover save so we always exercise the New Game path.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   await pressKey(page, KEY_ENTER); // confirm "New Game" → CutsceneScene
   await page.waitForFunction(() => window.A?.getState().scene === "CutsceneScene", null, {

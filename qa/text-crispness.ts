@@ -18,7 +18,7 @@
  * pixels at intermediate gray values would be the halo. That gives us a
  * regression trip-wire even when nobody opens the screenshots.
  */
-import { launchGame, setupGame, screenshot, waitForIdle } from "./harness";
+import { launchGame, setupGame, screenshot, waitForIdle, reloadGame } from "./harness";
 import type { Page } from "@playwright/test";
 
 async function waitForScene(page: Page, name: string, timeoutMs = 8000): Promise<void> {
@@ -211,8 +211,7 @@ async function checkPartyScreen(page: Page): Promise<void> {
 async function checkTitleScreen(page: Page): Promise<void> {
   // Title is the boot scene; reload onto a clean save state.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
   await page.waitForTimeout(300);
   await screenshot(page, "crisp-06-title-screen");
 }

@@ -21,7 +21,7 @@
  *   - Event-action overlays: translatedDialogChoice, choiceMonster, renamePlayer, setBubble
  */
 
-import { enterName, launchGame, setupGame, screenshot, waitForIdle } from "./harness";
+import { enterName, launchGame, setupGame, screenshot, waitForIdle, reloadGame } from "./harness";
 import type { Page } from "@playwright/test";
 
 const KEY_ESC = 27;
@@ -66,8 +66,7 @@ async function checkTitleScreenAndFontLoad(): Promise<{ page: Page; close: () =>
 
   // Wipe save so the title shows only "New Game" — matches the upstream baseline.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   // The font must be in the FontFaceSet by the time we're scene-ready;
   // ensureUiFontLoaded() in main.ts awaits it before constructing the game.
@@ -114,8 +113,7 @@ async function checkInteriorMenus(page: Page): Promise<void> {
   // doesn't reach OverworldScene's `keydown-ESC` listener reliably without
   // a fresh keyboard plugin lifecycle).
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   // Fresh setup with a starter so the "Tuxemon" option is visible. The
   // teleport() inside setupGame stops any in-flight scene and starts a clean

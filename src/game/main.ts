@@ -1,6 +1,7 @@
 import { AUTO, Core, Game, Scale } from "phaser";
 import { SCREEN_W, SCREEN_H } from "./screen";
 import { ensureUiFontLoaded, refreshCrispResolution } from "./ui/textStyle";
+import { IntroScene } from "./scenes/IntroScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { OverworldScene } from "./scenes/OverworldScene";
 import { CombatScene } from "./scenes/CombatScene";
@@ -16,6 +17,7 @@ import { LevelUpPopupScene } from "./scenes/LevelUpPopupScene";
 import { ShopScene } from "./scenes/ShopScene";
 import { BagScene } from "./scenes/BagScene";
 import { unlockAudioOnInput } from "./audio";
+import { OptionsScene } from "./scenes/OptionsScene";
 import { SaveSlotsScene } from "./scenes/SaveSlotsScene";
 import { debugBridge } from "./debug";
 
@@ -37,8 +39,9 @@ const config: Phaser.Types.Core.GameConfig = {
     mode: Scale.NONE,
     autoCenter: Scale.CENTER_BOTH,
   },
-  // TitleScene must come first so Phaser auto-starts it on boot.
+  // Phaser starts the first one on boot.
   scene: [
+    IntroScene,
     TitleScene,
     OverworldScene,
     CombatScene,
@@ -52,6 +55,7 @@ const config: Phaser.Types.Core.GameConfig = {
     ShopScene,
     BagScene,
     SaveSlotsScene,
+    OptionsScene,
     // Last, so that they are in front of the others.
     PictureScene,
     MapWaitScene,

@@ -4,19 +4,11 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { t } from "../i18n";
 import { deleteSave, loadGame, readSlot, SAVE_SLOTS, type SlotContent } from "../save";
 import { onMenuKey, type MenuKey } from "../ui/keys";
-import { addText, SMALL } from "../ui/textStyle";
+import { addArrow, addLine, BORDER, openWindow, preloadPopupArt } from "../ui/popup";
 import type { OverworldScene } from "./OverworldScene";
 
 // The save screen and the load screen, as upstream/tuxemon/states/save_and_load.py.
 // Places and sizes are measured in baseline/ui/save-and-load.
-
-const BORDER_TEXTURE = "borders";
-const BORDER = 6;
-const ARROW_TEXTURE = "menu-arrow";
-const BACKGROUND = 0xf8f8f8;
-const OPENING_MS = 200;
-/** A window starts at this share of its size. */
-const OPENING_SIZE = 0.1;
 
 const LIST = { x: 14, y: 22, w: 229, h: 101 };
 const ROWS_PER_PAGE = 3;
@@ -39,13 +31,6 @@ const MESSAGE = { x: 26, y: 108, w: 205, h: 36 };
 
 /** For texture keys. */
 let pictureCount = 0;
-
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
 
 export interface SaveSlotsData {
   mode: "save" | "load";
@@ -81,8 +66,7 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   preload() {
-    this.load.image(BORDER_TEXTURE, "assets/ui/borders/borders.png");
-    this.load.image(ARROW_TEXTURE, "assets/ui/arrow.png");
+    preloadPopupArt(this);
   }
 
   create() {
@@ -97,7 +81,7 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
     this.stopKeys = onMenuKey(this, (key) => this.onKey?.(key));
 
     this.view = "list";
-    this.openWindow(LIST, () => {
+    openWindow(this, LIST, () => {
       this.drawList();
       this.onKey = (key) => this.pressInList(key);
     });
@@ -179,17 +163,17 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
       const slot = this.slots[index];
       const y = ROW_YS[row];
       const label = slot.state === "empty" ? t("empty_slot") : `${t("slot")} ${SAVE_SLOTS[index]}`;
-      list.add(this.addLine(ROW_X, y + LINE_H - 1, label));
+      list.add(addLine(this, ROW_X, y + LINE_H - 1, label));
       if (slot.state === "used") {
-        list.add(this.addLine(DETAILS_X, y, slot.name));
-        if (slot.time) list.add(this.addLine(DETAILS_X, y + LINE_H, slot.time));
+        list.add(addLine(this, DETAILS_X, y, slot.name));
+        if (slot.time) list.add(addLine(this, DETAILS_X, y + LINE_H, slot.time));
         if (slot.screenshot) void this.drawPicture(list, slot.screenshot, y);
       }
     }
-    list.add(this.addLine(PAGE_LABEL.x, PAGE_LABEL.y, this.pageLabel()));
+    list.add(addLine(this, PAGE_LABEL.x, PAGE_LABEL.y, this.pageLabel()));
     if (this.slots.some((_, i) => this.canChoose(i))) {
       const y = ROW_YS[this.selected % ROWS_PER_PAGE] + ROW_H / 2;
-      list.add(this.add.image(ROW_X, y, ARROW_TEXTURE).setOrigin(1, 0.5));
+      list.add(addArrow(this, ROW_X, y));
     }
   }
 
@@ -227,12 +211,12 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
     this.view = "question";
     let answer = 0;
     this.onKey = null;
-    const window = this.openWindow(QUESTION, () => {
+    const window = openWindow(this, QUESTION, () => {
       const lines = ANSWERS.map((key, i) => {
         const y = QUESTION.y + BORDER + 2 + i * ANSWER_H;
-        return this.addLine(QUESTION.x + 16, y, t(key).toUpperCase());
+        return addLine(this, QUESTION.x + 16, y, t(key).toUpperCase());
       });
-      const arrow = this.add.image(QUESTION.x + 12, 0, ARROW_TEXTURE).setOrigin(1, 0.5);
+      const arrow = addArrow(this, QUESTION.x + 12, 0);
       window.add([...lines, arrow]);
       const moveArrow = () => arrow.setY(QUESTION.y + BORDER + 6 + answer * ANSWER_H);
       moveArrow();
@@ -279,8 +263,8 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
     this.list = undefined;
     this.onKey = null;
     const text = t(saved ? "save_success" : "save_failure");
-    const window = this.openWindow(MESSAGE, () => {
-      window.add(this.addLine(MESSAGE.x + BORDER, MESSAGE.y + BORDER, text));
+    const window = openWindow(this, MESSAGE, () => {
+      window.add(addLine(this, MESSAGE.x + BORDER, MESSAGE.y + BORDER, text));
       this.onKey = (key) => {
         if (key === "confirm") this.close();
       };
@@ -299,33 +283,6 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
     this.stopKeys();
     this.scene.stop();
     this.scene.resume(this.opened.opener);
-  }
-
-  /** `top` is where the letters start. The font has empty rows above them. */
-  private addLine(x: number, top: number, text: string): Phaser.GameObjects.Text {
-    return addText(this, x, top - 4, text, SMALL);
-  }
-
-  /** Grow a window from its center, as upstream's PopUpMenu, and then call `onOpen`. */
-  private openWindow({ x, y, w, h }: Rect, onOpen: () => void): Phaser.GameObjects.Container {
-    const [centerX, centerY] = [x + w / 2, y + h / 2];
-    const slices = [BORDER, BORDER, BORDER, BORDER] as const;
-    const border = this.add.nineslice(centerX, centerY, BORDER_TEXTURE, undefined, w, h, ...slices);
-    const background = this.add.rectangle(centerX, centerY, w, h, BACKGROUND);
-    const resize = (share: number) => {
-      const [width, height] = [w, h].map((side) => Math.max(2 * BORDER, Math.round(side * share)));
-      background.setSize(width - 2 * BORDER, height - 2 * BORDER).setOrigin(0.5);
-      border.setSize(width, height);
-    };
-    resize(OPENING_SIZE);
-    this.tweens.addCounter({
-      from: OPENING_SIZE,
-      to: 1,
-      duration: OPENING_MS,
-      onUpdate: (tween) => resize(tween.getValue() ?? 1),
-      onComplete: onOpen,
-    });
-    return this.add.container(0, 0, [border, background]);
   }
 
   // --- Debug ---

@@ -4796,6 +4796,9 @@ msgstr "Disable"
 msgid "menu_mute_music"
 msgstr "Mute Music"
 
+msgid "menu_unmute_music"
+msgstr "Unmute Music"
+
 msgid "menu_music_volume"
 msgstr "Music Volume"
 

@@ -1,62 +1,40 @@
 import { Scene } from "phaser";
-import { audioSettings, changeAudioSettings, playMenuMoveSound } from "../audio";
+import { playSound } from "../audio";
 import { debugBridge } from "../debug";
-import { session } from "../session";
+import { getItemCount } from "../item/inventory";
 import { onSceneEvent } from "../sceneEvents";
+import { SCREEN_H, SCREEN_W } from "../screen";
+import { session } from "../session";
+import { onMenuKey, type MenuKey } from "../ui/keys";
+import { addArrow, addLine, addWindow, askYesNo, BORDER, preloadPopupArt } from "../ui/popup";
+import type { OptionsData } from "./OptionsScene";
 import type { OverworldScene } from "./OverworldScene";
 import { takeScreenshot, type SaveSlotsData } from "./SaveSlotsScene";
-import { SCREEN_W, SCREEN_H } from "../screen";
-import { addText, BODY } from "../ui/textStyle";
 
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
+// The menu over the map, as upstream/tuxemon/states/world_menus.py. baseline/ui/pause-menu has the places.
 
-// Narrow side panel anchored to the right edge — six options of ~12 px each.
-// PressStart2P widens labels: "Tuxemon"/"Journal" (7 chars × 8 = 56 px) need
-// the label inset + a right margin, so 80 px panel with 8 px left padding +
-// 8 px cursor + 56 px label leaves 8 px breathing room before the border.
-const PANEL_W = 80;
-// Room for "Music Volume 100".
-const OPTIONS_PANEL_W = 152;
-const PAD_X = 6;
-const PAD_Y = 6;
-const OPTION_H = 12;
-const CURSOR_CHAR = "\u25b6";
+/** The space that a line takes. The rest of the height is shared out evenly between the lines. */
+const LINE_H = 8;
+const LETTER_H = 5;
+const TEXT_X = 16;
+const MIN_W = 61;
+const SLIDE_MS = 80;
+/** Beside the menu, so that it covers no entry. */
+const EXIT_QUESTION = { x: 4, y: 104, w: 182, h: 36 };
 
-// Key codes
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_LEFT = 37;
-const KEY_RIGHT = 39;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-const KEY_ESC = 27;
-
-const VOLUME_STEP = 10;
-
-interface MenuOption {
+interface Entry {
   label: string;
-  visible: () => boolean;
-  action: () => void;
-  /** For left (-1) and right (1). */
-  adjust?: (direction: number) => void;
+  open: () => void;
 }
 
 export class PauseMenuScene extends Scene {
-  private overlay!: Phaser.GameObjects.Rectangle;
-  private panel?: Phaser.GameObjects.NineSlice;
-  private labels: Phaser.GameObjects.Text[] = [];
-  private cursor?: Phaser.GameObjects.Text;
+  private entries: Entry[] = [];
   private selected = 0;
-  private isInOptions = false;
-  private visibleOptions: MenuOption[] = [];
-
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
-
+  private column!: Phaser.GameObjects.Container;
+  private arrow!: Phaser.GameObjects.Image;
+  private stopKeys = () => {};
+  /** For QA: the question of EXIT is open. */
+  isAsking = false;
   /** The map without this menu, for a save. */
   private screenshot?: string;
 
@@ -64,240 +42,144 @@ export class PauseMenuScene extends Scene {
     super("PauseMenuScene");
   }
 
+  preload() {
+    preloadPopupArt(this);
+  }
+
   create() {
-    this.panel = undefined;
-    this.cursor = undefined;
-    this.labels = [];
     this.screenshot = undefined;
+    this.isAsking = false;
     takeScreenshot(this, (dataUrl) => (this.screenshot = dataUrl));
 
-    // Semi-transparent overlay covering the full screen
-    this.overlay = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0.4);
-    this.overlay.setDepth(200);
-
-    this.showMainMenu();
+    this.entries = this.listEntries();
+    this.selected = 0;
+    this.drawColumn();
+    this.takeKeys();
     const tellEvents = () =>
       (this.scene.get("OverworldScene") as OverworldScene).onStateOnTop("WorldMenuState");
     tellEvents();
-    onSceneEvent(this, "resume", tellEvents);
-
-    // Keys
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      left: this.input.keyboard!.addKey(KEY_LEFT),
-      right: this.input.keyboard!.addKey(KEY_RIGHT),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-    };
-    this.prevKeys = {};
-
-    debugBridge.emit("pause_menu_opened", {});
+    // A screen that was opened from here has closed.
+    onSceneEvent(this, "resume", () => {
+      tellEvents();
+      this.refresh();
+      this.takeKeys();
+    });
+    debugBridge.emit("pause_menu_opened", { options: this.entries.map(({ label }) => label) });
   }
 
-  private showMainMenu(selectedLabel = "") {
-    this.isInOptions = false;
-    const options: MenuOption[] = [
-      {
-        label: "Tuxemon",
-        visible: () => session.player.monsters.length > 0,
-        action: () => this.openPartyScreen(),
+  /** Upstream's order. NU PHONE (STORY-0265) is always the fourth line, and MISSIONS (0275) stand above SAVE. */
+  private listEntries(): Entry[] {
+    const { inventory, monsters } = session.player;
+    const entries: (Entry | false)[] = [
+      getItemCount(inventory, "app_tuxepedia") > 0 && {
+        label: "TUXEPEDIA",
+        open: () => this.openScreen("JournalScene"),
       },
+      monsters.length > 0 && { label: "TUXEMON", open: () => this.openScreen("PartyScreen") },
+      inventory.size > 0 && { label: "BAG", open: () => this.openScreen("BagScene") },
+      { label: "SAVE", open: () => this.openSlots("save") },
+      { label: "LOAD", open: () => this.openSlots("load") },
       {
-        label: "Journal",
-        visible: () => true,
-        action: () => this.openJournal(),
+        label: "OPTIONS",
+        open: () =>
+          this.openScreen("OptionsScene", { opener: "PauseMenuScene" } satisfies OptionsData),
       },
-      {
-        label: "Bag",
-        visible: () => true,
-        action: () => this.openBag(),
-      },
-      {
-        label: "Save",
-        visible: () => true,
-        action: () => this.openSlots("save"),
-      },
-      {
-        label: "Load",
-        visible: () => true,
-        action: () => this.openSlots("load"),
-      },
-      {
-        label: "Options",
-        visible: () => true,
-        action: () => {
-          debugBridge.emit("menu_option_selected", { option: "Options" });
-          this.selected = 0;
-          this.showOptions();
-        },
-      },
-      {
-        label: "Close",
-        visible: () => true,
-        action: () => this.closeMenu(),
-      },
+      { label: "EXIT", open: () => this.askToExit() },
     ];
+    return entries.filter((entry) => entry !== false);
+  }
 
-    this.buildPanel(options, PANEL_W);
+  /** An entry can come or go while another screen is open, such as BAG with the last item. */
+  private refresh(): void {
+    const { label } = this.entries[this.selected];
+    this.entries = this.listEntries();
     this.selected = Math.max(
       0,
-      this.visibleOptions.findIndex((o) => o.label === selectedLabel),
+      this.entries.findIndex((entry) => entry.label === label),
     );
-    this.updateCursor();
+    this.column.destroy();
+    this.drawColumn(false);
   }
 
-  /** The sound settings of upstream's Options. Left and right change a volume. */
-  private showOptions() {
-    this.isInOptions = true;
-    const { musicVolume, soundVolume, musicMuted } = audioSettings;
-    const visible = () => true;
-    const change = (settings: Parameters<typeof changeAudioSettings>[0]) => {
-      changeAudioSettings(settings);
-      this.showOptions();
-    };
-    const step = (volume: number, direction: number) =>
-      Math.min(100, Math.max(0, volume + direction * VOLUME_STEP));
-    this.buildPanel(
-      [
-        {
-          label: musicMuted ? "Unmute Music" : "Mute Music",
-          visible,
-          action: () => change({ musicMuted: !musicMuted }),
-        },
-        {
-          label: `Music Volume ${musicVolume}`,
-          visible,
-          action: () => {},
-          adjust: (direction) => change({ musicVolume: step(musicVolume, direction) }),
-        },
-        {
-          label: `Sound Volume ${soundVolume}`,
-          visible,
-          action: () => {},
-          adjust: (direction) => change({ soundVolume: step(soundVolume, direction) }),
-        },
-        { label: "Back", visible, action: () => this.showMainMenu("Options") },
-      ],
-      OPTIONS_PANEL_W,
-    );
+  private drawColumn(slides = true): void {
+    const lines = this.entries.map(({ label }) => addLine(this, 0, 0, label));
+    const widest = Math.max(...lines.map(({ width }) => width));
+    const w = Math.max(MIN_W, Math.ceil(TEXT_X + widest + BORDER + 2));
+    const { background, border } = addWindow(this, { x: 0, y: 0, w, h: SCREEN_H });
+    for (const [i, line] of lines.entries()) line.setPosition(TEXT_X, this.lineTop(i) - 4);
+    this.arrow = addArrow(this, TEXT_X - 2, 0);
+    this.moveArrow();
+    const x = SCREEN_W - w;
+    this.column = this.add.container(x, 0, [background, border, ...lines, this.arrow]);
+    if (slides)
+      this.tweens.add({ targets: this.column, x: { from: SCREEN_W, to: x }, duration: SLIDE_MS });
   }
 
-  private buildPanel(options: MenuOption[], panelW: number) {
-    this.panel?.destroy();
-    this.cursor?.destroy();
-    for (const label of this.labels) label.destroy();
-    this.labels = [];
-    this.visibleOptions = options.filter((o) => o.visible());
-    const panelX = WIDTH - panelW;
-
-    // Panel height sized to visible options
-    const panelH = this.visibleOptions.length * OPTION_H + PAD_Y * 2;
-    const panelCenterX = panelX + panelW / 2;
-    const panelCenterY = PAD_Y + panelH / 2;
-
-    this.panel = this.add.nineslice(
-      panelCenterX,
-      panelCenterY,
-      BORDER_TEXTURE,
-      undefined,
-      panelW,
-      panelH,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.panel.setDepth(201);
-
-    // Option labels
-    for (let i = 0; i < this.visibleOptions.length; i++) {
-      const label = addText(
-        this,
-        panelX + PAD_X + 8,
-        PAD_Y + PAD_Y + i * OPTION_H,
-        this.visibleOptions[i].label,
-        BODY,
-      );
-      label.setDepth(202);
-      this.labels.push(label);
-    }
-
-    // Cursor
-    this.cursor = addText(this, panelX + PAD_X, PAD_Y + PAD_Y, CURSOR_CHAR, BODY);
-    this.cursor.setDepth(202);
-    this.updateCursor();
+  /** The gaps above, between and below the lines are equal. */
+  private lineTop(index: number): number {
+    const count = this.entries.length;
+    const gap = (SCREEN_H - 2 * BORDER - count * LINE_H) / (count + 1);
+    return Math.round(BORDER + gap + index * (LINE_H + gap) + (LINE_H - LETTER_H) / 2);
   }
 
-  update() {
-    const justPressed = (name: string): boolean => {
-      return this.keys[name].isDown && !this.prevKeys[name];
-    };
+  private moveArrow(): void {
+    this.arrow.setY(this.lineTop(this.selected) + LETTER_H / 2);
+  }
 
-    playMenuMoveSound(this.keys, this.prevKeys);
+  private takeKeys(): void {
+    this.stopKeys();
+    this.stopKeys = onMenuKey(this, (key) => this.press(key));
+  }
 
-    if (justPressed("up")) {
-      this.selected = (this.selected - 1 + this.visibleOptions.length) % this.visibleOptions.length;
-      this.updateCursor();
-    }
-
-    if (justPressed("down")) {
-      this.selected = (this.selected + 1) % this.visibleOptions.length;
-      this.updateCursor();
-    }
-
-    const direction = Number(justPressed("right")) - Number(justPressed("left"));
-    if (direction !== 0) this.visibleOptions[this.selected].adjust?.(direction);
-
-    if (justPressed("confirm") || justPressed("confirmZ") || justPressed("confirmEnter")) {
-      this.visibleOptions[this.selected].action();
-    }
-
-    if (justPressed("back")) {
-      if (this.isInOptions) this.showMainMenu("Options");
-      else this.closeMenu();
-    }
-
-    // Update prev key state
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
+  private press(key: MenuKey): void {
+    switch (key) {
+      case "up":
+      case "down": {
+        const count = this.entries.length;
+        this.selected = (this.selected + (key === "up" ? count - 1 : 1)) % count;
+        playSound("sound_menu_select");
+        this.moveArrow();
+        return;
+      }
+      case "confirm": {
+        const { label, open } = this.entries[this.selected];
+        this.stopKeys();
+        debugBridge.emit("menu_option_selected", { option: label });
+        open();
+        return;
+      }
+      case "back":
+        this.stopKeys();
+        debugBridge.emit("pause_menu_closed", {});
+        this.scene.stop();
+        this.scene.resume("OverworldScene");
     }
   }
 
-  private updateCursor() {
-    this.cursor?.setY(PAD_Y + PAD_Y + this.selected * OPTION_H);
-  }
-
-  private openSlots(mode: SaveSlotsData["mode"]) {
-    debugBridge.emit("menu_option_selected", { option: mode === "save" ? "Save" : "Load" });
+  private openScreen(key: string, data?: object): void {
     this.scene.pause();
+    this.scene.launch(key, data);
+  }
+
+  private openSlots(mode: SaveSlotsData["mode"]): void {
     const data: SaveSlotsData = { mode, opener: "PauseMenuScene", screenshot: this.screenshot };
-    this.scene.launch("SaveSlotsScene", data);
+    // Its window would cut through the first and the last entry.
+    this.column.setVisible(false);
+    this.openScreen("SaveSlotsScene", data);
   }
 
-  private openBag() {
-    debugBridge.emit("menu_option_selected", { option: "Bag" });
-    this.scene.pause();
-    this.scene.launch("BagScene");
-  }
-
-  private openJournal() {
-    debugBridge.emit("menu_option_selected", { option: "Journal" });
-    this.scene.pause();
-    this.scene.launch("JournalScene");
-  }
-
-  private openPartyScreen() {
-    debugBridge.emit("menu_option_selected", { option: "Tuxemon" });
-    this.scene.pause();
-    this.scene.launch("PartyScreen");
-  }
-
-  private closeMenu() {
-    debugBridge.emit("pause_menu_closed", {});
-    this.scene.stop("PauseMenuScene");
-    this.scene.resume("OverworldScene");
+  /** Upstream does not ask. Here one wrong key would lose what is not saved. */
+  private askToExit(): void {
+    this.isAsking = true;
+    const onAnswer = (isYes: boolean) => {
+      this.isAsking = false;
+      if (!isYes) return this.takeKeys();
+      this.stopKeys();
+      this.scene.stop("OverworldScene");
+      this.scene.start("TitleScene");
+    };
+    const question = "Go to the title? You lose what you did not save.";
+    const answer = askYesNo(this, question, onAnswer, EXIT_QUESTION);
+    this.stopKeys = onMenuKey(this, answer);
   }
 }

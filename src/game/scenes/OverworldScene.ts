@@ -300,8 +300,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     }
 
     // Pause menu
-    this.input.keyboard!.on("keydown-ESC", () => {
+    this.input.keyboard!.on("keydown-ESC", (event: KeyboardEvent) => {
       if (
+        !event.repeat && // The key that closed the menu can still be down.
         !this.inCombat &&
         !this.eventEngine.blocking &&
         !this.controlsState.locked &&

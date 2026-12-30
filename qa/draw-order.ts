@@ -18,7 +18,14 @@ import type { GameObjects, Tilemaps } from "phaser";
 import type { EventDef } from "../src/game/event/types";
 import type { ProbedMoves } from "../src/game/moveProbe";
 import type { Walker } from "../src/game/world/walker";
-import { getState, launchBrowser, openGame, setupGame, type Direction } from "./harness";
+import {
+  getState,
+  launchBrowser,
+  openGame,
+  setupGame,
+  type Direction,
+  reloadGame,
+} from "./harness";
 
 const PAGES = 4;
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -336,8 +343,7 @@ async function checkLive(browser: Browser): Promise<string[]> {
       throw new Error("the game did not save");
     }
   });
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready);
+  await reloadGame(page);
   await page.waitForFunction(() => window.A!.getState().scene === "TitleScene");
   // The title screen looks at its keys once a frame.
   await page.keyboard.press("Enter", { delay: 100 });

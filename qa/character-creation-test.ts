@@ -4,7 +4,7 @@
  * and race choices, and verifies the chosen template + gender are
  * applied before the spyder_bedroom map loads.
  */
-import { launchGame, getState, screenshot } from "./harness";
+import { launchGame, getState, screenshot, reloadGame } from "./harness";
 import type { Page } from "@playwright/test";
 
 /** Press a key via document dispatch (Phaser listens on document). */
@@ -58,8 +58,7 @@ async function runPath(spec: PathSpec): Promise<void> {
   // Force a fresh boot: clear any leftover save so TitleScene shows
   // "New Game" as the default option.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   // Title screen → press Enter on "New Game" → CutsceneScene runs
   // start_tuxemon.yaml. The question about the gender comes first.

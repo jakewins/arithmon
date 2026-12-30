@@ -27,6 +27,7 @@ import {
   walkToNpc,
   waitForIdle,
   screenshot,
+  reloadGame,
 } from "./harness";
 import { playBattle } from "./battle";
 import type { Page } from "@playwright/test";
@@ -192,8 +193,7 @@ async function phase1_characterCreation(page: Page): Promise<void> {
 
   // Clear leftover save so Title shows New Game by default.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   // 1. Title screen renders with only "New Game".
   const t = await state(page);

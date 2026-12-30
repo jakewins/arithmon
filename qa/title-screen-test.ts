@@ -1,4 +1,4 @@
-import { launchGame, setupGame, getState, screenshot, getEvents } from "./harness";
+import { launchGame, setupGame, getState, screenshot, getEvents, reloadGame } from "./harness";
 import type { Page } from "@playwright/test";
 
 /** Press a key via document dispatch (Phaser listens on document). */
@@ -30,18 +30,47 @@ async function isMenuOpen(page: Page): Promise<boolean> {
   return events.some(({ type }) => type === "pause_menu_opened");
 }
 
-/** Save as a player does. The pause menu goes from Tuxemon over Journal and Bag to Save. */
-async function saveInSlot1(page: Page) {
+/** Open the pause menu and put the cursor on a line. */
+async function goToMenuLine(page: Page, line: string) {
   // The menu does not open while the map starts, so try until it does.
   for (let i = 0; i < 30 && !(await isMenuOpen(page)); i++) {
     await pressKey(page, KEY_ESC);
     await page.waitForTimeout(200);
   }
-  for (let i = 0; i < 3; i++) await pressKey(page, KEY_DOWN);
+  const opened = (await getEvents(page)).find(({ type }) => type === "pause_menu_opened")!;
+  const downs = (opened.data.options as string[]).indexOf(line);
+  for (let i = 0; i < downs; i++) await pressKey(page, KEY_DOWN);
+}
+
+/** Save as a player does. */
+async function saveInSlot1(page: Page) {
+  await goToMenuLine(page, "SAVE");
   await pressKey(page, KEY_ENTER);
   await waitForSlots(page, "list");
   await pressKey(page, KEY_ENTER);
   await waitForSlots(page, "message");
+}
+
+/** EXIT loses what is not saved, so a mashed key must not do it. */
+async function exitToTitle(page: Page) {
+  const scene = async () => (await getState(page)).scene;
+  await goToMenuLine(page, "EXIT");
+  for (let i = 0; i < 9; i++) await pressKey(page, KEY_ENTER);
+  await expect((await scene()) === "OverworldScene", "mashed keys must not leave the game");
+  await page.waitForTimeout(400);
+  // The last press opened the question or answered it with NO.
+  const isOpen = () =>
+    page.evaluate(() => {
+      const { scene } = window.A!.getActiveScene()!;
+      return (scene.get("PauseMenuScene") as unknown as { isAsking: boolean }).isAsking;
+    });
+  if (!(await isOpen())) await pressKey(page, KEY_ENTER);
+  await page.waitForTimeout(400);
+  await screenshot(page, "title-screen-exit-question");
+  await pressKey(page, KEY_DOWN);
+  await pressKey(page, KEY_ENTER);
+  await page.waitForTimeout(400);
+  await expect((await scene()) === "TitleScene", `expected the title, got ${await scene()}`);
 }
 
 /** Phaser gives a scene all keys of a frame again for each new one. Each must still count once. */
@@ -84,7 +113,7 @@ async function expect(cond: boolean, msg: string) {
 }
 
 async function main() {
-  // --- Pass 1: No save. Title shows only New Game. Pressing it boots the
+  // --- Pass 1: No save. Title shows New Game and Options. Pressing it boots the
   //     game straight into spyder_bedroom (no character-creation prompts).
   const session1 = await launchGame();
   const page = session1.page;
@@ -92,14 +121,13 @@ async function main() {
   // Clear any leftover save from previous runs so this pass is deterministic.
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
   // Restart the page so TitleScene rebuilds its menu without the leftover save.
-  await page.reload();
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(page);
 
   let state = (await getState(page)) as unknown as TitleState;
   await expect(state.scene === "TitleScene", `expected TitleScene, got ${state.scene}`);
   await expect(
-    state.title?.options.length === 1 && state.title.options[0] === "new_game",
-    `expected only [new_game], got ${JSON.stringify(state.title?.options)}`,
+    state.title?.options.join() === "new_game,options",
+    `expected [new_game, options], got ${JSON.stringify(state.title?.options)}`,
   );
   await screenshot(page, "title-screen-no-save");
 
@@ -132,8 +160,7 @@ async function main() {
   await saveInSlot1(session2.page);
   await keepWithKeysInOneFrame(session2.page);
   // Reload so we boot from a "save exists" state. TitleScene should now show Load.
-  await session2.page.reload();
-  await session2.page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await reloadGame(session2.page);
 
   state = (await getState(session2.page)) as unknown as TitleState;
   await expect(
@@ -186,6 +213,8 @@ async function main() {
     `expected resume at (14,9), got (${fullState.player?.tileX},${fullState.player?.tileY})`,
   );
   await screenshot(session2.page, "title-screen-load-game-confirmed");
+
+  await exitToTitle(session2.page);
 
   await session2.close();
   console.log("title-screen-test: OK");

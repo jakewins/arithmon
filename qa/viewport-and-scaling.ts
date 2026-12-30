@@ -32,6 +32,7 @@ import {
   interact,
   getEvents,
   type PerseusProblem,
+  reloadGame,
 } from "./harness";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -195,8 +196,7 @@ async function checkUiScenes() {
   try {
     // Title (no save → only New Game; clear save to make this deterministic).
     await page.evaluate(() => localStorage.removeItem("arithmon_save"));
-    await page.reload();
-    await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+    await reloadGame(page);
     await screenshot(page, "ui-title");
 
     // Boot into a known state for the rest of the scenes.

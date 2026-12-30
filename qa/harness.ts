@@ -184,7 +184,7 @@ export async function openGame(
   await page.goto(GAME_URL);
 
   // Wait for the debug bridge to be ready
-  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await passIntro(page);
 
   // Fail fast if the game hit errors during startup
   if (browserErrors.length > 0) {
@@ -204,6 +204,21 @@ export async function openGame(
       }
     },
   };
+}
+
+/** The game starts with a picture that waits for any key. Go on to the title. */
+async function passIntro(page: Page): Promise<void> {
+  await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => window.A!.getState().scene === "TitleScene", null, {
+    timeout: 30_000,
+  });
+}
+
+/** Load the page again, up to the title. */
+export async function reloadGame(page: Page): Promise<void> {
+  await page.reload();
+  await passIntro(page);
 }
 
 /** Get a snapshot of the current game state. */
