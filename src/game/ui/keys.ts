@@ -99,7 +99,10 @@ export class ArrowRepeat {
   private hold = new KeyHold();
   private arrow: ArrowKey = "up";
 
-  constructor(private scene: Scene) {}
+  constructor(private scene: Scene) {
+    // Phaser sees a key as down only if it knew the key before the press.
+    for (const code of Object.values(ARROW_KEYS)) scene.input.keyboard!.addKey(code);
+  }
 
   start(arrow: ArrowKey): void {
     this.arrow = arrow;
