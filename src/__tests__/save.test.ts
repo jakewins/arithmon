@@ -370,20 +370,45 @@ describe("saves", () => {
     ]);
   });
 
+  const ROUTE2 = "spyder_route2";
   const billie = (outcome: string, location?: string) => ({
     opponent: "spyder_billie",
     outcome,
     location,
   });
   it.each([
-    ["a loss counted as a win", "yes", [billie("lost", "spyder_route2")], undefined],
+    ["a loss counted as a win", "yes", [billie("lost", ROUTE2)], undefined],
     ["the same, in a save without maps", "yes", [billie("lost")], undefined],
-    ["the player left before Billie", undefined, [billie("won", "spyder_route2")], "yes"],
-    ["won after a loss", "yes", [billie("lost"), billie("won", "spyder_route2")], "yes"],
+    ["the player left before Billie", undefined, [billie("won", ROUTE2)], "yes"],
+    ["won after a loss", "yes", [billie("lost"), billie("won", ROUTE2)], "yes"],
     ["won, in a save without maps", "yes", [billie("won")], "yes"],
     ["won, but maybe the first fight", undefined, [billie("won")], undefined],
     ["lost only the first fight", undefined, [billie("lost", "spyder_paper_town")], undefined],
     ["no result", "yes", [], "yes"],
+    ["no result and not met", undefined, [], undefined],
+    ["won, then lost", "yes", [billie("won", ROUTE2), billie("lost", ROUTE2)], "yes"],
+    [
+      "won, left early, then lost",
+      undefined,
+      [billie("won", ROUTE2), billie("lost", ROUTE2)],
+      "yes",
+    ],
+    ["won, then a draw", undefined, [billie("won", ROUTE2), billie("draw", ROUTE2)], "yes"],
+    [
+      "won, then lost elsewhere",
+      "yes",
+      [billie("won", ROUTE2), billie("lost", "spyder_route4")],
+      "yes",
+    ],
+    ["lost, then won", undefined, [billie("lost", ROUTE2), billie("won", ROUTE2)], "yes"],
+    ["only lost", "yes", [billie("lost", ROUTE2), billie("lost", ROUTE2)], undefined],
+    [
+      "won the first fight, then lost",
+      "yes",
+      [billie("won", "spyder_paper_town"), billie("lost", ROUTE2)],
+      undefined,
+    ],
+    ["maybe won, then lost", "yes", [billie("won"), billie("lost", ROUTE2)], "yes"],
   ])("knows if Billie on Route 2 is beaten: %s", (_name, saved, battleResults, expected) => {
     saveGame(1, here);
     const save = JSON.parse(localStorage.getItem("arithmon_save")!);

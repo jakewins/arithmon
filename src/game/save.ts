@@ -142,21 +142,22 @@ function resultsFromOldSave(outcomes: Record<string, string>): BattleResult[] {
 }
 
 /**
- * Billie comes on Route 2 until the player wins. Older versions took a loss for a win, or forgot a win
- * if the player left while Billie walked away. A result without a map is the last fight of an old save.
+ * Billie comes on Route 2 until the player wins. Older versions took a loss for a win, or forgot a win if the
+ * player left while Billie walked away. A result without a map is from an old save, and may be from Route 2.
+ * One win there counts for good, whatever comes later. If it may have been a win there, nothing changes.
  */
 function correctRoute2Billie(
   variables: GameSession["player"]["gameVariables"],
   results: BattleResult[],
 ) {
-  const fights = results.filter(
-    ({ opponent, location = "spyder_route2" }) =>
-      opponent === "spyder_billie" && location === "spyder_route2",
-  );
-  const last = fights[fights.length - 1];
-  if (!last) return;
-  if (last.outcome === "lost") variables.remove("route2billie");
-  if (last.outcome === "won" && last.location) variables.set("route2billie", "yes");
+  const has = (outcome: string, location?: string) =>
+    results.some(
+      (r) => r.opponent === "spyder_billie" && r.outcome === outcome && r.location === location,
+    );
+  if (has("won", "spyder_route2")) variables.set("route2billie", "yes");
+  else if (!has("won") && (has("lost", "spyder_route2") || has("lost"))) {
+    variables.remove("route2billie");
+  }
 }
 
 /** Where the next OverworldScene.init puts the player after a load. */

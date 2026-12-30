@@ -13,8 +13,8 @@ The same happens without the variable, and if the last fight was a draw.
 
 ## To do
 
-- [ ] If any result says `won` on `spyder_route2`, set the variable. Only without such a win may a loss remove it.
-- [ ] Tests: won then lost on Route 2, with and without the variable; won then draw; won on Route 2 then lost on Route 4.
-- [ ] Decide and write down the case where the save cannot tell: an old win without a map, then a loss on Route 2, and the variable is
+- [x] If any result says `won` on `spyder_route2`, set the variable. Only without such a win may a loss remove it.
+- [x] Tests: won then lost on Route 2, with and without the variable; won then draw; won on Route 2 then lost on Route 4.
+- [x] Decide and write down the case where the save cannot tell: an old win without a map, then a loss on Route 2, and the variable is
       `yes`. The win may be the first fight or Route 2. Today the variable is removed. To keep it is the safe side: nothing
       else asks for `route2billie`.

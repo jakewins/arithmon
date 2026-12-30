@@ -91,3 +91,16 @@ One wild monster, starter alone, levels 5, 6, 7, 8: 78, 85, 91, 95 by day and 64
 
 A load can bring Billie back for a player who won on Route 2 and lost there later: `todos/open/01`. The rest passed, see QA.md.
 The key held through a door is now STORY-0414.
+
+## 2026-12-30: a win on Route 2 counts for good
+
+- `correctRoute2Billie` sets `route2billie` if any result says `won` on `spyder_route2`. Only without such a win may a
+  loss there, or a loss without a map, remove it.
+- A win without a map, then a loss on Route 2: nothing changes, so `yes` stays. The win may have been on Route 2, and in
+  doubt no win is taken away.
+- Saves that keep only the last result, a loss, cannot tell who won on Route 2 before it. Billie comes again there.
+- Tests: win then loss, win then draw, loss then win, only a loss, no record, a win without a map then a loss, and more.
+  Seven changes to the rule, one for each part, each made at least one of them fail.
+- The reviewer's real save (won, left early, lost) loaded on the Load screen: Billie does not come, and the player walks
+  on from (1,8). The same with the variable taken out of the save. With only the loss in it, Billie comes.
+- All five `qa/route2-*` tests pass.
