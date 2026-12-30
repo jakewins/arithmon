@@ -33,7 +33,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 62 | 36 | 0 | 0 |
-| Events | 2449 | 2176 | 97 | 176 | 0 |
+| Events | 2449 | 2174 | 99 | 176 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 35 | 24 | 20 | 8 |
@@ -86,7 +86,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
 | citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
-| leather_town | differs |  | 56 | 55 / 0 / 1 | matches |  |
+| leather_town | differs |  | 56 | 53 / 2 / 1 | matches |  |
 | leather_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |

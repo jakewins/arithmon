@@ -36,3 +36,7 @@ STORY-0238 had brought the maps and most events. This is what still differed fro
 - If the player steps onto (10,2) before Sarah is back, she stops at (8,3) until the map is entered again. She still talks, and the player is free. Not compared with upstream.
 - We let the player talk to a character over one tile (`char_facing_char`), upstream does not. That is for the nurse and goes with STORY-0262.
 - `qa/walkability.ts baseline/map/spyder_healing_center` finds 2 differences, on `main` too.
+
+## 2026-12-30: review passed
+
+See QA.md. Rebased on STORY-0264: the goods of the Scoop now come from shops.json, and the hand-written list is gone.
