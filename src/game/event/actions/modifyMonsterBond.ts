@@ -1,26 +1,17 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { monstersOf } from "../monsterVariable";
 
+/** `modify_monster_bond [variable][,amount]`: the monster in the variable, or the whole party. The amount is 1 if missing. */
 class ModifyMonsterBondAction implements EventAction {
   type = "modify_monster_bond";
   done = false;
-  private monsterVar: string;
-  private amount: number;
 
-  constructor(args: string[]) {
-    // Format: player,monster_var,amount
-    this.monsterVar = args[1];
-    this.amount = Number(args[2]);
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const indexStr = ctx.variables.get(this.monsterVar);
-    if (indexStr !== undefined) {
-      const mon = ctx.session.player.monsters[Number(indexStr)];
-      if (mon) {
-        mon.bond += this.amount;
-      }
-    }
+    const [variable, amount] = this.args;
+    for (const monster of monstersOf(ctx, variable)) monster.changeBond(Number(amount || 1));
     this.done = true;
   }
 

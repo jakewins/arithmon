@@ -14,6 +14,8 @@ export interface MonsterBaseStats {
 
 export type ShapeSlug = keyof typeof SHAPES;
 
+export type Gender = "male" | "female" | "neuter";
+
 type Comparison = "equals" | "greater_than";
 
 /** One way to evolve. Every cause that is set must hold. Upstream takes the first that does. */
@@ -54,6 +56,8 @@ export interface MonsterDef {
   /** `cat_<species>` is the message with the species name. */
   species: string;
   shape: ShapeSlug;
+  /** One of these, each as likely as the others. */
+  genders: Gender[];
   heightCm: number;
   weightKg: number;
   /** Message with the description. */

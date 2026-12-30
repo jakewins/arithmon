@@ -1,4 +1,4 @@
-import { MONSTERS } from "../data/monsters";
+import { MONSTERS, type Gender } from "../data/monsters";
 import { roundHalfToEven } from "../units";
 
 // What makes a monster different from others of its kind. It is drawn once and kept for life.
@@ -46,6 +46,10 @@ export interface Traits {
   warm: keyof typeof WARM_TASTES | null;
   /** Null only for some monsters of old saves: see `traitsForOldMonster`. */
   cold: keyof typeof COLD_TASTES | null;
+  gender: Gender;
+  /** Factors on the height and the weight of its kind, from 0.9 to 1.1. */
+  height: number;
+  weight: number;
 }
 
 export const MAX_INDIVIDUAL = 15;
@@ -57,15 +61,40 @@ function fromEachStat(valueOf: (stat: StatName) => number): MonsterStatsSnapshot
 }
 
 /** No random part and no tastes: the lowest stats that a kind has. Every monster was so once. */
-export const PLAIN_TRAITS: Traits = { individual: fromEachStat(() => 0), warm: null, cold: null };
+export const PLAIN_TRAITS: Traits = {
+  individual: fromEachStat(() => 0),
+  warm: null,
+  cold: null,
+  gender: "neuter",
+  height: 1,
+  weight: 1,
+};
 
 /** `random` gives numbers as Math.random does. */
-export function drawTraits(random: () => number = Math.random): Traits {
+export function drawTraits(slug: string, random: () => number = Math.random): Traits {
   return {
     individual: fromEachStat(() => Math.floor(random() * (MAX_INDIVIDUAL + 1))),
     warm: drawTaste(WARM_TASTES, random),
     cold: drawTaste(COLD_TASTES, random),
+    gender: drawGender(slug, random),
+    height: 0.9 + 0.2 * random(),
+    weight: 0.9 + 0.2 * random(),
   };
+}
+
+function drawGender(slug: string, random: () => number): Gender {
+  const { genders } = MONSTERS[slug];
+  return genders[Math.floor(random() * genders.length)];
+}
+
+/** The traits of a monster after it became another kind. That kind can lack its gender. */
+export function traitsAfterEvolution(traits: Traits, slug: string): Traits {
+  if (MONSTERS[slug].genders.includes(traits.gender)) return traits;
+  return { ...traits, gender: drawGender(slug, Math.random) };
+}
+
+export function isGender(text: string): text is Gender {
+  return text === "male" || text === "female" || text === "neuter";
 }
 
 function drawTaste<Slug extends string>(
@@ -103,7 +132,7 @@ export function statsAt(slug: string, level: number, traits: Traits): MonsterSta
  * is below the one it had: the random part makes up for the cold taste, or the monster has no cold taste.
  */
 export function traitsForOldMonster(slug: string, level: number, seed: string): Traits {
-  const traits = drawTraits(seededRandom(seed));
+  const traits = drawTraits(slug, seededRandom(seed));
   const { stat } = COLD_TASTES[traits.cold!];
   const before = statsAt(slug, level, PLAIN_TRAITS)[stat];
   for (let value = traits.individual[stat]; value <= MAX_INDIVIDUAL; value++) {

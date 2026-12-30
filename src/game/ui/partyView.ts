@@ -60,7 +60,7 @@ export class PartyView {
     if (!monster) return;
 
     this.content.add([
-      addText(this.scene, x + 4, y - 1, monster.name, SMALL),
+      addText(this.scene, x + 4, y - 1, monster.nameWithSign, SMALL),
       addText(this.scene, x + 1, y + 8, `  Lv ${monster.level}`, SMALL),
       this.scene.add
         .sprite(ICON_X, y + 7, `${monster.slug}-battle`)

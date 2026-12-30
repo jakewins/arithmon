@@ -49,6 +49,8 @@ function makeSession(): GameSession {
         toRecord: () => ({}),
       },
       darkPower: 5,
+      steps: 0,
+      stepTrackers: {},
     },
     skillStates: {},
     skillEncounter: 0,

@@ -2,17 +2,19 @@ import { Scene } from "phaser";
 import type { DebugStateProvider } from "../debug";
 import { MONSTERS } from "../data/monsters";
 import { fill, t } from "../i18n";
+import { getItemCount } from "../item/inventory";
+import { FRIENDSHIP_SCROLL, MAX_BOND } from "../model/bond";
 import type { Monster } from "../model/Monster";
 import { countKnown } from "../model/tuxepedia";
 import { session } from "../session";
-import { roundHalfToEven } from "../units";
+import { distanceText, roundHalfToEven } from "../units";
 import { onMenuKey } from "../ui/keys";
 import { addArrow, addLine, preloadPopupArt } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
 import { addText, BODY, SMALL } from "../ui/textStyle";
 
 // The player's card and the page about the party, as upstream/tuxemon/states/character.py and party.py.
-// baseline/ui/player-card. Playtime, distances and bond need numbers that the game does not have (STORY-0246).
+// baseline/ui/player-card. Playtime comes with STORY-0412.
 
 const TABLE = 0xd0d0d8;
 const CARD = 0xd0d0b8;
@@ -21,7 +23,12 @@ const PICTURE_BACK = 0xc8c8d8;
 
 const TEXT_X = 126;
 const LINE_H = 11;
-const PARTY_X = 26;
+const PARTY_X = 8;
+const PARTY_LINE_H = 9;
+const TRAVELED_X = 99;
+const BOND_TOP = 74;
+const BOND_LINE_H = 8;
+const BAR = { x: 72, width: 22, height: 3 };
 
 export class PlayerCardScene extends Scene implements DebugStateProvider {
   private isParty = false;
@@ -77,6 +84,8 @@ export class PlayerCardScene extends Scene implements DebugStateProvider {
       fill("tuxepedia_data_seen", { param: isEmpty ? "-" : known, all: isEmpty ? "-" : all }),
       fill("tuxepedia_data_caught", { param: isEmpty ? "-" : caught, all: isEmpty ? "-" : all }),
     ];
+    const { value: distance, unit } = distanceText(session.player.steps);
+    if (session.player.steps > 0) lines.push(fill("player_walked", { distance, unit }));
     if (results.length > 0) {
       const [won, draw, lost] = [count("won"), count("draw"), count("lost")];
       lines.push(fill("player_battles", { tot: results.length, won, draw, lost }));
@@ -107,15 +116,37 @@ export class PlayerCardScene extends Scene implements DebugStateProvider {
       ["menu_party_level_lowest", Math.min(...levels)],
       ["menu_party_alignment", t(mostCommonType(party))],
     ];
-    const player = addText(this, 20, 122, session.player.name, SMALL);
+    const byDistance = [...party].sort((a, b) => b.steps - a.steps);
+    const hasWalked = byDistance[0].steps > 0;
+    const hasScroll = getItemCount(session.player.inventory, FRIENDSHIP_SCROLL) > 0;
+    const player = addText(this, 20, 124, session.player.name, SMALL);
     return [
-      addText(this, PARTY_X, 22, t("menu_party"), BODY),
+      addText(this, PARTY_X, 12, t("menu_party"), BODY),
       ...lines.map(([key, value], i) =>
-        addLine(this, PARTY_X, 38 + i * LINE_H, `${t(String(key))}: ${value}`),
+        addLine(this, PARTY_X, 27 + i * PARTY_LINE_H, `${t(String(key))}: ${value}`),
       ),
+      ...(hasWalked ? byDistance.map((monster, i) => this.traveledLine(monster, i)) : []),
+      ...(hasScroll ? [addText(this, PARTY_X, 63, t("menu_bond"), BODY)] : []),
+      ...(hasScroll && hasWalked ? byDistance.flatMap((m, i) => this.bondLine(m, i)) : []),
       player,
-      addArrow(this, 10, 129).setFlipX(true),
+      addArrow(this, 10, 131).setFlipX(true),
     ];
+  }
+
+  private traveledLine({ name, steps }: Monster, index: number): Phaser.GameObjects.Text {
+    const { value: walked, unit } = distanceText(steps);
+    const text = fill("menu_party_traveled", { name: name.toUpperCase(), walked, unit });
+    return addLine(this, TRAVELED_X, 27 + index * PARTY_LINE_H, text);
+  }
+
+  private bondLine({ name, bond }: Monster, index: number): Phaser.GameObjects.GameObject[] {
+    const y = BOND_TOP + index * BOND_LINE_H;
+    const { x, width, height } = BAR;
+    const bar = this.add.graphics();
+    bar.fillStyle(0x1a1a1a).fillRect(x - 1, y, width + 2, height + 2);
+    bar.fillStyle(0xffffff).fillRect(x, y + 1, width, height);
+    bar.fillStyle(0x38a850).fillRect(x, y + 1, Math.round((width * bond) / MAX_BOND), height);
+    return [addLine(this, PARTY_X, y, name.toUpperCase()), bar];
   }
 
   getDebugState(): Record<string, unknown> {

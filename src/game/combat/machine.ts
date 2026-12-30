@@ -2,8 +2,9 @@ import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
 import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
 import { STRUGGLE, TECHNIQUES, type TechniqueDef } from "../data/techniques";
 import { ITEMS } from "../data/items";
-import { type Inventory, removeItem } from "../item/inventory";
+import { getItemCount, type Inventory, removeItem } from "../item/inventory";
 import { applyItemResult, canUseItem, itemResult, itemResultText } from "../item/use";
+import { BOND_FOR_FAINT, BOND_FOR_WIN, FRIENDSHIP_SCROLL } from "../model/bond";
 import { levelsGainedByBall, rollCapture } from "./capture";
 import { actionSpeed, experienceFor, MAX_LEVEL, prizeFor, rollFlee } from "./formula";
 import { executeTechnique } from "./techniqueExecutor";
@@ -38,6 +39,7 @@ export interface CombatEvent {
     | "swap_in"
     | "xp_gain"
     | "level_up"
+    | "bond_loss"
     | "item_used"
     | "item_result"
     | "capture_shake"
@@ -438,6 +440,12 @@ export class CombatMachine {
         sounds: [MONSTER_SOUNDS[monster.slug].faint],
         music: isLast ? endMusic : undefined,
       });
+      const hasScroll = getItemCount(this.inventory, FRIENDSHIP_SCROLL) > 0;
+      if (hasScroll && this.party.includes(monster)) {
+        // Not with `tell`: nothing else in this turn depends on it.
+        const apply = () => monster.changeBond(BOND_FOR_FAINT);
+        events.push({ type: "bond_loss", message: "", apply });
+      }
     }
     // After both, so that a monster that falls with its foe gains nothing.
     if (this.enemy.fainted) this.reward(events, this.enemy);
@@ -506,6 +514,7 @@ export class CombatMachine {
         for (let i = 0; i < levelsGainedByBall(itemSlug); i++) {
           enemy.addXp(enemy.xpToNextLevel - enemy.totalXp);
         }
+        enemy.acquire("captured");
         this.onCapture?.(enemy);
       },
     });
@@ -521,12 +530,12 @@ export class CombatMachine {
     // A second check in the same turn must not pay again.
     this.attackers.delete(loser);
     if (winners.length === 0) return;
-    const xp = experienceFor(loser, winners.length);
     if (!this.isWild) this.prize += prizeFor(loser) * winners.length;
 
     const lines: string[] = [];
     const summaries: CombatEvent[] = [];
     for (const winner of winners) {
+      const xp = experienceFor(loser, winner, winners.length);
       const { gained, levelUps, summary } = previewXp(winner, xp);
       lines.push(`${winner.name} gains ${winner.level < MAX_LEVEL ? xp : 0}xp`);
       const learned = levelUps.flatMap((l) => l.newMoves).map((m) => m.name);
@@ -537,6 +546,7 @@ export class CombatMachine {
         levelUp: summary ? { monster: winner, summary } : undefined,
         apply: () => {
           winner.addXp(gained);
+          winner.changeBond(BOND_FOR_WIN);
           debugBridge.emit("xp_gained", { monster: winner.slug, xp });
           for (const { newLevel, newMoves, oldStats, newStats } of levelUps) {
             const level = { monster: winner.slug, level: newLevel, oldStats, newStats };

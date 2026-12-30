@@ -73,11 +73,11 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] With the scroll, 1000 steps raise the party's bond once, and counting starts again.
-- [ ] Billie's first monster is male, as the event asks. On Route 2 the first is male and the other two female (`baseline/battle/spyder_billie-route2`, B4).
-- [ ] Tests compare a monster's stats with and without a taste to upstream's numbers.
-- [ ] Every new monster has a random part from 0 to 15 in each value and two tastes, and keeps them through a save and an evolution.
-- [ ] A monster of an old save gets the same ones on each load, no value lower than before, and the same share of health.
+- [x] With the scroll, 1000 steps raise the party's bond once, and counting starts again.
+- [x] Billie's first monster is male, as the event asks. On Route 2 the first is male and the other two female (`baseline/battle/spyder_billie-route2`, B4).
+- [x] Tests compare a monster's stats with and without a taste to upstream's numbers.
+- [x] Every new monster has a random part from 0 to 15 in each value and two tastes, and keeps them through a save and an evolution.
+- [x] A monster of an old save gets the same ones on each load, no value lower than before, and the same share of health.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

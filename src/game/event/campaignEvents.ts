@@ -11,9 +11,6 @@ export const LOADED_BY_EVENTS = ["spyder_cathedral"];
  * takes its line out.
  */
 export const WAITING_EVENTS: Record<string, string> = {
-  // Without a step tracker, `start_bonding` would stay in the save and stop the bond for good.
-  "Set Bonding Variable": "STORY-0246",
-  "Bond Up 1000 Steps": "STORY-0246",
   // A monster would change its species without a word.
   "Evolution all": "STORY-0258",
   // Needs the action get_pending_moves.

@@ -10,6 +10,8 @@ import { MAX_DARK_POWER } from "./combat/machine";
 import { addItem, type Inventory } from "./item/inventory";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
 import { Monster } from "./model/Monster";
+import { START_BOND, type Acquisition } from "./model/bond";
+import type { StepTracker } from "./model/steps";
 import type { StatusInstance } from "./data/statuses";
 import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
@@ -42,6 +44,12 @@ interface SavedMonster {
   status?: StatusInstance[];
   /** Not in saves from before monsters had tastes. */
   traits?: Traits;
+  /** Only if it has its own. */
+  name?: string;
+  /** Not in saves from before monsters had a bond, as the next two. */
+  bond?: number;
+  acquisition?: Acquisition;
+  steps?: number;
 }
 
 export interface SavedLocation {
@@ -80,6 +88,9 @@ interface SaveData {
      * STORY-0231 still load — `loadGame` falls back to `MAX_DARK_POWER`.
      */
     darkPower?: number;
+    /** Not in saves from before steps counted, as the next one. */
+    steps?: number;
+    stepTrackers?: Record<string, StepTracker>;
   };
   /** Items of other characters, by NPC slug, and those in the `LOCKER`. Not in older saves. */
   npcBags?: Record<string, Record<string, number>>;
@@ -121,6 +132,10 @@ function serializeMonster(m: Monster): SavedMonster {
     techniques: m.techniques.map((t) => t.slug),
     status: m.status,
     traits: m.traits,
+    name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
+    bond: m.bond,
+    acquisition: m.acquisition,
+    steps: m.steps,
   };
 }
 
@@ -178,6 +193,10 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
     if (techs.length > 0) m.techniques = techs;
   }
   m.status = s.status ?? [];
+  m.name = s.name ?? m.name;
+  m.bond = s.bond ?? START_BOND;
+  m.acquisition = s.acquisition ?? "unknown";
+  m.steps = s.steps ?? 0;
   return m;
 }
 
@@ -278,6 +297,8 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
       inventory: Object.fromEntries(p.inventory),
       variables: p.gameVariables.toRecord(),
       darkPower: p.darkPower,
+      steps: p.steps,
+      stepTrackers: p.stepTrackers,
     },
     npcBags: Object.fromEntries(
       [...session.npcBags].map(([slug, bag]) => [slug, Object.fromEntries(bag)]),
@@ -429,6 +450,10 @@ export function loadGame(slot: number): boolean {
   correctRoute2Billie(p.gameVariables, parts.battleResults);
   correctCafeBarmaid(p.gameVariables);
   giveMissingSledgehammer(p.inventory, parts.battleResults);
+  p.steps = data.player.steps ?? 0;
+  p.stepTrackers = data.player.stepTrackers ?? {};
+  // A tab with an older version saves the variable but not the tracker. Without this, no event would add it again.
+  if (!p.stepTrackers.steps_bonding) p.gameVariables.remove("start_bonding");
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);

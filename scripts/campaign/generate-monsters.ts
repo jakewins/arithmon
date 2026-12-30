@@ -30,6 +30,7 @@ interface MonsterRecord {
   upper_catch_resistance: number;
   txmn_id: number;
   height: number;
+  gender_weights: Record<string, number>;
   weight: number;
   moveset: { technique: string; level_learned: number; learning_method?: string }[];
   evolutions: Fields[];
@@ -90,6 +91,10 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
   if (up.moveset.some((m) => m.learning_method && m.learning_method !== "fallback")) {
     throw new Error(`${up.slug}: a way of learning techniques that is not ported`);
   }
+  const genders = Object.keys(up.gender_weights);
+  if (Object.values(up.gender_weights).some((weight) => weight !== 1 / genders.length)) {
+    throw new Error(`${up.slug}: its genders are not equally likely`);
+  }
   return {
     slug: up.slug,
     name,
@@ -105,6 +110,7 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     txmnId: up.txmn_id,
     species: up.species,
     shape: up.shape as MonsterDef["shape"],
+    genders: genders as MonsterDef["genders"],
     heightCm: up.height,
     weightKg: up.weight,
     descriptionKey: `${up.slug}_description`,

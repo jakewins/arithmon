@@ -91,7 +91,13 @@ export function buy(by: GameSession, shop: ShopDef, offer: Offer, count: number)
   by.player.money -= count * offer.price;
   if (offer.count !== undefined) by.shopStock[stockKey(shop, offer.slug)] = offer.count - count;
   if (offer.type === "item") addItem(by.player.inventory, offer.slug, count);
-  else for (let i = 0; i < count; i++) giveMonster(by, Monster.spawn(offer.slug, offer.level!));
+  else {
+    for (let i = 0; i < count; i++) {
+      const monster = Monster.spawn(offer.slug, offer.level!);
+      monster.acquire("purchased");
+      giveMonster(by, monster);
+    }
+  }
   return true;
 }
 

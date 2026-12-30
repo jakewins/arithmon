@@ -100,7 +100,7 @@ describe("worked examples from the baselines", () => {
     const loser = Monster.spawn("cardiling", level);
     loser.expModifier = exp;
     loser.moneyModifier = money;
-    expect(experienceFor(loser, attackers)).toBe(xp);
+    expect(experienceFor(loser, Monster.spawn("rockitten", 5), attackers)).toBe(xp);
     expect(prizeFor(loser)).toBe(prize);
   });
 

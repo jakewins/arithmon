@@ -3,6 +3,7 @@ import type { GameVariables } from "./event/types";
 import { type Inventory, createInventory } from "./item/inventory";
 import { type Kennels, SHELTER, storeMonster } from "./model/kennels";
 import { Monster, PARTY_LIMIT } from "./model/Monster";
+import type { StepTracker } from "./model/steps";
 import { type MonsterRegistry, createMonsterRegistry, markCaught } from "./model/monsterRegistry";
 
 /**
@@ -25,6 +26,9 @@ export interface PlayerState {
    * (and forces a Recharge math problem if you ran it empty).
    */
   darkPower: number;
+  steps: number;
+  /** By id. Events add, read and remove them. */
+  stepTrackers: Record<string, StepTracker>;
 }
 
 export interface FaintTeleport {
@@ -165,6 +169,8 @@ function createSession(): GameSession {
       money: 500,
       gameVariables: new GameVariablesImpl(),
       darkPower: MAX_DARK_POWER,
+      steps: 0,
+      stepTrackers: {},
     },
     skillStates: {},
     skillEncounter: 0,

@@ -1,8 +1,9 @@
-import { MONSTERS, type MonsterDef } from "../data/monsters";
+import { MONSTERS, type Gender, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
 import { freshStatStages, type StatStages } from "../combat/statStages";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
+import { MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
 import { drawTraits, statsAt, type MonsterStatsSnapshot, type Traits } from "./traits";
 
 export type { MonsterStatsSnapshot };
@@ -12,6 +13,8 @@ const ID_PREFIX = `mon-${Date.now().toString(36)}`;
 let nextMonsterId = 1;
 
 export const MAX_TECHNIQUES = 4;
+
+export const GENDER_SIGNS: Record<Gender, string> = { male: "♂", female: "♀", neuter: "" };
 
 export interface LevelUpResult {
   newLevel: number;
@@ -52,9 +55,10 @@ function techniquesAt(def: MonsterDef, level: number): TechniqueDef[] {
 export class Monster {
   readonly id: string;
   readonly slug: string;
-  readonly name: string;
+  /** The name of its kind, or its own. */
+  name: string;
   level: number;
-  readonly traits: Traits;
+  traits: Traits;
   maxHp!: number;
   melee!: number;
   ranged!: number;
@@ -70,7 +74,11 @@ export class Monster {
    * at battle start and end (see `resetStatStages`).
    */
   statStages: StatStages = freshStatStages();
-  bond = 0;
+  /** From 0 to MAX_BOND. */
+  bond = START_BOND;
+  acquisition: Acquisition = "unknown";
+  /** Walked in the player's party. */
+  steps = 0;
   /**
    * Factors on what the winner gets when this monster loses. As upstream, the first also counts for
    * what this monster gains itself, until a save and load: baseline/mechanic/experience B12.
@@ -102,7 +110,7 @@ export class Monster {
   }
 
   /** A new monster. Its traits are drawn, unless it gets those of another one. */
-  static spawn(slug: string, level: number, traits: Traits = drawTraits()): Monster {
+  static spawn(slug: string, level: number, traits?: Traits): Monster {
     const def = MONSTERS[slug];
     if (!def) throw new Error(`Unknown monster: ${slug}`);
 
@@ -110,10 +118,33 @@ export class Monster {
       def.slug,
       def.name,
       level,
-      traits,
+      traits ?? drawTraits(slug),
       techniquesAt(def, level),
       xpForLevel(level),
     );
+  }
+
+  get gender(): Gender {
+    return this.traits.gender;
+  }
+
+  set gender(gender: Gender) {
+    this.traits = { ...this.traits, gender };
+  }
+
+  /** As it stands in the party and in battles: with a sign for the gender, if it has one. */
+  get nameWithSign(): string {
+    return this.name + GENDER_SIGNS[this.gender];
+  }
+
+  changeBond(amount: number): void {
+    this.bond = Math.max(0, Math.min(this.bond + amount, MAX_BOND));
+  }
+
+  /** It came to the player in this way, and its bond starts so. */
+  acquire(origin: Acquisition): void {
+    this.acquisition = origin;
+    this.bond = startBond(origin);
   }
 
   get fainted(): boolean {

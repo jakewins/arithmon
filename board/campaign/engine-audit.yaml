@@ -7,11 +7,7 @@ actions:
   access_pc: { status: matches }
   create_kennel: { status: matches, note: "Ours also keeps to the limit of a box." }
   set_kennel_visible: { status: matches }
-  add_monster:
-    {
-      status: differs,
-      note: "The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246).",
-    }
+  add_monster: { status: matches, note: "No training points yet (0409)." }
   add_item:
     {
       status: matches,
@@ -96,7 +92,7 @@ actions:
   modify_bill: { status: missing, note: "Only the money events of the cathedral use it, which stay out (0262). It is on the branch keep/clinic-with-money." }
   modify_money: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). Stops at 0. Upstream ends the game with an error, as the campaign asks for money that is not there (0260)." }
   modify_monster_bond:
-    { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
+    { status: differs, note: "No random amount and no share of the bond. The campaign uses neither." }
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
   open_shop:
     {
@@ -167,7 +163,7 @@ actions:
       note: "Stores the player's gender. Upstream means to, but skips an attribute that has no value yet.",
     }
   set_economy: { status: matches, note: "All shops of the campaign, from upstream's data." }
-  set_monster_attribute: { status: differs, note: "Writes to the log only." }
+  set_monster_attribute: { status: matches, note: "The attributes of the campaign: name, gender and acquisition." }
   set_monster_health:
     {
       status: differs,
@@ -240,7 +236,11 @@ conditions:
   kennel: { status: matches }
   has_kennel: { status: matches }
   money_is: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260)." }
-  step_tracker: { status: differs, note: "Always false." }
+  step_tracker:
+    {
+      status: differs,
+      note: "Real steps in every direction, saved. Upstream counts left and up backwards, adds other people's steps, and stops after a load.",
+    }
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
   time_is:
     {
@@ -274,7 +274,7 @@ mechanics:
   campaign-events:
     {
       status: differs,
-      note: "maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back eight of its 25 events until their stories: 0240, 0246, 0258, 0259.",
+      note: "maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back two of its 25 events until their stories: 0258, 0259.",
     }
   event-loop: { status: matches, note: "Events pause while a battle or menu is open." }
   init-events:
@@ -315,8 +315,8 @@ mechanics:
     }
   taste-and-gender:
     {
-      status: missing,
-      note: "Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them.",
+      status: differs,
+      note: "src/game/model/traits.ts and bond.ts. A monster keeps its random part and its size when it evolves; upstream draws them again. The dojo cannot change a taste yet (0291), and no monster evolves by gender or bond (0258).",
     }
   animated-tiles:
     {
@@ -356,12 +356,12 @@ screens:
   party:
     {
       status: differs,
-      note: "As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet.",
+      note: "As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No held items yet.",
     }
   monster-info:
     {
       status: differs,
-      note: "The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412).",
+      note: "The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks its origin (0412).",
     }
   bag:
     {

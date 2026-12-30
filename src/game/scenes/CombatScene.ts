@@ -1193,8 +1193,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private updateNameLabels() {
     const p = this.machine.player;
     const e = this.machine.enemy;
-    this.playerNameText.setText(`${p.name} Lv${p.level}`);
-    this.enemyNameText.setText(`${e.name} Lv${e.level}`);
+    this.playerNameText.setText(`${p.nameWithSign} Lv${p.level}`);
+    this.enemyNameText.setText(`${e.nameWithSign} Lv${e.level}`);
   }
 
   private updateHpBars() {

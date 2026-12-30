@@ -2,10 +2,14 @@ import { Scene } from "phaser";
 import type { DebugStateProvider } from "../debug";
 import { MONSTERS } from "../data/monsters";
 import { t } from "../i18n";
-import type { Monster } from "../model/Monster";
+import { getItemCount } from "../item/inventory";
+import { FRIENDSHIP_SCROLL } from "../model/bond";
+import { GENDER_SIGNS, type Monster } from "../model/Monster";
 import { COLD_TASTES, WARM_TASTES } from "../model/traits";
+import { session } from "../session";
 import { getUnits, heightText, weightText } from "../units";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
+import { addHeart } from "../ui/heart";
 import { onMenuKey } from "../ui/keys";
 import { addLine } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
@@ -101,17 +105,21 @@ export class PartyMonsterScene extends Scene implements DebugStateProvider {
     const { earned, needed } = monster.levelXp;
     this.page = this.add.container(0, 0, [
       this.add.image(47, 60, `${monster.slug}-battle`, 0),
+      value(14, 10, GENDER_SIGNS[monster.gender]),
       value(37, 10, monster.name.toUpperCase()),
       value(169, 10, `Lv. ${monster.level}`),
       label(LABEL_X, 28, "height"),
-      size(LABEL_X, ownHeight(def.heightCm)),
+      size(LABEL_X, ownHeight(def.heightCm * monster.traits.height)),
       label(WEIGHT_X, 28, "weight"),
-      size(WEIGHT_X, ownWeight(def.weightKg)),
+      size(WEIGHT_X, ownWeight(def.weightKg * monster.traits.weight)),
       label(LABEL_X, 50, "tastes"),
       label(LABEL_X, 81, "exp_to_next_level"),
       value(LABEL_X, 90, `${earned.toLocaleString("en")}/`),
       value(LABEL_X + 8, 100, needed.toLocaleString("en")),
     ]);
+    if (getItemCount(session.player.inventory, FRIENDSHIP_SCROLL) > 0) {
+      this.page.add(addHeart(this, 14, 27, monster.bond));
+    }
     const stats = [
       ["short_hp", "maxHp"],
       ["armour", "armor"],

@@ -30,8 +30,6 @@ stubAction("dojo_method");
 stubAction("char_plague");
 stubAction("quarantine");
 stubAction("change_taste");
-stubAction("add_step_tracker");
-stubAction("remove_step_tracker");
 // Map animation overlay (e.g. `play_map_animation grass,0.1,noloop,player` —
 // the grass-shake effect ride-along with random_encounter triggers). The full
 // per-frame overlay is not in scope yet; stubbing keeps the YAML loading.

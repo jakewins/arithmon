@@ -1,15 +1,17 @@
-import type { EventCondition } from "../types";
+import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
 
+/** `step_tracker player,<id>,<milestone>`: the tracker has this milestone, and no more steps than that are left. */
 class StepTrackerCondition implements EventCondition {
   type = "step_tracker";
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
+  constructor(private args: string[]) {}
 
-  test(): boolean {
-    // Stub: step tracking not yet implemented
-    return false;
+  test({ session }: EventContext): boolean {
+    const [character, id, milestone] = this.args;
+    const tracker = character === "player" ? session.player.stepTrackers[id] : undefined;
+    if (!tracker) return false;
+    return tracker.milestones.includes(Number(milestone)) && tracker.left <= Number(milestone);
   }
 }
 

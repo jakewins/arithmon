@@ -1,32 +1,28 @@
-import type { EventAction } from "../types";
+import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { isAcquisition } from "../../model/bond";
+import { isGender } from "../../model/traits";
+import { monsterInVariable, partyMonsterInVariable } from "../monsterVariable";
 
 /**
- * Upstream `set_monster_attribute <monster_var_or_id>,<attr>,<value>`.
- *
- * In paper_town's First Fight Start this is only used to set Billie's monster
- * gender for the intro line — none of our combat/portrait code reads gender,
- * and the encounter is one-and-done, so we treat this as a no-op pending a
- * real per-attribute implementation.
+ * `set_monster_attribute <variable>,<attribute>,<value>` for the monster whose id is in the variable, also one of a
+ * trainer. As upstream, an unknown gender or variable changes nothing, and the way it came does not set the bond.
  */
 class SetMonsterAttributeAction implements EventAction {
   type = "set_monster_attribute";
   done = false;
-  private monsterRef: string;
-  private attr: string;
-  private value: string;
 
-  constructor(args: string[]) {
-    this.monsterRef = args[0] ?? "";
-    this.attr = args[1] ?? "";
-    this.value = args[2] ?? "";
-  }
+  constructor(private args: string[]) {}
 
-  start(): void {
-    console.log(
-      `[set_monster_attribute] ${this.monsterRef}.${this.attr} = ${this.value} (stub — attribute unused by engine)`,
-    );
+  start(ctx: EventContext): void {
+    const [variable, attribute, value] = this.args;
     this.done = true;
+    const monster = monsterInVariable(ctx, variable) ?? partyMonsterInVariable(ctx, variable);
+    if (!monster) return;
+    if (attribute === "name") monster.name = value;
+    else if (attribute === "gender" && isGender(value)) monster.gender = value;
+    else if (attribute === "acquisition" && isAcquisition(value)) monster.acquisition = value;
+    else console.warn(`set_monster_attribute: cannot set ${attribute} to ${value}`);
   }
 
   update(): void {}

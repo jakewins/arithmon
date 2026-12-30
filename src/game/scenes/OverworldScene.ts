@@ -2,6 +2,7 @@ import { Scene } from "phaser";
 import { Monster, getLeadMonster } from "../model/Monster";
 import { EventEngine } from "../event/engine";
 import { session } from "../session";
+import { countStep } from "../model/steps";
 import type {
   Direction,
   EventAction,
@@ -518,6 +519,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.letKeysEndWalk(held);
     const stepSpeed = this.playerWalker.step?.speed;
     const hasArrived = this.advancePlayer(seconds, held);
+    if (hasArrived) countStep(session);
     for (const npc of this.npcs.values()) advanceStep(this.surroundings(), npc, seconds);
     for (const walker of this.surroundings().walkers) continueWalk(this.surroundings(), walker);
     const hasPushed = this.pushDir !== undefined && this.pushDir !== held[held.length - 1];

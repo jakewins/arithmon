@@ -2,6 +2,8 @@ import { Monster } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
 import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
 import { MONSTERS } from "../data/monsters";
+import { experienceFactor } from "../model/bond";
+import { roundHalfToEven } from "../units";
 import { effectivenessMultiplier } from "./elements";
 import { meleeMultiplier } from "./statusHandler";
 import { effectiveStat } from "./statStages";
@@ -14,10 +16,10 @@ export function xpForLevel(level: number): number {
 /** Upstream's levels end here. */
 export const MAX_LEVEL = 100;
 
-/** What each of the monsters that hurt the loser gains: calculate_experience in upstream's formula.py. */
-export function experienceFor(loser: Monster, attackers: number): number {
-  const base = Math.floor(loser.totalXp / loser.level);
-  return Math.floor(Math.floor(base * loser.expModifier) / attackers);
+/** What one of the monsters that hurt the loser gains: upstream's combat/experience_strategies.py. */
+export function experienceFor(loser: Monster, winner: Monster, attackers: number): number {
+  const base = Math.floor(Math.floor(loser.totalXp / loser.level) * loser.expModifier);
+  return Math.floor(roundHalfToEven(base * experienceFactor(winner.acquisition)) / attackers);
 }
 
 /** What a trainer pays for each monster that hurt the loser. */

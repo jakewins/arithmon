@@ -43,6 +43,7 @@ import "./actions/screenTransition";
 import "./actions/setMonsterHealth";
 import "./actions/setMonsterStatus";
 import "./actions/setMonsterAttribute";
+import "./actions/stepTracker";
 import "./actions/setTeleportFaint";
 import "./actions/playMusic";
 import "./actions/accessPc";

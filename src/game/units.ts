@@ -3,6 +3,7 @@ export type Units = "metric" | "imperial";
 const KEY = "arithmon_units";
 const POUNDS_PER_KG = 2.2046;
 const FEET_PER_CM = 0.032808399;
+const MILES_PER_KM = 0.6213711922;
 
 /** An option of this browser, not of a save. */
 export function getUnits(): Units {
@@ -34,4 +35,16 @@ export function weightText(kg: number): { value: number; unit: string } {
 export function heightText(cm: number): { value: number; unit: string } {
   if (getUnits() === "imperial") return { value: roundHalfToEven(cm * FEET_PER_CM), unit: "ft" };
   return { value: roundHalfToEven(cm), unit: "cm" };
+}
+
+/** A step is a metre. As upstream, at least one digit after the point and at most two. */
+export function distanceText(steps: number): { value: string; unit: string } {
+  const round = (value: number) => roundHalfToEven(value * 100) / 100;
+  const km = round(steps / 1000);
+  const isImperial = getUnits() === "imperial";
+  const value = isImperial ? round(km * MILES_PER_KM) : km;
+  return {
+    value: value % 1 === 0 ? value.toFixed(1) : String(value),
+    unit: isImperial ? "mi" : "km",
+  };
 }
