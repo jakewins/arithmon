@@ -209,7 +209,7 @@ mechanics:
   whiteout:
     {
       status: unverified,
-      note: "src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in every case and has no fade; not compared with upstream yet (0239).",
+      note: "src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in a clinic too, and has no fade out (0239). A lost battle gives no reward, unlike upstream, by decision.",
     }
   day-night:
     {

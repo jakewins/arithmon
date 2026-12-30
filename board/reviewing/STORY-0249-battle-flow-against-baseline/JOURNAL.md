@@ -95,7 +95,7 @@ Individual values on both sides, as upstream, change this by 3 points at most. O
 
 ## 2026-12-30: fixes after the review
 
-Rebased on `main` 1265cc1.
+Rebased on `main` 12d11e2.
 
 ### Todo 01, a lost fight under a lock
 
@@ -139,3 +139,13 @@ fight the player's attack was made harmless.
 
 Kept, as decided by the coordinator. Upstream greys TUXEMON with two monsters and opens it with three, which is a slip. B13 and
 "Ours by design" in `battle/battle-flow` say so.
+
+### After the recorded whiteout (`baseline/event/whiteout`)
+
+- The whiteout now clears statuses too (B3). Money stays.
+- Nothing is won by a lost battle, unlike upstream (B15, B16), by decision of the coordinator. Without a lock the event stops before
+  its next action. Under a lock it goes on, but in the ported events only `unlock_controls` follows, or in Billie's first fight two
+  variables that lead to a scene that tests the result. A unit test reads the event files and fails if a new event gives more.
+  Stopping an event under a lock is left to STORY-0239.
+- `qa/lost-battles-test.ts` loses each of the 11 fights twice in a row, with real keys: all pass. So Billie on Route 2 comes again (B13).
+- Still different: our whiteout heals in a clinic at once. Upstream leaves it to the nurse (B17). For STORY-0239.
