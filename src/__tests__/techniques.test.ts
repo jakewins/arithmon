@@ -97,6 +97,11 @@ describe("what a technique does", () => {
     expect(use("ants", [0]).texts).toEqual(["ROCKITTEN is already EARTH!"]);
   });
 
+  it("gives a good status to the user of a technique that is aimed at it", () => {
+    expect(use("revengeStance", [0]).status).toEqual(["revenge", ""]);
+    expect(use("mysticBlending", [0]).status).toEqual(["focused", ""]);
+  });
+
   it("gives a status to each side by itself", () => {
     expect(use("staticField", [0])).toMatchObject({
       texts: [],

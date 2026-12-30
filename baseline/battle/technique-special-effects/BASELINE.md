@@ -41,12 +41,22 @@ The part of `capture.py` is in brackets.
 - **B11** Pouch changed nothing: the other techniques recharged by one, as always [pouch].
 - **B12** Scope shows the stats of its target: "AR:100 DE:100 ME:100 RD:100 SD:200" [all parts].
 
+- **B13** Some techniques are aimed at the user, and their records name the foe: Revenge Stance, Sudden Glow, Mystic
+  Blending, Static Field, Sleeping Powder and Levitate. Used by the player, all their statuses come to the user: Revenge
+  Stance gives it Revenge, and Sleeping Powder puts it to sleep. Used by the other side, what the record gives to the foe
+  comes to our monster: Sudden Glow gives it Focused, and Revenge Stance gives it Revenge [aim].
+
 ## Looks like a fault upstream
 
 - B4: the one that gives the poison away clears the list that both then share.
 - B6: Fire Ball does not bring the user back.
 - B9: its power is set to 3 for the second time, but nothing uses the power.
 - B11: it picks the techniques that are not of the kind it names. All are of that kind.
+- B13: "the foe" is whatever the technique is aimed at, and the menu aims at the user.
+
+## Ours by design
+
+- B13: a good status goes to the user, on both sides. A bad one goes to the foe, as the record says.
 
 ## Assets
 

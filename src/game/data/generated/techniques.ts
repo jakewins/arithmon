@@ -1551,7 +1551,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     successText: "{user} rose higher into the air.",
-    effects: [{ kind: "status", status: "sniping", targets: ["user", "foe"] }],
+    effects: [{ kind: "status", status: "sniping", targets: ["user"] }],
     unbuilt: [],
   },
   {
@@ -1809,7 +1809,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     recharge: 4,
     effects: [
       { kind: "status", status: "recover", targets: ["user"] },
-      { kind: "status", status: "focused", targets: ["foe"] },
+      { kind: "status", status: "focused", targets: ["user"] },
       { kind: "heal" },
     ],
     unbuilt: [],
@@ -2262,7 +2262,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     healingPower: 0,
     speed: 3,
     recharge: 1,
-    effects: [{ kind: "status", status: "revenge", targets: ["foe"] }],
+    effects: [{ kind: "status", status: "revenge", targets: ["user"] }],
     unbuilt: [],
   },
   {
@@ -2892,7 +2892,7 @@ export const TECHNIQUE_RECORDS: TechniqueRecord[] = [
     speed: 0,
     recharge: 2,
     effects: [
-      { kind: "status", status: "focused", targets: ["foe"] },
+      { kind: "status", status: "focused", targets: ["user"] },
       { kind: "status", status: "recover", targets: ["user"] },
       { kind: "heal" },
     ],

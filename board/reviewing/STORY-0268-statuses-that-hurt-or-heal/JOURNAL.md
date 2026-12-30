@@ -60,3 +60,10 @@ Poison and burns last until something ends them, also after the battle. What end
 | Another status in battle, or a faint   |                                               | tests                              |
 
 For each healer both monsters had 1 health, one with poison and one with a burn. A potion gives health, and the status stays.
+
+## 2026-12-30: a fault found while building STORY-0269
+
+Sudden Glow and Mystic Blending gave Focused to the foe, which ends a bad status there, and Levitate gave Sniping to both
+sides. The records name the foe, but these techniques are aimed at their user, and used by the player upstream does give
+the user the status (`technique-special-effects` B13). Now a good status goes to the user of such a technique. The same rule gives
+Revenge Stance (STORY-0269) to its user. A bad status still goes to the foe: Sleeping Powder and Static Field.

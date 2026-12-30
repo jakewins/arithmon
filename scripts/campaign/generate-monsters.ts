@@ -62,6 +62,7 @@ interface UpstreamTechnique {
   recharge: number;
   effects: Part[];
   conditions?: Part[];
+  target: Record<string, boolean>;
   use_success: string | null;
   use_failure: string | null;
 }
@@ -228,6 +229,16 @@ function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
   }
 }
 
+/**
+ * A good status from a technique that is aimed at its user is for the user, also if the record names the foe.
+ * See baseline/battle/technique-special-effects B13.
+ */
+function aimed(effect: TechniqueEffect, { target }: UpstreamTechnique, good: Set<string>) {
+  const isForUser = target.own_monster && !target.enemy_monster && !target.enemy_team;
+  if (effect.kind !== "status" || !isForUser || !good.has(effect.status)) return effect;
+  return { ...effect, targets: ["user" as const] };
+}
+
 /** Upstream's conditions are all about a status of the foe. */
 function toCondition({ type, parameters = [], operator }: Part): FoeCondition {
   if (type !== "status" || parameters.length !== 1) throw new Error(`Unknown condition: ${type}`);
@@ -237,7 +248,11 @@ function toCondition({ type, parameters = [], operator }: Part): FoeCondition {
 /** What each technique says. Only the others have their own text. */
 const COMMON_TEXTS = [null, "combat_miss"];
 
-function toTechnique(up: UpstreamTechnique, names: Map<string, string>): TechniqueRecord {
+function toTechnique(
+  up: UpstreamTechnique,
+  names: Map<string, string>,
+  good: Set<string>,
+): TechniqueRecord {
   const textOf = (key: string | null) => (COMMON_TEXTS.includes(key) ? undefined : names.get(key!));
   const name = names.get(up.slug);
   if (!name) throw new Error(`${up.slug}: no name in base.po`);
@@ -256,7 +271,7 @@ function toTechnique(up: UpstreamTechnique, names: Map<string, string>): Techniq
     recharge: up.recharge,
     successText: textOf(up.use_success),
     failText: textOf(up.use_failure),
-    effects: up.effects.flatMap((e) => toEffect(e) ?? []),
+    effects: up.effects.flatMap((e) => toEffect(e) ?? []).map((e) => aimed(e, up, good)),
     foeConditions: up.conditions?.map(toCondition),
     unbuilt: up.effects.filter((e) => !toEffect(e)).map(partText),
   };
@@ -265,7 +280,9 @@ function toTechnique(up: UpstreamTechnique, names: Map<string, string>): Techniq
 function techniquesSource(slugs: string[]): string {
   const db = readDb<UpstreamTechnique>("technique");
   const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
-  const records = [...slugs].sort().map((slug) => toTechnique(find(db, slug), names));
+  const statuses = [...readDb<UpstreamStatus>("status").values()];
+  const good = new Set(statuses.filter((s) => s.category === "positive").map((s) => s.slug));
+  const records = [...slugs].sort().map((slug) => toTechnique(find(db, slug), names, good));
   return `${HEADER}
     import type { TechniqueRecord } from "../techniques";
 

@@ -151,4 +151,12 @@ elif part == "strong":
         print("next", turn("scope", theirs))
         show("after")
 
+elif part == "aim":
+    # Techniques aimed at the user that name the foe. The player's menu aims at the user, the other side at us.
+    for slug in ("revenge_stance", "sudden_glow", "mystic_blending", "static_field", "sleeping_powder", "levitate"):
+        for ours, theirs in ((slug, "scope"), ("scope", slug)):
+            turn(ours, theirs)  # The other side chooses before we change its techniques.
+            print(ours, theirs, sure(ours, theirs))
+            show("after")
+
 print("errors", g.errors)
