@@ -21,8 +21,8 @@ Touches: src/game/scenes/MonsterInfoScene.ts
 
 ## Acceptance Criteria
 
-- [ ] For all campaign monsters, no two texts overlap and none crosses a border. Checked in the running game by measuring the text, and by eye on the worst ten.
-- [ ] The layout matches upstream as far as our larger font allows. Differences are named.
-- [ ] The keys that close the screen work as before.
+- [x] For all campaign monsters, no two texts overlap and none crosses a border. Checked in the running game by measuring the text, and by eye on the worst ten.
+- [x] The layout matches upstream as far as our larger font allows. Differences are named.
+- [x] The keys that close the screen work as before.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

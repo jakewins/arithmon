@@ -4,22 +4,25 @@
  *
  * Checks:
  *  - `MonsterInfoScene` becomes the active scene after the action fires.
- *  - All key text fields render (name, ID, species, height/weight, body type,
- *    description, evolution).
  *  - Pressing B (or SPACE — see per-monster `closeKey` below) closes it and
  *    the overworld becomes active again.
  *
- * Iterates every monster currently populated with viewer fields so screenshots
- * cover the worst-case label widths (e.g. "Cute Boulder Species",
- * "Body Type: Hunter") and let the reviewer verify all labels fit the cream
- * panel.
+ * The screenshots cover the bins of Paper Town and the longest texts: compare them with
+ * baseline/ui/monster-info.
  */
 
 import { launchGame, setupGame, screenshot } from "./harness";
 
-// Slugs in `src/game/data/monsters.ts` that have the viewer fields populated
-// (txmnId, species, height, weight, shape, descriptionKey, evolutions).
-const VIEWER_MONSTERS = ["rockitten", "lambert", "nut", "tweesher", "agnite"] as const;
+const VIEWER_MONSTERS = [
+  "rockitten",
+  "lambert",
+  "nut",
+  "tweesher",
+  "agnite",
+  "ampystoma",
+  "vivipere",
+  "kernel",
+] as const;
 
 async function getState(page: import("playwright").Page) {
   return page.evaluate(() => window.A!.getState());

@@ -1,47 +1,55 @@
 /**
- * MonsterInfoScene — single-monster "journal info" / Pokédex-style detail
- * page. Mirrors upstream `JournalInfoState` (tuxemon/states/journal_info.py).
+ * The info page of one monster. The `open_journal <slug>` action opens it, for example at the bins in
+ * Paper Town. B, X, ESC, BACKSPACE and SPACE close it.
  *
- * Launched by the `open_journal <slug>` event action, e.g. from the
- * paper-town bin events. Closes on B / ESC / BACKSPACE / SPACE.
- *
- * The cream background + striped sprite frame + blue border all come from the
- * upstream `tux_info.png` (256×144). At our native viewport it now fills the
- * canvas exactly — no centering offset needed. Text/icon positions are ported
- * from upstream's `add_menu_items` fractional coordinates, then nudged to
- * match the reference screenshot.
+ * Places and fonts are upstream's (tuxemon/states/journal_info.py, baseline/ui/monster-info).
  */
 
 import { Scene } from "phaser";
 import { debugBridge, type DebugStateProvider } from "../debug";
-import { MONSTERS } from "../data/monsters";
+import { MONSTERS, type MonsterDef } from "../data/monsters";
 import { t } from "../i18n";
 import { formatText } from "../textFormatter";
 import { SCREEN_W, SCREEN_H } from "../screen";
-import { addText, BODY, NAME, SMALL, SMALL_HEADING, withWrap } from "../ui/textStyle";
+import { addText, BODY, MINIMAL, SMALL, withWrap } from "../ui/textStyle";
 
-// Upstream `tux_info.png` is 256×144 — same as our native viewport, so it
-// blits 1:1 from the top-left. BG_W is reused for the bottom panel width;
-// BG_X/BG_Y are kept (=0) so the upstream-derived offset math below stays
-// self-explanatory.
-const BG_W = SCREEN_W;
-const BG_X = 0;
-const BG_Y = 0;
+const PICTURE = { x: 49, y: 8 };
+const NUMBER = { x: 14, y: 68 };
 
-// Sprite is drawn inside the striped frame; the frame sits in the top-left
-// quadrant of the cream area. Centre of the 64×64 sprite ≈ centre of frame.
-const SPRITE_CENTER_X = BG_X + 84;
-const SPRITE_CENTER_Y = BG_Y + 48;
+/** The column to the right of the picture. */
+const FACTS_X = 119;
+const NAME_LINE_COLOR = 0x006994;
 
-// Right-hand info column (everything to the right of the sprite frame).
-const RIGHT_COL_X = BG_X + 126;
+/** Icon and text of the type, or of both types. The second one stands lower and to the right. */
+const ONE_TYPE = [{ iconX: FACTS_X, iconY: 48, textX: 132, textY: 51 }];
+const TWO_TYPES = [
+  { iconX: FACTS_X, iconY: 45, textX: 132, textY: 48 },
+  { iconX: 150, iconY: 53, textX: 164, textY: 57 },
+];
 
-// Bottom panel (description + evolution).
-const BOTTOM_PANEL_X = BG_X + 6;
-const BOTTOM_PANEL_W = BG_W - 12;
-const DESC_Y = BG_Y + 84;
-const EVO_LABEL_Y = BG_Y + 109;
-const EVO_LIST_Y = BG_Y + 118;
+/** The lower panel, inside its borders. */
+const PANEL = { left: 8, top: 85, right: 250, bottom: 143 };
+const PANEL_GAP = 4;
+const EVOLUTIONS_X = 22;
+const EVOLUTIONS_Y = 128;
+
+/** `lift` is the empty space that the browser leaves above the letters. Upstream leaves none. */
+interface Font {
+  style: Phaser.Types.GameObjects.Text.TextStyle;
+  lift: number;
+  lineSpacing: number;
+}
+const LARGE: Font = { style: BODY, lift: 0, lineSpacing: 2 };
+const THIN: Font = { style: SMALL, lift: 3, lineSpacing: -2 };
+const TINY: Font = { style: MINIMAL, lift: 3, lineSpacing: 0 };
+
+/** Fonts of the description and the evolutions. The first pair that fits the panel is used. */
+const PANEL_FONTS = [
+  [LARGE, LARGE],
+  [LARGE, THIN],
+  [THIN, LARGE],
+  [THIN, THIN],
+] as const;
 
 // Element-type icons are 12×12; loaded once per type slug as `elem-<slug>`.
 const ELEMENT_ICONS = [
@@ -99,16 +107,11 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
   create() {
     this.prevKeys = {};
 
-    // Dim the parent scene so the journal feels modal. Matches the dark
-    // bezel around upstream's panel where the BG doesn't reach the edges.
-    this.add.rectangle(0, 0, SCREEN_W, SCREEN_H, 0x000000, 0.85).setOrigin(0, 0).setDepth(0);
-
-    // Background — cream panel + blue border + striped sprite frame.
     this.add.image(SCREEN_W / 2, SCREEN_H / 2, "tux_info").setDepth(1);
 
     const def = MONSTERS[this.slug];
     if (def) {
-      this.renderMonster();
+      this.renderMonster(def);
     } else {
       // Unknown slug — render a placeholder rather than crashing.
       this.add
@@ -154,95 +157,60 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
 
   // --- Rendering ---
 
-  private renderMonster() {
-    const def = MONSTERS[this.slug];
-
-    // Monster sprite — frame 0 of the battle sheet is the front-facing pose.
-    const spriteTex = `${this.slug}-battle`;
-    if (this.textures.exists(spriteTex)) {
-      this.add.image(SPRITE_CENTER_X, SPRITE_CENTER_Y, spriteTex, 0).setDepth(5);
+  private renderMonster(def: MonsterDef) {
+    const picture = `${def.slug}-battle`;
+    if (this.textures.exists(picture)) {
+      this.add.image(PICTURE.x, PICTURE.y, picture, 0).setOrigin(0, 0).setDepth(5);
     }
+    this.addLabel(NUMBER.x, NUMBER.y, String(def.txmnId).padStart(3, "0"), TINY);
 
-    // Right-column rows. The top cream panel runs ~y=8..76 of the BG; we
-    // cram these 6 rows in (ID, NAME, species, size, types, body type).
-    // Per upstream `journal_info.py`, every label other than the monster name
-    // is `FONT_SIZE_SMALL = 4` (design px); we map that to our SMALL (6 px in
-    // the browser — see textStyle.ts on why we deviate from 4 px upstream).
-    // ID
-    const idText = def.txmnId !== undefined ? `ID: ${def.txmnId}` : "ID: —";
-    addText(this, RIGHT_COL_X, BG_Y + 6, idText, SMALL).setDepth(5);
+    const name = this.addLabel(FACTS_X, 8, def.name, LARGE);
+    this.add.rectangle(FACTS_X, 17, name.width, 1, NAME_LINE_COLOR).setOrigin(0, 0).setDepth(5);
+    const species = formatText(`${t(`cat_${def.species}`)} ${t("monster_menu_species")}`);
+    this.addLabel(FACTS_X, 21, species, THIN);
+    this.addLabel(FACTS_X, 32, `${t("weight")}: ${roundHalfToEven(def.weightKg)} kg`, TINY);
+    this.addLabel(FACTS_X, 39, `${t("height")}: ${roundHalfToEven(def.heightCm)} cm`, TINY);
 
-    // Name (uppercase, 8 px bold = upstream FONT_SIZE_BIGGEST).
-    addText(this, RIGHT_COL_X, BG_Y + 14, def.name.toUpperCase(), NAME).setDepth(5);
+    const places = def.types.length > 1 ? TWO_TYPES : ONE_TYPE;
+    def.types.forEach((type, i) => {
+      const { iconX, iconY, textX, textY } = places[i];
+      this.add.image(iconX, iconY, `elem-${type}`).setOrigin(0, 0).setDepth(5);
+      this.addLabel(textX, textY, `${t(type)}${t("monster_menu_type_suffix")}`, TINY);
+    });
+    this.addLabel(FACTS_X, 66, `${t(def.shape)} ${t("monster_menu_shape_short")}`, THIN);
 
-    // Species ("<Species> Species"). Category strings can carry placeholders.
-    const speciesText = def.species
-      ? formatText(`${t(`cat_${def.species}`)} ${t("monster_menu_species")}`)
-      : "—";
-    addText(this, RIGHT_COL_X, BG_Y + 30, speciesText, SMALL).setDepth(5);
+    this.renderPanel(formatText(t(def.descriptionKey)), evolutionText(def));
+  }
 
-    // Height + weight on one line: "69.0 cm 37.0 kg".
-    const sizeText =
-      def.heightCm !== undefined && def.weightKg !== undefined
-        ? `${def.heightCm.toFixed(1)} cm ${def.weightKg.toFixed(1)} kg`
-        : "—";
-    addText(this, RIGHT_COL_X, BG_Y + 40, sizeText, SMALL).setDepth(5);
+  /** Long texts get the thin font, so that the evolutions stay clear of the description. */
+  private renderPanel(description: string, evolutions: string) {
+    const { left, top, right, bottom } = PANEL;
+    for (const [upperFont, lowerFont] of PANEL_FONTS) {
+      const upper = this.addLabel(left, top, description, upperFont, right - left);
+      const lower = this.addLabel(
+        EVOLUTIONS_X,
+        EVOLUTIONS_Y,
+        evolutions,
+        lowerFont,
+        right - EVOLUTIONS_X,
+      );
+      const upperEnd = upper.y + upper.height;
+      const wantedY = Math.max(EVOLUTIONS_Y, upperEnd + PANEL_GAP) - lowerFont.lift;
+      lower.y = Math.min(wantedY, bottom - Math.ceil(lower.height));
 
-    // Type(s) row — icons stacked horizontally next to the "Type(s)" label.
-    this.renderTypeRow(def.types, RIGHT_COL_X + 16, BG_Y + 52);
-
-    // Body Type — last row of the top cream panel.
-    const shapeText = def.shape
-      ? `${t("monster_menu_shape")}: ${t(def.shape)}`
-      : `${t("monster_menu_shape")}: —`;
-    addText(this, RIGHT_COL_X, BG_Y + 68, shapeText, SMALL).setDepth(5);
-
-    // Description (bottom panel, wordwrapped). Run through formatText so any
-    // `${{...}}` in the description resolves (most are parameter-free today,
-    // but upstream descriptions reference player + monster vars).
-    const descText = def.descriptionKey ? formatText(t(def.descriptionKey)) : "—";
-    addText(this, BOTTOM_PANEL_X, DESC_Y, descText, withWrap(SMALL, BOTTOM_PANEL_W)).setDepth(5);
-
-    // Evolution heading — upstream picks one of three keys based on count.
-    const evoCount = def.evolutions?.length ?? 0;
-    const evoLabelKey =
-      evoCount === 0 ? "no_evolution" : evoCount === 1 ? "yes_evolution" : "yes_evolutions";
-    addText(this, BOTTOM_PANEL_X, EVO_LABEL_Y, t(evoLabelKey), SMALL_HEADING).setDepth(5);
-
-    // Evolution list — distinct slugs preserving order, uppercased.
-    if (def.evolutions && def.evolutions.length > 0) {
-      const slugs = Array.from(new Set(def.evolutions.map((e) => e.species)));
-      const text = slugs.map((s) => (MONSTERS[s]?.name ?? s).toUpperCase()).join("   ");
-      addText(this, BOTTOM_PANEL_X + 8, EVO_LIST_Y, text, SMALL).setDepth(5);
+      const fits = upperEnd + PANEL_GAP <= lower.y + lowerFont.lift;
+      if (fits || (upperFont === THIN && lowerFont === THIN)) return;
+      upper.destroy();
+      lower.destroy();
     }
   }
 
-  /**
-   * Render the "Type(s)" label with one or two element icons stacked to its
-   * left. Mirrors upstream layout: icons go before the label, names go below.
-   */
-  private renderTypeRow(types: readonly string[], x: number, y: number) {
-    // Icons sit to the left of the label column. We push the label right when
-    // there are two icons so the second icon doesn't overlap the text.
-    const ICON_W = 12;
-    const ICON_GAP = 2;
-    const iconsTotalW = types.length * ICON_W + Math.max(0, types.length - 1) * ICON_GAP;
-    const iconsStartX = x - iconsTotalW - 4;
-    for (let i = 0; i < types.length; i++) {
-      const key = `elem-${types[i]}`;
-      if (this.textures.exists(key)) {
-        this.add
-          .image(iconsStartX + i * (ICON_W + ICON_GAP), y - 2, key)
-          .setOrigin(0, 0)
-          .setDepth(5);
-      }
-    }
-
-    // "Type(s)" label
-    addText(this, x, y - 4, t("monster_menu_type"), SMALL).setDepth(5);
-    // Type name(s) below the label, e.g. "Wood" or "Wood Frost".
-    const names = types.map((tp) => t(tp)).join(" ");
-    addText(this, x, y + 6, names, SMALL).setDepth(5);
+  /** `y` is where the letters begin. */
+  private addLabel(x: number, y: number, text: string, font: Font, width?: number) {
+    const style = width ? withWrap(font.style, width) : font.style;
+    return addText(this, x, y - font.lift, text, style)
+      .setLineSpacing(font.lineSpacing)
+      .setDepth(5);
   }
 
   // --- Input ---
@@ -264,4 +232,18 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
   private closeScreen() {
     this.scene.stop("MonsterInfoScene");
   }
+}
+
+/** Python's rounding, which upstream uses: 0.5 gives 0, and 3.5 gives 4. */
+function roundHalfToEven(value: number): number {
+  return value % 1 === 0.5 ? 2 * Math.round(value / 2) : Math.round(value);
+}
+
+function evolutionText(def: MonsterDef): string {
+  const names = [...new Set(def.evolutions.map((e) => e.species))].map(
+    (slug) => MONSTERS[slug]?.name ?? t(slug),
+  );
+  if (names.length === 0) return t("no_evolution");
+  const heading = t(def.evolutions.length === 1 ? "yes_evolution" : "yes_evolutions");
+  return `${heading}: ${names.join(", ")}`;
 }

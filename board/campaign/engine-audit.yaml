@@ -216,7 +216,7 @@ screens:
       note: "Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card.",
     }
   party: { status: unverified, note: "PartyScreen" }
-  monster-info: { status: unverified, note: "MonsterInfoScene" }
+  monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it." }
   bag: { status: differs, note: "BagScene has no use for key items, morphs or technique machines." }
   journal: { status: unverified, note: "JournalScene" }
   shop: { status: differs, note: "ShopScene sells and buys items. No monster shop." }

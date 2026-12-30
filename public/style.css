@@ -29,6 +29,13 @@
     font-display: block;
 }
 
+/* Upstream's `minimal_font_file`, for the numbers and types of the monster info page. */
+@font-face {
+    font-family: "Minimal3x5";
+    src: url("./assets/font/Minimal3x5.ttf") format("truetype");
+    font-display: block;
+}
+
 body {
     margin: 0;
     padding: 0;

@@ -35,6 +35,9 @@ export const UI_FONT_FAMILY = "PressStart2P";
  */
 export const UI_FONT_FAMILY_THIN = "Pizel";
 
+/** Upstream's `minimal_font_file`: capitals of 3×5 pixels. */
+export const UI_FONT_FAMILY_MINIMAL = "Minimal3x5";
+
 /** Body — the default for menus, dialog, HUD labels. 8 px = PressStart2P's native grid. */
 export const BODY: Phaser.Types.GameObjects.Text.TextStyle = {
   fontFamily: UI_FONT_FAMILY,
@@ -76,6 +79,13 @@ export const SMALL: Phaser.Types.GameObjects.Text.TextStyle = {
   color: "#1a1a1a",
 };
 
+/** Facts of the monster info page, as upstream. Shows small letters as capitals. */
+export const MINIMAL: Phaser.Types.GameObjects.Text.TextStyle = {
+  fontFamily: UI_FONT_FAMILY_MINIMAL,
+  fontSize: "8px",
+  color: "#1a1a1a",
+};
+
 /** Bold variant of SMALL — section headings inside compact panels (e.g. the
  * journal/info screen's "Evolution" label). Pizel ships only one weight so
  * we set `fontStyle: "bold"` for browser synth-boldening; reads as a slightly
@@ -102,12 +112,7 @@ export const BIG_LIGHT: Phaser.Types.GameObjects.Text.TextStyle = {
   color: "#ffffff",
 };
 
-/**
- * Monster-info screen — monster name, rendered bold on the cream panel.
- * 8 px matches upstream `journal_info.py`'s `FONT_SIZE_BIGGEST = 8` for the
- * name label; at this size the longest shipped name ("ROCKITTEN", 9 chars)
- * fits the ~126 px right column with room to spare.
- */
+/** The monster's name in the level-up popup. */
 export const NAME: Phaser.Types.GameObjects.Text.TextStyle = {
   fontFamily: UI_FONT_FAMILY,
   fontSize: "8px",
@@ -250,6 +255,7 @@ export async function ensureUiFontLoaded(): Promise<boolean> {
     await Promise.all([
       document.fonts.load(`8px "${UI_FONT_FAMILY}"`),
       document.fonts.load(`8px "${UI_FONT_FAMILY_THIN}"`),
+      document.fonts.load(`8px "${UI_FONT_FAMILY_MINIMAL}"`),
     ]);
     await document.fonts.ready;
     return (
