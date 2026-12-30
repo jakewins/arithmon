@@ -48,7 +48,7 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 
 | Standard | Statement | Status | Prerequisites (source) | Prerequisites (game, planned) | Widget | Stories |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.OA.A.1 | Use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions, e.g., by using objects, drawings, and equations with a symbol for the unknown number to represent the problem. | partial. Only the result, total or difference is ever unknown | K.OA.A.2 | 1.OA.C.6, 1.OA.D.8 | numeric input, radio | 0511 |
+| 1.OA.A.1 | Use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions, e.g., by using objects, drawings, and equations with a symbol for the unknown number to represent the problem. | done | K.OA.A.2 | 1.OA.C.6, 1.OA.D.8 | numeric input, radio | 0511 |
 | 1.OA.A.2 | Solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20, e.g., by using objects, drawings, and equations with a symbol for the unknown number to represent the problem. | missing | 1.OA.A.1 | 1.OA.A.1 | numeric input, radio | 0522 |
 | 1.OA.B.3 | Apply properties of operations as strategies to add and subtract. | missing | K.OA.A.2 | K.OA.A.2 | numeric input, radio | 0521 |
 | 1.OA.B.4 | Understand subtraction as an unknown-addend problem. For example, subtract 10 - 8 by finding the number that makes 10 when added to 8. | done | K.OA.A.2 | K.OA.A.2 | numeric input, radio, dropdown | 0502, 0503 |

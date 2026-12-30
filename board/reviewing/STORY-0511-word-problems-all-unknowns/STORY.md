@@ -62,9 +62,9 @@ Stories 0500-0506. In the 1.OA lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] All 11 situation and unknown pairs appear (3 add to, 3 take from, 2 put together, 3 compare).
-- [ ] No question is over 5 lines of 28 characters for any name, object and number up to 100, so grade 2 can reuse it.
-- [ ] "1" is always followed by a singular noun, and each verb suits its object. A test goes through every object and verb pair.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 1.OA.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] All 11 situation and unknown pairs appear (3 add to, 3 take from, 2 put together, 3 compare).
+- [x] No question is over 5 lines of 28 characters for any name, object and number up to 100, so grade 2 can reuse it.
+- [x] "1" is always followed by a singular noun, and each verb suits its object. A test goes through every object and verb pair.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 1.OA.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-a1";
+import { SITUATIONS } from "../game/data/word-problems";
 
 function getAnswer(problem: ReturnType<typeof generate>): number {
   const widget = Object.values(problem.question.widgets)[0];
@@ -27,63 +28,31 @@ describe("1.OA.A.1 problem generator", () => {
     expect(ids.size).toBe(20);
   });
 
-  it("answer matches the word problem arithmetic", () => {
+  it("uses numbers from 1 to 20, also for the answer", () => {
     for (let i = 0; i < 1000; i++) {
       const problem = generate();
-      const answer = getAnswer(problem);
       const text = problem.question.content.split("[[")[0]; // "[[☃ radio 1]]" has a number too
-
-      // Extract numbers from the word problem text
-      const numbers = [...text.matchAll(/\b(\d+)\b/g)].map((m) => parseInt(m[1]));
+      const numbers = text.match(/\d+/g)!.map(Number);
       expect(numbers).toHaveLength(2);
-      expect(Math.min(...numbers)).toBeGreaterThanOrEqual(1);
-      expect(Math.max(...numbers)).toBeLessThanOrEqual(20);
-
-      // Answer should be within [0, 20]
-      expect(answer).toBeGreaterThanOrEqual(0);
-      expect(answer).toBeLessThanOrEqual(20);
-
-      // Verify the answer is arithmetically correct based on problem type
-      if (text.includes("How many more")) {
-        // compare: big - small
-        expect(answer).toBe(numbers[0] - numbers[1]);
-      } else if (text.includes("gets") && text.includes("more")) {
-        // add-to: a + b
-        expect(answer).toBe(numbers[0] + numbers[1]);
-      } else if (text.includes("left")) {
-        // take-from: a - b
-        expect(answer).toBe(numbers[0] - numbers[1]);
-      } else if (text.includes("in all")) {
-        // put-together: a + b
-        expect(answer).toBe(numbers[0] + numbers[1]);
-      } else if (text.includes("have now")) {
-        // add-to variant
-        expect(answer).toBe(numbers[0] + numbers[1]);
-      } else {
-        throw new Error(`Could not read: ${text}`);
+      for (const n of [...numbers, getAnswer(problem)]) {
+        expect(n).toBeGreaterThanOrEqual(1);
+        expect(n).toBeLessThanOrEqual(20);
       }
     }
   });
 
-  it("question text includes the operand numbers", () => {
-    for (let i = 0; i < 100; i++) {
-      const problem = generate();
-      const text = problem.question.content;
-      const numbers = [...text.matchAll(/\b(\d+)\b/g)].map((m) => parseInt(m[1]));
-      expect(numbers.length).toBeGreaterThanOrEqual(2);
+  it("tells all 11 situations, the ones with an unknown result a little more often", () => {
+    const counts = new Map<string, number>();
+    for (let i = 0; i < 10_000; i++) {
+      const { variant } = generate();
+      counts.set(variant, (counts.get(variant) ?? 0) + 1);
     }
-  });
-
-  it("produces all four problem types", () => {
-    const types = new Set<string>();
-    for (let i = 0; i < 500; i++) {
-      const text = generate().question.content;
-      if (text.includes("How many more")) types.add("compare");
-      else if (text.includes("left")) types.add("take-from");
-      else if (text.includes("in all")) types.add("put-together");
-      else if (text.includes("have now")) types.add("add-to");
+    expect([...counts.keys()].sort()).toEqual([...SITUATIONS].sort());
+    for (const [situation, count] of counts) {
+      const isResult = /result|total/.test(situation);
+      expect(count / 10_000).toBeGreaterThan(isResult ? 0.105 : 0.065);
+      expect(count / 10_000).toBeLessThan(isResult ? 0.145 : 0.1);
     }
-    expect(types.size).toBe(4);
   });
 
   it("produces both numeric-input and radio widget types", () => {

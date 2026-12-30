@@ -57,7 +57,8 @@ function orderWords(left: number, right: number): string {
   return left < right ? "less than" : "equal to";
 }
 
-const OBJECT = String.raw`(?:(?:red|blue|green|yellow) )?[a-z]+`;
+const OBJECT = "[a-z]+";
+const PLACE = "(?: (?:in|on|by) a [a-z]+)?";
 
 /** Question patterns with a rule for the answer. `n` has the numbers in the pattern's groups. */
 const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => string | number][] = [
@@ -98,29 +99,55 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
       return unknown;
     },
   ],
+  // A group grows or gets smaller. One of the three numbers is missing or "some".
   [
     new RegExp(
-      String.raw`^(\w+) has (\d+) ${OBJECT}\. \1 gets (\d+) more\. How many ${OBJECT} does \1 have now\?$`,
+      String.raw`^(?:\w+ had|There (?:was|were)) (\d+|some) ${OBJECT}${PLACE}\. ` +
+        String.raw`(?:\w+ [a-z ]+? )?(\d+|[Ss]ome) (more|of them)(?: [a-z ]+)?\. ` +
+        String.raw`(?:Now (?:\w+ has|there is|there are) (\d+)\. )?How many (.+)\?$`,
     ),
-    ([, a, b]) => a + b,
+    (_, __, [, start, change, word, end, asked]) => {
+      const sign = word === "more" ? 1 : -1;
+      if (end === undefined) {
+        if (!asked.endsWith(" now")) throw new Error(`asks for "${asked}"`);
+        return Number(start) + sign * Number(change);
+      }
+      const isStart = start === "some";
+      if (isStart !== asked.endsWith(" at first")) throw new Error(`asks for "${asked}"`);
+      return isStart ? Number(end) - sign * Number(change) : sign * (Number(end) - Number(start));
+    },
   ],
   [
     new RegExp(
-      String.raw`^(\w+) has (\d+) ${OBJECT}\. \1 [a-z ]+ (\d+)\. How many ${OBJECT} are left\?$`,
+      String.raw`^(?:\w+ has|There (?:is|are)) (\d+) ([a-z]+) (${OBJECT}) and (\d+) ([a-z]+) (${OBJECT})${PLACE}\. ` +
+        String.raw`How many ${OBJECT} (?:does \w+ have|are there) in all\?$`,
     ),
-    ([, a, b]) => a - b,
+    ([a, , , b]) => a + b,
   ],
   [
     new RegExp(
-      String.raw`^There (?:is|are) (\d+) ${OBJECT} and (\d+) ${OBJECT}\. How many ${OBJECT} are there in all\?$`,
+      String.raw`^(?:\w+ has|There are) (\d+) ${OBJECT}${PLACE}\. ` +
+        String.raw`(\d+) (?:is|are) ([a-z]+)\. The rest are ([a-z]+)\. How many ${OBJECT} are \4\?$`,
     ),
-    ([a, b]) => a + b,
+    ([whole, part]) => whole - part,
   ],
   [
     new RegExp(
-      String.raw`^(\w+) has (\d+) ${OBJECT}\. (\w+) has (\d+) ${OBJECT}\. How many more does \1 have than \3\?$`,
+      String.raw`^(\w+) has (\d+) ${OBJECT}\. (\w+) has (\d+) ${OBJECT}\. ` +
+        String.raw`How many (more|fewer) ${OBJECT} does (\w+) have than (\w+)\?$`,
     ),
-    ([, a, , b]) => a - b,
+    (_, __, [, nameA, a, nameB, b, word, asked, other]) => {
+      const has = { [nameA]: Number(a), [nameB]: Number(b) };
+      return word === "more" ? has[asked] - has[other] : has[other] - has[asked];
+    },
+  ],
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) (more|fewer) ${OBJECT} than (\w+)\. \4 has (\d+) ${OBJECT}\. ` +
+        String.raw`How many ${OBJECT} does \1 have\?$`,
+    ),
+    (_, __, [, , difference, word, , other]) =>
+      Number(other) + (word === "more" ? 1 : -1) * Number(difference),
   ],
   // An equation with an unknown, with or without a line of text above it.
   [
@@ -141,10 +168,12 @@ export function solveShown(shown: ShownProblem): string {
 }
 
 /** Statements in a hint that are false. `answer` is the right answer to the question. */
-export function falseStatements(hint: string, answer: string): string[] {
+export function falseStatements(text: string, answer: string): string[] {
+  // `9 + ? = 14` must be true with the answer in it.
+  const hint = text.replace(/(?<=^|\s)\?/g, answer);
   const found: string[] = [];
   const check = (pattern: RegExp, isTrue: (parts: string[]) => boolean) => {
-    for (const [text, ...parts] of hint.matchAll(pattern)) if (!isTrue(parts)) found.push(text);
+    for (const [part, ...parts] of hint.matchAll(pattern)) if (!isTrue(parts)) found.push(part);
   };
   const [n, places] = [String.raw`(\d+)`, String.raw`(\d+ tens? and \d+ ones?)`];
   const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)?)(?! tens?)`;
@@ -181,7 +210,7 @@ export function textFaults(text: string): string[] {
     /\$(?!\d)/, // A dollar sign is right only in front of an amount.
     / {2}/,
     /\bis {2}|equal than|(?:greater|less) (?!than|is\b)\w/,
-    /\b(?:There are 1|1 (?:red |blue |green |yellow )?(?!makes\b|less\b|is\b)[a-z]+s)\b/,
+    /\b(?:There are 1|1 (?:more |fewer |[a-z]+ )?(?!makes\b|less\b|is\b|leaves\b|ones\b)[a-z]+s)\b/,
     /undefined|NaN/,
   ];
   return patterns.flatMap((pattern) => text.match(pattern)?.[0] ?? []);

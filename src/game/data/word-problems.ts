@@ -1,0 +1,260 @@
+/**
+ * Short stories about adding and taking away. One for each situation and unknown in Table 1 of
+ * the standards' glossary, except "both addends unknown", which has many answers.
+ */
+import { differenceMistakes, sumMistakes } from "./radio-helpers";
+
+export const SITUATIONS = [
+  "add_to_result",
+  "add_to_change",
+  "add_to_start",
+  "take_from_result",
+  "take_from_change",
+  "take_from_start",
+  "put_together_total",
+  "put_together_part",
+  "compare_difference",
+  "compare_bigger",
+  "compare_smaller",
+] as const;
+
+export type Situation = (typeof SITUATIONS)[number];
+
+export interface WordProblem {
+  text: string;
+  answer: number;
+  hints: string[];
+  /** Likely wrong answers. Some can be out of the range of the skill. */
+  mistakes: number[];
+}
+
+interface Verb {
+  past: string;
+  base: string;
+}
+
+/** Something to count. With a place it stands there, without one a child has it. */
+interface Thing {
+  one: string;
+  many: string;
+  /** Words that split a group in two, such as colors. */
+  kinds: string[];
+  gains: Verb[];
+  losses: Verb[];
+  place?: string;
+}
+
+/** Who and what a story is about. */
+export interface Cast {
+  thing: Thing;
+  gain: Verb;
+  loss: Verb;
+  /** The second child is only in stories that compare. */
+  names: [string, string];
+}
+
+const NAMES = ["Sam", "Ana", "Ben", "Mia", "Leo", "Zoe", "Max", "Ivy"];
+
+const FOUND = { past: "found", base: "find" };
+const GOT = { past: "got", base: "get" };
+const PICKED = { past: "picked", base: "pick" };
+const BAKED = { past: "baked", base: "bake" };
+const LOST = { past: "lost", base: "lose" };
+const GAVE_AWAY = { past: "gave away", base: "give away" };
+const USED = { past: "used", base: "use" };
+const CAME = { past: "came", base: "come" };
+const FLEW_AWAY = { past: "flew away", base: "fly away" };
+const SWAM_AWAY = { past: "swam away", base: "swim away" };
+const RAN_AWAY = { past: "ran away", base: "run away" };
+const HOPPED_AWAY = { past: "hopped away", base: "hop away" };
+
+const COLORS = ["red", "blue", "green", "yellow"];
+const SIZES = ["big", "small"];
+
+function thing(one: string, kinds: string[], gains: Verb[], losses: Verb[]): Thing {
+  return { one, many: `${one}s`, kinds, gains, losses };
+}
+
+const THINGS: Thing[] = [
+  thing("shell", SIZES, [FOUND], [LOST, GAVE_AWAY]),
+  thing("gem", COLORS, [FOUND], [LOST, GAVE_AWAY]),
+  thing("marble", COLORS, [FOUND, GOT], [LOST, GAVE_AWAY]),
+  thing("sticker", COLORS, [GOT], [USED, GAVE_AWAY]),
+  thing("card", COLORS, [GOT], [LOST, GAVE_AWAY]),
+  thing("balloon", COLORS, [GOT], [LOST, GAVE_AWAY]),
+  thing("flower", COLORS, [PICKED], [GAVE_AWAY]),
+  thing("apple", ["red", "green"], [PICKED], [GAVE_AWAY]),
+  thing("cookie", SIZES, [BAKED], [GAVE_AWAY]),
+  { ...thing("bird", COLORS, [CAME], [FLEW_AWAY]), place: "in a tree" },
+  { ...thing("duck", ["white", "brown"], [CAME], [SWAM_AWAY, FLEW_AWAY]), place: "on a lake" },
+  { ...thing("frog", ["green", "brown"], [CAME], [HOPPED_AWAY]), place: "by a lake" },
+  { ...thing("fish", COLORS, [CAME], [SWAM_AWAY]), many: "fish", place: "in a lake" },
+  { ...thing("sheep", ["white", "black"], [CAME], [RAN_AWAY]), many: "sheep", place: "on a hill" },
+];
+
+function pick<T>(from: readonly T[]): T {
+  return from[Math.floor(Math.random() * from.length)];
+}
+
+/** Every thing with each of its verbs. */
+export function allCasts(names: [string, string]): Cast[] {
+  return THINGS.flatMap((thing) =>
+    thing.gains.flatMap((gain) => thing.losses.map((loss) => ({ thing, gain, loss, names }))),
+  );
+}
+
+function pickCast(situation: Situation): Cast {
+  const isAboutChildren = situation.startsWith("compare") || Math.random() < 0.7;
+  const name = pick(NAMES);
+  const names: [string, string] = [name, pick(NAMES.filter((other) => other !== name))];
+  return pick(allCasts(names).filter(({ thing }) => !thing.place === isAboutChildren));
+}
+
+/** "1 shell", "3 shells" or "1 more shell". */
+function count(n: number, { one, many }: Thing, before = ""): string {
+  return `${n} ${before}${before && " "}${n === 1 ? one : many}`;
+}
+
+/** The sentences of a story in which a group grows or gets smaller. */
+function sentences({ thing, gain, loss, names: [name] }: Cast) {
+  const { many, place } = thing;
+  if (place) {
+    return {
+      some: `There were some ${many} ${place}.`,
+      start: (n: number) => `There ${n === 1 ? "was" : "were"} ${count(n, thing)} ${place}.`,
+      gain: (n: number | "Some") => `${n} more ${gain.past}.`,
+      loss: (n: number | "Some") => `${n} of them ${loss.past}.`,
+      end: (n: number) => `Now there ${n === 1 ? "is" : "are"} ${n}.`,
+      askStart: `How many ${many} were there at first?`,
+      askGain: `How many more ${many} ${gain.past}?`,
+      askLoss: `How many ${many} ${loss.past}?`,
+      askEnd: `How many ${many} are there now?`,
+    };
+  }
+  return {
+    some: `${name} had some ${many}.`,
+    start: (n: number) => `${name} had ${count(n, thing)}.`,
+    gain: (n: number | "Some") => `${name} ${gain.past} ${n} more.`.replace("Some", "some"),
+    loss: (n: number | "Some") => `${name} ${loss.past} ${n} of them.`.replace("Some", "some"),
+    end: (n: number) => `Now ${name} has ${n}.`,
+    askStart: `How many ${many} did ${name} have at first?`,
+    askGain: `How many more ${many} did ${name} ${gain.base}?`,
+    askLoss: `How many ${many} did ${name} ${loss.base}?`,
+    askEnd: `How many ${many} does ${name} have now?`,
+  };
+}
+
+function putTogetherText(isTotal: boolean, a: number, b: number, { thing, names }: Cast): string {
+  const { many, place, kinds } = thing;
+  const kind = pick(kinds);
+  const otherKind = pick(kinds.filter((other) => other !== kind));
+  const first = isTotal ? a : a + b;
+  const has = place ? `There ${first === 1 ? "is" : "are"}` : `${names[0]} has`;
+  const where = place ? ` ${place}` : "";
+  if (isTotal) {
+    const groups = `${count(a, thing, kind)} and ${count(b, thing, otherKind)}`;
+    const ask = place ? "are there" : `does ${names[0]} have`;
+    return `${has} ${groups}${where}. How many ${many} ${ask} in all?`;
+  }
+  const known = `${a} ${a === 1 ? "is" : "are"} ${kind}. The rest are ${otherKind}.`;
+  return `${has} ${count(first, thing)}${where}. ${known} How many ${many} are ${otherKind}?`;
+}
+
+/** The first child has more. */
+function compareText(situation: Situation, a: number, b: number, { thing, names }: Cast): string {
+  const [more, fewer] = names;
+  const { many } = thing;
+  switch (situation) {
+    case "compare_bigger":
+      return `${more} has ${count(b, thing, "more")} than ${fewer}. ${fewer} has ${count(a, thing)}. How many ${many} does ${more} have?`;
+    case "compare_smaller":
+      return `${fewer} has ${count(b, thing, "fewer")} than ${more}. ${more} has ${count(a + b, thing)}. How many ${many} does ${fewer} have?`;
+    default: {
+      const ask = pick([
+        `How many more ${many} does ${more} have than ${fewer}?`,
+        `How many fewer ${many} does ${fewer} have than ${more}?`,
+      ]);
+      return `${more} has ${count(a + b, thing)}. ${fewer} has ${count(a, thing)}. ${ask}`;
+    }
+  }
+}
+
+function makeText(situation: Situation, a: number, b: number, cast: Cast): string {
+  const whole = a + b;
+  const say = sentences(cast);
+  switch (situation) {
+    case "add_to_result":
+      return `${say.start(a)} ${say.gain(b)} ${say.askEnd}`;
+    case "add_to_change":
+      return `${say.start(a)} ${say.gain("Some")} ${say.end(whole)} ${say.askGain}`;
+    case "add_to_start":
+      return `${say.some} ${say.gain(b)} ${say.end(whole)} ${say.askStart}`;
+    case "take_from_result":
+      return `${say.start(whole)} ${say.loss(b)} ${say.askEnd}`;
+    case "take_from_change":
+      return `${say.start(whole)} ${say.loss("Some")} ${say.end(a)} ${say.askLoss}`;
+    case "take_from_start":
+      return `${say.some} ${say.loss(b)} ${say.end(a)} ${say.askStart}`;
+    case "put_together_total":
+    case "put_together_part":
+      return putTogetherText(situation === "put_together_total", a, b, cast);
+    default:
+      return compareText(situation, a, b, cast);
+  }
+}
+
+/** The answer, the equation with "?" for the answer, and a hint that leads to the equation. */
+function solve(situation: Situation, a: number, b: number): [number, string, string] {
+  const whole = a + b;
+  switch (situation) {
+    case "add_to_result":
+      return [whole, `${a} + ${b} = ?`, `Start with ${a}. Then add ${b} more.`];
+    case "add_to_change":
+    case "put_together_part":
+      return [b, `${a} + ? = ${whole}`, `${a} and some more makes ${whole}.`];
+    case "add_to_start":
+      return [a, `? + ${b} = ${whole}`, `Some and ${b} more makes ${whole}.`];
+    case "take_from_result":
+      return [a, `${whole} - ${b} = ?`, `Start with ${whole}. Then take away ${b}.`];
+    case "take_from_change":
+      return [b, `${whole} - ? = ${a}`, `${whole} take away some leaves ${a}.`];
+    case "take_from_start":
+      return [whole, `? - ${b} = ${a}`, `Some take away ${b} leaves ${a}.`];
+    case "put_together_total":
+      return [whole, `${a} + ${b} = ?`, `Put ${a} and ${b} together.`];
+    case "compare_difference":
+      return [b, `${a} + ? = ${whole}`, `How many more to get from ${a} to ${whole}?`];
+    case "compare_bigger":
+      return [whole, `${a} + ${b} = ?`, `Find ${b} more than ${a}.`];
+    case "compare_smaller":
+      return [a, `${whole} - ${b} = ?`, `Find ${b} fewer than ${whole}.`];
+  }
+}
+
+/**
+ * A story in which `a` and `b` make the whole. `b` is what comes, goes or makes the difference.
+ * Both are 1 or more. For `put_together_part`, `b` is 2 or more: "The rest are blue."
+ */
+export function makeWordProblem(
+  situation: Situation,
+  a: number,
+  b: number,
+  cast: Cast = pickCast(situation),
+): WordProblem {
+  const whole = a + b;
+  const [answer, equation, lead] = solve(situation, a, b);
+  const known = answer === a ? b : a;
+  return {
+    text: makeText(situation, a, b, cast),
+    answer,
+    hints: [
+      "What do you know?\nWhat do you need to find?",
+      `${lead}\n$${equation}$`,
+      `$${equation.replace("?", `${answer}`)}$.\nThe answer is $${answer}$.`,
+    ],
+    mistakes:
+      answer === whole
+        ? [...sumMistakes(a, b), a, b]
+        : [...differenceMistakes(whole, known), known, whole],
+  };
+}
