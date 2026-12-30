@@ -311,8 +311,8 @@ const GAME_SKILLS: Skills = Object.fromEntries(
 const ALL_SKILLS: Skills = { ...GRADE_2_SKILLS, ...GAME_SKILLS };
 
 /** Skills with stub problems. */
-function makeStubTree(skills = GAME_SKILLS): SkillTree<string> {
-  const tree = new SkillTree<string>(makeSession());
+function makeStubTree(skills = GAME_SKILLS, session = makeSession()): SkillTree<string> {
+  const tree = new SkillTree<string>(session);
   for (const [id, prerequisites] of Object.entries(skills)) {
     tree.register({ id, prerequisites, generate: makeGenerator(id) });
   }
@@ -393,18 +393,31 @@ describe("choice of skills", { timeout: 30_000 }, () => {
     });
   });
 
-  /** A player with 85% right, after 150 problems, who passed all easy skills. */
-  function makeGoodPlayer(): SkillTree<string> {
-    const tree = makeStubTree();
-    playSkills(150, () => 0.85, tree);
-    return EASY.every((id) => tree.getState(id)?.passed) ? tree : makeGoodPlayer();
+  const GOOD_PLAYER_AGE = 150;
+
+  /** The skill states of a player with 85% right, who passed all easy skills. */
+  function playToGoodPlayer(): GameSession["skillStates"] {
+    const session = makeSession();
+    const tree = makeStubTree(GAME_SKILLS, session);
+    playSkills(GOOD_PLAYER_AGE, () => 0.85, tree);
+    return EASY.every((id) => tree.getState(id)?.passed) ? session.skillStates : playToGoodPlayer();
+  }
+
+  let goodPlayers: GameSession["skillStates"][] = [];
+
+  /** The same players in each test, because they take long to make. The trees are new. */
+  function getGoodPlayers(): SkillTree<string>[] {
+    if (goodPlayers.length === 0) goodPlayers = Array.from({ length: RUNS }, playToGoodPlayer);
+    return goodPlayers.map((states) => {
+      const tree = makeStubTree();
+      tree.restore(states, GOOD_PLAYER_AGE);
+      return tree;
+    });
   }
 
   it("seldom asks the easy skills once the skills above them are known", () => {
-    const games = Array.from({ length: RUNS }, () =>
-      playSkills(150, () => 0.85, makeGoodPlayer()).map(({ skill }) =>
-        isEasy(skill) ? skill : "",
-      ),
+    const games = getGoodPlayers().map((tree) =>
+      playSkills(150, () => 0.85, tree).map(({ skill }) => (isEasy(skill) ? skill : "")),
     );
     const shares = games.map((asked) => asked.slice(0, 60).filter(Boolean).length / 60);
     // About 11.5%, and 26% without fading. The goal is 12%; the rest is for luck.
@@ -414,8 +427,7 @@ describe("choice of skills", { timeout: 30_000 }, () => {
   });
 
   it("soon asks a faded skill again after a wrong answer", () => {
-    const waits = Array.from({ length: RUNS }, () => {
-      const tree = makeGoodPlayer();
+    const waits = getGoodPlayers().map((tree) => {
       let missed: string;
       do {
         const problem = tree.getNextProblem();

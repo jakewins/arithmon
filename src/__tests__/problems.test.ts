@@ -8,7 +8,14 @@ import {
   type ProblemWidget,
 } from "../game/data/problems";
 import { SKILL_NODES, type SkillNodeId } from "../game/skilltree";
-import { falseStatements, solveShown, textFaults, toShownProblem, valueOf } from "./_shownProblem";
+import {
+  different,
+  falseStatements,
+  solveShown,
+  textFaults,
+  toShownProblem,
+  valueOf,
+} from "./_shownProblem";
 import { fontCharacters } from "./_fontCharacters";
 
 const NUMERIC: ProblemWidget = {
@@ -156,7 +163,8 @@ describe("keepSumsTogether", () => {
 
 describe("shown text", () => {
   it.each(SKILL_NODES)("$id is clean and true", ({ id, generate }) => {
-    const faults = Array.from({ length: 1000 }, generate).flatMap((problem) =>
+    const problems = Array.from({ length: 1000 }, () => ({ ...generate(), id: "" }));
+    const faults = different(problems).flatMap((problem) =>
       shownFaults(problem, LARGEST_NUMBER[id]).map(
         (fault) => `${fault}: ${JSON.stringify(problem)}`,
       ),

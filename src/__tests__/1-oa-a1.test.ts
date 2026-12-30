@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-a1";
 import { SITUATIONS } from "../game/data/word-problems";
+import { different } from "./_shownProblem";
 
 function getAnswer(problem: ReturnType<typeof generate>): number {
   const widget = Object.values(problem.question.widgets)[0];
@@ -11,6 +12,12 @@ function getAnswer(problem: ReturnType<typeof generate>): number {
   if (widget.type === "numeric-input") return widget.options.answers[0].value;
   throw new Error(`Unexpected widget type: ${widget.type}`);
 }
+
+const PROBLEMS = Array.from({ length: 10_000 }, () => {
+  const problem = generate();
+  const text = problem.question.content.split("[[")[0]; // "[[☃ radio 1]]" has a number too
+  return { variant: problem.variant, text, answer: getAnswer(problem) };
+});
 
 describe("1.OA.A.1 problem generator", () => {
   it("returns a valid PerseusProblem structure", () => {
@@ -29,12 +36,10 @@ describe("1.OA.A.1 problem generator", () => {
   });
 
   it("uses numbers from 1 to 20, also for the answer", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const text = problem.question.content.split("[[")[0]; // "[[☃ radio 1]]" has a number too
-      const numbers = text.match(/\d+/g)!.map(Number);
-      expect(numbers).toHaveLength(2);
-      for (const n of [...numbers, getAnswer(problem)]) {
+    const facts = PROBLEMS.map(({ text, answer }) => [...text.match(/\d+/g)!.map(Number), answer]);
+    for (const fact of different(facts)) {
+      expect(fact).toHaveLength(3);
+      for (const n of fact) {
         expect(n).toBeGreaterThanOrEqual(1);
         expect(n).toBeLessThanOrEqual(20);
       }
@@ -42,25 +47,22 @@ describe("1.OA.A.1 problem generator", () => {
   });
 
   it("says 'some' and 'the rest' only for 2 or more things", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      if (/\b[Ss]ome\b|The rest/.test(problem.question.content)) {
-        expect(getAnswer(problem), problem.question.content).toBeGreaterThanOrEqual(2);
-      }
-    }
+    const faulty = PROBLEMS.filter(
+      ({ text, answer }) => /\b[Ss]ome\b|The rest/.test(text) && !(answer >= 2),
+    );
+    expect(faulty).toEqual([]);
   });
 
   it("tells all 11 situations, the ones with an unknown result a little more often", () => {
     const counts = new Map<string, number>();
-    for (let i = 0; i < 10_000; i++) {
-      const { variant } = generate();
+    for (const { variant } of PROBLEMS) {
       counts.set(variant, (counts.get(variant) ?? 0) + 1);
     }
     expect([...counts.keys()].sort()).toEqual([...SITUATIONS].sort());
     for (const [situation, count] of counts) {
       const isResult = /result|total/.test(situation);
-      expect(count / 10_000).toBeGreaterThan(isResult ? 0.105 : 0.065);
-      expect(count / 10_000).toBeLessThan(isResult ? 0.145 : 0.1);
+      expect(count / PROBLEMS.length).toBeGreaterThan(isResult ? 0.105 : 0.065);
+      expect(count / PROBLEMS.length).toBeLessThan(isResult ? 0.145 : 0.1);
     }
   });
 

@@ -21,6 +21,11 @@ export function toShownProblem({ question, hints }: PerseusProblem): ShownProble
   };
 }
 
+/** Each different item once. Checking the same one again only takes time. */
+export function different<T>(items: T[]): T[] {
+  return [...new Map(items.map((item) => [JSON.stringify(item), item])).values()];
+}
+
 /** Letters on one line of the math screen. */
 const LINE_CHARS = 28;
 
@@ -37,6 +42,15 @@ export function countLines(text: string): number {
 
 /** The value of `7`, `10 - 3`, `2 + 6 + 4` or `3 tens 5 ones`. */
 export function valueOf(text: string): number {
+  const value = knownValues.get(text) ?? readValue(text);
+  knownValues.set(text, value);
+  return value;
+}
+
+/** The tests ask for the same few sums again and again. */
+const knownValues = new Map<string, number>();
+
+function readValue(text: string): number {
   const places = text.match(/^(\d+) tens? (?:and )?(\d+) ones?$/);
   if (places) return Number(places[1]) * 10 + Number(places[2]);
   if (!/^\d+(?: [+-] \d+)*$/.test(text)) throw new Error(`Not a number or sum: "${text}"`);

@@ -104,8 +104,12 @@ describe("characters that wander for 20 minutes", () => {
     expect(npcs.length).toBeGreaterThan(0);
     const { run, doors, collision } = wanderOn(map, npcs);
     const faults = new Set<string>();
+    let previous: Tile[] = [];
     run(1200, false, () => {
       const tiles = npcs.map(restTile);
+      const isSame = tiles.every(({ x, y }, i) => x === previous[i]?.x && y === previous[i].y);
+      if (isSame) return;
+      previous = tiles;
       if (new Set(tiles.map(keyOf)).size < tiles.length) faults.add("shared tile");
       for (const { x, y } of tiles) {
         if (doors.has(keyOf({ x, y }))) faults.add(`on the door ${x},${y}`);

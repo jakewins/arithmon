@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-c6";
+import { different } from "./_shownProblem";
 
 function getAnswer(problem: ReturnType<typeof generate>): number {
   const widget = Object.values(problem.question.widgets)[0];
@@ -11,6 +12,19 @@ function getAnswer(problem: ReturnType<typeof generate>): number {
   if (widget.type === "number-line") return widget.options.answer;
   throw new Error(`Unexpected widget type: ${widget.type}`);
 }
+
+/** Each different question with its hints once. The order of the choices does not count. */
+const DIFFERENT = different(
+  Array.from({ length: 20_000 }, () => {
+    const problem = generate();
+    return {
+      content: problem.question.content,
+      hints: problem.hints.map((hint) => hint.content.replace(/\$/g, "")),
+      type: Object.values(problem.question.widgets)[0].type,
+      answer: getAnswer(problem),
+    };
+  }),
+);
 
 describe("1.OA.C.6 problem generator", () => {
   it("returns a valid PerseusProblem structure", () => {
@@ -29,11 +43,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("always produces operands where the answer is correct", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const answer = getAnswer(problem);
-      const content = problem.question.content;
-
+    for (const { content, answer } of DIFFERENT) {
       const addMatch = content.match(/\$(\d+)\s*\+\s*(\d+)/);
       const subMatch = content.match(/\$(\d+)\s*-\s*(\d+)/);
 
@@ -52,9 +62,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("keeps addition sums within 20", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const content = problem.question.content;
+    for (const { content } of DIFFERENT) {
       const addMatch = content.match(/\$(\d+)\s*\+\s*(\d+)/);
       if (addMatch) {
         const a = parseInt(addMatch[1]);
@@ -69,9 +77,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("keeps subtraction results non-negative", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const content = problem.question.content;
+    for (const { content } of DIFFERENT) {
       const subMatch = content.match(/\$(\d+)\s*-\s*(\d+)/);
       if (subMatch) {
         const a = parseInt(subMatch[1]);
@@ -159,20 +165,17 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("never asks for 0 on the number line, where the marker starts", () => {
-    for (let i = 0; i < 5000; i++) {
-      const problem = generate();
-      const [widget] = Object.values(problem.question.widgets);
-      if (widget.type === "number-line") expect(getAnswer(problem)).toBeGreaterThan(0);
+    for (const { type, answer } of DIFFERENT) {
+      if (type === "number-line") expect(answer).toBeGreaterThan(0);
     }
   });
 
   it("gives the make-a-ten hint only for sums over 10 of two numbers under 10", () => {
     const pairsWithHint = new Set<string>();
-    for (let i = 0; i < 20_000; i++) {
-      const { question, hints } = generate();
-      const [a, sign, b] = question.content.match(/(\d+) ([+-]) (\d+)/)!.slice(1);
+    for (const { content, hints } of DIFFERENT) {
+      const [a, sign, b] = content.match(/(\d+) ([+-]) (\d+)/)!.slice(1);
       const makesTen = Number(a) < 10 && Number(b) < 10 && Number(a) + Number(b) > 10;
-      const text = hints.map(({ content }) => content.replace(/\$/g, "")).join("\n");
+      const text = hints.join("\n");
       const match = text.match(
         /^(\d+) needs (\d+) more to make 10\.\n(\d+) \+ (\d+) = 10\.\nYou still have (\d+) of the (\d+) to add\.\n10 \+ (\d+) = (\d+), so (\d+) \+ (\d+) = (\d+)\.$/,
       );

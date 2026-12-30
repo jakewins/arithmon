@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-d7";
+import { different } from "./_shownProblem";
 
 function evalSide(s: string): number {
   const addMatch = s.match(/^(\d+)\s*\+\s*(\d+)$/);
@@ -29,6 +30,16 @@ function getCorrectAnswer(problem: ReturnType<typeof generate>): string {
   throw new Error(`Unexpected widget type: ${widget.type}`);
 }
 
+const PROBLEMS = Array.from({ length: 20_000 }, () => {
+  const problem = generate();
+  return {
+    ...parseEquation(problem.question.content),
+    answer: getCorrectAnswer(problem),
+    lastHint: problem.hints[2].content,
+  };
+});
+const DIFFERENT = different(PROBLEMS);
+
 describe("1.OA.D.7 problem generator", () => {
   it("returns a valid PerseusProblem structure", () => {
     const problem = generate();
@@ -57,35 +68,24 @@ describe("1.OA.D.7 problem generator", () => {
   });
 
   it("true equations actually balance", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const answer = getCorrectAnswer(problem);
-      if (answer !== "True") continue;
-
-      const { left, right } = parseEquation(problem.question.content);
-      expect(evalSide(left)).toBe(evalSide(right));
+    for (const { left, right, answer } of DIFFERENT) {
+      if (answer === "True") expect(evalSide(left), `${left} = ${right}`).toBe(evalSide(right));
     }
   });
 
   it("false equations do not balance", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const answer = getCorrectAnswer(problem);
-      if (answer !== "False") continue;
-
-      const { left, right } = parseEquation(problem.question.content);
-      expect(evalSide(left)).not.toBe(evalSide(right));
+    for (const { left, right, answer } of DIFFERENT) {
+      if (answer === "False")
+        expect(evalSide(left), `${left} = ${right}`).not.toBe(evalSide(right));
     }
   });
 
   it("keeps numbers and sides from 0 to 20", () => {
-    for (let i = 0; i < 5000; i++) {
-      const { left, right } = parseEquation(generate().question.content);
-      for (const side of [left, right]) {
-        for (const n of [evalSide(side), ...side.match(/\d+/g)!.map(Number)]) {
-          expect(n).toBeGreaterThanOrEqual(0);
-          expect(n).toBeLessThanOrEqual(20);
-        }
+    const sides = new Set(DIFFERENT.flatMap(({ left, right }) => [left, right]));
+    for (const side of sides) {
+      for (const n of [evalSide(side), ...side.match(/\d+/g)!.map(Number)]) {
+        expect(n, side).toBeGreaterThanOrEqual(0);
+        expect(n, side).toBeLessThanOrEqual(20);
       }
     }
   });
@@ -93,12 +93,11 @@ describe("1.OA.D.7 problem generator", () => {
   it("is true about half the time in every form, and often has a minus", () => {
     const answers = new Map<string, string[]>();
     let withMinus = 0;
-    for (let i = 0; i < 20_000; i++) {
-      const problem = generate();
-      const { left, right } = parseEquation(problem.question.content);
+    for (const { left, right, answer } of PROBLEMS) {
       const form = `${left} = ${right}`.replace(/\d+/g, "n");
       if (form.includes("-")) withMinus++;
-      answers.set(form, [...(answers.get(form) ?? []), getCorrectAnswer(problem)]);
+      if (!answers.has(form)) answers.set(form, []);
+      answers.get(form)!.push(answer);
     }
     expect([...answers.keys()].sort()).toEqual([
       "n + n = n + n",
@@ -113,15 +112,13 @@ describe("1.OA.D.7 problem generator", () => {
       expect(share).toBeGreaterThan(0.45);
       expect(share).toBeLessThan(0.55);
     }
-    expect(withMinus / 20_000).toBeGreaterThan(0.4);
+    expect(withMinus / PROBLEMS.length).toBeGreaterThan(0.4);
   });
 
   it("ends the hints with the value of both sides, in short words", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const { left, right } = parseEquation(problem.question.content);
+    for (const { left, right, lastHint } of DIFFERENT) {
       const [a, b] = [evalSide(left), evalSide(right)];
-      const last = problem.hints[2].content.replace(/\$/g, "").replace(/\n/g, " ");
+      const last = lastHint.replace(/\$/g, "").replace(/\n/g, " ");
       const end = a === b ? `Both sides are ${a}. It is true.` : `${a} is not ${b}. It is false.`;
       expect(last.endsWith(end), last).toBe(true);
     }

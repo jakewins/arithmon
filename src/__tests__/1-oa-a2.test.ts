@@ -16,15 +16,13 @@ function shareOf(isIncluded: (problem: (typeof PROBLEMS)[number]) => boolean): n
 // `problems.test.ts` works out the answers from the shown text.
 describe("1.OA.A.2 problem generator", () => {
   it("has three numbers of 1 or more, with a total up to 20, on at most five lines", () => {
-    for (const { question, numbers } of PROBLEMS) {
-      expect(numbers, question).toHaveLength(3);
-      expect(Math.min(...numbers), question).toBeGreaterThanOrEqual(1);
-      expect(
-        numbers.reduce((sum, n) => sum + n, 0),
-        question,
-      ).toBeLessThanOrEqual(20);
-      expect(countLines(question), question).toBeLessThanOrEqual(5);
-    }
+    // The names make nearly all problems different, so one `expect` for all of them.
+    const faulty = PROBLEMS.filter(({ question, numbers }) => {
+      const total = numbers.reduce((sum, n) => sum + n, 0);
+      const isRight = numbers.length === 3 && Math.min(...numbers) >= 1 && total <= 20;
+      return !isRight || countLines(question) > 5;
+    });
+    expect(faulty).toEqual([]);
   });
 
   it("has a pair that makes ten in about a third of the problems", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gradeProblem } from "../game/data/problems";
 import { generate } from "../game/data/skills/1-nbt-c6";
-import { toShownProblem } from "./_shownProblem";
+import { different, toShownProblem } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 5000 }, () => {
   const problem = generate();
@@ -17,7 +17,8 @@ function shareOf(isIncluded: (problem: (typeof PROBLEMS)[number]) => boolean): n
 // `problems.test.ts` works out the answers from the shown text.
 describe("1.NBT.C.6 problem generator", () => {
   it("takes tens from tens, 10 to 90", () => {
-    for (const { variant, question, answer } of PROBLEMS) {
+    const facts = PROBLEMS.map(({ variant, question, answer }) => ({ variant, question, answer }));
+    for (const { variant, question, answer } of different(facts)) {
       const unit = variant === "in_tens" ? 1 : 10;
       const [first, second] = question.match(/\d+/g)!.map(Number);
       const takenAway = variant === "missing_part" ? answer : second;
@@ -41,7 +42,7 @@ describe("1.NBT.C.6 problem generator", () => {
   });
 
   it("offers another multiple of 10 with each answer in tens", () => {
-    for (const { variant, question, choices } of PROBLEMS) {
+    for (const { variant, question, choices } of different(PROBLEMS)) {
       if (variant === "in_tens" || choices.length === 0) continue;
       const tens = choices.filter((choice) => Number(choice) % 10 === 0);
       expect(tens.length, `${question} ${choices}`).toBeGreaterThan(1);

@@ -81,12 +81,17 @@ describe("makeThreeNumberProblem", () => {
 
 describe("makeWordProblem", () => {
   it("tells stories that can be solved from the text", () => {
-    for (const { text, answer, hints } of STORIES) {
-      expect(solveShown({ question: text, choices: [], hints }), text).toBe(String(answer));
+    const faults = STORIES.flatMap(({ text, answer, hints }) => {
+      const solved = solveShown({ question: text, choices: [], hints });
       const shownHints = hints.map((hint) => hint.replace(/\$/g, ""));
-      expect(shownHints.flatMap((hint) => falseStatements(hint, String(answer)))).toEqual([]);
-      expect([text, ...shownHints].flatMap(textFaults), text).toEqual([]);
-    }
+      const found = [
+        ...(solved === String(answer) ? [] : [`the answer is ${solved}, not ${answer}`]),
+        ...shownHints.flatMap((hint) => falseStatements(hint, String(answer))),
+        ...[text, ...shownHints].flatMap(textFaults),
+      ];
+      return found.map((fault) => `${fault}: ${text}`);
+    });
+    expect(faults).toEqual([]);
   });
 
   it("fits on five lines, also with numbers up to 100", () => {

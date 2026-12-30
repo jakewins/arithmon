@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-b3";
-import { toShownProblem, valueOf } from "./_shownProblem";
+import { different, toShownProblem, valueOf } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 5000 }, () => {
   const problem = generate();
@@ -14,9 +14,12 @@ function numbersIn(text: string): number[] {
 // `problems.test.ts` works out the answers from the shown text.
 describe("1.OA.B.3 problem generator", () => {
   it("never shows a minus or the names of the properties", () => {
-    for (const { question, choices, hints } of PROBLEMS) {
-      expect([question, ...choices, ...hints].join(" ")).not.toMatch(/-|commut|associa/i);
-    }
+    const texts = PROBLEMS.flatMap(({ question, choices, hints }) => [
+      question,
+      ...choices,
+      ...hints,
+    ]);
+    expect([...new Set(texts)].filter((text) => /-|commut|associa/i.test(text))).toEqual([]);
   });
 
   it.each([
@@ -33,7 +36,8 @@ describe("1.OA.B.3 problem generator", () => {
   });
 
   it("has a pair that makes ten when a hint says so", () => {
-    for (const { question, hints } of PROBLEMS) {
+    const parts = PROBLEMS.map(({ question, hints }) => ({ question, hints }));
+    for (const { question, hints } of different(parts)) {
       if (!hints.some((hint) => /make 10/.test(hint))) continue;
       const [a, b, c] = numbersIn(question);
       expect([a + b, a + c, b + c], question).toContain(10);
@@ -41,16 +45,17 @@ describe("1.OA.B.3 problem generator", () => {
   });
 
   it("gives four sums that share a number with the question, and one with the same total", () => {
-    for (const { variant, question, choices } of PROBLEMS) {
-      if (!variant.startsWith("same_sum")) continue;
+    const sameSums = PROBLEMS.filter(({ variant }) => variant.startsWith("same_sum"));
+    expect(sameSums.length).toBeGreaterThan(0);
+    // The choices make nearly all problems different, so one `expect` for all of them.
+    const faulty = sameSums.filter(({ question, choices }) => {
       const numbers = numbersIn(question);
       const total = numbers.reduce((sum, n) => sum + n, 0);
-      expect(choices).toHaveLength(4);
-      expect(choices.filter((choice) => valueOf(choice) === total)).toHaveLength(1);
-      for (const choice of choices) {
-        const isShared = numbersIn(choice).some((n) => n === 10 || numbers.includes(n));
-        expect(isShared, `${question} ${choice}`).toBe(true);
-      }
-    }
+      const right = choices.filter((choice) => valueOf(choice) === total);
+      const isShared = (choice: string) =>
+        numbersIn(choice).some((n) => n === 10 || numbers.includes(n));
+      return choices.length !== 4 || right.length !== 1 || !choices.every(isShared);
+    });
+    expect(faulty).toEqual([]);
   });
 });

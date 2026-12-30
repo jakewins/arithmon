@@ -20,8 +20,15 @@ import type { EventContext, EventDef } from "../game/event/types";
 import { tilesetImage, type TiledMap } from "../game/world/collision";
 
 const ASSETS = "public/assets";
-const readMap = (key: string) =>
-  JSON.parse(readFileSync(`${ASSETS}/maps/${key}.json`, "utf8")) as TiledMap;
+const readMaps = new Map<string, TiledMap>();
+/** Reads each file once: all maps together take long. */
+function readMap(key: string): TiledMap {
+  const known = readMaps.get(key);
+  if (known) return known;
+  const map = JSON.parse(readFileSync(`${ASSETS}/maps/${key}.json`, "utf8")) as TiledMap;
+  readMaps.set(key, map);
+  return map;
+}
 
 describe("the list of maps", () => {
   it("is what scripts/list-maps.ts writes for the files we ship", () => {
