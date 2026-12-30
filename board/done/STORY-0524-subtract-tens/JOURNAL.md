@@ -33,3 +33,9 @@ Kindergarten share of the next 60 problems from a save, `main` → now:
 The longest run of kindergarten problems is not longer in any of these. With 19 skills, a player who has mastered all gets 10.4% kindergarten problems.
 
 Limits in `skilltree.test.ts`, worked out again for 19 skills: the struggling player's kindergarten share is above 18.5% (the old rules give 18.8%, the game 19.3%), and the master's is below 12%.
+
+## 2026-12-30: Review passed
+
+- Own solver on the shown text, 30,000 problems: every answer is right, and the hints in tens lead to it. The answer is 0 in 5.9%, always with a true hint ("5 - 5 = 0, so 0 tens are left.").
+- `qa/math-variants.ts`: 0 faults of 141 for all 19 skills. `qa/math-keys.ts`: PASS. Looked at all pictures of this skill.
+- **The limit of 18.5% for the struggling player** (85% right in Kindergarten, 40% in grade 1) is enough today, but we are slowly giving it away. Kindergarten was 25.2% with 14 skills, 21.7% with 17, and is 19.4% now. Right answers went from 51.4% to 49.7% to 48.8%. Most of that comes from new skills that share the turns, 0.8 points from fading. The limit is worked out again from the old rules for each new skill, so it follows the loss and cannot stop it. Do not lower it again: use a limit that does not move, such as 47% right answers and a longest run of 9 wrong ones for the same player.
