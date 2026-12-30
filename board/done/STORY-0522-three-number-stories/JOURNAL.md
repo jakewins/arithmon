@@ -29,3 +29,11 @@ Share of the next 60 problems at 85% right, before and after (2,000 simulated pl
 | Nearly done, 151 done | 36% to 30% | 5% | 5% | 8% | 64% to 53% |
 
 Counting on is 13% of the next 20 problems at the start, and 1-2% for the two later saves. The longest run of Kindergarten or counting problems stays the same (4.5, 3.0 and 2.7; before 4.4, 3.2 and 2.6).
+
+## 2026-12-30: Review passed
+
+- Read 115 generated stories. All make sense, with right plurals, three different children, one answer, and at most four lines.
+- Own solver on the shown text, 20,000 problems: every answer is right, all hints lead to it, and a third have a pair that makes ten.
+- The limit of 80 problems is honest: the box weights from before STORY-0545 give 80 with 17 skills, the game 71.5. With 14 skills it was 50. So a player with 80% right meets 1.OA.C.6 after 30 problems, not 22, and 1.OA.A.1 after 60, not 48.
+- Own simulation of the next 60 problems of a save from `main`. Kindergarten at 85% right: 38% to 32% after 6 problems, 34% to 28% after 35, 36% to 29% after 150. At 60% right: 57% to 49%, 42% to 36%, 36% to 30%.
+- With `wip/saves` (STORY-0405) in a scratch merge: no conflict, all tests pass, and the twelve saves load through the new Load screen. Two slots with different progress do not mix.
