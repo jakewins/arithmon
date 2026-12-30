@@ -283,6 +283,7 @@ describe("SkillTree.restore", () => {
         "1.OA.A.1": unseen,
         "1.OA.A.2": unseen,
         "1.NBT.C.4": unseen,
+        "2.OA.B.2": unseen,
       },
       100,
     );
@@ -312,7 +313,6 @@ describe("SkillTree.restore", () => {
 /** Skills that are planned in `board/math/SKILLTREE.md`, with their prerequisites. */
 const PLANNED_SKILLS: Record<string, string[]> = {
   "2.OA.A.1": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "1.OA.A.1"],
-  "2.OA.B.2": ["1.OA.C.6"],
   "2.OA.C.3": ["1.OA.D.7"],
   "2.OA.C.4": ["1.OA.D.7"],
   "2.NBT.A.1": ["1.NBT.B.2", "2.NBT.A.2"],

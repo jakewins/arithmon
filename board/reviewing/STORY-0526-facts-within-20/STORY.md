@@ -63,8 +63,8 @@ Stories 0500-0506. In the 2.OA lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] Every pair of one-digit numbers can appear. At least 60% of problems have a total over 10.
-- [ ] Every hint's steps are right, checked for all pairs.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.OA.B.2` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Every pair of one-digit numbers can appear. At least 60% of problems have a total over 10.
+- [x] Every hint's steps are right, checked for all pairs.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.OA.B.2` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

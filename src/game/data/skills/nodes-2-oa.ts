@@ -1,5 +1,8 @@
 import type { SkillNode, SkillNodeId } from "../../skilltree";
+import { generate as generate2OAB2 } from "./2-oa-b2";
 
-export type Node2OaId = never;
+export type Node2OaId = "2.OA.B.2";
 
-export const NODES_2_OA: SkillNode<Node2OaId, SkillNodeId>[] = [];
+export const NODES_2_OA: SkillNode<Node2OaId, SkillNodeId>[] = [
+  { id: "2.OA.B.2", prerequisites: ["1.OA.C.6"], generate: generate2OAB2 },
+];
