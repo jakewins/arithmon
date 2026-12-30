@@ -239,14 +239,14 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     this.drawWalkers();
 
-    // Camera: always follow the player, matching upstream Tuxemon's behaviour
-    // (upstream/tuxemon/camera/camera.py). `setBounds` clamps scroll at map
-    // edges; for maps smaller than the viewport in some dimension Phaser
-    // anchors the map flush against the clamped edge and fills the rest of
-    // the viewport with the camera background colour (black, set below).
+    // The camera follows the player and stops at the edges of the map. In a direction in which the
+    // map is smaller than the screen, the bounds are the screen, with the map in the middle.
     const cam = this.cameras.main;
     followPlayer(cam, this.player);
-    cam.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+    const width = Math.max(map.widthInPixels, cam.width);
+    const height = Math.max(map.heightInPixels, cam.height);
+    const [left, top] = [(map.widthInPixels - width) / 2, (map.heightInPixels - height) / 2];
+    cam.setBounds(left, top, width, height);
 
     // Reset background colour (change_bg* sets it during cutscenes) and fade in
     this.cameras.main.setBackgroundColor(0x000000);

@@ -38,9 +38,9 @@ class CameraPositionAction implements EventAction {
         followPlayer(cam, player);
       }
     } else {
-      const { width, height } = cam.getBounds();
+      const { width, height } = ctx.collision ?? { width: 0, height: 0 };
       const [x, y] = [this.targetX, this.targetY!];
-      if (x < 0 || y < 0 || x >= width / TILE_SIZE || y >= height / TILE_SIZE) {
+      if (x < 0 || y < 0 || x >= width || y >= height) {
         console.error(`camera_position: ${x},${y} is outside the map`);
         this.done = true;
         return;

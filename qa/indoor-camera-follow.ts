@@ -1,23 +1,15 @@
 /**
  * Indoor camera-follow regression (STORY-0209).
  *
- * Before this fix, OverworldScene branched on map size and centred the camera
- * on small interior maps instead of following the player. At our 256x144
- * viewport that left the player off-screen in maps like the Cotton Town cafe
- * (192x192 px — narrower than the viewport but taller than it).
- *
- * The fix: always `cam.startFollow(player)` with bounds set to the map size,
- * matching upstream Tuxemon. Phaser's bounds clamp handles edges sensibly:
- * - Maps bigger than the viewport: scroll-with-clamp (unchanged behaviour).
- * - Maps smaller in one dim: scroll the bigger dim, anchor the smaller dim
- *   against one viewport edge; fill the off-map area with the camera bg.
- * - Maps smaller in both dims: stationary view; player stays visible everywhere
- *   because the whole map fits in the viewport.
+ * As upstream (baseline/mechanic/small-map-camera), the camera follows the player and stops at the
+ * edges of the map. In a direction in which the map is smaller than the screen, the camera does not
+ * move and the map is in the middle.
  *
  * This script teleports through the maps in the story's table and screenshots
  * the player at every interesting position. Reviewer compares the cafe shot
  * against `~/Pictures/Screenshots/20260520_221427.png` (upstream reference).
  */
+import * as fs from "node:fs";
 import { type Page } from "@playwright/test";
 import { launchGame, setupGame, teleport, walkTo, waitForIdle, screenshot } from "./harness";
 
@@ -61,14 +53,25 @@ function assert(cond: boolean, msg: string): void {
 }
 
 /**
- * After every walk we re-check that the player tile sits inside the camera
- * viewport. Tile units * 16 px tile size; the player sprite anchor is at the
+ * After every walk we re-check that a small map is in the middle, and that the
+ * player tile sits inside the camera viewport. Tile units * 16 px tile size; the player sprite anchor is at the
  * tile centre.
  */
 async function assertPlayerOnScreen(page: Page, label: string): Promise<void> {
   await waitForIdle(page);
   const player = await getPlayer(page);
   const cam = await getCamera(page);
+  const file = new URL(`../public/assets/maps/${player.mapKey}.json`, import.meta.url);
+  const map = JSON.parse(fs.readFileSync(file, "utf-8")) as { width: number; height: number };
+  for (const [scroll, screen, size] of [
+    [cam.scrollX, cam.width, map.width * 16],
+    [cam.scrollY, cam.height, map.height * 16],
+  ]) {
+    assert(
+      size > screen || scroll === (size - screen) / 2,
+      `[${label}] a map of ${size} px starts at ${-scroll} on a screen of ${screen} px`,
+    );
+  }
   const px = player.tileX * 16 + 8;
   const py = player.tileY * 16 + 8;
   const inX = px >= cam.scrollX && px < cam.scrollX + cam.width;

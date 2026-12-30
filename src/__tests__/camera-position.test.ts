@@ -6,11 +6,11 @@ import type { EventContext } from "../game/event/types";
 it("refuses a tile outside the map, and the camera stays with the player", () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const main = {
-    getBounds: () => ({ width: 40 * 16, height: 20 * 16 }),
     stopFollow: vi.fn(),
     centerOn: vi.fn(),
   };
-  const ctx = { scene: { cameras: { main } } } as unknown as EventContext;
+  const collision = { width: 40, height: 20 };
+  const ctx = { scene: { cameras: { main } }, collision } as unknown as EventContext;
   const move = (...tile: string[]) => createAction("camera_position", tile).start(ctx);
 
   move("40", "5");
