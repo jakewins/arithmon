@@ -36,3 +36,11 @@ It opens when 2.NBT.A.1 is passed. Median problem, and 10 to 90% of 300 players:
 - Radio, 60,000 problems: the right answer is the smallest to the largest of four in 25, 25, 25 and 25%.
 - `qa/math-variants.ts`: 0 of 8 have faults. Looked at each kind and widget at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.NBT.B.8-` and the kind. After that, 100 more than 900 got the line "10 hundreds is 1000." in its last hint.
 - The limits of `skilltree.test.ts` hold with 29 skills. The rule that picks the skills is unchanged.
+
+## 2026-12-30: Review passed
+
+- Own solver, 60,000 problems: 0 faults, and the right choice is each of the four sizes in 25%.
+- Every kind of hint and widget at 256 by 144, with a wrong and a right answer: 88 pictures, 0 faults. "100 more than 900" is clear: 10 hundreds is 1000.
+- Own keys, saves and battle: see STORY-0536.
+
+**Changed in the review:** for 305 - 10 no hint said that a hundred less is left, and then came 200 + 90 + 5. Now: "There are no tens. Take 1 hundred apart: it is 10 tens." and "2 hundreds are left. Take 1 ten away. Then 9 tens are left." The same for 392 + 10: "That is a new hundred. Now there are 4 hundreds and no tens."
