@@ -86,3 +86,8 @@ One wild monster, starter alone, levels 5, 6, 7, 8: 78, 85, 91, 95 by day and 64
 - The map type `route` is still unset, as on the other maps.
 - A key held through a door must be pressed again in ours; upstream walks on. Seen at the doors
   between Cotton Town and Route 2 only.
+
+## 2026-12-30: review, needs fix
+
+A load can bring Billie back for a player who won on Route 2 and lost there later: `todos/open/01`. The rest passed, see QA.md.
+The key held through a door is now STORY-0414.
