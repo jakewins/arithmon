@@ -206,7 +206,7 @@ export class StoragePage extends PcScreen {
   show(heading: string, entries: PageEntry[]): void {
     this.heading = heading;
     this.entries = entries;
-    this.stop = Math.min(this.stop, 2 * entries.length - 2);
+    if (this.stop >= 2 * entries.length) this.stop = 2 * entries.length - 2;
     this.version++;
     this.scrollToCursor();
   }

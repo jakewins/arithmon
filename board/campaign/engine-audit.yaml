@@ -375,7 +375,7 @@ screens:
     }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
   monster-storage:
-    { status: differs, note: "TECH waits for its page (0250). Deliberate differences: 0248." }
+    { status: differs, note: "Deliberate differences: 0248." }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
   phone: { status: missing, note: "states/phone*.py: map, contacts, banking, radio" }
   missions: { status: missing, note: "states/mission.py" }

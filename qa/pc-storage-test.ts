@@ -60,6 +60,20 @@ async function openPc(page: Page): Promise<void> {
   await waitForScene(page, "StorageScene");
 }
 
+/** INFO and TECH on the name below the cursor, and back to its picture. */
+async function openPages(page: Page, slug: string): Promise<void> {
+  const box = JSON.stringify((await session(page)).kennels);
+  const index = JSON.parse(box)[0].monsters.findIndex((m: any) => m.slug === slug);
+  await press(page, "ArrowDown", "Space", "Space");
+  assertEqual("INFO shows this monster", ((await getState(page)) as any).partyMonster, { index });
+  await press(page, "Escape", "Space", "ArrowDown", "Space");
+  const { techniques } = (await getState(page)) as any;
+  assertEqual("TECH shows this monster", techniques, { index, selected: 0 });
+  await press(page, "Escape", "ArrowUp");
+  await waitForScene(page, "StorageScene");
+  assertEqual("the pages change nothing", JSON.stringify((await session(page)).kennels), box);
+}
+
 async function main(): Promise<void> {
   const { page, close } = await launchGame();
   await setupGame(page, {
@@ -78,6 +92,7 @@ async function main(): Promise<void> {
   await openPc(page);
   await press(page, "Space", "Space"); // PICK UP, SHELTER
   if (caught > PARTY[0]) await press(page, "ArrowRight"); // The page is in order of slug.
+  await openPages(page, caught);
   await press(page, "Space", "Space", "Space"); // PICK, and close the text
   await waitForScene(page, "OverworldScene");
   const party = [...PARTY.slice(1), caught].join(" ");

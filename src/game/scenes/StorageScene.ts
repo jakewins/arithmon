@@ -29,6 +29,7 @@ import {
   type PageEntry,
 } from "../ui/pcScreens";
 import type { BagSceneData } from "./BagScene";
+import type { MonsterPagesData } from "./PartyMonsterScene";
 
 const MENU_SOUND = "sound_menu_select";
 /** With this many kinds of item in the bag, the locker gives nothing back. */
@@ -164,7 +165,7 @@ export class StorageScene extends Scene implements DebugStateProvider {
       if (chosen === "back") break;
       const monster = monsters[chosen.entry];
       if (chosen.part === "label") {
-        await this.showFacts(monster);
+        await this.showFacts(kennel.monsters, monster);
         continue;
       }
       const after = await this.changePlace(monster, name);
@@ -176,13 +177,13 @@ export class StorageScene extends Scene implements DebugStateProvider {
     this.close(page);
   }
 
-  private async showFacts(monster: Monster): Promise<void> {
-    // TECH comes with the page of STORY-0250.
-    const menu = this.openMenu(["info"]);
-    const line = await menu.next();
-    menu.close();
+  /** The arrow keys on both pages go through the box in the order the monsters came, as upstream. */
+  private async showFacts(monsters: Monster[], monster: Monster): Promise<void> {
+    const line = await this.ask(["info", "tech"]);
     if (line === undefined) return;
-    await this.openScene("MonsterInfoScene", { slug: monster.slug });
+    const key = line === 0 ? "PartyMonsterScene" : "TechniquesScene";
+    const index = monsters.indexOf(monster);
+    await this.openScene(key, { monsters, index } satisfies MonsterPagesData);
   }
 
   /** Pick, move or release a monster. */
