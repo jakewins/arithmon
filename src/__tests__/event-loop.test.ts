@@ -6,6 +6,7 @@ import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../ga
 import { createAction, createCondition, registerAction } from "../game/event/registry";
 import type { Direction, EventAction, EventContext, EventDef, NpcState } from "../game/event/types";
 import { session } from "../game/session";
+import type { Walker } from "../game/world/walker";
 
 // The rules here were observed upstream: baseline/mechanic/event-order and battle-results.
 
@@ -61,7 +62,8 @@ registerAction("test_count", ([name]) => ({
 class TestMap {
   readonly controls: EventContext["controls"] = { locked: false };
   readonly npcs = new Map<string, NpcState>();
-  readonly player = { tileX: 5, tileY: 5, facing: "up" as Direction };
+  readonly player: Walker = { tileX: 5, tileY: 5, facing: "up" };
+  walkKey?: Direction;
   readonly engine: EventEngine;
 
   constructor(
@@ -82,6 +84,8 @@ class TestMap {
           variables,
           interactPressed: press,
           playerMoved: false,
+          walkKey: this.walkKey,
+          collision: { width: 9, height: 9, regions: new Map(), walls: new Set() },
           npcs: this.npcs,
           controls: this.controls,
           addEvents: (events) => this.engine.mergeEvents(events),
@@ -158,6 +162,23 @@ events:
     expect(map.engine.blocking).toBe(false);
     map.press();
     expect(count("talks")).toBe(2);
+  });
+
+  it("goes on after a walk of the player that is cut short, but not while an arrow key is down", () => {
+    const map = new TestMap(`
+events:
+  Walk: { conditions: [not variable_set there:yes], actions: ["pathfind player,5,1", "set_variable there:yes"] }
+`);
+    map.frames(1);
+    expect(map.player.walk).toEqual({ type: "to", goal: { x: 5, y: 1 } });
+    expect(map.engine.blocking).toBe(false);
+    map.player.walk = map.player.step = undefined;
+    map.walkKey = "left";
+    map.frames(5);
+    expect(variables.has("there")).toBe(false);
+    map.walkKey = undefined;
+    map.frames(1);
+    expect(variables.get("there")).toBe("yes");
   });
 
   it("closes the top one of two dialogs, and goes on when both are closed", () => {

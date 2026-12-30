@@ -11,7 +11,6 @@ import type { Tile } from "../../world/collision";
 class PathfindAction implements EventAction {
   type = "pathfind";
   done = false;
-  movesPlayer = false;
 
   private slug: string;
   private goal: Tile;
@@ -22,7 +21,6 @@ class PathfindAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    this.movesPlayer = this.slug === "player";
     const walker = findWalker(ctx, this.slug);
     if (!walker) return;
     if (!sendWalker(ctx, walker, { type: "to", goal: this.goal })) {
@@ -35,7 +33,7 @@ class PathfindAction implements EventAction {
 
   update(ctx: EventContext): void {
     const walker = findWalker(ctx, this.slug);
-    this.done = !walker || !isOnWalk(walker);
+    this.done = !walker || !isOnWalk(ctx, walker);
   }
 
   cleanup(): void {

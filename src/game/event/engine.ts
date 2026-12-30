@@ -150,11 +150,9 @@ export class EventEngine {
     this.running.push(new RunningEvent({ id: -1, name: "text", conditions: [], actions }));
   }
 
-  /** True while an event holds the keys: a screen is open, or it walks the player. */
+  /** True while a screen of an event holds the keys. */
   get blocking(): boolean {
-    return (
-      this.screens.some((s) => s.action) || this.running.some((r) => r.currentAction?.movesPlayer)
-    );
+    return this.screens.some((s) => s.action);
   }
 
   /** Upstream's WorldState: no dialog, battle, menu or lock is open. One that just ended is closed. */

@@ -1,6 +1,6 @@
 """Run probe events on upstream's own event engine, then the same questions on campaign maps.
 
-One Game per process: capture.py [order|input|choice|locks|teleport|reload|init|unknown]
+One Game per process: capture.py [order|input|choice|locks|teleport|reload|init|unknown|walk|events]
 """
 
 import sys
@@ -266,5 +266,96 @@ elif part == "unknown":
     v = g.variables()
     print({k: v.get(k) for k in ("before", "after", "is_bad", "not_bad", "good")}, dict(starts))
     print("busy", g.busy_events(), "walks", g.walk_one("d"))
+
+elif part == "walk":
+    # An arrow key while an event walks the player. "tap" comes up in mid-walk; "hold" stays down
+    # from before the event until two seconds later.
+    def play(g, key, how, *actions):
+        g.run_event(*actions)
+        if how == "tap":
+            g.step(20)
+            g.press(key, hold=6)
+        else:
+            g.key(key, True)
+            g.step(120)
+            print("  held for 2 s:", g.tile, "event went on:", g.variables().get("arrived"))
+            g.key(key, False)
+        for _ in range(600):
+            g.step()
+            if "driver" not in g.busy_events():
+                break
+        g.step(20)
+        print(" ", how, key, "->", g.tile, g.player.facing.value, "event went on:", g.variables().get("arrived"))
+        g.set_variables({"arrived": None})
+
+    g = Game(**PLAIN)
+    for how in ("tap", "hold"):
+        for key in ("left", "down", "up"):
+            g.teleport("spyder_paper_town", (25, 10))
+            print("unlocked walk from (25,10) to (25,14)")
+            play(g, key, how, "pathfind player,25,14", "set_variable arrived:yes")
+    for how in ("tap", "hold"):
+        g.teleport("spyder_paper_town", (25, 10))
+        print("the same with locked controls")
+        play(g, "left", how, "lock_controls", "pathfind player,25,14", "unlock_controls", "set_variable arrived:yes")
+    g.teleport("spyder_paper_town", (25, 10))
+    print("Shift in mid-walk")
+    play(g, "b", "tap", "pathfind player,25,14", "set_variable arrived:yes")
+
+elif part == "events":
+    # The campaign events that walk the player without a lock, each with keys up, tapped and held.
+    # "Cannot Affort" is left out: it never starts, and "Afford Pay" with too little money crashes.
+    CASES = [
+        ("Afford Pay", "spyder_cotton_artshop", (2, 9), "paygallery:yes", 500),
+        ("No Pay", "spyder_cotton_artshop", (2, 9), "paygallery:no", 500),
+        ("Devices, explain", "spyder_cotton_scoop", (2, 4), "heardcapture:no", 500),
+        ("Reject Teleport to Dragon's Cave", "spyder_cotton_tunnel", (3, 15), None, 500),
+        ("Spot Enforcer", "spyder_omnichannel1", (2, 11), None, 500),
+    ]
+    if len(sys.argv) > 2:
+        CASES = [case for case in CASES if sys.argv[2] in case[0]]
+    g = Game(**PLAIN)
+    for name, map_name, tile, start, money in CASES:
+        for how in ("none", "tap up", "tap left", "hold up", "hold down", "hold left", "hold right"):
+            g.set_variables({"paygallery": None, "heardcapture": None})
+            g.action("set_money", "player", money)
+            g.teleport("spyder_paper_town", (20, 13))
+            g.teleport(map_name, tile)
+            g.read_dialogs()
+            manager = g.client.map_manager
+            manager.set_events([e for e in manager.events if e.name != "Encounters"])
+            log = len(g.event_log)
+            kind, _, key = how.partition(" ")
+            if start:
+                g.set_variables(dict([start.split(":")]))
+            else:
+                g.key("down", True)
+                g.step(8)
+                g.key("down", False)
+            path, released = [g.tile], None
+            if kind == "hold" and start:
+                g.key(key, True)
+            for frame in range(1500):
+                g.step()
+                if g.tile != path[-1]:
+                    path.append(g.tile)
+                    if kind == "hold" and len(path) == 2 and not start:
+                        g.key(key, True)
+                    if kind == "tap" and len(path) == 2 + (start is None):
+                        g.key(key, True)
+                        released = g.frame + 6
+                if g.frame == released:
+                    g.key(key, False)
+                if g.dialog() is not None and g.client.current_state.name == "DialogState" and frame % 20 == 0:
+                    g.finish_text()
+                    g.next_page()
+                if frame == 900:
+                    held = g.tile, list(g.busy_events())
+                    if kind == "hold":
+                        g.key(key, False)
+            g.key(key, False) if key else None
+            g.step(30)
+            started = [e["name"] for e in g.event_log[log:] if not e["name"].startswith(("Create", "Play", "Env"))]
+            print(name, "|", how, "|", path[:12], len(path), "| after 15 s", held, "| end", g.map, g.tile, g.player.facing.value, "busy", g.busy_events(), "| money", g.player.money_controller.money_manager.get_money(), {k: g.variables().get(k) for k in ("paygallery", "heardcapture")}, "npcs", [n["slug"] for n in g.npcs() if "enforcer" in n["slug"]], started[:8], flush=True)
 
 print("errors", len(g.errors), sorted(set(g.errors))[:6])

@@ -48,7 +48,7 @@ class PathfindToCharAction implements EventAction {
 
   update(ctx: EventContext): void {
     const mover = findWalker(ctx, this.slug);
-    this.done = !mover || !isOnWalk(mover);
+    this.done = !mover || !isOnWalk(ctx, mover);
   }
 
   cleanup(): void {}

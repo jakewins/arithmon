@@ -17,7 +17,12 @@ export function sendWalker(ctx: EventContext, walker: Walker, walk: Walk): boole
   return beginWalk(world, walker, walk) !== "no_path";
 }
 
-/** False once the walk is over, also if something cut it short. */
-export function isOnWalk({ walk, step }: Walker): boolean {
-  return walk !== undefined || step !== undefined;
+/**
+ * False once the walk is over, also if something cut it short. As upstream, an arrow key that is
+ * still down then walks the player on, and the event waits for that too.
+ */
+export function isOnWalk(ctx: EventContext, walker: Walker): boolean {
+  const { walk, step } = walker;
+  const isKeyDown = walker === ctx.player && ctx.walkKey !== undefined;
+  return walk !== undefined || step !== undefined || isKeyDown;
 }

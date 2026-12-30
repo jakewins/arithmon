@@ -38,6 +38,8 @@ export interface EventContext {
   interactPressed: boolean;
   /** True on the frame that a step of the player ends. */
   playerMoved: boolean;
+  /** The arrow key that is down. Not set while a screen or a lock holds the keys. */
+  walkKey?: Direction;
   /** Tiles a second of the step that ended. */
   stepSpeed?: number;
   /** True on the frame that the player stops pushing against something solid. */
@@ -108,8 +110,6 @@ export interface EventAction {
   done: boolean;
   /** Upstream's name for the screen that is open while the action runs. It holds the keys. */
   screen?: string;
-  /** True while the action walks the player, so that the arrow keys cannot. */
-  movesPlayer?: boolean;
   /** `event` is missing if the scene starts the action itself. */
   start(ctx: EventContext, event?: EventDef): void;
   update(ctx: EventContext, dt: number): void;

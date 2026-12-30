@@ -117,6 +117,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private collision!: Collision;
   /** The step that a key press started. */
   private keyStep?: Step;
+  /** The arrow keys that were down on the last frame. */
+  private heldKeys: Direction[] = [];
   /** The direction in which the player pushes against something solid. */
   private pushDir?: Direction;
   /** The player comes from a save or a door, not from a debug command. */
@@ -172,6 +174,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     };
     this.debugWalk = undefined;
     this.pushDir = undefined;
+    this.heldKeys = [];
   }
 
   preload() {
@@ -292,6 +295,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         !this.controlsState.locked &&
         !this.teleporting
       ) {
+        this.playerWalker.walk = undefined; // As upstream, the menu ends an event's walk.
         this.scene.pause();
         this.scene.launch("PauseMenuScene");
       }
@@ -350,7 +354,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         facing: npc.facing,
         wanders: npc.wander !== undefined,
       })),
-      blocking: this.eventEngine.blocking || this.controlsState.locked,
+      blocking: this.debugIsBlocking(),
     };
   }
 
@@ -368,8 +372,11 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.pendingChoiceOverride = index;
   }
 
+  /** True while the arrow keys do not move the player, or an event does. */
   debugIsBlocking(): boolean {
-    return this.eventEngine.blocking || this.controlsState.locked;
+    return (
+      this.eventEngine.blocking || this.controlsState.locked || this.playerWalker.walk !== undefined
+    );
   }
 
   debugWalkTo(tileX: number, tileY: number, facing?: Direction): Promise<void> {
@@ -466,6 +473,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // So an event that takes control holds the player on its tile.
     const seconds = delta / 1000;
     const held = DIRECTIONS.filter((dir) => this.cursors[dir].isDown);
+    this.letKeysEndWalk(held);
     const stepSpeed = this.playerWalker.step?.speed;
     const hasArrived = this.advancePlayer(seconds, held);
     for (const npc of this.npcs.values()) advanceStep(this.surroundings(), npc, seconds);
@@ -490,6 +498,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       variables: session.player.gameVariables,
       interactPressed: this.interactPressed,
       playerMoved: hasArrived,
+      walkKey: this.canUseKeys() ? held[held.length - 1] : undefined,
       stepSpeed,
       playerPushed: hasPushed,
       npcs: this.npcs,
@@ -516,10 +525,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       });
     }
 
-    const isBlocked =
-      this.debugIsBlocking() ||
-      this.teleporting ||
-      this.controlsState.pendingTeleport !== undefined;
+    const isBlocked = !this.canUseKeys() || this.playerWalker.walk !== undefined;
     this.pushDir = undefined;
     if (isBlocked) this.finishDebugWalk();
     else if (this.debugWalk) this.updateDebugWalk(this.debugWalk);
@@ -577,6 +583,24 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   private surroundings(): Surroundings {
     return { collision: this.collision, walkers: [this.playerWalker, ...this.npcs.values()] };
+  }
+
+  /** False while a text, a lock or a map change holds the arrow keys. */
+  private canUseKeys(): boolean {
+    const { locked, pendingTeleport } = this.controlsState;
+    return !this.eventEngine.blocking && !locked && !pendingTeleport && !this.teleporting;
+  }
+
+  /**
+   * As upstream: an event's walk ends after the step when an arrow key comes up, or when one is down
+   * while the player has to wait. A key that stays down takes over at the goal.
+   */
+  private letKeysEndWalk(held: Direction[]): void {
+    const isReleased = this.heldKeys.some((dir) => !held.includes(dir));
+    this.heldKeys = held;
+    const player = this.playerWalker;
+    const isWaiting = !player.step && held.length > 0;
+    if (this.canUseKeys() && (isReleased || isWaiting)) player.walk = undefined;
   }
 
   /** Returns true when the player gets to a tile. */

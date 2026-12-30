@@ -19,7 +19,6 @@ function parseSteps(move: string): Direction[] {
 class CharMoveAction implements EventAction {
   type = "char_move";
   done = false;
-  movesPlayer = false;
 
   private slug: string;
   private steps: Direction[];
@@ -30,14 +29,13 @@ class CharMoveAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    this.movesPlayer = this.slug === "player";
     const walker = findWalker(ctx, this.slug);
     if (walker) sendWalker(ctx, walker, { type: "along", steps: [...this.steps] });
   }
 
   update(ctx: EventContext): void {
     const walker = findWalker(ctx, this.slug);
-    this.done = !walker || !isOnWalk(walker);
+    this.done = !walker || !isOnWalk(ctx, walker);
   }
 
   cleanup(): void {}

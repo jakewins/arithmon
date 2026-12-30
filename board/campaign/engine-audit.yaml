@@ -98,7 +98,7 @@ actions:
   pathfind:
     {
       status: matches,
-      note: "Goes round what is in the way. Without a way it ends, and the event goes on.",
+      note: "Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked.",
     }
   pathfind_to_char: { status: matches, note: "As pathfind." }
   play_music:
@@ -241,7 +241,7 @@ mechanics:
   event-loop:
     {
       status: matches,
-      note: "The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open.",
+      note: "Events pause while a battle or menu is open.",
     }
   init-events:
     {

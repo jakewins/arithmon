@@ -28,9 +28,9 @@ Below `upstream/tuxemon/`.
 
 ## Acceptance Criteria
 
-- [ ] B7: an arrow key held and released during an event's unlocked walk stops the player before the target, as in the baseline ((25,12), not (25,14)), and the event goes on.
-- [ ] The same key press during a locked walk changes nothing.
-- [ ] The events listed above were played with an arrow key held. The journal says what each does and what upstream does.
+- [x] B7: an arrow key held and released during an event's unlocked walk stops the player before the target, as in the baseline ((25,12), not (25,14)), and the event goes on.
+- [x] The same key press during a locked walk changes nothing.
+- [x] The events listed above were played with an arrow key held. The journal says what each does and what upstream does.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS for B7.
-- [ ] `board/campaign/engine-audit.yaml` no longer lists the difference under `event-loop`.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `board/campaign/engine-audit.yaml` no longer lists the difference under `event-loop`.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

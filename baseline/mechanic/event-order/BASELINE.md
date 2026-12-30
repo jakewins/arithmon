@@ -11,6 +11,9 @@ upstream_sources:
   - tuxemon/map/loader.py
   - tuxemon/map/transition.py
   - tuxemon/event/actions/load_yaml.py
+  - tuxemon/event/actions/pathfind.py
+  - tuxemon/entity/path/controller.py
+  - tuxemon/event/eventmiddleware.py
 setup:
   map: spyder_paper_town
   tile: [25, 9]
@@ -43,6 +46,26 @@ Start and repeat (output `order`):
 - **B6** The player can walk while an event waits, if nothing locked the controls.
 - **B7** An arrow key held and released while an unlocked event walks the player cancels that walk. The
   player stops at (25,12), not (25,14), and the event goes on.
+
+Arrow keys while an event walks the player (outputs `walk`, `events`). The walk of the probe goes from (25,10)
+to (25,14):
+
+- **B32** Each arrow key cancels an unlocked walk when it comes up, also the one that points the way. The player
+  finishes the step and the event goes on.
+- **B33** A key that stays down does not cancel. The player gets to the goal, and then the key walks the player on
+  from there. The event goes on only when the key is up and the player stands still.
+- **B34** During a locked walk no key does anything. A key that is still down after the unlock walks the player on.
+- **B35** `Afford Pay` (artshop) is a walk of one step, so a tap changes nothing. It takes the 50 gold in each case. With
+  down held the player leaves through the door, and has paid.
+- **B36** `No Pay` is one step onto the door. A tap changes nothing. With up held the player comes back and walks
+  into the gallery to (2,4) without paying. The gate does not hold.
+- **B37** `Cannot Affort` never starts and `Afford Pay` with less than 50 gold crashes the game, because `money_is`
+  reads the "50" of the map file as the name of a variable, whose value is 0.
+- **B38** `Devices, explain` (Cotton Scoop) walks the assistant and not the player. The player can walk away.
+- **B39** `Reject Teleport to Dragon's Cave` (Cotton Tunnel, (3,16) to (3,14)): a tap stops the player at (3,15). A key
+  that stays down walks on from (3,14); with down held the event comes again and again. No case gets past.
+- **B40** `Spot Enforcer` (Omnichannel) is one step onto the door mat (2,13), which leads out. A tap changes
+  nothing. With each key held the player gets out. With up held they go in and out again without end.
 
 Dialogs and keys (output `input`):
 
@@ -107,7 +130,7 @@ None.
 ## Reproduce
 
 ```bash
-for part in order input choice locks teleport reload init unknown; do
+for part in order input choice locks teleport reload init unknown walk events; do
   baseline/tools/run baseline/mechanic/event-order/capture.py $part
 done
 ```
