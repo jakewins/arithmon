@@ -38,9 +38,12 @@ def collisions(g: Game) -> list[str]:
 
 
 def look(
-    g: Game, name: str, shot: bool = True, places: bool = False, full: bool = False
+    g: Game, name: str, shot: bool = True, places: bool = False, full: bool = False, check: bool = True
 ) -> None:
-    """Print the state, the options and what collides; save a picture, `full` as in Game.shot."""
+    """Print the state, the options and what collides; save a picture, `full` as in Game.shot.
+
+    `check=False` for a list that scrolls: its hidden lines have no real place.
+    """
     g.step(30)
     if shot:
         g.shot(name, full)
@@ -51,7 +54,7 @@ def look(
         for title, box in texts(g):
             if places:
                 print("   ", [round(v / scale) for v in box], repr(title))
-        for problem in collisions(g):
+        for problem in collisions(g) if check else ():
             print("    !", problem)
 
 
