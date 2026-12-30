@@ -93,6 +93,8 @@ export interface GameSession {
   npcBags: Map<string, Inventory>;
   /** What is left in the shops, by `shop:ware`. A ware that is not here has its first stock. */
   shopStock: Record<string, number>;
+  /** Towns that the map of the phone names, as upstream's slugs, the first seen first. */
+  seenTowns: string[];
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
   /** The battle background that `set_environment` chose. It stays on maps that choose none. */
@@ -167,6 +169,7 @@ function createSession(): GameSession {
     npcParties: new Map(),
     npcBags: new Map(),
     shopStock: {},
+    seenTowns: [],
     bills: {},
     environment: "grass",
     inside: false,

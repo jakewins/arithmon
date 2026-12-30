@@ -1892,6 +1892,26 @@ events:
   });
 });
 
+describe("add_tracker and tracker", () => {
+  it("mark a town once", () => {
+    session.seenTowns = ["paper_town"];
+    const engine = new EventEngine(
+      loadEventsFromYaml(`
+events:
+  Seen:
+    conditions: ["not tracker player,leather_town"]
+    actions: ["add_tracker player,leather_town", "add_tracker player,paper_town"]
+  Known:
+    conditions: ["is tracker player,leather_town"]
+    actions: ["set_variable known:yes"]
+`),
+    );
+    for (let i = 0; i < 4; i++) engine.update(makeCtx(), 0.016);
+    expect(session.seenTowns).toEqual(["paper_town", "leather_town"]);
+    expect(session.player.gameVariables.get("known")).toBe("yes");
+  });
+});
+
 describe("bill actions and conditions", () => {
   beforeEach(() => {
     session.bills = {};

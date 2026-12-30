@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getAudioState, playMusic } from "../game/audio";
 import "../game/event/engine";
@@ -417,6 +418,48 @@ describe("saves", () => {
     localStorage.setItem("arithmon_save", JSON.stringify(save));
     loadGame(1);
     expect(session.player.gameVariables.get("route2billie")).toBe(expected);
+  });
+
+  describe("the towns on the map of the phone", () => {
+    const load = (change: (save: Record<string, any>) => void) => {
+      saveGame(1, here);
+      const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+      change(save);
+      const text = JSON.stringify(save);
+      localStorage.setItem("arithmon_save", text);
+      session.seenTowns = ["candy_town"];
+      expect(loadGame(1)).toBe(true);
+      expect(localStorage.getItem("arithmon_save")).toBe(text);
+      return session.seenTowns;
+    };
+
+    it("stay in a save, in their order", () => {
+      session.seenTowns = ["leather_town", "cotton_town"];
+      expect(load(() => {})).toEqual(["leather_town", "cotton_town"]);
+    });
+
+    it("come from what an older save knows", () => {
+      const old = (change: (save: Record<string, any>) => void) =>
+        load((save) => {
+          delete save.seenTowns;
+          save.player.inventory = {};
+          change(save);
+        });
+      expect(old(() => {})).toEqual([]);
+      const phone = { nu_phone: 1, app_banking: 1, app_map: 1 };
+      expect(old((save) => (save.player.inventory = phone))).toEqual(["cotton_town", "paper_town"]);
+      const inLeather = (save: Record<string, any>) => {
+        save.player.inventory = phone;
+        save.faintTeleport = { mapKey: "spyder_leather_center", tileX: 1, tileY: 1 };
+        save.location = { ...save.location, mapKey: "spyder_flower_city" };
+        // Cotton Town is not Candy Town, and an old result has no map.
+        save.battleResults = [
+          { opponent: "a", outcome: "won", location: "spyder_cotton_scoop" },
+          { opponent: "b", outcome: "won" },
+        ];
+      };
+      expect(old(inLeather)).toEqual(["cotton_town", "paper_town", "leather_town", "flower_city"]);
+    });
   });
 
   it("loads an old save with an item that the game no longer has", () => {

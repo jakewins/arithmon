@@ -1,9 +1,7 @@
-import { Scene } from "phaser";
+import type { Scene } from "phaser";
 import { playSound } from "../audio";
 import { MONSTERS } from "../data/monsters";
 import { debugBridge, type DebugStateProvider } from "../debug";
-import { ChoiceMenu } from "../event/ui/choiceMenu";
-import { DialogBox } from "../event/ui/dialogBox";
 import { t } from "../i18n";
 import { addItem, getInventoryItems, removeItem } from "../item/inventory";
 import {
@@ -18,7 +16,7 @@ import { PARTY_LIMIT, type Monster } from "../model/Monster";
 import { bagOf, LOCKER, session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
-import { onMenuKey, type MenuKey } from "../ui/keys";
+import type { MenuKey } from "../ui/keys";
 import {
   BoxList,
   FirstLook,
@@ -28,6 +26,7 @@ import {
   StoragePage,
   type PageEntry,
 } from "../ui/pcScreens";
+import { ViewScene, type View } from "../ui/views";
 import type { BagSceneData } from "./BagScene";
 import type { MonsterPagesData } from "./PartyMonsterScene";
 
@@ -37,29 +36,11 @@ const BAG_LIMIT = 30;
 const MONSTER_FRAME = { x: 0, y: 0, w: 64, h: 64 };
 const ITEM_FRAME = { x: 0, y: 0, w: 24, h: 24 };
 
-/** A menu, page or text. The last one that is open gets the keys. */
-interface View {
-  update(dt: number, hasFocus: boolean): void;
-  press?(key: MenuKey): void;
-  destroy(): void;
-}
-
 /** What the player sees after a change to a stored monster: the page again, or the world. */
 type AfterChange = { place: "page" } | { place: "world"; text?: string };
 
-interface Menu {
-  /** The next line that the player chooses, or undefined for cancel. */
-  next(): Promise<number | undefined>;
-  close(): void;
-}
-
 /** The PC: boxes for monsters and a locker for items. The world is behind it. */
-export class StorageScene extends Scene implements DebugStateProvider {
-  private views: View[] = [];
-  /** Asked in each frame until it returns true. */
-  private wait?: () => boolean;
-  private stopKeys = () => {};
-
+export class StorageScene extends ViewScene implements DebugStateProvider {
   constructor() {
     super("StorageScene");
   }
@@ -73,27 +54,8 @@ export class StorageScene extends Scene implements DebugStateProvider {
   }
 
   create() {
-    this.views = [];
-    this.wait = undefined;
-    const previous = debugBridge.getActiveScene();
-    debugBridge.setScene(this);
-    debugBridge.emit("scene_started", { scene: "StorageScene" });
-    this.events.once("shutdown", () => {
-      if (previous) debugBridge.setScene(previous);
-      debugBridge.emit("scene_stopped", { scene: "StorageScene" });
-    });
-    this.listen();
     createKennel(session.kennels, SHELTER);
-    void this.showPcMenu().finally(() => {
-      this.stopKeys();
-      this.scene.stop();
-    });
-  }
-
-  update(_time: number, delta: number) {
-    const top = this.views[this.views.length - 1];
-    for (const view of this.views) view.update(delta / 1000, view === top);
-    if (this.wait?.()) this.wait = undefined;
+    this.run(() => this.showPcMenu());
   }
 
   getDebugState(): Record<string, unknown> {
@@ -319,88 +281,6 @@ export class StorageScene extends Scene implements DebugStateProvider {
         }
       },
     } satisfies BagSceneData);
-  }
-
-  // --- Views ---
-
-  private listen(): void {
-    this.stopKeys = onMenuKey(this, (key) => this.views[this.views.length - 1]?.press?.(key));
-  }
-
-  private open<V extends View>(view: V): V {
-    this.views.push(view);
-    return view;
-  }
-
-  private close(view: View): void {
-    this.views = this.views.filter((open) => open !== view);
-    view.destroy();
-  }
-
-  /** Wait for the player's next choice in a view. */
-  private result<T>(view: { result?: T }): Promise<T> {
-    view.result = undefined;
-    return new Promise((resolve) => {
-      this.wait = () => {
-        if (view.result === undefined) return false;
-        resolve(view.result);
-        return true;
-      };
-    });
-  }
-
-  private openMenu(lines: string[], canCancel = true): Menu {
-    const labels = lines.map((line) => t(line).toUpperCase());
-    const menu = new ChoiceMenu(this, labels, canCancel);
-    const view = this.open({
-      update: (dt, hasFocus) => menu.update(dt, hasFocus, false),
-      destroy: () => menu.destroy(),
-    });
-    return {
-      next: async () => ((await this.result(menu)) === "cancelled" ? undefined : menu.selected),
-      close: () => this.close(view),
-    };
-  }
-
-  /** A menu for one choice. */
-  private async ask(lines: string[]): Promise<number | undefined> {
-    const menu = this.openMenu(lines);
-    const chosen = await menu.next();
-    menu.close();
-    return chosen;
-  }
-
-  /** Show a text until the player confirms. Cancel shows the rest of it, but does not close it. */
-  private async say(text: string, atOnce = false): Promise<void> {
-    const box = new DialogBox(this, [text]);
-    box.start();
-    debugBridge.emit("dialog_opened", { text });
-    const view = this.open({
-      update: (dt) => {
-        box.update(dt, false);
-        if (atOnce) box.finishPage();
-      },
-      press: (key) => {
-        if (key === "confirm") box.update(0, true);
-        else if (key === "back") box.finishPage();
-      },
-      destroy: () => box.destroy(),
-    });
-    await new Promise<void>((resolve) => {
-      this.wait = () => {
-        if (box.isDone) resolve();
-        return box.isDone;
-      };
-    });
-    this.close(view);
-  }
-
-  /** Open a scene in front of this one, and wait until it closes. */
-  private async openScene(key: string, data: object): Promise<void> {
-    this.stopKeys();
-    this.scene.launch(key, data);
-    await new Promise((resolve) => this.scene.get(key).events.once("shutdown", resolve));
-    this.listen();
   }
 }
 

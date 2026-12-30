@@ -19,6 +19,8 @@ const LETTER_H = 5;
 const TEXT_X = 16;
 const MIN_W = 61;
 const SLIDE_MS = 80;
+/** The phone is always the fourth line, below or above PLAYER, as upstream. */
+const PHONE_LINE = 3;
 /** Beside the menu, so that it covers no entry. */
 const EXIT_QUESTION = { x: 4, y: 104, w: 182, h: 36 };
 
@@ -67,7 +69,7 @@ export class PauseMenuScene extends Scene {
     debugBridge.emit("pause_menu_opened", { options: this.entries.map(({ label }) => label) });
   }
 
-  /** Upstream's order. NU PHONE (STORY-0265) is always the fourth line, and MISSIONS (0275) stand above SAVE. */
+  /** Upstream's order. MISSIONS (STORY-0275) will stand above SAVE. */
   private listEntries(): Entry[] {
     const { inventory, monsters } = session.player;
     const entries: (Entry | false)[] = [
@@ -89,7 +91,11 @@ export class PauseMenuScene extends Scene {
       },
       { label: "EXIT", open: () => this.askToExit() },
     ];
-    return entries.filter((entry) => entry !== false);
+    const shown = entries.filter((entry) => entry !== false);
+    if (getItemCount(inventory, "nu_phone") > 0) {
+      shown.splice(PHONE_LINE, 0, { label: "NU PHONE", open: () => this.openScreen("PhoneScene") });
+    }
+    return shown;
   }
 
   /** An entry can come or go while another screen is open, such as BAG with the last item. */

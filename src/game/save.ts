@@ -93,6 +93,8 @@ interface SaveData {
   bills?: Record<string, number>;
   /** Not in saves from before the shops had an end to their stock. */
   shopStock?: Record<string, number>;
+  /** Not in saves from before the phone worked. */
+  seenTowns?: string[];
   kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
 }
 
@@ -181,6 +183,25 @@ function toTime(date: Date): string {
   return `${day} ${two(date.getHours())}:${two(date.getMinutes())}`;
 }
 
+/**
+ * The towns that a save from before the phone worked must have been in. Mom gives the phone in Cotton Town,
+ * and marks Paper Town too. The others show if the player was in one of their maps at a time that we know.
+ */
+function townsFromOldSave({ player, location, faintTeleport, battleResults = [] }: SaveData) {
+  const maps = [
+    location.mapKey,
+    faintTeleport?.mapKey,
+    ...battleResults.map((battle) => battle.location),
+  ];
+  const wasIn = (town: string) =>
+    maps.some((map) => map?.startsWith(`spyder_${town.split("_")[0]}_`));
+  const hasPhone = (player.inventory.nu_phone ?? 0) > 0;
+  return [
+    ...(hasPhone ? ["cotton_town", "paper_town"] : []),
+    ...["leather_town", "flower_city", "timber_town", "candy_town"].filter(wasIn),
+  ];
+}
+
 /** Write the session to a slot. False if the browser refused it; then the slot is as before. */
 export function saveGame(slot: number, location: SavedLocation, screenshot?: string): boolean {
   const p = session.player;
@@ -211,6 +232,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
       caught: [...session.monsterRegistry.caught],
     },
     battleResults: session.battleResults,
+    seenTowns: session.seenTowns,
     bills: session.bills,
     shopStock: session.shopStock,
     kennels: Object.fromEntries(
@@ -345,6 +367,7 @@ export function loadGame(slot: number): boolean {
   session.monsterRegistry = parts.monsterRegistry;
   session.battleResults = parts.battleResults;
   session.npcBags = parts.npcBags;
+  session.seenTowns = data.seenTowns ?? townsFromOldSave(data);
   session.bills = data.bills ?? {};
   session.shopStock = data.shopStock ?? {};
   session.kennels = parts.kennels;

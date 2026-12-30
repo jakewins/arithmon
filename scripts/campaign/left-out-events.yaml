@@ -14,9 +14,6 @@ spyder_citypark_house1:
     story: STORY-0275
 
 spyder_leather_town:
-  Seen Leather:
-    because: "`tracker` is missing, so it never runs. It only notes the visit."
-    story: STORY-0265
   Talk Captain - Flower:
     because: "With `seencandy:yes` alone, upstream's captain asks twice: `Talk Captain - Candy` runs too."
     instead:
@@ -152,9 +149,6 @@ spyder_flower_city:
   Talk Sandy - Will Trade Tweesher:
     because: "`trading` is missing. The event stops before it notes the trade, and starts again without end."
     story: STORY-0286
-  Seen Flower:
-    because: "`tracker` is missing, so it never runs. It only notes the visit."
-    story: STORY-0286
 
 spyder_dojo1:
   Talk Student1 Money:
@@ -188,10 +182,10 @@ spyder_timber_town:
     because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."
     story: STORY-0297
   Seen Timber 1:
-    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0297
   Seen Timber 2:
-    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0297
 
 spyder_timber_house:
@@ -284,7 +278,7 @@ spyder_candy_town:
     because: "`party_infected` is missing, so it never runs."
     story: STORY-0303
   Seen Candy:
-    because: "`tracker` is missing, so it never runs. The boat to this town stays closed."
+    because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0303
   Talk Eliane 1:
     because: "`cooldown_days` is missing, so it never runs. Eliane says nothing."

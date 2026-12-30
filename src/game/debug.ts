@@ -234,6 +234,7 @@ export class DebugBridge {
         variables: p.gameVariables.toRecord(),
         money: p.money,
         bills: { ...session.bills },
+        seenTowns: [...session.seenTowns],
         darkPower: session.player.darkPower,
         // Exposed for QA scripts (e.g. STORY-0222 route2 env test) that need
         // to read the live runtime `environment` after passive map events

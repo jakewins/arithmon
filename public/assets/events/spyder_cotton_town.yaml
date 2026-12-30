@@ -447,6 +447,9 @@ events:
       - translated_dialog app_banking,,center,center,center
       - add_item app_map
       - translated_dialog app_map,,center,center,center
+      # Upstream does this last. There the map stays empty for a player who leaves before Mom is gone.
+      - add_tracker player,cotton_town
+      - add_tracker player,paper_town
       - pathfind spyder_papertown_mom,22,18
       - set_variable spokenmomcotton:yes
       - remove_npc spyder_papertown_mom

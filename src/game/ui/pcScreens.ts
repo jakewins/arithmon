@@ -9,10 +9,10 @@ import { ArrowRepeat, type ArrowKey, type MenuKey } from "./keys";
 // baseline/ui/monster-storage and baseline/ui/item-storage.
 
 export const MOVE_SOUND = "sound_menu_select";
-const BLACK = "#000000";
+export const BLACK = "#000000";
 const SHADOW = "#c0c0c0";
 const BACKGROUND = "gradient_blue";
-const SCREEN: Rect = { x: 0, y: 0, w: SCREEN_W, h: SCREEN_H };
+export const SCREEN: Rect = { x: 0, y: 0, w: SCREEN_W, h: SCREEN_H };
 export const HEADING_LETTER = 6;
 export const SMALL_LETTER = 4;
 const BORDER = 6;

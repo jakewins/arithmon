@@ -234,6 +234,15 @@ events:
     actions:
       - transition_teleport player,spyder_nimrod_bottom.tmx,0,17,0.3
       - char_face player,right
+  Seen Flower:
+    x: 38
+    y: 4
+    height: 2
+    conditions:
+      - is char_at player
+      - not tracker player,flower_city
+    actions:
+      - add_tracker player,flower_city
   Create Captain:
     x: 17
     y: 31

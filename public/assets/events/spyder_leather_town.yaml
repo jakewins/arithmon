@@ -205,6 +205,15 @@ events:
       - not music_playing music_town_theme
     actions:
       - play_music music_town_theme
+  Seen Leather:
+    x: 38
+    y: 32
+    height: 2
+    conditions:
+      - is char_at player
+      - not tracker player,leather_town
+    actions:
+      - add_tracker player,leather_town
   Create Captain:
     x: 15
     y: 19

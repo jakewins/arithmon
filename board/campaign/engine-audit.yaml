@@ -335,7 +335,7 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The phone (0265) and missions (0275) are missing.",
+      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). Missions (0275) are missing.",
     }
   party:
     {
@@ -386,7 +386,7 @@ screens:
   monster-storage:
     { status: differs, note: "Deliberate differences: 0248." }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
-  phone: { status: missing, note: "states/phone*.py: map, contacts, banking, radio" }
+  phone: { status: differs, note: "The phone and its map (0265), with a map drawn by us. Banking, contacts and radio are missing." }
   missions: { status: missing, note: "states/mission.py" }
   trading: { status: missing, note: "states/transition_trading.py" }
   daycare: { status: missing, note: "states/daycare.py" }
