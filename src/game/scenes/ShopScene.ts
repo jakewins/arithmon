@@ -3,9 +3,10 @@ import { resalePrice, type ShopInventory } from "../data/shops";
 import { ITEMS } from "../data/items";
 import { session } from "../session";
 import { addItem, removeItem, getInventoryItems } from "../item/inventory";
-import { playMenuSound } from "../audio";
+import { playSound } from "../audio";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addText, BODY, withColor } from "../ui/textStyle";
 
 const WIDTH = SCREEN_W;
@@ -15,17 +16,6 @@ const BORDER_SLICE = 3;
 const GRAY_COLOR = "#999999";
 const TEXT_COLOR = "#1a1a1a";
 const CURSOR_CHAR = "\u25b6";
-
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_LEFT = 37;
-const KEY_RIGHT = 39;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
 
 type ShopTab = "buy" | "sell";
 
@@ -44,9 +34,7 @@ export class ShopScene extends Scene implements DebugStateProvider {
   private messageLabel!: Phaser.GameObjects.Text;
   private messageTimer?: Phaser.Time.TimerEvent;
 
-  // Input
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
+  private stopKeys: () => void = () => {};
 
   constructor() {
     super("ShopScene");
@@ -110,80 +98,42 @@ export class ShopScene extends Scene implements DebugStateProvider {
     hint.setOrigin(1, 0);
     hint.setDepth(2);
 
-    // Setup input
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      left: this.input.keyboard!.addKey(KEY_LEFT),
-      right: this.input.keyboard!.addKey(KEY_RIGHT),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-    };
-    this.prevKeys = {};
+    this.stopKeys = onMenuKey(this, (key) => this.handleKey(key));
 
     this.rebuildItemList();
     this.updateGold();
   }
 
-  update() {
-    playMenuSound(this.keys, this.prevKeys);
-
-    // Navigation
-    if (this.justPressed("left") || this.justPressed("right")) {
-      this.tab = this.tab === "buy" ? "sell" : "buy";
-      this.selected = 0;
-      this.rebuildItemList();
-      this.updateTabs();
-    }
-
-    const itemCount = this.itemLabels.length;
-
-    if (this.justPressed("up") && itemCount > 0) {
-      this.selected = (this.selected - 1 + itemCount) % itemCount;
-      this.updateCursor();
-    }
-
-    if (this.justPressed("down") && itemCount > 0) {
-      this.selected = (this.selected + 1) % itemCount;
-      this.updateCursor();
-    }
-
-    if (this.isConfirmPressed() && itemCount > 0) {
-      if (this.tab === "buy") {
-        this.buyItem();
-      } else {
-        this.sellItem();
-      }
-    }
-
-    if (this.isBackPressed()) {
-      this.closeShop();
-    }
-
-    // Track key state
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
+  private handleKey(key: MenuKey) {
+    if (key !== "back") playSound("sound_menu_select");
+    switch (key) {
+      case "left":
+      case "right":
+        this.tab = this.tab === "buy" ? "sell" : "buy";
+        this.selected = 0;
+        this.rebuildItemList();
+        break;
+      case "up":
+        this.moveCursor(-1);
+        break;
+      case "down":
+        this.moveCursor(1);
+        break;
+      case "confirm":
+        if (this.tab === "buy") this.buyItem();
+        else this.sellItem();
+        break;
+      case "back":
+        this.closeShop();
+        break;
     }
   }
 
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
-  }
-
-  private isConfirmPressed(): boolean {
-    return (
-      this.justPressed("confirm") ||
-      this.justPressed("confirmZ") ||
-      this.justPressed("confirmEnter")
-    );
-  }
-
-  private isBackPressed(): boolean {
-    return this.justPressed("back") || this.justPressed("backX") || this.justPressed("backspace");
+  private moveCursor(step: 1 | -1) {
+    const count = this.itemLabels.length;
+    if (count === 0) return;
+    this.selected = (this.selected + step + count) % count;
+    this.updateCursor();
   }
 
   private rebuildItemList() {
@@ -305,6 +255,7 @@ export class ShopScene extends Scene implements DebugStateProvider {
   }
 
   private closeShop() {
+    this.stopKeys();
     this.scene.stop("ShopScene");
     this.scene.resume(this.callerScene);
   }

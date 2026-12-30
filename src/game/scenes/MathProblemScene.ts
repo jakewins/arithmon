@@ -10,6 +10,7 @@ import {
 } from "../data/problems";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { onKeyPress } from "../ui/keys";
 import { BODY_LIGHT, withColor } from "../ui/textStyle";
 import { createComparison } from "./math/comparison";
 import { createDropdown } from "./math/dropdown";
@@ -120,11 +121,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     this.addSubmitButton();
     this.addHints(questionBottom + 3);
 
-    // For each key event, Phaser sends all events since the last frame again. Use each one once.
-    const handledKeys = new WeakSet<KeyboardEvent>();
-    this.input.keyboard!.on("keydown", (event: KeyboardEvent) => {
-      if (handledKeys.has(event)) return;
-      handledKeys.add(event);
+    onKeyPress(this, (event) => {
       // The browser would move the focus out of the game.
       if (event.key === "Tab") event.preventDefault();
       this.handleKey(event);

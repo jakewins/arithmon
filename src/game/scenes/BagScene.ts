@@ -1,4 +1,4 @@
-import { Input, Scene } from "phaser";
+import { Scene } from "phaser";
 import { playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { DialogBox } from "../event/ui/dialogBox";
@@ -10,9 +10,9 @@ import type { Monster } from "../model/Monster";
 import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addText, SMALL, withWrap } from "../ui/textStyle";
 
-const { KeyCodes } = Input.Keyboard;
 /** Upstream plays it when the cursor moves or you choose. Turning a page or going back is silent. */
 const MENU_SOUND = "sound_menu_select";
 const CURSOR_CHAR = "\u25b6";
@@ -55,7 +55,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
   private picture!: Phaser.GameObjects.Image;
   private description!: Phaser.GameObjects.Text;
   private pageNumber!: Phaser.GameObjects.Text;
-  private confirmPressed = false;
+  private stopKeys: () => void = () => {};
 
   constructor() {
     super("BagScene");
@@ -72,7 +72,6 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     this.page = 0;
     this.selected = 0;
     this.view = { mode: "browse" };
-    this.confirmPressed = false;
   }
 
   preload() {
@@ -107,34 +106,45 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     ).setLineSpacing(-3);
     this.drawList();
 
-    this.onKeys([KeyCodes.UP], () => this.move(-1));
-    this.onKeys([KeyCodes.DOWN], () => this.move(1));
-    this.onKeys([KeyCodes.LEFT], () => this.turnPage(-1));
-    this.onKeys([KeyCodes.RIGHT], () => this.turnPage(1));
-    this.onKeys([KeyCodes.SPACE, KeyCodes.Z, KeyCodes.ENTER], () => this.confirm());
-    this.onKeys([KeyCodes.ESC, KeyCodes.X, KeyCodes.BACKSPACE], () => this.back());
+    this.stopKeys = onMenuKey(this, (key) => this.handleKey(key));
   }
 
   update(_time: number, delta: number) {
-    if (this.view.mode === "message") {
-      this.view.box.update(delta / 1000, this.confirmPressed);
-      if (this.view.box.isDone) {
-        this.view.box.destroy();
-        this.view = { mode: "browse" };
-      }
-    }
-    this.confirmPressed = false;
-  }
-
-  private onKeys(codes: number[], action: () => void) {
-    for (const code of codes) {
-      const key = this.input.keyboard!.addKey(code);
-      // The key that opened the bag can still be held.
-      key.on("down", (_: unknown, event: KeyboardEvent) => event.repeat || action());
-    }
+    if (this.view.mode === "message") this.view.box.update(delta / 1000, false);
   }
 
   // --- Input ---
+
+  private handleKey(key: MenuKey) {
+    switch (key) {
+      case "up":
+        this.move(-1);
+        break;
+      case "down":
+        this.move(1);
+        break;
+      case "left":
+        this.turnPage(-1);
+        break;
+      case "right":
+        this.turnPage(1);
+        break;
+      case "confirm":
+        this.confirm();
+        break;
+      case "back":
+        this.back();
+        break;
+    }
+  }
+
+  /** Shows the rest of the text, or closes it. */
+  private advanceMessage(box: DialogBox) {
+    box.update(0, true);
+    if (!box.isDone) return;
+    box.destroy();
+    this.view = { mode: "browse" };
+  }
 
   private move(step: 1 | -1) {
     const { view } = this;
@@ -181,7 +191,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
         this.useOn(view.item, view.monsters.selected);
         break;
       case "message":
-        this.confirmPressed = true;
+        this.advanceMessage(view.box);
         break;
     }
   }
@@ -204,7 +214,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
         this.view = { mode: "browse" };
         break;
       case "message":
-        this.confirmPressed = true;
+        this.advanceMessage(this.view.box);
         break;
     }
   }
@@ -255,7 +265,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     debugBridge.emit("pause_menu_closed", {});
     this.scene.stop("PauseMenuScene");
     this.scene.resume("OverworldScene", { message: itemResultText(result) });
-    this.scene.stop();
+    this.stop();
   }
 
   private close() {
@@ -265,15 +275,20 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     }
     if (this.previousScene) debugBridge.setScene(this.previousScene);
     this.scene.resume("PauseMenuScene");
-    this.scene.stop();
+    this.stop();
   }
 
   private closeBattle(choice: BagChoice | null) {
     const onClose = this.battle!.onClose;
     if (this.previousScene) debugBridge.setScene(this.previousScene);
     this.scene.resume("CombatScene");
-    this.scene.stop();
+    this.stop();
     onClose(choice);
+  }
+
+  private stop() {
+    this.stopKeys();
+    this.scene.stop();
   }
 
   // --- Drawing ---
