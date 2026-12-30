@@ -108,6 +108,6 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [x] The cafe heals, plays its sound and gives the Tuxepedia app once.
 - [x] The Scoop gives five tuxeballs once, and both shop counters sell upstream's goods.
 - [x] Each painting can be bought once. Bought alone it is gone from the wall on the next visit; bought as the set, at once.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

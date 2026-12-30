@@ -38,3 +38,10 @@ variables have upstream's names. Without `healchoice` she introduces herself onc
   the Scoop, a third of the art shop.
 - `qa/cotton-scoop-align.ts` now cancels the question once before it answers.
 - Cayden's entry in `npcParties.ts` had a wrong monster (cataspike). The event gives the party, so the entry is gone.
+
+## 2026-12-30: review, pass
+
+- `QA.md` has what was checked.
+- Rebased on `main`, which now has the cure of the fee by itself (4c8b6a0b). This story's file of the art shop wins as a whole. Saves with
+  `paygallery:paid` go on well in both.
+- No change of the engine, so `engine-audit.yaml` stays as it is.

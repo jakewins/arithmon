@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 67 | 31 | 0 | 0 |
-| Events | 2449 | 2232 | 102 | 115 | 0 |
+| Maps | 98 | 70 | 28 | 0 | 0 |
+| Events | 2449 | 2301 | 49 | 99 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 39 | 21 | 17 | 10 |
@@ -41,8 +41,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 207 | 0 | 8 | 0 |
-| Signs and objects | 182 | 169 | 11 | 2 | 0 |
+| Trainer parties | 215 | 208 | 0 | 7 | 0 |
+| Signs and objects | 182 | 178 | 3 | 1 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -77,12 +77,12 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route1 | differs |  | 25 | 12 / 9 / 4 | matches | 2 |
 | cotton_town | differs |  | 48 | 45 / 2 / 1 | matches | 1 |
-| cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
-| cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
+| cotton_cafe | matches |  | 25 | 25 / 0 / 0 | matches |  |
+| cotton_scoop | differs |  | 12 | 11 / 1 / 0 | matches |  |
 | healing_center | matches |  | 13 | 13 / 0 / 0 | matches |  |
-| cotton_artshop | differs |  | 32 | 2 / 23 / 7 | matches |  |
-| cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
-| cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
+| cotton_artshop | differs |  | 32 | 25 / 7 / 0 | matches |  |
+| cotton_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
+| cotton_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
 | citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
@@ -872,7 +872,7 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | --- | --- | --- | --- |
 | spyder_billie | paper_town | billie_choice:5 | matches |
 | spyder_confusedperson | cotton_town | pairagrin:2 capiti:2 | matches |
-| spyder_cottoncafe_cayden | cotton_cafe | capiti:4 tweesher:4 | missing |
+| spyder_cottoncafe_cayden | cotton_cafe | capiti:4 tweesher:4 | matches |
 | spyder_billie | route2 | billie_choice:6 eyenemy:6 cardiling:3 | matches |
 | spyder_route2_roddick | route2 | spighter:8 | matches |
 | spyder_route2_marion | route2 | aardorn:7 aardorn:7 | matches |
@@ -1817,15 +1817,15 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | cotton_town | Sign: Cotton Town | 24,37 | matches |
 | cotton_town | Door locked | 20,34 | matches |
 | cotton_town | Door locked | 35,26 | matches |
-| cotton_cafe | Talk Barmaid | 0,5 | differs |
-| cotton_scoop | Open Shop | 2,6 | differs |
-| cotton_scoop | Open Shop | 1,7 | differs |
-| cotton_scoop | Open Tech | 2,4 | differs |
-| cotton_artshop | Barmaid Sell Starry | 9,3 | differs |
-| cotton_artshop | Barmaid Sell Trepidation | 11,3 | differs |
-| cotton_artshop | Barmaid Sell Monsters | 7,3 | differs |
-| cotton_artshop | Player Bought Billie | 3,3 | missing |
-| cotton_house1 | Watch TV | 9,2 | differs |
+| cotton_cafe | Talk Barmaid | 0,5 | matches |
+| cotton_scoop | Open Shop | 2,6 | matches |
+| cotton_scoop | Open Shop | 1,7 | matches |
+| cotton_scoop | Open Tech | 2,4 | matches |
+| cotton_artshop | Barmaid Sell Starry | 9,3 | matches |
+| cotton_artshop | Barmaid Sell Trepidation | 11,3 | matches |
+| cotton_artshop | Barmaid Sell Monsters | 7,3 | matches |
+| cotton_artshop | Player Bought Billie | 3,3 | matches |
+| cotton_house1 | Watch TV | 9,2 | matches |
 | route2 | Sign: City Park | 9,2 | matches |
 | route2 | Sign: Column 1 | 11,7 | matches |
 | route2 | Sign: Column 2 | 15,5 | matches |
