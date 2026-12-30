@@ -69,3 +69,22 @@ All skills up to grade 1 are seen after 73 problems at 80% right, as before (lim
 ### Not checked
 
 No child has played with it, and the simulation has the same chance of a right answer for each problem of a kind. The game itself was not opened: nothing on the screen changed.
+
+## 2026-12-30: Review passed
+
+Own simulation, 28 to 36 skills. The rule is as simple as the text for a parent: the known skills now share a part, as the weak ones did.
+
+**Changed in the review: `MAX_WAIT` is 80, not 70.** "A player who has passed grade 1 gets no more Kindergarten than before" did not hold. The table above compares with `MAX_WAIT` 40, and not with `1400 / skills`, which is live. 400 players each, 1,200 for the limits:
+
+| | 30: live | 30: 70 | 30: 80 | 36: live | 36: 70 | 36: 80 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grade 1 passed, 95% right: Kindergarten in the first 100, after 300 | 5.3, 5.7% | 5.6, 6.6% | 5.3, 6.0% | 4.7, 5.1% | 5.1, 5.6% | 4.6, 5.3% |
+| The same, 85% right | 4.5, 5.5% | 5.2, 6.0% | 4.5, 5.5% | 3.9, 4.9% | 4.2, 5.2% | 3.6, 5.0% |
+| Missed skill back after more than 10 | 2.9% | 0.1% | 0.3% | 8.6% | 0.4% | 0.4% |
+| All of Kindergarten again within 150 | 98.4% | 99.7% | 97.5% | 95.8% | 99.2% | 98.0% |
+
+- With 80 and 28 to 36 skills: 96.9 to 98.9% get all of Kindergarten again, and 0.1 to 0.4% wait more than 10 problems for a missed skill. With 85 and 90 the first falls to 95.5 and 91.7%.
+- Strugglers (51.4 to 51.7% right, 7 wrong in a row) and a player with one weak branch (61.5 to 62.7%, at most 2 points under the live rule) are nearly as before. The longest wait at 97% right is 111 to 121.
+- **A save that jumps from 28 to 30 skills**, after 40, 80, 150, 300 and 600 problems: the new skills never come one right after the other, and nothing is lost. Kindergarten in the next 60 changes by -1.6 to +1.2 points.
+- The tests have 500 good players again. At 97% a new skill would else be unlucky in up to 3% of the cases. They pass with 30 of 30 other seeds.
+- "At most 0.5% over 30" in place of "none over 30" is right: with many players a few always wait long.
