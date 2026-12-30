@@ -54,3 +54,13 @@ It opens when 2.NBT.A.1 is passed, like 2.NBT.A.3. Median problem, and 10 to 90%
 - `qa/math-variants.ts` for this skill and 1.NBT.B.3: 0 of 16 have faults. `qa/math-keys.ts` in three parts: PASS.
 - Looked at each kind and widget at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.NBT.A.4-` `hundreds_differ`, `tens_differ`, `ones_differ`, `same_digits` and `equal`.
 - The limits of `skilltree.test.ts` hold with 28 skills, after the change described in STORY-0531.
+
+## 2026-12-30: Review passed
+
+- Own solver, 60,000 problems: 0 faults. Greater and less, left and right are each half.
+- **Two choices, right by luck in half:** they are a quarter of the problems, so a blind guess is right in 38% of all. A guesser needs about 10 problems of this skill to pass it. That is 12 for the signs of 1.NBT.B.3 and 6 for true or false (1.OA.D.7). So it is not too fast. No other skill needs this one, and the next wrong answer opens it again.
+- Each kind and widget at 256 by 144 with all hints, a wrong and a right answer: 76 pictures, 0 faults. The big numbers do not touch the signs. 1.NBT.B.3, which is live, looks good with the numbers further out.
+- Own keys on 31 cases of both skills: signs typed, arrows, held, mashed, typed numbers, hints in between, with hangs of 0, 100, 250 and 500 ms: 248 runs, 0 faults. Holding the 0 of 1000 types too many zeros, as with every held digit.
+- One whole battle with only this skill, and 12 old saves through the real Load screen: "of 28 complete", nothing lost.
+- `math-variants` with 1.NBT.B.3: 0 of 22 faults. `math-keys`: PASS in all three parts.
+- With 28 skills he first meets it at problem 68 (50-94) at 85% right; with grade 1 passed at 25.
