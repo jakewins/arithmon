@@ -39,3 +39,20 @@ The review of STORY-0547 found that `waitOf` can count all weak skills, also tho
 | 35     | weak in add and take  | 51.3%        | 53.6%       |
 
 The longest wait of a very good player (88 and 153) and the time until all skills up to grade 1 were seen (69 and 70 problems) stay the same or get better. No limit in the tests breaks.
+
+## 2026-12-30: Review passed
+
+See `QA.md`. Two small fixes: a clear row between the text lines, and examples without an 8.
+
+**`waitOf`:** own simulation, 300 games of 600 problems, the last 400 counted:
+
+| Weak skills (35% right, the rest 90%) | 20 before | 20 after | 35 before | 35 after |
+| --- | --- | --- | --- | --- |
+| Tens and ones in grade 1 and 2 | 56.3% | 57.4% | 57.7% | 61.4% |
+| The same, also in Kindergarten | 53.6% | 55.7% | 55.6% | 59.9% |
+| Add and subtract in grade 1 and 2 | 52.6% | 55.7% | 58.4% | 62.9% |
+| The same, also in Kindergarten | 45.8% | 48.8% | 53.2% | 57.3% |
+
+The lower numbers for add and subtract in the entry above are from the player of the last row, who is weak in the first skills too, so in 13 of the 20. That entry also counts the first 200 problems. With the same player and count I get 44.6% to 47.0%, and 51.0% to 53.8% with 35 skills: the same as the entry. Only the player differs.
+
+Struggling players, the share of Kindergarten problems and the longest waits stay the same within luck.
