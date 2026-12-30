@@ -361,6 +361,15 @@ describe("types that a status does not harm, or harms more", () => {
     expect([foe.status, foe.currentHp]).toEqual([null, 600]);
   });
 
+  it("a burn that came while a fire monster had another type ends with the battle", () => {
+    const agnite = Monster.spawn("agnite", 10);
+    machine.party.push(agnite);
+    agnite.elements = ["water"];
+    applyStatus(agnite, "burn");
+    machine.leaveBattle();
+    expect(agnite).toMatchObject({ status: null, elements: ["fire"] });
+  });
+
   it("Suck Poison on a venom monster ends the poison", () => {
     applyStatus(mine, "poison");
     foe.elements = ["venom"];

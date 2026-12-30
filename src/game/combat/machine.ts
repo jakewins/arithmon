@@ -284,8 +284,9 @@ export class CombatMachine {
   /** For the scene, when all events have been shown. */
   leaveBattle(): void {
     for (const monster of [...this.party, ...this.enemyParty]) {
-      monster.status = lastingStatus(monster);
+      // First its own types: they decide whether a burn or poison can last.
       monster.elements = MONSTERS[monster.slug].types;
+      monster.status = lastingStatus(monster);
     }
   }
 

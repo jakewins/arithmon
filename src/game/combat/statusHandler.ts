@@ -38,8 +38,10 @@ export function hasStatus(monster: Monster, slug: string): boolean {
 }
 
 /** What is left of a status when the battle is over. */
-export function lastingStatus({ status, fainted }: Monster): StatusInstance | null {
-  return status && !fainted && STATUSES[status.slug].persists ? status : null;
+export function lastingStatus(monster: Monster): StatusInstance | null {
+  const { status, fainted } = monster;
+  if (!status || fainted || !STATUSES[status.slug].persists) return null;
+  return immunity(monster, status.slug) ? null : status;
 }
 
 /** Any monster that comes into battle ends the holds on both sides. */

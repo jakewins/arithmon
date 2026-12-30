@@ -103,3 +103,15 @@ code. No other record of a status or technique names types. Items that a monster
 
 Checked in the running game: Tinder on a fire monster and Poison Courtship on a venom one show the words and no icon; a frost
 monster with 300 health lost 75.
+
+### Review: passed, with one fix
+
+- Each of the 30 statuses against each of the 13 types: equal to upstream's records, also its rule for two types. In all of `db/`,
+  only burn, poison and the tastes (factors on stats) have such modifiers, and only held items name an immunity (STORY-0282).
+- 40,000 random battles: no immune monster kept a burn or poison at the end of a turn, or after the battle.
+- Browser at 256x144, tapped and mashed, with the longest names: the words fit, no icon, Dark Power and the turn are paid as usual.
+- Fixed: a fire monster that burned while it had another type kept the burn after the battle, as a fire monster again. `leaveBattle` now
+  gives back the types first, and `lastingStatus` asks for immunity.
+- A choice of ours: in upstream's code the burn would first replace the old status, such as sleep, and then go. Here the old one stays.
+- The reasons for the two simulations (STORY-0267) are right: the review's script gives 62/59/60 with "always the strongest"
+  and 52/49/50 as it was, and 57 against the Billie of the game.
