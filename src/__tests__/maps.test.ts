@@ -43,6 +43,24 @@ describe("the list of maps", () => {
     expect(missing).toEqual([]);
   });
 
+  it("holds the frames of each animated tile that a map uses", () => {
+    const maps = Object.keys(MAP_REGISTRY).map((key) => ({ key, ...readMap(key) }));
+    type Tileset = { name: string; tiles?: { id: number; animation?: unknown }[] };
+    const animatedIds = ({ name, tiles = [] }: Tileset) =>
+      tiles.filter(({ animation }) => animation).map(({ id }) => `${name} ${id}`);
+    const animated = new Set(maps.flatMap(({ tilesets }) => tilesets.flatMap(animatedIds)));
+    const still = maps.flatMap(({ key, tilesets, layers }) => {
+      const known = new Set(tilesets.flatMap(animatedIds));
+      const used = new Set(layers.flatMap(({ data = [] }) => data.map((id) => id & 0x1fffffff)));
+      const names = [...used].map((id) => {
+        const set = tilesets.filter(({ firstgid }) => firstgid <= id).pop();
+        return `${set?.name} ${id - (set?.firstgid ?? 0)}`;
+      });
+      return names.filter((name) => animated.has(name) && !known.has(name)).map((n) => [key, n]);
+    });
+    expect(still).toEqual([]);
+  });
+
   it("knows a map without loading it, and names one it lacks", () => {
     expect(isKnownMap("spyder_paper_town")).toBe(true);
     expect(isKnownMap("constructor")).toBe(false);

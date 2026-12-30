@@ -36,9 +36,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The mart sign in Paper Town, and the nine animated tiles on Route 1 (one is at 27,3), move at upstream's speed.
-- [ ] Animation goes on during a dialog as upstream does, and starts again after a battle.
-- [ ] `qa/side-by-side.ts` still compares pictures of the same frame, or the journal says how to.
+- [x] The mart sign in Paper Town, and the nine animated tiles on Route 1 (one is at 27,3), move at upstream's speed.
+- [x] Animation goes on during a dialog as upstream does, and starts again after a battle.
+- [x] `qa/side-by-side.ts` still compares pictures of the same frame, or the journal says how to.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

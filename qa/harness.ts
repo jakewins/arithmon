@@ -471,6 +471,18 @@ export async function setupNpcStage(
 
 const NATIVE = { width: 256, height: 144 };
 
+/** Stop animated tiles at this time after the map opened, so that two pictures show the same frame. */
+export async function freezeTiles(page: Page, ms: number): Promise<void> {
+  await page.evaluate((ms) => {
+    for (const child of window.A!.getActiveScene()!.children.list) {
+      if (child.type !== "TilemapLayer") continue;
+      const layer = child as Phaser.Tilemaps.TilemapLayer;
+      layer.timePaused = true;
+      layer.timeElapsed = ms;
+    }
+  }, ms);
+}
+
 /**
  * Screenshot the game at its native 256x144, the size of the upstream baseline images.
  * Use `zoom` 5 for a baseline of 1280x720.

@@ -54,6 +54,7 @@ import { exitTiles, rescueTile } from "../world/rescue";
 import { updateWander } from "../world/wander";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
 import { fadeIn, fadeOut, type Arrival } from "../world/mapFade";
+import { animateTilesBehindMenus } from "../world/tileAnimation";
 
 const TILE_SIZE = 16;
 
@@ -250,6 +251,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.collision = buildCollision(tiled);
 
     createMapLayers(map, tilesets);
+    animateTilesBehindMenus(this, map);
 
     // Player — use the session template to pick the spritesheet
     const playerTexture = session.player.template;

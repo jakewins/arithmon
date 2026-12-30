@@ -289,8 +289,8 @@ mechanics:
     }
   animated-tiles:
     {
-      status: missing,
-      note: "Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play.",
+      status: matches,
+      note: "Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus.",
     }
   placeholder-maps:
     {

@@ -2,7 +2,10 @@
  * Show a baseline screenshot next to our game on the same map and tile.
  *
  *   npx tsx qa/side-by-side.ts <baseline.png> --map <map> --tile x,y [--facing up]
- *     [--var name=value] [--out dir]
+ *     [--var name=value] [--out dir] [--tile-time ms]
+ *
+ * Animated tiles stand still at --tile-time, by default at their first frame. If only a flower or a
+ * sign differs, try other times: flowers change each 250 ms, the mart sign each 150 ms.
  *
  * For a battle, menu or dialog, drive the game in a script and call
  * `nativeScreenshot` and `writeSideBySide` from the harness.
@@ -10,6 +13,7 @@
 import * as path from "node:path";
 import { parseArgs } from "node:util";
 import {
+  freezeTiles,
   getState,
   launchGame,
   nativeScreenshot,
@@ -27,6 +31,7 @@ async function main(): Promise<void> {
       facing: { type: "string", default: "down" },
       var: { type: "string", multiple: true, default: [] },
       out: { type: "string" },
+      "tile-time": { type: "string", default: "0" },
     },
   });
   const [upstreamPng] = positionals;
@@ -50,6 +55,7 @@ async function main(): Promise<void> {
     await setupGame(page, { map: values.map, tileX, tileY, variables });
     await page.evaluate((dir) => window.A!.face(dir), facing as Direction);
     await page.waitForTimeout(700); // past the fade-in
+    await freezeTiles(page, Number(values["tile-time"]));
     const oursPng = path.join(outDir, `${name}-ours.png`);
     await nativeScreenshot(page, oursPng);
     const { mapKey, player } = await getState(page);
