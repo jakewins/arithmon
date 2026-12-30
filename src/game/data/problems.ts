@@ -99,6 +99,13 @@ export function toDisplayText(markup: string): string {
     .trim();
 }
 
+/** Puts no-break spaces in sums and in `3 tens`, so that no line ends inside them. */
+export function keepSumsTogether(text: string): string {
+  return text
+    .replace(/(?<=[\d?_]) ([+\-=<>]) (?=[\d?_])/g, "\u00a0$1\u00a0")
+    .replace(/(?<=\d) (?=(?:tens?|ones?)\b)/g, "\u00a0");
+}
+
 /** Radio and dropdown answers are the choice text; dual-input answers are both numbers. */
 export type Answer = number | string | [number, number];
 

@@ -8,10 +8,9 @@
  * dropdown), `-hint` (longest hint open) and `-wrong` (after one hint and a wrong answer). It
  * exits with 1 if visible text goes outside the panel, overlaps other text, is wider than the
  * box or button it is in, or takes the place of the feedback line. It also fails if two buttons
- * overlap, the mouse or
- * the H key does not open every hint, a click does not close it, an open hint covers the
- * question, or the feedback does not say the right answer. Sampling is seeded, so two
- * runs show the same problems.
+ * overlap, a line ends inside a sum, the mouse or the H key does not open every hint, a click
+ * does not close it, an open hint covers the question, or the feedback does not say the right
+ * answer. Sampling is seeded, so two runs show the same problems.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { GameObjects } from "phaser";
@@ -46,6 +45,8 @@ interface TextOnScreen {
   painted: Box;
   /** The filled rectangle directly behind the text. */
   container: Box | null;
+  /** As wrapped on the screen. */
+  lines: string[];
   /** The text is wider than its own fixed width, so its ends are cut off. */
   cutOff: boolean;
 }
@@ -166,11 +167,11 @@ async function textsOnScreen(page: Page): Promise<TextOnScreen[]> {
       const { fixedWidth } = object.style;
       const { left: padLeft, right: padRight } = object.padding as { left: number; right: number };
       object.style.syncFont(object.canvas, object.context);
-      const widest = Math.max(
-        ...object.getWrappedText().map((line) => object.context.measureText(line).width),
-      );
+      const lines = object.getWrappedText();
+      const widest = Math.max(...lines.map((line) => object.context.measureText(line).width));
       const cutOff = fixedWidth > 0 && widest > fixedWidth - padLeft - padRight;
-      return [{ text: object.text.replace(/\s+/g, " "), letters, painted, container, cutOff }];
+      const text = object.text.replace(/\s+/g, " ");
+      return [{ text, letters, painted, container, lines, cutOff }];
     });
   });
 }
@@ -229,7 +230,15 @@ function layoutFaults(texts: TextOnScreen[]): string[] {
         cutOff || (container && (letters.left < container.left || letters.right > container.right)),
     )
     .map(({ text }) => `wider than its box: "${text}"`);
-  return [...outside, ...overlapping, ...tooWide];
+  const broken = texts
+    .filter(({ lines }) =>
+      lines.some((line, i) => {
+        const next = lines[i + 1]?.trim() ?? "";
+        return next && (/\s[+\-=]$/.test(line.trim()) || /^[+\-=]\s/.test(next));
+      }),
+    )
+    .map(({ text }) => `a line ends inside a sum: "${text}"`);
+  return [...outside, ...overlapping, ...tooWide, ...broken];
 }
 
 /** Closes the problem now. After an answer the scene would take 2 seconds. */

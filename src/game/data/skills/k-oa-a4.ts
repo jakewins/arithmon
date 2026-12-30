@@ -23,6 +23,7 @@ let counter = 0;
 export function generate(): PerseusProblem {
   const known = Math.floor(Math.random() * 9) + 1; // 1–9
   const answer = 10 - known;
+  const countOn = Array.from({ length: answer }, (_, i) => `$${known + 1 + i}$`).join(", ");
   const phrasing = pick(PHRASINGS)(known);
   const id = `k-oa-a4-gen-${++counter}`;
 
@@ -50,7 +51,7 @@ export function generate(): PerseusProblem {
       widgets: { [widgetKey]: widget },
     },
     hints: [
-      { content: `Start at $${known}$. Count up to $10$. How many did you count?` },
+      { content: `Start at $${known}$. Count on: ${countOn}. How many is that?` },
       {
         content: `Hold up $${known}$ ${known === 1 ? "finger" : "fingers"}. How many are still down?`,
       },

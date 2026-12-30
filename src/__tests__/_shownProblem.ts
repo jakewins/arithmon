@@ -151,6 +151,11 @@ export function falseStatements(hint: string, answer: string): string[] {
   check(new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b));
   check(new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
   check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
+  check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
+  const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
+  check(/(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds);
+  check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
+  check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
   check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {
     return Number(low) < Number(a) && Number(a) < Number(high);
   });

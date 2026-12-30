@@ -157,4 +157,34 @@ describe("1.OA.C.6 problem generator", () => {
       }
     }
   });
+
+  it("never asks for 0 on the number line, where the marker starts", () => {
+    for (let i = 0; i < 5000; i++) {
+      const problem = generate();
+      const [widget] = Object.values(problem.question.widgets);
+      if (widget.type === "number-line") expect(getAnswer(problem)).toBeGreaterThan(0);
+    }
+  });
+
+  it("gives the make-a-ten hint only for sums over 10 of two numbers under 10", () => {
+    const pairsWithHint = new Set<string>();
+    for (let i = 0; i < 20_000; i++) {
+      const { question, hints } = generate();
+      const [a, sign, b] = question.content.match(/(\d+) ([+-]) (\d+)/)!.slice(1);
+      const makesTen = Number(a) < 10 && Number(b) < 10 && Number(a) + Number(b) > 10;
+      const text = hints.map(({ content }) => content.replace(/\$/g, "")).join("\n");
+      const match = text.match(
+        /^(\d+) needs (\d+) more to make 10\.\n(\d+) \+ (\d+) = 10\.\nYou still have (\d+) of the (\d+) to add\.\n10 \+ (\d+) = (\d+), so (\d+) \+ (\d+) = (\d+)\.$/,
+      );
+      expect(match !== null, text).toBe(sign === "+" && makesTen);
+      if (!match) continue;
+      const [x, y] = [Number(a), Number(b)];
+      const [big, small] = [Math.max(x, y), Math.min(x, y)];
+      const [toTen, rest] = [10 - big, big + small - 10];
+      const expected = [big, toTen, big, toTen, rest, small, rest, x + y, x, y, x + y];
+      expect(match.slice(1).map(Number)).toEqual(expected);
+      pairsWithHint.add(`${a}+${b}`);
+    }
+    expect(pairsWithHint.size).toBe(36);
+  });
 });

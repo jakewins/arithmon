@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   gradeProblem,
+  keepSumsTogether,
   toDisplayText,
   type Answer,
   type PerseusProblem,
@@ -124,6 +125,23 @@ function shownFaults(problem: PerseusProblem, largest: number): string[] {
   }
   return faults;
 }
+
+describe("keepSumsTogether", () => {
+  const space = "\u00a0";
+
+  it.each([
+    ["Show 18 - 12 on it", `Show 18${space}-${space}12 on it`],
+    ["10 = ? + 3, or ___ + 1", `10${space}=${space}?${space}+${space}3, or ___${space}+${space}1`],
+    ["37 is ___ 37.", "37 is ___ 37."],
+    ["Add 1 ten and 6 ones.", `Add 1${space}ten and 6${space}ones.`],
+  ])("%s", (text, kept) => {
+    expect(keepSumsTogether(text)).toBe(kept);
+  });
+
+  it("uses a space that the font has", () => {
+    expect(FONT.has(space)).toBe(true);
+  });
+});
 
 describe("shown text", () => {
   it.each(SKILL_NODES)("$id is clean and true", ({ id, generate }) => {

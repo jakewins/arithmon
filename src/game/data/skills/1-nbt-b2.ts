@@ -52,10 +52,7 @@ export function generate(): PerseusProblem {
           },
         },
         hints: [
-          {
-            content:
-              "The first digit tells you how many tens. The second digit tells you how many ones.",
-          },
+          { content: "The first digit is tens. The next is ones." },
           { content: `$${target}$ has ${count(tens, "ten")} and ${count(ones, "one")}.` },
         ],
       };
@@ -76,10 +73,7 @@ export function generate(): PerseusProblem {
           },
         },
         hints: [
-          {
-            content:
-              "The first digit tells you how many tens. The second digit tells you how many ones.",
-          },
+          { content: "The first digit is tens. The next is ones." },
           { content: `${count(tens, "ten")} and ${count(ones, "one")} $= ${target}$` },
         ],
       };
@@ -109,10 +103,7 @@ export function generate(): PerseusProblem {
           },
         },
         hints: [
-          {
-            content:
-              "The first digit tells you how many tens. The second digit tells you how many ones.",
-          },
+          { content: "The first digit is tens. The next is ones." },
           { content: `$${target}$ = ${count(tens, "ten")} and ${count(ones, "one")}` },
         ],
       };

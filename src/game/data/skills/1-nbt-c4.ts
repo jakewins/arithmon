@@ -29,6 +29,37 @@ const TEXT_PHRASINGS = [
   (a: number, b: number) => `Solve: $${a} + ${b}$`,
 ];
 
+/** `inTens(30)` gives "$3$ tens". */
+function inTens(n: number): string {
+  return `$${n / 10}$ ${n === 10 ? "ten" : "tens"}`;
+}
+
+function inOnes(n: number): string {
+  return `$${n}$ ${n === 1 ? "one" : "ones"}`;
+}
+
+function addTensHints(a: number, b: number): string[] {
+  const ones = a % 10;
+  const tens = a - ones;
+  const sum = `${inTens(tens)} and ${inTens(b)} is ${inTens(tens + b)}.`;
+  if (ones === 0) return [`$${a}$ is ${inTens(a)}.\n$${b}$ is ${inTens(b)}.`, sum];
+  return [
+    `$${a}$ is ${inTens(tens)} and ${inOnes(ones)}.\n$${b}$ is ${inTens(b)}.`,
+    `${sum}\nYou still have ${inOnes(ones)}.`,
+  ];
+}
+
+function addOnesHints(a: number, b: number): string[] {
+  const tens = a - (a % 10);
+  const ones = (a % 10) + b;
+  return [
+    `Add the ones first: $${a % 10} + ${b} = ${ones}$.`,
+    ones < 10
+      ? `Now add the ${inTens(tens)}: $${tens} + ${ones} = ${a + b}$.`
+      : `$${ones}$ is $1$ ten and ${inOnes(ones - 10)}.\n${inTens(tens)} and $1$ ten is ${inTens(tens + 10)}.`,
+  ];
+}
+
 let counter = 0;
 
 export function generate(): PerseusProblem {
@@ -85,9 +116,7 @@ export function generate(): PerseusProblem {
     phrasing = `**${pick(TEXT_PHRASINGS)(a, b)}**`;
   }
 
-  const hint = isTensVariant
-    ? "Adding tens is like counting by tens."
-    : "Add the ones first. Do you need to regroup?";
+  const hints = isTensVariant ? addTensHints(a, b) : addOnesHints(a, b);
 
   return {
     id,
@@ -97,6 +126,8 @@ export function generate(): PerseusProblem {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },
     },
-    hints: [{ content: hint }, { content: `$${a} + ${b} = ${answer}$` }],
+    hints: [...hints, `$${a} + ${b} = ${answer}$.\nThe answer is $${answer}$.`].map((content) => ({
+      content,
+    })),
   };
 }

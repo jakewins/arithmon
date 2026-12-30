@@ -2,6 +2,7 @@ import { Scene } from "phaser";
 import { skillTree } from "../skilltree";
 import {
   gradeProblem,
+  keepSumsTogether,
   toDisplayText,
   type Answer,
   type GradeResult,
@@ -101,8 +102,9 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
 
     // Question text — always 8 px (PressStart2P's native grid). Long question
     // word-wraps; short questions just render at the same size centered.
+    const question = toDisplayText(this.problem.question.content);
     const questionObj = this.add
-      .text(WIDTH / 2, PANEL_Y + 22, toDisplayText(this.problem.question.content), {
+      .text(WIDTH / 2, PANEL_Y + 22, keepSumsTogether(question), {
         ...BODY_LIGHT,
         fontStyle: "bold",
         wordWrap: { width: TEXT_W },
@@ -240,7 +242,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     if (this.resolved || hints.length === 0) return;
     this.openHint = this.nextHint;
     this.nextHint = (this.nextHint + 1) % hints.length;
-    this.hintText.setText(toDisplayText(hints[this.openHint].content));
+    this.hintText.setText(keepSumsTogether(toDisplayText(hints[this.openHint].content)));
     this.hintPanel.forEach((object) => object.setVisible(true));
   }
 

@@ -47,26 +47,53 @@ function generateSubtraction(): { a: number; b: number; answer: number } {
   return { a, b, answer: a - b };
 }
 
-function additionHint(a: number, b: number, answer: number): { content: string }[] {
-  if (b === 0) {
+function additionHints(a: number, b: number): string[] {
+  const [sum, bigger, smaller] = [a + b, Math.max(a, b), Math.min(a, b)];
+  if (smaller === 0) {
     return [
-      { content: `Adding zero doesn't change the number.` },
-      { content: `The answer is $${a} + ${b} = ${answer}$.` },
+      "Adding zero doesn't change the number.",
+      `$${a} + ${b} = ${sum}$.\nThe answer is $${sum}$.`,
+    ];
+  }
+  if (sum > 10 && bigger < 10) {
+    const toTen = 10 - bigger;
+    const rest = smaller - toTen;
+    return [
+      `$${bigger}$ needs $${toTen}$ more to make $10$.`,
+      `$${bigger} + ${toTen} = 10$.\nYou still have $${rest}$ of the $${smaller}$ to add.`,
+      `$10 + ${rest} = ${sum}$, so $${a} + ${b} = ${sum}$.`,
     ];
   }
   return [
-    { content: `Try making a ten first.` },
-    {
-      content: `Count on from the bigger number: start at ${Math.max(a, b)}, then count up ${Math.min(a, b)} more.`,
-    },
-    { content: `The answer is $${a} + ${b} = ${answer}$.` },
+    `Start at the bigger number: $${bigger}$.`,
+    `Count up $${smaller}$ more from $${bigger}$.`,
+    `$${a} + ${b} = ${sum}$.\nThe answer is $${sum}$.`,
   ];
 }
 
-function subtractionHint(a: number, b: number, answer: number): { content: string }[] {
+function subtractionHints(a: number, b: number): string[] {
+  const answer = a - b;
+  if (answer === 0) {
+    return [`Take away all $${a}$. What is left?`, `$${a} - ${b} = 0$.\nNothing is left.`];
+  }
+  if (a > 10 && answer < 10) {
+    const toTen = a - 10;
+    const rest = b - toTen;
+    return [
+      `$${a}$ is $${toTen}$ more than $10$.\nTake away $${toTen}$ first.`,
+      `$${a} - ${toTen} = 10$.\nYou still have $${rest}$ of the $${b}$ to take away.`,
+      `$10 - ${rest} = ${answer}$, so $${a} - ${b} = ${answer}$.`,
+    ];
+  }
+  if (b > answer) {
+    return [
+      `Think of the plus fact: $${b} + ? = ${a}$.`,
+      `$${b} + ${answer} = ${a}$, so $${a} - ${b} = ${answer}$.`,
+    ];
+  }
   return [
-    { content: `Start at ${a} and count back ${b}.` },
-    { content: `The answer is $${a} - ${b} = ${answer}$.` },
+    `Start at $${a}$.\nCount back $${b}$.`,
+    `$${a} - ${b} = ${answer}$.\nThe answer is $${answer}$.`,
   ];
 }
 
@@ -74,17 +101,21 @@ let counter = 0;
 
 export function generate(): PerseusProblem {
   const isAddition = Math.random() < 0.5;
-  const { a, b, answer } = isAddition ? generateAddition() : generateSubtraction();
-  const hints = isAddition ? additionHint(a, b, answer) : subtractionHint(a, b, answer);
+  const roll = Math.random();
+  const isNumberLine = roll < 0.2;
+  const pickNumbers = isAddition ? generateAddition : generateSubtraction;
+  let { a, b, answer } = pickNumbers();
+  // The marker starts at 0.
+  while (isNumberLine && answer === 0) ({ a, b, answer } = pickNumbers());
+  const hints = isAddition ? additionHints(a, b) : subtractionHints(a, b);
   const mistakes = isAddition ? sumMistakes(a, b) : differenceMistakes(a, b);
   const id = `1-oa-c6-gen-${++counter}`;
 
-  const roll = Math.random();
   let widget: ProblemWidget;
   let widgetKey: string;
   let phrasing: string;
 
-  if (roll < 0.2) {
+  if (isNumberLine) {
     widget = {
       type: "number-line",
       options: { range: [0, 20], step: 1, labelStep: 5, answer },
@@ -112,6 +143,6 @@ export function generate(): PerseusProblem {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },
     },
-    hints,
+    hints: hints.map((content) => ({ content })),
   };
 }
