@@ -47,7 +47,7 @@ Output `nimrod` is what `capture.py nimrod` prints, and so on.
 - **B8** Variables: `battle_last_winner` is the slug of the winner, `battle_last_loser` and `battle_last_trainer` that of the loser,
   `battle_last_monster_name`, `_level` and `_type` tell of a monster of the losing side or the last on the field. `battle_last_result` is not
   set (outputs, "after").
-- **B9** There is no time limit. A fight of two weak teams was not over after 500 seconds, because both sides kept healing and missing (output
+- **B9** There is no time limit. A fight of two weak teams was not over after 500 seconds (output
   `teams front`).
 - **B10** If one of the two is not on the map, has no monster, or only fainted ones, no battle starts and **the event goes on as if it had
   taken place** (outputs `none`).
