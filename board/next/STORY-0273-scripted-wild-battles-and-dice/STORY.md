@@ -6,7 +6,7 @@ Drokoro, volcoli, the kernel and Scoop's runaway animals are wild monsters an ev
 
 In upstream the gardener never gives anything: `cooldown_days` starts the wait whenever it is tested, which is at every
 frame, so the wait has always begun before the player talks (`baseline/mechanic/scripted-wild-battle`, B15 to B17).
-Whether our gardener gives the present as meant is our choice.
+Ours gives it: see "Decided by the coordinator".
 
 Covers: action:wild_encounter, action:random_integer, action:set_random_variable, condition:cooldown_days
 Depends on: STORY-0237, STORY-0249
@@ -37,6 +37,17 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Baselines to capture
 
 - `baseline/mechanic/scripted-wild-battle`
+
+## Decided by the coordinator
+
+Where upstream has a fault or leaves a choice, we do this:
+
+- **The gardener gives the present, as upstream's own data intends.** The wait starts when the gift is given, not when
+  `cooldown_days` is tested. So the egg that needs `luckgiveegg:9` can come too. (`baseline/mechanic/scripted-wild-battle` B15 to B17 and its fault)
+- **Running from or losing to Drokoro and Volcoli removes them**, as upstream. (`baseline/mechanic/scripted-wild-battle` B6)
+- **With a fainted team no battle starts and Drokoro stays**: his variable is not set. Upstream removes him without a
+  fight. (`baseline/mechanic/scripted-wild-battle` B8)
+- **Kernel can't be fought again after he is done** (`kernelquest:done`). Upstream allows it. (`baseline/mechanic/scripted-wild-battle`, faults)
 
 ## Out of scope
 

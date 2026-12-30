@@ -6,7 +6,7 @@ A maniac in a house by the park gives a mission: get both fossils, get Shammer a
 
 In upstream a player never gets the mission or sees MISSIONS in the pause menu: `set_mission` only looks at missions
 that are already in the player's list, and nothing puts one there (`baseline/ui/pause-menu`, B14 and B15). So the
-screen can be recorded only with a mission put in by hand, and what our game does here is our choice.
+screen can be recorded only with a mission put in by hand, and what our game does is in "Decided by the coordinator".
 
 Covers: screen:missions, action:set_mission, map:spyder_citypark_house1
 Depends on: STORY-0238, STORY-0241, STORY-0250, STORY-0257, STORY-0400
@@ -56,6 +56,15 @@ No variable opens or closes a path here. The default state is enough.
 - `baseline/map/spyder_citypark_house1`
 - `baseline/ui/missions`
 - `baseline/event/achievement-maniac`
+
+## Decided by the coordinator
+
+Where upstream has a fault or leaves a choice, we do this:
+
+- **The player gets the mission at the YES**, together with the book. (`baseline/event/achievement-maniac` B2, B6)
+- **The trade needs both fossils and Shammer**, as upstream plays, not as its data says. (`baseline/ui/missions` B7, B8)
+- **At 100% MISSIONS leaves the menu**, as upstream. No reward and no message is added. (`baseline/ui/missions` B10;
+  `baseline/event/achievement-maniac` B4)
 
 ## Out of scope
 
