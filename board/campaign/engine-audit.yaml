@@ -386,7 +386,7 @@ screens:
   monster-storage:
     { status: differs, note: "Deliberate differences: 0248." }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
-  phone: { status: differs, note: "The phone and its map (0265), with a map drawn by us. Banking, contacts and radio are missing." }
+  phone: { status: differs, note: "The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415)." }
   missions: { status: missing, note: "states/mission.py" }
   trading: { status: missing, note: "states/transition_trading.py" }
   daycare: { status: missing, note: "states/daycare.py" }

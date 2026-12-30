@@ -71,7 +71,13 @@ export abstract class ViewScene extends Scene {
   }
 
   protected openMenu(lines: string[], canCancel = true): Menu {
-    const labels = lines.map((line) => t(line).toUpperCase());
+    return this.openLabels(
+      lines.map((line) => t(line).toUpperCase()),
+      canCancel,
+    );
+  }
+
+  private openLabels(labels: string[], canCancel: boolean): Menu {
     const menu = new ChoiceMenu(this, labels, canCancel);
     const view = this.open({
       update: (dt, hasFocus) => menu.update(dt, hasFocus, false),
@@ -84,8 +90,16 @@ export abstract class ViewScene extends Scene {
   }
 
   /** A menu for one choice. */
-  protected async ask(lines: string[]): Promise<number | undefined> {
-    const menu = this.openMenu(lines);
+  protected ask(lines: string[]): Promise<number | undefined> {
+    return this.askOnce(this.openMenu(lines));
+  }
+
+  /** The same, with the texts as they are, not in capitals. */
+  protected askLabels(labels: string[]): Promise<number | undefined> {
+    return this.askOnce(this.openLabels(labels, true));
+  }
+
+  private async askOnce(menu: Menu): Promise<number | undefined> {
     const chosen = await menu.next();
     menu.close();
     return chosen;

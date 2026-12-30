@@ -362,16 +362,29 @@ export function pickerHelp(): string[] {
 
 const PICKER: Rect = { x: 64, y: 36, w: 128, h: 72 };
 
-/** Asks for a number from 1 to `max`. */
+interface NumberPickerOptions {
+  title?: string;
+  min?: number;
+  step?: number;
+}
+
+/** Asks for a number up to `max`. */
 export class NumberPicker extends PcScreen {
   result?: number | "back";
-  protected count = 1;
+  protected count: number;
+  private title: string;
+  private min: number;
+  private step: number;
 
   constructor(
     scene: Scene,
     private max: number,
+    { title = t("select_number"), min = 1, step = 1 }: NumberPickerOptions = {},
   ) {
     super(scene);
+    this.title = title;
+    this.min = this.count = min;
+    this.step = step;
   }
 
   protected finish(key: "confirm" | "back"): void {
@@ -379,9 +392,9 @@ export class NumberPicker extends PcScreen {
   }
 
   protected move(arrow: ArrowKey): void {
-    if (arrow === "right") this.count = Math.min(this.max, this.count + 1);
-    else if (arrow === "left") this.count = Math.max(1, this.count - 1);
-    else playSound(MOVE_SOUND);
+    if (arrow === "up" || arrow === "down") return playSound(MOVE_SOUND);
+    const count = this.count + (arrow === "right" ? this.step : -this.step);
+    if (count >= this.min && count <= this.max) this.count = count;
   }
 
   protected paint(): void {
@@ -391,7 +404,7 @@ export class NumberPicker extends PcScreen {
   protected draw(zoom: number): void {
     const { x, y } = PICKER;
     this.window(PICKER, zoom);
-    this.text(t("select_number"), x + 1, y + 1, HEADING_LETTER, zoom);
+    this.text(this.title, x + 1, y + 1, HEADING_LETTER, zoom);
 
     const middle = SCREEN_W / 2;
     const number = String(this.count);

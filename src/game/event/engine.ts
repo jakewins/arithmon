@@ -81,6 +81,7 @@ import "./actions/modifyMoney";
 import "./actions/setEconomy";
 import "./actions/setBill";
 import "./actions/addTracker";
+import "./actions/tuneRadio";
 import "./actions/modifyBill";
 import "./conditions/moneyIs";
 import "./conditions/billExists";

@@ -29,7 +29,6 @@ stubAction("daycare");
 stubAction("dojo_method");
 stubAction("char_plague");
 stubAction("quarantine");
-stubAction("tune_radio");
 stubAction("change_taste");
 stubAction("add_step_tracker");
 stubAction("remove_step_tracker");

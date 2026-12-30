@@ -180,7 +180,7 @@ spyder_nimrod_middle:
 spyder_timber_town:
   "Stop! - Scoop":
     because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."
-    story: STORY-0297
+    story: STORY-0415
   Seen Timber 1:
     because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0297

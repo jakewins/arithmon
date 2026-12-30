@@ -433,6 +433,14 @@ describe("saves", () => {
       return session.seenTowns;
     };
 
+    it("come back with the money in the bank", () => {
+      session.bank = 300;
+      expect(load(() => (session.bank = 0))).toEqual(session.seenTowns);
+      expect(session.bank).toBe(300);
+      load((save) => delete save.bank);
+      expect(session.bank).toBe(0);
+    });
+
     it("stay in a save, in their order", () => {
       session.seenTowns = ["leather_town", "cotton_town"];
       expect(load(() => {})).toEqual(["leather_town", "cotton_town"]);

@@ -4,7 +4,7 @@ import { TOWNS, type Town } from "../data/towns";
 import { wrapLines } from "../event/ui/dialogBox";
 import { t } from "../i18n";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import type { ArrowKey, MenuKey } from "./keys";
+import type { ArrowKey } from "./keys";
 import { BLACK, HEADING_LETTER, MOVE_SOUND, PcScreen, SCREEN, SMALL_LETTER } from "./pcScreens";
 
 // The screens of the Nu Phone. Sizes are for the 256x144 screen, from baseline/ui/phone and phone-map.
@@ -39,18 +39,15 @@ export class PhoneHome extends PcScreen {
     super(scene);
   }
 
-  /** Without an app there is nothing to choose. */
-  press(key: MenuKey): void {
-    if (key === "back" || this.apps.length > 0) super.press(key);
-  }
-
   protected finish(key: "confirm" | "back"): void {
+    if (key === "confirm" && this.apps.length === 0) return;
     const part = this.stop % 2 === 0 ? "picture" : "name";
     this.result ??= key === "back" ? "back" : { app: this.stop >> 1, part };
   }
 
   protected move(arrow: ArrowKey): void {
     const count = 2 * this.apps.length;
+    if (count === 0) return;
     const isVertical = arrow === "up" || arrow === "down";
     const step = isVertical ? 1 : 2;
     const isBack = arrow === "up" || arrow === "left";

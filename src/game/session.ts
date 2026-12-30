@@ -95,6 +95,8 @@ export interface GameSession {
   shopStock: Record<string, number>;
   /** Towns that the map of the phone names, as upstream's slugs, the first seen first. */
   seenTowns: string[];
+  /** Money in the bank, which the phone moves to and from the wallet. */
+  bank: number;
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
   /** The battle background that `set_environment` chose. It stays on maps that choose none. */
@@ -170,6 +172,7 @@ function createSession(): GameSession {
     npcBags: new Map(),
     shopStock: {},
     seenTowns: [],
+    bank: 0,
     bills: {},
     environment: "grass",
     inside: false,

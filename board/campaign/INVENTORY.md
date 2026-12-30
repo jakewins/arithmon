@@ -36,7 +36,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 2176 | 99 | 174 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 35 | 24 | 19 | 9 |
+| Actions | 87 | 35 | 24 | 18 | 10 |
 | Conditions | 39 | 12 | 8 | 3 | 16 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
@@ -310,7 +310,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
-| tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
+| tune_radio | unverified | 2 | paper_rival_bedroom, leather_house1 |  |
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
 | update_time | unverified | 1 | every map |  |
@@ -409,7 +409,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
-| phone | differs | The phone and its map (0265), with a map drawn by us. Banking, contacts and radio are missing. |
+| phone | differs | The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415). |
 | missions | missing | states/mission.py |
 | trading | missing | states/transition_trading.py |
 | daycare | missing | states/daycare.py |

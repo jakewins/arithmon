@@ -45,6 +45,7 @@ width and height on the 256x144 screen. Output `x` is what `capture.py x` prints
 
 ## Notes
 
+- The other screens: `baseline/ui/phone-map`, `baseline/ui/phone-banking` and `baseline/ui/radio`.
 - CONTACTS APP and RADIO APP have the same picture.
 
 ## Assets

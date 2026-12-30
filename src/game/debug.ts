@@ -234,6 +234,7 @@ export class DebugBridge {
         variables: p.gameVariables.toRecord(),
         money: p.money,
         bills: { ...session.bills },
+        bank: session.bank,
         seenTowns: [...session.seenTowns],
         darkPower: session.player.darkPower,
         // Exposed for QA scripts (e.g. STORY-0222 route2 env test) that need
