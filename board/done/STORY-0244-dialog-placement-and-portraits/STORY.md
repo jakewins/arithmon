@@ -49,6 +49,6 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [x] The inventory reports no missing and no differing campaign lines.
 - [x] No campaign line loses text, with the longest names. Text that needs more than four lines goes on to another page.
 - [x] Nothing that should be above an open dialog is below it, and the dialog goes away with its scene.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

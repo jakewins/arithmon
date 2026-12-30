@@ -113,3 +113,16 @@ All but the UNDER REPAIRS sign was run again after the rebase onto STORY-0400.
 **Changed scripts:** `paper-town-blockers-test` allows more presses, because its dialog has three pages.
 `shop-purchase-test` waits until "Welcome!" is drawn. `campaign-intro-playthrough` now passes to the end.
 `route2-billie-test` fails (a battle that does not end within 30 s), as STORY-0400 reports for `main`.
+
+## 2026-12-30: review passed
+
+Checked against both baselines, see `QA.md`. Rebased on `main` 0cd1b1a.
+
+**Changed in the review:**
+
+- `BagScene` (STORY-0257) gave the dialog box a string. It now gives a list with one page. TypeScript finds this.
+- `window.ts` listens to an event of the game, which a new lint rule refuses. The rule is about scene events, so
+  that line has an exception. The listener goes with its element: 400 dialogs left none.
+
+**Seen, and the same on main:** a press while the map fades out still starts a dialog, which the new map then
+removes. The player can read it again later.

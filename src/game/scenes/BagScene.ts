@@ -235,7 +235,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     }
     const problem = itemProblem(item, this.party, this.battle ? "combat" : "overworld");
     if (problem) {
-      const box = new DialogBox(this, problem);
+      const box = new DialogBox(this, [problem]);
       box.start();
       debugBridge.emit("dialog_opened", { text: problem });
       this.view = { mode: "message", box };

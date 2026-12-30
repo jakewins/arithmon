@@ -47,6 +47,8 @@ export class WindowCanvas {
     this.g = this.canvas.getContext("2d")!;
 
     const layer = () => this.layer();
+    // An event of the game, not of the scene. The element goes with its scene.
+    // eslint-disable-next-line no-restricted-syntax
     scene.game.events.on("prerender", layer);
     this.element.once("destroy", () => scene.game.events.off("prerender", layer));
   }

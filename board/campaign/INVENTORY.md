@@ -36,10 +36,10 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 10 | 30 | 25 | 22 |
+| Actions | 87 | 12 | 29 | 25 | 21 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
 | Mechanics | 18 | 5 | 5 | 7 | 1 |
-| Screens | 20 | 0 | 5 | 7 | 8 |
+| Screens | 20 | 2 | 4 | 7 | 7 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -56,7 +56,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 51 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
 Only 22 maps are real copies of upstream's layout.
 
-Campaign dialog uses 829 text keys. 2 are missing from our `en_US.po` and 10 read differently: spyder_flower_fisher2, spyder_flower_fisher1, spyder_papertown_mom5, spyder_papertown_daycare1, spyder_papertown_daycare2, spyder_papertown_grannypiper8, spyder_papertown_grannypiper3, spyder_papertown_grannypiper4, spyder_papertown_grannypiper1, spyder_mansion_drinkingbuddya2, spyder_top_barmaid, spyder_billing_cathedral1.
+Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 0 read differently.
 
 ## Maps
 
@@ -350,8 +350,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | teleport_faint | unverified | 1 | every map |  |
 | trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
 | transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve. |
-| translated_dialog | differs | 1006 | bedroom, paper_scoop, downstairs and 89 more | Ignores the avatar, place and style arguments. |
-| translated_dialog_choice | unverified | 109 | new game, bedroom, paper_scoop and 38 more |  |
+| translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
+| translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
 | tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
 | unlock_controls | unverified | 236 | bedroom, paper_scoop, paper_town and 60 more |  |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
@@ -433,8 +433,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | --- | --- | --- |
 | title | unverified | TitleScene |
 | character-creation | unverified | CutsceneScene with start_tuxemon.yaml |
-| dialog | differs | One box style at the bottom. No portraits, top or centre placement. |
-| choice-menu | unverified | translatedDialogChoice.ts |
+| dialog | matches | baseline/ui/dialog-box |
+| choice-menu | matches | baseline/ui/choice-menu |
 | pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
 | monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it. |
