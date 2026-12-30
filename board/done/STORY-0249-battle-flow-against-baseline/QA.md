@@ -50,3 +50,45 @@ an unpaid prize or a missing whiteout: route2-billie-test passes its "loss white
 
 The picture (0408), sound, touch, Marion's loss, Graf's and Marion's loss in the real place for a whiteout, a draw through
 `start_battle`, how long texts stay, and the locked fights other than Bjorn's.
+
+# Second review, 2026-12-30: PASS
+
+Checked on the branch with STORY-0235 in it, so with maps that load on the way. The first review's numbers were not repeated.
+
+## The whiteout rule
+
+| Case | Result |
+|---|---|
+| No monsters; one of two at zero | no whiteout |
+| All at zero with the menu open, or with a text open | waits, comes when it closes |
+| All at zero while a door's map change is under way | whiteout to the stored place |
+| All at zero in a clinic | stays; comes on the way out. No clinic has a battle |
+| Billie's first fight lost, in the whole intro | healed, the story goes on, the player walks |
+| Both flashbacks | not disturbed. The daycare one was only followed up to the daycare |
+| A draw through `start_battle` | healed, at the stored place, no prize |
+| An old save at zero on Route 1 | opens healed: in the bedroom without a place, at the healing center with one |
+
+## Lost battles, twice each, with real keys
+
+All eleven of `lost-battles-test`, and Cayden, the confused person, William and the Enforcer. After each: healed, statuses
+gone, at the stored place, walks, the same fight starts again. For the last four, Bjorn and a wild fight, also compared:
+money, items, experience, storage and bills are the same. Of the variables, only the battle's own record changes, and
+the answer to "Do you want a quick battle?".
+
+## A map that does not come after the loss
+
+| Case | Result |
+|---|---|
+| Each file 3 s late | "Loading", then the stored place, healed |
+| No answer at all, tried again twice | "This place did not load." with only "Try again". With the line back: the same place, healed, money the same. The next loss is normal |
+
+## Planted faults
+
+The guard on the event files fails for an item after Bjorn's battle and for a new locked fight that sets a variable. It
+passes a new fight without a lock, which is right: the whiteout stops that event. It looks only at the first battle of an
+event. An unpaid prize now fails `combat-scene.test.ts`, which this review added.
+
+## Not checked
+
+The picture (0408), sound, touch. `text-substitution` fails at the homemaker's text, on `main` too. By hand the same steps
+open the text, so it seems to be the script's timing on a busy machine. It passed before the rebase.

@@ -47,11 +47,11 @@ the picture itself. `mechanic/catching` is `baseline/item/tuxeball`.
 ## Acceptance Criteria
 
 - [x] Tests give upstream's numbers for damage, experience and catch chance on five worked examples taken from the baseline.
-- [ ] Billie's first fight and a wild fight on Route 1 match the baseline apart from Dark Power and math.
+- [x] Billie's first fight and a wild fight on Route 1 match the baseline apart from Dark Power and math.
 - [x] Wild battles give upstream's experience, `loser XP // loser level * exp_req_mod` (`tuxemon/combat/experience_strategies.py`), checked against the table below.
 - [x] Beating a trainer pays upstream's reward.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Experience in the wild, for reference

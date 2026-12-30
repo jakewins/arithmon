@@ -149,3 +149,9 @@ Kept, as decided by the coordinator. Upstream greys TUXEMON with two monsters an
   Stopping an event under a lock is left to STORY-0239.
 - `qa/lost-battles-test.ts` loses each of the 11 fights twice in a row, with real keys: all pass. So Billie on Route 2 comes again (B13).
 - Still different: our whiteout heals in a clinic at once. Upstream leaves it to the nurse (B17). For STORY-0239.
+
+## 2026-12-30: second review passed
+
+Rebased on STORY-0235. The reviewer added `combat-scene.test.ts` for the prize. For STORY-0238 (maps): Beaverbrook's fight
+in the radio tower runs under a lock and then sets `kernelquest:yes`, also after a loss. The guard in `whiteout.test.ts` fails there on
+purpose. Decide what a loss must do before the count in that test is changed.

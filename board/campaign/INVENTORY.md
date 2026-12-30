@@ -39,7 +39,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Actions | 87 | 14 | 31 | 25 | 17 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
 | Mechanics | 19 | 6 | 5 | 7 | 1 |
-| Screens | 22 | 3 | 6 | 7 | 6 |
+| Screens | 22 | 3 | 8 | 7 | 4 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -269,7 +269,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | access_pc | differs | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more | Shows one line of text. No kennel, locker or withdraw and deposit. |
 | add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
-| add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | Keeps the exp and money factors on the monster, but rewards do not use them yet (0249). |
+| add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246). |
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
 | add_tech | missing | 12 | dojo2 | Not registered. An event that names it breaks. |
 | add_tracker | missing | 7 | cotton_town, leather_town, flower_city and 2 more | Not registered. An event that names it breaks. |
@@ -410,7 +410,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
 | event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
-| whiteout | unverified | teleport_faint exists, but the campaign event that calls it is not loaded. |
+| whiteout | unverified | src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in a clinic too, and has no fade out (0239). A lost battle gives no reward, unlike upstream, by decision. |
 | day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
@@ -438,8 +438,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | bag | differs | BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items. |
 | journal | unverified | JournalScene |
 | shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
-| combat | unverified | CombatScene, with Dark Power and math problems by design |
-| level-up | unverified | LevelUpPopupScene |
+| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |
+| level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | missing | states/pc.py, pc_kennel.py, pc_locker.py |
