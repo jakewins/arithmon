@@ -78,27 +78,53 @@ describe("1.OA.D.7 problem generator", () => {
     }
   });
 
-  it("keeps numbers within 20 and sides within 22", () => {
-    for (let i = 0; i < 1000; i++) {
+  it("keeps numbers and sides from 0 to 20", () => {
+    for (let i = 0; i < 5000; i++) {
       const { left, right } = parseEquation(generate().question.content);
       for (const side of [left, right]) {
-        // STORY-0510 brings this down to 20.
-        expect(evalSide(side)).toBeLessThanOrEqual(22);
-        expect(evalSide(side)).toBeGreaterThanOrEqual(0);
-        for (const n of side.match(/\d+/g)!) expect(Number(n)).toBeLessThanOrEqual(20);
+        for (const n of [evalSide(side), ...side.match(/\d+/g)!.map(Number)]) {
+          expect(n).toBeGreaterThanOrEqual(0);
+          expect(n).toBeLessThanOrEqual(20);
+        }
       }
     }
   });
 
-  it("produces a mix of true and false equations", () => {
-    let trueCount = 0;
-    for (let i = 0; i < 200; i++) {
-      const answer = getCorrectAnswer(generate());
-      if (answer === "True") trueCount++;
+  it("is true about half the time in every form, and often has a minus", () => {
+    const answers = new Map<string, string[]>();
+    let withMinus = 0;
+    for (let i = 0; i < 20_000; i++) {
+      const problem = generate();
+      const { left, right } = parseEquation(problem.question.content);
+      const form = `${left} = ${right}`.replace(/\d+/g, "n");
+      if (form.includes("-")) withMinus++;
+      answers.set(form, [...(answers.get(form) ?? []), getCorrectAnswer(problem)]);
     }
-    // Expect roughly 50/50, allow wide margin
-    expect(trueCount).toBeGreaterThan(40);
-    expect(trueCount).toBeLessThan(160);
+    expect([...answers.keys()].sort()).toEqual([
+      "n + n = n + n",
+      "n + n = n - n",
+      "n - n = n + n",
+      "n = n",
+      "n = n + n",
+      "n = n - n",
+    ]);
+    for (const found of answers.values()) {
+      const share = found.filter((answer) => answer === "True").length / found.length;
+      expect(share).toBeGreaterThan(0.45);
+      expect(share).toBeLessThan(0.55);
+    }
+    expect(withMinus / 20_000).toBeGreaterThan(0.4);
+  });
+
+  it("ends the hints with the value of both sides, in short words", () => {
+    for (let i = 0; i < 1000; i++) {
+      const problem = generate();
+      const { left, right } = parseEquation(problem.question.content);
+      const [a, b] = [evalSide(left), evalSide(right)];
+      const last = problem.hints[2].content.replace(/\$/g, "").replace(/\n/g, " ");
+      const end = a === b ? `Both sides are ${a}. It is true.` : `${a} is not ${b}. It is false.`;
+      expect(last.endsWith(end), last).toBe(true);
+    }
   });
 
   it("has exactly one correct choice per problem", () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/1-oa-d8";
+import { valueOf } from "./_shownProblem";
 
 function getAnswer(problem: ReturnType<typeof generate>): number {
   const widget = Object.values(problem.question.widgets)[0];
@@ -27,71 +28,23 @@ describe("1.OA.D.8 problem generator", () => {
     expect(ids.size).toBe(20);
   });
 
-  it("answer is correct for all equation forms", () => {
-    for (let i = 0; i < 1000; i++) {
-      const problem = generate();
-      const answer = getAnswer(problem);
-      const content = problem.question.content;
-
-      // a + ? = c or a + _ = c
-      const addMissSecond = content.match(/\$(\d+)\s*\+\s*[?_\\]+\s*=\s*(\d+)\$/);
-      // ? + b = c or _ + b = c
-      const addMissFirst = content.match(/\$[?_\\]+\s*\+\s*(\d+)\s*=\s*(\d+)\$/);
-      // a - ? = c or a - _ = c
-      const subMissSub = content.match(/\$(\d+)\s*-\s*[?_\\]+\s*=\s*(\d+)\$/);
-      // ? - b = c or _ - b = c
-      const subMissMin = content.match(/\$[?_\\]+\s*-\s*(\d+)\s*=\s*(\d+)\$/);
-      // a + b = ? or a + b = _
-      const addMissSum = content.match(/\$(\d+)\s*\+\s*(\d+)\s*=\s*[?_\\]+\$/);
-      // a - b = ? or a - b = _
-      const subMissDiff = content.match(/\$(\d+)\s*-\s*(\d+)\s*=\s*[?_\\]+\$/);
-
-      if (addMissSecond) {
-        const a = parseInt(addMissSecond[1]);
-        const c = parseInt(addMissSecond[2]);
-        expect(answer).toBe(c - a);
-      } else if (addMissFirst) {
-        const b = parseInt(addMissFirst[1]);
-        const c = parseInt(addMissFirst[2]);
-        expect(answer).toBe(c - b);
-      } else if (subMissSub) {
-        const a = parseInt(subMissSub[1]);
-        const c = parseInt(subMissSub[2]);
-        expect(answer).toBe(a - c);
-      } else if (subMissMin) {
-        const b = parseInt(subMissMin[1]);
-        const c = parseInt(subMissMin[2]);
-        expect(answer).toBe(b + c);
-      } else if (addMissSum) {
-        const a = parseInt(addMissSum[1]);
-        const b = parseInt(addMissSum[2]);
-        expect(answer).toBe(a + b);
-      } else if (subMissDiff) {
-        const a = parseInt(subMissDiff[1]);
-        const b = parseInt(subMissDiff[2]);
-        expect(answer).toBe(a - b);
-      } else {
-        throw new Error(`Could not parse equation from: ${content}`);
-      }
-
-      expect(answer).toBeGreaterThanOrEqual(0);
-      expect(answer).toBeLessThanOrEqual(20);
-    }
-  });
-
-  it("produces all six equation forms", () => {
+  it("makes all 12 forms, with numbers from 0 to 20 and the right answer", () => {
     const forms = new Set<string>();
-    for (let i = 0; i < 500; i++) {
-      const content = generate().question.content;
-      if (content.match(/\$(\d+)\s*\+\s*[?_\\]+\s*=\s*(\d+)\$/)) forms.add("add-missing-second");
-      else if (content.match(/\$[?_\\]+\s*\+\s*(\d+)\s*=\s*(\d+)\$/))
-        forms.add("add-missing-first");
-      else if (content.match(/\$(\d+)\s*-\s*[?_\\]+\s*=\s*(\d+)\$/)) forms.add("sub-missing-sub");
-      else if (content.match(/\$[?_\\]+\s*-\s*(\d+)\s*=\s*(\d+)\$/)) forms.add("sub-missing-min");
-      else if (content.match(/\$(\d+)\s*\+\s*(\d+)\s*=\s*[?_\\]+\$/)) forms.add("add-missing-sum");
-      else if (content.match(/\$(\d+)\s*-\s*(\d+)\s*=\s*[?_\\]+\$/)) forms.add("sub-missing-diff");
+    for (let i = 0; i < 2000; i++) {
+      const problem = generate();
+      const equation = problem.question.content.match(/\$(.+)\$/)![1];
+      const [left, right] = equation.replace("?", `${getAnswer(problem)}`).split(" = ");
+      expect(valueOf(left), equation).toBe(valueOf(right));
+      for (const n of `${left} ${right}`.match(/\d+/g)!) expect(Number(n)).toBeLessThanOrEqual(20);
+      forms.add(equation.replace(/\d+/g, "n"));
     }
-    expect(forms.size).toBe(6);
+    const sides = ["+", "-"].flatMap((sign) => [
+      [`? ${sign} n`, "n"],
+      [`n ${sign} ?`, "n"],
+      [`n ${sign} n`, "?"],
+    ]);
+    const expected = sides.flatMap(([sum, lone]) => [`${sum} = ${lone}`, `${lone} = ${sum}`]);
+    expect([...forms].sort()).toEqual(expected.sort());
   });
 
   it("produces both numeric-input and radio widget types", () => {

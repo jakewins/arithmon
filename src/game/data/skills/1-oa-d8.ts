@@ -14,111 +14,73 @@ function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-type Form =
-  | "add_missing_second"
-  | "add_missing_first"
-  | "sub_missing_sub"
-  | "sub_missing_min"
-  | "add_missing_sum"
-  | "sub_missing_diff";
+type Unknown = "first" | "second" | "result";
 
-interface Equation {
-  display: string;
-  answer: number;
-  mistakes: number[];
-  form: Form;
+/** a + b = c or a - b = c, with all numbers from 0 to 20. */
+interface Numbers {
+  isAddition: boolean;
+  a: number;
+  b: number;
+  c: number;
 }
 
-function generateEquation(): Equation {
-  const form = pick<Form>([
-    "add_missing_second",
-    "add_missing_first",
-    "sub_missing_sub",
-    "sub_missing_min",
-    "add_missing_sum",
-    "sub_missing_diff",
-  ]);
+function pickNumbers(isAddition: boolean): Numbers {
+  const whole = randInt(2, 20);
+  const part = randInt(0, whole);
+  const rest = whole - part;
+  return isAddition
+    ? { isAddition, a: part, b: rest, c: whole }
+    : { isAddition, a: whole, b: part, c: rest };
+}
 
-  switch (form) {
-    case "add_missing_second": {
-      // a + ? = c
-      const c = randInt(2, 20);
-      const a = randInt(0, c);
-      const answer = c - a;
-      return { display: `$${a} + ? = ${c}$`, answer, mistakes: differenceMistakes(c, a), form };
-    }
-    case "add_missing_first": {
-      // ? + b = c
-      const c = randInt(2, 20);
-      const b = randInt(0, c);
-      const answer = c - b;
-      return { display: `$? + ${b} = ${c}$`, answer, mistakes: differenceMistakes(c, b), form };
-    }
-    case "sub_missing_sub": {
-      // a - ? = c
-      const a = randInt(2, 20);
-      const c = randInt(0, a);
-      const answer = a - c;
-      return { display: `$${a} - ? = ${c}$`, answer, mistakes: differenceMistakes(a, c), form };
-    }
-    case "sub_missing_min": {
-      // ? - b = c
-      const b = randInt(1, 19);
-      const c = randInt(0, 20 - b);
-      const answer = b + c;
-      return { display: `$? - ${b} = ${c}$`, answer, mistakes: sumMistakes(b, c), form };
-    }
-    case "add_missing_sum": {
-      // a + b = ?
-      const sum = randInt(2, 20);
-      const a = randInt(0, sum);
-      const b = sum - a;
-      return { display: `$${a} + ${b} = ?$`, answer: sum, mistakes: sumMistakes(a, b), form };
-    }
-    case "sub_missing_diff": {
-      // a - b = ?
-      const a = randInt(2, 20);
-      const b = randInt(0, a);
-      const answer = a - b;
-      return { display: `$${a} - ${b} = ?$`, answer, mistakes: differenceMistakes(a, b), form };
-    }
-  }
+function likelyMistakes({ isAddition, a, b, c }: Numbers, unknown: Unknown): number[] {
+  if (unknown === "result") return isAddition ? sumMistakes(a, b) : differenceMistakes(a, b);
+  if (isAddition) return differenceMistakes(c, unknown === "first" ? b : a);
+  return unknown === "first" ? sumMistakes(b, c) : differenceMistakes(a, c);
+}
+
+function wayToStart({ isAddition, a, b, c }: Numbers, unknown: Unknown): string {
+  if (unknown === "result") return `Work out $${a} ${isAddition ? "+" : "-"} ${b}$.`;
+  if (isAddition)
+    return `Start at $${unknown === "first" ? b : a}$.\nHow many more to get to $${c}$?`;
+  return unknown === "first"
+    ? `Take away $${b}$ and $${c}$ is left.\nPut them back together: $${c} + ${b}$.`
+    : `Start with $${a}$.\nOnly $${c}$ is left.\nHow many are gone?`;
 }
 
 let counter = 0;
 
 export function generate(): PerseusProblem {
-  const eq = generateEquation();
-  const id = `1-oa-d8-gen-${++counter}`;
+  const numbers = pickNumbers(Math.random() < 0.5);
+  const unknown = pick<Unknown>(["first", "second", "result"]);
+  const isLoneLeft = Math.random() < 0.5;
+
+  const { isAddition, a, b, c } = numbers;
+  const answer = { first: a, second: b, result: c }[unknown];
+  const equation = (shown: Record<Unknown, number | string>) => {
+    const sum = `${shown.first} ${isAddition ? "+" : "-"} ${shown.second}`;
+    return isLoneLeft ? `$${shown.result} = ${sum}$` : `$${sum} = ${shown.result}$`;
+  };
+  const all = { first: a, second: b, result: c };
 
   const useRadio = Math.random() < 0.3;
-  let widget: ProblemWidget;
-  let widgetKey: string;
-
-  if (useRadio) {
-    widget = makeRadioWidget(eq.answer, 0, 20, eq.mistakes);
-    widgetKey = "radio 1";
-  } else {
-    widget = {
-      type: "numeric-input",
-      options: { answers: [{ value: eq.answer, status: "correct" }] },
-    };
-    widgetKey = "numeric-input 1";
-  }
+  const widgetKey = useRadio ? "radio 1" : "numeric-input 1";
+  const widget: ProblemWidget = useRadio
+    ? makeRadioWidget(answer, 0, 20, likelyMistakes(numbers, unknown))
+    : { type: "numeric-input", options: { answers: [{ value: answer, status: "correct" }] } };
 
   return {
-    id,
+    id: `1-oa-d8-gen-${++counter}`,
     standard: "1.OA.D.8",
-    variant: eq.form,
+    variant: `${isAddition ? "add" : "subtract"}_missing_${unknown}_${isLoneLeft ? "lone_left" : "lone_right"}`,
     question: {
-      content: `**Find the missing number:**\n\n${eq.display}\n\n[[☃ ${widgetKey}]]`,
+      content: `**Find the missing number:**\n\n${equation({ ...all, [unknown]: "?" })}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },
     },
     hints: [
-      {
-        content: `Cover the ? and think about what number makes both sides equal.`,
-      },
-      { content: `The missing number is **${eq.answer}**.` },
+      { content: "$=$ means both sides are the same number." },
+      { content: wayToStart(numbers, unknown) },
+      { content: `${equation(all)}.\nThe missing number is $${answer}$.` },
     ],
   };
 }

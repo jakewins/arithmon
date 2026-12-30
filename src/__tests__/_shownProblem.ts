@@ -84,7 +84,7 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     },
   ],
   [
-    /^(?:Is this equation true or false\?\s+(.+) = (.+)|Is (.+) = (.+) true or false\?)$/,
+    /^(?:Is this true or false\?\s+(.+) = (.+)|Is (.+) = (.+) true or false\?)$/,
     (_, __, [, ...sides]) => {
       const [left, right] = sides.filter(Boolean).map(valueOf);
       return left === right ? "True" : "False";
@@ -166,7 +166,11 @@ export function falseStatements(hint: string, answer: string): string[] {
     return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
   });
   check(/(?:answer|missing number) is (\d+)\./g, ([a]) => a === answer);
-  check(/the equation is (true|false)/g, ([a]) => a === answer.toLowerCase());
+  check(/\bit is (true|false)/gi, ([a]) => a === answer.toLowerCase());
+  check(/(\d+) is not (\d+)/g, ([a, b]) => a !== b);
+  const equal = hint.match(/Both sides are (\d+)/)?.[1];
+  const values = [...hint.matchAll(/ = (\d+)/g)].map(([, value]) => value);
+  if (equal && values.some((value) => value !== equal)) found.push(`Both sides are ${equal}`);
   return found;
 }
 
