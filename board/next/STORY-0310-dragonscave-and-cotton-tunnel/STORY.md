@@ -67,6 +67,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Acceptance Criteria
 
+- [ ] Deferred from STORY-0241: fact B1 of `baseline/npc/spyder_drokoro` passes, it stands at (12,4).
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
