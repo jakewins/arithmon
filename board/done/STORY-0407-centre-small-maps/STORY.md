@@ -26,5 +26,5 @@ Touches: src/game/scenes/OverworldScene.ts
 - [x] On every real copy of a map smaller than the screen, the map is where upstream draws it, to the pixel.
 - [x] Both flashbacks, bubbles, tints, full-screen pictures and text boxes are still in place there.
 - [x] Large maps look as before.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

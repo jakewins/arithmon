@@ -13,3 +13,7 @@
 
 Checked against upstream with the camera and with the player on each tile of the 14 small maps that are real copies: no
 difference. The 8 large ones have the same camera positions as before (every third tile, all tiles in the art shop).
+
+## 2026-12-30: Review passed
+
+`QA.md` has the evidence. Two checked-in QA scripts fail on `main` too and need an update.
