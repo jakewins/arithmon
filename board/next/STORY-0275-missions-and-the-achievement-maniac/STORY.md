@@ -2,7 +2,7 @@
 
 ## Description
 
-A maniac in a house by the park gives a mission: revive both fossils and make a trade. Upstream has one campaign mission and a screen for it.
+A maniac in a house by the park gives a mission: get both fossils, get Shammer and trade a dog tuxemon to the Cat Girl. Upstream has one campaign mission and a screen for it.
 
 In upstream a player never gets the mission or sees MISSIONS in the pause menu: `set_mission` only looks at missions
 that are already in the player's list, and nothing puts one there (`baseline/ui/pause-menu`, B14 and B15). So the
@@ -11,6 +11,10 @@ screen can be recorded only with a mission put in by hand, and what our game doe
 Covers: screen:missions, action:set_mission, map:spyder_citypark_house1
 Depends on: STORY-0238, STORY-0241, STORY-0250, STORY-0257, STORY-0400
 Touches: src/game/scenes/PauseMenuScene.ts, src/game/scenes/MissionScene.ts, src/game/session.ts
+
+What upstream has is recorded in `baseline/ui/missions`. The trade counts only after both of the others (B7), although the
+data asks for one of them. He gives no reward: the book comes at the start, and at the end he says the same as before
+(`baseline/event/achievement-maniac`, B2 and B4).
 
 ## Known differences
 
@@ -64,7 +68,7 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] With the debug bridge, set each step's variables and watch the mission move on as upstream's does.
-- [ ] The reward (`book_wishes`) is given once.
+- [ ] The book (`book_wishes`) is given once, when the player says YES.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
