@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { clearSave, hasSave, loadGame, saveGame } from "../game/save";
 import { session } from "../game/session";
-import { skillTree } from "../game/skilltree";
+import { Monster } from "../game/model/Monster";
+import { SKILL_NODES, skillTree } from "../game/skilltree";
 
 // In-memory localStorage shim for vitest's node environment. save.ts wraps
 // every storage call in try/catch, but we want the actual round-trip
@@ -88,6 +89,60 @@ describe("save helpers", () => {
     clearSave();
     expect(Object.values(session.skillStates).filter((s) => s.box > 0 || s.passed)).toEqual([]);
     expect(skillTree.isUnlocked("1.OA.C.6")).toBe(false);
+  });
+
+  it.each<[string, (save: Record<string, unknown>, states: Record<string, unknown>) => void]>([
+    ["null skill", (_, states) => (states["K.OA.A.2"] = null)],
+    ["text for a skill", (_, states) => (states["K.OA.A.2"] = "box 3")],
+    ["no box", (_, states) => (states["K.OA.A.2"] = { lastSeen: 12 })],
+    ["box 9", (_, states) => (states["K.OA.A.2"] = { box: 9, lastSeen: 12 })],
+    ["box -1", (_, states) => (states["K.OA.A.2"] = { box: -1, lastSeen: 12 })],
+    ["box 1.5", (_, states) => (states["K.OA.A.2"] = { box: 1.5, lastSeen: 12 })],
+    ["no lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3 })],
+    ["negative lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3, lastSeen: -5 })],
+    ["unknown skill", (_, states) => (states["9.XX.A.1"] = { box: 3, lastSeen: 12 })],
+    ["no encounter", (save) => delete save.skillEncounter],
+    ["text for the encounter", (save) => (save.skillEncounter = "many")],
+    ["encounter before the skills", (save) => (save.skillEncounter = 1)],
+  ])("loads the rest of a save with damaged skill progress: %s", (_, damage) => {
+    clearSave();
+    session.player.name = "Frodo";
+    session.player.money = 777;
+    session.monsterStorage = [Monster.spawn("budaye", 7)];
+    SKILL_NODES.forEach(({ id }, i) => {
+      session.skillStates[id] = { box: 3, lastSeen: 480 + i, passed: true };
+    });
+    session.skillEncounter = 500;
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    damage(save, save.skillStates);
+    clearSave();
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+
+    loadGame();
+
+    expect(session.player).toMatchObject({ name: "Frodo", money: 777 });
+    expect(session.monsterStorage.map(({ slug, level }) => [slug, level])).toEqual([["budaye", 7]]);
+    const good = SKILL_NODES.filter(({ id }) => id !== "K.OA.A.2");
+    expect(good.map(({ id }) => session.skillStates[id])).toEqual(
+      good.map(({ id }) => ({
+        box: 3,
+        lastSeen: 480 + SKILL_NODES.findIndex((n) => n.id === id),
+        passed: true,
+      })),
+    );
+    expect(skillTree.getState("K.OA.A.2")!.passed).toBe(true);
+    const asked = new Set(Array.from({ length: 28 }, () => skillTree.getNextProblem().standard));
+    expect(asked.size).toBe(SKILL_NODES.length);
+  });
+
+  it.each([null, 5, "x", [], undefined])("loads a save with %j as its skills", (skillStates) => {
+    clearSave();
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    localStorage.setItem("arithmon_save", JSON.stringify({ ...save, skillStates }));
+    loadGame();
+    expect(skillTree.getNextProblem().standard).toBe("K.OA.A.5");
   });
 
   it("clearSave followed by loadGame yields no resume", () => {

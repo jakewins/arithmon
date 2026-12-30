@@ -220,7 +220,7 @@ export function loadGame(): SavedLocation | null {
   // Faint teleport
   session.faintTeleport = data.faintTeleport;
 
-  skillTree.restore(data.skillStates ?? {}, data.skillEncounter);
+  skillTree.restore(data.skillStates, data.skillEncounter);
 
   // Monster storage
   session.monsterStorage = deserializeMonsters(data.monsterStorage);

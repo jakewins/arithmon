@@ -58,3 +58,11 @@ One problem: a damaged skill record stops the game from starting (`todos/open/01
 - **Old saves:** 6,240 sets of skill progress made with the code of `main` and of c874b0f: no asked skill closed, no box, `lastSeen` or problem count changed. Three full saves from each version load through Continue in the running game.
 - **Skills that wait again:** true, and harmless. No screen shows skills. The starting skill and all asked skills stay open, so there is always a problem. At 80% right, 40% of saves with 5 to 7 problems have one, 2% after 25. It opens again after about 10 problems (median). Every save could still reach all skills.
 - **Fewer Kindergarten problems:** true. Own simulation, 85% right in Kindergarten and 40% in grade 1, 500 problems: 22% before, 16% now; longest run without one 27 before, 36 now (medians). The cause is that skills stay open, not the new links. A change to how skills are chosen is a new story.
+
+## 2026-12-30: Fixed: damaged skill records
+
+`restore()` now checks each record and never throws. `box` must be a whole number from 0 to 4 and `lastSeen` a whole number of 0 or more. A record that fails counts as missing, so it starts passed if it comes before a skill the player was asked, and at box 0 if not. Skills the game does not know are dropped. If `skillEncounter` is missing, damaged or smaller than some `lastSeen`, the largest `lastSeen` takes its place.
+
+- `save.test.ts`: 12 kinds of damage. Name, money, stored monster and all other skills load, and the next 28 problems come from all 14 skills. Five wrong values for the whole of `skillStates` load as a new start.
+- The reviewer's `saves.ts`: no case throws, and each asks all 14 skills in 300 problems. 6,240 old saves: no asked skill closed, nothing changed.
+- The reviewer's `boot.ts` in the running game: saves with a null skill and with no `box` reach the title screen and Continue.

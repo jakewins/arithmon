@@ -33,6 +33,18 @@ export const SKILL_NODES: SkillNode[] = [
 const BOX_WEIGHT = [1, 2, 4, 8, 16] as const;
 const PASS_BOX = 2;
 
+function isCount(value: unknown): value is number {
+  return Number.isSafeInteger(value) && (value as number) >= 0;
+}
+
+/** Null if the saved record is missing or damaged. */
+function parseSkillState(saved: unknown): SkillState | null {
+  if (typeof saved !== "object" || saved === null) return null;
+  const { box, lastSeen, passed } = saved as Partial<Record<keyof SkillState, unknown>>;
+  if (!isCount(box) || box >= BOX_WEIGHT.length || !isCount(lastSeen)) return null;
+  return passed === true || box >= PASS_BOX ? { box, lastSeen, passed: true } : { box, lastSeen };
+}
+
 /**
  * Manages math problem selection using Leitner spaced-repetition.
  *
@@ -73,28 +85,39 @@ export class SkillTree<Id extends string = SkillNodeId> {
   }
 
   /**
-   * Takes over the skill progress from a save. A node that is not in the save, but comes before
-   * a node that the player was asked, starts passed: its skill is newer than the save.
+   * Takes over the skill progress from a save, which may be damaged. A node with no good record
+   * that comes before a node the player was asked starts passed: its skill is probably new.
    */
-  restore(saved: Record<string, SkillState>, encounter: number): void {
-    const earlier = new Set<string>();
-    const addPrerequisites = (id: Id) => {
+  restore(savedStates: unknown, savedEncounter: unknown): void {
+    this.reseed();
+    const { session } = this;
+    const loaded = new Set<Id>();
+    for (const id of this.nodes.keys()) {
+      const state = parseSkillState((savedStates as Record<string, unknown> | null)?.[id]);
+      if (!state) continue;
+      session.skillStates[id] = state;
+      loaded.add(id);
+    }
+    // An encounter before some `lastSeen` would keep that skill away for a long time.
+    session.skillEncounter = Math.max(
+      isCount(savedEncounter) ? savedEncounter : 0,
+      ...[...loaded].map((id) => session.skillStates[id].lastSeen),
+    );
+
+    const visited = new Set<Id>();
+    const passMissingPrerequisites = (id: Id) => {
       for (const prerequisite of this.nodes.get(id)?.prerequisites ?? []) {
-        if (earlier.has(prerequisite)) continue;
-        earlier.add(prerequisite);
-        addPrerequisites(prerequisite);
+        if (visited.has(prerequisite)) continue;
+        visited.add(prerequisite);
+        if (!loaded.has(prerequisite)) {
+          const lastSeen = session.skillEncounter;
+          session.skillStates[prerequisite] = { box: PASS_BOX, lastSeen, passed: true };
+        }
+        passMissingPrerequisites(prerequisite);
       }
     };
-    for (const id of this.nodes.keys()) if (saved[id]?.lastSeen > 0) addPrerequisites(id);
-
-    this.reseed();
-    this.session.skillEncounter = encounter;
-    for (const id of earlier) {
-      this.session.skillStates[id] = { box: PASS_BOX, lastSeen: encounter, passed: true };
-    }
-    for (const [id, state] of Object.entries(saved)) {
-      const passed = state.passed || state.box >= PASS_BOX;
-      this.session.skillStates[id] = passed ? { ...state, passed } : { ...state };
+    for (const id of loaded) {
+      if (session.skillStates[id].lastSeen > 0) passMissingPrerequisites(id);
     }
   }
 
