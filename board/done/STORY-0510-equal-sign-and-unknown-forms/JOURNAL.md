@@ -17,3 +17,11 @@
 - `qa/math-variants.ts`: 0 faults of 36 for the two skills. Looked at each picture, also with `-hint`, `-list` and `-wrong`, and at every shape of hint for true and for false:
   - `math-1.OA.D.7-<form>-radio` and `-dropdown`, with the forms `number_and_number`, `number_and_sum`, `number_and_difference`, `sum_and_sum`, `sum_and_difference`, `difference_and_sum`.
   - `math-1.OA.D.8-<add|subtract>_missing_<first|second|result>_lone_<left|right>-numeric-input` and `-radio`.
+
+## 2026-12-30: Review passed
+
+- Own solver on the shown text, 20,000 problems for each skill: every answer is right, one choice is right, all numbers and sides are 0-20, and the hints lead to the answer.
+- 100,000 problems of 1.OA.D.7: 60% have a minus, each form is true in 50-51%.
+- The two patterns are fine. "The right side starts with the left value" (13.5%, always false) needs the left side worked out first, and is the mistake that the standard's example 4 + 1 = 5 + 2 is about. "The same numbers on both sides" (6.7%, true in 80%) is the standard's 5 + 2 = 2 + 5.
+- All six forms and all 12 unknown forms are in grade 1: the standards name or include each one.
+- Looked at the pictures of every form with hint, list and wrong answer.
