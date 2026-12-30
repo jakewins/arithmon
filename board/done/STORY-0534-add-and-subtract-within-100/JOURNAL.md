@@ -41,3 +41,16 @@ It opens when 1.NBT.C.4, C.5, C.6 and 2.OA.B.2 are passed. Problems until the fi
 - `qa/math-variants.ts 2.NBT.B.5`: 0 of 8 have faults. Looked at all 24 pictures, `qa/screenshots/math-2.NBT.B.5-` `plus`, `minus`, `missing_in_plus` and `missing_in_minus`, `-numeric-input` and `-radio`, plain, `-hint` and `-wrong`, and at the skill screen (`skills-2-nbt-b5.png`): name, example and lines are clear.
 - Records of 9, 19 and 23 passed skills load with nothing closed or changed. Not tried through the Load screen.
 - The fixed limits of `skilltree.test.ts` hold with 24 skills.
+
+## 2026-12-30: Review passed, with one hint made clearer
+
+**Changed in review:** the second hint of "82 - 47" ended with "Now take away 7 more.", and the last one took away 2 and then 5 without a word about it. The second now says "Now take away 7 more: first 2, then 5." The other minus hints already gave their step.
+
+- **Own solver** on 80,000 problems, from the shown text alone: every answer right, one right choice each, every step in the hints true. Each kind makes or opens a ten in 49 to 51%.
+- **Choices:** the right one is the smallest to the largest in 25, 24, 25 and 25%. Real mistakes are offered often: the forgotten ten in 76%, the smaller digit taken from the bigger in 74%, a ten not opened in 53%, both numbers added for a missing one in 91%.
+- **A guess rule to know of:** the number that shares its tens and its ones with most others is right in 80%, because the wrong ones are one or ten off. Fine for a first grader, who will not see it.
+- **Pictures at 256 by 144:** each of the 11 kinds of hints with both widgets, each hint, wrong and right: 22 problems, 128 screenshots, no fault. Looked at 53.
+- **When he first sees it,** median of 300 at 85%: 66 in a new game (69 with all 35 skills), 10 with all up to grade 1 passed.
+- **Limits of STORY-0547** with 24 skills: struggling 51.7% right, 7 wrong in a row. One weak branch 58.1% or more, but 51.4% if its Kindergarten skills are weak too. Kindergarten 6.7%. Longest wait at 97%: 119. Never two new skills in a row.
+- **Skill screen:** four lines from what it waits for, and the names fit on two lines.
+- 12 saves with 19 skills through the real Load screen: nothing closed or changed.
