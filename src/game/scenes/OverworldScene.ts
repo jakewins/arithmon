@@ -30,6 +30,7 @@ import {
   WALK_SPEED,
   advanceStep,
   placeWalker,
+  restTile,
   startStep,
   walkTowards,
   walkerPosition,
@@ -40,8 +41,7 @@ import {
 import { preloadWindowArt } from "../event/ui/window";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
-import { updateSaveLocation, saveGame } from "../save";
-import { consumeSavedLocation } from "../save";
+import { consumeSavedLocation, saveGame } from "../save";
 import { onSceneEvent } from "../sceneEvents";
 import { rescueTile } from "../world/rescue";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
@@ -143,7 +143,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   init(data: OverworldInitData = {}) {
-    // On first boot, check for a saved location to resume from
+    // After a load, the player starts on the saved tile.
     this.isLoaded = data.mapKey === undefined;
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
@@ -153,8 +153,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
     this.spawnFacing = data.spawnFacing ?? (saved?.facing as Direction) ?? DEFAULT_SPAWN.facing;
     restoreLook(session.player);
-    updateSaveLocation(this.mapKey, this.spawnTileX, this.spawnTileY, this.spawnFacing);
-    saveGame();
     this.teleporting = false;
     this.inCombat = false;
     this.interactPressed = false;
@@ -578,7 +576,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   /** Old saves can hold a place that is now solid, and doors to an unfinished map can miss it. */
   private leaveClosedTile(events: EventDef[]): void {
-    const { tileX, tileY, facing } = this.playerWalker;
+    const { tileX, tileY } = this.playerWalker;
     const isMap = (mapKey: string) =>
       isKnownMap(mapKey) && !(this.isLoaded && mapKey === CUT_OFF_MAP);
     const tile = rescueTile(this.collision, events, { x: tileX, y: tileY }, isMap);
@@ -587,8 +585,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       `${this.mapKey}: no way out from ${tileX},${tileY}, so moved to ${tile.x},${tile.y}`,
     );
     placeWalker(this.playerWalker, tile);
-    updateSaveLocation(this.mapKey, tile.x, tile.y, facing);
-    saveGame();
   }
 
   private drawWalkers(): void {
@@ -608,10 +604,10 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   /** Save where the player stands, as the pause menu's Save does upstream. */
-  saveHere(): boolean {
-    const { tileX, tileY, facing } = this.playerWalker;
-    updateSaveLocation(this.mapKey, tileX, tileY, facing);
-    return saveGame();
+  saveHere(slot: number, screenshot?: string): boolean {
+    const { x, y } = restTile(this.playerWalker);
+    const location = { mapKey: this.mapKey, tileX: x, tileY: y, facing: this.playerWalker.facing };
+    return saveGame(slot, location, screenshot);
   }
 
   private startMathProblem() {

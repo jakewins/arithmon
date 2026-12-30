@@ -1,4 +1,4 @@
-import { launchGame, setupGame, getState, screenshot } from "./harness";
+import { launchGame, setupGame, getState, screenshot, getEvents } from "./harness";
 import type { Page } from "@playwright/test";
 
 /** Press a key via document dispatch (Phaser listens on document). */
@@ -16,6 +16,55 @@ async function pressKey(page: Page, keyCode: number) {
 const KEY_UP = 38;
 const KEY_DOWN = 40;
 const KEY_ENTER = 13;
+const KEY_ESC = 27;
+
+async function waitForSlots(page: Page, view: "list" | "question" | "message") {
+  await page.waitForFunction((wanted) => {
+    const slots = window.A?.getState().saveSlots as { view: string; ready: boolean } | undefined;
+    return slots?.view === wanted && slots.ready;
+  }, view);
+}
+
+async function isMenuOpen(page: Page): Promise<boolean> {
+  const events = await getEvents(page);
+  return events.some(({ type }) => type === "pause_menu_opened");
+}
+
+/** Save as a player does. The pause menu goes from Tuxemon over Journal and Bag to Save. */
+async function saveInSlot1(page: Page) {
+  // The menu does not open while the map starts, so try until it does.
+  for (let i = 0; i < 30 && !(await isMenuOpen(page)); i++) {
+    await pressKey(page, KEY_ESC);
+    await page.waitForTimeout(200);
+  }
+  for (let i = 0; i < 3; i++) await pressKey(page, KEY_DOWN);
+  await pressKey(page, KEY_ENTER);
+  await waitForSlots(page, "list");
+  await pressKey(page, KEY_ENTER);
+  await waitForSlots(page, "message");
+}
+
+/** Phaser gives a scene all keys of a frame again for each new one. Each must still count once. */
+async function keepWithKeysInOneFrame(page: Page) {
+  await pressKey(page, KEY_ENTER); // Closes "Saved!". The menu is still on Save.
+  await page.waitForTimeout(200);
+  await pressKey(page, KEY_ENTER);
+  await waitForSlots(page, "list");
+  await pressKey(page, KEY_ENTER);
+  await waitForSlots(page, "question");
+  await page.evaluate(
+    (keyCodes) => {
+      for (const keyCode of keyCodes) {
+        document.dispatchEvent(new KeyboardEvent("keydown", { keyCode, bubbles: true }));
+        document.dispatchEvent(new KeyboardEvent("keyup", { keyCode, bubbles: true }));
+      }
+    },
+    [KEY_DOWN, KEY_ENTER],
+  );
+  await waitForSlots(page, "list");
+  const slots = await page.evaluate(() => window.A!.getState().saveSlots as { slots: string[] });
+  await expect(slots.slots[0] === "used", `KEEP must keep the save, got ${slots.slots[0]}`);
+}
 
 interface TitleState {
   scene: string;
@@ -76,13 +125,13 @@ async function main() {
   await screenshot(page, "title-screen-new-game-cutscene");
   await session1.close();
 
-  // --- Pass 2: With a save in place. Title shows Load Game first, and
-  //     selecting it resumes from the saved map.
+  // --- Pass 2: With a save in place. Title shows Load first, and choosing
+  //     its slot resumes from the saved map.
   const session2 = await launchGame();
-  // setupGame teleports past the title and persists a save (via OverworldScene.init).
-  await setupGame(session2.page, { map: "spyder_paper_town", tileX: 10, tileY: 12 });
-  // Reload so we boot from a "save exists" state. TitleScene should now show
-  // Load Game.
+  await setupGame(session2.page, { map: "spyder_paper_town", tileX: 14, tileY: 9 });
+  await saveInSlot1(session2.page);
+  await keepWithKeysInOneFrame(session2.page);
+  // Reload so we boot from a "save exists" state. TitleScene should now show Load.
   await session2.page.reload();
   await session2.page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
 
@@ -115,7 +164,10 @@ async function main() {
     `expected load_game after Up, got ${state.title?.selectedOption}`,
   );
 
-  // Press Enter to confirm Load Game.
+  // Press Enter for Load, and again for slot 1.
+  await pressKey(session2.page, KEY_ENTER);
+  await waitForSlots(session2.page, "list");
+  await screenshot(session2.page, "title-screen-load-slots");
   await pressKey(session2.page, KEY_ENTER);
   await session2.page.waitForFunction(() => window.A?.getState().scene === "OverworldScene", null, {
     timeout: 10_000,
@@ -123,15 +175,15 @@ async function main() {
   state = (await getState(session2.page)) as unknown as TitleState;
   await expect(
     state.scene === "OverworldScene",
-    `expected OverworldScene after Load Game, got ${state.scene}`,
+    `expected OverworldScene after Load, got ${state.scene}`,
   );
   // Verify we resumed at the saved map+tile.
   const fullState = (await getState(session2.page)) as unknown as {
     player?: { tileX: number; tileY: number };
   };
   await expect(
-    fullState.player?.tileX === 10 && fullState.player?.tileY === 12,
-    `expected resume at (10,12), got (${fullState.player?.tileX},${fullState.player?.tileY})`,
+    fullState.player?.tileX === 14 && fullState.player?.tileY === 9,
+    `expected resume at (14,9), got (${fullState.player?.tileX},${fullState.player?.tileY})`,
   );
   await screenshot(session2.page, "title-screen-load-game-confirmed");
 

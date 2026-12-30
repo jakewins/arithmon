@@ -30,10 +30,10 @@ From source, not yet observed: three slots, each with the player's name and the 
 
 ## Acceptance Criteria
 
-- [ ] A save from the live game appears in slot 1 and loads with party, items, money, story and skill progress unchanged.
-- [ ] Nothing saves except what saves upstream. Resting, battles and doors do not.
-- [ ] Load puts the player on the tile and facing they saved with.
-- [ ] A refused write (storage full or blocked) is shown to the player and keeps the old save.
-- [ ] New Game does not remove saves, if upstream does not.
+- [x] A save from the live game appears in slot 1 and loads with party, items, money, story and skill progress unchanged.
+- [x] Nothing saves except what saves upstream. Resting, battles and doors do not.
+- [x] Load puts the player on the tile and facing they saved with.
+- [x] A refused write (storage full or blocked) is shown to the player and keeps the old save.
+- [x] New Game does not remove saves, if upstream does not.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -24,6 +24,7 @@ import "./actions/charFace";
 import "./actions/lockControls";
 import "./actions/unlockControls";
 import "./actions/removeNpc";
+import "./actions/autosave";
 import "./actions/wait";
 import "./actions/pathfind";
 import "./actions/translatedDialogChoice";

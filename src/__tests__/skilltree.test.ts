@@ -194,11 +194,11 @@ describe("SkillTree Leitner progression", () => {
   });
 
   // Regression for STORY-0204: TitleScene's "New Game" runs
-  // clearSave() -> resetSession(), which `Object.assign(session, fresh)`
+  // resetGame() -> resetSession(), which `Object.assign(session, fresh)`
   // replaces session.skillStates with a fresh {} — wiping the entries
   // register() set up at module load. getNextProblem() would then read
   // an undefined entry and throw TypeError on .lastSeen. The fix re-seeds
-  // states via skillTree.reseed() inside clearSave(); this test exercises
+  // states via skillTree.reseed() inside resetGame(); this test exercises
   // reseed() directly so the unit-test layer also covers the failure mode.
   it("reseed() restores state entries after session.skillStates is replaced", () => {
     // Mimic Object.assign(session, fresh) blowing away skillStates while

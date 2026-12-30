@@ -16,12 +16,8 @@ import { LevelUpPopupScene } from "./scenes/LevelUpPopupScene";
 import { ShopScene } from "./scenes/ShopScene";
 import { BagScene } from "./scenes/BagScene";
 import { unlockAudioOnInput } from "./audio";
+import { SaveSlotsScene } from "./scenes/SaveSlotsScene";
 import { debugBridge } from "./debug";
-import { loadGame } from "./save";
-
-// Restore saved session state (monsters, inventory, variables, etc.)
-// before Phaser boots, so OverworldScene.init sees the restored data.
-loadGame();
 
 const config: Phaser.Types.Core.GameConfig = {
   type: AUTO,
@@ -55,6 +51,7 @@ const config: Phaser.Types.Core.GameConfig = {
     LevelUpPopupScene,
     ShopScene,
     BagScene,
+    SaveSlotsScene,
     // Last, so that they are in front of the others.
     PictureScene,
     MapWaitScene,

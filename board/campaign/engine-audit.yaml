@@ -258,7 +258,7 @@ mechanics:
       note: "scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in.",
     }
 screens:
-  title: { status: unverified, note: "TitleScene" }
+  title: { status: unverified, note: "TitleScene. Load and Autosave as upstream." }
   character-creation: { status: unverified, note: "CutsceneScene with start_tuxemon.yaml" }
   dialog: { status: matches, note: "baseline/ui/dialog-box" }
   choice-menu: { status: matches, note: "baseline/ui/choice-menu" }
@@ -267,7 +267,7 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card.",
+      note: "Has Tuxemon, Journal, Bag, Save, Load, Options (sound only) and Close. Upstream adds missions, phone and player card.",
     }
   party: { status: unverified, note: "PartyScreen" }
   monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping." }
@@ -280,7 +280,11 @@ screens:
   shop: { status: differs, note: "ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop." }
   combat: { status: unverified, note: "CombatScene, with Dark Power and math problems by design" }
   level-up: { status: unverified, note: "LevelUpPopupScene" }
-  save-and-load: { status: unverified, note: "One browser save. Upstream has slots." }
+  save-and-load:
+    {
+      status: differs,
+      note: "SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load.",
+    }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
   monster-storage: { status: missing, note: "states/pc.py, pc_kennel.py, pc_locker.py" }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }

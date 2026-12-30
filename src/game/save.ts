@@ -1,12 +1,32 @@
-import { session, resetSession, type BattleResult, type SkillState } from "./session";
+import {
+  session,
+  resetSession,
+  type BattleResult,
+  type GameSession,
+  type SkillState,
+} from "./session";
+import { cutMusic } from "./audio";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { Monster } from "./model/Monster";
+import type { StatusInstance } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
+import { MAP_REGISTRY } from "./data/maps";
 import { MONSTERS } from "./data/monsters";
 import { TECHNIQUES } from "./data/techniques";
 import { skillTree } from "./skilltree";
 
-const SAVE_KEY = "arithmon_save";
+/** Players choose from slots 1 to 6, as upstream. */
+export const SAVE_SLOTS = [1, 2, 3, 4, 5, 6];
+/** Only the `autosave` action writes here. */
+export const AUTOSAVE_SLOT = 0;
+
+/**
+ * Slot 1 is the key of the one save that the game had before slots. So that save needs no
+ * conversion, and a tab with the old game still writes to a place that we read.
+ */
+function slotKey(slot: number): string {
+  return slot === 1 ? "arithmon_save" : `arithmon_save_${slot}`;
+}
 
 interface SavedMonster {
   slug: string;
@@ -15,17 +35,26 @@ interface SavedMonster {
   currentHp: number;
   /** Technique slugs the player has equipped (may differ from default moveset). */
   techniques: string[];
+  /** Not in saves from before the slots. */
+  status?: StatusInstance[];
 }
 
-interface SavedLocation {
+export interface SavedLocation {
   mapKey: string;
   tileX: number;
   tileY: number;
   facing: string;
 }
 
+/** Maps whose key changed after the game began to save. Only `cotton_town` did, in May 2026. */
+const RENAMED_MAPS: Record<string, string> = { cotton_town: "spyder_cotton_town" };
+
 interface SaveData {
   version: 1;
+  /** Local time, as in `2026-12-30 10:25`. Not in saves from before the slots. */
+  time?: string;
+  /** The map without menus, as a data URL. */
+  screenshot?: string;
   player: {
     name: string;
     gender: string | null;
@@ -51,7 +80,16 @@ interface SaveData {
   battleResults?: BattleResult[];
   /** Only in saves from before `battleResults`: the last outcome for each trainer. */
   battleOutcomes?: Record<string, string>;
+  /** Not in saves from before the slots. */
+  bills?: Record<string, number>;
+  kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean }>;
 }
+
+/** What the save and load screens show of a slot. */
+export type SlotContent =
+  | { state: "empty" }
+  | { state: "damaged" }
+  | { state: "used"; name: string; time?: string; screenshot?: string };
 
 function serializeMonster(m: Monster): SavedMonster {
   return {
@@ -60,6 +98,7 @@ function serializeMonster(m: Monster): SavedMonster {
     totalXp: m.totalXp,
     currentHp: m.currentHp,
     techniques: m.techniques.map((t) => t.slug),
+    status: m.status,
   };
 }
 
@@ -83,6 +122,7 @@ function deserializeMonster(s: SavedMonster): Monster {
     const techs = s.techniques.map((slug) => TECHNIQUES[slug]).filter((t) => t != null);
     if (techs.length > 0) m.techniques = techs;
   }
+  m.status = s.status ?? [];
   return m;
 }
 
@@ -92,15 +132,7 @@ function resultsFromOldSave(outcomes: Record<string, string>): BattleResult[] {
   );
 }
 
-/** Current player location, updated by OverworldScene. */
-let currentLocation: SavedLocation = { mapKey: "starter", tileX: 10, tileY: 7, facing: "down" };
-
-/** Called by OverworldScene on init/teleport to track current position. */
-export function updateSaveLocation(mapKey: string, tileX: number, tileY: number, facing: string) {
-  currentLocation = { mapKey, tileX, tileY, facing };
-}
-
-/** Pending saved location for the first OverworldScene.init call. */
+/** Where the next OverworldScene.init puts the player after a load. */
 let pendingSavedLocation: SavedLocation | null = null;
 
 /**
@@ -113,11 +145,19 @@ export function consumeSavedLocation(): SavedLocation | null {
   return loc;
 }
 
-/** Serialize session to JSON and write to localStorage. False if the browser refused it. */
-export function saveGame(): boolean {
+function toTime(date: Date): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  const day = [date.getFullYear(), two(date.getMonth() + 1), two(date.getDate())].join("-");
+  return `${day} ${two(date.getHours())}:${two(date.getMinutes())}`;
+}
+
+/** Write the session to a slot. False if the browser refused it; then the slot is as before. */
+export function saveGame(slot: number, location: SavedLocation, screenshot?: string): boolean {
   const p = session.player;
   const data: SaveData = {
     version: 1,
+    time: toTime(new Date()),
+    screenshot,
     player: {
       name: p.name,
       gender: p.gender,
@@ -131,7 +171,7 @@ export function saveGame(): boolean {
     npcBags: Object.fromEntries(
       [...session.npcBags].map(([slug, bag]) => [slug, Object.fromEntries(bag)]),
     ),
-    location: currentLocation,
+    location,
     faintTeleport: session.faintTeleport,
     skillStates: session.skillStates,
     skillEncounter: session.skillEncounter,
@@ -141,110 +181,141 @@ export function saveGame(): boolean {
       caught: [...session.monsterRegistry.caught],
     },
     battleResults: session.battleResults,
+    bills: session.bills,
+    kennels: Object.fromEntries(
+      Object.entries(session.kennels).map(([name, { monsters, visible }]) => [
+        name,
+        { monsters: monsters.map(serializeMonster), visible },
+      ]),
+    ),
   };
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    localStorage.setItem(slotKey(slot), JSON.stringify(data));
     return true;
   } catch {
-    // localStorage may be unavailable (private browsing, quota exceeded)
+    // The storage is full or blocked.
     return false;
   }
 }
 
-/** Check if a save exists in localStorage. */
-export function hasSave(): boolean {
+/** "damaged" also covers a save from a newer version of the game. */
+function readSave(slot: number): SaveData | "empty" | "damaged" {
+  let raw: string | null;
   try {
-    return localStorage.getItem(SAVE_KEY) !== null;
+    raw = localStorage.getItem(slotKey(slot));
   } catch {
-    return false;
+    return "empty";
+  }
+  if (raw === null) return "empty";
+  try {
+    const data = JSON.parse(raw) as SaveData | null;
+    return data?.version === 1 && data.player && data.location ? data : "damaged";
+  } catch {
+    return "damaged";
   }
 }
 
-/**
- * Remove any persisted save and reset the in-memory session back to defaults.
- * Called when the player picks "New Game" from the title screen — we don't
- * want stale monsters or variables from a previous run leaking into the new
- * playthrough.
- */
-export function clearSave(): void {
+export function readSlot(slot: number): SlotContent {
+  const data = readSave(slot);
+  if (typeof data === "string") return { state: data };
+  return {
+    state: "used",
+    name: data.player.name,
+    time: data.time,
+    screenshot: data.screenshot,
+  };
+}
+
+export function deleteSave(slot: number): void {
   try {
-    localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(slotKey(slot));
   } catch {
-    // localStorage may be unavailable; in-memory reset still happens below.
+    // The storage is blocked, so the slot was empty.
   }
+}
+
+/** Back to the state of a new game. No save changes. */
+export function resetGame(): void {
   resetSession();
   // resetSession() replaces session.skillStates with a fresh {}. The
   // module-level skillTree singleton already ran register() against the
   // old object, so we need to re-seed entries against the new one or
   // getNextProblem() will throw on the first Recharge attempt.
   skillTree.reseed();
-  currentLocation = { mapKey: "starter", tileX: 10, tileY: 7, facing: "down" };
   pendingSavedLocation = null;
 }
 
+function restoreLocation(location: SavedLocation): SavedLocation {
+  const mapKey = RENAMED_MAPS[location.mapKey] ?? location.mapKey;
+  if (!MAP_REGISTRY[mapKey]) throw new Error(`no map "${mapKey}"`);
+  return { ...location, mapKey };
+}
+
+/** The parts of a save that can fail to load if its content is wrong. */
+function restoreParts(data: SaveData) {
+  const monsterRegistry = createMonsterRegistry();
+  for (const slug of data.monsterRegistry.seen) markSeen(monsterRegistry, slug);
+  for (const slug of data.monsterRegistry.caught) markCaught(monsterRegistry, slug);
+
+  const kennels: GameSession["kennels"] = {};
+  for (const [name, { monsters, visible }] of Object.entries(data.kennels ?? {})) {
+    kennels[name] = { monsters: deserializeMonsters(monsters), visible };
+  }
+
+  return {
+    location: restoreLocation(data.location),
+    // An item that is no longer in the game stays in the bag, but no screen lists it.
+    inventory: new Map(Object.entries(data.player.inventory)),
+    npcBags: new Map(
+      Object.entries(data.npcBags ?? {}).map(([slug, bag]) => [slug, new Map(Object.entries(bag))]),
+    ),
+    monsterRegistry,
+    kennels,
+    monsters: deserializeMonsters(data.player.monsters),
+    monsterStorage: deserializeMonsters(data.monsterStorage),
+    variables: Object.entries(data.player.variables),
+    battleResults: data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {}),
+  };
+}
+
 /**
- * Load save from localStorage into the session.
- * Returns the saved location so OverworldScene can spawn there,
- * or null if no save exists.
+ * Replace the session with a save. Start OverworldScene next: it puts the player on the saved tile.
+ * False if the slot has no save that we can read; then the session is as before.
  */
-export function loadGame(): SavedLocation | null {
-  let raw: string | null;
-  try {
-    raw = localStorage.getItem(SAVE_KEY);
-  } catch {
-    return null;
-  }
-  if (!raw) return null;
+export function loadGame(slot: number): boolean {
+  const data = readSave(slot);
+  if (typeof data === "string") return false;
 
-  let data: SaveData;
+  let parts: ReturnType<typeof restoreParts>;
   try {
-    data = JSON.parse(raw);
-  } catch {
-    return null;
+    parts = restoreParts(data);
+  } catch (error) {
+    console.warn(`Cannot load slot ${slot}:`, error);
+    return false;
   }
-  if (data.version !== 1) return null;
 
-  // Restore player state
+  resetGame();
+  cutMusic();
+
   const p = session.player;
   p.name = data.player.name;
   p.gender = data.player.gender;
   p.template = data.player.template;
   p.money = data.player.money;
   p.darkPower = data.player.darkPower ?? MAX_DARK_POWER;
+  p.monsters = parts.monsters;
+  p.inventory = parts.inventory;
+  for (const [key, value] of parts.variables) p.gameVariables.set(key, value);
 
-  // Monsters
-  p.monsters = deserializeMonsters(data.player.monsters);
-
-  // An item that is no longer in the game stays in the bag, but no screen lists it.
-  p.inventory = new Map(Object.entries(data.player.inventory));
-  session.npcBags = new Map(
-    Object.entries(data.npcBags ?? {}).map(([slug, bag]) => [slug, new Map(Object.entries(bag))]),
-  );
-
-  // Game variables
-  for (const [key, value] of Object.entries(data.player.variables)) {
-    p.gameVariables.set(key, value);
-  }
-
-  // Location
-  currentLocation = data.location;
-
-  // Faint teleport
   session.faintTeleport = data.faintTeleport;
-
   skillTree.restore(data.skillStates, data.skillEncounter);
+  session.monsterStorage = parts.monsterStorage;
+  session.monsterRegistry = parts.monsterRegistry;
+  session.battleResults = parts.battleResults;
+  session.npcBags = parts.npcBags;
+  session.bills = data.bills ?? {};
+  Object.assign(session.kennels, parts.kennels);
 
-  // Monster storage
-  session.monsterStorage = deserializeMonsters(data.monsterStorage);
-
-  // Monster registry
-  const reg = createMonsterRegistry();
-  for (const slug of data.monsterRegistry.seen) markSeen(reg, slug);
-  for (const slug of data.monsterRegistry.caught) markCaught(reg, slug);
-  (session as { monsterRegistry: typeof reg }).monsterRegistry = reg;
-
-  session.battleResults = data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {});
-
-  pendingSavedLocation = data.location;
-  return data.location;
+  pendingSavedLocation = parts.location;
+  return true;
 }

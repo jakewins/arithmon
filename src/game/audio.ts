@@ -108,6 +108,16 @@ export function stopMusic(): void {
   session.musicPlaying = null;
 }
 
+/** For a load, as upstream: silence at once. The loaded map then starts its own tune, if it has one. */
+export function cutMusic(): void {
+  for (const heard of [tune, fading]) heard?.source?.stop();
+  if (tune) debugBridge.emit("music_stopped", { music: tune.slug });
+  tune = null;
+  fading = null;
+  quietAt = 0;
+  session.musicPlaying = null;
+}
+
 /** What upstream does as a battle closes: the tune before the last change plays again. */
 export function resumePreviousMusic(): void {
   if (previousSlug) playMusic(previousSlug);

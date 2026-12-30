@@ -2,7 +2,7 @@ import { Scene } from "phaser";
 import { audioSettings, changeAudioSettings, playMenuMoveSound } from "../audio";
 import { debugBridge } from "../debug";
 import { session } from "../session";
-import type { OverworldScene } from "./OverworldScene";
+import { takeScreenshot, type SaveSlotsData } from "./SaveSlotsScene";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addText, BODY } from "../ui/textStyle";
 
@@ -55,8 +55,8 @@ export class PauseMenuScene extends Scene {
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private prevKeys: Record<string, boolean> = {};
 
-  private stubMessage: Phaser.GameObjects.Text | null = null;
-  private stubTimer: Phaser.Time.TimerEvent | null = null;
+  /** The map without this menu, for a save. */
+  private screenshot?: string;
 
   constructor() {
     super("PauseMenuScene");
@@ -66,8 +66,8 @@ export class PauseMenuScene extends Scene {
     this.panel = undefined;
     this.cursor = undefined;
     this.labels = [];
-    this.stubMessage = null;
-    this.stubTimer = null;
+    this.screenshot = undefined;
+    takeScreenshot(this, (dataUrl) => (this.screenshot = dataUrl));
 
     // Semi-transparent overlay covering the full screen
     this.overlay = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0.4);
@@ -112,7 +112,12 @@ export class PauseMenuScene extends Scene {
       {
         label: "Save",
         visible: () => true,
-        action: () => this.save(),
+        action: () => this.openSlots("save"),
+      },
+      {
+        label: "Load",
+        visible: () => true,
+        action: () => this.openSlots("load"),
       },
       {
         label: "Options",
@@ -259,37 +264,11 @@ export class PauseMenuScene extends Scene {
     this.cursor?.setY(PAD_Y + PAD_Y + this.selected * OPTION_H);
   }
 
-  private showStub(message: string) {
-    // Clear any existing stub
-    if (this.stubMessage) {
-      this.stubMessage.destroy();
-      this.stubMessage = null;
-    }
-    if (this.stubTimer) {
-      this.stubTimer.destroy();
-      this.stubTimer = null;
-    }
-
-    this.stubMessage = addText(this, 4, HEIGHT - 18, message, {
-      ...BODY,
-      backgroundColor: "#ffffff",
-      padding: { x: 3, y: 2 },
-    });
-    this.stubMessage.setDepth(203);
-
-    debugBridge.emit("menu_option_selected", { option: this.visibleOptions[this.selected].label });
-
-    this.stubTimer = this.time.delayedCall(1500, () => {
-      if (this.stubMessage) {
-        this.stubMessage.destroy();
-        this.stubMessage = null;
-      }
-    });
-  }
-
-  private save() {
-    const saved = (this.scene.get("OverworldScene") as OverworldScene).saveHere();
-    this.showStub(saved ? "Saved!" : "Could not save!");
+  private openSlots(mode: SaveSlotsData["mode"]) {
+    debugBridge.emit("menu_option_selected", { option: mode === "save" ? "Save" : "Load" });
+    this.scene.pause();
+    const data: SaveSlotsData = { mode, opener: "PauseMenuScene", screenshot: this.screenshot };
+    this.scene.launch("SaveSlotsScene", data);
   }
 
   private openBag() {

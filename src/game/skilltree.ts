@@ -74,7 +74,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   /**
    * Re-seed `session.skillStates` with a fresh entry for every registered
-   * node, and reset the encounter counter. Called by `clearSave()` after
+   * node, and reset the encounter counter. Called by `resetGame()` after
    * `resetSession()` replaces `session.skillStates` with a fresh `{}` — the
    * existing registrations would otherwise leave the new object empty, and
    * `getNextProblem()` would throw a TypeError on the first call.

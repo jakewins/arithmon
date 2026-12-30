@@ -1,14 +1,15 @@
 import { Scene } from "phaser";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { preloadWindowArt } from "../event/ui/window";
-import { clearSave, hasSave } from "../save";
+import { AUTOSAVE_SLOT, loadGame, readSlot, resetGame, SAVE_SLOTS } from "../save";
 import { PLAYER_SPRITE_TEMPLATES } from "../data/npcs";
 import { createGradientBlue } from "../event/actions/changeBgShared";
 import { SCREEN_W } from "../screen";
 import { addText, BODY, BODY_LIGHT, TITLE } from "../ui/textStyle";
+import type { SaveSlotsData } from "./SaveSlotsScene";
 
 // Mirrors upstream Tuxemon's StartState — the first thing the player sees on
-// boot. Shows the title plus "New Game" and (when a save exists) "Load Game".
+// boot. Shows the title plus "New Game" and (when a save exists) "Load".
 // Upstream lives at upstream/tuxemon/states/start.py.
 //
 // "New Game" hands off to CutsceneScene running start_tuxemon.yaml, which
@@ -37,7 +38,7 @@ const PANEL_H_PER_OPT = 12;
 const PANEL_PAD_Y = 6;
 
 interface MenuOption {
-  id: "new_game" | "load_game";
+  id: "new_game" | "load_game" | "autosave";
   label: string;
   action: () => void;
 }
@@ -90,14 +91,21 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
     addText(this, WIDTH / 2, 48, "A Tuxemon clone with math", BODY_LIGHT).setOrigin(0.5, 0);
 
-    // Build menu options. "Load Game" only appears when a save exists.
+    // Build menu options. As upstream, an autosave alone gives neither "Load" nor "Autosave".
     this.options = [];
-    if (hasSave()) {
+    if (SAVE_SLOTS.some((slot) => readSlot(slot).state === "used")) {
       this.options.push({
         id: "load_game",
-        label: "Load Game",
+        label: "Load",
         action: () => this.onLoadGame(),
       });
+      if (readSlot(AUTOSAVE_SLOT).state === "used") {
+        this.options.push({
+          id: "autosave",
+          label: "Autosave",
+          action: () => this.onAutosave(),
+        });
+      }
     }
     this.options.push({
       id: "new_game",
@@ -189,9 +197,8 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
   private onNewGame() {
     debugBridge.emit("title_menu_selected", { option: "new_game" });
-    // Wipe any persisted save so the character-creation cutscene starts from
-    // a clean slate (no leftover scenario_choice/gender_choice/race_choice).
-    clearSave();
+    // Start from a clean slate. The saves stay, as upstream.
+    resetGame();
 
     // Hand off to start_tuxemon.yaml. It runs the three dialog choices
     // (campaign → gender → race), applies set_template + set_char_attribute,
@@ -202,10 +209,14 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
   private onLoadGame() {
     debugBridge.emit("title_menu_selected", { option: "load_game" });
-    // loadGame() has already run during boot (src/game/main.ts), so the
-    // session + pendingSavedLocation are populated. OverworldScene.init
-    // consumes the saved location automatically.
-    this.scene.start("OverworldScene");
+    this.scene.pause();
+    const data: SaveSlotsData = { mode: "load", opener: "TitleScene" };
+    this.scene.launch("SaveSlotsScene", data);
+  }
+
+  private onAutosave() {
+    debugBridge.emit("title_menu_selected", { option: "autosave" });
+    if (loadGame(AUTOSAVE_SLOT)) this.scene.start("OverworldScene", {});
   }
 
   getDebugState(): Record<string, unknown> {

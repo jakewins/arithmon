@@ -2,7 +2,7 @@
 // math problem scene without throwing, and grading the answer must return
 // control to CombatScene with DP updated correctly.
 //
-// Repros the original bug path (TitleScene -> New Game -> clearSave ->
+// Repros the original bug path (TitleScene -> New Game -> resetGame ->
 // resetSession replaces session.skillStates) before draining DP, opening the
 // recharge submenu, and answering one problem correctly and one incorrectly.
 import { launchGame, setupGame, typeAnswer, submitAnswer, screenshot, getState } from "./harness";
@@ -40,7 +40,7 @@ async function getCombatState(page: Page): Promise<CombatState> {
 
 async function setupBattleWithEmptyDP(page: Page) {
   await page.evaluate(async () => {
-    // Trigger TitleScene's "New Game" action so clearSave() -> resetSession()
+    // Trigger TitleScene's "New Game" action so resetGame() -> resetSession()
     // runs — this is the original bug trigger and *must* happen before
     // setupGame seeds a party.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,19 +1,34 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { clearSave, hasSave, loadGame, saveGame } from "../game/save";
+import { getAudioState, playMusic } from "../game/audio";
+import "../game/event/engine";
+import { createAction } from "../game/event/registry";
+import type { EventContext } from "../game/event/types";
+import {
+  AUTOSAVE_SLOT,
+  consumeSavedLocation,
+  deleteSave,
+  loadGame,
+  readSlot,
+  resetGame,
+  SAVE_SLOTS,
+  saveGame,
+} from "../game/save";
 import { worldBag } from "../game/item/bag";
-import { bagOf, session, type BattleResult } from "../game/session";
-import { Monster } from "../game/model/Monster";
 import { SKILL_NODES, skillTree } from "../game/skilltree";
+import { Monster } from "../game/model/Monster";
+import { bagOf, session, type BattleResult } from "../game/session";
 
 // In-memory localStorage shim for vitest's node environment. save.ts wraps
 // every storage call in try/catch, but we want the actual round-trip
 // behaviour exercised here.
 class MemoryStorage {
+  isFull = false;
   private store = new Map<string, string>();
   getItem(key: string): string | null {
     return this.store.get(key) ?? null;
   }
   setItem(key: string, value: string): void {
+    if (this.isFull) throw new Error("QuotaExceededError");
     this.store.set(key, value);
   }
   removeItem(key: string): void {
@@ -24,132 +39,165 @@ class MemoryStorage {
   }
 }
 
+let storage: MemoryStorage;
+
 beforeEach(() => {
-  (globalThis as unknown as { localStorage: MemoryStorage }).localStorage = new MemoryStorage();
+  storage = new MemoryStorage();
+  (globalThis as unknown as { localStorage: MemoryStorage }).localStorage = storage;
+  resetGame();
 });
 
 afterEach(() => {
   delete (globalThis as unknown as { localStorage?: MemoryStorage }).localStorage;
 });
 
-describe("save helpers", () => {
-  it("hasSave returns false when no save exists", () => {
-    expect(hasSave()).toBe(false);
-  });
+const here = { mapKey: "spyder_paper_town", tileX: 14, tileY: 8, facing: "left" };
 
-  it("hasSave returns true after saveGame", () => {
-    saveGame();
-    expect(hasSave()).toBe(true);
-  });
+/** Written by the game of May 2026 (c874b0f), which had one save. Skills are cut to two. */
+const SAVE_BEFORE_SLOTS = JSON.stringify({
+  version: 1,
+  player: {
+    name: "Kid",
+    gender: "male",
+    template: "adventurer",
+    money: 734,
+    monsters: [
+      { slug: "budaye", level: 7, totalXp: 400, currentHp: 12, techniques: ["ram"] },
+      { slug: "nut", level: 3, totalXp: 27, currentHp: 0, techniques: [] },
+    ],
+    inventory: { potion: 2, tuxeball: 1 },
+    variables: { got_starter: "yes" },
+    darkPower: 3,
+  },
+  location: { mapKey: "spyder_route1", tileX: 5, tileY: 6, facing: "up" },
+  faintTeleport: { mapKey: "spyder_bedroom", tileX: 6, tileY: 5 },
+  skillStates: { "K.OA.A.2": { box: 4, lastSeen: 9 } },
+  skillEncounter: 11,
+  monsterStorage: [],
+  monsterRegistry: { seen: ["budaye", "nut"], caught: ["budaye"] },
+  battleOutcomes: { spyder_billie: "won" },
+});
 
-  it("clearSave removes the persisted save", () => {
-    saveGame();
-    expect(hasSave()).toBe(true);
-    clearSave();
-    expect(hasSave()).toBe(false);
-  });
-
-  it("clearSave resets in-memory session to defaults", () => {
-    // Mutate session state to simulate a partial playthrough
-    session.player.name = "Frodo";
-    session.player.money = 9999;
-    session.player.gameVariables.set("scenario_choice", "spyder_campaign");
+describe("saves", () => {
+  it("brings back what was saved, and nothing from the game in progress", () => {
+    const { player } = session;
+    player.name = "Frodo";
+    player.money = 9999;
+    player.darkPower = 2;
+    player.gameVariables.set("scenario_choice", "spyder_campaign");
+    const monster = Monster.spawn("budaye", 5);
+    monster.currentHp = 7;
+    monster.status = [{ slug: "poisoned", turnsRemaining: 3 }];
+    player.monsters = [monster];
     session.skillEncounter = 42;
+    session.skillStates["K.OA.A.2"] = { box: 3, lastSeen: 41 };
+    session.bills = { bill_cathedral: 100 };
+    session.kennels.Kennel.monsters = [Monster.spawn("nut", 3)];
+    expect(saveGame(3, here)).toBe(true);
 
-    clearSave();
+    player.gameVariables.set("later", "yes");
+    player.money = 1;
+    session.bills = {};
+    expect(loadGame(3)).toBe(true);
 
+    expect(session.player).toMatchObject({ name: "Frodo", money: 9999, darkPower: 2 });
+    expect(session.player.gameVariables.toRecord()).toEqual({ scenario_choice: "spyder_campaign" });
+    expect(session.player.monsters).toMatchObject([
+      { slug: "budaye", currentHp: 7, status: [{ slug: "poisoned" }] },
+    ]);
+    expect(session.skillEncounter).toBe(42);
+    expect(session.skillStates["K.OA.A.2"].box).toBe(3);
+    expect(session.bills).toEqual({ bill_cathedral: 100 });
+    expect(session.kennels.Kennel.monsters).toMatchObject([{ slug: "nut" }]);
+    expect(consumeSavedLocation()).toEqual(here);
+    expect(consumeSavedLocation()).toBeNull();
+  });
+
+  it("keeps each slot apart, and a new game removes none", () => {
+    for (const slot of SAVE_SLOTS) {
+      session.player.name = `Player ${slot}`;
+      saveGame(slot, here);
+    }
+    deleteSave(2);
+    resetGame();
     expect(session.player.name).toBe("Red");
-    expect(session.player.money).toBe(500);
-    expect(session.player.gameVariables.has("scenario_choice")).toBe(false);
-    expect(session.skillEncounter).toBe(0);
+    const names = SAVE_SLOTS.map(readSlot).map((slot) => slot.state === "used" && slot.name);
+    expect(names).toEqual(["Player 1", false, "Player 3", "Player 4", "Player 5", "Player 6"]);
   });
 
-  it("loads skill progress from a save without `passed`", () => {
-    clearSave();
-    saveGame();
-    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
-    save.skillStates = {
-      "K.OA.A.5": { box: 0, lastSeen: 9 },
-      "K.OA.A.2": { box: 2, lastSeen: 8 },
-      // The old links opened 1.OA.C.6 without these two.
-      "K.OA.A.4": { box: 0, lastSeen: 0 },
-      "1.OA.B.4": { box: 0, lastSeen: 0 },
-      "1.OA.C.6": { box: 1, lastSeen: 7 },
-    };
-    save.skillEncounter = 9;
-    localStorage.setItem("arithmon_save", JSON.stringify(save));
-    loadGame();
+  it("has the save from before the slots in slot 1, and does not change it", () => {
+    storage.setItem("arithmon_save", SAVE_BEFORE_SLOTS);
 
-    expect(session.skillEncounter).toBe(9);
-    expect(session.skillStates["K.OA.A.5"]).toEqual({ box: 0, lastSeen: 9 });
-    expect(session.skillStates["K.OA.A.2"]).toEqual({ box: 2, lastSeen: 8, passed: true });
-    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(true);
-    expect(skillTree.isUnlocked("1.OA.D.7")).toBe(false);
+    expect(readSlot(1)).toMatchObject({ state: "used", name: "Kid", time: undefined });
+    expect(loadGame(1)).toBe(true);
 
-    saveGame();
-    clearSave();
-    expect(Object.values(session.skillStates).filter((s) => s.box > 0 || s.passed)).toEqual([]);
-    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(false);
+    expect(session.player).toMatchObject({ money: 734, darkPower: 3, template: "adventurer" });
+    expect(session.player.monsters).toMatchObject([
+      { slug: "budaye", level: 7, totalXp: 400, currentHp: 12, techniques: [{ slug: "ram" }] },
+      { slug: "nut", level: 3, currentHp: 0, status: [] },
+    ]);
+    expect(Object.fromEntries(session.player.inventory)).toEqual({ potion: 2, tuxeball: 1 });
+    expect(session.battleResults).toEqual([{ opponent: "spyder_billie", outcome: "won" }]);
+    expect(session.skillStates["K.OA.A.2"]).toEqual({ box: 4, lastSeen: 9, passed: true });
+    expect(consumeSavedLocation()).toMatchObject({ mapKey: "spyder_route1", facing: "up" });
+    expect(storage.getItem("arithmon_save")).toBe(SAVE_BEFORE_SLOTS);
   });
 
-  it.each<[string, (save: Record<string, unknown>, states: Record<string, unknown>) => void]>([
-    ["null skill", (_, states) => (states["K.OA.A.2"] = null)],
-    ["text for a skill", (_, states) => (states["K.OA.A.2"] = "box 3")],
-    ["no box", (_, states) => (states["K.OA.A.2"] = { lastSeen: 12 })],
-    ["box 9", (_, states) => (states["K.OA.A.2"] = { box: 9, lastSeen: 12 })],
-    ["box -1", (_, states) => (states["K.OA.A.2"] = { box: -1, lastSeen: 12 })],
-    ["box 1.5", (_, states) => (states["K.OA.A.2"] = { box: 1.5, lastSeen: 12 })],
-    ["no lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3 })],
-    ["negative lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3, lastSeen: -5 })],
-    ["unknown skill", (_, states) => (states["9.XX.A.1"] = { box: 3, lastSeen: 12 })],
-    ["no encounter", (save) => delete save.skillEncounter],
-    ["text for the encounter", (save) => (save.skillEncounter = "many")],
-    ["encounter before the skills", (save) => (save.skillEncounter = 1)],
-  ])("loads the rest of a save with damaged skill progress: %s", (_, damage) => {
-    clearSave();
-    session.player.name = "Frodo";
-    session.player.money = 777;
-    session.monsterStorage = [Monster.spawn("budaye", 7)];
-    SKILL_NODES.forEach(({ id }, i) => {
-      session.skillStates[id] = { box: 3, lastSeen: 480 + i, passed: true };
+  it("finds Cotton Town by the key that it had until May 2026", () => {
+    const raw = SAVE_BEFORE_SLOTS.replace("spyder_route1", "cotton_town");
+    storage.setItem("arithmon_save", raw);
+    expect(loadGame(1)).toBe(true);
+    expect(consumeSavedLocation()).toMatchObject({
+      mapKey: "spyder_cotton_town",
+      tileX: 5,
+      tileY: 6,
     });
-    session.skillEncounter = 500;
-    saveGame();
-    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
-    damage(save, save.skillStates);
-    clearSave();
-    localStorage.setItem("arithmon_save", JSON.stringify(save));
-
-    loadGame();
-
-    expect(session.player).toMatchObject({ name: "Frodo", money: 777 });
-    expect(session.monsterStorage.map(({ slug, level }) => [slug, level])).toEqual([["budaye", 7]]);
-    const good = SKILL_NODES.filter(({ id }) => id !== "K.OA.A.2");
-    expect(good.map(({ id }) => session.skillStates[id])).toEqual(
-      good.map(({ id }) => ({
-        box: 3,
-        lastSeen: 480 + SKILL_NODES.findIndex((n) => n.id === id),
-        passed: true,
-      })),
-    );
-    expect(skillTree.getState("K.OA.A.2")!.passed).toBe(true);
-    const asked = new Set(Array.from({ length: 28 }, () => skillTree.getNextProblem().standard));
-    expect(asked.size).toBe(SKILL_NODES.length);
+    expect(storage.getItem("arithmon_save")).toBe(raw);
   });
 
-  it.each([null, 5, "x", [], undefined])("loads a save with %j as its skills", (skillStates) => {
-    clearSave();
-    saveGame();
-    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
-    localStorage.setItem("arithmon_save", JSON.stringify({ ...save, skillStates }));
-    loadGame();
-    expect(skillTree.getNextProblem().standard).toBe("K.OA.A.5");
+  it("stops the tune of the game before a load, but not if the load fails", () => {
+    saveGame(1, here);
+    playMusic("music_town_theme");
+    expect(loadGame(2)).toBe(false);
+    expect(getAudioState().music).toBe("music_town_theme");
+    expect(loadGame(1)).toBe(true);
+    expect(getAudioState().music).toBeNull();
+    expect(session.musicPlaying).toBeNull();
   });
 
-  it("clearSave followed by loadGame yields no resume", () => {
-    saveGame();
-    clearSave();
-    expect(loadGame()).toBeNull();
+  it("has a slot for the autosave action, apart from the player's slots", () => {
+    session.mapKey = "spyder_bedroom";
+    const player = { tileX: 2, tileY: 3, facing: "up" };
+    createAction("autosave", []).start({ session, player } as unknown as EventContext);
+    expect(SAVE_SLOTS.map((slot) => readSlot(slot).state)).toEqual(SAVE_SLOTS.map(() => "empty"));
+    expect(loadGame(AUTOSAVE_SLOT)).toBe(true);
+    expect(consumeSavedLocation()).toEqual({ mapKey: "spyder_bedroom", ...player });
+  });
+
+  it("keeps the old save if the browser refuses the new one", () => {
+    session.player.name = "Old";
+    saveGame(1, here);
+    const before = storage.getItem("arithmon_save");
+    session.player.name = "New";
+    storage.isFull = true;
+    expect(saveGame(1, here)).toBe(false);
+    expect(storage.getItem("arithmon_save")).toBe(before);
+  });
+
+  it.each([
+    ["is not JSON", "{damaged"],
+    ["is null", "null"],
+    ["is from a newer game", SAVE_BEFORE_SLOTS.replace('"version":1', '"version":2')],
+    [
+      "is on a map that the game does not have",
+      SAVE_BEFORE_SLOTS.replace("spyder_route1", "no_map"),
+    ],
+  ])("leaves the game and the save alone if the save %s", (_, raw) => {
+    session.player.name = "Frodo";
+    storage.setItem("arithmon_save", raw);
+    expect(loadGame(1)).toBe(false);
+    expect(session.player.name).toBe("Frodo");
+    expect(storage.getItem("arithmon_save")).toBe(raw);
   });
 
   it("loads monsters saved before their data came from upstream", () => {
@@ -160,7 +208,7 @@ describe("save helpers", () => {
       currentHp: 30,
       techniques,
     });
-    saveGame();
+    saveGame(1, here);
     const save = JSON.parse(localStorage.getItem("arithmon_save")!);
     save.player.monsters = [
       old("squabbit", ["scratch", "pounce", "bodySlam"]), // we made these techniques up
@@ -170,7 +218,7 @@ describe("save helpers", () => {
     save.monsterStorage = [old("snarlon", ["ram"]), old("budaye", ["stick"])];
     localStorage.setItem("arithmon_save", JSON.stringify(save));
 
-    expect(loadGame()).not.toBeNull();
+    expect(loadGame(1)).toBe(true);
     const facts = session.player.monsters.map((m) => ({
       slug: m.slug,
       level: m.level,
@@ -189,30 +237,112 @@ describe("save helpers", () => {
     expect(session.monsterStorage.map((m) => m.slug)).toEqual(["budaye"]);
   });
 
+  it("loads skill progress from a save without `passed`", () => {
+    resetGame();
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.skillStates = {
+      "K.OA.A.5": { box: 0, lastSeen: 9 },
+      "K.OA.A.2": { box: 2, lastSeen: 8 },
+      // The old links opened 1.OA.C.6 without these two.
+      "K.OA.A.4": { box: 0, lastSeen: 0 },
+      "1.OA.B.4": { box: 0, lastSeen: 0 },
+      "1.OA.C.6": { box: 1, lastSeen: 7 },
+    };
+    save.skillEncounter = 9;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame(1);
+
+    expect(session.skillEncounter).toBe(9);
+    expect(session.skillStates["K.OA.A.5"]).toEqual({ box: 0, lastSeen: 9 });
+    expect(session.skillStates["K.OA.A.2"]).toEqual({ box: 2, lastSeen: 8, passed: true });
+    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(true);
+    expect(skillTree.isUnlocked("1.OA.D.7")).toBe(false);
+
+    saveGame(1, here);
+    resetGame();
+    expect(Object.values(session.skillStates).filter((s) => s.box > 0 || s.passed)).toEqual([]);
+    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(false);
+  });
+
+  it.each<[string, (save: Record<string, unknown>, states: Record<string, unknown>) => void]>([
+    ["null skill", (_, states) => (states["K.OA.A.2"] = null)],
+    ["text for a skill", (_, states) => (states["K.OA.A.2"] = "box 3")],
+    ["no box", (_, states) => (states["K.OA.A.2"] = { lastSeen: 12 })],
+    ["box 9", (_, states) => (states["K.OA.A.2"] = { box: 9, lastSeen: 12 })],
+    ["box -1", (_, states) => (states["K.OA.A.2"] = { box: -1, lastSeen: 12 })],
+    ["box 1.5", (_, states) => (states["K.OA.A.2"] = { box: 1.5, lastSeen: 12 })],
+    ["no lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3 })],
+    ["negative lastSeen", (_, states) => (states["K.OA.A.2"] = { box: 3, lastSeen: -5 })],
+    ["unknown skill", (_, states) => (states["9.XX.A.1"] = { box: 3, lastSeen: 12 })],
+    ["no encounter", (save) => delete save.skillEncounter],
+    ["text for the encounter", (save) => (save.skillEncounter = "many")],
+    ["encounter before the skills", (save) => (save.skillEncounter = 1)],
+  ])("loads the rest of a save with damaged skill progress: %s", (_, damage) => {
+    resetGame();
+    session.player.name = "Frodo";
+    session.player.money = 777;
+    session.monsterStorage = [Monster.spawn("budaye", 7)];
+    SKILL_NODES.forEach(({ id }, i) => {
+      session.skillStates[id] = { box: 3, lastSeen: 480 + i, passed: true };
+    });
+    session.skillEncounter = 500;
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    damage(save, save.skillStates);
+    resetGame();
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+
+    loadGame(1);
+
+    expect(session.player).toMatchObject({ name: "Frodo", money: 777 });
+    expect(session.monsterStorage.map(({ slug, level }) => [slug, level])).toEqual([["budaye", 7]]);
+    const good = SKILL_NODES.filter(({ id }) => id !== "K.OA.A.2");
+    expect(good.map(({ id }) => session.skillStates[id])).toEqual(
+      good.map(({ id }) => ({
+        box: 3,
+        lastSeen: 480 + SKILL_NODES.findIndex((n) => n.id === id),
+        passed: true,
+      })),
+    );
+    expect(skillTree.getState("K.OA.A.2")!.passed).toBe(true);
+    const asked = new Set(Array.from({ length: 28 }, () => skillTree.getNextProblem().standard));
+    expect(asked.size).toBe(SKILL_NODES.length);
+  });
+
+  it.each([null, 5, "x", [], undefined])("loads a save with %j as its skills", (skillStates) => {
+    resetGame();
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    localStorage.setItem("arithmon_save", JSON.stringify({ ...save, skillStates }));
+    loadGame(1);
+    expect(skillTree.getNextProblem().standard).toBe("K.OA.A.5");
+  });
+
   it("keeps every battle result", () => {
     const results: BattleResult[] = [
       { opponent: "graf", outcome: "won", location: "spyder_route2", turns: 3, timestamp: 1.5 },
       { opponent: "graf", outcome: "lost" },
     ];
     session.battleResults = results;
-    saveGame();
+    saveGame(1, here);
     session.battleResults = [];
-    loadGame();
+    loadGame(1);
     expect(session.battleResults).toEqual(results);
   });
 
   it("reads a save that has only the last outcome of each trainer, or none", () => {
-    saveGame();
+    saveGame(1, here);
     const save = JSON.parse(localStorage.getItem("arithmon_save")!);
     delete save.battleResults;
     session.battleResults = [{ opponent: "graf", outcome: "won" }];
     localStorage.setItem("arithmon_save", JSON.stringify(save));
-    loadGame();
+    loadGame(1);
     expect(session.battleResults).toEqual([]);
 
     save.battleOutcomes = { graf: "won", marion: "lost", roddick: "fled" };
     localStorage.setItem("arithmon_save", JSON.stringify(save));
-    loadGame();
+    loadGame(1);
     expect(session.battleResults).toEqual([
       { opponent: "graf", outcome: "won" },
       { opponent: "marion", outcome: "lost" },
@@ -221,13 +351,13 @@ describe("save helpers", () => {
 
   it("loads an old save with an item that the game no longer has", () => {
     session.player.inventory = new Map([["potion", 2]]);
-    saveGame();
+    saveGame(1, here);
     const save = JSON.parse(localStorage.getItem("arithmon_save")!);
     save.player.inventory = { old_item: 1, potion: 2, tm_avalanche: 1 };
     delete save.npcBags;
     localStorage.setItem("arithmon_save", JSON.stringify(save));
 
-    expect(loadGame()).not.toBeNull();
+    expect(loadGame(1)).toBe(true);
 
     const { inventory } = session.player;
     expect(worldBag(inventory).map((e) => e.item.name)).toEqual(["Potion", "TM: Avalanche"]);
@@ -238,9 +368,9 @@ describe("save helpers", () => {
 
   it("keeps the items of other characters", () => {
     bagOf(session, "spyder_dojo_kataro").set("wood_berry", 1);
-    saveGame();
+    saveGame(1, here);
     session.npcBags = new Map();
-    loadGame();
+    loadGame(1);
     expect(bagOf(session, "spyder_dojo_kataro").get("wood_berry")).toBe(1);
   });
 });
