@@ -62,8 +62,8 @@ Stories 0500-0506. In the 1.NBT lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] At least 40% of problems use a number over 100, and no number is over 120.
-- [ ] 1.NBT.B.2 now also needs 1.NBT.A.1.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 1.NBT.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] At least 40% of problems use a number over 100, and no number is over 120.
+- [x] 1.NBT.B.2 now also needs 1.NBT.A.1.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 1.NBT.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

@@ -102,6 +102,18 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     /^Start at (\d+)\. Count (on|back) (\d+)\. Where are you\?$/,
     ([start, , steps], _, [, , way]) => (way === "on" ? start + steps : start - steps),
   ],
+  [
+    /^(Count by ones:|Which number is missing\?|Count back by ones:|Count by tens:)\n(.+)$/,
+    (_, __, [, title, row]) => {
+      const step = title.includes("back") ? -1 : title.includes("tens") ? 10 : 1;
+      const fits = Array.from({ length: 121 }, (_, n) => n).filter((n) => {
+        const numbers = row.split(", ").map((part) => (part === "?" ? n : Number(part)));
+        return numbers.every((number, i) => i === 0 || number - numbers[i - 1] === step);
+      });
+      if (fits.length !== 1) throw new Error(`${fits.length} answers`);
+      return fits[0];
+    },
+  ],
   [/^Count on to find (\d+ \+ \d+)\.$/, (_, __, [, sum]) => valueOf(sum)],
   [/^Count back to find (\d+ - \d+)\.$/, (_, __, [, sum]) => valueOf(sum)],
   [/^Show 10 more than (\d+) on the number line\.$/, ([n]) => n + 10],

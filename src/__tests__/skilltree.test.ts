@@ -343,8 +343,8 @@ describe("choice of skills", () => {
     const games = Array.from({ length: RUNS }, () =>
       playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4)),
     );
-    // The old rules give 20% with the skills of today, and gave 22.5% with the first 14.
-    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.2);
+    // The old rules give 19.5% with the skills of today, and gave 22.5% with the first 14.
+    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.195);
 
     const hardRuns = games.map((asked) => {
       const runs = asked.map((id) => (isEasy(id) ? " " : "x")).join("");
