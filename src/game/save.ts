@@ -7,6 +7,7 @@ import {
 } from "./session";
 import { cutMusic } from "./audio";
 import { MAX_DARK_POWER } from "./combat/machine";
+import { addItem, type Inventory } from "./item/inventory";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
 import { Monster } from "./model/Monster";
 import type { StatusInstance } from "./data/statuses";
@@ -145,6 +146,17 @@ function resultsFromOldSave(outcomes: Record<string, string>): BattleResult[] {
   return Object.entries(outcomes).flatMap(([opponent, outcome]) =>
     outcome === "won" || outcome === "lost" ? [{ opponent, outcome }] : [],
   );
+}
+
+/**
+ * Whoever beats Zoolander has the sledgehammer, and she cannot be fought again. In the first Route 3 she
+ * gave none, and without it the boulder there closes the way for good.
+ */
+function giveMissingSledgehammer(inventory: Inventory, results: BattleResult[]) {
+  const hasWon = results.some(
+    ({ opponent, outcome }) => opponent === "spyder_route3_zoolander" && outcome === "won",
+  );
+  if (hasWon && !inventory.has("sledgehammer")) addItem(inventory, "sledgehammer");
 }
 
 /**
@@ -372,6 +384,7 @@ export function loadGame(slot: number): boolean {
   for (const [key, value] of parts.variables) p.gameVariables.set(key, value);
   correctRoute2Billie(p.gameVariables, parts.battleResults);
   correctCafeBarmaid(p.gameVariables);
+  giveMissingSledgehammer(p.inventory, parts.battleResults);
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);

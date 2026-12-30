@@ -74,7 +74,7 @@ const DEFAULT_SPAWN = { tileX: 10, tileY: 7, facing: "down" as Direction };
 const LEATHER_TOWN_GATE = { mapKey: "spyder_leather_town", tileX: 38, tileY: 32, facing: "left" };
 
 /**
- * Maps with no way out until the player has tools (STORY-0279) or can surf, and where a save on
+ * Maps that nobody can reach or leave until the player can surf (STORY-0307), and where a save on
  * one goes. Old saves can be in there. Parts of three more maps lead only to Brideswood.
  */
 const CUT_OFF_MAPS: Record<string, SavedLocation> = {

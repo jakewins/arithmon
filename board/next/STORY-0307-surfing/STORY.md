@@ -27,6 +27,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Water tiles carry `surfable`. `update_tile_properties surfable,1` opens them and `0` shuts them.
 - The question at the shore, the swimmer's sprite, and back to the old sprite on land.
+- Empty or remove `CUT_OFF_MAPS` in `OverworldScene.ts`, which sends saves on these maps elsewhere. Then `rescueTile` must count
+  water as a way: Volcoli's islet in Dryad's Grove, round (6,20), has no exit on foot, so today a save there opens at (18,18).
 
 ## Baselines to capture
 

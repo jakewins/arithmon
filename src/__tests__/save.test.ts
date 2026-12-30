@@ -434,6 +434,23 @@ describe("saves", () => {
     expect(session.player.gameVariables.has("healchoice")).toBe(false);
   });
 
+  // In the first Route 3 Zoolander gave none, and nobody can fight her again after a win.
+  it.each([
+    ["won without one", "won", {}, 1],
+    ["won with one", "won", { sledgehammer: 1 }, 1],
+    ["won with two", "won", { sledgehammer: 2 }, 2],
+    ["lost without one", "lost", {}, undefined],
+  ])("gives the sledgehammer to who beat Zoolander: %s", (_name, outcome, inventory, expected) => {
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    delete save.battleResults;
+    save.battleOutcomes = { spyder_route3_zoolander: outcome };
+    save.player.inventory = inventory;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    expect(loadGame(1)).toBe(true);
+    expect(session.player.inventory.get("sledgehammer")).toBe(expected);
+  });
+
   describe("the towns on the map of the phone", () => {
     const load = (change: (save: Record<string, any>) => void) => {
       saveGame(1, here);
