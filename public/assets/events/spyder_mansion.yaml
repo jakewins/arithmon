@@ -1,54 +1,360 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Map connections ---
-
-  Go Outside:
-    x: 7
-    y: 14
+  Teleport to Top:
+    x: 1
+    y: 1
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_mansion_top.tmx,1,16,0.3
+      - char_face player,up
+  Teleport to Basement:
+    x: 1
+    y: 16
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_route3.tmx,22,11,0.3
+      - transition_teleport player,spyder_mansion_basement.tmx,6,20,0.3
       - char_face player,down
-
-  Go Basement:
+  Teleport to Basement (2):
+    x: 2
+    y: 16
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_mansion_basement.tmx,7,20,0.3
+      - char_face player,down
+  Teleport to Top (2):
+    x: 2
+    y: 1
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_mansion_top.tmx,2,16,0.3
+      - char_face player,up
+  Teleport to Side Route:
+    x: 9
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routea.tmx,6,13,0.3
+      - char_face player,down
+  Teleport to Side Route (2):
+    x: 10
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routea.tmx,7,13,0.3
+      - char_face player,down
+  Teleport to Basement (3):
+    x: 15
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_mansion_basement.tmx,13,3,0.3
+      - char_face player,down
+  Play Music:
+    x: 0
+    y: 1
+    conditions:
+      - not music_playing music_jester_theme
+    actions:
+      - play_music music_jester_theme
+  Teleport to Side Route (3):
+    x: 11
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routea.tmx,7,13,0.3
+      - char_face player,down
+  Teleport to Basement (4):
+    x: 16
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_mansion_basement.tmx,13,3,0.3
+      - char_face player,down
+  Create Buddy A:
+    x: 3
+    y: 8
+    conditions:
+      - not char_exists spyder_mansion_drinkingbuddya
+      - not variable_set captainreturns:yes
+    actions:
+      - create_npc spyder_mansion_drinkingbuddya,3,8
+      - char_face spyder_mansion_drinkingbuddya,down
+  Talk Buddy A:
+    x: 4
+    y: 7
+    behav:
+      - talk spyder_mansion_drinkingbuddya
+    conditions: []
+    actions:
+      - translated_dialog spyder_mansion_drinkingbuddya1
+  Create Buddy B:
+    x: 3
+    y: 9
+    conditions:
+      - not char_exists spyder_mansion_drinkingbuddyb
+      - not variable_set captainreturns:yes
+    actions:
+      - create_npc spyder_mansion_drinkingbuddyb,3,9
+      - char_face spyder_mansion_drinkingbuddyb,up
+  Talk Buddy B:
+    x: 3
+    y: 7
+    behav:
+      - talk spyder_mansion_drinkingbuddyb
+    conditions: []
+    actions:
+      - translated_dialog spyder_mansion_drinkingbuddyb1
+  Captain Returns:
+    x: 1
+    y: 13
+    width: 2
+    conditions:
+      - is char_at player
+      - is variable_set foundcaptain:yes
+      - not variable_set captainreturns:yes
+    actions:
+      - set_variable captainreturns:yes
+      - create_npc spyder_mansion_rolo,2,16
+      - pathfind spyder_mansion_rolo,2,9
+      - char_face spyder_mansion_rolo,right
+      - char_face spyder_mansion_drinkingbuddyb,left
+      - translated_dialog spyder_mansion_drinkingbuddya2
+      - remove_npc spyder_mansion_drinkingbuddya
+      - remove_npc spyder_mansion_drinkingbuddyb
+      - remove_npc spyder_mansion_rolo
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Create Barmaid:
+    x: 15
+    y: 12
+    conditions:
+      - not char_exists spyder_mansion_lainey
+    actions:
+      - create_npc spyder_mansion_lainey,15,12
+  Create Picnicker:
+    x: 4
+    y: 12
+    conditions:
+      - not char_exists spyder_mansion_tamara
+    actions:
+      - create_npc spyder_mansion_tamara,4,12
+      - char_face spyder_mansion_tamara,right
+  Create Lucy:
+    x: 16
+    y: 5
+    conditions:
+      - not char_exists spyder_mansion_lucy
+    actions:
+      - create_npc spyder_mansion_lucy,16,5
+  Create Magician2:
+    x: 4
+    y: 5
+    conditions:
+      - not char_exists spyder_mansion_wayne
+    actions:
+      - create_npc spyder_mansion_wayne,4,5
+      - char_face spyder_mansion_wayne,right
+  Create Lyle:
     x: 1
     y: 3
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_mansion_lyle
     actions:
-      - transition_teleport player,spyder_mansion_basement.tmx,10,4,0.3
-      - char_face player,down
-
-  Go Top Floor:
-    x: 13
-    y: 3
+      - create_npc spyder_mansion_lyle,1,3
+  Create Gillette:
+    x: 6
+    y: 8
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_mansion_gillette
     actions:
-      - transition_teleport player,spyder_mansion_top.tmx,1,4,0.3
-      - char_face player,down
-
-  # --- Interactables ---
-
-  Left Bookshelf:
-    x: 2
-    y: 2
-    width: 3
+      - create_npc spyder_mansion_gillette,6,8
+  Talk Gillette:
+    x: 8
+    y: 8
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_mansion_gillette
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_mansion_gillette
+      - char_talk spyder_mansion_gillette,pre_battle
+      - unlock_controls
+      - add_monster djinnbo,22,spyder_mansion_gillette,5,10
+      - add_monster ghosteeth,22,spyder_mansion_gillette,5,10
+      - start_battle player,spyder_mansion_gillette
+      - char_talk spyder_mansion_gillette,post_battle_lose
+  Talk Lucy:
+    x: 15
+    y: 7
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_mansion_lucy
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_mansion_lucy
+      - char_talk spyder_mansion_lucy,pre_battle
+      - unlock_controls
+      - add_monster elofly,15,spyder_mansion_lucy,5,10
+      - add_monster budaye,15,spyder_mansion_lucy,5,10
+      - start_battle player,spyder_mansion_lucy
+      - char_talk spyder_mansion_lucy,post_battle_lose
+  Talk Lyle:
+    x: 1
+    y: 4
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_mansion_lyle
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_mansion_lyle
+      - char_talk spyder_mansion_lyle,pre_battle
+      - unlock_controls
+      - add_monster foofle,20,spyder_mansion_lyle,5,10
+      - add_monster shybulb,20,spyder_mansion_lyle,5,10
+      - start_battle player,spyder_mansion_lyle
+      - char_talk spyder_mansion_lyle,post_battle_lose
+  Create Magician1:
+    x: 9
+    y: 15
+    conditions:
+      - not char_exists spyder_mansion_reed
+    actions:
+      - create_npc spyder_mansion_reed,9,15
+      - char_face spyder_mansion_reed,right
+  Talk Magician1:
+    x: 8
+    y: 15
+    behav:
+      - talk spyder_mansion_reed
+    conditions: []
+    actions:
+      - translated_dialog spyder_mansion_magician1
+  Painting:
+    x: 11
+    y: 7
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Dusty old books. Something moves in the shadows...
-
-  Right Bookshelf:
-    x: 10
-    y: 2
-    width: 3
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - translated_dialog spyder_mansion_painting
+  Talk Picnicker:
+    x: 5
+    y: 11
+    behav:
+      - talk spyder_mansion_tamara
+    conditions: []
     actions:
-      - dialog Research notes about monster evolution. Many pages are torn.
+      - translated_dialog spyder_mansion_picnicker
+  Talk Barmaid:
+    x: 15
+    y: 11
+    behav:
+      - talk spyder_mansion_lainey
+    conditions: []
+    actions:
+      - translated_dialog spyder_mansion_barmaid
+  Talk Magician2:
+    x: 3
+    y: 5
+    behav:
+      - talk spyder_mansion_wayne
+    conditions: []
+    actions:
+      - translated_dialog spyder_mansion_magician2
+  Talk Lucy Tea:
+    x: 17
+    y: 6
+    behav:
+      - talk spyder_mansion_lucy
+    conditions:
+      - is battle_outcome player,won,spyder_mansion_lucy
+      - not variable_set tealucy:yes
+    actions:
+      - translated_dialog spyder_mansion_lucy3
+      - add_item mystery_tea
+      - translated_dialog mystery_tea,,center,center,center
+      - set_variable tealucy:yes
+  Post Talk Gillette:
+    x: 8
+    y: 7
+    behav:
+      - talk spyder_mansion_gillette
+    conditions:
+      - is battle_outcome player,won,spyder_mansion_gillette
+    actions:
+      - char_talk spyder_mansion_gillette,post_battle_lose
+  Post Talk Lucy:
+    x: 14
+    y: 6
+    behav:
+      - talk spyder_mansion_lucy
+    conditions:
+      - is battle_outcome player,won,spyder_mansion_lucy
+      - is variable_set tealucy:yes
+    actions:
+      - char_talk spyder_mansion_lucy,post_battle_lose
+  Post Talk Lyle:
+    x: 0
+    y: 7
+    behav:
+      - talk spyder_mansion_lyle
+    conditions:
+      - is battle_outcome player,won,spyder_mansion_lyle
+    actions:
+      - char_talk spyder_mansion_lyle,post_battle_lose
+  Create Nurse:
+    x: 9
+    y: 12
+    conditions:
+      - not char_exists spyder_mansion_nurse
+    actions:
+      - create_npc spyder_mansion_nurse,9,12
+  Talk Nurse:
+    x: 8
+    y: 12
+    behav:
+      - talk spyder_mansion_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - char_stop player
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse6

@@ -1,0 +1,183 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Aboveground:
+    x: 7
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,12,3,0.3
+      - char_face player,down
+  Teleport to Aboveground (2):
+    x: 13
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,6,16,0.3
+      - char_face player,down
+  Teleport to Aboveground (3):
+    x: 14
+    y: 25
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,5,27,0.3
+      - char_face player,down
+  Create Beryll:
+    x: 9
+    y: 31
+    conditions:
+      - not char_exists spyder_tunnelb_beryll
+    actions:
+      - create_npc spyder_tunnelb_beryll,9,31
+  Create Lute:
+    x: 2
+    y: 36
+    conditions:
+      - not char_exists spyder_tunnelb_lute
+    actions:
+      - create_npc spyder_tunnelb_lute,2,36
+      - char_face spyder_tunnelb_lute,up
+  Create Meitner:
+    x: 15
+    y: 19
+    conditions:
+      - not char_exists spyder_tunnelb_meitner
+    actions:
+      - create_npc spyder_tunnelb_meitner,15,19
+      - char_face spyder_tunnelb_meitner,up
+  Environment:
+    x: 0
+    y: 2
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+  Talk Meitner:
+    x: 15
+    y: 15
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_meitner
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_tunnelb_meitner
+      - char_talk spyder_tunnelb_meitner,pre_battle
+      - unlock_controls
+      - add_monster masknake,22,spyder_tunnelb_meitner,5,10
+      - start_battle player,spyder_tunnelb_meitner
+      - char_talk spyder_tunnelb_meitner,post_battle_lose
+  Talk Lute:
+    x: 2
+    y: 35
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_lute
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_tunnelb_lute
+      - char_talk spyder_tunnelb_lute,pre_battle
+      - unlock_controls
+      - add_monster noctula,16,spyder_tunnelb_lute,5,10
+      - add_monster noctalo,18,spyder_tunnelb_lute,5,10
+      - add_monster pipis,16,spyder_tunnelb_lute,5,10
+      - add_monster strella,20,spyder_tunnelb_lute,5,10
+      - start_battle player,spyder_tunnelb_lute
+      - char_talk spyder_tunnelb_lute,post_battle_lose
+  Talk Beryll:
+    x: 9
+    y: 32
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_beryll
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_tunnelb_beryll
+      - char_talk spyder_tunnelb_beryll,pre_battle
+      - unlock_controls
+      - add_monster rockat,20,spyder_tunnelb_beryll,5,10
+      - add_monster ignibus,20,spyder_tunnelb_beryll,5,10
+      - add_monster grintot,20,spyder_tunnelb_beryll,5,10
+      - start_battle player,spyder_tunnelb_beryll
+      - char_talk spyder_tunnelb_beryll,post_battle_lose
+  Encounters:
+    x: 0
+    y: 4
+    conditions:
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_routeb,0.6
+  Create Shammer:
+    x: 2
+    y: 38
+    conditions:
+      - not char_exists spyder_tunnelb_shammer
+      - not variable_set tunnelb_shammer:yes
+    actions:
+      - create_npc spyder_tunnelb_shammer,2,38
+  Shammer:
+    x: 3
+    y: 38
+    behav:
+      - talk spyder_tunnelb_shammer
+    conditions: []
+    actions:
+      - translated_dialog shammer_fossil,,center,center,center
+      - add_item shammer_fossil
+      - remove_npc spyder_tunnelb_shammer
+      - set_variable tunnelb_shammer:yes
+  Create Rhincus:
+    x: 16
+    y: 33
+    conditions:
+      - not char_exists spyder_tunnelb_rhincus
+      - not variable_set tunnelb_rhincus:yes
+    actions:
+      - create_npc spyder_tunnelb_rhincus,16,33
+  Rhincus:
+    x: 16
+    y: 32
+    behav:
+      - talk spyder_tunnelb_rhincus
+    conditions: []
+    actions:
+      - translated_dialog rhincus_fossil,,center,center,center
+      - add_item rhincus_fossil
+      - remove_npc spyder_tunnelb_rhincus
+      - set_variable tunnelb_rhincus:yes
+  Talk Beryll (2):
+    x: 10
+    y: 31
+    behav:
+      - talk spyder_tunnelb_beryll
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_beryll
+    actions:
+      - char_talk spyder_tunnelb_beryll,post_battle_lose
+  Talk Lute (2):
+    x: 3
+    y: 36
+    behav:
+      - talk spyder_tunnelb_lute
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_lute
+    actions:
+      - char_talk spyder_tunnelb_lute,post_battle_lose
+  Talk Meitner (2):
+    x: 16
+    y: 19
+    behav:
+      - talk spyder_tunnelb_meitner
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_meitner
+    actions:
+      - char_talk spyder_tunnelb_meitner,post_battle_lose

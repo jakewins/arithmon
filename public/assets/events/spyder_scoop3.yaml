@@ -1,0 +1,137 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Teleport to Scoop 2:
+    x: 1
+    y: 11
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_scoop2.tmx,7,4,0.3
+      - char_face player,down
+  Teleport to Scoop 4:
+    x: 5
+    y: 2
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_scoop4.tmx,9,21,0.3
+      - char_face player,up
+      - set_teleport_faint player,spyder_scoop2.tmx,4,4
+  Create Alyssa:
+    x: 5
+    y: 9
+    conditions:
+      - not char_exists spyder_scoop_alyssa
+    actions:
+      - create_npc spyder_scoop_alyssa,5,9
+  Post Talk Alyssa:
+    x: 5
+    y: 8
+    behav:
+      - talk spyder_scoop_alyssa
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_alyssa
+    actions:
+      - translated_dialog spyder_scoop_alyssa2
+  Create Taggart:
+    x: 7
+    y: 11
+    conditions:
+      - not char_exists spyder_scoop_taggart
+    actions:
+      - create_npc spyder_scoop_taggart,7,11
+      - char_face spyder_scoop_taggart,up
+  Post Talk Taggart:
+    x: 7
+    y: 8
+    behav:
+      - talk spyder_scoop_taggart
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_taggart
+    actions:
+      - translated_dialog spyder_scoop_taggart2
+  Create Donald:
+    x: 11
+    y: 9
+    conditions:
+      - not char_exists spyder_scoop_donald
+    actions:
+      - create_npc spyder_scoop_donald,11,9
+  Post Talk Donald:
+    x: 11
+    y: 8
+    behav:
+      - talk spyder_scoop_donald
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_donald
+    actions:
+      - translated_dialog spyder_scoop_donald2
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Alyssa:
+    x: 4
+    y: 9
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_alyssa
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_alyssa
+      - char_talk spyder_scoop_alyssa,pre_battle
+      - unlock_controls
+      - add_monster possessun,40,spyder_scoop_alyssa,5,10
+      - start_battle player,spyder_scoop_alyssa
+      - translated_dialog spyder_scoop_alyssa2
+  Talk Taggart:
+    x: 6
+    y: 9
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_taggart
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_taggart
+      - char_talk spyder_scoop_taggart,pre_battle
+      - unlock_controls
+      - add_monster elofly,30,spyder_scoop_taggart,5,10
+      - add_monster elowind,35,spyder_scoop_taggart,5,10
+      - add_monster lapinou,30,spyder_scoop_taggart,5,10
+      - start_battle player,spyder_scoop_taggart
+      - translated_dialog spyder_scoop_taggart2
+  Talk Donald:
+    x: 10
+    y: 10
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_donald
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_donald
+      - char_talk spyder_scoop_donald,pre_battle
+      - unlock_controls
+      - add_monster birdling,35,spyder_scoop_donald,5,10
+      - add_monster pigabyte,35,spyder_scoop_donald,5,10
+      - add_monster zunna,35,spyder_scoop_donald,5,10
+      - start_battle player,spyder_scoop_donald
+      - translated_dialog spyder_scoop_donald2

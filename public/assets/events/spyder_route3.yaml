@@ -1,115 +1,761 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Music ---
-
-  Play Music:
-    conditions:
-      - not music_playing music_the_wild_places
-    actions:
-      - play_music music_the_wild_places
-
-  # --- NPC spawns ---
-
-  Create Zoolander:
-    conditions:
-      - not char_exists spyder_route3_zoolander
-    actions:
-      - create_npc spyder_route3_zoolander,12,9
-
-  # --- Encounter zones ---
-
-  Encounters:
-    x: 2
-    y: 2
-    width: 21
-    height: 16
-    conditions:
-      - is char_moved player
-      - is char_at player
-    actions:
-      - random_encounter spyder_route3,11
-
-  # --- Trainer battle ---
-
-  Talk Zoolander Pre Battle:
-    conditions:
-      - is char_facing_char player,spyder_route3_zoolander
-      - is button_pressed INTERACT
-      - not battle_outcome player,spyder_route3_zoolander,won
-    actions:
-      - char_face spyder_route3_zoolander,player
-      - lock_controls
-      - dialog You dare approach the Mansion? First, face me!
-      - start_battle spyder_route3_zoolander
-      - unlock_controls
-
-  Talk Zoolander Post Win:
-    conditions:
-      - is char_facing_char player,spyder_route3_zoolander
-      - is button_pressed INTERACT
-      - is battle_outcome player,spyder_route3_zoolander,won
-    actions:
-      - char_face spyder_route3_zoolander,player
-      - dialog The Mansion lies ahead. Be careful in there...
-
-  # --- Map connections ---
-
-  Go City Park 10:
-    x: 2
-    y: 10
+  Teleport to Leather Town:
+    x: 9
+    y: 39
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_citypark.tmx,32,11,0.3
-      - char_face player,left
-
-  Go City Park 11:
-    x: 2
-    y: 11
+      - transition_teleport player,spyder_leather_town.tmx,9,0,0.3
+      - char_face player,down
+  Teleport to Leather Town (2):
+    x: 8
+    y: 39
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_citypark.tmx,32,12,0.3
-      - char_face player,left
-
-  Enter Mansion:
-    x: 22
-    y: 10
+      - transition_teleport player,spyder_leather_town.tmx,8,0,0.3
+      - char_face player,down
+  Teleport to Leather Town (3):
+    x: 7
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,7,0,0.3
+      - char_face player,down
+  Teleport to Leather Town (4):
+    x: 6
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,6,0,0.3
+      - char_face player,down
+  Teleport to Leather Town (5):
+    x: 5
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,5,0,0.3
+      - char_face player,down
+  Teleport to Wayfarer Inn:
+    x: 4
+    y: 4
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_mansion.tmx,7,13,0.3
+      - transition_teleport player,spyder_wayfarer_inn1.tmx,11,10,0.3
       - char_face player,up
-
-  Go Route 4 10:
-    x: 22
-    y: 10
+      - set_teleport_faint player,spyder_wayfarer_inn1.tmx,11,9
+  Teleport to Wayfarer Inn (2):
+    x: 2
+    y: 2
     conditions:
       - is char_at player
       - is char_facing player,right
     actions:
-      - transition_teleport player,spyder_route4.tmx,2,10,0.3
+      - transition_teleport player,spyder_wayfarer_inn1.tmx,12,2,0.3
       - char_face player,right
-
-  Go Route 4 11:
-    x: 22
-    y: 11
+      - set_teleport_faint player,spyder_wayfarer_inn1.tmx,11,9
+  Teleport to Wayfarer Inn (3):
+    x: 2
+    y: 3
     conditions:
       - is char_at player
       - is char_facing player,right
     actions:
-      - transition_teleport player,spyder_route4.tmx,2,11,0.3
+      - transition_teleport player,spyder_wayfarer_inn1.tmx,11,2,0.3
       - char_face player,right
-
-  # --- Signs ---
-
-  Route Sign:
-    x: 3
+      - set_teleport_faint player,spyder_wayfarer_inn1.tmx,11,9
+  Teleport to Route 4:
+    x: 0
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_route4.tmx,19,3,0.3
+      - char_face player,left
+  encounter 3:
+    x: 10
+    y: 29
+    width: 2
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  Teleport to Route 4 (2):
+    x: 0
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_route4.tmx,19,2,0.3
+      - char_face player,left
+  Make Zoolander:
+    x: 5
+    y: 20
+    conditions:
+      - not char_exists spyder_route3_zoolander
+      - not variable_set shaftscheme:yes
+    actions:
+      - create_npc spyder_route3_zoolander,5,20
+  Zoolander Talk:
+    x: 4
+    y: 20
+    behav:
+      - talk spyder_route3_zoolander
+    conditions:
+      - not battle_outcome player,won,spyder_route3_zoolander
+    actions:
+      - char_talk spyder_route3_zoolander,pre_battle
+      - add_monster eruptibus,14,spyder_route3_zoolander,5,10
+      - add_monster rockat,14,spyder_route3_zoolander,5,10
+      - add_monster forturtle,16,spyder_route3_zoolander,5,10
+      - add_monster grinflare,16,spyder_route3_zoolander,5,10
+      - start_battle player,spyder_route3_zoolander
+      - char_talk spyder_route3_zoolander,post_battle_lose
+      - add_item sledgehammer
+      - translated_dialog sledgehammer,,center,center,center
+  Make Rookie:
+    x: 1
+    y: 2
+    conditions:
+      - not char_exists spyder_route3_qqq
+      - not battle_outcome player,won,spyder_route3_qqq
+    actions:
+      - create_npc spyder_route3_qqq,1,2
+  Rookie Talk:
+    x: 5
+    y: 0
+    behav:
+      - talk spyder_route3_qqq
+    conditions:
+      - not battle_outcome player,won,spyder_route3_qqq
+    actions:
+      - char_talk spyder_route3_qqq,pre_battle
+      - add_monster cardiling,16,spyder_route3_qqq,5,10
+      - start_battle player,spyder_route3_qqq
+      - char_talk spyder_route3_qqq,post_battle_lose
+      - pathfind spyder_route3_qqq,0,2
+      - remove_npc spyder_route3_qqq
+  Make Enforcer:
+    x: 16
     y: 9
+    conditions:
+      - not char_exists spyder_route3_weaver
+    actions:
+      - create_npc spyder_route3_weaver,16,9
+      - char_face spyder_route3_weaver,right
+  Enforcer Talk:
+    x: 16
+    y: 8
+    behav:
+      - talk spyder_route3_weaver
+    conditions:
+      - not battle_outcome player,won,spyder_route3_weaver
+    actions:
+      - char_talk spyder_route3_weaver,pre_battle
+      - add_monster pythwire,12,spyder_route3_weaver,5,10
+      - add_monster squabbit,12,spyder_route3_weaver,5,10
+      - start_battle player,spyder_route3_weaver
+      - char_talk spyder_route3_weaver,post_battle_lose
+  encounter 3 (2):
+    x: 5
+    y: 31
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (3):
+    x: 6
+    y: 32
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (4):
+    x: 7
+    y: 34
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (5):
+    x: 14
+    y: 33
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (6):
+    x: 7
+    y: 37
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (7):
+    x: 8
+    y: 37
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (8):
+    x: 14
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (9):
+    x: 16
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (10):
+    x: 19
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (11):
+    x: 24
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (12):
+    x: 29
+    y: 5
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (13):
+    x: 12
+    y: 7
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (14):
+    x: 13
+    y: 8
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3,11
+      - play_map_animation grass,0.1,noloop,player
+  Novak Enforcer:
+    x: 12
+    y: 29
+    conditions:
+      - not char_exists spyder_route3_novak
+    actions:
+      - create_npc spyder_route3_novak,12,29
+  Novak Talk:
+    x: 9
+    y: 29
+    behav:
+      - talk spyder_route3_novak
+    conditions:
+      - not battle_outcome player,won,spyder_route3_novak
+    actions:
+      - char_talk spyder_route3_novak,pre_battle
+      - add_monster elofly,13,spyder_route3_novak,5,10
+      - start_battle player,spyder_route3_novak
+      - char_talk spyder_route3_novak,post_battle_lose
+  Create Curie:
+    x: 30
+    y: 31
+    conditions:
+      - not char_exists spyder_route3_curie
+    actions:
+      - create_npc spyder_route3_curie,29,31
+  Curie Talk:
+    x: 31
+    y: 31
+    behav:
+      - talk spyder_route3_curie
+    conditions:
+      - not battle_outcome player,won,spyder_route3_curie
+    actions:
+      - char_talk spyder_route3_curie,pre_battle
+      - add_monster propellercat,13,spyder_route3_curie,5,10
+      - start_battle player,spyder_route3_curie
+      - char_talk spyder_route3_curie,post_battle_lose
+  Create Connor:
+    x: 19
+    y: 2
+    conditions:
+      - not char_exists spyder_route3_connor
+    actions:
+      - create_npc spyder_route3_connor,20,3
+  Connor Talk:
+    x: 19
+    y: 1
+    behav:
+      - talk spyder_route3_connor
+    conditions:
+      - not battle_outcome player,won,spyder_route3_connor
+    actions:
+      - char_talk spyder_route3_connor,pre_battle
+      - add_monster weavifly,12,spyder_route3_connor,5,10
+      - add_monster cataspike,8,spyder_route3_connor,5,10
+      - add_monster cataspike,8,spyder_route3_connor,5,10
+      - add_monster cataspike,8,spyder_route3_connor,5,10
+      - add_monster cataspike,8,spyder_route3_connor,5,10
+      - add_monster cataspike,8,spyder_route3_connor,5,10
+      - start_battle player,spyder_route3_connor
+      - char_talk spyder_route3_connor,post_battle_lose
+  Create Wanda:
+    x: 32
+    y: 17
+    conditions:
+      - not char_exists spyder_route3_wanda
+    actions:
+      - create_npc spyder_route3_wanda,32,17
+  Talk Wanda:
+    x: 33
+    y: 20
+    behav:
+      - talk spyder_route3_wanda
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+    actions:
+      - char_talk spyder_route3_wanda,pre_battle
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
+      - add_item fishing_rod
+      - translated_dialog fishing_rod,,center,center,center
+  Create Twig:
+    x: 26
+    y: 15
+    conditions:
+      - not char_exists spyder_route3_twig
+    actions:
+      - create_npc spyder_route3_twig,26,15
+      - char_face spyder_route3_twig,left
+  Talk Twig 2:
+    x: 25
+    y: 14
+    behav:
+      - talk spyder_route3_twig
+    conditions:
+      - is battle_outcome player,won,spyder_route3_twig
+    actions:
+      - translated_dialog spyder_route3_twig3
+  Talk Twig:
+    x: 26
+    y: 14
+    behav:
+      - talk spyder_route3_twig
+    conditions:
+      - not battle_outcome player,won,spyder_route3_twig
+    actions:
+      - char_talk spyder_route3_twig,pre_battle
+      - add_monster aardorn,11,spyder_route3_twig,5,10
+      - add_monster foofle,11,spyder_route3_twig,5,10
+      - start_battle player,spyder_route3_twig
+      - char_talk spyder_route3_twig,post_battle_lose
+  Create Surat:
+    x: 8
+    y: 17
+    conditions:
+      - not char_exists spyder_route3_surat
+    actions:
+      - create_npc spyder_route3_surat,8,17
+      - char_face spyder_route3_surat,left
+  Talk Surat 2:
+    x: 9
+    y: 16
+    behav:
+      - talk spyder_route3_surat
+    conditions:
+      - is battle_outcome player,won,spyder_route3_surat
+    actions:
+      - translated_dialog spyder_route3_surat3
+  Talk Surat:
+    x: 8
+    y: 16
+    behav:
+      - talk spyder_route3_surat
+    conditions:
+      - not battle_outcome player,won,spyder_route3_surat
+    actions:
+      - char_talk spyder_route3_surat,pre_battle
+      - add_monster rockat,12,spyder_route3_surat,5,10
+      - add_monster foofle,12,spyder_route3_surat,5,10
+      - start_battle player,spyder_route3_surat
+      - char_talk spyder_route3_surat,post_battle_lose
+  Create Roxby:
+    x: 15
+    y: 18
+    conditions:
+      - not char_exists spyder_route3_roxby
+    actions:
+      - create_npc spyder_route3_roxby,15,18
+  Talk Roxby 2:
+    x: 13
+    y: 18
+    behav:
+      - talk spyder_route3_roxby
+    conditions:
+      - is battle_outcome player,won,spyder_route3_roxby
+    actions:
+      - translated_dialog spyder_route3_roxby3
+  Talk Roxby:
+    x: 14
+    y: 18
+    behav:
+      - talk spyder_route3_roxby
+    conditions:
+      - not battle_outcome player,won,spyder_route3_roxby
+    actions:
+      - char_talk spyder_route3_roxby,pre_battle
+      - add_monster rockitten,13,spyder_route3_roxby,5,10
+      - add_monster ignibus,13,spyder_route3_roxby,5,10
+      - start_battle player,spyder_route3_roxby
+      - char_talk spyder_route3_roxby,post_battle_lose
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_the_wild_places
+    actions:
+      - play_music music_the_wild_places
+  "Sign: Wayfarer Inn":
+    x: 9
+    y: 3
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Route 3 — City Park / Mansion
+      - translated_dialog spyder_wayfarerinn_sign
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is sand
+    actions:
+      - set_environment sand
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_sand
+    actions:
+      - set_environment night_sand
+  Enforcer Talk (2):
+    x: 17
+    y: 9
+    conditions:
+      - not battle_outcome player,won,spyder_route3_weaver
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_weaver
+      - char_talk spyder_route3_weaver,pre_battle
+      - unlock_controls
+      - add_monster pythwire,12,spyder_route3_weaver,5,10
+      - add_monster squabbit,12,spyder_route3_weaver,5,10
+      - start_battle player,spyder_route3_weaver
+      - char_talk spyder_route3_weaver,post_battle_lose
+  Talk Twig (2):
+    x: 24
+    y: 15
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_route3_twig
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_twig
+      - char_talk spyder_route3_twig,pre_battle
+      - unlock_controls
+      - add_monster aardorn,11,spyder_route3_twig,5,10
+      - add_monster foofle,11,spyder_route3_twig,5,10
+      - start_battle player,spyder_route3_twig
+      - char_talk spyder_route3_twig,post_battle_lose
+  Talk Wanda (2):
+    x: 32
+    y: 18
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,pre_battle
+      - unlock_controls
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
+      - add_item fishing_rod
+      - translated_dialog fishing_rod,,center,center,center
+  Novak Talk (2):
+    x: 12
+    y: 30
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_route3_novak
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_novak
+      - char_talk spyder_route3_novak,pre_battle
+      - unlock_controls
+      - add_monster elofly,13,spyder_route3_novak,5,10
+      - start_battle player,spyder_route3_novak
+      - char_talk spyder_route3_novak,post_battle_lose
+  Rookie Talk (2):
+    x: 1
+    y: 3
+    conditions:
+      - not battle_outcome player,won,spyder_route3_qqq
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - char_talk spyder_route3_qqq,pre_battle
+      - add_monster cardiling,16,spyder_route3_qqq,5,10
+      - start_battle player,spyder_route3_qqq
+      - char_talk spyder_route3_qqq,post_battle_lose
+      - pathfind spyder_route3_qqq,0,2
+      - remove_npc spyder_route3_qqq
+  Create Miner 2:
+    x: 37
+    y: 15
+    conditions:
+      - not char_exists spyder_route3_miner2
+    actions:
+      - create_npc spyder_route3_miner2,37,15
+      - char_face spyder_route3_miner2,left
+  Create Miner 3:
+    x: 35
+    y: 10
+    conditions:
+      - not char_exists spyder_route3_miner3
+    actions:
+      - create_npc spyder_route3_miner3,35,10
+      - char_face spyder_route3_miner3,right
+  Create Miner 1:
+    x: 27
+    y: 36
+    conditions:
+      - not char_exists spyder_route3_miner1
+    actions:
+      - create_npc spyder_route3_miner1,27,36
+      - char_face spyder_route3_miner1,left
+  Miner 1 Talk:
+    x: 28
+    y: 36
+    behav:
+      - talk spyder_route3_miner1
+    conditions: []
+    actions:
+      - translated_dialog spyder_route3_optional1
+  Miner 2 Talk:
+    x: 37
+    y: 13
+    behav:
+      - talk spyder_route3_miner2
+    conditions: []
+    actions:
+      - translated_dialog spyder_route3_optional2
+  Miner 3 Talk:
+    x: 35
+    y: 12
+    behav:
+      - talk spyder_route3_miner3
+    conditions: []
+    actions:
+      - translated_dialog spyder_route3_optional3
+  Talk Boulder:
+    x: 33
+    y: 6
+    behav:
+      - talk spyder_boulder
+    conditions: []
+    actions:
+      - translated_dialog spyder_route3_boulder
+  Post Curie Talk:
+    x: 32
+    y: 31
+    behav:
+      - talk spyder_route3_curie
+    conditions:
+      - is battle_outcome player,won,spyder_route3_curie
+    actions:
+      - char_talk spyder_route3_curie,post_battle_lose
+  Post Novak Talk:
+    x: 9
+    y: 30
+    behav:
+      - talk spyder_route3_novak
+    conditions:
+      - is battle_outcome player,won,spyder_route3_novak
+    actions:
+      - char_talk spyder_route3_novak,post_battle_lose
+  Post Talk Wanda:
+    x: 30
+    y: 17
+    behav:
+      - talk spyder_route3_wanda
+    conditions:
+      - is battle_outcome player,won,spyder_route3_wanda
+    actions:
+      - char_talk spyder_route3_wanda,post_battle_lose
+  Post Connor Talk:
+    x: 20
+    y: 1
+    behav:
+      - talk spyder_route3_connor
+    conditions:
+      - is battle_outcome player,won,spyder_route3_connor
+    actions:
+      - char_talk spyder_route3_connor,post_battle_lose
+  Post Enforcer Talk:
+    x: 15
+    y: 9
+    behav:
+      - talk spyder_route3_weaver
+    conditions:
+      - is battle_outcome player,won,spyder_route3_weaver
+    actions:
+      - char_talk spyder_route3_weaver,post_battle_lose
+  encounter 3 (15):
+    x: 2
+    y: 10
+    width: 38
+    height: 19
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (16):
+    x: 4
+    y: 8
+    width: 8
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (17):
+    x: 11
+    y: 5
+    width: 3
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (18):
+    x: 16
+    y: 5
+    width: 11
+    height: 5
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (19):
+    x: 27
+    y: 8
+    width: 13
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (20):
+    x: 16
+    y: 29
+    width: 24
+    height: 11
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3
+  encounter 3 (21):
+    x: 2
+    y: 29
+    width: 3
+    height: 8
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route3_desert,3

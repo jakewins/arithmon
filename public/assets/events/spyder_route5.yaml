@@ -1,68 +1,502 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
+  Teleport to Timber Town:
+    x: 4
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,4,0,0.3
+      - char_face player,down
+  Teleport to Flower City:
+    x: 39
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,0,9,0.3
+      - char_face player,right
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_the_wild_places
     actions:
       - play_music music_the_wild_places
-
-  # --- Encounter zones ---
-
-  Encounters:
-    x: 2
-    y: 2
-    width: 26
-    height: 16
+  encounter 3:
+    x: 25
+    y: 4
+    width: 6
+    height: 7
     conditions:
-      - is char_moved player
       - is char_at player
+      - is char_moved player
     actions:
       - random_encounter spyder_route5,11
-
-  Go Timber Town 10:
-    x: 2
-    y: 10
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (2):
+    x: 6
+    y: 4
+    width: 7
+    height: 7
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_timber_town.tmx,32,11,0.3
-      - char_face player,left
-
-  Go Timber Town 11:
-    x: 2
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (3):
+    x: 13
+    y: 7
+    width: 11
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (4):
+    x: 15
     y: 11
+    width: 9
+    height: 4
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_timber_town.tmx,32,12,0.3
-      - char_face player,left
-
-  Go Route 6 10:
-    x: 27
-    y: 10
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (5):
+    x: 5
+    y: 16
+    width: 31
+    height: 2
     conditions:
       - is char_at player
-      - is char_facing player,right
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_route6.tmx,2,10,0.3
-      - char_face player,right
-
-  Go Route 6 11:
-    x: 27
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_route6.tmx,2,11,0.3
-      - char_face player,right
-
-  Route Sign:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (6):
     x: 3
+    y: 2
+    width: 2
+    height: 13
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (7):
+    x: 5
+    y: 2
+    width: 31
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (8):
+    x: 14
+    y: 3
+    width: 5
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (9):
+    x: 25
+    y: 12
+    width: 6
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (10):
+    x: 20
+    y: 3
+    width: 4
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (11):
+    x: 5
+    y: 12
+    width: 2
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (12):
+    x: 11
+    y: 12
+    width: 3
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (13):
+    x: 8
+    y: 12
+    width: 3
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (14):
+    x: 32
+    y: 8
+    width: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (15):
+    x: 32
+    y: 10
+    width: 4
+    height: 6
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (16):
+    x: 35
+    y: 7
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (17):
+    x: 32
+    y: 3
+    width: 4
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (18):
+    x: 3
+    y: 15
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route5,11
+      - play_map_animation grass,0.1,noloop,player
+  Create Granny:
+    x: 26
+    y: 5
+    conditions:
+      - not char_exists spyder_route5_lexia
+    actions:
+      - create_npc spyder_route5_lexia,26,5
+  Talk Granny:
+    x: 26
+    y: 4
+    behav:
+      - talk spyder_route5_lexia
+    conditions: []
+    actions:
+      - translated_dialog spyder_route5_granny
+  Create Sara:
+    x: 23
+    y: 8
+    conditions:
+      - not char_exists spyder_route5_sara
+    actions:
+      - create_npc spyder_route5_sara,23,8
+      - char_face spyder_route5_sara,right
+  Talk Sara:
+    x: 22
+    y: 8
+    behav:
+      - talk spyder_route5_sara
+    conditions:
+      - not battle_outcome player,won,spyder_route5_sara
+    actions:
+      - char_talk spyder_route5_sara,pre_battle
+      - add_monster capiti,20,spyder_route5_sara,5,10
+      - start_battle player,spyder_route5_sara
+      - char_talk spyder_route5_sara,post_battle_lose
+  Stop! - Goliath:
+    x: 38
     y: 9
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not battle_outcome player,won,spyder_route5_goliath
+      - is char_at player
+      - not char_defeated player
     actions:
-      - dialog Route 5 — Timber Town / Route 6
+      - char_stop player
+      - pathfind spyder_route5_goliath,36,9
+      - char_talk spyder_route5_goliath,pre_battle
+      - add_monster spighter,35,spyder_route5_goliath,5,10
+      - start_battle player,spyder_route5_goliath
+      - char_talk spyder_route5_goliath,post_battle_lose
+      - pathfind spyder_route5_goliath,35,4
+      - remove_npc spyder_route5_goliath
+  Create Goliath:
+    x: 35
+    y: 5
+    conditions:
+      - not char_exists spyder_route5_goliath
+      - not battle_outcome player,won,spyder_route5_goliath
+    actions:
+      - create_npc spyder_route5_goliath,35,5
+  Create Edith:
+    x: 19
+    y: 14
+    conditions:
+      - not char_exists spyder_route5_edith
+    actions:
+      - create_npc spyder_route5_edith,19,14
+  Talk Edith:
+    x: 20
+    y: 14
+    behav:
+      - talk spyder_route5_edith
+    conditions:
+      - not battle_outcome player,won,spyder_route5_edith
+    actions:
+      - char_talk spyder_route5_edith,pre_battle
+      - add_monster aardart,20,spyder_route5_edith,5,10
+      - start_battle player,spyder_route5_edith
+      - char_talk spyder_route5_edith,post_battle_lose
+  Create Hunter:
+    x: 6
+    y: 8
+    conditions:
+      - not char_exists spyder_route5_hunter
+    actions:
+      - create_npc spyder_route5_hunter,6,8,wander
+  Talk Hunter:
+    x: 6
+    y: 9
+    behav:
+      - talk spyder_route5_hunter
+    conditions:
+      - not battle_outcome player,won,spyder_route5_hunter
+    actions:
+      - char_talk spyder_route5_hunter,pre_battle
+      - add_monster elowind,18,spyder_route5_hunter,5,10
+      - add_monster elofly,16,spyder_route5_hunter,5,10
+      - add_monster elofly,16,spyder_route5_hunter,5,10
+      - start_battle player,spyder_route5_hunter
+      - char_talk spyder_route5_hunter,post_battle_lose
+  Create Cleo:
+    x: 20
+    y: 5
+    conditions:
+      - not char_exists spyder_route5_cleo
+    actions:
+      - create_npc spyder_route5_cleo,20,5
+  Talk Cleo:
+    x: 21
+    y: 5
+    behav:
+      - talk spyder_route5_cleo
+    conditions:
+      - not battle_outcome player,won,spyder_route5_cleo
+    actions:
+      - char_talk spyder_route5_cleo,pre_battle
+      - add_monster memnomnom,20,spyder_route5_cleo,5,10
+      - add_monster memnomnom,20,spyder_route5_cleo,5,10
+      - start_battle player,spyder_route5_cleo
+      - char_talk spyder_route5_cleo,post_battle_lose
+  Create Tryphaena:
+    x: 18
+    y: 5
+    conditions:
+      - not char_exists spyder_route5_tryphaena
+    actions:
+      - create_npc spyder_route5_tryphaena,18,5
+  Talk Tryphaena:
+    x: 17
+    y: 5
+    behav:
+      - talk spyder_route5_tryphaena
+    conditions:
+      - not battle_outcome player,won,spyder_route5_tryphaena
+    actions:
+      - char_talk spyder_route5_tryphaena,pre_battle
+      - add_monster miaownolith,24,spyder_route5_tryphaena,5,10
+      - add_monster criniotherme,22,spyder_route5_tryphaena,5,10
+      - start_battle player,spyder_route5_tryphaena
+      - char_talk spyder_route5_tryphaena,post_battle_lose
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Talk Sara (2):
+    x: 24
+    y: 8
+    conditions:
+      - not battle_outcome player,won,spyder_route5_sara
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route5_sara
+      - char_talk spyder_route5_sara,pre_battle
+      - unlock_controls
+      - add_monster capiti,20,spyder_route5_sara,5,10
+      - start_battle player,spyder_route5_sara
+      - char_talk spyder_route5_sara,post_battle_lose
+  Talk Cleo (2):
+    x: 20
+    y: 6
+    conditions:
+      - not battle_outcome player,won,spyder_route5_cleo
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route5_cleo
+      - char_talk spyder_route5_cleo,pre_battle
+      - unlock_controls
+      - add_monster memnomnom,20,spyder_route5_cleo,5,10
+      - add_monster memnomnom,20,spyder_route5_cleo,5,10
+      - start_battle player,spyder_route5_cleo
+      - char_talk spyder_route5_cleo,post_battle_lose
+  Talk Tryphaena (2):
+    x: 18
+    y: 6
+    conditions:
+      - not battle_outcome player,won,spyder_route5_tryphaena
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route5_tryphaena
+      - char_talk spyder_route5_tryphaena,pre_battle
+      - unlock_controls
+      - add_monster miaownolith,24,spyder_route5_tryphaena,5,10
+      - add_monster criniotherme,22,spyder_route5_tryphaena,5,10
+      - start_battle player,spyder_route5_tryphaena
+      - char_talk spyder_route5_tryphaena,post_battle_lose
+  Talk Edith (2):
+    x: 19
+    y: 15
+    conditions:
+      - not battle_outcome player,won,spyder_route5_edith
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route5_edith
+      - char_talk spyder_route5_edith,pre_battle
+      - unlock_controls
+      - add_monster aardart,20,spyder_route5_edith,5,10
+      - start_battle player,spyder_route5_edith
+      - char_talk spyder_route5_edith,post_battle_lose
+  Post Talk Sara:
+    x: 17
+    y: 11
+    behav:
+      - talk spyder_route5_sara
+    conditions:
+      - is battle_outcome player,won,spyder_route5_sara
+    actions:
+      - char_talk spyder_route5_sara,post_battle_lose
+  Post Talk Edith:
+    x: 17
+    y: 12
+    behav:
+      - talk spyder_route5_edith
+    conditions:
+      - is battle_outcome player,won,spyder_route5_edith
+    actions:
+      - char_talk spyder_route5_edith,post_battle_lose
+  Post Talk Tryphaena:
+    x: 16
+    y: 11
+    behav:
+      - talk spyder_route5_tryphaena
+    conditions:
+      - is battle_outcome player,won,spyder_route5_tryphaena
+    actions:
+      - char_talk spyder_route5_tryphaena,post_battle_lose
+  Post Talk Cleo:
+    x: 16
+    y: 12
+    behav:
+      - talk spyder_route5_cleo
+    conditions:
+      - is battle_outcome player,won,spyder_route5_cleo
+    actions:
+      - char_talk spyder_route5_cleo,post_battle_lose
+  Post Talk Hunter:
+    x: 2
+    y: 8
+    behav:
+      - talk spyder_route5_hunter
+    conditions:
+      - is battle_outcome player,won,spyder_route5_hunter
+    actions:
+      - char_talk spyder_route5_hunter,post_battle_lose
+  Create Nurse:
+    x: 31
+    y: 2
+    conditions:
+      - not char_exists spyder_route5_nurse
+    actions:
+      - create_npc spyder_route5_nurse,31,2
+  Talk Nurse:
+    x: 31
+    y: 1
+    behav:
+      - talk spyder_route5_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse5

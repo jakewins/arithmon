@@ -1,25 +1,245 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Play Music:
-    conditions:
-      - not music_playing music_mystic_island
-    actions:
-      - play_music music_mystic_island
-
-  Go Diamond Hill:
-    x: 2
-    y: 10
+  Teleport to Side Route E 1:
+    x: 0
+    y: 36
     conditions:
       - is char_at player
       - is char_facing player,left
     actions:
-      - transition_teleport player,spyder_diamond_hill.tmx,17,8,0.3
+      - transition_teleport player,spyder_routee.tmx,19,16,0.3
       - char_face player,left
-
-  Route Sign:
-    x: 3
-    y: 9
+  Teleport to Side Route E 2:
+    x: 0
+    y: 37
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routee.tmx,19,17,0.3
+      - char_face player,left
+  Teleport to Datacenter:
+    x: 6
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_datacenter.tmx,2,19,0.3
+      - char_face player,up
+  "Sign: Datacenter":
+    x: 7
+    y: 6
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Route B — Diamond Hill
+      - translated_dialog spyder_datacenter_sign
+  Create Electra:
+    x: 16
+    y: 35
+    conditions:
+      - not char_exists spyder_routeb_electra
+    actions:
+      - create_npc spyder_routeb_electra,16,35
+  Talk Electra:
+    x: 16
+    y: 36
+    height: 2
+    conditions:
+      - not variable_set routebelectra:yes
+      - is char_at player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routeb_electra
+      - char_talk spyder_routeb_electra,pre_battle
+      - unlock_controls
+      - add_monster dracune,35,spyder_routeb_electra,5,10
+      - add_monster pantherafira,45,spyder_routeb_electra,5,10
+      - add_monster tumbleworm,40,spyder_routeb_electra,5,10
+      - start_battle player,spyder_routeb_electra
+      - char_talk spyder_routeb_electra,post_battle_lose
+      - set_variable routebelectra:yes
+  Create Cytherea:
+    x: 15
+    y: 25
+    conditions:
+      - not char_exists spyder_routeb_cytherea
+    actions:
+      - create_npc spyder_routeb_cytherea,15,25
+      - char_face spyder_routeb_cytherea,right
+  Talk Cytherea:
+    x: 16
+    y: 25
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_routeb_cytherea
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routeb_cytherea
+      - char_talk spyder_routeb_cytherea,pre_battle
+      - unlock_controls
+      - add_monster fluttaflap,35,spyder_routeb_cytherea,5,10
+      - add_monster criniotherme,35,spyder_routeb_cytherea,5,10
+      - add_monster tumblebee,40,spyder_routeb_cytherea,5,10
+      - start_battle player,spyder_routeb_cytherea
+      - char_talk spyder_routeb_cytherea,post_battle_lose
+  Create Nephthys:
+    x: 5
+    y: 23
+    conditions:
+      - not char_exists spyder_routeb_nephthys
+    actions:
+      - create_npc spyder_routeb_nephthys,5,23
+  Talk Nephthys:
+    x: 5
+    y: 24
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_routeb_nephthys
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routeb_nephthys
+      - char_talk spyder_routeb_nephthys,pre_battle
+      - unlock_controls
+      - add_monster conifrost,45,spyder_routeb_nephthys,5,10
+      - add_monster djinnbo,45,spyder_routeb_nephthys,5,10
+      - start_battle player,spyder_routeb_nephthys
+      - char_talk spyder_routeb_nephthys,post_battle_lose
+  Create Sedna:
+    x: 16
+    y: 17
+    conditions:
+      - not char_exists spyder_routeb_sedna
+    actions:
+      - create_npc spyder_routeb_sedna,16,17
+  Talk Sedna:
+    x: 16
+    y: 18
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_routeb_sedna
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routeb_sedna
+      - char_talk spyder_routeb_sedna,pre_battle
+      - unlock_controls
+      - add_monster squabbit,40,spyder_routeb_sedna,5,10
+      - start_battle player,spyder_routeb_sedna
+      - char_talk spyder_routeb_sedna,post_battle_lose
+  Create Calypso:
+    x: 3
+    y: 7
+    conditions:
+      - not char_exists spyder_routeb_calypso
+    actions:
+      - create_npc spyder_routeb_calypso,3,7
+      - char_face spyder_routeb_calypso,right
+  Talk Calypso:
+    x: 6
+    y: 7
+    conditions:
+      - not battle_outcome player,won,spyder_routeb_calypso
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routeb_calypso
+      - char_talk spyder_routeb_calypso,pre_battle
+      - unlock_controls
+      - add_monster ruption,40,spyder_routeb_calypso,5,10
+      - add_monster puparmor,35,spyder_routeb_calypso,5,10
+      - add_monster sumchon,40,spyder_routeb_calypso,5,10
+      - start_battle player,spyder_routeb_calypso
+      - char_talk spyder_routeb_calypso,post_battle_lose
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_mystic_island
+    actions:
+      - play_music music_mystic_island
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - is time_is daytime,equals,true
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Billie:
+    x: 3
+    y: 36
+    height: 2
+    conditions:
+      - not variable_set routebbillie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,17,37
+      - pathfind_to_char player,spyder_billie,right
+      - translated_dialog spyder_routeb_billie1
+      - pathfind spyder_billie,0,37
+      - remove_npc spyder_billie
+      - set_variable routebbillie:yes
+      - unlock_controls
+  Post Talk Electra:
+    x: 15
+    y: 35
+    behav:
+      - talk spyder_routeb_electra
+    conditions:
+      - is battle_outcome player,won,spyder_routeb_electra
+    actions:
+      - char_talk spyder_routeb_electra,post_battle_lose
+  Post Talk Cytherea:
+    x: 15
+    y: 26
+    behav:
+      - talk spyder_routeb_cytherea
+    conditions:
+      - is battle_outcome player,won,spyder_routeb_cytherea
+    actions:
+      - char_talk spyder_routeb_cytherea,post_battle_lose
+  Post Talk Nephthys:
+    x: 6
+    y: 23
+    behav:
+      - talk spyder_routeb_nephthys
+    conditions:
+      - is battle_outcome player,won,spyder_routeb_nephthys
+    actions:
+      - char_talk spyder_routeb_nephthys,post_battle_lose
+  Post Talk Sedna:
+    x: 15
+    y: 17
+    behav:
+      - talk spyder_routeb_sedna
+    conditions:
+      - is battle_outcome player,won,spyder_routeb_sedna
+    actions:
+      - char_talk spyder_routeb_sedna,post_battle_lose
+  Post Talk Calypso:
+    x: 3
+    y: 8
+    behav:
+      - talk spyder_routeb_calypso
+    conditions:
+      - is battle_outcome player,won,spyder_routeb_calypso
+    actions:
+      - char_talk spyder_routeb_calypso,post_battle_lose

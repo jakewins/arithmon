@@ -1,20 +1,358 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Level 1:
+  Fall to Lower Floor:
     x: 1
-    y: 3
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,1,27,0.3
+      - char_face player,down
+  Teleport to Level 2:
+    x: 1
+    y: 2
+    height: 2
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_greenwash.tmx,13,4,0.3
+      - transition_teleport player,spyder_greenwash.tmx,1,4,0.3
       - char_face player,down
-
-  Go Level 3:
-    x: 13
+  Fall to Lower Floor (2):
+    x: 3
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,3,27,0.3
+      - char_face player,down
+  Fall to Lower Floor (3):
+    x: 2
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,2,27,0.3
+      - char_face player,down
+  Fall to Lower Floor (4):
+    x: 4
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,4,27,0.3
+      - char_face player,down
+  Fall to Lower Floor (5):
+    x: 5
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,5,27,0.3
+      - char_face player,down
+  Create Aissa:
+    x: 8
     y: 3
+    conditions:
+      - not char_exists spyder_greenwash_aissa
+    actions:
+      - create_npc spyder_greenwash_aissa,8,3
+  Create Moreau:
+    x: 8
+    y: 30
+    conditions:
+      - not char_exists spyder_greenwash_moreau
+    actions:
+      - create_npc spyder_greenwash_moreau,8,30
+      - char_face spyder_greenwash_moreau,down
+  Create Dippel:
+    x: 8
+    y: 8
+    conditions:
+      - not char_exists spyder_greenwash_dippel
+    actions:
+      - create_npc spyder_greenwash_dippel,8,8
+      - char_face spyder_greenwash_dippel,left
+  Talk Aissa:
+    x: 8
+    y: 6
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_aissa
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_aissa
+      - char_talk spyder_greenwash_aissa,pre_battle
+      - unlock_controls
+      - add_monster cateye,22,spyder_greenwash_aissa,5,10
+      - start_battle player,spyder_greenwash_aissa
+      - char_talk spyder_greenwash_aissa,post_battle_lose
+  Talk Dippel:
+    x: 5
+    y: 7
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_dippel
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_dippel
+      - char_talk spyder_greenwash_dippel,pre_battle
+      - unlock_controls
+      - add_monster criniotherme,22,spyder_greenwash_dippel,5,10
+      - add_monster tikorch,22,spyder_greenwash_dippel,5,10
+      - start_battle player,spyder_greenwash_dippel
+      - char_talk spyder_greenwash_dippel,post_battle_lose
+  Talk Moreau:
+    x: 13
+    y: 25
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_moreau
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_moreau
+      - char_talk spyder_greenwash_moreau,pre_battle
+      - unlock_controls
+      - add_monster sclairus,26,spyder_greenwash_moreau,5,10
+      - start_battle player,spyder_greenwash_moreau
+      - char_talk spyder_greenwash_moreau,post_battle_lose
+  Create Dempsey:
+    x: 2
+    y: 16
+    conditions:
+      - not char_exists spyder_greenwash_dempsey
+    actions:
+      - create_npc spyder_greenwash_dempsey,2,16
+      - char_face spyder_greenwash_dempsey,up
+  Talk Dempsey:
+    x: 2
+    y: 12
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_dempsey
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_dempsey
+      - char_talk spyder_greenwash_dempsey,pre_battle
+      - unlock_controls
+      - add_monster masknake,25,spyder_greenwash_dempsey,5,10
+      - start_battle player,spyder_greenwash_dempsey
+      - char_talk spyder_greenwash_dempsey,post_battle_lose
+  Create Heidenstam:
+    x: 5
+    y: 22
+    conditions:
+      - not char_exists spyder_greenwash_heidenstam
+    actions:
+      - create_npc spyder_greenwash_heidenstam,5,22
+      - char_face spyder_greenwash_heidenstam,left
+  Talk Heidenstam:
+    x: 1
+    y: 22
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_heidenstam
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_heidenstam
+      - char_talk spyder_greenwash_heidenstam,pre_battle
+      - unlock_controls
+      - add_monster foofle,10,spyder_greenwash_heidenstam,5,10
+      - start_battle player,spyder_greenwash_heidenstam
+      - char_talk spyder_greenwash_heidenstam,post_battle_lose
+  Create Fossilisator:
+    x: 10
+    y: 18
+    conditions:
+      - not char_exists spyder_greenwash_selby
+    actions:
+      - create_npc spyder_greenwash_selby,10,18
+      - char_face spyder_greenwash_selby,up
+  Talk Fossilisator First:
+    x: 7
+    y: 15
+    behav:
+      - talk spyder_greenwash_selby
+    conditions:
+      - not variable_set intro_fossilisator:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator1
+      - set_variable intro_fossilisator:yes
+  Talk Fossilisator Rhincus:
+    x: 8
+    y: 15
+    behav:
+      - talk spyder_greenwash_selby
+    conditions:
+      - is variable_set intro_fossilisator:yes
+      - is has_item player,rhincus_fossil
+      - not has_item player,shammer_fossil
+      - not variable_set got_rhincus:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator2
+      - translated_dialog spyder_greenwash_fossilisator3
+      - translated_dialog_choice yes:no,rhincus_choice
+  Talk Fossilisator Nothing:
+    x: 10
+    y: 15
+    behav:
+      - talk spyder_greenwash_selby
+    conditions:
+      - not has_item player,rhincus_fossil
+      - not has_item player,shammer_fossil
+      - is variable_set intro_fossilisator:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator2
+      - translated_dialog spyder_greenwash_fossilisator7
+  Talk Got Rhincus:
+    x: 11
+    y: 15
+    conditions:
+      - is variable_set rhincus_choice:yes
+      - not variable_set got_rhincus:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator4
+      - add_monster rhincus,30
+      - translated_dialog rhincus,,center,center,center
+      - add_item rhincus_fossil,-1
+      - set_variable got_rhincus:yes
+  Post Talk Moreau:
+    x: 12
+    y: 25
+    behav:
+      - talk spyder_greenwash_moreau
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_moreau
+    actions:
+      - char_talk spyder_greenwash_moreau,post_battle_lose
+  Post Talk Heidenstam:
+    x: 5
+    y: 21
+    behav:
+      - talk spyder_greenwash_heidenstam
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_heidenstam
+    actions:
+      - char_talk spyder_greenwash_heidenstam,post_battle_lose
+  Post Talk Dempsey:
+    x: 3
+    y: 14
+    behav:
+      - talk spyder_greenwash_dempsey
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_dempsey
+    actions:
+      - char_talk spyder_greenwash_dempsey,post_battle_lose
+  Post Talk Dippel:
+    x: 6
+    y: 6
+    behav:
+      - talk spyder_greenwash_dippel
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_dippel
+    actions:
+      - char_talk spyder_greenwash_dippel,post_battle_lose
+  Post Talk Aissa:
+    x: 6
+    y: 2
+    behav:
+      - talk spyder_greenwash_aissa
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_aissa
+    actions:
+      - char_talk spyder_greenwash_aissa,post_battle_lose
+  Teleport to Level 2 (2):
+    x: 2
+    y: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,2,4,0.3
+      - char_face player,down
+  Teleport to Level 3:
+    x: 5
+    y: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_greenwash_level3.tmx,2,4,0.3
+      - char_face player,down
+  Teleport to Level 3 (2):
+    x: 4
+    y: 2
+    height: 2
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
       - transition_teleport player,spyder_greenwash_level3.tmx,1,4,0.3
       - char_face player,down
+  Flashback Fossilator:
+    x: 9
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_pc_recorded_conversation
+      - translated_dialog_choice no:yes,unveildefossilator
+  Flashback Dempsey:
+    x: 13
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_pc_recorded_conversation
+      - translated_dialog_choice no:yes,dempsey_flashback
+  Trigger Fossilator:
+    x: 10
+    y: 1
+    conditions:
+      - is variable_set unveildefossilator:yes
+    actions:
+      - transition_teleport player,spyder_greenwash_level3.tmx,1,5
+  Trigger Dempsey:
+    x: 14
+    y: 1
+    conditions:
+      - is variable_set dempsey_flashback:yes
+    actions:
+      - transition_teleport player,spyder_greenwash_level3.tmx,11,3
+  Default Fossilator:
+    x: 11
+    y: 1
+    conditions:
+      - is char_sprite player,invisible
+      - is variable_set unveildefossilator:done
+    actions:
+      - set_layer
+      - set_template player,default
+  Default Dempsey:
+    x: 11
+    y: 1
+    conditions:
+      - is char_sprite player,invisible
+      - is variable_set dempsey_flashback:done
+    actions:
+      - set_layer
+      - set_template player,default

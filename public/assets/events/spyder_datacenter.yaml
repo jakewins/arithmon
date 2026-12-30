@@ -1,59 +1,443 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Encounter zones ---
-
-  Encounters:
+  PC1:
     x: 1
-    y: 1
-    width: 18
-    height: 13
+    y: 3
     conditions:
-      - is check_char_parameter player,moving,1
-      - is char_at player
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - random_encounter spyder_datacenter,0.6
-
-  Go Nimrod Room:
-    x: 10
-    y: 14
+      - translated_dialog spyder_pc_alert
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Teleport to Route B:
+    x: 2
+    y: 19
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_nimrod_room.tmx,10,4,0.3
+      - transition_teleport player,spyder_routeb.tmx,6,4,0.3
       - char_face player,down
-
-  Terminal 1:
-    x: 5
-    y: 4
+  PC3:
+    x: 15
+    y: 3
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog ACCESS GRANTED. Spyder Network Status... ALL NODES ONLINE.
-
-  Terminal 2:
-    x: 8
-    y: 4
+      - translated_dialog spyder_pc_alert
+  PC4:
+    x: 4
+    y: 8
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
+      - not variable_set lightest:snokari
     actions:
-      - dialog PROJECT GENOME... Status COMPLETE. Monster DNA catalog uploaded.
-
-  Terminal 3:
+      - translated_dialog spyder_data_pc04
+      - translated_dialog_choice snokari:woodoor:furnursus,lightest
+  PC6:
+    x: 17
+    y: 8
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set binary77:shybulb
+    actions:
+      - translated_dialog spyder_data_pc06
+      - translated_dialog_choice shybulb:ruption:narcileaf,binary77
+  PC8:
+    x: 14
+    y: 13
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set smallest:ignibus
+    actions:
+      - translated_dialog spyder_data_pc08
+      - translated_dialog_choice ignibus:squink:possessun,smallest
+  PC7:
+    x: 7
+    y: 13
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set tallest:snarlon
+    actions:
+      - translated_dialog spyder_data_pc07
+      - translated_dialog_choice pythock:snarlon:pigabyte,tallest
+  PC9:
     x: 11
-    y: 4
+    y: 18
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
+      - not variable_set heaviest:jemuar
     actions:
-      - dialog WARNING. Containment breach detected in sectors 7 through 12.
-
-  Terminal 4:
+      - translated_dialog spyder_data_pc09
+      - translated_dialog_choice apeoro:jemuar:mauai,heaviest
+  PC10:
+    x: 17
+    y: 18
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set binary193:baobaraffe
+    actions:
+      - translated_dialog spyder_data_pc10
+      - translated_dialog_choice baobaraffe:statursus:exclawvate,binary193
+  PC5:
+    x: 11
+    y: 8
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set binary144:shammer
+    actions:
+      - translated_dialog spyder_data_pc05
+      - translated_dialog_choice shammer:drokoro:rhincus,binary144
+  Create Fermi:
+    x: 9
+    y: 14
+    conditions:
+      - not char_exists spyder_datacenter_fermi
+    actions:
+      - create_npc spyder_datacenter_fermi,9,14
+      - char_face spyder_datacenter_fermi,left
+  Talk Fermi:
+    x: 8
+    y: 14
+    conditions:
+      - not battle_outcome player,won,spyder_datacenter_fermi
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_datacenter_fermi
+      - char_talk spyder_datacenter_fermi,pre_battle
+      - unlock_controls
+      - add_monster chromeye,35,spyder_datacenter_fermi,5,10
+      - add_monster angrito,35,spyder_datacenter_fermi,5,10
+      - add_monster sadito,35,spyder_datacenter_fermi,5,10
+      - add_monster happito,35,spyder_datacenter_fermi,5,10
+      - add_monster neutrito,35,spyder_datacenter_fermi,5,10
+      - start_battle player,spyder_datacenter_fermi
+      - char_talk spyder_datacenter_fermi,post_battle_lose
+  Create Onnes:
+    x: 13
+    y: 14
+    conditions:
+      - not char_exists spyder_datacenter_onnes
+    actions:
+      - create_npc spyder_datacenter_onnes,13,14
+      - char_face spyder_datacenter_onnes,right
+  Talk Onnes:
+    x: 14
+    y: 14
+    conditions:
+      - not battle_outcome player,won,spyder_datacenter_onnes
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_datacenter_onnes
+      - char_talk spyder_datacenter_onnes,pre_battle
+      - unlock_controls
+      - add_monster ouroboutlet,45,spyder_datacenter_onnes,5,10
+      - add_monster angrito,40,spyder_datacenter_onnes,5,10
+      - start_battle player,spyder_datacenter_onnes
+      - char_talk spyder_datacenter_onnes,post_battle_lose
+  Create Bayliss:
+    x: 13
+    y: 4
+    conditions:
+      - not char_exists spyder_datacenter_bayliss
+    actions:
+      - create_npc spyder_datacenter_bayliss,13,4
+      - char_face spyder_datacenter_bayliss,right
+  Talk Bayliss:
     x: 14
     y: 4
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not battle_outcome player,won,spyder_datacenter_bayliss
+      - is char_at player
+      - not char_defeated player
     actions:
-      - dialog FINAL LOG. The data center holds all our research. Whoever finds this... use it wisely.
+      - lock_controls
+      - pathfind_to_char player,spyder_datacenter_bayliss
+      - char_talk spyder_datacenter_bayliss,pre_battle
+      - unlock_controls
+      - add_monster sockeserp,45,spyder_datacenter_bayliss,5,10
+      - add_monster sadito,40,spyder_datacenter_bayliss,5,10
+      - start_battle player,spyder_datacenter_bayliss
+      - char_talk spyder_datacenter_bayliss,post_battle_lose
+  Create Chomsky:
+    x: 9
+    y: 4
+    conditions:
+      - not char_exists spyder_datacenter_chomsky
+    actions:
+      - create_npc spyder_datacenter_chomsky,9,4
+      - char_face spyder_datacenter_chomsky,left
+  Talk Chomsky:
+    x: 8
+    y: 4
+    conditions:
+      - not battle_outcome player,won,spyder_datacenter_chomsky
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_datacenter_chomsky
+      - char_talk spyder_datacenter_chomsky,pre_battle
+      - unlock_controls
+      - add_monster fancair,45,spyder_datacenter_chomsky,5,10
+      - add_monster happito,40,spyder_datacenter_chomsky,5,10
+      - start_battle player,spyder_datacenter_chomsky
+      - char_talk spyder_datacenter_chomsky,post_battle_lose
+  Create Lagrange:
+    x: 3
+    y: 4
+    conditions:
+      - not char_exists spyder_datacenter_lagrange
+    actions:
+      - create_npc spyder_datacenter_lagrange,3,4
+      - char_face spyder_datacenter_lagrange,left
+  Talk Lagrange:
+    x: 2
+    y: 4
+    conditions:
+      - not battle_outcome player,won,spyder_datacenter_lagrange
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_datacenter_lagrange
+      - char_talk spyder_datacenter_lagrange,pre_battle
+      - unlock_controls
+      - add_monster windeye,45,spyder_datacenter_lagrange,5,10
+      - add_monster neutrito,45,spyder_datacenter_lagrange,5,10
+      - start_battle player,spyder_datacenter_lagrange
+      - char_talk spyder_datacenter_lagrange,post_battle_lose
+  Create Gold Pass:
+    x: 1
+    y: 14
+    conditions:
+      - not char_exists spyder_box_goldpass
+      - not has_item player,gold_pass
+    actions:
+      - create_npc spyder_box_goldpass,1,14
+  Open Box:
+    x: 1
+    y: 15
+    behav:
+      - talk spyder_box_goldpass
+    conditions: []
+    actions:
+      - translated_dialog spyder_box_goldpass1
+      - add_item gold_pass
+      - translated_dialog gold_pass,,center,center,center
+      - remove_npc spyder_box_goldpass
+  Create Screen1:
+    x: 8
+    y: 17
+    conditions:
+      - not char_exists spyder_datacenter_s1
+      - not variable_set datascreen1:yes
+    actions:
+      - create_npc spyder_datacenter_s1,8,17
+  Create Screen2:
+    x: 14
+    y: 17
+    conditions:
+      - not char_exists spyder_datacenter_s2
+      - not variable_set datascreen2:yes
+    actions:
+      - create_npc spyder_datacenter_s2,14,17
+  Create Screen3:
+    x: 5
+    y: 12
+    conditions:
+      - not char_exists spyder_datacenter_s3
+      - not variable_set datascreen3:yes
+    actions:
+      - create_npc spyder_datacenter_s3,5,12
+  Create Screen4:
+    x: 17
+    y: 12
+    conditions:
+      - not char_exists spyder_datacenter_s4
+      - not variable_set datascreen4:yes
+    actions:
+      - create_npc spyder_datacenter_s4,17,12
+  Create Screen7:
+    x: 14
+    y: 7
+    conditions:
+      - not char_exists spyder_datacenter_s7
+      - not variable_set datascreen7:yes
+    actions:
+      - create_npc spyder_datacenter_s7,14,7
+  Create Screen6:
+    x: 8
+    y: 7
+    conditions:
+      - not char_exists spyder_datacenter_s6
+      - not variable_set datascreen6:yes
+    actions:
+      - create_npc spyder_datacenter_s6,8,7
+  Create Screen5:
+    x: 2
+    y: 7
+    conditions:
+      - not char_exists spyder_datacenter_s5
+      - not variable_set datascreen5:yes
+    actions:
+      - create_npc spyder_datacenter_s5,2,7
+  Wild:
+    x: 19
+    y: 0
+    conditions:
+      - not variable_set kernelquest:done
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_datacenter,0.6
+  PC7 Yes:
+    x: 7
+    y: 12
+    conditions:
+      - is variable_set tallest:snarlon
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen3:yes
+      - remove_npc spyder_datacenter_s3
+  PC8 Yes:
+    x: 14
+    y: 12
+    conditions:
+      - is variable_set smallest:ignibus
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen4:yes
+      - remove_npc spyder_datacenter_s4
+  PC10 Yes:
+    x: 17
+    y: 17
+    conditions:
+      - is variable_set binary193:baobaraffe
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen2:yes
+      - remove_npc spyder_datacenter_s2
+  PC9 Yes:
+    x: 11
+    y: 17
+    conditions:
+      - is variable_set heaviest:jemuar
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen1:yes
+      - remove_npc spyder_datacenter_s1
+  PC5 Yes:
+    x: 11
+    y: 7
+    conditions:
+      - is variable_set binary144:shammer
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen6:yes
+      - remove_npc spyder_datacenter_s6
+  PC6 Yes:
+    x: 17
+    y: 7
+    conditions:
+      - is variable_set binary77:shybulb
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen7:yes
+      - remove_npc spyder_datacenter_s7
+  PC4 Yes:
+    x: 4
+    y: 7
+    conditions:
+      - is variable_set lightest:snokari
+    actions:
+      - translated_dialog generic_right
+      - set_variable datascreen5:yes
+      - remove_npc spyder_datacenter_s5
+  Billie:
+    x: 9
+    y: 2
+    conditions:
+      - not variable_set datacenterbillie:yes
+      - is variable_set kernelquest:done
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,11,14
+      - pathfind spyder_billie,1,10
+      - char_face spyder_billie,player
+      - char_face player,right
+      - translated_dialog spyder_datacenter_billie1
+      - pathfind spyder_billie,11,14
+      - remove_npc spyder_billie
+      - set_variable datacenterbillie:yes
+      - unlock_controls
+  Talk Lagrange (2):
+    x: 3
+    y: 5
+    behav:
+      - talk spyder_datacenter_lagrange
+    conditions:
+      - is battle_outcome player,won,spyder_datacenter_lagrange
+    actions:
+      - char_talk spyder_datacenter_lagrange,post_battle_lose
+  Talk Chomsky (2):
+    x: 9
+    y: 5
+    behav:
+      - talk spyder_datacenter_chomsky
+    conditions:
+      - is battle_outcome player,won,spyder_datacenter_chomsky
+    actions:
+      - char_talk spyder_datacenter_chomsky,post_battle_lose
+  Talk Bayliss (2):
+    x: 13
+    y: 5
+    behav:
+      - talk spyder_datacenter_bayliss
+    conditions:
+      - is battle_outcome player,won,spyder_datacenter_bayliss
+    actions:
+      - char_talk spyder_datacenter_bayliss,post_battle_lose
+  Talk Fermi (2):
+    x: 9
+    y: 15
+    behav:
+      - talk spyder_datacenter_fermi
+    conditions:
+      - is battle_outcome player,won,spyder_datacenter_fermi
+    actions:
+      - char_talk spyder_datacenter_fermi,post_battle_lose
+  Talk Onnes (2):
+    x: 13
+    y: 15
+    behav:
+      - talk spyder_datacenter_onnes
+    conditions:
+      - is battle_outcome player,won,spyder_datacenter_onnes
+    actions:
+      - char_talk spyder_datacenter_onnes,post_battle_lose

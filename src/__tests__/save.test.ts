@@ -153,16 +153,27 @@ describe("saves", () => {
     expect(storage.getItem("arithmon_save")).toBe(SAVE_BEFORE_SLOTS);
   });
 
-  it("finds Cotton Town by the key that it had until May 2026", () => {
-    const raw = SAVE_BEFORE_SLOTS.replace("spyder_route1", "cotton_town");
-    storage.setItem("arithmon_save", raw);
-    expect(loadGame(1)).toBe(true);
-    expect(consumeSavedLocation()).toMatchObject({
-      mapKey: "spyder_cotton_town",
-      tileX: 5,
-      tileY: 6,
-    });
-    expect(storage.getItem("arithmon_save")).toBe(raw);
+  it.each([
+    ["cotton_town", "spyder_cotton_town"],
+    ["spyder_dragons_cave", "spyder_dragonscave"],
+    ["spyder_dryads_grove", "spyder_dryadsgrove"],
+    ["spyder_routeA", "spyder_routea"],
+    ["spyder_routeB", "spyder_routeb"],
+    ["spyder_routeC", "spyder_routec"],
+  ])("finds a map by its old key %s, in each slot", (oldKey, mapKey) => {
+    saveGame(1, here);
+    const now = storage.getItem("arithmon_save")!.replace(here.mapKey, oldKey);
+    const old = SAVE_BEFORE_SLOTS.replace("spyder_route1", oldKey);
+    for (const slot of SAVE_SLOTS) {
+      const key = slot === 1 ? "arithmon_save" : `arithmon_save_${slot}`;
+      for (const raw of [now, old]) {
+        storage.setItem(key, raw);
+        expect(loadGame(slot)).toBe(true);
+        const { tileX, tileY } = JSON.parse(raw).location;
+        expect(consumeSavedLocation()).toMatchObject({ mapKey, tileX, tileY });
+        expect(storage.getItem(key)).toBe(raw);
+      }
+    }
   });
 
   it("stops the tune of the game before a load, but not if the load fails", () => {

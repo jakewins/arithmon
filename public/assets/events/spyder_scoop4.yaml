@@ -1,0 +1,237 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Play Music:
+    x: 0
+    y: 0
+    conditions: []
+    actions: []
+  Teleport to Scoop 3:
+    x: 9
+    y: 21
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_scoop3.tmx,5,3,0.3
+      - char_face player,down
+      - set_teleport_faint player,spyder_scoop2.tmx,4,4
+  Teleport to Timber Town:
+    x: 11
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,17,20,0.3
+      - char_face player,down
+  Create Orba:
+    x: 2
+    y: 12
+    conditions:
+      - not char_exists spyder_scoop_orba
+      - not battle_outcome player,won,spyder_scoop_orba
+    actions:
+      - create_npc spyder_scoop_orba,2,12
+      - char_face spyder_scoop_orba,left
+  Talk Orba:
+    x: 3
+    y: 12
+    behav:
+      - talk spyder_scoop_orba
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_orba
+    actions:
+      - char_talk spyder_scoop_orba,pre_battle
+      - add_monster abesnaki,30,spyder_scoop_orba,5,10
+      - add_monster spighter,30,spyder_scoop_orba,5,10
+      - start_battle player,spyder_scoop_orba
+      - translated_dialog spyder_scoop_orba2
+  Create Haf:
+    x: 11
+    y: 13
+    conditions:
+      - not char_exists spyder_scoop_nash
+    actions:
+      - create_npc spyder_scoop_nash,11,12
+  Talk Haf:
+    x: 11
+    y: 12
+    behav:
+      - talk spyder_scoop_nash
+    conditions: []
+    actions:
+      - translated_dialog spyder_scoop_haf1
+  Create Weaver:
+    x: 7
+    y: 6
+    conditions:
+      - not char_exists spyder_scoop_weaver
+      - not variable_set scooplandrace:yes
+    actions:
+      - create_npc spyder_scoop_weaver,7,6
+  Create Arachne:
+    x: 11
+    y: 4
+    conditions:
+      - not char_exists spyder_scoop_arachne
+      - not variable_set scooplandrace:yes
+    actions:
+      - create_npc spyder_scoop_arachne,11,4
+      - char_face spyder_scoop_arachne,left
+  Post Talk Arachne:
+    x: 11
+    y: 10
+    behav:
+      - talk spyder_scoop_arachne
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_arachne
+      - not variable_set scooplandrace:yes
+    actions:
+      - translated_dialog spyder_scoop_arachne2
+  Create Landrace:
+    x: 10
+    y: 8
+    conditions:
+      - not char_exists spyder_scoop_landrace
+      - not variable_set scooplandrace:yes
+    actions:
+      - create_npc spyder_scoop_landrace,10,8
+  Create LapinouA:
+    x: 2
+    y: 4
+    conditions:
+      - not char_exists spyder_scoop_lapinoua
+      - not variable_set scooplapinoua:yes
+    actions:
+      - create_npc spyder_scoop_lapinoua,2,4,wander
+  Create LapinouB:
+    x: 10
+    y: 16
+    conditions:
+      - not char_exists spyder_scoop_lapinoub
+      - not variable_set scooplapinoub:yes
+    actions:
+      - create_npc spyder_scoop_lapinoub,2,4,wander
+  Create LapinouC:
+    x: 2
+    y: 16
+    conditions:
+      - not char_exists spyder_scoop_lapinouc
+      - not variable_set scooplapinouc:yes
+    actions:
+      - create_npc spyder_scoop_lapinouc,2,16,wander
+  Create CochiniA:
+    x: 5
+    y: 10
+    conditions:
+      - not char_exists spyder_scoop_cochinia
+      - not variable_set scoopcochinia:yes
+    actions:
+      - create_npc spyder_scoop_cochinia,5,10,wander
+  Create CochiniB:
+    x: 2
+    y: 19
+    conditions:
+      - not char_exists spyder_scoop_cochinib
+      - not variable_set scoopcochinib:yes
+    actions:
+      - create_npc spyder_scoop_cochinib,2,19,wander
+  Create CochiniC:
+    x: 10
+    y: 18
+    conditions:
+      - not char_exists spyder_scoop_cochinic
+      - not variable_set scoopcochinic:yes
+    actions:
+      - create_npc spyder_scoop_cochinic,10,18,wander
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Arachne 1:
+    x: 9
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_arachne
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne1
+      - unlock_controls
+      - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+      - add_monster spighter,35,spyder_scoop_arachne,5,10
+      - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+      - start_battle player,spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne2
+  Talk Weaver:
+    x: 7
+    y: 7
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_weaver
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_weaver
+      - char_talk spyder_scoop_weaver,pre_battle
+      - unlock_controls
+      - add_monster cardiling,30,spyder_scoop_weaver,5,10
+      - add_monster spighter,30,spyder_scoop_weaver,5,10
+      - start_battle player,spyder_scoop_weaver
+      - translated_dialog spyder_scoop_weaver2
+  Post Talk Orba:
+    x: 2
+    y: 14
+    behav:
+      - talk spyder_scoop_orba
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_orba
+    actions:
+      - translated_dialog spyder_scoop_orba2
+  Post Talk Weaver:
+    x: 6
+    y: 6
+    behav:
+      - talk spyder_scoop_weaver
+    conditions:
+      - is battle_outcome player,won,spyder_scoop_weaver
+      - not variable_set scooplandrace:yes
+    actions:
+      - translated_dialog spyder_scoop_weaver2
+  Talk Arachne:
+    x: 10
+    y: 10
+    behav:
+      - talk spyder_scoop_arachne
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_arachne
+    actions:
+      - translated_dialog spyder_scoop_arachne1
+      - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+      - add_monster spighter,35,spyder_scoop_arachne,5,10
+      - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+      - start_battle player,spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne2
+  Talk Arachne 2:
+    x: 11
+    y: 6
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_arachne
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne1
+      - unlock_controls
+      - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+      - add_monster spighter,35,spyder_scoop_arachne,5,10
+      - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+      - start_battle player,spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne2

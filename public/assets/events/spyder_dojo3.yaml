@@ -1,36 +1,278 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Xiang:
+  Teleport to Lower Floor:
+    x: 9
+    y: 9
     conditions:
-      - not char_exists spyder_dojo_xiang
+      - is char_at player
+      - is char_facing player,left
     actions:
-      - create_npc spyder_dojo_xiang,6,5
-      - char_face spyder_dojo_xiang,down
-
-  Talk Xiang:
+      - transition_teleport player,spyder_dojo2.tmx,13,9,0.3
+      - char_face player,left
+  Teleport to Upper Floor:
+    x: 14
+    y: 9
     conditions:
-      - is char_facing_char player,spyder_dojo_xiang
-      - is button_pressed INTERACT
+      - is char_at player
+      - is char_facing player,right
     actions:
-      - char_face spyder_dojo_xiang,player
-      - dialog I am Master Xiang. I teach new techniques to monsters.
-      - dialog For 200 gold, I can teach your monster a new move, replacing an old one.
-
-  Go Floor 2:
+      - transition_teleport player,spyder_dojo4.tmx,10,9,0.3
+      - char_face player,right
+  Environment:
     x: 1
-    y: 3
+    y: 0
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not environment_is interior
     actions:
-      - transition_teleport player,spyder_dojo2.tmx,10,4,0.3
-      - char_face player,down
-
-  Go Floor 4:
+      - set_environment interior
+  Create Ares:
+    x: 4
+    y: 8
+    conditions:
+      - not char_exists spyder_dojo_ares
+    actions:
+      - create_npc spyder_dojo_ares,4,8
+  Create Orion:
+    x: 6
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_orion
+    actions:
+      - create_npc spyder_dojo_orion,6,4
+  Create Hermes:
+    x: 17
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_hermes
+    actions:
+      - create_npc spyder_dojo_hermes,17,4
+  Create Hephastus:
+    x: 12
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_hephastus
+    actions:
+      - create_npc spyder_dojo_hephastus,12,4
+  Create Saturn:
+    x: 19
+    y: 8
+    conditions:
+      - not char_exists spyder_dojo_saturn
+    actions:
+      - create_npc spyder_dojo_saturn,19,8
+  Create Tu:
+    x: 13
+    y: 9
+    conditions:
+      - not char_exists spyder_dojo_tu
+      - not battle_outcome player,won,spyder_dojo_tu
+    actions:
+      - create_npc spyder_dojo_tu,13,9
+      - char_face spyder_dojo_tu,left
+  Talk Tu1:
+    x: 7
+    y: 0
+    behav:
+      - talk spyder_dojo_tu
+    conditions:
+      - is variable_set tuintro:yes
+      - not battle_outcome player,won,spyder_dojo_saturn
+      - not battle_outcome player,won,spyder_dojo_hephastus
+      - not battle_outcome player,won,spyder_dojo_hermes
+      - not battle_outcome player,won,spyder_dojo_orion
+      - not battle_outcome player,won,spyder_dojo_ares
+      - not battle_outcome player,won,spyder_dojo_tu
+    actions:
+      - translated_dialog spyder_dojo_tu3
+  Talk Saturn:
+    x: 8
+    y: 0
+    behav:
+      - talk spyder_dojo_saturn
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_saturn
+    actions:
+      - char_talk spyder_dojo_saturn,pre_battle
+      - add_monster hampotamos,30,spyder_dojo_saturn,5,10
+      - add_monster baobaraffe,30,spyder_dojo_saturn,5,10
+      - add_monster shnark,30,spyder_dojo_saturn,5,10
+      - add_monster sludgehog,30,spyder_dojo_saturn,5,10
+      - start_battle player,spyder_dojo_saturn
+      - char_talk spyder_dojo_saturn,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+      - add_item tm_all_in
+      - translated_dialog tm_all_in,,center,center,center
+  Talk Hephastus:
+    x: 9
+    y: 0
+    behav:
+      - talk spyder_dojo_hephastus
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_hephastus
+    actions:
+      - char_talk spyder_dojo_hephastus,pre_battle
+      - add_monster mystikapi,30,spyder_dojo_hephastus,5,10
+      - add_monster lightmare,30,spyder_dojo_hephastus,5,10
+      - add_monster cocrune,30,spyder_dojo_hephastus,5,10
+      - add_monster embra,30,spyder_dojo_hephastus,5,10
+      - start_battle player,spyder_dojo_hephastus
+      - char_talk spyder_dojo_hephastus,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+      - add_item tm_blade
+      - translated_dialog tm_blade,,center,center,center
+  Talk Hermes:
     x: 10
-    y: 3
+    y: 0
+    behav:
+      - talk spyder_dojo_hermes
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not battle_outcome player,won,spyder_dojo_hermes
     actions:
-      - transition_teleport player,spyder_dojo4.tmx,1,4,0.3
-      - char_face player,down
+      - char_talk spyder_dojo_hermes,pre_battle
+      - add_monster capiti,30,spyder_dojo_hermes,5,10
+      - add_monster graffiki,30,spyder_dojo_hermes,5,10
+      - add_monster volcoli,30,spyder_dojo_hermes,5,10
+      - add_monster eaglace,30,spyder_dojo_hermes,5,10
+      - start_battle player,spyder_dojo_hermes
+      - char_talk spyder_dojo_hermes,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+      - add_item tm_panjandrum
+      - translated_dialog tm_panjandrum,,center,center,center
+  Talk Orion:
+    x: 11
+    y: 0
+    behav:
+      - talk spyder_dojo_orion
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_orion
+    actions:
+      - char_talk spyder_dojo_orion,pre_battle
+      - add_monster skwib,30,spyder_dojo_orion,5,10
+      - add_monster miaownolith,30,spyder_dojo_orion,5,10
+      - add_monster grimachin,30,spyder_dojo_orion,5,10
+      - add_monster drashimi,30,spyder_dojo_orion,5,10
+      - start_battle player,spyder_dojo_orion
+      - char_talk spyder_dojo_orion,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+      - add_item tm_shadow_boxing
+      - translated_dialog tm_shadow_boxing,,center,center,center
+  Talk Ares:
+    x: 12
+    y: 0
+    behav:
+      - talk spyder_dojo_ares
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_ares
+    actions:
+      - char_talk spyder_dojo_ares,pre_battle
+      - add_monster urcine,30,spyder_dojo_ares,5,10
+      - add_monster flambear,30,spyder_dojo_ares,5,10
+      - add_monster boltnu,30,spyder_dojo_ares,5,10
+      - add_monster tourbidi,30,spyder_dojo_ares,5,10
+      - start_battle player,spyder_dojo_ares
+      - char_talk spyder_dojo_ares,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+      - add_item tm_scope
+      - translated_dialog tm_scope,,center,center,center
+  Encounter:
+    x: 10
+    y: 9
+    conditions:
+      - not variable_set tuintro:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - wait 2
+      - pathfind spyder_dojo_tu,11,9
+      - translated_dialog spyder_dojo_tu1
+      - translated_dialog spyder_dojo_tu3
+      - unlock_controls
+      - char_face spyder_dojo_tu,right
+      - pathfind spyder_dojo_tu,13,9
+      - char_face spyder_dojo_tu,left
+      - set_variable tuintro:yes
+  Talk Tu2:
+    x: 6
+    y: 0
+    behav:
+      - talk spyder_dojo_tu
+    conditions:
+      - is variable_set tuintro:yes
+      - is battle_outcome player,won,spyder_dojo_saturn
+      - is battle_outcome player,won,spyder_dojo_hephastus
+      - is battle_outcome player,won,spyder_dojo_hermes
+      - is battle_outcome player,won,spyder_dojo_orion
+      - is battle_outcome player,won,spyder_dojo_ares
+      - not battle_outcome player,won,spyder_dojo_tu
+    actions:
+      - translated_dialog spyder_dojo_tu4
+      - add_monster urcine,30,spyder_dojo_tu,5,10
+      - add_monster skwib,30,spyder_dojo_tu,5,10
+      - add_monster mystikapi,30,spyder_dojo_tu,5,10
+      - add_monster graffiki,30,spyder_dojo_tu,5,10
+      - add_monster sludgehog,30,spyder_dojo_tu,5,10
+      - start_battle player,spyder_dojo_tu
+      - set_monster_health
+      - set_monster_status
+      - lock_controls
+      - pathfind spyder_dojo_tu,9,9
+      - remove_npc spyder_dojo_tu
+      - unlock_controls
+  Post Talk Saturn:
+    x: 8
+    y: 1
+    behav:
+      - talk spyder_dojo_saturn
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_saturn
+    actions:
+      - char_talk spyder_dojo_saturn,post_battle_lose
+  Post Talk Hephastus:
+    x: 9
+    y: 1
+    behav:
+      - talk spyder_dojo_hephastus
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_hephastus
+    actions:
+      - char_talk spyder_dojo_hephastus,post_battle_lose
+  Post Talk Hermes:
+    x: 10
+    y: 1
+    behav:
+      - talk spyder_dojo_hermes
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_hermes
+    actions:
+      - char_talk spyder_dojo_hermes,post_battle_lose
+  Post Talk Orion:
+    x: 11
+    y: 1
+    behav:
+      - talk spyder_dojo_orion
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_orion
+    actions:
+      - char_talk spyder_dojo_orion,post_battle_lose
+  Post Talk Ares:
+    x: 12
+    y: 1
+    behav:
+      - talk spyder_dojo_ares
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_ares
+    actions:
+      - char_talk spyder_dojo_ares,post_battle_lose
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_dojo_theme
+    actions:
+      - play_music music_dojo_theme

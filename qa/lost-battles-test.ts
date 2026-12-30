@@ -34,11 +34,7 @@ const FIGHTS: Record<string, Fight> = {
   },
   marion: { map: "spyder_route2", tile: [22, 14], key: "ArrowUp", npc: "spyder_route2_marion" },
   graf: { map: "spyder_route2", tile: [29, 9], key: "ArrowUp", npc: "spyder_route2_graf" },
-  zoolander: { map: "spyder_route3", tile: [12, 10], key: "Space", npc: "spyder_route3_zoolander" },
-  hiker: { map: "spyder_route4", tile: [15, 10], key: "Space", npc: "spyder_route4_hiker" },
-  zhao: { map: "spyder_dojo4", tile: [6, 6], key: "Space", npc: "spyder_dojo_zhao" },
-  chad: { map: "spyder_leather_gym", tile: [5, 7], key: "Space", npc: "spyder_leather_chad" },
-  brad: { map: "spyder_leather_gym", tile: [9, 7], key: "Space", npc: "spyder_leather_brad" },
+  zoolander: { map: "spyder_route3", tile: [5, 21], key: "Space", npc: "spyder_route3_zoolander" },
 };
 
 function assert(condition: boolean, message: string): void {

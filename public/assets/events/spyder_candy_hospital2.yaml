@@ -1,19 +1,300 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Down:
-    x: 1
-    y: 3
+  Elevator1a:
+    x: 7
+    y: 14
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - transition_teleport player,spyder_candy_hospital1.tmx,11,4,0.3
-      - char_face player,down
-  Go Up:
+      - translated_dialog_choice 0floor:1floor:no,choice_floor
+  Elevator2a:
     x: 11
-    y: 3
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 0floor:1floor:no,choice_floor
+  Elevator1b:
+    x: 8
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 0floor:1floor:no,choice_floor
+  Elevator2b:
+    x: 12
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 0floor:1floor:no,choice_floor
+  Choice Floor Ground:
+    x: 8
+    y: 12
+    conditions:
+      - is variable_set choice_floor:0floor
+    actions:
+      - transition_teleport player,spyder_candy_center.tmx,13,5,0.3
+      - set_variable choice_floor:null
+  Choice Floor 1st:
+    x: 9
+    y: 12
+    conditions:
+      - is variable_set choice_floor:1floor
+    actions:
+      - transition_teleport player,spyder_candy_hospital1.tmx,11,15,0.3
+      - set_variable choice_floor:null
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Create Scientist:
+    x: 1
+    y: 17
+    conditions:
+      - not char_exists spyder_hospital1_lesley
+    actions:
+      - create_npc spyder_hospital1_lesley,1,17
+      - char_face spyder_hospital1_lesley,up
+  Talk Scientist:
+    x: 0
+    y: 16
+    behav:
+      - talk spyder_hospital1_lesley
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital1_scientist1
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  3rd floor1:
+    x: 17
+    y: 1
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_candy_hospital3.tmx,1,4,0.3
-      - char_face player,down
+      - transition_teleport player,spyder_candy_hospital3.tmx,5,18,0.3
+  3rd floor2:
+    x: 18
+    y: 1
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_hospital3.tmx,6,18,0.3
+  Create Luzia:
+    x: 11
+    y: 2
+    conditions:
+      - not char_exists spyder_hospital1_luzia
+    actions:
+      - create_npc spyder_hospital1_luzia,11,2
+  Talk Luzia:
+    x: 11
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_luzia
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_luzia
+      - char_talk spyder_hospital1_luzia,pre_battle
+      - unlock_controls
+      - add_monster galnec,36,spyder_hospital1_luzia,5,10
+      - add_monster exclawvate,36,spyder_hospital1_luzia,5,10
+      - start_battle player,spyder_hospital1_luzia
+      - char_talk spyder_hospital1_luzia,post_battle_lose
+  Create Zekar:
+    x: 2
+    y: 8
+    conditions:
+      - not char_exists spyder_hospital1_zekar
+    actions:
+      - create_npc spyder_hospital1_zekar,2,8
+  Talk Zekar:
+    x: 2
+    y: 14
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_zekar
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_zekar
+      - char_talk spyder_hospital1_zekar,pre_battle
+      - unlock_controls
+      - add_monster selket,32,spyder_hospital1_zekar,5,10
+      - add_monster taupypus,32,spyder_hospital1_zekar,5,10
+      - start_battle player,spyder_hospital1_zekar
+      - char_talk spyder_hospital1_zekar,post_battle_lose
+  Create Rea:
+    x: 18
+    y: 8
+    conditions:
+      - not char_exists spyder_hospital1_rea
+    actions:
+      - create_npc spyder_hospital1_rea,18,8
+      - char_face spyder_hospital1_rea,up
+  Talk Rea:
+    x: 16
+    y: 7
+    behav:
+      - talk spyder_hospital1_rea
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital1_rea1
+  Create Rakez:
+    x: 5
+    y: 5
+    conditions:
+      - not char_exists spyder_hospital1_rakez
+    actions:
+      - create_npc spyder_hospital1_rakez,5,5
+      - char_face spyder_hospital1_rakez,left
+  Talk Rakez:
+    x: 1
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_rakez
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_rakez
+      - char_talk spyder_hospital1_rakez,pre_battle
+      - unlock_controls
+      - add_monster pipis,30,spyder_hospital1_rakez,5,10
+      - add_monster strella,30,spyder_hospital1_rakez,5,10
+      - start_battle player,spyder_hospital1_rakez
+      - char_talk spyder_hospital1_rakez,post_battle_lose
+  Create Rhizome:
+    x: 19
+    y: 2
+    conditions:
+      - not char_exists spyder_hospital1_rhizome
+    actions:
+      - create_npc spyder_hospital1_rhizome,19,2
+      - char_face spyder_hospital1_rhizome,left
+  Talk Rhizome:
+    x: 16
+    y: 2
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_rhizome
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_rhizome
+      - char_talk spyder_hospital1_rhizome,pre_battle
+      - unlock_controls
+      - add_monster flacono,33,spyder_hospital1_rhizome,5,10
+      - add_monster fancair,33,spyder_hospital1_rhizome,5,10
+      - start_battle player,spyder_hospital1_rhizome
+      - char_talk spyder_hospital1_rhizome,post_battle_lose
+  Create Scientist (2):
+    x: 4
+    y: 13
+    conditions:
+      - not char_exists spyder_hospital1_trafford
+      - not variable_set quarantine_qua2:yes
+    actions:
+      - create_npc spyder_hospital1_trafford,1,17
+  Talk Scientist (2):
+    x: 3
+    y: 12
+    behav:
+      - talk spyder_hospital1_trafford
+    conditions:
+      - not variable_set quarantine_qua2:yes
+    actions:
+      - translated_dialog spyder_hospital2_scientist2
+      - set_variable quarantine_qua2:yes
+      - quarantine player,spyderbite,out,1
+  Create Nurse:
+    x: 14
+    y: 9
+    conditions:
+      - not char_exists spyder_hospital1_melanie
+    actions:
+      - create_npc spyder_hospital1_melanie,1,17
+  Talk Nurse:
+    x: 14
+    y: 7
+    behav:
+      - talk spyder_hospital1_melanie
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital2_nurse1
+  Post Talk Zekar:
+    x: 3
+    y: 14
+    behav:
+      - talk spyder_hospital1_zekar
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_zekar
+    actions:
+      - char_talk spyder_hospital1_zekar,post_battle_lose
+  Post Talk Rakez:
+    x: 2
+    y: 6
+    behav:
+      - talk spyder_hospital1_rakez
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_rakez
+    actions:
+      - char_talk spyder_hospital1_rakez,post_battle_lose
+  Post Talk Luzia:
+    x: 11
+    y: 6
+    behav:
+      - talk spyder_hospital1_luzia
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_luzia
+    actions:
+      - char_talk spyder_hospital1_luzia,post_battle_lose
+  Post Talk Rhizome:
+    x: 16
+    y: 6
+    behav:
+      - talk spyder_hospital1_rhizome
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_rhizome
+    actions:
+      - char_talk spyder_hospital1_rhizome,post_battle_lose
+  PC Dr Lee 1:
+    x: 2
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_hospital_pc_message1
+      - translated_dialog spyder_hospital_pc_message2
+      - translated_dialog spyder_hospital_pc_message3
+      - translated_dialog spyder_hospital_pc_message6
+      - translated_dialog spyder_hospital_pc_message9
+  PC Dr Lee 2:
+    x: 8
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_hospital_pc_message4
+      - translated_dialog spyder_hospital_pc_message5
+      - translated_dialog spyder_hospital_pc_message7
+      - translated_dialog spyder_hospital_pc_message8

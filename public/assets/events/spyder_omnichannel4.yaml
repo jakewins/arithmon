@@ -1,0 +1,148 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Omnichannel 3:
+    x: 1
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel3.tmx,1,10,0.3
+      - char_face player,down
+  Teleport to Omnichannel 3 (2):
+    x: 2
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel3.tmx,2,10,0.3
+      - char_face player,down
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Teleport to Radio Tower:
+    x: 10
+    y: 1
+    conditions:
+      - is char_at player
+      - is has_item player,spyder_pass
+    actions:
+      - transition_teleport player,spyder_radiotower.tmx,2,17,0.3
+      - char_face player,up
+  Teleport to Radio Tower (2):
+    x: 11
+    y: 1
+    conditions:
+      - is char_at player
+      - is has_item player,spyder_pass
+    actions:
+      - transition_teleport player,spyder_radiotower.tmx,3,17,0.3
+      - char_face player,up
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Note:
+    x: 2
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_omnichannel_note
+  Threats:
+    x: 0
+    y: 2
+    conditions:
+      - is variable_set omnichannel1wall:yes
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_omnichannel,0.6
+  No Pass 2:
+    x: 12
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_nopass
+  No Pass 1:
+    x: 9
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_nopass
+  Pass 1:
+    x: 9
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_pass
+  Pass 2:
+    x: 12
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_pass
+  Intro 2:
+    x: 12
+    y: 16
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set cut_scenes2:yes
+    actions:
+      - translated_dialog spyder_omnichannel_intro
+      - translated_dialog_choice yes:no,cut_scenes2
+  Watch 2:
+    x: 11
+    y: 16
+    conditions:
+      - is variable_set cut_scenes2:yes
+    actions:
+      - change_bg_char gradient_blue,spyder_omnichannel_beaverbrook
+      - translated_dialog spyder_postintro00
+      - translated_dialog spyder_postintro01
+      - translated_dialog spyder_postintro02
+      - change_bg
+      - set_variable cut_scenes2:null
+  Intro 1:
+    x: 12
+    y: 6
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set cut_scenes1:yes
+    actions:
+      - translated_dialog spyder_omnichannel_intro
+      - translated_dialog_choice yes:no,cut_scenes1
+  Watch 1:
+    x: 11
+    y: 6
+    conditions:
+      - is variable_set cut_scenes1:yes
+    actions:
+      - change_bg_char gradient_blue,spyder_omnichannel_beaverbrook
+      - translated_dialog spyder_preintro00
+      - translated_dialog spyder_preintro01
+      - translated_dialog spyder_preintro02
+      - translated_dialog spyder_preintro03
+      - translated_dialog spyder_preintro04
+      - change_bg
+      - set_variable cut_scenes1:null

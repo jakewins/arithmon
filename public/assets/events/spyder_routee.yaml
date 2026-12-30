@@ -1,0 +1,165 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Timber Town 1:
+    x: 13
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,33,39,0.3
+      - char_face player,up
+  Teleport to Timber Town 2:
+    x: 14
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,34,39,0.3
+      - char_face player,up
+  Teleport to Tunnel 1:
+    x: 0
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,3,0.3
+      - char_face player,left
+  Teleport to Tunnel 2:
+    x: 0
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,4,0.3
+      - char_face player,left
+  Teleport to Side Route B 1:
+    x: 19
+    y: 16
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routeb.tmx,0,36,0.3
+      - char_face player,right
+  Teleport to Side Route B 2:
+    x: 19
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routeb.tmx,0,37,0.3
+      - char_face player,right
+  Play Music:
+    x: 0
+    y: 13
+    conditions:
+      - not music_playing music_mystic_island
+    actions:
+      - play_music music_mystic_island
+  Environment Day:
+    x: 1
+    y: 13
+    conditions:
+      - is time_is daytime,equals,true
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 13
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Create Calliope:
+    x: 6
+    y: 14
+    conditions:
+      - not char_exists spyder_routee_calliope
+    actions:
+      - create_npc spyder_routee_calliope,6,14
+      - char_face spyder_routee_calliope,up
+  Battle Calliope:
+    x: 6
+    y: 13
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_routee_calliope
+      - is char_at player
+      - not char_defeated player
+      - is variable_set kernelquestbegin:yes
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routee_calliope,down
+      - char_talk spyder_routee_calliope,pre_battle
+      - unlock_controls
+      - add_monster tumblebee,40,spyder_routee_calliope,5,10
+      - add_monster windeye,35,spyder_routee_calliope,5,10
+      - start_battle player,spyder_routee_calliope
+      - char_talk spyder_routee_calliope,post_battle_lose
+  Talk Calliope:
+    x: 6
+    y: 12
+    width: 2
+    conditions:
+      - is char_at player
+      - not variable_set kernelquestbegin:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - translated_dialog spyder_routee_calliope0
+      - wait 0.5
+      - char_face player,up
+      - wait 0.5
+      - pathfind player,6,10
+      - char_face player,up
+      - unlock_controls
+  Create Aiolos:
+    x: 8
+    y: 16
+    conditions:
+      - not char_exists spyder_routee_aiolos
+    actions:
+      - create_npc spyder_routee_aiolos,8,16
+      - char_face spyder_routee_aiolos,left
+  Talk Aiolos:
+    x: 6
+    y: 16
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_routee_aiolos
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_routee_aiolos
+      - char_talk spyder_routee_aiolos,pre_battle
+      - unlock_controls
+      - add_monster dune_pincher,35,spyder_routee_aiolos,5,10
+      - add_monster dinoflop,40,spyder_routee_aiolos,5,10
+      - start_battle player,spyder_routee_aiolos
+      - char_talk spyder_routee_aiolos,post_battle_lose
+  Post Talk Calliope:
+    x: 8
+    y: 14
+    behav:
+      - talk spyder_routee_calliope
+    conditions:
+      - is battle_outcome player,won,spyder_routee_calliope
+    actions:
+      - char_talk spyder_routee_calliope,post_battle_lose
+  Post Talk Aiolos:
+    x: 8
+    y: 15
+    behav:
+      - talk spyder_routee_aiolos
+    conditions:
+      - is battle_outcome player,won,spyder_routee_aiolos
+    actions:
+      - char_talk spyder_routee_aiolos,post_battle_lose

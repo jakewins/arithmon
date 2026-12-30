@@ -1,122 +1,381 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
+  Teleport to Route 5:
+    x: 4
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route5.tmx,4,19,0.3
+      - char_face player,up
+  Teleport to Tunnel:
+    x: 15
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,15,0,0.3
+      - char_face player,down
+  Teleport to Tunnel (2):
+    x: 14
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,14,0,0.3
+      - char_face player,down
+  Teleport to Scoop:
+    x: 29
+    y: 22
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_scoop1.tmx,0,3,0.3
+      - char_face player,right
+  Create Dante:
+    x: 24
+    y: 31
+    conditions:
+      - not char_exists spyder_dante
+    actions:
+      - create_npc spyder_dante,24,31
+  Talk Dante:
+    x: 24
+    y: 30
+    behav:
+      - talk spyder_dante
+    conditions: []
+    actions:
+      - translated_dialog spyder_timber_dante1
+  Create Captain:
+    x: 10
+    y: 21
+    conditions:
+      - not char_exists spyder_captain
+      - is variable_set captainreturns:yes
+    actions:
+      - create_npc spyder_captain,8,22
+      - char_face spyder_captain,up
+  Talk Captain - Flower:
+    x: 10
+    y: 20
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Captain - Timber:
+    x: 11
+    y: 20
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
+  Talk Captain - Candy:
+    x: 12
+    y: 20
+    behav:
+      - talk spyder_captain
+    conditions:
+      - is variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
+  Teleport to Timber Centre:
+    x: 8
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_center.tmx,6,10,0.3
+      - char_face player,up
+  Teleport to Timber Scoop:
+    x: 14
+    y: 11
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_scoop.tmx,5,10,0.3
+      - char_face player,up
+  Destination - Flower:
+    x: 8
+    y: 17
+    conditions:
+      - is variable_set rivergoto:flower_city
+    actions:
+      - set_variable rivergoto:nothing
+      - char_face player,up
+      - transition_teleport player,spyder_flower_city.tmx,17,30,0.3
+  Destination - Leather:
+    x: 7
+    y: 18
+    conditions:
+      - is variable_set rivergoto:leather_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_leather_town.tmx,17,19,0.3
+      - char_face player,right
+  Destination - Paper:
+    x: 6
+    y: 17
+    conditions:
+      - is variable_set rivergoto:paper_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_paper_town.tmx,4,13,0.3
+      - char_face player,up
+  Destination - Candy:
+    x: 4
+    y: 17
+    conditions:
+      - is variable_set rivergoto:candy_port
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_candy_port.tmx,37,13,0.3
+      - char_face player,down
+  "Sign: Timber Town":
+    x: 6
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog welcome_location_town
+  "Sign: Scoop":
+    x: 30
+    y: 23
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_scoop_sign
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Destination - Timber:
+    x: 5
+    y: 18
+    conditions:
+      - is variable_set rivergoto:timber_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_timber_town.tmx,8,21,0.3
+      - char_face player,up
+  "Sign: Timber Scoop":
+    x: 11
+    y: 11
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_multi_martsign
+  Teleport to Flower City 1:
+    x: 39
+    y: 12
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,0,32,0.3
+      - char_face player,right
+  Teleport to Flower City 2:
+    x: 39
+    y: 13
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,0,33,0.3
+      - char_face player,right
+  Teleport to Flower City 3:
+    x: 39
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,0,34,0.3
+      - char_face player,right
+  Teleport to Routee 1:
+    x: 33
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routee.tmx,13,0,0.3
+      - char_face player,down
+  Teleport to Routee 2:
+    x: 34
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routee.tmx,14,0,0.3
+      - char_face player,down
+  Teleport to Timber Cafe:
+    x: 11
+    y: 18
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_cafe.tmx,8,11,0.3
+      - char_face player,up
+  Teleport to Timber House:
+    x: 19
+    y: 36
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_house.tmx,6,7,0.3
+      - char_face player,up
+  Surfboard:
+    x: 17
+    y: 20
+    conditions:
+      - not variable_set timbermom:yes
+      - is battle_outcome player,won,spyder_scoop_arachne
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_papertown_mom,26,23
+      - pathfind spyder_papertown_mom,17,21
+      - unlock_controls
+      - char_face player,down
+      - char_face spyder_papertown_mom,up
+      - translated_dialog spyder_timber_mom1
+      - add_item surfboard
+      - translated_dialog surfboard,,center,center,center
+      - translated_dialog spyder_timber_mom2
+      - pathfind spyder_papertown_mom,26,23
+      - remove_npc spyder_papertown_mom
+      - set_variable timbermom:yes
+  Teleport to Walled Garden:
+    x: 32
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,8,11,0.3
+      - char_face player,up
+  Teleport to Walled Garden (2):
+    x: 31
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,7,11,0.3
+      - char_face player,up
+  Create Rogue no pass:
+    x: 29
+    y: 12
+    conditions:
+      - not char_exists spyder_outsidewalled_rogue
+      - not has_item player,gold_pass
+    actions:
+      - create_npc spyder_outsidewalled_rogue,33,14
+  Talk Rogue no pass:
+    x: 29
+    y: 13
+    behav:
+      - talk spyder_outsidewalled_rogue
+    conditions:
+      - not has_item player,gold_pass
+    actions:
+      - translated_dialog spyder_outsidewalled_rogue1
+      - translated_dialog spyder_outsidewalled_rogue2
+  Create Rogue pass:
+    x: 28
+    y: 12
+    conditions:
+      - not char_exists spyder_outsidewalled_rogue
+      - is has_item player,gold_pass
+    actions:
+      - create_npc spyder_outsidewalled_rogue,30,10
+      - char_face spyder_outsidewalled_rogue,right
+  Talk Rogue pass:
+    x: 28
+    y: 13
+    behav:
+      - talk spyder_outsidewalled_rogue
+    conditions:
+      - is has_item player,gold_pass
+      - not variable_set walledmidas:yes
+    actions:
+      - translated_dialog spyder_outsidewalled_rogue1
+      - translated_dialog spyder_outsidewalled_rogue3
+  Talk Rogue pass (2):
+    x: 28
+    y: 13
+    behav:
+      - talk spyder_outsidewalled_rogue
+    conditions:
+      - is has_item player,gold_pass
+      - is variable_set walledmidas:yes
+    actions:
+      - translated_dialog spyder_outsidewalled_rogue1
+      - translated_dialog spyder_outsidewalled_rogue3
+      - translated_dialog spyder_outsidewalled_rogue4
+  Create Midas:
+    x: 34
+    y: 12
+    conditions:
+      - not char_exists spyder_outsidewalled_midas
+      - is has_item player,gold_pass
+      - is variable_set walledmidas:yes
+    actions:
+      - create_npc spyder_outsidewalled_midas,33,8
+  Talk Midas:
+    x: 34
+    y: 13
+    behav:
+      - talk spyder_outsidewalled_midas
+    conditions:
+      - is has_item player,gold_pass
+      - is variable_set walledmidas:yes
+    actions:
+      - translated_dialog spyder_outsidewalled_midas1
+  Door locked:
+    x: 4
+    y: 12
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_door_locked
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_18_nighttide_waltz
     actions:
       - play_music music_18_nighttide_waltz
-
-  Set Seen Timber:
-    conditions:
-      - not variable_set seentimber:yes
-    actions:
-      - set_variable seentimber:yes
-
-  # --- Map connections ---
-
-  Go Route 4 11:
-    x: 0
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,left
-    actions:
-      - transition_teleport player,spyder_route4.tmx,26,10,0.3
-      - char_face player,left
-
-  Go Route 4 12:
-    x: 0
-    y: 12
-    conditions:
-      - is char_at player
-      - is char_facing player,left
-    actions:
-      - transition_teleport player,spyder_route4.tmx,26,11,0.3
-      - char_face player,left
-
-  Enter Center:
-    x: 10
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_timber_center.tmx,6,9,0.3
-      - char_face player,up
-
-  Enter Cafe:
-    x: 20
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_timber_cafe.tmx,5,7,0.3
-      - char_face player,up
-
-  Enter Scoop:
-    x: 15
-    y: 15
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_timber_scoop.tmx,6,9,0.3
-      - char_face player,up
-
-  Go Route 5 11:
-    x: 32
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_route5.tmx,2,10,0.3
-      - char_face player,right
-
-  Go Route 5 12:
-    x: 32
-    y: 12
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_route5.tmx,2,11,0.3
-      - char_face player,right
-
-  # --- Signs ---
-
-  Town Sign:
-    x: 5
-    y: 10
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Welcome to Timber Town!
-
-  Center Sign:
-    x: 12
-    y: 7
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Timber Healing Center
-
-  Cafe Sign:
-    x: 22
-    y: 7
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Timber Cafe — Rest and Refresh
-
-  Scoop Sign:
-    x: 17
-    y: 15
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Timber Scoop — Supplies & More

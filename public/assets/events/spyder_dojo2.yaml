@@ -1,36 +1,192 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Yin:
+  Teleport to Lower Floor:
+    x: 9
+    y: 9
     conditions:
-      - not char_exists spyder_dojo_yin
+      - is char_at player
+      - is char_facing player,left
     actions:
-      - create_npc spyder_dojo_yin,6,5
-      - char_face spyder_dojo_yin,down
-
-  Talk Yin:
+      - transition_teleport player,spyder_dojo1.tmx,11,5,0.3
+      - char_face player,left
+  Teleport to Upper Floor:
+    x: 14
+    y: 9
     conditions:
-      - is char_facing_char player,spyder_dojo_yin
-      - is button_pressed INTERACT
+      - is char_at player
+      - is char_facing player,right
     actions:
-      - char_face spyder_dojo_yin,player
-      - dialog I am Master Yin. I can change your monster's taste preferences.
-      - dialog Taste affects which foods your monster prefers. It costs 50 gold per change.
-
-  Go Floor 1:
+      - transition_teleport player,spyder_dojo3.tmx,10,9,0.3
+      - char_face player,right
+  Environment:
     x: 1
-    y: 3
+    y: 0
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not environment_is interior
     actions:
-      - transition_teleport player,spyder_dojo1.tmx,10,4,0.3
-      - char_face player,down
-
-  Go Floor 3:
+      - set_environment interior
+  Create Toph:
+    x: 4
+    y: 8
+    conditions:
+      - not char_exists spyder_dojo_toph
+    actions:
+      - create_npc spyder_dojo_toph,4,8
+  Create Sokka:
+    x: 6
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_sokka
+    actions:
+      - create_npc spyder_dojo_sokka,6,4
+  Create Kataro:
+    x: 17
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_kataro
+    actions:
+      - create_npc spyder_dojo_kataro,17,4
+  Create Yangchen:
+    x: 12
+    y: 4
+    conditions:
+      - not char_exists spyder_dojo_yangchen
+    actions:
+      - create_npc spyder_dojo_yangchen,12,4
+  Create Iroh:
+    x: 19
+    y: 8
+    conditions:
+      - not char_exists spyder_dojo_iroh
+    actions:
+      - create_npc spyder_dojo_iroh,19,8
+  Create Wan:
+    x: 13
+    y: 9
+    conditions:
+      - not char_exists spyder_dojo_wan
+      - not battle_outcome player,won,spyder_dojo_wan
+    actions:
+      - create_npc spyder_dojo_wan,13,9
+      - char_face spyder_dojo_wan,left
+  Talk Wan1:
+    x: 7
+    y: 0
+    behav:
+      - talk spyder_dojo_wan
+    conditions:
+      - is variable_set wanintro:yes
+      - not battle_outcome player,won,spyder_dojo_iroh
+      - not battle_outcome player,won,spyder_dojo_yangchen
+      - not battle_outcome player,won,spyder_dojo_kataro
+      - not battle_outcome player,won,spyder_dojo_sokka
+      - not battle_outcome player,won,spyder_dojo_toph
+      - not battle_outcome player,won,spyder_dojo_wan
+    actions:
+      - translated_dialog spyder_dojo_wan3
+  Talk Sokka:
+    x: 11
+    y: 0
+    behav:
+      - talk spyder_dojo_sokka
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_sokka
+    actions:
+      - char_talk spyder_dojo_sokka,pre_battle
+      - add_monster hydrone,20,spyder_dojo_sokka,5,10
+      - add_monster pythwire,20,spyder_dojo_sokka,5,10
+      - add_monster embazook,20,spyder_dojo_sokka,5,10
+      - add_monster pigabyte,20,spyder_dojo_sokka,5,10
+      - start_battle player,spyder_dojo_sokka
+      - char_talk spyder_dojo_sokka,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Talk Toph:
+    x: 12
+    y: 0
+    behav:
+      - talk spyder_dojo_toph
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_toph
+    actions:
+      - char_talk spyder_dojo_toph,pre_battle
+      - add_monster rockat,20,spyder_dojo_toph,5,10
+      - add_monster rhincus,20,spyder_dojo_toph,5,10
+      - add_monster galnec,20,spyder_dojo_toph,5,10
+      - add_monster sludgehog,20,spyder_dojo_toph,5,10
+      - add_monster eruptibus,20,spyder_dojo_toph,5,10
+      - add_monster vividactil,20,spyder_dojo_toph,5,10
+      - start_battle player,spyder_dojo_toph
+      - char_talk spyder_dojo_toph,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Encounter:
     x: 10
-    y: 3
+    y: 9
     conditions:
+      - not variable_set wanintro:yes
       - is char_at player
-      - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_dojo3.tmx,1,4,0.3
-      - char_face player,down
+      - char_stop player
+      - lock_controls
+      - wait 2
+      - pathfind spyder_dojo_wan,11,9
+      - translated_dialog spyder_dojo_wan1
+      - translated_dialog spyder_dojo_wan3
+      - unlock_controls
+      - char_face spyder_dojo_wan,right
+      - pathfind spyder_dojo_wan,13,9
+      - char_face spyder_dojo_wan,left
+      - set_variable wanintro:yes
+  Post Talk Iroh:
+    x: 8
+    y: 1
+    behav:
+      - talk spyder_dojo_iroh
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_iroh
+    actions:
+      - char_talk spyder_dojo_iroh,post_battle_lose
+  Post Talk Yangchen:
+    x: 9
+    y: 1
+    behav:
+      - talk spyder_dojo_yangchen
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_yangchen
+    actions:
+      - char_talk spyder_dojo_yangchen,post_battle_lose
+  Post Talk Kataro:
+    x: 10
+    y: 1
+    behav:
+      - talk spyder_dojo_kataro
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_kataro
+    actions:
+      - char_talk spyder_dojo_kataro,post_battle_lose
+  Post Talk Sokka:
+    x: 11
+    y: 1
+    behav:
+      - talk spyder_dojo_sokka
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_sokka
+    actions:
+      - char_talk spyder_dojo_sokka,post_battle_lose
+  Post Talk Toph:
+    x: 12
+    y: 1
+    behav:
+      - talk spyder_dojo_toph
+    conditions:
+      - is battle_outcome player,won,spyder_dojo_toph
+    actions:
+      - char_talk spyder_dojo_toph,post_battle_lose
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_dojo_theme
+    actions:
+      - play_music music_dojo_theme

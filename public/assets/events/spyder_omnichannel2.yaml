@@ -1,0 +1,193 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Omnichannel 3:
+    x: 1
+    y: 9
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel3.tmx,1,12,0.3
+      - char_face player,up
+  Teleport to Omnichannel 3 (2):
+    x: 2
+    y: 9
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel3.tmx,1,12,0.3
+      - char_face player,up
+  Teleport to Omnichannel 1:
+    x: 2
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel1.tmx,2,10,0.3
+      - char_face player,down
+  Teleport to Omnichannel 1 (2):
+    x: 1
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel1.tmx,1,10,0.3
+      - char_face player,down
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Create Bettger:
+    x: 12
+    y: 10
+    conditions:
+      - not char_exists spyder_omnichannel_bettger
+      - not battle_outcome player,won,spyder_omnichannel_bettger
+    actions:
+      - create_npc spyder_omnichannel_bettger,12,10
+  Talk Schwartz:
+    x: 8
+    y: 12
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_schwartz
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_schwartz
+      - char_talk spyder_omnichannel_schwartz,pre_battle
+      - unlock_controls
+      - add_monster grinflare,35,spyder_omnichannel_schwartz,5,10
+      - add_monster strella,35,spyder_omnichannel_schwartz,5,10
+      - start_battle player,spyder_omnichannel_schwartz
+      - char_talk spyder_omnichannel_schwartz,post_battle_lose
+  Create Schwartz:
+    x: 12
+    y: 11
+    conditions:
+      - not char_exists spyder_omnichannel_schwartz
+      - not battle_outcome player,won,spyder_omnichannel_schwartz
+    actions:
+      - create_npc spyder_omnichannel_schwartz,12,11
+      - char_face spyder_omnichannel_schwartz,up
+  Talk Bettger:
+    x: 7
+    y: 11
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_bettger
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_bettger
+      - char_talk spyder_omnichannel_bettger,pre_battle
+      - unlock_controls
+      - add_monster grintrock,35,spyder_omnichannel_bettger,5,10
+      - add_monster rabbitosaur,35,spyder_omnichannel_bettger,5,10
+      - start_battle player,spyder_omnichannel_bettger
+      - char_talk spyder_omnichannel_bettger,post_battle_lose
+  Create Tohei:
+    x: 4
+    y: 19
+    conditions:
+      - not char_exists spyder_omnichannel_tohei
+      - not battle_outcome player,won,spyder_omnichannel_tohei
+    actions:
+      - create_npc spyder_omnichannel_tohei,4,19
+      - char_face spyder_omnichannel_tohei,up
+  Talk Tohei:
+    x: 4
+    y: 16
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_tohei
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_tohei
+      - char_talk spyder_omnichannel_tohei,pre_battle
+      - unlock_controls
+      - add_monster sludgehog,40,spyder_omnichannel_tohei,5,10
+      - start_battle player,spyder_omnichannel_tohei
+      - char_talk spyder_omnichannel_tohei,post_battle_lose
+  Create Crane:
+    x: 11
+    y: 3
+    conditions:
+      - not char_exists spyder_omnichannel_crane
+      - not battle_outcome player,won,spyder_omnichannel_crane
+    actions:
+      - create_npc spyder_omnichannel_crane,11,3
+      - char_face spyder_omnichannel_crane,up
+  Talk Crane:
+    x: 8
+    y: 6
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_crane
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_crane
+      - char_talk spyder_omnichannel_crane,pre_battle
+      - unlock_controls
+      - add_monster cochini,35,spyder_omnichannel_crane,5,10
+      - add_monster sharpfin,35,spyder_omnichannel_crane,5,10
+      - start_battle player,spyder_omnichannel_crane
+      - char_talk spyder_omnichannel_crane,post_battle_lose
+  Create Dempsey:
+    x: 4
+    y: 4
+    conditions:
+      - not char_exists spyder_omnichannel_dempsey
+      - not battle_outcome player,won,spyder_omnichannel_dempsey
+    actions:
+      - create_npc spyder_omnichannel_dempsey,4,4
+      - char_face spyder_omnichannel_dempsey,up
+  Talk Dempsey:
+    x: 6
+    y: 2
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_dempsey
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_dempsey
+      - char_talk spyder_omnichannel_dempsey,pre_battle
+      - unlock_controls
+      - add_monster squabbit,20,spyder_omnichannel_dempsey,5,10
+      - add_monster squabbit,20,spyder_omnichannel_dempsey,5,10
+      - start_battle player,spyder_omnichannel_dempsey
+      - char_talk spyder_omnichannel_dempsey,post_battle_lose
+  PC:
+    x: 1
+    y: 17
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_omnichannel2_pc
+      - set_variable omnichannel1wall:yes
+  Threats:
+    x: 0
+    y: 2
+    conditions:
+      - is variable_set omnichannel1wall:yes
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_omnichannel,0.6

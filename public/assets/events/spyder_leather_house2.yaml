@@ -1,0 +1,65 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go outside:
+    x: 2
+    y: 7
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,30,28,0.3
+  TV:
+    x: 3
+    y: 2
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leatherhouse2_tv
+  Create Scientist:
+    x: 6
+    y: 6
+    conditions:
+      - not char_exists spyder_leatherhouse2_gabe
+    actions:
+      - create_npc spyder_leatherhouse2_gabe,6,6
+  Talk Scientist:
+    x: 6
+    y: 5
+    behav:
+      - talk spyder_leatherhouse2_gabe
+    conditions: []
+    actions:
+      - translated_dialog spyder_leatherhouse2_scientist
+  Create Miner:
+    x: 0
+    y: 4
+    conditions:
+      - not char_exists spyder_leatherhouse2_memphis
+    actions:
+      - create_npc spyder_leatherhouse2_memphis,0,4
+  Talk Miner:
+    x: 0
+    y: 3
+    behav:
+      - talk spyder_leatherhouse2_memphis
+    conditions: []
+    actions:
+      - translated_dialog spyder_leatherhouse2_miner
+  Create Snugglepot:
+    x: 9
+    y: 4
+    conditions:
+      - not char_exists spyder_leatherhouse2_elias
+    actions:
+      - create_npc spyder_leatherhouse2_elias,9,4
+  Talk Snugglepot:
+    x: 9
+    y: 3
+    behav:
+      - talk spyder_leatherhouse2_elias
+    conditions: []
+    actions:
+      - translated_dialog spyder_leatherhouse2_snugglepot

@@ -1,10 +1,123 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Down:
-    x: 1
-    y: 3
+  Stop!:
+    x: 5
+    y: 15
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - not has_item player,aardant
     actions:
-      - transition_teleport player,spyder_candy_hospital2.tmx,11,4,0.3
-      - char_face player,down
+      - char_stop player
+      - translated_dialog spyder_hospital_warning1
+      - pathfind player,5,16
+  Create Nurse:
+    x: 10
+    y: 18
+    conditions:
+      - not char_exists spyder_hospital1_audie
+    actions:
+      - create_npc spyder_hospital1_audie,10,18
+      - char_face spyder_hospital1_audie,left
+  Talk Nurse:
+    x: 10
+    y: 17
+    behav:
+      - talk spyder_hospital1_audie
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital_nurse1
+  Stop! 2:
+    x: 5
+    y: 15
+    conditions:
+      - is char_at player
+      - is has_item player,aardant
+      - not variable_set hospitalcure:yes
+    actions:
+      - char_stop player
+      - translated_dialog spyder_hospital_warning2
+      - pathfind player,5,14
+  Stop! (2):
+    x: 6
+    y: 15
+    conditions:
+      - is char_at player
+      - not has_item player,aardant
+    actions:
+      - char_stop player
+      - translated_dialog spyder_hospital_warning1
+      - pathfind player,6,16
+  Stop! 2 (2):
+    x: 6
+    y: 15
+    conditions:
+      - is char_at player
+      - is has_item player,aardant
+      - not variable_set hospitalcure:yes
+    actions:
+      - char_stop player
+      - translated_dialog spyder_hospital_warning2
+      - pathfind player,6,14
+  Environment:
+    x: 0
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Music:
+    x: 1
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  2nd floor1:
+    x: 5
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_hospital2.tmx,17,2,0.3
+  2nd floor2:
+    x: 6
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_hospital2.tmx,18,2,0.3
+  The cure!:
+    x: 5
+    y: 6
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set hospitalcure:yes
+    actions:
+      - translated_dialog spyder_hospital_cure1
+      - set_variable hospitalcure:yes
+      - create_npc spyder_billie,4,12
+      - pathfind spyder_billie,5,8
+      - translated_dialog spyder_hospital_billie1
+      - add_monster billie_choice,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster cardinale,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster eyesore,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - translated_dialog spyder_hospital_billie2
+      - char_plague spyderbite,inoculated
+  Create Screen1:
+    x: 5
+    y: 14
+    conditions:
+      - not char_exists spyder_screen
+      - not has_item player,aardant
+    actions:
+      - create_npc spyder_screen,5,14

@@ -1,0 +1,143 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Omnichannel 2:
+    x: 1
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel2.tmx,1,10,0.3
+      - char_face player,down
+  Teleport to Omnichannel 2 (2):
+    x: 2
+    y: 13
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel2.tmx,2,10,0.3
+      - char_face player,down
+  Teleport to Omnichannel 4:
+    x: 1
+    y: 9
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel4.tmx,1,12,0.3
+      - char_face player,up
+  Teleport to Omnichannel 4 (2):
+    x: 2
+    y: 9
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel4.tmx,2,12,0.3
+      - char_face player,up
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Create Carnegie:
+    x: 10
+    y: 8
+    conditions:
+      - not char_exists spyder_omnichannel_carnegie
+      - not battle_outcome player,won,spyder_omnichannel_carnegie
+    actions:
+      - create_npc spyder_omnichannel_carnegie,10,8
+  Create Byrne:
+    x: 12
+    y: 18
+    conditions:
+      - not char_exists spyder_omnichannel_byrne
+      - not battle_outcome player,won,spyder_omnichannel_byrne
+    actions:
+      - create_npc spyder_omnichannel_byrne,12,18
+  Create Strauss:
+    x: 3
+    y: 2
+    conditions:
+      - not char_exists spyder_omnichannel_strauss
+      - not battle_outcome player,won,spyder_omnichannel_strauss
+    actions:
+      - create_npc spyder_omnichannel_strauss,3,2
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Strauss:
+    x: 6
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_strauss
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_strauss
+      - char_talk spyder_omnichannel_strauss,pre_battle
+      - unlock_controls
+      - add_monster budaye,36,spyder_omnichannel_strauss,5,10
+      - add_monster frondly,40,spyder_omnichannel_strauss,5,10
+      - start_battle player,spyder_omnichannel_strauss
+      - char_talk spyder_omnichannel_strauss,post_battle_lose
+  Talk Carnegie:
+    x: 10
+    y: 12
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_carnegie
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_carnegie
+      - char_talk spyder_omnichannel_carnegie,pre_battle
+      - unlock_controls
+      - add_monster elofly,38,spyder_omnichannel_carnegie,5,10
+      - add_monster elostorm,38,spyder_omnichannel_carnegie,5,10
+      - start_battle player,spyder_omnichannel_carnegie
+      - char_talk spyder_omnichannel_carnegie,post_battle_lose
+  Talk Byrne:
+    x: 9
+    y: 20
+    conditions:
+      - not battle_outcome player,won,spyder_omnichannel_byrne
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_omnichannel_byrne
+      - char_talk spyder_omnichannel_byrne,pre_battle
+      - unlock_controls
+      - add_monster rockat,36,spyder_omnichannel_byrne,5,10
+      - add_monster jemuar,40,spyder_omnichannel_byrne,5,10
+      - start_battle player,spyder_omnichannel_byrne
+      - char_talk spyder_omnichannel_byrne,post_battle_lose
+  Create Spyder Rookie:
+    x: 4
+    y: 17
+    conditions:
+      - not char_exists spyder_omnichannel_gore
+    actions:
+      - create_npc spyder_omnichannel_gore,4,17
+  Talk Spyder Rookie:
+    x: 4
+    y: 16
+    behav:
+      - talk spyder_omnichannel_gore
+    conditions: []
+    actions:
+      - translated_dialog spyder_omnichannel3_spyderrookie
+  Threats:
+    x: 0
+    y: 2
+    conditions:
+      - is variable_set omnichannel1wall:yes
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_omnichannel,0.6

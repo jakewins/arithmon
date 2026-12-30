@@ -1,26 +1,54 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
   Create Scientist:
     conditions:
-      - not char_exists spyder_flower_scientist
+      - not char_exists spyder_flowerhouse2_bruce
     actions:
-      - create_npc spyder_flower_scientist,4,4
-      - char_face spyder_flower_scientist,down
-
-  Talk Scientist:
+      - create_npc spyder_flowerhouse2_bruce,1,2
+      - char_face spyder_flowerhouse2_bruce,up
+  Create Soldier:
     conditions:
-      - is char_facing_char player,spyder_flower_scientist
-      - is button_pressed INTERACT
+      - not char_exists spyder_flowerhouse2_pip
+      - not variable_set soldier_on_mission:on
     actions:
-      - char_face spyder_flower_scientist,player
-      - dialog I'm researching monster evolution patterns. Fascinating stuff!
-      - dialog Did you know that some monsters only evolve under specific conditions?
-
-  Go Outside:
-    x: 4
+      - create_npc spyder_flowerhouse2_pip,4,5
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Talk Scientist:
+    behav:
+      - talk spyder_flowerhouse2_bruce
+    conditions: []
+    actions:
+      - translated_dialog spyder_flowerhouse2_scientist
+  Talk Soldier 1:
+    behav:
+      - talk spyder_flowerhouse2_pip
+    conditions:
+      - not variable_set xeon_creation:done
+    actions:
+      - translated_dialog spyder_flowerhouse2_soldier
+      - translated_dialog spyder_flowerhouse2_soldier1
+      - translated_dialog spyder_flowerhouse2_soldier2
+      - translated_dialog spyder_flowerhouse2_soldier3
+      - translated_dialog spyder_flowerhouse2_soldier4
+  Talk Soldier 2:
+    behav:
+      - talk spyder_flowerhouse2_pip
+    conditions:
+      - is variable_set xeon_creation:done
+    actions:
+      - translated_dialog spyder_flowerhouse2_soldier5
+      - set_variable soldier_on_mission:on
+  Teleport to Flower City:
+    x: 6
     y: 7
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,18,19,0.3
+      - transition_teleport player,spyder_flower_city.tmx,23,18,0.3
       - char_face player,down

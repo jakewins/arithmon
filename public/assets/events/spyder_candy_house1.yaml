@@ -1,0 +1,186 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go outside:
+    x: 5
+    y: 7
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,4,31,0.3
+  TV:
+    x: 1
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_flower_artist_clipping
+  Create Maniac:
+    x: 3
+    y: 6
+    conditions:
+      - not char_exists spyder_candyhouse1_sawyer
+    actions:
+      - create_npc spyder_candyhouse1_sawyer,3,5
+      - char_face spyder_candyhouse1_sawyer,up
+  Talk Maniac Before:
+    x: 3
+    y: 5
+    behav:
+      - talk spyder_candyhouse1_sawyer
+    conditions:
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_artist1
+  Create Picnicker:
+    x: 8
+    y: 5
+    conditions:
+      - not char_exists spyder_candyhouse1_tillie
+    actions:
+      - create_npc spyder_candyhouse1_tillie,8,5
+  Talk Picnicker:
+    x: 7
+    y: 1
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - not has_item player,p_starry_night
+      - not has_item player,p_trepidation
+      - not has_item player,p_monsters_eyes
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse1
+  Talk Picnicker (2):
+    x: 4
+    y: 0
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - is has_item player,p_starry_night
+      - not has_item player,p_trepidation
+      - not has_item player,p_monsters_eyes
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse1
+      - translated_dialog spyder_flower_muse2
+      - translated_dialog_choice yes:no,muse_starry
+  Talk Picnicker (3):
+    x: 9
+    y: 0
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - is has_item player,p_trepidation
+      - not has_item player,p_starry_night
+      - not has_item player,p_monsters_eyes
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse1
+      - translated_dialog spyder_flower_muse2
+      - translated_dialog_choice yes:no,muse_trepidation
+  Talk Picnicker (4):
+    x: 8
+    y: 0
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - is has_item player,p_monsters_eyes
+      - not has_item player,p_starry_night
+      - not has_item player,p_trepidation
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse1
+      - translated_dialog spyder_flower_muse2
+      - translated_dialog_choice yes:no,muse_monsters
+  Talk Starry:
+    x: 7
+    y: 0
+    conditions:
+      - is has_item player,p_starry_night
+      - not variable_set muse_bought:yes
+      - is variable_set muse_starry:yes
+      - not has_item player,p_trepidation
+      - not has_item player,p_monsters_eyes
+    actions:
+      - modify_money player,2000
+      - set_variable muse_bought:yes
+      - add_item p_starry_night,-1
+  Talk Trepidation:
+    x: 6
+    y: 0
+    conditions:
+      - is has_item player,p_trepidation
+      - not variable_set muse_bought:yes
+      - is variable_set muse_trepidation:yes
+      - not has_item player,p_monsters_eyes
+      - not has_item player,p_starry_night
+    actions:
+      - modify_money player,2000
+      - set_variable muse_bought:yes
+      - add_item p_trepidation,-1
+  Talk Monsters:
+    x: 5
+    y: 0
+    conditions:
+      - is has_item player,p_monsters_eyes
+      - not variable_set muse_bought:yes
+      - is variable_set muse_monsters:yes
+      - not has_item player,p_trepidation
+      - not has_item player,p_starry_night
+    actions:
+      - modify_money player,2000
+      - set_variable muse_bought:yes
+      - add_item p_monsters_eyes,-1
+  Talk Picnicker (5):
+    x: 2
+    y: 0
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - is has_item player,p_starry_night
+      - is has_item player,p_trepidation
+      - is has_item player,p_monsters_eyes
+      - not variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse1
+      - translated_dialog spyder_flower_muse4
+      - translated_dialog_choice yes:no,muse_bundle
+  Talk Monsters (2):
+    x: 3
+    y: 0
+    conditions:
+      - is variable_set muse_bundle:yes
+      - not variable_set muse_bought:yes
+      - is has_item player,p_starry_night
+      - is has_item player,p_trepidation
+      - is has_item player,p_monsters_eyes
+    actions:
+      - modify_money player,6000
+      - set_variable muse_bought:yes
+      - add_item p_starry_night,-1
+      - add_item p_trepidation,-1
+      - add_item p_monsters_eyes,-1
+  Talk Picnicker Sold:
+    x: 6
+    y: 1
+    behav:
+      - talk spyder_candyhouse1_tillie
+    conditions:
+      - not has_item player,p_starry_night
+      - not has_item player,p_trepidation
+      - not has_item player,p_monsters_eyes
+      - is variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_muse3
+  Talk Maniac After:
+    x: 2
+    y: 5
+    behav:
+      - talk spyder_candyhouse1_sawyer
+    conditions:
+      - is variable_set muse_bought:yes
+    actions:
+      - translated_dialog spyder_flower_artist2

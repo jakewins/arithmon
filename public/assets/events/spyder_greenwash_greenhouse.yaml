@@ -1,19 +1,450 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Level 3:
-    x: 1
-    y: 3
+  Teleport to Candy Town:
+    x: 24
+    y: 15
+    width: 3
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_greenwash_level3.tmx,13,4,0.3
+      - transition_teleport player,spyder_candy_town.tmx,30,22,0.3
       - char_face player,down
-
-  Specimen:
-    x: 7
-    y: 6
+  Teleport to Next Level:
+    x: 0
+    y: 7
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - is char_at player
+      - is char_facing player,left
     actions:
-      - dialog Strange mutated plants grow in abandoned grow-beds. Some still pulse with energy.
+      - transition_teleport player,spyder_greenwash.tmx,14,19,0.3
+      - char_face player,left
+  Teleport to Next Level (2):
+    x: 0
+    y: 8
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,14,20,0.3
+      - char_face player,left
+  encounter 1:
+    x: 10
+    y: 12
+    width: 5
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (2):
+    x: 10
+    y: 6
+    width: 6
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (3):
+    x: 3
+    y: 5
+    width: 4
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (4):
+    x: 15
+    y: 13
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (5):
+    x: 23
+    y: 13
+    width: 5
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (6):
+    x: 24
+    y: 12
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (7):
+    x: 22
+    y: 9
+    width: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (8):
+    x: 23
+    y: 8
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (9):
+    x: 29
+    y: 9
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (10):
+    x: 30
+    y: 8
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (11):
+    x: 27
+    y: 2
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (12):
+    x: 25
+    y: 3
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (13):
+    x: 29
+    y: 3
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (14):
+    x: 17
+    y: 5
+    width: 3
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 1 (15):
+    x: 18
+    y: 2
+    width: 2
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_greenwash,11
+      - play_map_animation grass,0.1,noloop,player
+  Create Gregor:
+    x: 23
+    y: 2
+    conditions:
+      - not char_exists spyder_greenwash_gregor
+    actions:
+      - create_npc spyder_greenwash_gregor,23,2
+      - char_face spyder_greenwash_gregor,down
+  Talk Gregor:
+    x: 22
+    y: 2
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_gregor
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_gregor
+      - char_talk spyder_greenwash_gregor,pre_battle
+      - unlock_controls
+      - add_monster sclairus,22,spyder_greenwash_gregor,5,10
+      - add_monster cateye,22,spyder_greenwash_gregor,5,10
+      - start_battle player,spyder_greenwash_gregor
+      - char_talk spyder_greenwash_gregor,post_battle_lose
+  Create Alex:
+    x: 5
+    y: 14
+    conditions:
+      - not char_exists spyder_greenwash_alex
+    actions:
+      - create_npc spyder_greenwash_alex,5,14
+      - char_face spyder_greenwash_alex,right
+  Talk Alex:
+    x: 9
+    y: 14
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_alex
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_alex
+      - char_talk spyder_greenwash_alex,pre_battle
+      - unlock_controls
+      - add_monster shybulb,25,spyder_greenwash_alex,5,10
+      - start_battle player,spyder_greenwash_alex
+      - char_talk spyder_greenwash_alex,post_battle_lose
+  Create Hunt:
+    x: 19
+    y: 12
+    conditions:
+      - not char_exists spyder_greenwash_hunt
+    actions:
+      - create_npc spyder_greenwash_hunt,19,12
+      - char_face spyder_greenwash_hunt,right
+  Talk Hunt:
+    x: 21
+    y: 12
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_hunt
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_hunt
+      - char_talk spyder_greenwash_hunt,pre_battle
+      - unlock_controls
+      - add_monster cateye,25,spyder_greenwash_hunt,5,10
+      - add_monster propellercat,25,spyder_greenwash_hunt,5,10
+      - start_battle player,spyder_greenwash_hunt
+      - char_talk spyder_greenwash_hunt,post_battle_lose
+  Talk Hunt (2):
+    x: 17
+    y: 12
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_hunt
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_hunt
+      - char_talk spyder_greenwash_hunt,pre_battle
+      - unlock_controls
+      - add_monster cateye,25,spyder_greenwash_hunt,5,10
+      - add_monster propellercat,25,spyder_greenwash_hunt,5,10
+      - start_battle player,spyder_greenwash_hunt
+      - char_talk spyder_greenwash_hunt,post_battle_lose
+  Create Lewis:
+    x: 18
+    y: 8
+    conditions:
+      - not char_exists spyder_greenwash_lewis
+    actions:
+      - create_npc spyder_greenwash_lewis,18,8
+      - char_face spyder_greenwash_lewis,right
+  Talk Lewis:
+    x: 21
+    y: 9
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_lewis
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_lewis
+      - char_talk spyder_greenwash_lewis,pre_battle
+      - unlock_controls
+      - add_monster pharfan,24,spyder_greenwash_lewis,5,10
+      - start_battle player,spyder_greenwash_lewis
+      - char_talk spyder_greenwash_lewis,post_battle_lose
+  Talk Lewis (2):
+    x: 16
+    y: 3
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_lewis
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_lewis
+      - char_talk spyder_greenwash_lewis,pre_battle
+      - unlock_controls
+      - add_monster pharfan,24,spyder_greenwash_lewis,5,10
+      - start_battle player,spyder_greenwash_lewis
+      - char_talk spyder_greenwash_lewis,post_battle_lose
+  Create Louis:
+    x: 7
+    y: 3
+    conditions:
+      - not char_exists spyder_greenwash_louis
+    actions:
+      - create_npc spyder_greenwash_louis,4,3
+      - char_face spyder_greenwash_louis,down
+  Talk Louis:
+    x: 9
+    y: 3
+    height: 5
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_louis
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_louis
+      - char_talk spyder_greenwash_louis,pre_battle
+      - unlock_controls
+      - add_monster cateye,24,spyder_greenwash_louis,5,10
+      - start_battle player,spyder_greenwash_louis
+      - char_talk spyder_greenwash_louis,post_battle_lose
+  Create Firefighter:
+    x: 3
+    y: 10
+    conditions:
+      - not char_exists spyder_greenwash_norton
+    actions:
+      - create_npc spyder_greenwash_norton,3,10
+      - char_face spyder_greenwash_norton,right
+  Talk Firefighter:
+    x: 0
+    y: 10
+    behav:
+      - talk spyder_greenwash_norton
+    conditions: []
+    actions:
+      - translated_dialog spyder_greenwash_firefighter
+  Create Gluck:
+    x: 30
+    y: 14
+    conditions:
+      - not char_exists spyder_greenwash_gluck
+    actions:
+      - create_npc spyder_greenwash_gluck,30,14
+      - char_face spyder_greenwash_gluck,left
+  Talk Gluck:
+    x: 28
+    y: 12
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_gluck
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_gluck
+      - char_talk spyder_greenwash_gluck,pre_battle
+      - unlock_controls
+      - add_monster narcileaf,25,spyder_greenwash_gluck,5,10
+      - start_battle player,spyder_greenwash_gluck
+      - char_talk spyder_greenwash_gluck,post_battle_lose
+  Talk Gluck (2):
+    x: 29
+    y: 11
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_gluck
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_gluck
+      - char_talk spyder_greenwash_gluck,pre_battle
+      - unlock_controls
+      - add_monster narcileaf,25,spyder_greenwash_gluck,5,10
+      - start_battle player,spyder_greenwash_gluck
+      - char_talk spyder_greenwash_gluck,post_battle_lose
+  Post Talk Alex:
+    x: 9
+    y: 13
+    behav:
+      - talk spyder_greenwash_alex
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_alex
+    actions:
+      - char_talk spyder_greenwash_alex,post_battle_lose
+  Post Talk Louis:
+    x: 9
+    y: 2
+    behav:
+      - talk spyder_greenwash_louis
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_louis
+    actions:
+      - char_talk spyder_greenwash_louis,post_battle_lose
+  Post Talk Lewis:
+    x: 16
+    y: 8
+    behav:
+      - talk spyder_greenwash_lewis
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_lewis
+    actions:
+      - char_talk spyder_greenwash_lewis,post_battle_lose
+  Post Talk Hunt:
+    x: 19
+    y: 11
+    behav:
+      - talk spyder_greenwash_hunt
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_hunt
+    actions:
+      - char_talk spyder_greenwash_hunt,post_battle_lose
+  Post Talk Gluck:
+    x: 28
+    y: 11
+    behav:
+      - talk spyder_greenwash_gluck
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_gluck
+    actions:
+      - char_talk spyder_greenwash_gluck,post_battle_lose
+  Post Talk Gregor:
+    x: 22
+    y: 1
+    behav:
+      - talk spyder_greenwash_gregor
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_gregor
+    actions:
+      - char_talk spyder_greenwash_gregor,post_battle_lose

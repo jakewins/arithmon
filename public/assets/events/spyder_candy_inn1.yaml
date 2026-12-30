@@ -1,35 +1,85 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Innkeeper:
+  Create Guard:
     conditions:
-      - not char_exists spyder_candy_innkeeper
+      - not char_exists spyder_candy_henrik
     actions:
-      - create_npc spyder_candy_innkeeper,5,4
-      - char_face spyder_candy_innkeeper,down
-
-  Talk Innkeeper:
+      - create_npc spyder_candy_henrik,6,6
+  Create Maniac:
     conditions:
-      - is char_facing_char player,spyder_candy_innkeeper
-      - is button_pressed INTERACT
+      - not char_exists spyder_candyinn_bob
     actions:
-      - char_face spyder_candy_innkeeper,player
-      - dialog Welcome to the Candy Inn! Rest your weary bones.
-
-  Go Upstairs:
-    x: 9
-    y: 3
+      - create_npc spyder_candyinn_bob,6,8
+      - char_face spyder_candyinn_bob,left
+  Create Pirate:
+    conditions:
+      - not char_exists spyder_candyinn_lyle
+    actions:
+      - create_npc spyder_candyinn_lyle,1,14
+      - char_face spyder_candyinn_lyle,right
+  Create Prof:
+    conditions:
+      - not char_exists spyder_candyinn_prof
+    actions:
+      - create_npc spyder_candyinn_prof,9,2
+  Go upstairs:
+    x: 4
+    y: 2
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - is char_facing player,right
     actions:
-      - transition_teleport player,spyder_candy_inn2.tmx,1,4,0.3
-      - char_face player,down
-
-  Go Outside:
-    x: 5
-    y: 8
+      - transition_teleport player,spyder_candy_inn2.tmx,5,2,0.3
+      - char_face player,right
+  Make Cott:
+    conditions:
+      - not char_exists spyder_candyinn_cott
+    actions:
+      - create_npc spyder_candyinn_cott,11,6
+  Play Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Talk Cott:
+    x: 11
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_candyinn_cott1
+  Talk Guard:
+    behav:
+      - talk spyder_candy_henrik
+    conditions: []
+    actions:
+      - translated_dialog spyder_candyinn_henrik1
+  Talk Maniac:
+    behav:
+      - talk spyder_candyinn_bob
+    conditions: []
+    actions:
+      - translated_dialog spyder_candyinn_bob1
+  Talk Pirate:
+    behav:
+      - talk spyder_candyinn_lyle
+    conditions: []
+    actions:
+      - translated_dialog spyder_candyinn_lyle1
+  Talk Prof:
+    behav:
+      - talk spyder_candyinn_prof
+    conditions: []
+    actions:
+      - translated_dialog spyder_candyinn_prof1
+  Teleport to Port:
+    x: 10
+    y: 11
+    width: 3
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,15,10,0.3
+      - transition_teleport player,spyder_candy_port.tmx,22,5,0.3
       - char_face player,down

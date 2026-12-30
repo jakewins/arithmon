@@ -1,82 +1,140 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Chad:
+  Board:
+    x: 6
+    y: 2
     conditions:
-      - not char_exists spyder_leather_chad
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - create_npc spyder_leather_chad,5,6
-      - char_face spyder_leather_chad,right
-
+      - format_variable chad_points,int
+      - format_variable brad_points,int
+      - translated_dialog spyder_leathergym_board
+  Brad:
+    behav:
+      - talk spyder_leathergym_bradfort
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_brad1
+  Chadine:
+    x: 5
+    y: 8
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathergym_chadine1
+  Chardfort:
+    behav:
+      - talk spyder_leathergym_chadfort
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_chadfort1
   Create Brad:
     conditions:
-      - not char_exists spyder_leather_brad
+      - not char_exists spyder_leathergym_bradfort
     actions:
-      - create_npc spyder_leather_brad,9,6
-      - char_face spyder_leather_brad,left
-
-  Talk Chad Pre Battle:
+      - create_npc spyder_leathergym_bradfort,15,9
+      - char_face spyder_leathergym_bradfort,up
+  Create Bradfort:
     conditions:
-      - is char_facing_char player,spyder_leather_chad
-      - is button_pressed INTERACT
-      - not battle_outcome player,spyder_leather_chad,won
+      - not char_exists spyder_leathergym_brad
     actions:
-      - char_face spyder_leather_chad,player
-      - lock_controls
-      - dialog I'm Chad! Think you can beat me? Let's go!
-      - start_battle spyder_leather_chad
-      - unlock_controls
-
-  Chad Win:
+      - create_npc spyder_leathergym_brad,12,9
+      - char_face spyder_leathergym_brad,left
+      - add_monster sumchon,24,spyder_leathergym_brad
+  Create Chad:
     conditions:
-      - is battle_outcome player,spyder_leather_chad,won
-      - not variable_set gym_chad_counted:yes
+      - not char_exists spyder_leathergym_chad
     actions:
-      - variable_math gym_points,+,1
-      - set_variable gym_chad_counted:yes
-
-  Talk Chad Post Win:
+      - create_npc spyder_leathergym_chad,9,9
+      - char_face spyder_leathergym_chad,right
+      - add_monster boxali,24,spyder_leathergym_chad
+  Create Chadfort:
     conditions:
-      - is char_facing_char player,spyder_leather_chad
-      - is button_pressed INTERACT
-      - is battle_outcome player,spyder_leather_chad,won
+      - not char_exists spyder_leathergym_chadfort
     actions:
-      - char_face spyder_leather_chad,player
-      - dialog Not bad! You got a point from me.
-
-  Talk Brad Pre Battle:
+      - create_npc spyder_leathergym_chadfort,5,5
+  Create Chardine:
     conditions:
-      - is char_facing_char player,spyder_leather_brad
-      - is button_pressed INTERACT
-      - not battle_outcome player,spyder_leather_brad,won
+      - not char_exists spyder_leathergym_chadine
     actions:
-      - char_face spyder_leather_brad,player
-      - lock_controls
-      - dialog I'm Brad! My monsters are way stronger than Chad's!
-      - start_battle spyder_leather_brad
-      - unlock_controls
-
-  Brad Win:
+      - create_npc spyder_leathergym_chadine,5,9
+      - char_face spyder_leathergym_chadine,up
+  Create Gigachad:
     conditions:
-      - is battle_outcome player,spyder_leather_brad,won
-      - not variable_set gym_brad_counted:yes
+      - not char_exists spyder_leathergym_gigachad
     actions:
-      - variable_math gym_points,+,1
-      - set_variable gym_brad_counted:yes
-
-  Talk Brad Post Win:
+      - create_npc spyder_leathergym_gigachad,18,6
+      - char_face spyder_leathergym_gigachad,left
+  Create Virgin:
     conditions:
-      - is char_facing_char player,spyder_leather_brad
-      - is button_pressed INTERACT
-      - is battle_outcome player,spyder_leather_brad,won
+      - not char_exists spyder_leathergym_virgin
     actions:
-      - char_face spyder_leather_brad,player
-      - dialog Ugh, you win. That's another point for you.
-
-  Go Outside:
-    x: 7
-    y: 12
+      - create_npc spyder_leathergym_virgin,22,5
+      - char_face spyder_leathergym_virgin,up
+  Enviromment:
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Gigachad:
+    behav:
+      - talk spyder_leathergym_gigachad
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_gigachad1
+  Points Brad:
+    conditions:
+      - is variable_set chadvsbrad:done
+      - is variable_set battle_last_winner:spyder_leathergym_brad
+    actions:
+      - variable_math brad_points,+,1
+      - get_party_monster spyder_leathergym_brad
+      - set_monster_health iid_slot_0
+      - set_monster_status iid_slot_0
+      - get_party_monster spyder_leathergym_chad
+      - set_monster_health iid_slot_0
+      - set_monster_status iid_slot_0
+      - set_variable chadvsbrad:null
+  Points Chad:
+    conditions:
+      - is variable_set chadvsbrad:done
+      - is variable_set battle_last_winner:spyder_leathergym_chad
+    actions:
+      - variable_math chad_points,+,1
+      - get_party_monster spyder_leathergym_chad
+      - set_monster_health iid_slot_0
+      - set_monster_status iid_slot_0
+      - get_party_monster spyder_leathergym_brad
+      - set_monster_health iid_slot_0
+      - set_monster_status iid_slot_0
+      - set_variable chadvsbrad:null
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Teleport to Leather Town:
+    x: 1
+    y: 10
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,20,8,0.3
+      - transition_teleport player,spyder_leather_town.tmx,24,21,0.3
       - char_face player,down
+  Variables:
+    conditions:
+      - not variable_set chad_points
+      - not variable_set brad_points
+    actions:
+      - set_variable chad_points:0
+      - set_variable brad_points:0
+  Virgin:
+    behav:
+      - talk spyder_leathergym_virgin
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_virgin1

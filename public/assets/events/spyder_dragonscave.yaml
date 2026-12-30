@@ -1,23 +1,441 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Encounter zones ---
-
-  Encounters:
-    x: 1
-    y: 1
-    width: 10
-    height: 10
-    conditions:
-      - is check_char_parameter player,moving,1
-      - is char_at player
-    actions:
-      - random_encounter spyder_dragonscave,0.6
-
-  Go Cotton Tunnel:
-    x: 5
-    y: 11
+  Teleport to Sea Route:
+    x: 12
+    y: 39
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_cotton_tunnel.tmx,27,6,0.3
+      - transition_teleport player,spyder_routec.tmx,12,24,0.3
       - char_face player,down
+  Create Tomas:
+    x: 18
+    y: 33
+    conditions:
+      - not char_exists spyder_dragonscave_tomas
+    actions:
+      - create_npc spyder_dragonscave_tomas,18,33
+      - char_face spyder_dragonscave_tomas,left
+  Talk Tomas:
+    x: 18
+    y: 32
+    behav:
+      - talk spyder_dragonscave_tomas
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_tomas
+    actions:
+      - char_talk spyder_dragonscave_tomas,pre_battle
+      - add_monster allagon,35,spyder_dragonscave_tomas,5,10
+      - start_battle player,spyder_dragonscave_tomas
+      - char_talk spyder_dragonscave_tomas,post_battle_lose
+  Create Lessa:
+    x: 16
+    y: 20
+    conditions:
+      - not char_exists spyder_dragonscave_lessa
+    actions:
+      - create_npc spyder_dragonscave_lessa,16,19
+  Talk Lessa:
+    x: 16
+    y: 19
+    behav:
+      - talk spyder_dragonscave_lessa
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_lessa
+    actions:
+      - char_talk spyder_dragonscave_lessa,pre_battle
+      - add_monster allagon,37,spyder_dragonscave_lessa,5,10
+      - start_battle player,spyder_dragonscave_lessa
+      - char_talk spyder_dragonscave_lessa,post_battle_lose
+  Create Cailin:
+    x: 7
+    y: 26
+    conditions:
+      - not char_exists spyder_dragonscave_cailin
+    actions:
+      - create_npc spyder_dragonscave_cailin,7,26
+      - char_face spyder_dragonscave_cailin,right
+  Talk Cailin:
+    x: 7
+    y: 27
+    behav:
+      - talk spyder_dragonscave_cailin
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_cailin
+    actions:
+      - char_talk spyder_dragonscave_cailin,pre_battle
+      - add_monster dragarbor,36,spyder_dragonscave_cailin,5,10
+      - start_battle player,spyder_dragonscave_cailin
+      - char_talk spyder_dragonscave_cailin,post_battle_lose
+  Create Griffin:
+    x: 7
+    y: 38
+    conditions:
+      - not char_exists spyder_dragonscave_griffin
+    actions:
+      - create_npc spyder_dragonscave_griffin,7,38
+      - char_face spyder_dragonscave_griffin,up
+  Talk Griffin:
+    x: 6
+    y: 38
+    behav:
+      - talk spyder_dragonscave_griffin
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_griffin
+    actions:
+      - char_talk spyder_dragonscave_griffin,pre_battle
+      - add_monster bigfin,35,spyder_dragonscave_griffin,5,10
+      - start_battle player,spyder_dragonscave_griffin
+      - char_talk spyder_dragonscave_griffin,post_battle_lose
+  Create Daenny:
+    x: 12
+    y: 31
+    conditions:
+      - not char_exists spyder_dragonscave_daenny
+    actions:
+      - create_npc spyder_dragonscave_daenny,12,31
+      - char_face spyder_dragonscave_daenny,up
+  Talk Daenny:
+    x: 11
+    y: 31
+    behav:
+      - talk spyder_dragonscave_daenny
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_daenny
+    actions:
+      - char_talk spyder_dragonscave_daenny,pre_battle
+      - add_monster eaglace,37,spyder_dragonscave_daenny,5,10
+      - start_battle player,spyder_dragonscave_daenny
+      - char_talk spyder_dragonscave_daenny,post_battle_lose
+  Create Benden:
+    x: 4
+    y: 15
+    conditions:
+      - not char_exists spyder_dragonscave_benden
+    actions:
+      - create_npc spyder_dragonscave_benden,4,15
+  Talk Benden:
+    x: 6
+    y: 14
+    behav:
+      - talk spyder_dragonscave_benden
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_benden
+    actions:
+      - char_talk spyder_dragonscave_benden,pre_battle
+      - add_monster dragarbor,36,spyder_dragonscave_benden,5,10
+      - add_monster sapragon,38,spyder_dragonscave_benden,5,10
+      - start_battle player,spyder_dragonscave_benden
+      - char_talk spyder_dragonscave_benden,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Create Mal:
+    x: 7
+    y: 10
+    conditions:
+      - not char_exists spyder_dragonscave_mal
+      - not variable_set dragonscavemal:yes
+    actions:
+      - create_npc spyder_dragonscave_mal,7,10
+      - char_face spyder_dragonscave_mal,right
+  Create Ray:
+    x: 18
+    y: 9
+    conditions:
+      - not char_exists spyder_dragonscave_ray
+      - not battle_outcome player,won,spyder_dragonscave_ray
+    actions:
+      - create_npc spyder_dragonscave_ray,18,9
+  Create Lucille:
+    x: 4
+    y: 4
+    conditions:
+      - not char_exists spyder_dragonscave_lucille
+      - not battle_outcome player,won,spyder_dragonscave_lucille
+    actions:
+      - create_npc spyder_dragonscave_lucille,4,4
+  Create Tru:
+    x: 10
+    y: 6
+    conditions:
+      - not char_exists spyder_nimrod_tru
+      - not battle_outcome_count player,won,spyder_nimrod_tru,2
+    actions:
+      - create_npc spyder_nimrod_tru,10,6
+      - char_face spyder_nimrod_tru,up
+  Benden Defeated:
+    x: 7
+    y: 14
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_benden
+      - not variable_set dragonscavebenden2:yes
+    actions:
+      - pathfind spyder_dragonscave_benden,17,10
+      - pathfind player,18,10
+      - translated_dialog spyder_dragonscave_mallory3
+      - char_face spyder_dragonscave_benden,right
+      - translated_dialog spyder_dragonscave_benden4
+      - set_variable dragonscavebenden2:yes
+  Teleport to Cotton Tunnel:
+    x: 16
+    y: 1
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - transition_teleport player,spyder_cotton_tunnel.tmx,3,16,0.3
+      - char_face player,up
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+  Talk Tomas (2):
+    x: 15
+    y: 33
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_tomas
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_tomas
+      - char_talk spyder_dragonscave_tomas,pre_battle
+      - unlock_controls
+      - add_monster allagon,35,spyder_dragonscave_tomas,5,10
+      - start_battle player,spyder_dragonscave_tomas
+      - char_talk spyder_dragonscave_tomas,post_battle_lose
+  Talk Daenny (2):
+    x: 12
+    y: 27
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_daenny
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_daenny
+      - char_talk spyder_dragonscave_daenny,pre_battle
+      - unlock_controls
+      - add_monster eaglace,37,spyder_dragonscave_daenny,5,10
+      - start_battle player,spyder_dragonscave_daenny
+      - char_talk spyder_dragonscave_daenny,post_battle_lose
+  Talk Cailin (2):
+    x: 8
+    y: 26
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_cailin
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_cailin
+      - char_talk spyder_dragonscave_cailin,pre_battle
+      - unlock_controls
+      - add_monster dragarbor,36,spyder_dragonscave_cailin,5,10
+      - start_battle player,spyder_dragonscave_cailin
+      - char_talk spyder_dragonscave_cailin,post_battle_lose
+  Talk Lessa (2):
+    x: 16
+    y: 21
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_lessa
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_lessa
+      - char_talk spyder_dragonscave_lessa,pre_battle
+      - unlock_controls
+      - add_monster allagon,37,spyder_dragonscave_lessa,5,10
+      - start_battle player,spyder_dragonscave_lessa
+      - char_talk spyder_dragonscave_lessa,post_battle_lose
+  Talk Griffin (2):
+    x: 7
+    y: 33
+    height: 5
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_griffin
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_griffin
+      - char_talk spyder_dragonscave_griffin,pre_battle
+      - unlock_controls
+      - add_monster bigfin,35,spyder_dragonscave_griffin,5,10
+      - start_battle player,spyder_dragonscave_griffin
+      - char_talk spyder_dragonscave_griffin,post_battle_lose
+  Talk Benden (2):
+    x: 5
+    y: 15
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_benden
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_benden
+      - char_talk spyder_dragonscave_benden,pre_battle
+      - unlock_controls
+      - add_monster dragarbor,36,spyder_dragonscave_benden,5,10
+      - add_monster sapragon,38,spyder_dragonscave_benden,5,10
+      - start_battle player,spyder_dragonscave_benden
+      - char_talk spyder_dragonscave_benden,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Talk Ray:
+    x: 17
+    y: 11
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_ray
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_ray
+      - char_talk spyder_dragonscave_ray,pre_battle
+      - unlock_controls
+      - add_monster ghosteeth,40,spyder_dragonscave_ray,5,10
+      - start_battle player,spyder_dragonscave_ray
+      - char_talk spyder_dragonscave_ray,post_battle_lose
+  Talk Tru:
+    x: 10
+    y: 4
+    conditions:
+      - is battle_outcome_count player,won,spyder_nimrod_tru,1
+      - not battle_outcome_count player,won,spyder_nimrod_tru,2
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_tru
+      - translated_dialog spyder_dragonscave_tru1
+      - unlock_controls
+      - add_monster embazook,40,spyder_nimrod_tru,5,10
+      - add_monster arthrobolt,40,spyder_nimrod_tru,5,10
+      - add_monster hydrone,40,spyder_nimrod_tru,5,10
+      - start_battle player,spyder_nimrod_tru
+      - translated_dialog spyder_dragonscave_tru2
+  Talk Lucille:
+    x: 4
+    y: 7
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_lucille
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_lucille
+      - char_talk spyder_dragonscave_lucille,pre_battle
+      - unlock_controls
+      - add_monster coleorus,40,spyder_dragonscave_lucille,5,10
+      - start_battle player,spyder_dragonscave_lucille
+      - char_talk spyder_dragonscave_lucille,post_battle_lose
+  Talk Mal:
+    x: 11
+    y: 9
+    height: 2
+    conditions:
+      - not variable_set dragonscavemal:yes
+      - is char_at player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_mal
+      - char_talk spyder_dragonscave_mal,pre_battle
+      - unlock_controls
+      - add_monster djinnbo,40,spyder_dragonscave_mal,5,10
+      - start_battle player,spyder_dragonscave_mal
+      - char_talk spyder_dragonscave_mal,post_battle_lose
+      - set_variable dragonscavemal:yes
+  Create Drokoro:
+    x: 12
+    y: 4
+    conditions:
+      - not char_exists spyder_drokoro
+      - not variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_drokoro,12,4
+  Encounters:
+    x: 1
+    y: 13
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_benden
+      - is check_char_parameter player,moving,1
+    actions:
+      - random_encounter spyder_dragonscave,0.6
+  Post Talk Cailin:
+    x: 11
+    y: 33
+    behav:
+      - talk spyder_dragonscave_cailin
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_cailin
+    actions:
+      - char_talk spyder_dragonscave_cailin,post_battle_lose
+  Post Talk Daenny:
+    x: 12
+    y: 33
+    behav:
+      - talk spyder_dragonscave_daenny
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_daenny
+    actions:
+      - char_talk spyder_dragonscave_daenny,post_battle_lose
+  Post Talk Tomas:
+    x: 11
+    y: 34
+    behav:
+      - talk spyder_dragonscave_tomas
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_tomas
+    actions:
+      - char_talk spyder_dragonscave_tomas,post_battle_lose
+  Post Talk Griffin:
+    x: 12
+    y: 34
+    behav:
+      - talk spyder_dragonscave_griffin
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_griffin
+    actions:
+      - char_talk spyder_dragonscave_griffin,post_battle_lose
+  Post Talk Lessa:
+    x: 13
+    y: 33
+    behav:
+      - talk spyder_dragonscave_lessa
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_lessa
+    actions:
+      - char_talk spyder_dragonscave_lessa,post_battle_lose
+  Create Nurse:
+    x: 18
+    y: 13
+    conditions:
+      - not char_exists spyder_dragonscave_nurse
+    actions:
+      - create_npc spyder_dragonscave_nurse,18,13
+      - char_face spyder_dragonscave_nurse,left
+  Talk Nurse:
+    x: 16
+    y: 12
+    behav:
+      - talk spyder_dragonscave_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse2

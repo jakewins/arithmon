@@ -1,26 +1,49 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Soldier:
+  Create Firefighter:
     conditions:
-      - not char_exists spyder_flower_soldier
+      - not char_exists spyder_flowerhouse1_willie
     actions:
-      - create_npc spyder_flower_soldier,4,4
-      - char_face spyder_flower_soldier,down
-
-  Talk Soldier:
+      - create_npc spyder_flowerhouse1_willie,1,5
+      - char_face spyder_flowerhouse1_willie,right
+  Create Granny:
     conditions:
-      - is char_facing_char player,spyder_flower_soldier
+      - not char_exists spyder_flowerhouse1_jonette
+    actions:
+      - create_npc spyder_flowerhouse1_jonette,8,5
+      - char_face spyder_flowerhouse1_jonette,left
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  TV:
+    x: 5
+    y: 2
+    width: 2
+    conditions:
+      - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - char_face spyder_flower_soldier,player
-      - dialog I used to guard the Greenwash facility. Strange things happened there...
-      - dialog They were experimenting on monsters. I couldn't stand to watch.
-
-  Go Outside:
-    x: 4
+      - translated_dialog spyder_flowerhouse1_tv
+  Talk Firefighter:
+    behav:
+      - talk spyder_flowerhouse1_willie
+    conditions: []
+    actions:
+      - translated_dialog spyder_flowerhouse1_firefighter
+  Talk Granny:
+    behav:
+      - talk spyder_flowerhouse1_jonette
+    conditions: []
+    actions:
+      - translated_dialog spyder_flowerhouse1_granny
+  Teleport to Flower City:
+    x: 6
     y: 7
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,10,19,0.3
+      - transition_teleport player,spyder_flower_city.tmx,15,22,0.3
       - char_face player,down

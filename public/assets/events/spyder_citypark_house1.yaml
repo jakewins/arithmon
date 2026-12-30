@@ -1,0 +1,27 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Create Maniac:
+    x: 3
+    y: 5
+    conditions:
+      - not char_exists spyder_citypark_house_maniac
+    actions:
+      - create_npc spyder_citypark_house_maniac,3,5,wander
+  Go outside:
+    x: 6
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_citypark.tmx,36,4,0.3
+      - char_face player,down
+  No Missions:
+    x: 1
+    y: 1
+    behav:
+      - talk spyder_citypark_house_maniac
+    conditions:
+      - is variable_set maniac_help:yes
+    actions:
+      - translated_dialog spyder_citypark_house_maniac3

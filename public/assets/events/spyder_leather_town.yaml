@@ -1,123 +1,511 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
+  Teleport to City Park:
+    x: 39
+    y: 32
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_citypark.tmx,0,12,0.3
+      - char_face player,right
+  Teleport to City Park (2):
+    x: 39
+    y: 33
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_citypark.tmx,0,13,0.3
+      - char_face player,right
+  Teleport to Route 3:
+    x: 9
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route3.tmx,9,39,0.3
+      - char_face player,up
+  Teleport to Route 3 (2):
+    x: 8
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route3.tmx,8,39,0.3
+      - char_face player,up
+  Teleport to Route 3 (3):
+    x: 7
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route3.tmx,7,39,0.3
+      - char_face player,up
+  Teleport to Route 3 (4):
+    x: 6
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route3.tmx,6,39,0.3
+      - char_face player,up
+  Teleport to Route 3 (5):
+    x: 5
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route3.tmx,5,39,0.3
+      - char_face player,up
+  Teleport to Leather Mart:
+    x: 15
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_scoop.tmx,5,10,0.3
+      - char_face player,up
+  "Sign: Route 3":
+    x: 5
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog here_to_north
+  "Sign: Open Air":
+    x: 9
+    y: 24
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathercafe_sign
+  Teleport to Leather Museum:
+    x: 25
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_museum.tmx,1,10,0.3
+      - char_face player,up
+  "Sign: Leather Town":
+    x: 36
+    y: 30
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog welcome_location_town
+  "Sign: Shaft 1":
+    x: 14
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_shaft1_sign
+  "Sign: Leather CBD":
+    x: 18
+    y: 11
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathercbd_sign
+  Make Scout:
+    x: 19
+    y: 14
+    conditions:
+      - not char_exists spyder_leather_filbur
+    actions:
+      - create_npc spyder_leather_filbur,18,15
+  Scout Talk:
+    x: 19
+    y: 13
+    behav:
+      - talk spyder_leather_filbur
+    conditions: []
+    actions:
+      - translated_dialog spyder_leather_maniac
+  Make Barmaid:
+    x: 6
+    y: 10
+    conditions:
+      - not char_exists spyder_leather_eula
+    actions:
+      - create_npc spyder_leather_eula,6,10
+  Heal Tuxemon:
+    x: 7
+    y: 10
+    conditions:
+      - is variable_set chooses:yes
+    actions:
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog okaythen
+      - lock_controls
+      - char_face spyder_leather_eula,up
+      - wait 1
+      - play_sound coinecho
+      - char_face spyder_leather_eula,down
+      - unlock_controls
+      - translated_dialog okaythen2
+      - set_variable chooses:none
+      - set_teleport_faint player,spyder_leather_town.tmx,4,14
+  Talk Barmaid (1st):
+    x: 6
+    y: 12
+    conditions:
+      - not variable_set chooses:yes
+      - is char_at player
+      - is char_facing player,up
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_cottoncafe_barmaid
+      - translated_dialog_choice yes:no,chooses
+  "Sign: Shaft 2":
+    x: 21
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_shaft2_sign
+  Teleport to Leather House 1:
+    x: 19
+    y: 34
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_house1.tmx,4,7,0.3
+      - char_face player,up
+  Teleport to Leather House 2:
+    x: 30
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_house2.tmx,2,7,0.3
+      - char_face player,up
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_town_theme
     actions:
       - play_music music_town_theme
-
-  Go Route 6 11:
-    x: 0
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,left
-    actions:
-      - transition_teleport player,spyder_route6.tmx,26,10,0.3
-      - char_face player,left
-
-  Go Route 6 12:
-    x: 0
-    y: 12
-    conditions:
-      - is char_at player
-      - is char_facing player,left
-    actions:
-      - transition_teleport player,spyder_route6.tmx,26,11,0.3
-      - char_face player,left
-
-  Enter Center:
-    x: 10
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_leather_center.tmx,6,9,0.3
-      - char_face player,up
-
-  Enter Gym:
-    x: 20
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_leather_gym.tmx,7,11,0.3
-      - char_face player,up
-
-  Enter Museum:
+  Create Captain:
     x: 15
-    y: 15
+    y: 19
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_captain
+      - is variable_set captainreturns:yes
     actions:
-      - transition_teleport player,spyder_leather_museum.tmx,7,10,0.3
+      - create_npc spyder_captain,15,19
+      - char_face spyder_captain,right
+  Talk Captain - Flower:
+    x: 15
+    y: 16
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Destination - Flower:
+    x: 14
+    y: 17
+    conditions:
+      - is variable_set rivergoto:flower_city
+    actions:
+      - set_variable rivergoto:nothing
       - char_face player,up
-
-  Enter Shaft 1:
-    x: 25
-    y: 15
+      - transition_teleport player,spyder_flower_city.tmx,17,30,0.3
+  Destination - Leather:
+    x: 13
+    y: 18
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - is variable_set rivergoto:leather_town
     actions:
-      - transition_teleport player,spyder_leather_shaft1.tmx,5,4,0.3
-      - char_face player,down
-
-  Enter Shaft 2:
-    x: 30
-    y: 15
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_leather_shaft2.tmx,5,4,0.3
-      - char_face player,down
-
-  Go Flower City 11:
-    x: 32
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_flower_city.tmx,2,13,0.3
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_leather_town.tmx,17,19,0.3
       - char_face player,right
-
-  Go Flower City 12:
-    x: 32
+  Destination - Paper:
+    x: 12
+    y: 17
+    conditions:
+      - is variable_set rivergoto:paper_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_paper_town.tmx,4,13,0.3
+      - char_face player,up
+  Talk Captain - Timber:
+    x: 16
+    y: 16
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seencandy:yes
+      - is variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
+  Destination - Timber:
+    x: 11
+    y: 18
+    conditions:
+      - is variable_set rivergoto:timber_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_timber_town.tmx,8,21,0.3
+      - char_face player,up
+  Destination - Candy:
+    x: 10
+    y: 17
+    conditions:
+      - is variable_set rivergoto:candy_port
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_candy_port.tmx,37,13,0.3
+      - char_face player,down
+  Talk Captain - Candy:
+    x: 17
+    y: 16
+    behav:
+      - talk spyder_captain
+    conditions:
+      - is variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
+  Teleport to Leather Centre:
+    x: 23
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_center.tmx,6,10,0.3
+      - char_face player,up
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  "Sign: Leather Scoop":
+    x: 12
+    y: 9
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_multi_martsign
+  Teleport to Shaft2:
+    x: 24
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_shaft2.tmx,4,9,0.3
+      - char_face player,up
+  Teleport to Shaft1:
+    x: 17
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_shaft1.tmx,12,14,0.3
+      - char_face player,up
+  Teleport to Gym:
+    x: 24
+    y: 20
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_leather_gym.tmx,1,10,0.3
+      - char_face player,up
+  Teleport to Routed 1:
+    x: 0
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routed.tmx,39,4,0.3
+      - char_face player,left
+  Teleport to Routed 2:
+    x: 0
+    y: 5
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routed.tmx,39,5,0.3
+      - char_face player,left
+  Teleport to Routed 3:
+    x: 0
+    y: 32
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routed.tmx,39,32,0.3
+      - char_face player,left
+  Teleport to Routed 4:
+    x: 0
+    y: 33
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routed.tmx,39,33,0.3
+      - char_face player,left
+  Door locked:
+    x: 27
+    y: 34
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_door_locked
+  Door locked (2):
+    x: 24
+    y: 27
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_door_locked
+  Door locked (3):
+    x: 13
+    y: 34
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_door_locked
+  Notes1:
+    x: 30
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leather_note1
+  Notes2:
+    x: 30
+    y: 13
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leather_note2
+  Notes3:
+    x: 30
     y: 12
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,2,14,0.3
-      - char_face player,right
-
-  Town Sign:
-    x: 5
-    y: 10
+      - translated_dialog spyder_leather_note3
+  Notes4:
+    x: 30
+    y: 11
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Welcome to Leather Town — Mining Capital of Fondent!
-
-  Gym Sign:
-    x: 22
-    y: 7
+      - translated_dialog spyder_leather_note4
+  Create Sarah:
+    x: 10
+    y: 2
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists spyder_leathermuseum_visitor
     actions:
-      - dialog Leather Gym — Test Your Skills!
-
-  Museum Sign:
-    x: 17
-    y: 15
+      - create_npc spyder_leathermuseum_visitor,10,2
+  Talk Sarah:
+    x: 10
+    y: 1
+    behav:
+      - talk spyder_leathermuseum_visitor
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not variable_set sarah_flashback:yes
+      - not variable_set sarah_flashback:no
+      - not variable_set sarah_flashback:done
     actions:
-      - dialog Leather Museum — Admission 50g
+      - translated_dialog spyder_leather_sarah_greeting
+      - translated_dialog_choice no:yes,sarah_flashback
+  Flashback:
+    x: 11
+    y: 1
+    conditions:
+      - is variable_set sarah_flashback:yes
+    actions:
+      - lock_controls
+      - set_layer 102:51:0:128
+      - translated_dialog spyder_leather_sarah_yes
+      - pathfind spyder_leathermuseum_visitor,7,3
+      - char_face spyder_leathermuseum_visitor,up
+      - wait 1
+      - create_npc spyder_route3_zoolander,7,0
+      - pathfind spyder_route3_zoolander,7,2
+      - translated_dialog spyder_leather_sarah1,,top
+      - translated_dialog spyder_leather_sarah2
+      - translated_dialog spyder_leather_sarah3,,top
+      - translated_dialog spyder_leather_sarah4
+      - translated_dialog spyder_leather_sarah5,,top
+      - translated_dialog spyder_leather_sarah6
+      - translated_dialog spyder_leather_sarah7,,top
+      - pathfind spyder_route3_zoolander,7,0
+      - remove_npc spyder_route3_zoolander
+      - set_variable sarah_flashback:done
+      - set_layer
+      - unlock_controls
+      - set_variable flashback:off
+      - pathfind spyder_leathermuseum_visitor,10,2
+      - char_face spyder_leathermuseum_visitor,down
+  Talk Sarah Yes:
+    x: 12
+    y: 1
+    behav:
+      - talk spyder_leathermuseum_visitor
+    conditions:
+      - is variable_set sarah_flashback:done
+    actions:
+      - translated_dialog spyder_leather_sarah_after
+  Talk Sarah No:
+    x: 12
+    y: 2
+    behav:
+      - talk spyder_leathermuseum_visitor
+    conditions:
+      - is variable_set sarah_flashback:no
+    actions:
+      - translated_dialog spyder_leather_sarah_no
+      - "set_variable sarah_flashback:"

@@ -1,0 +1,45 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go Outside:
+    x: 6
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,2,25,0.3
+      - char_face player,down
+  Create NPCs:
+    x: 0
+    y: 0
+    conditions:
+      - not char_exists spyder_candyhouse2_barney
+    actions:
+      - create_npc spyder_candyhouse2_barney,8,4
+      - char_face spyder_candyhouse2_barney,left
+  Captain:
+    x: 9
+    y: 5
+    behav:
+      - talk spyder_candyhouse2_barney
+    conditions: []
+    actions:
+      - translated_dialog spyder_candyhouse2_captain
+  Create Prof:
+    x: 4
+    y: 2
+    conditions:
+      - not char_exists spyder_candyhouse2_indiana
+    actions:
+      - create_npc spyder_candyhouse2_indiana,4,2
+  Talk Prof - No Cateye:
+    x: 5
+    y: 0
+    behav:
+      - talk spyder_candyhouse2_indiana
+    conditions:
+      - not has_monster player,cateye
+      - not variable_set prof_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_prof1
+      - translated_dialog spyder_candy_prof_nocateye

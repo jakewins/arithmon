@@ -1,29 +1,334 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Cotton Tunnel:
-    x: 7
-    y: 12
+  Teleport to Flower City:
+    x: 8
+    y: 19
+    width: 3
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_cotton_tunnel.tmx,26,10,0.3
-      - char_face player,left
-
-  Go Middle:
-    x: 13
-    y: 3
+      - transition_teleport player,spyder_flower_city.tmx,19,10,0.3
+      - char_face player,down
+  Teleport to Nimrod Middle:
+    x: 16
+    y: 17
+    width: 2
+    height: 2
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_nimrod_middle.tmx,1,4,0.3
-      - char_face player,down
-
-  Documents:
+      - transition_teleport player,spyder_nimrod_middle.tmx,15,18,0.3
+      - char_face player,left
+  Create Dirk:
+    x: 4
+    y: 19
+    conditions:
+      - not char_exists spyder_nimrod_dirk
+    actions:
+      - create_npc spyder_nimrod_dirk,4,19
+      - char_face spyder_nimrod_dirk,up
+  Talk Dirk:
+    x: 6
+    y: 16
+    behav:
+      - talk spyder_nimrod_dirk
+    conditions: []
+    actions:
+      - translated_dialog spyder_nimrod_dirk1
+  Create Guard:
+    x: 7
+    y: 19
+    conditions:
+      - not char_exists spyder_nimrod_jake
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
+    actions:
+      - create_npc spyder_nimrod_jake,7,19
+      - char_face spyder_nimrod_jake,right
+  Talk Guard:
+    x: 6
+    y: 17
+    behav:
+      - talk spyder_nimrod_jake
+    conditions: []
+    actions:
+      - translated_dialog spyder_nimrod_guard1
+  Create Rebel:
+    x: 12
+    y: 15
+    conditions:
+      - not char_exists spyder_nimrod_rebel
+    actions:
+      - create_npc spyder_nimrod_rebel,12,15
+      - char_face spyder_nimrod_rebel,right
+  Talk Rebel:
+    x: 12
+    y: 16
+    behav:
+      - talk spyder_nimrod_rebel
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_rebel
+    actions:
+      - char_talk spyder_nimrod_rebel,pre_battle
+      - add_monster grimachin,25,spyder_nimrod_rebel,5,10
+      - start_battle player,spyder_nimrod_rebel
+      - char_talk spyder_nimrod_rebel,post_battle_lose
+  Create Bowie:
     x: 1
+    y: 15
+    conditions:
+      - not char_exists spyder_nimrod_bowie
+    actions:
+      - create_npc spyder_nimrod_bowie,1,15
+  Talk Bowie:
+    x: 1
+    y: 14
+    behav:
+      - talk spyder_nimrod_bowie
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_bowie
+    actions:
+      - char_talk spyder_nimrod_bowie,pre_battle
+      - add_monster tigrock,35,spyder_nimrod_bowie,5,10
+      - add_monster embazook,35,spyder_nimrod_bowie,5,10
+      - start_battle player,spyder_nimrod_bowie
+      - char_talk spyder_nimrod_bowie,post_battle_lose
+  Create Tru:
+    x: 1
+    y: 18
+    conditions:
+      - not char_exists spyder_nimrod_tru
+    actions:
+      - create_npc spyder_nimrod_tru,1,18
+      - char_face spyder_nimrod_tru,right
+  Talk Tru:
+    x: 6
+    y: 15
+    behav:
+      - talk spyder_nimrod_tru
+    conditions:
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
+    actions:
+      - char_talk spyder_nimrod_tru,pre_battle
+      - add_monster grimachin,20,spyder_nimrod_tru,5,10
+      - add_monster tigrock,25,spyder_nimrod_tru,5,10
+      - add_monster komodraw,25,spyder_nimrod_tru,5,10
+      - add_monster sharpfin,25,spyder_nimrod_tru,5,10
+      - add_monster embazook,25,spyder_nimrod_tru,5,10
+      - start_battle player,spyder_nimrod_tru
+      - char_talk spyder_nimrod_tru,post_battle_lose
+      - translated_dialog spyder_nimrod_tru3
+      - pathfind spyder_nimrod_jake,0,17
+      - remove_npc spyder_nimrod_jake
+  Teleport to  Flower City:
+    x: 0
+    y: 16
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,11,4,0.3
+      - char_face player,left
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Rebel (2):
+    x: 13
+    y: 15
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_rebel
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_rebel
+      - char_talk spyder_nimrod_rebel,pre_battle
+      - unlock_controls
+      - add_monster grimachin,25,spyder_nimrod_rebel,5,10
+      - start_battle player,spyder_nimrod_rebel
+      - char_talk spyder_nimrod_rebel,post_battle_lose
+  Talk Tru (2):
+    x: 2
+    y: 18
+    width: 2
+    conditions:
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
+      - is char_at player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_tru
+      - char_talk spyder_nimrod_tru,pre_battle
+      - unlock_controls
+      - add_monster grimachin,20,spyder_nimrod_tru,5,10
+      - add_monster tigrock,25,spyder_nimrod_tru,5,10
+      - add_monster komodraw,25,spyder_nimrod_tru,5,10
+      - add_monster sharpfin,25,spyder_nimrod_tru,5,10
+      - add_monster embazook,25,spyder_nimrod_tru,5,10
+      - start_battle player,spyder_nimrod_tru
+      - char_talk spyder_nimrod_tru,post_battle_lose
+      - translated_dialog spyder_nimrod_tru3
+      - pathfind spyder_nimrod_jake,0,17
+      - remove_npc spyder_nimrod_jake
+  Talk Bowie (2):
+    x: 1
+    y: 16
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_bowie
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_bowie
+      - char_talk spyder_nimrod_bowie,pre_battle
+      - unlock_controls
+      - add_monster tigrock,35,spyder_nimrod_bowie,5,10
+      - add_monster embazook,35,spyder_nimrod_bowie,5,10
+      - start_battle player,spyder_nimrod_bowie
+      - char_talk spyder_nimrod_bowie,post_battle_lose
+  Post Talk Rebel:
+    x: 11
+    y: 15
+    behav:
+      - talk spyder_nimrod_rebel
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_rebel
+    actions:
+      - char_talk spyder_nimrod_rebel,post_battle_lose
+  Post Talk Bowie:
+    x: 2
+    y: 14
+    behav:
+      - talk spyder_nimrod_bowie
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_bowie
+    actions:
+      - char_talk spyder_nimrod_bowie,post_battle_lose
+  Post Talk Tru:
+    x: 6
+    y: 14
+    behav:
+      - talk spyder_nimrod_tru
+    conditions:
+      - is battle_outcome_count player,won,spyder_nimrod_tru,1
+    actions:
+      - translated_dialog spyder_nimrod_tru3
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_10_empire
+    actions:
+      - play_music music_10_empire
+  Flashback Xeon:
+    x: 7
+    y: 7
+    conditions:
+      - is variable_set xeon_creation:yes
+    actions:
+      - lock_controls
+      - set_layer 102:51:0:128
+      - translated_dialog spyder_xeon_creation_trigger_yes
+      - camera_position 9,8
+      - pathfind spyder_nimrod_elara,9,8
+      - char_face spyder_nimrod_elara,up
+      - create_npc spyder_nimrod_zircon,10,15
+      - pathfind spyder_nimrod_zircon,10,7
+      - char_face spyder_nimrod_zircon,left
+      - create_npc spyder_nimrod_argon,8,15
+      - pathfind spyder_nimrod_argon,8,7
+      - char_face spyder_nimrod_argon,right
+      - create_npc spyder_nimrod_xeon,9,3
+      - translated_dialog spyder_xeon_creation1
+      - pathfind spyder_nimrod_xeon,9,7
+      - translated_dialog spyder_xeon_creation2
+      - translated_dialog spyder_xeon_creation3,,bottomleft
+      - translated_dialog spyder_xeon_creation4
+      - translated_dialog spyder_xeon_creation5,,bottomright
+      - translated_dialog spyder_xeon_creation6
+      - translated_dialog spyder_xeon_creation7,,bottomleft
+      - translated_dialog spyder_xeon_creation8
+      - translated_dialog spyder_xeon_creation9,,bottomright
+      - translated_dialog spyder_xeon_creation10
+      - translated_dialog spyder_xeon_creation11,,bottomleft
+      - pathfind spyder_nimrod_argon,8,15
+      - remove_npc spyder_nimrod_argon
+      - pathfind spyder_nimrod_zircon,10,15
+      - remove_npc spyder_nimrod_zircon
+      - pathfind spyder_nimrod_xeon,9,3
+      - remove_npc spyder_nimrod_xeon
+      - pathfind spyder_nimrod_elara,4,11
+      - set_variable xeon_creation:done
+      - set_layer
+      - unlock_controls
+      - set_variable flashback:off
+      - camera_position
+  Teleport to Nimrod Room:
+    x: 0
     y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_nimrod_room.tmx,8,3,0.3
+      - char_face player,left
+  Create Dr Elara:
+    x: 4
+    y: 11
+    conditions:
+      - not char_exists spyder_nimrod_elara
+    actions:
+      - create_npc spyder_nimrod_elara,4,11
+  Talk Elara:
+    x: 5
+    y: 13
+    behav:
+      - talk spyder_nimrod_elara
+    conditions:
+      - not variable_set xeon_creation
+    actions:
+      - translated_dialog spyder_xeon_creation_trigger
+      - translated_dialog_choice no:yes,xeon_creation
+  Talk Elara Yes:
+    x: 6
+    y: 13
+    behav:
+      - talk spyder_nimrod_elara
+    conditions:
+      - is variable_set xeon_creation:done
+    actions:
+      - translated_dialog spyder_xeon_creation_trigger_after
+  Talk Elara No:
+    x: 4
+    y: 13
+    behav:
+      - talk spyder_nimrod_elara
+    conditions:
+      - is variable_set xeon_creation:no
+    actions:
+      - translated_dialog spyder_xeon_creation_trigger_no
+  PC Email:
+    x: 4
+    y: 16
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Classified documents about Project Spyder. Most pages are redacted.
+      - translated_dialog spyder_nimrod_pc_message1
+      - translated_dialog spyder_nimrod_pc_message2
+  Notes:
+    x: 2
+    y: 16
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_nimrod_note1
+      - translated_dialog spyder_nimrod_note2

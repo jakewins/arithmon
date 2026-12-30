@@ -1,20 +1,392 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Bottom:
-    x: 1
-    y: 3
+  Teleport to Nimrod Bottom:
+    x: 16
+    y: 18
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_nimrod_bottom.tmx,16,19,0.3
+      - char_face player,down
+  Teleport to Nimrod Top:
+    x: 0
+    y: 18
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_nimrod_bottom.tmx,13,4,0.3
+      - transition_teleport player,spyder_nimrod_top.tmx,0,17,0.3
       - char_face player,down
-
-  Go Top:
+  Teleport to Nimrod Bottom (2):
+    x: 5
+    y: 15
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_nimrod_bottom.tmx,2,15,0.3
+      - char_face player,down
+  Create Thatcher:
+    x: 3
+    y: 9
+    conditions:
+      - not char_exists spyder_nimrod_thatcher
+    actions:
+      - create_npc spyder_nimrod_thatcher,3,9
+  Talk Thatcher:
+    x: 2
+    y: 9
+    behav:
+      - talk spyder_nimrod_thatcher
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_thatcher
+    actions:
+      - char_talk spyder_nimrod_thatcher,pre_battle
+      - add_monster squabbit,20,spyder_nimrod_thatcher,5,10
+      - add_monster viviteel,25,spyder_nimrod_thatcher,5,10
+      - start_battle player,spyder_nimrod_thatcher
+      - char_talk spyder_nimrod_thatcher,post_battle_lose
+  Create Honour:
+    x: 15
+    y: 4
+    conditions:
+      - not char_exists spyder_nimrod_honour
+    actions:
+      - create_npc spyder_nimrod_honour,15,4
+      - char_face spyder_nimrod_honour,left
+  Talk Honour:
+    x: 16
+    y: 4
+    behav:
+      - talk spyder_nimrod_honour
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_honour
+    actions:
+      - char_talk spyder_nimrod_honour,pre_battle
+      - add_monster embazook,20,spyder_nimrod_honour,5,10
+      - add_monster sharpfin,20,spyder_nimrod_honour,5,10
+      - start_battle player,spyder_nimrod_honour
+      - char_talk spyder_nimrod_honour,post_battle_lose
+  Create Antimony:
+    x: 4
+    y: 11
+    conditions:
+      - not char_exists spyder_nimrod_antimony
+    actions:
+      - create_npc spyder_nimrod_antimony,4,11
+  Talk Antimony:
+    x: 5
+    y: 11
+    behav:
+      - talk spyder_nimrod_antimony
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_antimony
+    actions:
+      - char_talk spyder_nimrod_antimony,pre_battle
+      - add_monster komodraw,30,spyder_nimrod_antimony,5,10
+      - start_battle player,spyder_nimrod_antimony
+      - char_talk spyder_nimrod_antimony,post_battle_lose
+  Create Chrome Robo:
+    x: 9
+    y: 11
+    conditions:
+      - not char_exists spyder_nimrod_chromerobo
+      - not battle_outcome player,won,spyder_nimrod_chromerobo
+    actions:
+      - create_npc spyder_nimrod_chromerobo,9,11
+      - char_face spyder_nimrod_chromerobo,down
+  Talk Chrome Robo:
+    x: 8
+    y: 11
+    behav:
+      - talk spyder_nimrod_chromerobo
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_chromerobo
+    actions:
+      - char_talk spyder_nimrod_chromerobo,pre_battle
+      - add_monster chrome_robo,20,spyder_nimrod_chromerobo,5,10
+      - start_battle player,spyder_nimrod_chromerobo
+      - char_talk spyder_nimrod_chromerobo,post_battle_lose
+      - remove_npc spyder_nimrod_chromerobo
+  Create Xeon:
+    x: 10
+    y: 15
+    conditions:
+      - not char_exists spyder_nimrod_xeon
+      - not battle_outcome player,won,spyder_nimrod_xeon
+    actions:
+      - create_npc spyder_nimrod_xeon,10,15
+      - char_face spyder_nimrod_xeon,up
+  Talk Xeon:
+    x: 11
+    y: 15
+    behav:
+      - talk spyder_nimrod_xeon
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_xeon
+    actions:
+      - start_battle player,spyder_nimrod_xeon
+      - char_talk spyder_nimrod_xeon,post_battle_lose
+      - remove_npc spyder_nimrod_xeon
+  Create Argon:
     x: 13
-    y: 3
+    y: 9
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_nimrod_argon
     actions:
-      - transition_teleport player,spyder_nimrod_top.tmx,1,4,0.3
-      - char_face player,down
+      - create_npc spyder_nimrod_argon,13,9
+      - char_face spyder_nimrod_argon,right
+  Talk Argon:
+    x: 12
+    y: 9
+    behav:
+      - talk spyder_nimrod_argon
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_argon
+    actions:
+      - char_talk spyder_nimrod_argon,pre_battle
+      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
+      - start_battle player,spyder_nimrod_argon
+      - char_talk spyder_nimrod_argon,post_battle_lose
+  Create Archer:
+    x: 3
+    y: 13
+    conditions:
+      - not char_exists spyder_nimrod_archer
+    actions:
+      - create_npc spyder_nimrod_archer,3,13
+      - char_face spyder_nimrod_archer,right
+  Talk Archer:
+    x: 2
+    y: 13
+    behav:
+      - talk spyder_nimrod_archer
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_archer
+    actions:
+      - char_talk spyder_nimrod_archer,pre_battle
+      - add_monster sharpfin,20,spyder_nimrod_archer,5,10
+      - add_monster av8r,20,spyder_nimrod_archer,5,10
+      - add_monster grimachin,20,spyder_nimrod_archer,5,10
+      - start_battle player,spyder_nimrod_archer
+      - char_talk spyder_nimrod_archer,post_battle_lose
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Argon (2):
+    x: 14
+    y: 9
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_argon
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_argon
+      - char_talk spyder_nimrod_argon,pre_battle
+      - unlock_controls
+      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
+      - start_battle player,spyder_nimrod_argon
+      - char_talk spyder_nimrod_argon,post_battle_lose
+  Talk Honour (2):
+    x: 12
+    y: 4
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_honour
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_honour
+      - char_talk spyder_nimrod_honour,pre_battle
+      - unlock_controls
+      - add_monster embazook,20,spyder_nimrod_honour,5,10
+      - add_monster sharpfin,20,spyder_nimrod_honour,5,10
+      - start_battle player,spyder_nimrod_honour
+      - char_talk spyder_nimrod_honour,post_battle_lose
+  Talk Xeon (2):
+    x: 10
+    y: 11
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_xeon
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_xeon
+      - char_talk spyder_nimrod_xeon,pre_battle
+      - unlock_controls
+      - add_monster xeon,20,spyder_nimrod_xeon,5,10
+      - start_battle player,spyder_nimrod_xeon
+      - char_talk spyder_nimrod_xeon,post_battle_lose
+      - remove_npc spyder_nimrod_xeon
+  Talk Chrome Robo (2):
+    x: 9
+    y: 12
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_chromerobo
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_chromerobo
+      - char_talk spyder_nimrod_chromerobo,pre_battle
+      - unlock_controls
+      - add_monster chrome_robo,20,spyder_nimrod_chromerobo,5,10
+      - start_battle player,spyder_nimrod_chromerobo
+      - char_talk spyder_nimrod_chromerobo,post_battle_lose
+      - remove_npc spyder_nimrod_chromerobo
+  Talk Archer (2):
+    x: 4
+    y: 13
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_archer
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_archer
+      - char_talk spyder_nimrod_archer,pre_battle
+      - unlock_controls
+      - add_monster sharpfin,20,spyder_nimrod_archer,5,10
+      - add_monster av8r,20,spyder_nimrod_archer,5,10
+      - add_monster grimachin,20,spyder_nimrod_archer,5,10
+      - start_battle player,spyder_nimrod_archer
+      - char_talk spyder_nimrod_archer,post_battle_lose
+  Talk Antimony (2):
+    x: 4
+    y: 12
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_antimony
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_antimony
+      - char_talk spyder_nimrod_antimony,pre_battle
+      - unlock_controls
+      - add_monster komodraw,30,spyder_nimrod_antimony,5,10
+      - start_battle player,spyder_nimrod_antimony
+      - char_talk spyder_nimrod_antimony,post_battle_lose
+  Post Talk Archer:
+    x: 4
+    y: 16
+    behav:
+      - talk spyder_nimrod_archer
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_archer
+    actions:
+      - char_talk spyder_nimrod_archer,post_battle_lose
+  Post Talk Antimony:
+    x: 5
+    y: 16
+    behav:
+      - talk spyder_nimrod_antimony
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_antimony
+    actions:
+      - char_talk spyder_nimrod_antimony,post_battle_lose
+  Post Talk Argon:
+    x: 6
+    y: 16
+    behav:
+      - talk spyder_nimrod_argon
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_argon
+    actions:
+      - char_talk spyder_nimrod_argon,post_battle_lose
+  Post Talk Thatcher:
+    x: 7
+    y: 16
+    behav:
+      - talk spyder_nimrod_thatcher
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_thatcher
+    actions:
+      - char_talk spyder_nimrod_thatcher,post_battle_lose
+  Post Talk Honour:
+    x: 8
+    y: 16
+    behav:
+      - talk spyder_nimrod_honour
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_honour
+    actions:
+      - char_talk spyder_nimrod_honour,post_battle_lose
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_10_empire
+    actions:
+      - play_music music_10_empire
+  Flashback Trigger Yes:
+    x: 16
+    y: 1
+    conditions:
+      - is variable_set zircon_argon:yes
+    actions:
+      - transition_teleport player,spyder_nimrod_room.tmx,8,6
+  Flashback Trigger No:
+    x: 14
+    y: 1
+    conditions:
+      - is variable_set zircon_argon:no
+    actions:
+      - set_variable zircon_argon:done
+  Default Template:
+    x: 13
+    y: 1
+    conditions:
+      - is char_sprite player,invisible
+      - is variable_set zircon_argon:done
+    actions:
+      - set_layer
+      - set_template player,default
+  Draw:
+    x: 10
+    y: 1
+    conditions:
+      - is variable_set zircon_vs_argon:yes
+      - is variable_set battle_last_result:draw
+    actions:
+      - set_variable zircon_vs_argon:done
+      - translated_dialog spyder_nimrod_zircon_draw,,bottomright
+      - translated_dialog spyder_nimrod_argon_draw,,bottomleft
+      - pathfind spyder_nimrod_zircon,16,3
+      - remove_npc spyder_nimrod_zircon
+  Argon Win:
+    x: 11
+    y: 1
+    conditions:
+      - is variable_set zircon_vs_argon:yes
+      - is variable_set battle_last_result:won
+      - is variable_set battle_last_winner:spyder_nimrod_argon
+    actions:
+      - set_variable zircon_vs_argon:done
+      - translated_dialog spyder_nimrod_argon_won,,bottomleft
+      - translated_dialog spyder_nimrod_zircon_lost,,bottomright
+      - pathfind spyder_nimrod_zircon,16,3
+      - remove_npc spyder_nimrod_zircon
+  Zircon Win:
+    x: 12
+    y: 1
+    conditions:
+      - is variable_set zircon_vs_argon:yes
+      - is variable_set battle_last_result:won
+      - is variable_set battle_last_winner:spyder_nimrod_zircon
+    actions:
+      - set_variable zircon_vs_argon:done
+      - translated_dialog spyder_nimrod_zircon_won,,bottomright
+      - translated_dialog spyder_nimrod_argon_lost,,bottomleft
+      - pathfind spyder_nimrod_zircon,16,3
+      - remove_npc spyder_nimrod_zircon

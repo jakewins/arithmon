@@ -67,42 +67,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "cataspike", level: 4 },
     ],
   },
-  spyder_dojo_zhao: {
-    name: "Master Zhao",
-    monsters: [
-      { slug: "dracune", level: 25 },
-      { slug: "djinnbo", level: 24 },
-      { slug: "dandylion", level: 23 },
-    ],
-  },
-  spyder_leather_chad: {
-    name: "Chad",
-    monsters: [
-      { slug: "foofle", level: 18 },
-      { slug: "capiti", level: 19 },
-    ],
-  },
-  spyder_leather_brad: {
-    name: "Brad",
-    monsters: [
-      { slug: "vamporm", level: 19 },
-      { slug: "dandylion", level: 20 },
-    ],
-  },
-  spyder_route4_hiker: {
-    name: "Hiker",
-    monsters: [
-      { slug: "aardorn", level: 12 },
-      { slug: "katapill", level: 13 },
-    ],
-  },
-  spyder_route3_zoolander: {
-    name: "Zoolander",
-    monsters: [
-      { slug: "elofly", level: 9 },
-      { slug: "shybulb", level: 10 },
-    ],
-  },
   spyder_omnichannel_enforcer: {
     name: "Enforcer",
     monsters: [{ slug: "rabbitosaur", level: 35 }],

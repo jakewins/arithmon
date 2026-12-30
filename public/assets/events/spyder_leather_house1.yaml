@@ -1,0 +1,52 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go outside:
+    x: 4
+    y: 7
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,19,35,0.3
+  Create Florist:
+    x: 1
+    y: 5
+    conditions:
+      - not char_exists spyder_leatherhouse1_gail
+    actions:
+      - create_npc spyder_leatherhouse1_gail,1,5
+  Talk Florist:
+    x: 1
+    y: 4
+    behav:
+      - talk spyder_leatherhouse1_gail
+    conditions: []
+    actions:
+      - translated_dialog spyder_leatherhouse1_florist
+  Radio:
+    x: 7
+    y: 5
+    height: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - tune_radio player,94.7
+  Create Tennis Player:
+    x: 9
+    y: 3
+    conditions:
+      - not char_exists spyder_leatherhouse1_roger
+    actions:
+      - create_npc spyder_leatherhouse1_roger,9,3,wander
+  Talk Tennis Player:
+    x: 9
+    y: 2
+    behav:
+      - talk spyder_leatherhouse1_roger
+    conditions: []
+    actions:
+      - translated_dialog spyder_leatherhouse1_tennisplayer1
+      - translated_dialog_choice earth:fire,grinflaretype
+      - translated_dialog spyder_leatherhouse1_tennisplayer2

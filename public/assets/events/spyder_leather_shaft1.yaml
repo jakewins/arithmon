@@ -1,28 +1,80 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Outside:
+  Outside:
+    x: 12
+    y: 14
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,17,4,0.3
+  Sign:
     x: 10
-    y: 3
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_leather_town.tmx,25,16,0.3
-      - char_face player,down
-
-  Go Shaft 2:
-    x: 1
     y: 10
-    conditions:
-      - is char_at player
-    actions:
-      - transition_teleport player,spyder_leather_shaft2.tmx,10,4,0.3
-      - char_face player,down
-
-  Old Equipment:
-    x: 5
-    y: 7
+    height: 2
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog Rusted mining equipment. The mines have been abandoned for years.
+      - translated_dialog spyder_leathershaft1_sign
+  Create NPCs:
+    x: 10
+    y: 7
+    conditions:
+      - not char_exists spyder_leathershaft1_cole
+      - not char_exists spyder_leathershaft1_rutherford
+      - not char_exists spyder_leathershaft1_beryll
+      - not char_exists spyder_leathershaft1_surat
+      - not char_exists spyder_leathershaft1_roxby
+    actions:
+      - create_npc spyder_leathershaft1_cole,4,8
+      - create_npc spyder_leathershaft1_rutherford,8,4
+      - create_npc spyder_leathershaft1_beryll,8,8
+      - create_npc spyder_leathershaft1_surat,12,6
+      - create_npc spyder_leathershaft1_roxby,4,13
+      - char_face spyder_leathershaft1_cole,up
+      - char_face spyder_leathershaft1_rutherford,up
+      - char_face spyder_leathershaft1_beryll,up
+      - char_face spyder_leathershaft1_surat,right
+      - char_face spyder_leathershaft1_roxby,right
+  Guy5:
+    x: 4
+    y: 13
+    behav:
+      - talk spyder_leathershaft1_roxby
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft1_roxby1
+  Guy1:
+    x: 4
+    y: 8
+    behav:
+      - talk spyder_leathershaft1_cole
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft1_miner1
+  Guy3:
+    x: 8
+    y: 8
+    behav:
+      - talk spyder_leathershaft1_beryll
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft1_beryll1
+  Guy2:
+    x: 8
+    y: 4
+    behav:
+      - talk spyder_leathershaft1_rutherford
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft1_rutherford1
+  Guy4:
+    x: 12
+    y: 6
+    behav:
+      - talk spyder_leathershaft1_surat
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft1_surat1

@@ -1,27 +1,5 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Nurse:
-    conditions:
-      - not char_exists spyder_leather_nurse
-    actions:
-      - create_npc spyder_leather_nurse,6,4
-      - char_face spyder_leather_nurse,down
-
-  Talk Nurse:
-    conditions:
-      - is char_facing_char player,spyder_leather_nurse
-      - is button_pressed INTERACT
-    actions:
-      - char_face spyder_leather_nurse,player
-      - dialog Welcome to Leather Healing Center. Let me restore your monsters.
-      - set_monster_health
-      - set_monster_status
-      - set_teleport_faint player,spyder_leather_center.tmx,6,7
-      - lock_controls
-      - screen_transition 1
-      - wait 0.5
-      - unlock_controls
-      - dialog Your monsters are all healed up!
-
   Go Outside:
     x: 6
     y: 10
@@ -29,5 +7,32 @@ events:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,10,8,0.3
+      - transition_teleport player,spyder_leather_town.tmx,23,10,0.3
       - char_face player,down
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Create Nurse:
+    conditions:
+      - not char_exists spyder_cathedral_nurse
+    actions:
+      - create_npc spyder_cathedral_nurse,5,4
+      - set_teleport_faint player,spyder_leather_center.tmx,6,7
+  Talk Nurse:
+    x: 5
+    y: 5
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - dialog Welcome to the healing center!
+      - dialog Let me take care of your monsters...
+      - set_monster_health
+      - set_monster_status
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+      - dialog All healed up! Take care out there.

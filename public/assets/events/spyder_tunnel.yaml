@@ -1,0 +1,256 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Below:
+    x: 12
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_tunnel_below.tmx,7,2,0.3
+      - char_face player,up
+  Teleport to Below (2):
+    x: 6
+    y: 15
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_tunnel_below.tmx,13,14,0.3
+      - char_face player,up
+  Teleport to Below (3):
+    x: 5
+    y: 26
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_tunnel_below.tmx,14,25,0.3
+      - char_face player,up
+  Teleport to Timber Town:
+    x: 15
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,15,39,0.3
+      - char_face player,up
+  Teleport to Timber Town (2):
+    x: 14
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,14,39,0.3
+      - char_face player,up
+  Teleport to Route 6:
+    x: 19
+    y: 35
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route6.tmx,0,15,0.3
+      - char_face player,right
+  Teleport to Route 6 (2):
+    x: 19
+    y: 34
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route6.tmx,0,14,0.3
+      - char_face player,right
+  Teleport to Route 6 (3):
+    x: 19
+    y: 33
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route6.tmx,0,13,0.3
+      - char_face player,right
+  Create Iris:
+    x: 10
+    y: 15
+    conditions:
+      - not char_exists spyder_tunnelb_iris
+    actions:
+      - create_npc spyder_tunnelb_iris,10,15,wander
+  Talk Iris:
+    x: 10
+    y: 14
+    behav:
+      - talk spyder_tunnelb_iris
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_iris
+    actions:
+      - char_talk spyder_tunnelb_iris,pre_battle
+      - add_monster tourbidi,18,spyder_tunnelb_iris,5,10
+      - add_monster tourbidi,18,spyder_tunnelb_iris,5,10
+      - add_monster tourbidi,18,spyder_tunnelb_iris,5,10
+      - start_battle player,spyder_tunnelb_iris
+      - char_talk spyder_tunnelb_iris,post_battle_lose
+  Create Greta:
+    x: 13
+    y: 35
+    conditions:
+      - not char_exists spyder_tunnelb_greta
+    actions:
+      - create_npc spyder_tunnelb_greta,13,35
+  Talk Greta:
+    x: 13
+    y: 34
+    behav:
+      - talk spyder_tunnelb_greta
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_greta
+    actions:
+      - char_talk spyder_tunnelb_greta,pre_battle
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - start_battle player,spyder_tunnelb_greta
+      - char_talk spyder_tunnelb_greta,post_battle_lose
+  Create Tommy:
+    x: 13
+    y: 5
+    conditions:
+      - not char_exists spyder_tunnelb_tommy
+    actions:
+      - create_npc spyder_tunnelb_tommy,14,4,wander
+  Talk Tommy:
+    x: 14
+    y: 5
+    behav:
+      - talk spyder_tunnelb_tommy
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_tommy
+    actions:
+      - char_talk spyder_tunnelb_tommy,pre_battle
+      - add_monster zunna,22,spyder_tunnelb_tommy,5,10
+      - start_battle player,spyder_tunnelb_tommy
+      - char_talk spyder_tunnelb_tommy,post_battle_lose
+  Talk Greta (2):
+    x: 13
+    y: 36
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_tunnelb_greta
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_tunnelb_greta
+      - char_talk spyder_tunnelb_greta,pre_battle
+      - unlock_controls
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - add_monster foofle,16,spyder_tunnelb_greta,5,10
+      - start_battle player,spyder_tunnelb_greta
+      - char_talk spyder_tunnelb_greta,post_battle_lose
+  Teleport to Routee 1:
+    x: 19
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routee.tmx,0,3,0.3
+      - char_face player,right
+  Teleport to Routee 2:
+    x: 19
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routee.tmx,0,4,0.3
+      - char_face player,right
+  Teleport to Route6 1:
+    x: 19
+    y: 29
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route6.tmx,0,9,0.3
+      - char_face player,right
+  Teleport to Route6 2:
+    x: 19
+    y: 30
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route6.tmx,0,10,0.3
+      - char_face player,right
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Post Talk Tommy:
+    x: 13
+    y: 6
+    behav:
+      - talk spyder_tunnelb_tommy
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_tommy
+    actions:
+      - char_talk spyder_tunnelb_tommy,post_battle_lose
+  Post Talk Iris:
+    x: 11
+    y: 15
+    behav:
+      - talk spyder_tunnelb_iris
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_iris
+    actions:
+      - char_talk spyder_tunnelb_iris,post_battle_lose
+  Post Talk Greta:
+    x: 12
+    y: 35
+    behav:
+      - talk spyder_tunnelb_greta
+    conditions:
+      - is battle_outcome player,won,spyder_tunnelb_greta
+    actions:
+      - char_talk spyder_tunnelb_greta,post_battle_lose
+  Create Nurse:
+    x: 17
+    y: 32
+    conditions:
+      - not char_exists spyder_tunnelb_nurse
+    actions:
+      - create_npc spyder_tunnelb_nurse,17,32
+  Talk Nurse:
+    x: 18
+    y: 32
+    behav:
+      - talk spyder_tunnelb_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse3

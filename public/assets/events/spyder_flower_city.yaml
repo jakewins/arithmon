@@ -1,124 +1,574 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
+  Teleport to Route 4:
+    x: 39
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route4.tmx,0,4,0.3
+      - char_face player,right
+  Teleport to Route 4 (2):
+    x: 39
+    y: 5
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route4.tmx,0,5,0.3
+      - char_face player,right
+  Teleport to Side Route A:
+    x: 28
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_routea.tmx,8,39,0.3
+      - char_face player,up
+  Teleport to Side Route A (2):
+    x: 27
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_routea.tmx,7,39,0.3
+      - char_face player,up
+  Teleport to Route 5:
+    x: 0
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_route5.tmx,39,9,0.3
+      - char_face player,left
+  Teleport to Dojo:
+    x: 34
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dojo1.tmx,11,11,0.3
+      - char_face player,up
+  Teleport to Nimrod:
+    x: 19
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_nimrod_bottom.tmx,8,19,0.3
+      - char_face player,up
+  Create Mieke:
+    x: 20
+    y: 31
+    conditions:
+      - not char_exists spyder_flower_mieke
+    actions:
+      - create_npc spyder_flower_mieke,20,31
+      - char_face spyder_flower_mieke,left
+  Talk Mieke - No Budaye:
+    x: 20
+    y: 30
+    behav:
+      - talk spyder_flower_mieke
+    conditions:
+      - not has_monster player,budaye
+      - not variable_set mieke_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_mieke1
+      - translated_dialog spyder_flower_mieke_nobudaye
+  Create Teach:
+    x: 25
+    y: 31
+    conditions:
+      - not char_exists spyder_flower_teach
+    actions:
+      - create_npc spyder_flower_teach,25,31
+      - char_face spyder_flower_teach,right
+  Talk Teach:
+    x: 25
+    y: 30
+    behav:
+      - talk spyder_flower_teach
+    conditions: []
+    actions:
+      - translated_dialog spyder_flower_teach1
+  "Sign: Flower City":
+    x: 36
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog welcome_location_city
+  "Sign: Route 5":
+    x: 2
+    y: 6
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog here_to_west
+  Teleport to Pet Shop:
+    x: 10
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_flower_petshop.tmx,9,8,0.3
+      - char_face player,up
+  "Sign: Dojo":
+    x: 35
+    y: 17
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_flower_dojo_sign
+  Teleport to Flower House 2:
+    x: 23
+    y: 17
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_flower_house2.tmx,2,7,0.3
+      - char_face player,up
+  Teleport to Flower House 1:
+    x: 15
+    y: 21
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_flower_house1.tmx,6,7,0.3
+      - char_face player,up
+  Create Florist:
+    x: 15
+    y: 30
+    conditions:
+      - not char_exists spyder_flower_lissa
+      - not variable_set captainreturns:yes
+    actions:
+      - create_npc spyder_flower_lissa,15,30
+      - char_face spyder_flower_lissa,up
+  Talk Florist:
+    x: 16
+    y: 29
+    behav:
+      - talk spyder_flower_lissa
+    conditions: []
+    actions:
+      - translated_dialog spyder_flower_florist
+  Create Fez:
+    x: 22
+    y: 28
+    conditions:
+      - not char_exists spyder_flower_fez
+    actions:
+      - create_npc spyder_flower_fez,22,28
+      - char_face spyder_flower_fez,down
+  Talk Fez - No Ignibus:
+    x: 22
+    y: 27
+    behav:
+      - talk spyder_flower_fez
+    conditions:
+      - not has_monster player,ignibus
+      - not variable_set fez_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_fez1
+      - translated_dialog spyder_flower_fez_noignibus
+  Create Cady:
+    x: 28
+    y: 34
+    conditions:
+      - not char_exists spyder_flower_cady
+    actions:
+      - create_npc spyder_flower_cady,28,34
+      - char_face spyder_flower_cady,left
+  Talk Cady - No Grintot:
+    x: 28
+    y: 33
+    behav:
+      - talk spyder_flower_cady
+    conditions:
+      - not has_monster player,grintot
+      - not variable_set cady_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_cady1
+      - translated_dialog spyder_flower_cady_nogrintot
+  Create Sandy:
+    x: 27
+    y: 24
+    conditions:
+      - not char_exists spyder_flower_sandy
+    actions:
+      - create_npc spyder_flower_sandy,27,24
+      - char_face spyder_flower_sandy,up
+  Talk Sandy - No Tweesher:
+    x: 27
+    y: 23
+    behav:
+      - talk spyder_flower_sandy
+    conditions:
+      - not has_monster player,tweesher
+      - not variable_set sandy_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_sandy1
+      - translated_dialog spyder_flower_sandy_notweesher
+  Teleport to Nimrod (2):
+    x: 11
+    y: 3
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_nimrod_bottom.tmx,0,17,0.3
+      - char_face player,right
+  Create Captain:
+    x: 17
+    y: 31
+    conditions:
+      - not char_exists spyder_captain
+      - is variable_set captainreturns:yes
+    actions:
+      - create_npc spyder_captain,17,31
+      - char_face spyder_captain,up
+  Talk Captain - Flower:
+    x: 12
+    y: 29
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Captain - Timber:
+    x: 13
+    y: 29
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seencandy:yes
+      - is variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
+  Talk Captain - Candy:
+    x: 14
+    y: 29
+    behav:
+      - talk spyder_captain
+    conditions:
+      - is variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
+  Teleport to Centre:
+    x: 16
+    y: 15
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_flower_center.tmx,6,10,0.3
+      - char_face player,up
+  Teleport to Scoop:
+    x: 25
+    y: 23
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_flower_scoop.tmx,5,10,0.3
+      - char_face player,up
+  Destination - Flower:
+    x: 11
+    y: 31
+    conditions:
+      - is variable_set rivergoto:flower_city
+    actions:
+      - set_variable rivergoto:nothing
+      - char_face player,up
+      - transition_teleport player,spyder_flower_city.tmx,17,30,0.3
+  Destination - Leather:
+    x: 10
+    y: 32
+    conditions:
+      - is variable_set rivergoto:leather_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_leather_town.tmx,17,19,0.3
+      - char_face player,right
+  Destination - Paper:
+    x: 9
+    y: 31
+    conditions:
+      - is variable_set rivergoto:paper_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_paper_town.tmx,4,13,0.3
+      - char_face player,up
+  Destination - Timber:
+    x: 8
+    y: 32
+    conditions:
+      - is variable_set rivergoto:timber_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_timber_town.tmx,8,21,0.3
+      - char_face player,up
+  Destination - Candy:
+    x: 7
+    y: 31
+    conditions:
+      - is variable_set rivergoto:candy_port
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_candy_port.tmx,37,13,0.3
+      - char_face player,down
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  "Sign: Flower Scoop":
+    x: 22
+    y: 23
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_multi_martsign
+  Teleport to Routed 1:
+    x: 25
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routed.tmx,5,0,0.3
+      - char_face player,down
+  Teleport to Routed 2:
+    x: 26
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routed.tmx,6,0,0.3
+      - char_face player,down
+  Teleport to Routed 3:
+    x: 27
+    y: 39
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_routed.tmx,7,0,0.3
+      - char_face player,down
+  Teleport to Timber Town 1:
+    x: 0
+    y: 32
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,39,12,0.3
+      - char_face player,left
+  Teleport to Timber Town 2:
+    x: 0
+    y: 33
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,39,13,0.3
+      - char_face player,left
+  Teleport to Timber Town 3:
+    x: 0
+    y: 34
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,39,14,0.3
+      - char_face player,left
+  Create Monk no pass:
+    x: 31
+    y: 17
+    conditions:
+      - not char_exists spyder_flower_monk
+      - not has_item player,dojo_pass
+    actions:
+      - create_npc spyder_flower_monk,34,18
+  Talk Monk no pass:
+    x: 31
+    y: 18
+    behav:
+      - talk spyder_flower_monk
+    conditions:
+      - not has_item player,dojo_pass
+    actions:
+      - translated_dialog spyder_flower_monk1
+  Create Monk pass:
+    x: 30
+    y: 17
+    conditions:
+      - not char_exists spyder_flower_monk
+      - is has_item player,dojo_pass
+    actions:
+      - create_npc spyder_flower_monk,33,18
+  Talk Monk pass:
+    x: 30
+    y: 18
+    behav:
+      - talk spyder_flower_monk
+    conditions:
+      - is has_item player,dojo_pass
+    actions:
+      - translated_dialog spyder_flower_monk2
+  Teleport to Pet Shop 1:
+    x: 8
+    y: 25
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_flower_petshop.tmx,1,6,0.3
+      - char_face player,right
+  Door locked:
+    x: 32
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_door_locked
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_07_town
     actions:
       - play_music music_07_town
-
-  Go Leather Town 13:
-    x: 0
-    y: 13
+  Sign 1:
+    x: 6
+    y: 16
     conditions:
-      - is char_at player
-      - is char_facing player,left
+      - not char_exists spyder_sign_flower1
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,32,11,0.3
-      - char_face player,left
-
-  Go Leather Town 14:
-    x: 0
-    y: 14
+      - create_npc spyder_sign_flower1,6,16
+  Sign 2:
+    x: 7
+    y: 16
     conditions:
-      - is char_at player
-      - is char_facing player,left
+      - not char_exists spyder_sign_flower2
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,32,12,0.3
-      - char_face player,left
-
-  Enter Center:
-    x: 10
+      - create_npc spyder_sign_flower2,7,16
+  Sign Alert:
+    x: 6
+    y: 16
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not battle_outcome_count player,won,spyder_nimrod_tru,1
+    actions:
+      - translated_dialog spyder_flower_sign
+  Create Enforcer:
+    x: 21
+    y: 8
+    conditions:
+      - not char_exists spyder_nimrod_bowie
+      - not variable_set dojothrimonster:yes
+    actions:
+      - create_npc spyder_nimrod_bowie,19,10
+  Talk Enforcer:
+    x: 21
     y: 9
-    conditions:
-      - is char_at player
-      - is char_facing player,up
+    behav:
+      - talk spyder_nimrod_bowie
+    conditions: []
     actions:
-      - transition_teleport player,spyder_flower_center.tmx,6,9,0.3
-      - char_face player,up
-
-  Enter Pet Shop:
-    x: 18
-    y: 9
+      - translated_dialog spyder_flower_guard
+  Create Rockitten:
+    x: 3
+    y: 21
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_flower_rockitten
     actions:
-      - transition_teleport player,spyder_flower_petshop.tmx,5,7,0.3
-      - char_face player,up
-
-  Enter Scoop:
-    x: 26
-    y: 9
+      - create_npc spyder_flower_rockitten,3,21
+      - char_wander spyder_flower_rockitten,1,3,21,9,25
+  Create Conileaf:
+    x: 7
+    y: 23
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_flower_conileaf
     actions:
-      - transition_teleport player,spyder_flower_scoop.tmx,6,9,0.3
-      - char_face player,up
-
-  Enter House 1:
-    x: 10
-    y: 18
+      - create_npc spyder_flower_conileaf,7,23
+      - char_wander spyder_flower_conileaf,1,3,21,9,25
+  Talk Rockitten:
+    x: 4
+    y: 24
+    behav:
+      - talk spyder_flower_rockitten
+    conditions: []
+    actions:
+      - translated_dialog rockitten
+  Talk Conileaf:
+    x: 6
+    y: 23
+    behav:
+      - talk spyder_flower_conileaf
+    conditions: []
+    actions:
+      - translated_dialog conileaf
+  Create Fisher:
+    x: 4
+    y: 30
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not char_exists spyder_flower_fisher
     actions:
-      - transition_teleport player,spyder_flower_house1.tmx,4,6,0.3
-      - char_face player,up
-
-  Enter House 2:
-    x: 18
-    y: 18
+      - create_npc spyder_flower_fisher,5,32
+  Talk Fisher:
+    x: 4
+    y: 31
+    behav:
+      - talk spyder_flower_fisher
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not has_item player,fishing_rod
     actions:
-      - transition_teleport player,spyder_flower_house2.tmx,4,6,0.3
-      - char_face player,up
-
-  Enter Dojo:
-    x: 30
-    y: 18
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_dojo1.tmx,6,8,0.3
-      - char_face player,up
-
-  Go Candy Town 13:
-    x: 37
-    y: 13
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_candy_town.tmx,2,13,0.3
-      - char_face player,right
-
-  Go Candy Town 14:
-    x: 37
-    y: 14
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_candy_town.tmx,2,14,0.3
-      - char_face player,right
-
-  Town Sign:
+      - translated_dialog spyder_flower_fisher2
+  Talk Fisher (No Rod):
     x: 5
-    y: 12
+    y: 31
+    behav:
+      - talk spyder_flower_fisher
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - is has_item player,fishing_rod
     actions:
-      - dialog Welcome to Flower City!
-
-  Dojo Sign:
-    x: 32
-    y: 18
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog The Dojo — Train, Evolve, Master
+      - translated_dialog spyder_flower_fisher1

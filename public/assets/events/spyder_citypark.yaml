@@ -59,9 +59,6 @@ events:
       - char_face player,down
 
   # --- West edge -> spyder_leather_town (upstream ids 40 + 41) ---
-  # Our spyder_leather_town is still a 35x25 fabricated stub so the teleport
-  # lands out-of-bounds (target tile 39,32-33). Acceptable per STORY-0223 —
-  # follow-up STORY-0231 ports leather_town and re-wires the east entry.
 
   Teleport to Leather Town A:
     x: 0

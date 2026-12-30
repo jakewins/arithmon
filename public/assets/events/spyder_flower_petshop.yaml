@@ -1,26 +1,153 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Petkeeper:
+  Create Shop Assistant:
     conditions:
-      - not char_exists spyder_flower_petkeeper
+      - not char_exists spyder_flowerpetshop_titus
     actions:
-      - create_npc spyder_flower_petkeeper,5,4
-      - char_face spyder_flower_petkeeper,down
-
-  Talk Petkeeper:
+      - create_npc spyder_flowerpetshop_titus,7,4
+      - set_economy spyder_flowerpetshop_titus,spyder_flower_petshop
+  Create Shop Keeper:
     conditions:
-      - is char_facing_char player,spyder_flower_petkeeper
+      - not char_exists spyder_flowerpetshop_denzel
+    actions:
+      - create_npc spyder_flowerpetshop_denzel,2,5,wander
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Talk Shop Assistant1:
+    x: 7
+    y: 5
+    conditions:
+      - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - char_face spyder_flower_petkeeper,player
-      - dialog Welcome to the Pet Shop! We have wonderful monsters looking for good homes.
-      - dialog Come back when we have more stock!
-
-  Go Outside:
-    x: 5
+      - char_face spyder_flowerpetshop_titus,down
+      - translated_dialog spyder_flower_petshopassistant_welcome
+      - translated_dialog spyder_flower_petshopassistant
+      - open_shop spyder_flowerpetshop_titus,buy_monster
+  Talk Shop Assistant2:
+    x: 8
+    y: 4
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - char_face spyder_flowerpetshop_titus,right
+      - translated_dialog spyder_flower_petshopassistant_welcome
+      - translated_dialog spyder_flower_petshopassistant
+      - open_shop spyder_flowerpetshop_titus,buy_monster
+  Talk Shop Keeper - Check Vivicinder:
+    conditions:
+      - is variable_set check_vivipere_morph:yes
+      - is has_monster player,vivicinder
+      - not variable_set shows_vivicinder:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_vivicinder:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - Check Vividactil:
+    conditions:
+      - is variable_set check_vividactil_morph:yes
+      - is has_monster player,vividactil
+      - not variable_set shows_vividactil:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_vividactil:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - Check Viviphyta:
+    conditions:
+      - is variable_set check_viviphyta_morph:yes
+      - is has_monster player,viviphyta
+      - not variable_set shows_viviphyta:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_viviphyta:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - Check Vivisource:
+    conditions:
+      - is variable_set check_vivisource_morph:yes
+      - is has_monster player,vivisource
+      - not variable_set shows_vivisource:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_vivisource:yes
+  Talk Shop Keeper - Check Viviteel:
+    conditions:
+      - is variable_set check_viviteel_morph:yes
+      - is has_monster player,viviteel
+      - not variable_set shows_viviteel:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_viviteel:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - Check Vivitrans:
+    conditions:
+      - is variable_set check_vivitrans_morph:yes
+      - is has_monster player,vivitrans
+      - not variable_set shows_vivitrans:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_vivitrans:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - Check Vivitron:
+    conditions:
+      - is variable_set check_vivitron_morph:yes
+      - is has_monster player,vivitron
+      - not variable_set shows_vivitron:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper4
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable shows_vivitron:yes
+      - set_variable check_vivipere_morph:no
+  Talk Shop Keeper - First Time:
+    behav:
+      - talk spyder_flowerpetshop_denzel
+    conditions:
+      - not variable_set flower_talkedpetshop:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper1
+      - translated_dialog spyder_flower_petshopkeeper2
+      - add_monster vivipere,5
+      - translated_dialog vivipere,,center,center,center
+      - set_variable flower_talkedpetshop:yes
+  Talk Shop Keeper - Later Times:
+    behav:
+      - talk spyder_flowerpetshop_denzel
+    conditions:
+      - is variable_set flower_talkedpetshop:yes
+    actions:
+      - translated_dialog spyder_flower_petshopkeeper3
+      - set_variable check_vivipere_morph:yes
+  Teleport Outside:
+    x: 0
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,7,25,0.3
+  Teleport to Flower City:
+    x: 9
     y: 8
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,18,10,0.3
-      - char_face player,down
+      - transition_teleport player,spyder_flower_city.tmx,10,28,0.3
+      - set_variable check_vivipere_morph:no

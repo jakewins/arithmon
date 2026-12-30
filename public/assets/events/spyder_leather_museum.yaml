@@ -1,96 +1,282 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Guide:
+  Cannot Afford 100:
     conditions:
-      - not char_exists spyder_leather_guide
+      - is variable_set paymuseum:yes
+      - is variable_set notpaidmuseum:yes
+      - not money_is player,greater_or_equal,100
     actions:
-      - create_npc spyder_leather_guide,7,5
-      - char_face spyder_leather_guide,down
-
-  Museum Entry Paid:
-    x: 7
-    y: 9
+      - lock_controls
+      - pathfind player,1,10
+      - set_variable paymuseum:null
+      - unlock_controls
+  Cannot Afford 50:
     conditions:
-      - is char_at player
-      - not variable_set museum_paid:yes
-      - is money_is player,greater_or_equal,50
-    actions:
-      - modify_money player,-50
-      - set_variable museum_paid:yes
-      - dialog Welcome to the Leather Museum! Admission of 50g has been charged.
-
-  Museum Entry Poor:
-    x: 7
-    y: 9
-    conditions:
-      - is char_at player
-      - not variable_set museum_paid:yes
+      - is variable_set paymuseum:yes
+      - not variable_set notpaidmuseum:yes
       - not money_is player,greater_or_equal,50
     actions:
-      - dialog Admission is 50g. You don't have enough gold right now.
-      - transition_teleport player,spyder_leather_town.tmx,15,16,0.3
-      - char_face player,down
-
-  Talk Guide:
+      - lock_controls
+      - pathfind player,1,10
+      - set_variable paymuseum:null
+      - set_variable notpaidmuseum:yes
+      - unlock_controls
+  Create Historian:
     conditions:
-      - is char_facing_char player,spyder_leather_guide
-      - is button_pressed INTERACT
+      - not char_exists spyder_leathermuseum_historian
     actions:
-      - char_face spyder_leather_guide,player
-      - dialog Welcome! This museum chronicles the mining history of Leather Town.
-      - dialog The minerals on display were found deep in the mine shafts nearby.
-
-  Plaque 1:
-    x: 3
-    y: 3
+      - create_npc spyder_leathermuseum_historian,26,5
+      - char_wander spyder_leathermuseum_historian,0.8
+  Create Miner:
+    conditions:
+      - not char_exists spyder_leathermuseum_davie
+    actions:
+      - create_npc spyder_leathermuseum_davie,23,9
+      - char_wander spyder_leathermuseum_miner,0.6
+  Create Postboy:
+    conditions:
+      - not char_exists spyder_leathermuseum_kasey
+    actions:
+      - create_npc spyder_leathermuseum_kasey,12,10
+      - char_wander spyder_leathermuseum_kasey,0.3
+  Create Security:
+    conditions:
+      - not char_exists spyder_leathermuseum_security
+    actions:
+      - create_npc spyder_leathermuseum_security,15,5
+      - char_wander spyder_leathermuseum_security,1.0
+  Create Shopkeeper:
+    conditions:
+      - not char_exists spyder_leathermuseum_giles
+    actions:
+      - create_npc spyder_leathermuseum_giles,4,9
+      - char_face spyder_leathermuseum_giles,left
+  Create Visitor:
+    conditions:
+      - not char_exists spyder_leathermuseum_visitor
+    actions:
+      - create_npc spyder_leathermuseum_visitor,19,10
+      - char_wander spyder_leathermuseum_visitor,0.5
+  No Pay (Not Required):
+    conditions:
+      - is variable_set paymuseum:no
+      - not variable_set notpaidmuseum:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - pathfind player,1,8
+      - set_variable paymuseum:null
+      - set_variable notpaidmuseum:yes
+      - unlock_controls
+  No Pay (Required):
+    conditions:
+      - is variable_set paymuseum:no
+      - is variable_set notpaidmuseum:yes
+      - is money_is player,greater_or_equal,100
+    actions:
+      - lock_controls
+      - pathfind player,1,10
+      - set_variable paymuseum:null
+      - unlock_controls
+  Pay:
+    conditions:
+      - is variable_set paymuseum:yes
+      - not variable_set notpaidmuseum:yes
+      - is money_is player,greater_or_equal,50
+    actions:
+      - lock_controls
+      - pathfind player,1,8
+      - set_variable paymuseum:null
+      - translated_dialog spyder_museum_entrance2
+      - modify_money player,-50
+      - unlock_controls
+  Pay (Required):
+    conditions:
+      - is variable_set paymuseum:yes
+      - is variable_set notpaidmuseum:yes
+      - is money_is player,greater_or_equal,100
+    actions:
+      - lock_controls
+      - pathfind player,1,8
+      - set_variable paymuseum:null
+      - translated_dialog spyder_museum_entrance2
+      - modify_money player,-100
+      - unlock_controls
+  Pay Option:
+    x: 0
+    y: 9
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+      - not variable_set paymuseum:yes
+      - not variable_set paymuseum:no
+      - not variable_set notpaidmuseum:yes
+    actions:
+      - translated_dialog spyder_museum_entrance1
+      - translated_dialog player_wallet
+      - translated_dialog_choice yes:no,paymuseum
+  Pay Requirement:
+    x: 0
+    y: 9
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+      - not variable_set paymuseum:yes
+      - not variable_set paymuseum:no
+      - is variable_set notpaidmuseum:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - translated_dialog spyder_museum_entrance3
+      - translated_dialog player_wallet
+      - translated_dialog_choice yes:no,paymuseum
+      - unlock_controls
+  Plaque - Agate:
+    x: 6
+    y: 7
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog "Fondent Crystal — Found at 200m depth. Believed to amplify monster energy."
-
-  Plaque 2:
-    x: 5
-    y: 3
+      - translated_dialog spyder_agate_plaque
+  Plaque - Diamond:
+    x: 13
+    y: 7
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog "Dark Ore — Used by the Spyder organization in early experiments."
-
-  Plaque 3:
-    x: 7
-    y: 3
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog "Nimrod Fragment — Origin unknown. Connected to the data center project."
-
-  Plaque 4:
+      - translated_dialog spyder_diamond_plaque
+  Plaque - Emerald:
     x: 9
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_emerald_plaque
+  Plaque - Nimrod1:
+    x: 16
     y: 3
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog "Evolution Stone — Rare mineral that triggers monster transformation."
-
-  Plaque 5:
-    x: 11
+      - translated_dialog spyder_nimrod_plaque
+  Plaque - Nimrod2:
+    x: 19
     y: 3
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog "Ancient Fossil — Petrified remains of a prehistoric monster species."
-
-  Go Outside:
+      - translated_dialog spyder_nimrod2_plaque
+  Plaque - Nimrod3:
+    x: 22
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_nimrod3_plaque
+  Plaque - Nimrod4:
+    x: 25
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_nimrod4_plaque
+  Plaque - Nimrod5:
+    x: 28
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_nimrod5_plaque
+  Plaque - Opal:
     x: 7
-    y: 11
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_opal_plaque
+  Plaque - Quartz:
+    x: 12
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_quartz_plaque
+  Plaque - Ruby:
+    x: 10
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_ruby_plaque
+  Plaque - Shaft:
+    x: 7
+    y: 5
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_shaft_plaque
+  Play Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Talk Historian:
+    behav:
+      - talk spyder_leathermuseum_historian
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_historian1
+  Talk Miner:
+    behav:
+      - talk spyder_leathermuseum_davie
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_miner1
+  Talk PostBoy:
+    behav:
+      - talk spyder_leathermuseum_kasey
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_postboy1
+  Talk Security:
+    behav:
+      - talk spyder_leathermuseum_security
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_security1
+  Talk Shopkeeper:
+    behav:
+      - talk spyder_leathermuseum_giles
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_shopkeeper_chat
+  Talk Visitor:
+    behav:
+      - talk spyder_leathermuseum_visitor
+    conditions: []
+    actions:
+      - translated_dialog spyder_museum_visitor1
+  Teleport to Leather Town:
+    x: 1
+    y: 10
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - set_variable museum_paid:no
-      - transition_teleport player,spyder_leather_town.tmx,15,16,0.3
+      - transition_teleport player,spyder_leather_town.tmx,25,15,0.3
       - char_face player,down

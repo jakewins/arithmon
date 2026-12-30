@@ -1,0 +1,48 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Leather Town:
+    x: 5
+    y: 10
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_leather_town.tmx,15,10,0.3
+      - char_face player,down
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Open Shop:
+    x: 2
+    y: 6
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - char_face spyder_shopassistant,right
+      - translated_dialog spyder_scoop_welcome
+      - open_shop spyder_shopassistant,both_item
+  Open Shop (2):
+    x: 1
+    y: 7
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - char_face spyder_shopassistant,down
+      - translated_dialog spyder_scoop_welcome
+      - open_shop spyder_shopassistant,both_item
+  Create Shopkeeper:
+    x: 1
+    y: 6
+    conditions:
+      - not char_exists spyder_shopassistant
+    actions:
+      - create_npc spyder_shopassistant,1,6
+      - char_face spyder_shopassistant,right
+      - set_economy spyder_shopassistant,spyder_leather_scoop

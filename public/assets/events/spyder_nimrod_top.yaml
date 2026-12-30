@@ -1,20 +1,245 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Middle:
+  Teleport to Nimrod Middle:
+    x: 0
+    y: 15
+    width: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_nimrod_middle.tmx,1,19,0.3
+      - char_face player,down
+  Create Berke:
+    x: 9
+    y: 15
+    conditions:
+      - not char_exists spyder_nimrod_jervis
+    actions:
+      - create_npc spyder_nimrod_jervis,9,15
+  Talk Berke:
+    x: 8
+    y: 15
+    behav:
+      - talk spyder_nimrod_jervis
+    conditions: []
+    actions:
+      - translated_dialog spyder_nimrod_berke1
+  Teleport to Nimrod Middle (2):
+    x: 3
+    y: 5
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_nimrod_middle.tmx,1,3,0.3
+      - char_face player,down
+  Create Maverick:
+    x: 8
+    y: 8
+    conditions:
+      - not char_exists spyder_nimrod_maverick
+    actions:
+      - create_npc spyder_nimrod_maverick,8,8
+      - char_face spyder_nimrod_maverick,right
+  Talk Maverick:
+    x: 8
+    y: 9
+    behav:
+      - talk spyder_nimrod_maverick
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_maverick
+    actions:
+      - char_talk spyder_nimrod_maverick,pre_battle
+      - add_monster av8r,25,spyder_nimrod_maverick,5,10
+      - start_battle player,spyder_nimrod_maverick
+      - char_talk spyder_nimrod_maverick,post_battle_lose
+  Create Justice:
+    x: 14
+    y: 16
+    conditions:
+      - not char_exists spyder_nimrod_justice
+    actions:
+      - create_npc spyder_nimrod_justice,14,16
+      - char_face spyder_nimrod_justice,right
+  Talk Justice:
+    x: 14
+    y: 17
+    behav:
+      - talk spyder_nimrod_justice
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_justice
+    actions:
+      - char_talk spyder_nimrod_justice,pre_battle
+      - add_monster ghosteeth,16,spyder_nimrod_justice,5,10
+      - add_monster ghosteeth,16,spyder_nimrod_justice,5,10
+      - start_battle player,spyder_nimrod_justice
+      - char_talk spyder_nimrod_justice,post_battle_lose
+  Create Zircon:
+    x: 11
+    y: 10
+    conditions:
+      - not char_exists spyder_nimrod_zircon
+    actions:
+      - create_npc spyder_nimrod_zircon,11,10
+  Talk Zircon:
+    x: 11
+    y: 9
+    behav:
+      - talk spyder_nimrod_zircon
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_zircon
+    actions:
+      - char_talk spyder_nimrod_zircon,pre_battle
+      - add_monster dark_robo,25,spyder_nimrod_zircon,5,10
+      - start_battle player,spyder_nimrod_zircon
+      - char_talk spyder_nimrod_zircon,post_battle_lose
+  Environment:
     x: 1
-    y: 3
+    y: 0
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not environment_is interior
     actions:
-      - transition_teleport player,spyder_nimrod_middle.tmx,13,4,0.3
-      - char_face player,down
-
-  Go Room:
+      - set_environment interior
+  Talk Justice (2):
+    x: 15
+    y: 16
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_justice
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_justice
+      - char_talk spyder_nimrod_justice,pre_battle
+      - unlock_controls
+      - add_monster ghosteeth,16,spyder_nimrod_justice,5,10
+      - add_monster ghosteeth,16,spyder_nimrod_justice,5,10
+      - start_battle player,spyder_nimrod_justice
+      - char_talk spyder_nimrod_justice,post_battle_lose
+  Talk Zircon (2):
+    x: 11
+    y: 11
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_zircon
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_zircon
+      - char_talk spyder_nimrod_zircon,pre_battle
+      - unlock_controls
+      - add_monster dark_robo,25,spyder_nimrod_zircon,5,10
+      - start_battle player,spyder_nimrod_zircon
+      - char_talk spyder_nimrod_zircon,post_battle_lose
+  Talk Maverick (2):
+    x: 9
+    y: 8
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_maverick
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_maverick
+      - char_talk spyder_nimrod_maverick,pre_battle
+      - unlock_controls
+      - add_monster av8r,25,spyder_nimrod_maverick,5,10
+      - start_battle player,spyder_nimrod_maverick
+      - char_talk spyder_nimrod_maverick,post_battle_lose
+  Create Mace:
+    x: 15
+    y: 11
+    conditions:
+      - not char_exists spyder_nimrod_mace
+    actions:
+      - create_npc spyder_nimrod_mace,15,11
+      - char_face spyder_nimrod_mace,right
+  Talk Mace:
+    x: 16
+    y: 11
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_mace
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_mace
+      - char_talk spyder_nimrod_mace,pre_battle
+      - unlock_controls
+      - add_monster embazook,20,spyder_nimrod_mace,5,10
+      - add_monster av8r,20,spyder_nimrod_mace,5,10
+      - add_monster komodraw,25,spyder_nimrod_mace,5,10
+      - start_battle player,spyder_nimrod_mace
+      - char_talk spyder_nimrod_mace,post_battle_lose
+  Talk Mace (2):
+    x: 15
+    y: 12
+    behav:
+      - talk spyder_nimrod_mace
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_mace
+    actions:
+      - char_talk spyder_nimrod_mace,pre_battle
+      - add_monster embazook,20,spyder_nimrod_mace,5,10
+      - add_monster av8r,20,spyder_nimrod_mace,5,10
+      - add_monster komodraw,25,spyder_nimrod_mace,5,10
+      - start_battle player,spyder_nimrod_mace
+      - char_talk spyder_nimrod_mace,post_battle_lose
+  Post Talk Justice:
     x: 13
-    y: 3
+    y: 16
+    behav:
+      - talk spyder_nimrod_justice
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - is battle_outcome player,won,spyder_nimrod_justice
     actions:
-      - transition_teleport player,spyder_nimrod_room.tmx,1,4,0.3
-      - char_face player,down
+      - char_talk spyder_nimrod_justice,post_battle_lose
+  Post Talk Mace:
+    x: 14
+    y: 11
+    behav:
+      - talk spyder_nimrod_mace
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_mace
+    actions:
+      - char_talk spyder_nimrod_mace,post_battle_lose
+  Post Talk Maverick:
+    x: 7
+    y: 10
+    behav:
+      - talk spyder_nimrod_maverick
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_maverick
+    actions:
+      - char_talk spyder_nimrod_maverick,post_battle_lose
+  Post Talk Zircon:
+    x: 11
+    y: 8
+    behav:
+      - talk spyder_nimrod_zircon
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_zircon
+    actions:
+      - char_talk spyder_nimrod_zircon,post_battle_lose
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_10_empire
+    actions:
+      - play_music music_10_empire
+  PC Email:
+    x: 11
+    y: 15
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_nimrod_pc_message3
+      - translated_dialog spyder_nimrod_pc_message4

@@ -26,27 +26,9 @@ export interface NpcDef {
   speech?: NpcSpeech;
 }
 
-/** Characters of our stand-in maps. Upstream has none of them: remove each with its map. */
+/** Upstream does not have her: remove her when the healing center is upstream's (STORY-0262). */
 const STAND_IN_NPCS: Record<string, NpcDef> = {
   spyder_healing_center_nurse: { spritesheet: "shopassistant" },
-  spyder_route4_hiker: { spritesheet: "beachcomber" },
-  spyder_timber_nurse: { spritesheet: "shopassistant" },
-  spyder_timber_shopkeeper: { spritesheet: "shopkeeper" },
-  spyder_timber_beaverbrook: { spritesheet: "homemaker" },
-  spyder_leather_nurse: { spritesheet: "shopassistant" },
-  spyder_leather_chad: { spritesheet: "tennisplayer_green" },
-  spyder_leather_brad: { spritesheet: "tennisplayer_fiery" },
-  spyder_leather_guide: { spritesheet: "picnicker" },
-  spyder_flower_nurse: { spritesheet: "shopassistant" },
-  spyder_flower_petkeeper: { spritesheet: "florist" },
-  spyder_flower_shopkeeper: { spritesheet: "shopkeeper" },
-  spyder_flower_soldier: { spritesheet: "maniac" },
-  spyder_flower_scientist: { spritesheet: "magician" },
-  spyder_candy_nurse: { spritesheet: "shopassistant" },
-  spyder_candy_captain: { spritesheet: "beachcomber" },
-  spyder_candy_innkeeper: { spritesheet: "homemaker" },
-  spyder_candy_barista: { spritesheet: "florist" },
-  spyder_nimrod_enforcer: { spritesheet: "tennisplayer_fiery" },
 };
 
 /** npcs.json holds the campaign's characters. scripts/generate-npcs.ts writes it: do not edit. */

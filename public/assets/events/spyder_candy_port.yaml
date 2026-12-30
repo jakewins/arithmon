@@ -1,25 +1,143 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
+  Play Music:
+    conditions:
+      - not music_playing music_town_theme
+    actions:
+      - play_music music_town_theme
   Create Captain:
     conditions:
-      - not char_exists spyder_candy_captain
+      - not char_exists spyder_captain
+      - is variable_set captainreturns:yes
     actions:
-      - create_npc spyder_candy_captain,7,5
-      - char_face spyder_candy_captain,down
-
-  Talk Captain:
+      - create_npc spyder_captain,37,8
+      - char_face spyder_captain,left
+  Create Monk:
     conditions:
-      - is char_facing_char player,spyder_candy_captain
-      - is button_pressed INTERACT
+      - not char_exists spyder_candyport_monk
     actions:
-      - char_face spyder_candy_captain,player
-      - dialog Ahoy! I'm the Captain. I can take you to any town you've visited!
-
-  Go Outside:
-    x: 7
+      - create_npc spyder_candyport_monk,21,8
+  Destination - Candy:
+    conditions:
+      - is variable_set rivergoto:candy_port
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_candy_port.tmx,37,13,0.3
+      - char_face player,down
+  Destination - Flower:
+    conditions:
+      - is variable_set rivergoto:flower_city
+    actions:
+      - set_variable rivergoto:nothing
+      - char_face player,up
+      - transition_teleport player,spyder_flower_city.tmx,17,30,0.3
+  Destination - Leather:
+    conditions:
+      - is variable_set rivergoto:leather_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_leather_town.tmx,17,19,0.3
+      - char_face player,right
+  Destination - Paper:
+    conditions:
+      - is variable_set rivergoto:paper_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_paper_town.tmx,4,13,0.3
+      - char_face player,up
+  Destination - Timber:
+    conditions:
+      - is variable_set rivergoto:timber_town
+    actions:
+      - set_variable rivergoto:nothing
+      - transition_teleport player,spyder_timber_town.tmx,8,21,0.3
+      - char_face player,up
+  Talk Captain - Candy:
+    behav:
+      - talk spyder_captain
+    conditions:
+      - is variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
+  Talk Monk:
+    behav:
+      - talk spyder_candyport_monk
+    conditions:
+      - is variable_set seizedtimber
+    actions:
+      - translated_dialog spyder_candyport_monk2
+  Talk Monk Question:
+    behav:
+      - talk spyder_candyport_monk
+    conditions:
+      - not variable_set seizedtimber
+    actions:
+      - translated_dialog spyder_candyport_monk1
+      - translated_dialog_choice thats_crazy:thats_wild,seizedtimber
+      - translated_dialog spyder_candyport_monk2
+  Teleport to Candy Inn:
+    x: 22
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_inn1.tmx,11,10,0.3
+      - char_face player,up
+  Teleport to Candy Town1:
+    x: 11
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,11,39,0.3
+      - char_face player,up
+  Teleport to Candy Town2:
+    x: 37
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,37,39,0.3
+      - char_face player,up
+  Teleport to Hill1:
+    x: 0
     y: 11
     conditions:
       - is char_at player
-      - is char_facing player,down
+      - is char_facing player,left
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,8,10,0.3
-      - char_face player,down
+      - transition_teleport player,spyder_diamond_hill.tmx,19,51,0.3
+      - char_face player,left
+  Teleport to Hill2:
+    x: 0
+    y: 12
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_diamond_hill.tmx,19,52,0.3
+      - char_face player,left
+  Teleport to Hill3:
+    x: 0
+    y: 13
+    height: 5
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_diamond_hill.tmx,19,55,0.3
+      - char_face player,left
+  Teleport to Sea:
+    x: 39
+    y: 10
+    height: 8
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routec.tmx,0,35,0.3
+      - char_face player,right

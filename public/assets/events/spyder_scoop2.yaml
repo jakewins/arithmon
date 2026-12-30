@@ -1,0 +1,88 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Teleport to Scoop 1:
+    x: 0
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_scoop1.tmx,19,3,0.3
+      - char_face player,left
+  Teleport to Scoop 3:
+    x: 7
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_scoop3.tmx,1,11,0.3
+      - char_face player,up
+      - set_teleport_faint player,spyder_scoop2.tmx,4,4
+  Teleport to Timber Town:
+    x: 4
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,17,20,0.3
+      - char_face player,right
+  Create Asta:
+    x: 2
+    y: 3
+    conditions:
+      - not char_exists spyder_scoop_reese
+    actions:
+      - create_npc spyder_scoop_reese,2,3
+  Talk Asta:
+    x: 2
+    y: 2
+    behav:
+      - talk spyder_scoop_reese
+    conditions: []
+    actions:
+      - translated_dialog spyder_scoop_asta1
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Leaving Scoop HQ:
+    x: 3
+    y: 3
+    conditions:
+      - is char_at player
+      - not variable_set leavescoophq
+    actions:
+      - lock_controls
+      - char_face spyder_scoop_reese,right
+      - translated_dialog spyder_scoop_asta2
+      - char_face spyder_scoop_reese,down
+      - unlock_controls
+      - translated_dialog_choice yes:no,leavescoophq
+  Leaving Yes:
+    x: 3
+    y: 1
+    conditions:
+      - is variable_set leavescoophq:yes
+    actions:
+      - pathfind player,4,3
+      - clear_variable leavescoophq
+  Leaving no:
+    x: 3
+    y: 2
+    conditions:
+      - is variable_set leavescoophq:no
+    actions:
+      - pathfind player,4,4
+      - clear_variable leavescoophq

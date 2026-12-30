@@ -1,0 +1,30 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go Outside:
+    x: 6
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_town.tmx,19,37,0.3
+      - char_face player,down
+  Create Firefighter:
+    x: 1
+    y: 5
+    conditions:
+      - not char_exists spyder_timberhouse_zed
+    actions:
+      - create_npc spyder_timberhouse_zed,1,5
+      - char_face spyder_timberhouse_zed,right
+  Talk Firefighter - No Chillimp:
+    x: 5
+    y: 0
+    behav:
+      - talk spyder_timberhouse_zed
+    conditions:
+      - not has_monster player,chillimp
+      - not variable_set fire_timber_hastraded:yes
+    actions:
+      - translated_dialog spyder_timber_firefighter1
+      - translated_dialog spyder_timber_firefighter_nochillimp

@@ -1,0 +1,86 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Teleport to Omnichannel 4:
+    x: 2
+    y: 18
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel4.tmx,10,2,0.3
+      - char_face player,down
+  Teleport to Omnichannel 4 (2):
+    x: 3
+    y: 18
+    conditions:
+      - is char_at player
+    actions:
+      - transition_teleport player,spyder_omnichannel4.tmx,11,2,0.3
+      - char_face player,down
+  Play Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_omnichannel
+    actions:
+      - play_music music_omnichannel
+  Create Zoolander:
+    x: 7
+    y: 14
+    conditions:
+      - not char_exists spyder_route3_zoolander
+      - not battle_outcome_count player,won,spyder_omnichannel_beaverbrook,1
+    actions:
+      - create_npc spyder_route3_zoolander,7,14
+  Talk Zoolander:
+    x: 7
+    y: 13
+    behav:
+      - talk spyder_route3_zoolander
+    conditions: []
+    actions:
+      - translated_dialog spyder_omnichannel_zoolander1
+  Create Donald:
+    x: 11
+    y: 14
+    conditions:
+      - not char_exists spyder_scoop_donald
+      - not battle_outcome_count player,won,spyder_omnichannel_beaverbrook,1
+    actions:
+      - create_npc spyder_scoop_donald,11,14
+  Talk Donald:
+    x: 11
+    y: 13
+    behav:
+      - talk spyder_scoop_donald
+    conditions: []
+    actions:
+      - translated_dialog spyder_omnichannel_donald1
+  Create Beaverbrook:
+    x: 9
+    y: 12
+    conditions:
+      - not char_exists spyder_omnichannel_beaverbrook
+      - not battle_outcome_count player,won,spyder_omnichannel_beaverbrook,1
+    actions:
+      - create_npc spyder_omnichannel_beaverbrook,9,12
+  Create Worm:
+    x: 5
+    y: 2
+    conditions:
+      - not char_exists spyder_omnichannel_worm
+    actions:
+      - create_npc spyder_omnichannel_worm,5,2
+  Create The Duke of Dead Air:
+    x: 8
+    y: 2
+    conditions:
+      - not char_exists spyder_omnichannel_thedukeofdeadair
+    actions:
+      - create_npc spyder_omnichannel_thedukeofdeadair,8,2
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior

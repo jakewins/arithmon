@@ -1,19 +1,360 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Outside:
-    x: 6
-    y: 10
+  Elevator1a:
+    x: 7
+    y: 14
     conditions:
-      - is char_at player
-      - is char_facing player,down
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,15,19,0.3
-      - char_face player,down
-  Go Up:
+      - translated_dialog_choice 0floor:2floor:no,choice_floor
+  Elevator2a:
     x: 11
-    y: 3
+    y: 14
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - transition_teleport player,spyder_candy_hospital2.tmx,1,4,0.3
-      - char_face player,down
+      - translated_dialog_choice 0floor:2floor:no,choice_floor
+  Elevator1b:
+    x: 8
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 0floor:2floor:no,choice_floor
+  Elevator2b:
+    x: 12
+    y: 14
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 0floor:2floor:no,choice_floor
+  Choice Floor Ground:
+    x: 8
+    y: 12
+    conditions:
+      - is variable_set choice_floor:0floor
+    actions:
+      - transition_teleport player,spyder_candy_center.tmx,14,5,0.3
+      - set_variable choice_floor:null
+  Choice Floor 2nd:
+    x: 9
+    y: 12
+    conditions:
+      - is variable_set choice_floor:2floor
+    actions:
+      - transition_teleport player,spyder_candy_hospital2.tmx,11,15,0.3
+      - set_variable choice_floor:null
+  Create Eleni:
+    x: 13
+    y: 8
+    conditions:
+      - not char_exists spyder_hospital1_eleni
+    actions:
+      - create_npc spyder_hospital1_eleni,13,8
+  Talk Aurora:
+    x: 4
+    y: 10
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_aurora
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_aurora
+      - char_talk spyder_hospital1_aurora,pre_battle
+      - unlock_controls
+      - add_monster exclawvate,40,spyder_hospital1_aurora,5,10
+      - start_battle player,spyder_hospital1_aurora
+      - char_talk spyder_hospital1_aurora,post_battle_lose
+  Create Aurora:
+    x: 4
+    y: 8
+    conditions:
+      - not char_exists spyder_hospital1_aurora
+    actions:
+      - create_npc spyder_hospital1_aurora,4,8
+  Talk Eleni:
+    x: 14
+    y: 10
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_eleni
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_eleni
+      - char_talk spyder_hospital1_eleni,pre_battle
+      - unlock_controls
+      - add_monster boltnu,30,spyder_hospital1_eleni,5,10
+      - add_monster taupypus,30,spyder_hospital1_eleni,5,10
+      - add_monster snaki,30,spyder_hospital1_eleni,5,10
+      - add_monster galnec,30,spyder_hospital1_eleni,5,10
+      - start_battle player,spyder_hospital1_eleni
+      - char_talk spyder_hospital1_eleni,post_battle_lose
+  Create Felu:
+    x: 0
+    y: 19
+    conditions:
+      - not char_exists spyder_hospital1_felu
+    actions:
+      - create_npc spyder_hospital1_felu,0,19
+      - char_face spyder_hospital1_felu,right
+  Talk Felu:
+    x: 2
+    y: 17
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_felu
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_felu
+      - char_talk spyder_hospital1_felu,pre_battle
+      - unlock_controls
+      - add_monster anu,30,spyder_hospital1_felu,5,10
+      - add_monster galnec,30,spyder_hospital1_felu,5,10
+      - start_battle player,spyder_hospital1_felu
+      - char_talk spyder_hospital1_felu,post_battle_lose
+  Create Fring:
+    x: 6
+    y: 2
+    conditions:
+      - not char_exists spyder_hospital1_fring
+    actions:
+      - create_npc spyder_hospital1_fring,6,2
+  Talk Fring:
+    x: 1
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_fring
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_fring
+      - char_talk spyder_hospital1_fring,pre_battle
+      - unlock_controls
+      - add_monster anu,30,spyder_hospital1_fring,5,10
+      - add_monster selket,30,spyder_hospital1_fring,5,10
+      - start_battle player,spyder_hospital1_fring
+      - char_talk spyder_hospital1_fring,post_battle_lose
+  Create Walt:
+    x: 14
+    y: 2
+    conditions:
+      - not char_exists spyder_hospital1_walt
+    actions:
+      - create_npc spyder_hospital1_walt,14,2
+  Talk Walt:
+    x: 11
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_walt
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_walt
+      - char_talk spyder_hospital1_walt,pre_battle
+      - unlock_controls
+      - add_monster anu,34,spyder_hospital1_walt,5,10
+      - add_monster taupypus,27,spyder_hospital1_walt,5,10
+      - start_battle player,spyder_hospital1_walt
+      - char_talk spyder_hospital1_walt,post_battle_lose
+  Create Liane:
+    x: 17
+    y: 8
+    conditions:
+      - not char_exists spyder_hospital1_liane
+    actions:
+      - create_npc spyder_hospital1_liane,17,8
+  Talk Liane:
+    x: 17
+    y: 14
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_liane
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_liane
+      - char_talk spyder_hospital1_liane,pre_battle
+      - unlock_controls
+      - add_monster boltnu,36,spyder_hospital1_liane,5,10
+      - add_monster snaki,36,spyder_hospital1_liane,5,10
+      - start_battle player,spyder_hospital1_liane
+      - char_talk spyder_hospital1_liane,post_battle_lose
+  Route Music:
+    x: 0
+    y: 0
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Create Nurse:
+    x: 9
+    y: 17
+    conditions:
+      - not char_exists spyder_hospital1_marylyn
+    actions:
+      - create_npc spyder_hospital1_marylyn,9,17
+      - char_face spyder_hospital1_marylyn,up
+  Talk Nurse:
+    x: 9
+    y: 14
+    behav:
+      - talk spyder_hospital1_marylyn
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital1_nurse1
+  Create Pem:
+    x: 14
+    y: 5
+    conditions:
+      - not char_exists spyder_hospital1_pem
+    actions:
+      - create_npc spyder_hospital1_pem,9,17
+      - char_face spyder_hospital1_pem,up
+  Talk Pem:
+    x: 15
+    y: 6
+    behav:
+      - talk spyder_hospital1_pem
+    conditions: []
+    actions:
+      - translated_dialog spyder_hospital1_pem1
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Talk Fring (2):
+    x: 8
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_fring
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_fring
+      - char_talk spyder_hospital1_fring,pre_battle
+      - unlock_controls
+      - add_monster anu,30,spyder_hospital1_fring,5,10
+      - add_monster selket,30,spyder_hospital1_fring,5,10
+      - start_battle player,spyder_hospital1_fring
+      - char_talk spyder_hospital1_fring,post_battle_lose
+  Talk Walt (2):
+    x: 18
+    y: 5
+    conditions:
+      - not battle_outcome player,won,spyder_hospital1_walt
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_hospital1_walt
+      - char_talk spyder_hospital1_walt,pre_battle
+      - unlock_controls
+      - add_monster anu,34,spyder_hospital1_walt,5,10
+      - add_monster taupypus,27,spyder_hospital1_walt,5,10
+      - start_battle player,spyder_hospital1_walt
+      - char_talk spyder_hospital1_walt,post_battle_lose
+  Create Garvan:
+    x: 1
+    y: 11
+    conditions:
+      - not char_exists spyder_hospital1_smith
+      - not variable_set quarantine_garvan:yes
+    actions:
+      - create_npc spyder_hospital1_smith,1,11
+  Talk Garvan:
+    x: 3
+    y: 11
+    behav:
+      - talk spyder_hospital1_smith
+    conditions:
+      - not variable_set quarantine_garvan:yes
+    actions:
+      - translated_dialog spyder_hospital1_scientist1
+      - translated_dialog spyder_hospital1_scientist2
+      - set_variable quarantine_garvan:yes
+      - quarantine player,spyderbite,out,1
+  Talk Felu (2):
+    x: 3
+    y: 16
+    behav:
+      - talk spyder_hospital1_felu
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_felu
+    actions:
+      - char_talk spyder_hospital1_felu,post_battle_lose
+  Post Talk Fring:
+    x: 2
+    y: 6
+    behav:
+      - talk spyder_hospital1_fring
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_fring
+    actions:
+      - char_talk spyder_hospital1_fring,post_battle_lose
+  Post Talk Aurora:
+    x: 3
+    y: 10
+    behav:
+      - talk spyder_hospital1_aurora
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_aurora
+    actions:
+      - char_talk spyder_hospital1_aurora,post_battle_lose
+  Post Talk Eleni:
+    x: 16
+    y: 10
+    behav:
+      - talk spyder_hospital1_eleni
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_eleni
+    actions:
+      - char_talk spyder_hospital1_eleni,post_battle_lose
+  Post Talk Liane:
+    x: 16
+    y: 14
+    behav:
+      - talk spyder_hospital1_liane
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_liane
+    actions:
+      - char_talk spyder_hospital1_liane,post_battle_lose
+  Post Talk Walt:
+    x: 17
+    y: 6
+    behav:
+      - talk spyder_hospital1_walt
+    conditions:
+      - is battle_outcome player,won,spyder_hospital1_walt
+    actions:
+      - char_talk spyder_hospital1_walt,post_battle_lose
+  PC Researcher 1:
+    x: 4
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_hospital_pc_message_rivalry1
+  PC Researcher 2:
+    x: 16
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_hospital_pc_message_rivalry2

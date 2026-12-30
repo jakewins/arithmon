@@ -1,62 +1,640 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Encounter zones ---
-
-  Encounters:
-    x: 2
-    y: 2
-    width: 26
-    height: 16
+  Teleport to Tunnel:
+    x: 0
+    y: 15
     conditions:
-      - is char_moved player
       - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,35,0.3
+      - char_face player,left
+  Teleport to Tunnel (2):
+    x: 0
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,34,0.3
+      - char_face player,left
+  Teleport to Tunnel (3):
+    x: 0
+    y: 13
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,33,0.3
+      - char_face player,left
+  Teleport to Candy Town:
+    x: 30
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,30,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (2):
+    x: 14
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,14,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (3):
+    x: 15
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,15,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (4):
+    x: 16
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,16,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (5):
+    x: 17
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,17,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (6):
+    x: 18
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,18,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (7):
+    x: 19
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,19,0,0.3
+      - char_face player,down
+  Create Log:
+    x: 13
+    y: 13
+    conditions:
+      - not char_exists spyder_log
+      - not variable_set spyder_log:remove_entity
+    actions:
+      - create_npc spyder_log,13,13
+  encounter 3:
+    x: 14
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_moved player
     actions:
       - random_encounter spyder_route6,11
-
-  Go Route 5 10:
-    x: 2
-    y: 10
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (2):
+    x: 17
+    y: 7
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_route5.tmx,26,10,0.3
-      - char_face player,left
-
-  Go Route 5 11:
-    x: 2
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (3):
+    x: 17
+    y: 15
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (4):
+    x: 17
+    y: 14
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (5):
+    x: 15
+    y: 10
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (6):
+    x: 13
+    y: 8
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (7):
+    x: 17
+    y: 8
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (8):
+    x: 16
+    y: 18
+    width: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (9):
+    x: 15
+    y: 19
+    width: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (10):
+    x: 14
+    y: 9
+    width: 5
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route6,11
+      - play_map_animation grass,0.1,noloop,player
+  Create Frances:
+    x: 32
+    y: 8
+    conditions:
+      - not char_exists spyder_route6_frances
+    actions:
+      - create_npc spyder_route6_frances,32,8,wander
+  Talk Frances:
+    x: 32
+    y: 7
+    behav:
+      - talk spyder_route6_frances
+    conditions:
+      - not battle_outcome player,won,spyder_route6_frances
+    actions:
+      - char_talk spyder_route6_frances,pre_battle
+      - add_monster narcileaf,30,spyder_route6_frances,5,10
+      - add_monster shybulb,30,spyder_route6_frances,5,10
+      - add_monster shybulb,30,spyder_route6_frances,5,10
+      - start_battle player,spyder_route6_frances
+      - char_talk spyder_route6_frances,post_battle_lose
+  Create Ping:
+    x: 25
+    y: 6
+    conditions:
+      - not char_exists spyder_route6_ping
+    actions:
+      - create_npc spyder_route6_ping,25,6,wander
+  Talk Ping:
+    x: 25
+    y: 5
+    behav:
+      - talk spyder_route6_ping
+    conditions:
+      - not battle_outcome player,won,spyder_route6_ping
+    actions:
+      - char_talk spyder_route6_ping,pre_battle
+      - add_monster foofle,30,spyder_route6_ping,5,10
+      - add_monster foofle,30,spyder_route6_ping,5,10
+      - start_battle player,spyder_route6_ping
+      - char_talk spyder_route6_ping,post_battle_lose
+  Create Richard:
+    x: 26
     y: 11
     conditions:
-      - is char_at player
-      - is char_facing player,left
+      - not char_exists spyder_route6_richard
     actions:
-      - transition_teleport player,spyder_route5.tmx,26,11,0.3
-      - char_face player,left
-
-  Go Leather Town 10:
-    x: 27
+      - create_npc spyder_route6_richard,26,11
+      - char_face spyder_route6_richard,right
+  Talk Richard:
+    x: 26
     y: 10
+    behav:
+      - talk spyder_route6_richard
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - not battle_outcome player,won,spyder_route6_richard
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,2,11,0.3
-      - char_face player,right
-
-  Go Leather Town 11:
-    x: 27
-    y: 11
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_leather_town.tmx,2,12,0.3
-      - char_face player,right
-
-  Route Sign:
-    x: 3
+      - char_talk spyder_route6_richard,pre_battle
+      - add_monster hydrone,30,spyder_route6_richard,5,10
+      - add_monster pigabyte,30,spyder_route6_richard,5,10
+      - start_battle player,spyder_route6_richard
+      - char_talk spyder_route6_richard,post_battle_lose
+  Create Blair:
+    x: 35
     y: 9
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists spyder_route6_blair
     actions:
-      - dialog Route 6 — Route 5 / Leather Town
+      - create_npc spyder_route6_blair,35,9
+      - char_face spyder_route6_blair,left
+  Talk Blair:
+    x: 35
+    y: 8
+    behav:
+      - talk spyder_route6_blair
+    conditions:
+      - not battle_outcome player,won,spyder_route6_blair
+    actions:
+      - char_talk spyder_route6_blair,pre_battle
+      - add_monster grintrock,30,spyder_route6_blair,5,10
+      - add_monster grinflare,30,spyder_route6_blair,5,10
+      - start_battle player,spyder_route6_blair
+      - char_talk spyder_route6_blair,post_battle_lose
+  Create Maxwell:
+    x: 10
+    y: 5
+    conditions:
+      - not char_exists spyder_route6_maxwell
+    actions:
+      - create_npc spyder_route6_maxwell,10,5
+      - char_face spyder_route6_maxwell,left
+  Talk Maxwell:
+    x: 10
+    y: 6
+    behav:
+      - talk spyder_route6_maxwell
+    conditions:
+      - not battle_outcome player,won,spyder_route6_maxwell
+    actions:
+      - char_talk spyder_route6_maxwell,pre_battle
+      - add_monster propellercat,30,spyder_route6_maxwell,5,10
+      - add_monster birdling,30,spyder_route6_maxwell,5,10
+      - start_battle player,spyder_route6_maxwell
+      - char_talk spyder_route6_maxwell,post_battle_lose
+  Create Orion:
+    x: 21
+    y: 6
+    conditions:
+      - not char_exists spyder_route6_orion
+    actions:
+      - create_npc spyder_route6_orion,21,6
+      - char_face spyder_route6_orion,up
+  Talk Orion:
+    x: 22
+    y: 6
+    behav:
+      - talk spyder_route6_orion
+    conditions:
+      - not battle_outcome player,won,spyder_route6_orion
+    actions:
+      - char_talk spyder_route6_orion,pre_battle
+      - add_monster spighter,20,spyder_route6_orion,5,10
+      - add_monster zunna,30,spyder_route6_orion,5,10
+      - start_battle player,spyder_route6_orion
+      - char_talk spyder_route6_orion,post_battle_lose
+  Create Mungo:
+    x: 32
+    y: 3
+    conditions:
+      - not char_exists spyder_route6_mungo
+    actions:
+      - create_npc spyder_route6_mungo,32,3
+      - char_face spyder_route6_mungo,left
+  Talk Mungo:
+    x: 33
+    y: 4
+    behav:
+      - talk spyder_route6_mungo
+    conditions:
+      - not battle_outcome player,won,spyder_route6_mungo
+    actions:
+      - char_talk spyder_route6_mungo,pre_battle
+      - add_monster noctula,20,spyder_route6_mungo,5,10
+      - start_battle player,spyder_route6_mungo
+      - char_talk spyder_route6_mungo,post_battle_lose
+  Create Rigel:
+    x: 28
+    y: 16
+    conditions:
+      - not char_exists spyder_route6_rigel
+      - not variable_set route6rigel:yes
+    actions:
+      - create_npc spyder_route6_rigel,28,16
+  Talk Rigel:
+    x: 28
+    y: 15
+    behav:
+      - talk spyder_route6_rigel
+    conditions:
+      - not battle_outcome player,won,spyder_route6_rigel
+    actions:
+      - char_talk spyder_route6_rigel,pre_battle
+      - add_monster ignibus,30,spyder_route6_rigel,5,10
+      - start_battle player,spyder_route6_rigel
+      - char_talk spyder_route6_rigel,post_battle_lose
+  Create Gunner:
+    x: 30
+    y: 17
+    conditions:
+      - not char_exists spyder_route6_gunner
+      - not battle_outcome player,won,spyder_route6_gunner
+    actions:
+      - create_npc spyder_route6_gunner,30,17
+      - char_face spyder_route6_gunner,up
+  Talk Gunner:
+    x: 29
+    y: 17
+    behav:
+      - talk spyder_route6_gunner
+    conditions:
+      - not battle_outcome player,won,spyder_route6_gunner
+    actions:
+      - char_talk spyder_route6_gunner,pre_battle
+      - add_monster enduros,20,spyder_route6_gunner,5,10
+      - add_monster viviteel,20,spyder_route6_gunner,5,10
+      - start_battle player,spyder_route6_gunner
+      - char_talk spyder_route6_gunner,post_battle_lose
+      - pathfind spyder_route6_gunner,28,17
+  Teleport to Candy Town (8):
+    x: 33
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,33,0,0.3
+      - char_face player,down
+  Teleport to Candy Town (9):
+    x: 34
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,34,0,0.3
+      - char_face player,down
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Talk Maxwell (2):
+    x: 4
+    y: 5
+    width: 6
+    conditions:
+      - not battle_outcome player,won,spyder_route6_maxwell
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route6_maxwell
+      - char_talk spyder_route6_maxwell,pre_battle
+      - unlock_controls
+      - add_monster propellercat,30,spyder_route6_maxwell,5,10
+      - add_monster birdling,30,spyder_route6_maxwell,5,10
+      - start_battle player,spyder_route6_maxwell
+      - char_talk spyder_route6_maxwell,post_battle_lose
+  Talk Orion (2):
+    x: 21
+    y: 2
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_route6_orion
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route6_orion
+      - char_talk spyder_route6_orion,pre_battle
+      - unlock_controls
+      - add_monster spighter,20,spyder_route6_orion,5,10
+      - add_monster zunna,30,spyder_route6_orion,5,10
+      - start_battle player,spyder_route6_orion
+      - char_talk spyder_route6_orion,post_battle_lose
+  Talk Richard (2):
+    x: 27
+    y: 11
+    width: 6
+    conditions:
+      - not battle_outcome player,won,spyder_route6_richard
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route6_richard
+      - char_talk spyder_route6_richard,pre_battle
+      - unlock_controls
+      - add_monster hydrone,30,spyder_route6_richard,5,10
+      - add_monster pigabyte,30,spyder_route6_richard,5,10
+      - start_battle player,spyder_route6_richard
+      - char_talk spyder_route6_richard,post_battle_lose
+  Talk Blair (2):
+    x: 27
+    y: 9
+    width: 8
+    conditions:
+      - not battle_outcome player,won,spyder_route6_blair
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route6_blair
+      - char_talk spyder_route6_blair,pre_battle
+      - unlock_controls
+      - add_monster grintrock,30,spyder_route6_blair,5,10
+      - add_monster grinflare,30,spyder_route6_blair,5,10
+      - start_battle player,spyder_route6_blair
+      - char_talk spyder_route6_blair,post_battle_lose
+  Talk Mungo (2):
+    x: 29
+    y: 3
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_route6_mungo
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route6_mungo
+      - char_talk spyder_route6_mungo,pre_battle
+      - unlock_controls
+      - add_monster noctula,20,spyder_route6_mungo,5,10
+      - start_battle player,spyder_route6_mungo
+      - char_talk spyder_route6_mungo,post_battle_lose
+  Billie1:
+    x: 3
+    y: 11
+    height: 5
+    conditions:
+      - not variable_set route6billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,0,14
+      - pathfind_to_char player,spyder_billie
+      - unlock_controls
+      - translated_dialog spyder_route6_billie1
+      - add_monster billie_choice,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster eyesore,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster cardiwing,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - translated_dialog spyder_route6_billie2
+      - pathfind spyder_billie,16,4
+      - remove_npc spyder_billie
+      - set_variable route6billie:yes
+  Teleport to Tunnel 1:
+    x: 0
+    y: 9
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,29,0.3
+      - char_face player,left
+  Teleport to Tunnel 2:
+    x: 0
+    y: 10
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_tunnel.tmx,19,30,0.3
+      - char_face player,left
+  Billie2:
+    x: 3
+    y: 8
+    height: 3
+    conditions:
+      - not variable_set route6billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,4,3
+      - pathfind spyder_billie,4,8
+      - unlock_controls
+      - char_face spyder_billie,down
+      - char_face player,up
+      - translated_dialog spyder_route6_billie1
+      - add_monster billie_choice,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster eyesore,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster cardiwing,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - translated_dialog spyder_route6_billie2
+      - pathfind spyder_billie,16,4
+      - remove_npc spyder_billie
+      - set_variable route6billie:yes
+  Post Talk Maxwell:
+    x: 11
+    y: 5
+    behav:
+      - talk spyder_route6_maxwell
+    conditions:
+      - is battle_outcome player,won,spyder_route6_maxwell
+    actions:
+      - char_talk spyder_route6_maxwell,post_battle_lose
+  Post Talk Ping:
+    x: 24
+    y: 9
+    behav:
+      - talk spyder_route6_ping
+    conditions:
+      - is battle_outcome player,won,spyder_route6_ping
+    actions:
+      - char_talk spyder_route6_ping,post_battle_lose
+  Post Talk Orion:
+    x: 23
+    y: 9
+    behav:
+      - talk spyder_route6_orion
+    conditions:
+      - is battle_outcome player,won,spyder_route6_orion
+    actions:
+      - char_talk spyder_route6_orion,post_battle_lose
+  Post Talk Frances:
+    x: 23
+    y: 10
+    behav:
+      - talk spyder_route6_frances
+    conditions:
+      - is battle_outcome player,won,spyder_route6_frances
+    actions:
+      - char_talk spyder_route6_frances,post_battle_lose
+  Post Talk Mungo:
+    x: 24
+    y: 10
+    behav:
+      - talk spyder_route6_mungo
+    conditions:
+      - is battle_outcome player,won,spyder_route6_mungo
+    actions:
+      - char_talk spyder_route6_mungo,post_battle_lose
+  Post Talk Richard:
+    x: 22
+    y: 10
+    behav:
+      - talk spyder_route6_richard
+    conditions:
+      - is battle_outcome player,won,spyder_route6_richard
+    actions:
+      - char_talk spyder_route6_richard,post_battle_lose
+  Post Talk Blair:
+    x: 22
+    y: 9
+    behav:
+      - talk spyder_route6_blair
+    conditions:
+      - is battle_outcome player,won,spyder_route6_blair
+    actions:
+      - char_talk spyder_route6_blair,post_battle_lose

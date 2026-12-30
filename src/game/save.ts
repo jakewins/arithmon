@@ -41,8 +41,15 @@ export interface SavedLocation {
   facing: string;
 }
 
-/** Maps whose key changed after the game began to save. Only `cotton_town` did, in May 2026. */
-const RENAMED_MAPS: Record<string, string> = { cotton_town: "spyder_cotton_town" };
+/** Maps whose key changed after the game began to save, by the old key. */
+const RENAMED_MAPS: Record<string, string> = {
+  cotton_town: "spyder_cotton_town",
+  spyder_dragons_cave: "spyder_dragonscave",
+  spyder_dryads_grove: "spyder_dryadsgrove",
+  spyder_routeA: "spyder_routea",
+  spyder_routeB: "spyder_routeb",
+  spyder_routeC: "spyder_routec",
+};
 
 interface SaveData {
   version: 1;

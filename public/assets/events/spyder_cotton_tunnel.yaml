@@ -40,7 +40,7 @@ events:
       - is char_facing player,down
       - is variable_set dragonscavedrokoro:yes
     actions:
-      - transition_teleport player,spyder_dragons_cave.tmx,16,5,0.3
+      - transition_teleport player,spyder_dragonscave.tmx,16,5,0.3
       - char_face player,down
 
   Reject Dragons Cave:
@@ -61,5 +61,5 @@ events:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_dryads_grove.tmx,36,36,0.3
+      - transition_teleport player,spyder_dryadsgrove.tmx,36,36,0.3
       - char_face player,up

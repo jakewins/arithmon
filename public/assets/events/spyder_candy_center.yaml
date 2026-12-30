@@ -1,27 +1,35 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Nurse:
+  Choice Floor 1st:
     conditions:
-      - not char_exists spyder_candy_nurse
+      - is variable_set choice_floor:1floor
     actions:
-      - create_npc spyder_candy_nurse,6,4
-      - char_face spyder_candy_nurse,down
-
-  Talk Nurse:
+      - transition_teleport player,spyder_candy_hospital1.tmx,7,15,0.3
+      - set_variable choice_floor:null
+  Choice Floor 2nd:
     conditions:
-      - is char_facing_char player,spyder_candy_nurse
+      - is variable_set choice_floor:2floor
+    actions:
+      - transition_teleport player,spyder_candy_hospital2.tmx,11,15,0.3
+      - set_variable choice_floor:null
+  Elevator1:
+    x: 13
+    y: 4
+    width: 2
+    conditions:
+      - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - char_face spyder_candy_nurse,player
-      - dialog Welcome to Candy Healing Center!
-      - set_monster_health
-      - set_monster_status
-      - set_teleport_faint player,spyder_candy_center.tmx,6,7
-      - lock_controls
-      - screen_transition 1
-      - wait 0.5
-      - unlock_controls
-      - dialog Your monsters are fully healed!
-
+      - translated_dialog_choice 1floor:2floor:no,choice_floor
+  Elevator2:
+    x: 17
+    y: 4
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog_choice 1floor:2floor:no,choice_floor
   Go Outside:
     x: 6
     y: 10
@@ -29,5 +37,32 @@ events:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,29,10,0.3
+      - transition_teleport player,spyder_candy_town.tmx,14,35,0.3
       - char_face player,down
+  Route Music:
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Create Nurse:
+    conditions:
+      - not char_exists spyder_cathedral_nurse
+    actions:
+      - create_npc spyder_cathedral_nurse,5,4
+      - set_teleport_faint player,spyder_candy_center.tmx,6,7
+  Talk Nurse:
+    x: 5
+    y: 5
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - dialog Welcome to the healing center!
+      - dialog Let me take care of your monsters...
+      - set_monster_health
+      - set_monster_status
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+      - dialog All healed up! Take care out there.

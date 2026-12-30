@@ -1,33 +1,145 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Barista:
+  Box Empty:
     conditions:
-      - not char_exists spyder_candy_barista
+      - is has_kennel player,Kennel,less_than,1
+      - is variable_set cafe_confiscation:yes
+      - not variable_set cafe_done:yes
     actions:
-      - create_npc spyder_candy_barista,5,4
-      - char_face spyder_candy_barista,down
-
-  Talk Barista:
-    conditions:
-      - is char_facing_char player,spyder_candy_barista
-      - is button_pressed INTERACT
-    actions:
-      - char_face spyder_candy_barista,player
-      - dialog Welcome to the cafe! Would you like some healing tea?
-      - set_monster_health
-      - set_monster_status
-      - lock_controls
-      - screen_transition 1
-      - wait 0.5
-      - play_sound coinecho
+      - translated_dialog spyder_barmaid_cafe3
+      - add_monster nudiflot_male,25
+      - set_variable cafe_done:yes
       - unlock_controls
-      - dialog Your monsters feel refreshed!
-
+      - pathfind spyder_candycafe_nora,8,10
+      - remove_npc spyder_candycafe_nora
+  Box Not Empty:
+    conditions:
+      - is has_kennel player,Kennel,greater_or_equal,1
+      - is variable_set cafe_confiscation:yes
+      - not variable_set cafe_done:yes
+    actions:
+      - translated_dialog spyder_barmaid_cafe2
+      - translated_dialog spyder_barmaid_cafe2a
+      - set_variable cafe_done:yes
+      - unlock_controls
+      - pathfind spyder_candycafe_nora,8,10
+      - remove_npc spyder_candycafe_nora
+  Create Owner:
+    conditions:
+      - not char_exists spyder_cottontown_barmaid
+    actions:
+      - create_npc spyder_cottontown_barmaid,1,4
+  Create Soldier:
+    conditions:
+      - not char_exists spyder_greenwash_guard
+    actions:
+      - create_npc spyder_greenwash_guard,3,7
+  Default Template:
+    conditions:
+      - is char_sprite player,invisible
+      - is variable_set incident_greenwash:done
+    actions:
+      - set_layer
+      - set_template player,default
+  Flashback Yes:
+    conditions:
+      - is variable_set incident_greenwash:yes
+    actions:
+      - transition_teleport player,spyder_greenwash_level3.tmx,13,2
+      - set_variable flashback:on
   Go Outside:
-    x: 5
-    y: 8
+    x: 8
+    y: 11
     conditions:
       - is char_at player
       - is char_facing player,down
+      - is party_size player,greater_than,0
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,22,10,0.3
+      - transition_teleport player,spyder_candy_town.tmx,4,19,0.3
       - char_face player,down
+  Heal Tuxemon:
+    conditions:
+      - is variable_set chooses:yes
+    actions:
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog okaythen
+      - lock_controls
+      - char_face spyder_cottontown_barmaid,up
+      - wait 1
+      - play_sound coinecho
+      - char_face spyder_cottontown_barmaid,down
+      - unlock_controls
+      - translated_dialog okaythen2
+      - set_variable chooses:none
+      - set_teleport_faint player,spyder_candy_cafe.tmx,1,10
+  Play Music:
+    conditions:
+      - not music_playing music_home
+    actions:
+      - play_music music_home
+  Quarantine:
+    x: 5
+    y: 3
+    conditions:
+      - is variable_set confiscation_done:yes
+      - not variable_set cafe_confiscation:yes
+      - is char_at player
+    actions:
+      - quarantine player,spyderbite,in
+      - char_face player,right
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_candycafe_nora,6,3
+      - char_face spyder_candycafe_nora,left
+      - translated_dialog spyder_barmaid_cafe1
+      - set_variable cafe_confiscation:yes
+  Talk Barmaid:
+    x: 1
+    y: 5
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_cottoncafe_barmaid
+      - translated_dialog_choice yes:no,chooses
+  Talk Soldier 1:
+    behav:
+      - talk spyder_greenwash_guard
+    conditions:
+      - not variable_set incident_greenwash
+    actions:
+      - translated_dialog spyder_candy_cafe_trigger
+      - translated_dialog_choice no:yes,incident_greenwash
+  Talk Soldier No:
+    behav:
+      - talk spyder_greenwash_guard
+    conditions:
+      - is variable_set incident_greenwash:no
+    actions:
+      - translated_dialog spyder_candy_cafe_trigger_no
+  Talk Soldier Yes:
+    behav:
+      - talk spyder_greenwash_guard
+    conditions:
+      - is variable_set incident_greenwash:done
+    actions:
+      - translated_dialog spyder_candy_cafe_trigger_after
+  Use Computer:
+    x: 10
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set kernelquest:yes
+    actions:
+      - access_pc player
+  Use Computer Kernel:
+    x: 10
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is variable_set kernelquest:yes
+    actions:
+      - translated_dialog spyder_pc_alert

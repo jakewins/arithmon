@@ -1,28 +1,62 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Shaft 1:
-    x: 10
-    y: 3
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_leather_shaft1.tmx,1,9,0.3
-      - char_face player,down
-
   Go Outside:
-    x: 1
-    y: 10
+    x: 4
+    y: 9
+    width: 2
     conditions:
       - is char_at player
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_leather_town.tmx,30,16,0.3
+      - transition_teleport player,spyder_leather_town.tmx,24,4,0.3
       - char_face player,down
-
-  Deep Crystal:
-    x: 5
-    y: 8
+  PC:
+    x: 0
+    y: 6
+    width: 2
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
     actions:
-      - dialog A glowing crystal embedded in the rock. It pulses with strange energy.
+      - translated_dialog spyder_leathershaft2_pc
+  Papers:
+    x: 2
+    y: 6
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathershaft2_papers
+  Dude:
+    x: 7
+    y: 4
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathershaft2_dude
+  Achievement:
+    x: 4
+    y: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_leathershaft2_achievement
+  Create NPCs:
+    x: 1
+    y: 1
+    conditions:
+      - not char_exists spyder_leathershaft2_colin
+    actions:
+      - create_npc spyder_leathershaft2_colin,7,7
+      - char_face spyder_leathershaft2_colin,up
+  Skeptic:
+    x: 7
+    y: 7
+    behav:
+      - talk spyder_leathershaft2_colin
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathershaft2_skeptic

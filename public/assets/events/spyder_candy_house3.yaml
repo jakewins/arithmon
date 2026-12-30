@@ -1,0 +1,72 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go outside:
+    x: 6
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,2,7,0.3
+  Create Catgirl:
+    x: 1
+    y: 5
+    conditions:
+      - not char_exists spyder_candyhouse3_joanie
+    actions:
+      - create_npc spyder_candyhouse3_joanie,1,5
+      - char_face spyder_candyhouse3_joanie,up
+  Talk Catgirl - No Fossil:
+    x: 9
+    y: 1
+    behav:
+      - talk spyder_candyhouse3_joanie
+    conditions:
+      - not has_monster player,shammer
+      - not has_monster player,rhincus
+      - not variable_set catgirl_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_catgirl1
+      - translated_dialog spyder_candy_catgirl_nofossil
+  Go outside (2):
+    x: 3
+    y: 1
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,2,3,0.3
+  Talk Catgirl - No Fossil (2):
+    x: 9
+    y: 1
+    behav:
+      - talk spyder_candyhouse3_joanie
+    conditions:
+      - is variable_set catgirl_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_catgirl1
+  Egg:
+    x: 4
+    y: 5
+    height: 3
+    conditions:
+      - is char_at player
+      - not variable_set giveegg:yes
+      - is variable_set luckgiveegg:9
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_candy_eliane,3,2
+      - pathfind_to_char player,spyder_candy_eliane,left
+      - wait 0.5
+      - char_face spyder_candy_eliane,right
+      - wait 0.5
+      - char_face player,left
+      - wait 0.5
+      - translated_dialog spyder_candy_eliane4
+      - set_variable giveegg:yes
+      - add_item ancient_egg
+      - translated_dialog ancient_egg,,center,center,center
+      - pathfind spyder_candy_eliane,3,1
+      - remove_npc spyder_candy_eliane
+      - unlock_controls

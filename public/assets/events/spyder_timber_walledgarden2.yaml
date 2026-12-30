@@ -1,0 +1,291 @@
+# Written by scripts/import-maps.ts. Do not edit.
+events:
+  Go Outside:
+    x: 7
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,7,3,0.3
+      - char_face player,down
+  Room3:
+    x: 13
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,13,3,0.3
+      - char_face player,down
+  Go Outside (2):
+    x: 8
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,8,3,0.3
+      - char_face player,down
+  Room2:
+    x: 2
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+    actions:
+      - transition_teleport player,spyder_timber_walledgarden1.tmx,2,3,0.3
+      - char_face player,down
+  Environment:
+    x: 2
+    y: 6
+    conditions:
+      - not environment_is interior
+    actions:
+      - set_environment interior
+  Music:
+    x: 4
+    y: 6
+    conditions:
+      - not music_playing music_cathedral_theme
+    actions:
+      - play_music music_cathedral_theme
+  Create osman:
+    x: 11
+    y: 10
+    conditions:
+      - not char_exists spyder_walled_osman
+    actions:
+      - create_npc spyder_walled_osman,11,10
+      - char_face spyder_walled_osman,down
+  Talk osman:
+    x: 9
+    y: 11
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_walled_osman
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_osman
+      - char_talk spyder_walled_osman,pre_battle
+      - unlock_controls
+      - add_monster miaownolith,50,spyder_walled_osman,5,10
+      - add_monster pyraminx,50,spyder_walled_osman,5,10
+      - start_battle player,spyder_walled_osman
+      - char_talk spyder_walled_osman,post_battle_lose
+  Create alexander:
+    x: 4
+    y: 10
+    conditions:
+      - not char_exists spyder_walled_alexander
+    actions:
+      - create_npc spyder_walled_alexander,4,10
+      - char_face spyder_walled_alexander,down
+  Talk Alexander:
+    x: 6
+    y: 11
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_walled_alexander
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_alexander
+      - char_talk spyder_walled_alexander,pre_battle
+      - unlock_controls
+      - add_monster embazook,50,spyder_walled_alexander,5,10
+      - add_monster eruptibus,50,spyder_walled_alexander,5,10
+      - start_battle player,spyder_walled_alexander
+      - char_talk spyder_walled_alexander,post_battle_lose
+  Create musa:
+    x: 8
+    y: 8
+    conditions:
+      - not char_exists spyder_walled_musa
+    actions:
+      - create_npc spyder_walled_musa,8,8
+      - char_face spyder_walled_musa,down
+  Create augustus:
+    x: 7
+    y: 8
+    conditions:
+      - not char_exists spyder_walled_augustus
+    actions:
+      - create_npc spyder_walled_augustus,7,8
+      - char_face spyder_walled_augustus,down
+  Talk musa:
+    x: 11
+    y: 8
+    conditions:
+      - not battle_outcome player,won,spyder_walled_musa
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_musa
+      - char_talk spyder_walled_musa,pre_battle
+      - unlock_controls
+      - add_monster grintrock,50,spyder_walled_musa,5,10
+      - add_monster grinflare,50,spyder_walled_musa,5,10
+      - start_battle player,spyder_walled_musa
+      - char_talk spyder_walled_musa,post_battle_lose
+  Talk augustus:
+    x: 4
+    y: 8
+    conditions:
+      - not battle_outcome player,won,spyder_walled_augustus
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_augustus
+      - char_talk spyder_walled_augustus,pre_battle
+      - unlock_controls
+      - add_monster statursus,50,spyder_walled_augustus,5,10
+      - add_monster spycozeus,50,spyder_walled_augustus,5,10
+      - start_battle player,spyder_walled_augustus
+      - char_talk spyder_walled_augustus,post_battle_lose
+  Create rufus:
+    x: 8
+    y: 15
+    conditions:
+      - not char_exists spyder_walled_rufus
+    actions:
+      - create_npc spyder_walled_rufus,8,15
+      - char_face spyder_walled_rufus,down
+  Talk rufus:
+    x: 7
+    y: 17
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_walled_rufus
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_rufus
+      - char_talk spyder_walled_rufus,pre_battle
+      - unlock_controls
+      - add_monster bamboon,50,spyder_walled_rufus,5,10
+      - add_monster frondly,50,spyder_walled_rufus,5,10
+      - start_battle player,spyder_walled_rufus
+      - char_talk spyder_walled_rufus,post_battle_lose
+  Create crassus:
+    x: 7
+    y: 11
+    conditions:
+      - not char_exists spyder_walled_crassus
+    actions:
+      - create_npc spyder_walled_crassus,7,11
+      - char_face spyder_walled_crassus,left
+  Talk crassus:
+    x: 7
+    y: 13
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_walled_crassus
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_crassus
+      - char_talk spyder_walled_crassus,pre_battle
+      - unlock_controls
+      - add_monster bigfin,50,spyder_walled_crassus,5,10
+      - add_monster sharpfin,50,spyder_walled_crassus,5,10
+      - start_battle player,spyder_walled_crassus
+      - char_talk spyder_walled_crassus,post_battle_lose
+  Talk midas:
+    x: 11
+    y: 12
+    conditions:
+      - not battle_outcome player,won,spyder_walled_midas
+      - is battle_outcome player,won,spyder_walled_musa
+      - is battle_outcome player,won,spyder_walled_augustus
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_walled_midas,9,19
+      - pathfind_to_char player,spyder_walled_midas,up
+      - unlock_controls
+      - char_talk spyder_walled_midas,pre_battle
+      - add_monster apeoro,55,spyder_walled_midas,5,10
+      - add_monster brewdin,55,spyder_walled_midas,5,10
+      - add_monster narcileaf,50,spyder_walled_midas,5,10
+      - start_battle player,spyder_walled_midas
+      - char_talk spyder_walled_midas,post_battle_lose
+      - pathfind spyder_walled_midas,9,19
+      - remove_npc spyder_walled_midas
+  Talk Billie:
+    x: 12
+    y: 12
+    conditions:
+      - is battle_outcome player,won,spyder_walled_midas
+      - not variable_set walledbillie:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,9,19
+      - pathfind_to_char player,spyder_billie,up
+      - translated_dialog spyder_walled_billie1
+      - pathfind spyder_billie,9,19
+      - remove_npc spyder_billie
+      - set_variable walledbillie:yes
+      - unlock_controls
+  Post Talk rufus:
+    x: 9
+    y: 15
+    behav:
+      - talk spyder_walled_rufus
+    conditions:
+      - is battle_outcome player,won,spyder_walled_rufus
+    actions:
+      - char_talk spyder_walled_rufus,post_battle_lose
+  Post Talk crassus:
+    x: 9
+    y: 13
+    behav:
+      - talk spyder_walled_crassus
+    conditions:
+      - is battle_outcome player,won,spyder_walled_crassus
+    actions:
+      - char_talk spyder_walled_crassus,post_battle_lose
+  Post Talk osman:
+    x: 9
+    y: 10
+    behav:
+      - talk spyder_walled_osman
+    conditions:
+      - is battle_outcome player,won,spyder_walled_osman
+    actions:
+      - char_talk spyder_walled_osman,post_battle_lose
+  Post Talk Alexander:
+    x: 6
+    y: 10
+    behav:
+      - talk spyder_walled_alexander
+    conditions:
+      - is battle_outcome player,won,spyder_walled_alexander
+    actions:
+      - char_talk spyder_walled_alexander,post_battle_lose
+  Post Talk augustus:
+    x: 5
+    y: 7
+    behav:
+      - talk spyder_walled_augustus
+    conditions:
+      - is battle_outcome player,won,spyder_walled_augustus
+    actions:
+      - char_talk spyder_walled_augustus,post_battle_lose
+  Post Talk musa:
+    x: 10
+    y: 7
+    behav:
+      - talk spyder_walled_musa
+    conditions:
+      - is battle_outcome player,won,spyder_walled_musa
+    actions:
+      - char_talk spyder_walled_musa,post_battle_lose

@@ -1,19 +1,589 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Diamond Hill:
-    x: 2
-    y: 10
+  Teleport to Candy Town:
+    x: 0
+    y: 8
+    height: 8
     conditions:
       - is char_at player
       - is char_facing player,left
     actions:
-      - transition_teleport player,spyder_diamond_hill.tmx,17,10,0.3
+      - transition_teleport player,spyder_candy_town.tmx,39,28,0.3
       - char_face player,left
-
-  Route Sign:
-    x: 3
-    y: 9
+  Teleport to Paper Town:
+    x: 39
+    y: 34
+    height: 4
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - is char_at player
+      - is char_facing player,right
     actions:
-      - dialog Route C — Sea Route (Surfboard required)
+      - transition_teleport player,spyder_paper_town.tmx,0,15,0.3
+      - char_face player,right
+  Create River:
+    x: 5
+    y: 7
+    conditions:
+      - not char_exists spyder_searoutec_river
+    actions:
+      - create_npc spyder_searoutec_river,5,7,wander
+  Talk River:
+    x: 5
+    y: 6
+    behav:
+      - talk spyder_searoutec_river
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_river
+    actions:
+      - char_talk spyder_searoutec_river,pre_battle
+      - add_monster manosting,24,spyder_searoutec_river,5,10
+      - start_battle player,spyder_searoutec_river
+      - char_talk spyder_searoutec_river,post_battle_lose
+  Create Wade:
+    x: 14
+    y: 11
+    conditions:
+      - not char_exists spyder_searoutec_wade
+    actions:
+      - create_npc spyder_searoutec_wade,14,11
+  Talk Wade:
+    x: 14
+    y: 10
+    behav:
+      - talk spyder_searoutec_wade
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_wade
+    actions:
+      - char_talk spyder_searoutec_wade,pre_battle
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - add_monster picc,20,spyder_searoutec_wade,5,10
+      - start_battle player,spyder_searoutec_wade
+      - char_talk spyder_searoutec_wade,post_battle_lose
+  Create Gil:
+    x: 24
+    y: 15
+    conditions:
+      - not char_exists spyder_searoutec_gil
+    actions:
+      - create_npc spyder_searoutec_gil,24,15
+  Talk Gil:
+    x: 24
+    y: 14
+    behav:
+      - talk spyder_searoutec_gil
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_gil
+    actions:
+      - char_talk spyder_searoutec_gil,pre_battle
+      - add_monster nudiflot_female,22,spyder_searoutec_gil,5,10
+      - add_monster nudiflot_female,22,spyder_searoutec_gil,5,10
+      - add_monster nudimind,24,spyder_searoutec_gil,5,10
+      - start_battle player,spyder_searoutec_gil
+      - char_talk spyder_searoutec_gil,post_battle_lose
+  Create Leek:
+    x: 30
+    y: 10
+    conditions:
+      - not char_exists spyder_searoutec_leek
+    actions:
+      - create_npc spyder_searoutec_leek,30,10,wander
+  Talk Leek:
+    x: 30
+    y: 9
+    behav:
+      - talk spyder_searoutec_leek
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_leek
+    actions:
+      - char_talk spyder_searoutec_leek,pre_battle
+      - add_monster nudikill,27,spyder_searoutec_leek,5,10
+      - start_battle player,spyder_searoutec_leek
+      - char_talk spyder_searoutec_leek,post_battle_lose
+  Create Beech:
+    x: 8
+    y: 12
+    conditions:
+      - not char_exists spyder_searoutec_beech
+    actions:
+      - create_npc spyder_searoutec_beech,8,14,wander
+  Talk Beech:
+    x: 8
+    y: 11
+    behav:
+      - talk spyder_searoutec_beech
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_beech
+    actions:
+      - char_talk spyder_searoutec_beech,pre_battle
+      - add_monster nostray,26,spyder_searoutec_beech,5,10
+      - start_battle player,spyder_searoutec_beech
+      - char_talk spyder_searoutec_beech,post_battle_lose
+  Create Rutherford:
+    x: 34
+    y: 12
+    conditions:
+      - not char_exists spyder_searoutec_rutherford
+    actions:
+      - create_npc spyder_searoutec_rutherford,34,12
+      - char_face spyder_searoutec_rutherford,up
+  Talk Rutherford:
+    x: 33
+    y: 12
+    behav:
+      - talk spyder_searoutec_rutherford
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_rutherford
+    actions:
+      - char_talk spyder_searoutec_rutherford,pre_battle
+      - add_monster incandesfin,26,spyder_searoutec_rutherford,5,10
+      - start_battle player,spyder_searoutec_rutherford
+      - char_talk spyder_searoutec_rutherford,post_battle_lose
+  Create Carstair:
+    x: 25
+    y: 6
+    conditions:
+      - not char_exists spyder_searoutec_carstair
+    actions:
+      - create_npc spyder_searoutec_carstair,25,6
+      - char_face spyder_searoutec_carstair,left
+  Talk Carstair:
+    x: 25
+    y: 5
+    behav:
+      - talk spyder_searoutec_carstair
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_carstair
+    actions:
+      - char_talk spyder_searoutec_carstair,pre_battle
+      - add_monster axolightl,24,spyder_searoutec_carstair,5,10
+      - start_battle player,spyder_searoutec_carstair
+      - char_talk spyder_searoutec_carstair,post_battle_lose
+  Create Sandy:
+    x: 5
+    y: 14
+    conditions:
+      - not char_exists spyder_searoutec_sandy
+    actions:
+      - create_npc spyder_searoutec_sandy,5,14
+  Talk Sandy:
+    x: 5
+    y: 13
+    behav:
+      - talk spyder_searoutec_sandy
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_sandy
+    actions:
+      - char_talk spyder_searoutec_sandy,pre_battle
+      - add_monster sharpfin,22,spyder_searoutec_sandy,5,10
+      - add_monster sharpfin,22,spyder_searoutec_sandy,5,10
+      - add_monster bigfin,22,spyder_searoutec_sandy,5,10
+      - start_battle player,spyder_searoutec_sandy
+      - char_talk spyder_searoutec_sandy,post_battle_lose
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is ocean
+    actions:
+      - set_environment ocean
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_ocean
+    actions:
+      - set_environment night_ocean
+  Talk Rutherford (2):
+    x: 34
+    y: 9
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_rutherford
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_searoutec_rutherford
+      - char_talk spyder_searoutec_rutherford,pre_battle
+      - unlock_controls
+      - add_monster incandesfin,26,spyder_searoutec_rutherford,5,10
+      - start_battle player,spyder_searoutec_rutherford
+      - char_talk spyder_searoutec_rutherford,post_battle_lose
+  Talk Gil (2):
+    x: 24
+    y: 16
+    height: 2
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_gil
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_searoutec_gil
+      - char_talk spyder_searoutec_gil,pre_battle
+      - unlock_controls
+      - add_monster nudiflot_female,22,spyder_searoutec_gil,5,10
+      - add_monster nudiflot_female,22,spyder_searoutec_gil,5,10
+      - add_monster nudimind,24,spyder_searoutec_gil,5,10
+      - start_battle player,spyder_searoutec_gil
+      - char_talk spyder_searoutec_gil,post_battle_lose
+  Talk Sandy (2):
+    x: 5
+    y: 15
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_sandy
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_searoutec_sandy
+      - char_talk spyder_searoutec_sandy,pre_battle
+      - unlock_controls
+      - add_monster sharpfin,22,spyder_searoutec_sandy,5,10
+      - add_monster sharpfin,22,spyder_searoutec_sandy,5,10
+      - add_monster bigfin,22,spyder_searoutec_sandy,5,10
+      - start_battle player,spyder_searoutec_sandy
+      - char_talk spyder_searoutec_sandy,post_battle_lose
+  Talk More:
+    x: 33
+    y: 29
+    behav:
+      - talk spyder_searoutec_more
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_more
+    actions:
+      - char_talk spyder_searoutec_more,pre_battle
+      - add_monster picc,26,spyder_searoutec_more,5,10
+      - add_monster incandesfin,25,spyder_searoutec_more,5,10
+      - add_monster nudimind,24,spyder_searoutec_more,5,10
+      - add_monster nudikill,23,spyder_searoutec_more,5,10
+      - add_monster bigfin,19,spyder_searoutec_more,5,10
+      - start_battle player,spyder_searoutec_more
+      - char_talk spyder_searoutec_more,post_battle_lose
+  Talk More (2):
+    x: 34
+    y: 30
+    width: 4
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_more
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_searoutec_more
+      - char_talk spyder_searoutec_more,pre_battle
+      - unlock_controls
+      - add_monster picc,26,spyder_searoutec_more,5,10
+      - add_monster incandesfin,25,spyder_searoutec_more,5,10
+      - add_monster nudimind,24,spyder_searoutec_more,5,10
+      - add_monster nudikill,23,spyder_searoutec_more,5,10
+      - add_monster bigfin,19,spyder_searoutec_more,5,10
+      - start_battle player,spyder_searoutec_more
+      - char_talk spyder_searoutec_more,post_battle_lose
+  Create More:
+    x: 33
+    y: 30
+    conditions:
+      - not char_exists spyder_searoutec_more
+    actions:
+      - create_npc spyder_searoutec_more,33,30
+      - char_face spyder_searoutec_more,right
+  Teleport to Dragon's Cave:
+    x: 12
+    y: 23
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dragonscave.tmx,12,39,0.3
+      - char_face player,up
+  Create Nigel:
+    x: 12
+    y: 25
+    conditions:
+      - not char_exists spyder_searoutec_nigel
+      - is variable_set hospitalcure:yes
+    actions:
+      - create_npc spyder_searoutec_nigel,13,24
+  Talk Nigel:
+    x: 12
+    y: 24
+    behav:
+      - talk spyder_searoutec_nigel
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_nigel
+      - is variable_set hospitalcure:yes
+    actions:
+      - char_talk spyder_searoutec_nigel,pre_battle
+      - add_monster agnigon,36,spyder_searoutec_nigel,5,10
+      - start_battle player,spyder_searoutec_nigel
+      - char_talk spyder_searoutec_nigel,post_battle_lose
+  Create Nigel (2):
+    x: 13
+    y: 25
+    conditions:
+      - not char_exists spyder_searoutec_nigel
+      - not variable_set hospitalcure:yes
+    actions:
+      - create_npc spyder_searoutec_nigel,12,24
+  Talk Nigel (2):
+    x: 13
+    y: 24
+    behav:
+      - talk spyder_searoutec_nigel
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_nigel
+      - not variable_set hospitalcure:yes
+    actions:
+      - translated_dialog spyder_searoutec_nigel3
+  Create Swimmer2:
+    x: 30
+    y: 22
+    conditions:
+      - not char_exists spyder_searoutec_alpha
+    actions:
+      - create_npc spyder_searoutec_alpha,30,22,wander
+  Talk Swimmer2:
+    x: 30
+    y: 23
+    behav:
+      - talk spyder_searoutec_alpha
+    conditions: []
+    actions:
+      - translated_dialog spyder_searoutec_swimmer2
+  Create Swimmer:
+    x: 15
+    y: 30
+    conditions:
+      - not char_exists spyder_searoutec_beta
+    actions:
+      - create_npc spyder_searoutec_beta,15,30,wander
+  Talk Swimmer:
+    x: 15
+    y: 31
+    behav:
+      - talk spyder_searoutec_beta
+    conditions: []
+    actions:
+      - translated_dialog spyder_searoutec_swimmer1
+  Create Stafford:
+    x: 27
+    y: 33
+    conditions:
+      - not char_exists spyder_searoutec_stafford
+    actions:
+      - create_npc spyder_searoutec_stafford,27,33
+      - char_face spyder_searoutec_stafford,up
+  Talk Stafford:
+    x: 26
+    y: 33
+    behav:
+      - talk spyder_searoutec_stafford
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_stafford
+    actions:
+      - char_talk spyder_searoutec_stafford,pre_battle
+      - add_monster medushock,22,spyder_searoutec_stafford,5,10
+      - start_battle player,spyder_searoutec_stafford
+      - char_talk spyder_searoutec_stafford,post_battle_lose
+  Create Maurice:
+    x: 6
+    y: 30
+    conditions:
+      - not char_exists spyder_searoutec_maurice
+    actions:
+      - create_npc spyder_searoutec_maurice,6,30
+      - char_face spyder_searoutec_maurice,up
+  Talk Maurice:
+    x: 5
+    y: 30
+    behav:
+      - talk spyder_searoutec_maurice
+    conditions:
+      - not battle_outcome player,won,spyder_searoutec_maurice
+    actions:
+      - char_talk spyder_searoutec_maurice,pre_battle
+      - add_monster brewdin,22,spyder_searoutec_maurice,5,10
+      - add_monster fancair,22,spyder_searoutec_maurice,5,10
+      - start_battle player,spyder_searoutec_maurice
+      - char_talk spyder_searoutec_maurice,post_battle_lose
+  Teleport to Candy Port:
+    x: 0
+    y: 30
+    height: 8
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_candy_port.tmx,39,15,0.3
+      - char_face player,left
+  Teleport to Route1a:
+    x: 39
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route1.tmx,0,6,0.3
+      - char_face player,right
+  Teleport to Route1b:
+    x: 39
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route1.tmx,0,7,0.3
+      - char_face player,right
+  Teleport to Dryad:
+    x: 3
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dryadsgrove.tmx,3,39,0.3
+      - char_face player,up
+  Teleport to Dryad (2):
+    x: 7
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dryadsgrove.tmx,7,39,0.3
+      - char_face player,up
+  Teleport to Dryad (3):
+    x: 11
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dryadsgrove.tmx,11,39,0.3
+      - char_face player,up
+  Teleport to Dryad (4):
+    x: 15
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_dryadsgrove.tmx,15,39,0.3
+      - char_face player,up
+  Post Talk Maurice:
+    x: 7
+    y: 30
+    behav:
+      - talk spyder_searoutec_maurice
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_maurice
+    actions:
+      - char_talk spyder_searoutec_maurice,post_battle_lose
+  Post Talk Nigel:
+    x: 11
+    y: 24
+    behav:
+      - talk spyder_searoutec_nigel
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_nigel
+      - is variable_set hospitalcure:yes
+    actions:
+      - char_talk spyder_searoutec_nigel,post_battle_lose
+  Post Talk Sandy:
+    x: 7
+    y: 17
+    behav:
+      - talk spyder_searoutec_sandy
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_sandy
+    actions:
+      - char_talk spyder_searoutec_sandy,post_battle_lose
+  Post Talk Beech:
+    x: 8
+    y: 17
+    behav:
+      - talk spyder_searoutec_beech
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_beech
+    actions:
+      - char_talk spyder_searoutec_beech,post_battle_lose
+  Post Talk River:
+    x: 9
+    y: 17
+    behav:
+      - talk spyder_searoutec_river
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_river
+    actions:
+      - char_talk spyder_searoutec_river,post_battle_lose
+  Post Talk Wade:
+    x: 10
+    y: 17
+    behav:
+      - talk spyder_searoutec_wade
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_wade
+    actions:
+      - char_talk spyder_searoutec_wade,post_battle_lose
+  Post Talk Stafford:
+    x: 26
+    y: 34
+    behav:
+      - talk spyder_searoutec_stafford
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_stafford
+    actions:
+      - char_talk spyder_searoutec_stafford,post_battle_lose
+  Post Talk Gil:
+    x: 8
+    y: 18
+    behav:
+      - talk spyder_searoutec_gil
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_gil
+    actions:
+      - char_talk spyder_searoutec_gil,post_battle_lose
+  Post Talk Carstair:
+    x: 9
+    y: 18
+    behav:
+      - talk spyder_searoutec_carstair
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_carstair
+    actions:
+      - char_talk spyder_searoutec_carstair,post_battle_lose
+  Post Talk Rutherford:
+    x: 27
+    y: 19
+    behav:
+      - talk spyder_searoutec_rutherford
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_rutherford
+    actions:
+      - char_talk spyder_searoutec_rutherford,post_battle_lose
+  Post Talk Leek:
+    x: 26
+    y: 19
+    behav:
+      - talk spyder_searoutec_leek
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_leek
+    actions:
+      - char_talk spyder_searoutec_leek,post_battle_lose
+  Post Talk More:
+    x: 32
+    y: 30
+    behav:
+      - talk spyder_searoutec_more
+    conditions:
+      - is battle_outcome player,won,spyder_searoutec_more
+    actions:
+      - char_talk spyder_searoutec_more,post_battle_lose

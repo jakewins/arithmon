@@ -1,121 +1,289 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
   Play Music:
+    x: 0
+    y: 0
     conditions:
       - not music_playing music_town_theme
     actions:
       - play_music music_town_theme
-
-  Set Seen Candy:
-    conditions:
-      - not variable_set seencandy:yes
-    actions:
-      - set_variable seencandy:yes
-
-  Go Flower City 13:
-    x: 0
-    y: 13
+  Teleport to Route 6:
+    x: 30
+    y: 0
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,37,13,0.3
-      - char_face player,left
-
-  Go Flower City 14:
-    x: 0
+      - transition_teleport player,spyder_route6.tmx,30,19,0.3
+      - char_face player,up
+  Teleport to Sea Route:
+    x: 39
+    y: 28
+    height: 8
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_routec.tmx,0,8,0.3
+      - char_face player,right
+  Teleport to Route 6 (2):
+    x: 14
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,14,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (3):
+    x: 15
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,15,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (4):
+    x: 16
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,16,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (5):
+    x: 17
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,17,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (6):
+    x: 18
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,18,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (7):
+    x: 19
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,19,19,0.3
+      - char_face player,up
+  Teleport to Candy House 1:
+    x: 4
+    y: 30
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_house1.tmx,6,7,0.3
+      - char_face player,up
+  Teleport to Hospital:
+    x: 14
+    y: 34
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_center.tmx,6,10,0.3
+      - char_face player,up
+  Teleport to Greenwash:
+    x: 25
+    y: 23
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_greenwash.tmx,6,31,0.3
+      - char_face player,up
+  Teleport to Candy Scoop:
+    x: 3
+    y: 12
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_scoop.tmx,5,10,0.3
+      - char_face player,up
+  Teleport to Route 6 (8):
+    x: 33
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,33,19,0.3
+      - char_face player,up
+  Teleport to Route 6 (9):
+    x: 34
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_route6.tmx,34,19,0.3
+      - char_face player,up
+  Environment Day:
+    x: 7
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not char_sprite player,swimmer
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 6
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not char_sprite player,swimmer
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Teleport to Greenwash (2):
+    x: 30
+    y: 21
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_greenwash_greenhouse.tmx,25,15,0.3
+      - char_face player,up
+  Create Guard:
+    x: 25
+    y: 24
+    conditions:
+      - not char_exists spyder_greenwash_guard
+      - not battle_outcome player,won,spyder_greenwash_looten
+    actions:
+      - create_npc spyder_greenwash_guard,25,24
+  Talk Guard:
+    x: 24
+    y: 24
+    behav:
+      - talk spyder_greenwash_guard
+    conditions: []
+    actions:
+      - translated_dialog spyder_greenwash_guard
+  Teleport to Candy House 3:
+    x: 2
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_candy_house3.tmx,6,7,0.3
+      - char_face player,up
+  Mart Sign:
+    x: 8
     y: 14
     conditions:
-      - is char_at player
-      - is char_facing player,left
+      - is char_facing_tile player
+      - is button_pressed INTERACT
     actions:
-      - transition_teleport player,spyder_flower_city.tmx,37,14,0.3
-      - char_face player,left
-
-  Enter Port:
-    x: 8
-    y: 9
+      - translated_dialog spyder_multi_martsign
+  Teleport to Candy House 2:
+    x: 2
+    y: 24
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_candy_port.tmx,7,10,0.3
+      - transition_teleport player,spyder_candy_house2.tmx,6,7,0.3
       - char_face player,up
-
-  Enter Inn:
-    x: 15
-    y: 9
+  Teleport to Candy House Back:
+    x: 2
+    y: 3
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_candy_inn1.tmx,5,7,0.3
-      - char_face player,up
-
-  Enter Cafe:
-    x: 22
-    y: 9
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_candy_cafe.tmx,5,7,0.3
-      - char_face player,up
-
-  Enter Center:
-    x: 29
-    y: 9
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_candy_center.tmx,6,9,0.3
-      - char_face player,up
-
-  Enter Hospital:
-    x: 15
+      - transition_teleport player,spyder_candy_house3.tmx,3,2,0.3
+      - char_face player,down
+  Teleport to Candy Cafe:
+    x: 4
     y: 18
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_candy_hospital1.tmx,6,9,0.3
+      - transition_teleport player,spyder_candy_cafe.tmx,8,11,0.3
       - char_face player,up
-
-  Go Greenwash:
-    x: 37
-    y: 13
+  Create Eliane:
+    x: 5
+    y: 1
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - not char_exists spyder_candy_eliane
     actions:
-      - transition_teleport player,spyder_greenwash.tmx,7,11,0.3
-      - char_face player,right
-
-  Go Greenwash 14:
-    x: 37
-    y: 14
+      - create_npc spyder_candy_eliane,5,1
+      - char_face spyder_candy_eliane,left
+  Get cureall:
+    x: 9
+    y: 3
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - is variable_set elianeoutput:cureall
     actions:
-      - transition_teleport player,spyder_greenwash.tmx,7,11,0.3
-      - char_face player,right
-
-  Go Diamond Hill:
-    x: 20
-    y: 27
+      - translated_dialog spyder_candy_eliane3
+      - translated_dialog cureall,,center,center,center
+      - add_item elianeoutput
+      - set_variable elianeoutput:none
+  Get restoration:
+    x: 8
+    y: 3
+    conditions:
+      - is variable_set elianeoutput:restoration
+    actions:
+      - translated_dialog spyder_candy_eliane3
+      - translated_dialog restoration,,center,center,center
+      - add_item elianeoutput
+      - set_variable elianeoutput:none
+  Get potion:
+    x: 7
+    y: 3
+    conditions:
+      - is variable_set elianeoutput:potion
+    actions:
+      - translated_dialog spyder_candy_eliane3
+      - translated_dialog potion,,center,center,center
+      - add_item elianeoutput
+      - set_variable elianeoutput:none
+  Get tea:
+    x: 6
+    y: 3
+    conditions:
+      - is variable_set elianeoutput:tea
+    actions:
+      - translated_dialog spyder_candy_eliane3
+      - translated_dialog tea,,center,center,center
+      - add_item elianeoutput
+      - set_variable elianeoutput:none
+  Teleport to Candy Port:
+    x: 11
+    y: 39
     conditions:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_diamond_hill.tmx,10,2,0.3
+      - transition_teleport player,spyder_candy_port.tmx,11,0,0.3
       - char_face player,down
-
-  Town Sign:
-    x: 5
-    y: 12
+  Teleport to Candy Port (2):
+    x: 37
+    y: 39
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - is char_at player
+      - is char_facing player,down
     actions:
-      - dialog Welcome to Candy Town — Hub of the Fondent Region!
+      - transition_teleport player,spyder_candy_port.tmx,37,0,0.3
+      - char_face player,down

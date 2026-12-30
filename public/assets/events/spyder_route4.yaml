@@ -1,89 +1,585 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Create Hiker:
+  Teleport to Route 3:
+    x: 19
+    y: 3
     conditions:
-      - not char_exists spyder_route4_hiker
-    actions:
-      - create_npc spyder_route4_hiker,15,9
-
-  # --- Encounter zones ---
-
-  Encounters:
-    x: 2
-    y: 2
-    width: 26
-    height: 16
-    conditions:
-      - is char_moved player
       - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route3.tmx,0,3,0.3
+      - char_face player,right
+  Teleport to Flower City:
+    x: 0
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,39,4,0.3
+      - char_face player,left
+  Teleport to Flower City (2):
+    x: 0
+    y: 5
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_flower_city.tmx,39,5,0.3
+      - char_face player,left
+  Teleport to Route 3 (2):
+    x: 19
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_route3.tmx,0,2,0.3
+      - char_face player,right
+  Create Marshall:
+    x: 2
+    y: 29
+    conditions:
+      - not char_exists spyder_route4_marshall
+    actions:
+      - create_npc spyder_route4_marshall,2,29
+      - char_face spyder_route4_marshall,right
+  Talk Marshall:
+    x: 2
+    y: 30
+    behav:
+      - talk spyder_route4_marshall
+    conditions:
+      - not battle_outcome player,won,spyder_route4_marshall
+    actions:
+      - char_talk spyder_route4_marshall,pre_battle
+      - add_monster puparmor,16,spyder_route4_marshall,5,10
+      - add_monster puparmor,16,spyder_route4_marshall,5,10
+      - start_battle player,spyder_route4_marshall
+      - char_talk spyder_route4_marshall,post_battle_lose
+  encounter 3:
+    x: 8
+    y: 3
+    width: 2
+    height: 11
+    conditions:
+      - is char_at player
+      - is char_moved player
     actions:
       - random_encounter spyder_route4,11
-
-  Talk Hiker Pre Battle:
-    conditions:
-      - is char_facing_char player,spyder_route4_hiker
-      - is button_pressed INTERACT
-      - not battle_outcome player,spyder_route4_hiker,won
-    actions:
-      - char_face spyder_route4_hiker,player
-      - lock_controls
-      - dialog I've been hiking these routes for years. Let's see how tough you are!
-      - start_battle spyder_route4_hiker
-      - unlock_controls
-
-  Talk Hiker Post Win:
-    conditions:
-      - is char_facing_char player,spyder_route4_hiker
-      - is button_pressed INTERACT
-      - is battle_outcome player,spyder_route4_hiker,won
-    actions:
-      - char_face spyder_route4_hiker,player
-      - dialog Good fight! Timber Town is just ahead to the east.
-
-  Go Route 3 10:
-    x: 2
-    y: 10
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (2):
+    x: 8
+    y: 14
     conditions:
       - is char_at player
-      - is char_facing player,left
+      - is char_moved player
     actions:
-      - transition_teleport player,spyder_route3.tmx,21,10,0.3
-      - char_face player,left
-
-  Go Route 3 11:
+      - random_encounter spyder_route4
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (3):
+    x: 16
+    y: 14
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (4):
+    x: 7
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (5):
+    x: 7
+    y: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (6):
+    x: 8
+    y: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (7):
+    x: 15
+    y: 15
+    width: 2
+    height: 7
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (8):
+    x: 16
+    y: 22
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (9):
+    x: 9
+    y: 21
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (10):
+    x: 16
+    y: 25
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (11):
+    x: 16
+    y: 29
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (12):
+    x: 15
+    y: 31
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (13):
+    x: 9
+    y: 31
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (14):
+    x: 8
+    y: 27
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (15):
+    x: 8
+    y: 22
+    width: 2
+    height: 5
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (16):
+    x: 15
+    y: 26
+    width: 2
+    height: 3
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (17):
+    x: 5
+    y: 31
+    width: 2
+    height: 4
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (18):
+    x: 6
+    y: 35
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (19):
+    x: 7
+    y: 32
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (20):
+    x: 4
+    y: 32
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  encounter 3 (21):
+    x: 10
+    y: 30
+    width: 5
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_moved player
+    actions:
+      - random_encounter spyder_route4,11
+      - play_map_animation grass,0.1,noloop,player
+  Create Roger:
+    x: 12
+    y: 20
+    conditions:
+      - not char_exists spyder_route4_roger
+    actions:
+      - create_npc spyder_route4_roger,12,20,wander
+  Talk Roger:
+    x: 11
+    y: 20
+    behav:
+      - talk spyder_route4_roger
+    conditions:
+      - not battle_outcome player,won,spyder_route4_roger
+    actions:
+      - char_talk spyder_route4_roger,pre_battle
+      - add_monster rabbitosaur,16,spyder_route4_roger,5,10
+      - start_battle player,spyder_route4_roger
+      - char_talk spyder_route4_roger,post_battle_lose
+  Create Wulf:
+    x: 2
+    y: 12
+    conditions:
+      - not char_exists spyder_route4_wulf
+    actions:
+      - create_npc spyder_route4_wulf,2,12
+  Talk Wulf:
     x: 2
     y: 11
+    behav:
+      - talk spyder_route4_wulf
     conditions:
-      - is char_at player
-      - is char_facing player,left
+      - not battle_outcome player,won,spyder_route4_wulf
     actions:
-      - transition_teleport player,spyder_route3.tmx,21,11,0.3
-      - char_face player,left
-
-  Go Timber Town 10:
-    x: 27
-    y: 10
+      - char_talk spyder_route4_wulf,pre_battle
+      - add_monster cowpignon,14,spyder_route4_wulf,5,10
+      - add_monster cowpignon,14,spyder_route4_wulf,5,10
+      - add_monster shybulb,14,spyder_route4_wulf,5,10
+      - start_battle player,spyder_route4_wulf
+      - char_talk spyder_route4_wulf,post_battle_lose
+  Create Rincewind:
+    x: 14
+    y: 5
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - not char_exists spyder_route4_rincewind
     actions:
-      - transition_teleport player,spyder_timber_town.tmx,2,11,0.3
-      - char_face player,right
-
-  Go Timber Town 11:
-    x: 27
-    y: 11
+      - create_npc spyder_route4_rincewind,14,5,wander
+  Talk Rincewind:
+    x: 13
+    y: 5
+    behav:
+      - talk spyder_route4_rincewind
     conditions:
-      - is char_at player
-      - is char_facing player,right
+      - not battle_outcome player,won,spyder_route4_rincewind
     actions:
-      - transition_teleport player,spyder_timber_town.tmx,2,12,0.3
-      - char_face player,right
-
-  Route Sign:
+      - char_talk spyder_route4_rincewind,pre_battle
+      - add_monster k9,16,spyder_route4_rincewind,5,10
+      - add_monster k9,16,spyder_route4_rincewind,5,10
+      - start_battle player,spyder_route4_rincewind
+      - char_talk spyder_route4_rincewind,post_battle_lose
+  Create Rosamund:
+    x: 12
+    y: 30
+    conditions:
+      - not char_exists spyder_route4_rosamund
+    actions:
+      - create_npc spyder_route4_rosamund,12,30
+  Talk Rosamund:
+    x: 11
+    y: 30
+    behav:
+      - talk spyder_route4_rosamund
+    conditions:
+      - not battle_outcome player,won,spyder_route4_rosamund
+    actions:
+      - char_talk spyder_route4_rosamund,pre_battle
+      - add_monster foofle,18,spyder_route4_rosamund,5,10
+      - start_battle player,spyder_route4_rosamund
+      - char_talk spyder_route4_rosamund,post_battle_lose
+  Create Beck:
     x: 3
-    y: 9
+    y: 20
     conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
+      - not char_exists spyder_route4_beck
     actions:
-      - dialog Route 4 — Route 3 / Timber Town
+      - create_npc spyder_route4_beck,3,20
+      - char_face spyder_route4_beck,right
+  Talk Beck:
+    x: 2
+    y: 20
+    behav:
+      - talk spyder_route4_beck
+    conditions:
+      - not battle_outcome player,won,spyder_route4_beck
+    actions:
+      - char_talk spyder_route4_beck,pre_battle
+      - add_monster katapill,14,spyder_route4_beck,5,10
+      - add_monster tumbleworm,12,spyder_route4_beck,5,10
+      - add_monster spighter,12,spyder_route4_beck,5,10
+      - start_battle player,spyder_route4_beck
+      - char_talk spyder_route4_beck,post_battle_lose
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Talk Marshall (2):
+    x: 3
+    y: 29
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_route4_marshall
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route4_marshall
+      - char_talk spyder_route4_marshall,pre_battle
+      - unlock_controls
+      - add_monster puparmor,16,spyder_route4_marshall,5,10
+      - add_monster puparmor,16,spyder_route4_marshall,5,10
+      - start_battle player,spyder_route4_marshall
+      - char_talk spyder_route4_marshall,post_battle_lose
+  Talk Beck (2):
+    x: 4
+    y: 20
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_route4_beck
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route4_beck
+      - char_talk spyder_route4_beck,pre_battle
+      - unlock_controls
+      - add_monster katapill,14,spyder_route4_beck,5,10
+      - add_monster tumbleworm,12,spyder_route4_beck,5,10
+      - add_monster spighter,12,spyder_route4_beck,5,10
+      - start_battle player,spyder_route4_beck
+      - char_talk spyder_route4_beck,post_battle_lose
+  Talk Wulf (2):
+    x: 2
+    y: 13
+    height: 3
+    conditions:
+      - not battle_outcome player,won,spyder_route4_wulf
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route4_wulf
+      - char_talk spyder_route4_wulf,pre_battle
+      - unlock_controls
+      - add_monster cowpignon,14,spyder_route4_wulf,5,10
+      - add_monster cowpignon,14,spyder_route4_wulf,5,10
+      - add_monster shybulb,14,spyder_route4_wulf,5,10
+      - start_battle player,spyder_route4_wulf
+      - char_talk spyder_route4_wulf,post_battle_lose
+  Talk Rosamund (2):
+    x: 12
+    y: 31
+    conditions:
+      - not battle_outcome player,won,spyder_route4_rosamund
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route4_rosamund
+      - char_talk spyder_route4_rosamund,pre_battle
+      - unlock_controls
+      - add_monster foofle,18,spyder_route4_rosamund,5,10
+      - start_battle player,spyder_route4_rosamund
+      - char_talk spyder_route4_rosamund,post_battle_lose
+  Billie:
+    x: 2
+    y: 6
+    width: 4
+    conditions:
+      - not variable_set route4billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,0,4
+      - pathfind_to_char player,spyder_billie
+      - char_face player,spyder_spyder_billie
+      - char_face spyder_spyder_billie,player
+      - unlock_controls
+      - translated_dialog spyder_route4_billie1
+      - add_monster billie_choice,18,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster cardiwing,16,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster eyesore,16,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - translated_dialog spyder_route4_billie2
+      - pathfind spyder_billie,0,4
+      - remove_npc spyder_billie
+      - set_variable route4billie:yes
+  Create Super Potion:
+    x: 17
+    y: 33
+    conditions:
+      - not char_exists spyder_route4_super
+      - not variable_set route4_super:yes
+    actions:
+      - create_npc spyder_route4_super,17,33
+  Super Potion:
+    x: 17
+    y: 32
+    behav:
+      - talk spyder_route4_super
+    conditions: []
+    actions:
+      - translated_dialog super_potion,,center,center,center
+      - add_item super_potion
+      - remove_npc spyder_route4_super
+      - set_variable route4_super:yes
+  Create Boost Ranged:
+    x: 2
+    y: 3
+    conditions:
+      - not char_exists spyder_route4_boost
+      - not variable_set route4_boost:yes
+    actions:
+      - create_npc spyder_route4_boost,2,3
+  Boost Ranged:
+    x: 1
+    y: 3
+    behav:
+      - talk spyder_route4_boost
+    conditions: []
+    actions:
+      - translated_dialog boost_ranged,,center,center,center
+      - add_item boost_ranged
+      - remove_npc spyder_route4_boost
+      - set_variable route4_boost:yes
+  Post Talk Rincewind:
+    x: 18
+    y: 5
+    behav:
+      - talk spyder_route4_rincewind
+    conditions:
+      - is battle_outcome player,won,spyder_route4_rincewind
+    actions:
+      - char_talk spyder_route4_rincewind,post_battle_lose
+  Post Talk Roger:
+    x: 9
+    y: 20
+    behav:
+      - talk spyder_route4_roger
+    conditions:
+      - is battle_outcome player,won,spyder_route4_roger
+    actions:
+      - char_talk spyder_route4_roger,post_battle_lose
+  Post Talk Rosamund:
+    x: 12
+    y: 29
+    behav:
+      - talk spyder_route4_rosamund
+    conditions:
+      - is battle_outcome player,won,spyder_route4_rosamund
+    actions:
+      - char_talk spyder_route4_rosamund,post_battle_lose
+  Post Talk Marshall:
+    x: 1
+    y: 29
+    behav:
+      - talk spyder_route4_marshall
+    conditions:
+      - is battle_outcome player,won,spyder_route4_marshall
+    actions:
+      - char_talk spyder_route4_marshall,post_battle_lose
+  Post Talk Beck:
+    x: 1
+    y: 20
+    behav:
+      - talk spyder_route4_beck
+    conditions:
+      - is battle_outcome player,won,spyder_route4_beck
+    actions:
+      - char_talk spyder_route4_beck,post_battle_lose
+  Post Talk Wulf:
+    x: 1
+    y: 11
+    behav:
+      - talk spyder_route4_wulf
+    conditions:
+      - is battle_outcome player,won,spyder_route4_wulf
+    actions:
+      - char_talk spyder_route4_wulf,post_battle_lose
+  Create Nurse:
+    x: 14
+    y: 2
+    conditions:
+      - not char_exists spyder_route4_nurse
+    actions:
+      - create_npc spyder_route4_nurse,14,2
+  Talk Nurse:
+    x: 14
+    y: 1
+    behav:
+      - talk spyder_route4_nurse
+    conditions: []
+    actions:
+      - translated_dialog spyder_generic_nurse
+      - set_monster_health
+      - set_monster_status
+      - translated_dialog spyder_output_nurse2

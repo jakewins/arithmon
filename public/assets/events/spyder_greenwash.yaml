@@ -1,20 +1,257 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  Go Outside:
+  Create Looten:
     x: 7
-    y: 12
+    y: 30
+    conditions:
+      - not char_exists spyder_greenwash_looten
+    actions:
+      - create_npc spyder_greenwash_looten,7,30
+  Talk Looten:
+    x: 5
+    y: 29
+    behav:
+      - talk spyder_greenwash_looten
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_looten
+    actions:
+      - char_talk spyder_greenwash_looten,pre_battle
+      - add_monster bearloch,30,spyder_greenwash_looten,5,10
+      - add_monster rocktot,30,spyder_greenwash_looten,5,10
+      - add_monster foxko,30,spyder_greenwash_looten,5,10
+      - add_monster agnsher,30,spyder_greenwash_looten,5,10
+      - start_battle player,spyder_greenwash_looten
+      - char_talk spyder_greenwash_looten,post_battle_lose
+      - translated_dialog spyder_greenwash_looten3
+      - translated_dialog spyder_greenwash_looten4
+      - add_item aardant
+      - translated_dialog aardant,,center,center,center
+  Teleport to Greenhouse:
+    x: 15
+    y: 19
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_greenwash_greenhouse.tmx,1,7,0.3
+      - char_face player,right
+  Teleport to Greenhouse (2):
+    x: 15
+    y: 20
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_greenwash_greenhouse.tmx,1,8,0.3
+      - char_face player,right
+  Teleport to Candy Town:
+    x: 5
+    y: 31
+    width: 3
     conditions:
       - is char_at player
       - is char_facing player,down
+      - not battle_outcome player,won,spyder_greenwash_looten
     actions:
-      - transition_teleport player,spyder_candy_town.tmx,38,13,0.3
-      - char_face player,left
-
-  Go Level 2:
-    x: 13
-    y: 3
+      - transition_teleport player,spyder_candy_town.tmx,25,24,0.3
+      - char_face player,down
+  Teleport to Level 2:
+    x: 1
+    y: 2
+    height: 2
     conditions:
       - is char_at player
       - is char_facing player,up
     actions:
       - transition_teleport player,spyder_greenwash_level2.tmx,1,4,0.3
+      - char_face player,down
+  Create Chip:
+    x: 5
+    y: 13
+    conditions:
+      - not char_exists spyder_greenwash_chip
+    actions:
+      - create_npc spyder_greenwash_chip,5,13
+      - char_face spyder_greenwash_chip,down
+  Create Clarence:
+    x: 13
+    y: 2
+    conditions:
+      - not char_exists spyder_greenwash_clarence
+    actions:
+      - create_npc spyder_greenwash_clarence,13,2
+      - char_face spyder_greenwash_clarence,down
+  Talk Chip:
+    x: 4
+    y: 17
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_chip
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_chip
+      - char_talk spyder_greenwash_chip,pre_battle
+      - unlock_controls
+      - add_monster av8r,22,spyder_greenwash_chip,5,10
+      - add_monster criniotherme,22,spyder_greenwash_chip,5,10
+      - add_monster tikorch,22,spyder_greenwash_chip,5,10
+      - start_battle player,spyder_greenwash_chip
+      - char_talk spyder_greenwash_chip,post_battle_lose
+  Talk Clarence:
+    x: 12
+    y: 7
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_clarence
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_clarence
+      - char_talk spyder_greenwash_clarence,pre_battle
+      - unlock_controls
+      - add_monster pigabyte,25,spyder_greenwash_clarence,5,10
+      - add_monster cochini,23,spyder_greenwash_clarence,5,10
+      - start_battle player,spyder_greenwash_clarence
+      - char_talk spyder_greenwash_clarence,post_battle_lose
+  Create Broer:
+    x: 9
+    y: 2
+    conditions:
+      - not char_exists spyder_greenwash_broer
+    actions:
+      - create_npc spyder_greenwash_broer,9,2
+      - char_face spyder_greenwash_broer,down
+  Talk Broer:
+    x: 7
+    y: 6
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_broer
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_broer
+      - char_talk spyder_greenwash_broer,pre_battle
+      - unlock_controls
+      - add_monster coleorus,26,spyder_greenwash_broer,5,10
+      - start_battle player,spyder_greenwash_broer
+      - char_talk spyder_greenwash_broer,post_battle_lose
+      - add_item potion
+      - translated_dialog potion,,center,center,center
+  Create Lewie:
+    x: 10
+    y: 11
+    conditions:
+      - not char_exists spyder_greenwash_lewie
+    actions:
+      - create_npc spyder_greenwash_lewie,10,11
+      - char_face spyder_greenwash_lewie,right
+  Talk Lewie:
+    x: 10
+    y: 13
+    width: 5
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_lewie
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_lewie
+      - char_talk spyder_greenwash_lewie,pre_battle
+      - unlock_controls
+      - add_monster agnite,26,spyder_greenwash_lewie,5,10
+      - start_battle player,spyder_greenwash_lewie
+      - char_talk spyder_greenwash_lewie,post_battle_lose
+  Create Morehouse:
+    x: 7
+    y: 20
+    conditions:
+      - not char_exists spyder_greenwash_morehouse
+    actions:
+      - create_npc spyder_greenwash_morehouse,7,20
+      - char_face spyder_greenwash_morehouse,right
+  Talk Morehouse:
+    x: 9
+    y: 20
+    height: 4
+    conditions:
+      - not battle_outcome player,won,spyder_greenwash_morehouse
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_greenwash_morehouse
+      - char_talk spyder_greenwash_morehouse,pre_battle
+      - unlock_controls
+      - add_monster eyenemy,20,spyder_greenwash_morehouse,5,10
+      - add_monster eyesore,20,spyder_greenwash_morehouse,5,10
+      - start_battle player,spyder_greenwash_morehouse
+      - char_talk spyder_greenwash_morehouse,post_battle_lose
+  Post Talk Broer:
+    x: 10
+    y: 6
+    behav:
+      - talk spyder_greenwash_broer
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_broer
+    actions:
+      - char_talk spyder_greenwash_broer,post_battle_lose
+  Post Talk Clarence:
+    x: 11
+    y: 7
+    behav:
+      - talk spyder_greenwash_clarence
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_clarence
+    actions:
+      - char_talk spyder_greenwash_clarence,post_battle_lose
+  Post Talk Lewie:
+    x: 9
+    y: 11
+    behav:
+      - talk spyder_greenwash_lewie
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_lewie
+    actions:
+      - char_talk spyder_greenwash_lewie,post_battle_lose
+  Post Talk Chip:
+    x: 6
+    y: 17
+    behav:
+      - talk spyder_greenwash_chip
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_chip
+    actions:
+      - char_talk spyder_greenwash_chip,post_battle_lose
+  Post Talk Morehouse:
+    x: 9
+    y: 19
+    behav:
+      - talk spyder_greenwash_morehouse
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_morehouse
+    actions:
+      - char_talk spyder_greenwash_morehouse,post_battle_lose
+  Post Talk Looten:
+    x: 9
+    y: 30
+    behav:
+      - talk spyder_greenwash_looten
+    conditions:
+      - is battle_outcome player,won,spyder_greenwash_looten
+    actions:
+      - translated_dialog spyder_greenwash_looten4
+  Teleport to Level 2 (2):
+    x: 2
+    y: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_greenwash_level2.tmx,2,4,0.3
       - char_face player,down

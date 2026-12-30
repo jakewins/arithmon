@@ -48,7 +48,7 @@ import {
 import { preloadWindowArt } from "../event/ui/window";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
-import { consumeSavedLocation, saveGame } from "../save";
+import { consumeSavedLocation, saveGame, type SavedLocation } from "../save";
 import { onSceneEvent } from "../sceneEvents";
 import { onInteractKey } from "../ui/keys";
 import { exitTiles, rescueTile } from "../world/rescue";
@@ -62,12 +62,18 @@ const TILE_SIZE = 16;
 const DEFAULT_MAP = "starter";
 const DEFAULT_SPAWN = { tileX: 10, tileY: 7, facing: "down" as Direction };
 
+const LEATHER_TOWN_GATE = { mapKey: "spyder_leather_town", tileX: 38, tileY: 32, facing: "left" };
+
 /**
- * Rocks and pines shut off Brideswood, and the parts of three maps that lead to it, until the
- * player has tools (STORY-0279). Old saves can be in there: bring them back to Paper Town.
+ * Maps with no way out until the player has tools (STORY-0279) or can surf, and where a save on
+ * one goes. Old saves can be in there. Parts of three more maps lead only to Brideswood.
  */
-const CUT_OFF_MAP = "spyder_brideswood";
-const CUT_OFF_MAP_DOOR = { mapKey: "spyder_paper_town", tileX: 39, tileY: 6, facing: "left" };
+const CUT_OFF_MAPS: Record<string, SavedLocation> = {
+  spyder_brideswood: { mapKey: "spyder_paper_town", tileX: 39, tileY: 6, facing: "left" },
+  spyder_dragonscave: LEATHER_TOWN_GATE,
+  spyder_dryadsgrove: LEATHER_TOWN_GATE,
+  spyder_routec: LEATHER_TOWN_GATE,
+};
 
 export interface OverworldInitData {
   mapKey?: string;
@@ -169,7 +175,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isLoaded = data.mapKey === undefined;
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
-    const saved = location?.mapKey === CUT_OFF_MAP ? CUT_OFF_MAP_DOOR : location;
+    const saved = location && (CUT_OFF_MAPS[location.mapKey] ?? location);
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
@@ -659,7 +665,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private leaveClosedTile(events: EventDef[]): void {
     const { tileX, tileY } = this.playerWalker;
     const isMap = (mapKey: string) =>
-      isKnownMap(mapKey) && !(this.isLoaded && mapKey === CUT_OFF_MAP);
+      isKnownMap(mapKey) && !(this.isLoaded && mapKey in CUT_OFF_MAPS);
     const tile = rescueTile(this.collision, events, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(
