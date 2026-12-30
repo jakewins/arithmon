@@ -15,7 +15,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import warnings
 from collections import deque
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from datetime import datetime, timedelta
@@ -147,7 +146,10 @@ def _prepare_process(scale: int) -> None:
     time.time = CLOCK.time
     time.perf_counter = CLOCK.perf_counter
 
+    import pygame_menu.sound
     import yaml
+
+    pygame_menu.sound.warn = lambda *_args: None  # It warns about the missing mixer in each menu.
 
     # The C parser gives the same data and starts the game 8 seconds sooner.
     yaml.SafeLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -191,7 +193,6 @@ class Game:
     ) -> None:
         self.out = (Path(out) if out else Path(sys.argv[0]).parent).resolve()
         _prepare_process(scale)
-        warnings.filterwarnings("ignore", message="pygame mixer")  # After upstream sets its own.
         self.frame = 0
         self.drawing = True
         self.dialog_log: list[dict[str, Any]] = []
@@ -505,8 +506,11 @@ class Game:
         ]
 
     def talk(self, slug: str) -> None:
-        """Walk next to an NPC, face it and press the interact key."""
-        for _ in range(10):
+        """Walk next to an NPC, face it and press the interact key.
+
+        An NPC that wanders may be out of reach for now, so this tries for a minute of game time.
+        """
+        for _ in range(120):
             npc = self.client.get_npc(slug)
             if npc is None:
                 raise DriverError(f"no NPC {slug}; {self.brief()}")
@@ -514,14 +518,15 @@ class Game:
             sides = {neighbor(at, letter): letter for letter in DIRS}
             path = self.find_path(sides)
             if path is None:
-                raise DriverError(f"cannot get next to {slug} at {at}; {self.brief()}")
+                self.step(30)
+                continue
             self.walk(path)
             if npc.tile_pos == at and self.tile in sides:
                 back = {"u": "down", "d": "up", "l": "right", "r": "left"}[sides[self.tile]]
                 self.turn(back)
                 self.press("a")
                 return
-        raise DriverError(f"{slug} moves too much to talk to")
+        raise DriverError(f"cannot get next to {slug}, now at {npc.tile_pos}; {self.brief()}")
 
     def dialog(self) -> str | None:
         """The full text of the open dialog page, or None."""
@@ -547,7 +552,10 @@ class Game:
         self.press("a")
 
     def read_dialogs(self, shot: str | None = None, seconds: float = 60) -> list[str]:
-        """Read pages until the player is free or must choose. `shot` saves each page as shot-N."""
+        """Read pages until the player is free, must choose, or gets another screen to look at.
+
+        `shot` saves each page as shot-N. state()["states"][0] names the screen on top.
+        """
         pages: list[str] = []
         end = self.frame + seconds * FPS
         while self.frame < end:
@@ -558,6 +566,9 @@ class Game:
                     self.shot(f"{shot}-{len(pages)}")
                 self.press("a")
             elif self.menu() or self.combat():
+                return pages
+            elif self.client.current_state.name.endswith("InfoState"):
+                self.step(30)
                 return pages
             elif self.is_free() and not self.busy_events():
                 return pages

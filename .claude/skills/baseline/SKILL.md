@@ -51,7 +51,8 @@ from driver import Game
 
 g = Game(map="spyder_paper_town", tile=(14, 8), party=[("nut", 5)], items={"potion": 1})
 g.walk_to(11, 14)
-print(g.talk("spyder_papertown_silver"), g.read_dialogs(shot="talk"))
+g.talk("spyder_papertown_silver")
+print(g.read_dialogs(shot="talk"))
 print(g.state())
 ```
 
@@ -60,7 +61,8 @@ print(g.state())
   intro variables out. `settle=False` returns before the map's own events have finished.
 - Move: `walk("uurr")`, `walk_one("u")` (False if blocked), `walk_to(x, y)`, `turn("left")`, `teleport`,
   `exits(tile)`, `teleports()`, `go_through(door)`.
-- Talk and choose: `talk(slug)`, `press("a")`, `dialog`, `read_dialogs(shot=...)`, `menu()`, `choose("yes")`.
+- Talk and choose: `talk(slug)`, `press("a")`, `dialog()`, `read_dialogs(shot=...)`, `menu()`, `choose("yes")`.
+  `read_dialogs` returns when the player is free, must choose, or gets another screen to look at.
 - Fight: `start_wild(slug, level)`, `start_trainer(slug)` (that NPC needs a party: `action("add_monster", ...)`),
   `wait_turn()`, `use_technique(name)`, `combat()`, `play_battle()`.
 - Look: `state()`, `variables()`, `party()`, `items()`, `npcs()`, `dialog_log`, `event_log`, `sound_log`,
@@ -74,9 +76,9 @@ What to watch for:
   player on a tile that no one can reach.
 - Try each side of a character or sign, and each branch of the event.
 - One `Game` per process. For a second setup, take an argument, as `baseline/battle/first_fight_billie` does.
-- Screenshots are 256x144. At `scale=1` small text is smudged and menu items sit a few pixels off. Use
-  `scale=5`, the size players get, when the feature is a menu or the text itself. It takes about twice
-  as long.
+- Screenshots are 256x144. At `scale=1` small text is smudged, menu items sit a few pixels off, and full
+  screens such as the journal lay out their text wrongly. Use `scale=5`, the size players get, when the
+  feature is a menu, a screen or the text itself. It takes about twice as long.
 - The red disc at the bottom right means that the controls are locked. At `scale=1` it is far too large.
 - There is no sound. `state()["music"]` and `sound_log` name what would play.
 - If `errors` is not empty, upstream itself complained. Put that in the baseline.
