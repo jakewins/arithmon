@@ -33,10 +33,10 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 6 | 67 | 25 | 0 |
-| Events | 2449 | 269 | 232 | 1948 | 0 |
+| Events | 2449 | 274 | 227 | 1948 | 0 |
 | Doors | 434 | 87 | 139 | 208 | 0 |
 | Walkability of maps | 98 | 13 | 60 | 25 | 0 |
-| Actions | 87 | 1 | 31 | 25 | 30 |
+| Actions | 87 | 3 | 29 | 25 | 30 |
 | Conditions | 39 | 0 | 8 | 5 | 26 |
 | Mechanics | 17 | 0 | 7 | 9 | 1 |
 | Screens | 20 | 0 | 4 | 7 | 9 |
@@ -50,8 +50,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Monsters | 261 | 219 | 27 | 15 | 0 |
 | Techniques | 235 | 37 | 190 | 8 | 0 |
 | Statuses | 30 | 0 | 0 | 28 | 2 |
-| Music | 13 | 0 | 0 | 12 | 1 |
-| Sounds played by events | 1 | 0 | 0 | 1 | 0 |
+| Music | 13 | 12 | 0 | 0 | 1 |
+| Sounds played by events | 1 | 1 | 0 | 0 | 0 |
 
 51 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
 Only 22 maps are real copies of upstream's layout.
@@ -99,7 +99,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | wayfarer_inn1 | missing |  | 43 |  |  |  |
 | wayfarer_inn2 | missing |  | 16 |  |  |  |
 | route4 | differs, placeholder map | 1487 | 56 | 0 / 5 / 51 | 200 extra, 193 lost, 0 trapped | 4 |
-| flower_city | differs, placeholder map | 2295 | 74 | 0 / 13 / 61 | 309 extra, 173 lost, 1 trapped | 25 |
+| flower_city | differs, placeholder map | 2295 | 74 | 1 / 12 / 61 | 309 extra, 173 lost, 1 trapped | 25 |
 | flower_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 25 extra, 0 lost, 0 trapped | 1 |
 | flower_scoop | differs, placeholder map | 85 | 7 | 0 / 2 / 5 | 36 extra, 0 lost, 0 trapped | 1 |
 | flower_petshop | differs, placeholder map | 174 | 16 | 0 / 0 / 16 | 17 extra, 12 lost, 0 trapped | 2 |
@@ -118,9 +118,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | nimrod_middle | differs, placeholder map | 484 | 38 | 0 / 1 / 37 | 32 extra, 131 lost, 0 trapped | 4 |
 | nimrod_top | differs, placeholder map | 506 | 23 | 0 / 1 / 22 | 0 extra, 205 lost, 0 trapped | 2 |
 | routed | missing |  | 10 |  |  |  |
-| dryadsgrove | differs, placeholder map | 2583 | 102 | 0 / 2 / 100 | 0 extra, 407 lost, 1 trapped | 9 |
+| dryadsgrove | differs, placeholder map | 2583 | 102 | 1 / 1 / 100 | 0 extra, 407 lost, 1 trapped | 9 |
 | route5 | differs, placeholder map | 2061 | 48 | 1 / 2 / 45 | 0 extra, 541 lost, 0 trapped | 2 |
-| timber_town | differs, placeholder map | 2416 | 44 | 0 / 10 / 34 | 362 extra, 363 lost, 1 trapped | 20 |
+| timber_town | differs, placeholder map | 2416 | 44 | 1 / 9 / 34 | 362 extra, 363 lost, 1 trapped | 20 |
 | timber_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 22 extra, 0 lost, 0 trapped | 1 |
 | timber_scoop | differs, placeholder map | 82 | 5 | 0 / 2 / 3 | 33 extra, 0 lost, 0 trapped | 1 |
 | timber_cafe | differs, placeholder map | 214 | 14 | 0 / 1 / 13 | 0 extra, 80 lost, 0 trapped | 1 |
@@ -153,13 +153,13 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routec | differs, placeholder map | 2193 | 58 | 0 / 1 / 57 | 0 extra, 56 lost, 1 trapped | 10 |
 | dragonscave | differs, placeholder map | 1466 | 42 | 0 / 2 / 40 | 0 extra, 328 lost, 1 trapped | 2 |
 | cotton_tunnel | differs |  | 34 | 1 / 4 / 29 | matches |  |
-| omnichannel1 | differs |  | 19 | 1 / 14 / 4 | 6 extra, 0 lost, 0 trapped | 2 |
+| omnichannel1 | differs |  | 19 | 2 / 13 / 4 | 6 extra, 0 lost, 0 trapped | 2 |
 | omnichannel2 | missing |  | 18 |  |  |  |
 | omnichannel3 | missing |  | 15 |  |  |  |
 | omnichannel4 | missing |  | 16 |  |  |  |
 | radiotower | missing |  | 13 |  |  |  |
 | routee | missing |  | 16 |  |  |  |
-| routeb | differs, placeholder map | 1599 | 23 | 0 / 3 / 20 | 361 extra, 126 lost, 0 trapped | 3 |
+| routeb | differs, placeholder map | 1599 | 23 | 1 / 2 / 20 | 361 extra, 126 lost, 0 trapped | 3 |
 | datacenter | differs, placeholder map | 530 | 53 | 0 / 3 / 50 | 0 extra, 155 lost, 0 trapped | 1 |
 | timber_walledgarden1 | missing |  | 29 |  |  |  |
 | timber_walledgarden2 | missing |  | 26 |  |  |  |
@@ -315,8 +315,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | pathfind | unverified | 179 | paper_scoop, paper_town, paper_daycare and 38 more |  |
 | pathfind_to_char | unverified | 177 | paper_town, cotton_town, cotton_scoop and 40 more |  |
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
-| play_music | differs | 75 | bedroom, paper_scoop, downstairs and 71 more | Remembers the name so music_playing works. Nothing is heard. |
-| play_sound | differs | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | Writes to the log. Nothing is heard. |
+| play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
+| play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
 | random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables are partly made up. Battle background comes from the map entry, not set_environment. |
@@ -434,7 +434,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | character-creation | unverified | CutsceneScene with start_tuxemon.yaml |
 | dialog | differs | One box style at the bottom. No portraits, top or centre placement. |
 | choice-menu | unverified | translatedDialogChoice.ts |
-| pause-menu | differs | Has Tuxemon, Journal, Bag, Save and Close. Upstream adds missions, phone, player card and options. |
+| pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
 | monster-info | unverified | MonsterInfoScene |
 | bag | differs | BagScene has no use for key items, morphs or technique machines. |
@@ -2125,19 +2125,19 @@ Known by those monsters at some level, taught by an item, or given to a trainer.
 
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
-| music_home | missing | bedroom | music/All of Us.ogg |  |
-| music_cathedral_theme | missing | paper_scoop | music/JRPG_royalCourt_loop.ogg |  |
-| music_town_theme | missing | paper_town | music/JRPG_town_loop.ogg |  |
-| music_the_wild_places | missing | brideswood | music/peasant_kingdom.ogg |  |
-| music_city_park | missing | citypark | music/back34.mp3 |  |
-| music_07_town | missing | flower_city | music/JRPG-OSTR2/07 - Town.ogg |  |
-| music_jester_theme | missing | mansion | music/Jester Theme.mp3 |  |
-| music_dojo_theme | missing | dojo1 | music/taking_poison.ogg |  |
-| music_10_empire | missing | nimrod_bottom | music/JRPG-OSTR2/10 - The Empire.ogg |  |
+| music_home | matches | bedroom | music/All of Us.ogg |  |
+| music_cathedral_theme | matches | paper_scoop | music/JRPG_royalCourt_loop.ogg |  |
+| music_town_theme | matches | paper_town | music/JRPG_town_loop.ogg |  |
+| music_the_wild_places | matches | brideswood | music/peasant_kingdom.ogg |  |
+| music_city_park | matches | citypark | music/back34.mp3 |  |
+| music_07_town | matches | flower_city | music/JRPG-OSTR2/07 - Town.ogg |  |
+| music_jester_theme | matches | mansion | music/Jester Theme.mp3 |  |
+| music_dojo_theme | matches | dojo1 | music/taking_poison.ogg |  |
+| music_10_empire | matches | nimrod_bottom | music/JRPG-OSTR2/10 - The Empire.ogg |  |
 | lunar_joyride.mp3 | unverified | routed | music/unknown | upstream has no such record |
-| music_mystic_island | missing | dryadsgrove | music/JRPG_mysticIsle.ogg |  |
-| music_18_nighttide_waltz | missing | timber_town | music/JRPG-OSTR2/18 - Nighttide Waltz.ogg |  |
-| music_omnichannel | missing | scoop1 | music/JRPG_docks_loop.ogg |  |
+| music_mystic_island | matches | dryadsgrove | music/JRPG_mysticIsle.ogg |  |
+| music_18_nighttide_waltz | matches | timber_town | music/JRPG-OSTR2/18 - Nighttide Waltz.ogg |  |
+| music_omnichannel | matches | scoop1 | music/JRPG_docks_loop.ogg |  |
 
 ## Sounds
 
@@ -2145,7 +2145,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
-| coinecho | missing | cotton_cafe | sounds/setting/coinecho.wav |  |
+| coinecho | matches | cotton_cafe | sounds/setting/coinecho.wav |  |
 
 ## Signs and objects
 

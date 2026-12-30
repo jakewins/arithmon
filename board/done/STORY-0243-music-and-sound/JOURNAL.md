@@ -58,3 +58,11 @@ Left as they are:
 - If an event blocks from a map's first frame until a battle starts, the map's tune never comes back there, because its
   event stays on cooldown in `engine.ts`. The reviewer found it by placing the player in a trainer's line of sight. No
   door leads into such a place, so a player should not meet it.
+
+## 2026-12-30: second review, passed
+
+The three todos are fixed and all facts were checked again or carried over from the first review, see `QA.md`. The
+inventory is regenerated: 12 of 13 tunes and `coinecho` match.
+
+Found on the way, not from this story: the Cotton Town door to the Cotton tunnel (2,35) throws the player back at once.
+They arrive at (35,3) still facing up, and that is the way out. For STORY-0310.
