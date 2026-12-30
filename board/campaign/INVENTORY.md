@@ -33,12 +33,12 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 10 | 63 | 25 | 0 |
-| Events | 2449 | 271 | 231 | 1947 | 0 |
+| Events | 2449 | 278 | 231 | 1940 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
 | Actions | 87 | 32 | 26 | 21 | 8 |
-| Conditions | 39 | 11 | 9 | 4 | 15 |
-| Mechanics | 19 | 7 | 8 | 4 | 0 |
+| Conditions | 39 | 12 | 8 | 4 | 15 |
+| Mechanics | 19 | 7 | 9 | 3 | 0 |
 | Screens | 23 | 3 | 14 | 6 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -75,8 +75,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | paper_manor | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
-| route1 | differs |  | 25 | 10 / 9 / 6 | matches | 2 |
-| cotton_town | differs |  | 48 | 30 / 15 / 3 | matches | 5 |
+| route1 | differs |  | 25 | 12 / 9 / 4 | matches | 2 |
+| cotton_town | differs |  | 48 | 32 / 15 / 1 | matches | 5 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
 | cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
 | healing_center | differs |  | 13 | 2 / 1 / 10 | matches |  |
@@ -84,7 +84,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
 | cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
 | route2 | differs |  | 59 | 50 / 9 / 0 | matches |  |
-| citypark | differs |  | 70 | 6 / 0 / 64 | matches | 1 |
+| citypark | differs |  | 70 | 8 / 0 / 62 | matches | 1 |
 | citypark_house1 | missing |  | 5 |  |  |  |
 | leather_town | differs, placeholder map | 2490 | 56 | 1 / 10 / 45 | 243 extra, 434 lost, 2 trapped | 24 |
 | leather_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 25 extra, 0 lost, 0 trapped | 1 |
@@ -152,7 +152,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_hospital3 | differs, placeholder map | 283 | 13 | 0 / 0 / 13 | 0 extra, 58 lost, 0 trapped | 2 |
 | routec | differs, placeholder map | 2193 | 58 | 0 / 1 / 57 | 0 extra, 56 lost, 1 trapped | 10 |
 | dragonscave | differs, placeholder map | 1466 | 42 | 0 / 2 / 40 | 0 extra, 328 lost, 1 trapped | 2 |
-| cotton_tunnel | differs |  | 34 | 1 / 4 / 29 | matches |  |
+| cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
 | omnichannel1 | differs |  | 19 | 2 / 13 / 4 | matches | 2 |
 | omnichannel2 | missing |  | 18 |  |  |  |
 | omnichannel3 | missing |  | 15 |  |  |  |
@@ -312,7 +312,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
-| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment. |
+| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). |
 | random_integer | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
 | remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
@@ -376,7 +376,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | check_evolution | unverified | 1 | every map |  |
 | check_max_tech | unverified | 1 | every map |  |
 | check_party_parameter | unverified | 14 | dojo1 |  |
-| check_world | differs | 3 | every map | Ignores the layer value it is given. |
+| check_world | differs | 3 | every map | Without a colour it is true when there is no tint. Upstream's is then always true, so the night takes away the colour of a flashback. |
 | cooldown_days | missing | 2 | candy_town | Not registered. An event that names it breaks. |
 | current_state | unverified | 13 | dojo1, every map |  |
 | environment_is | unverified | 74 | paper_town, route1, cotton_town and 49 more |  |
@@ -393,7 +393,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |
 | step_tracker | differs | 1 | every map | Always false. |
 | tile_property_updated | differs | 2 | every map | Reads a flag, not a tile. |
-| time_is | differs | 43 | paper_town, route1, cotton_town and 17 more | Knows stage_of_day with equals only. The campaign also asks for daytime. |
+| time_is | matches | 43 | paper_town, route1, cotton_town and 17 more | Every fact of the clock, with equals only: the campaign uses nothing else. Another operator is an error. |
 | tracker | missing | 5 | leather_town, flower_city, timber_town and 1 more | Not registered. An event that names it breaks. |
 | variable_set | unverified | 728 | new game, bedroom, paper_scoop and 70 more |  |
 
@@ -410,7 +410,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | event-loop | matches | Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
-| day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
+| day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
 | item-effects | differs | Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet. |

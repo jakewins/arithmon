@@ -60,3 +60,8 @@ now checks that the cafe keeps the last one. Both Route 2 scripts pass.
 - The stories of Leather Town and the Nimrod tower (B10, B11): their events are not in our maps yet. The test covers
   their form: a colour outside and inside, at night.
 - The inventory was run but its output is not committed; that is the coordinator's step.
+
+## 2026-12-30: review passed
+
+See QA.md. Rebased on `main` 970b2adf: `session.ts` keeps the kennels of STORY-0248 without `timeStage`, and the audit keeps
+both notes. `qa/paper-scoop-talk-dante-test.ts` failed once while another script ran, and passed three times alone.
