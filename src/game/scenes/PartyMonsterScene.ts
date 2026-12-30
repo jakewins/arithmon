@@ -3,6 +3,7 @@ import type { DebugStateProvider } from "../debug";
 import { MONSTERS } from "../data/monsters";
 import { t } from "../i18n";
 import type { Monster } from "../model/Monster";
+import { COLD_TASTES, WARM_TASTES } from "../model/traits";
 import { getUnits, heightText, weightText } from "../units";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { onMenuKey } from "../ui/keys";
@@ -11,7 +12,7 @@ import { announceScreen } from "../ui/screens";
 import { addText, BODY, withColor } from "../ui/textStyle";
 
 // The page of a monster in the party, as upstream/tuxemon/states/monster_info.py. The places are in
-// baseline/ui/monster-info, B8 to B16. Gender, tastes, bond and origin come with STORY-0246.
+// baseline/ui/monster-info, B8 to B16. The origin comes with STORY-0412.
 
 const DARK = "#553b00";
 const LIGHT = "#80672b";
@@ -19,11 +20,16 @@ const FRAME = 0xa8a088;
 const PAPER = 0xf8f8d8;
 const FIELD = 0xe0f0d0;
 const LINE = 0xb8d0a0;
+const BETTER = 0x349070;
+const WORSE = 0xb03040;
 
 const LABEL_X = 84;
 const WEIGHT_X = 126;
+const TASTE_X = 90;
+const TYPE_X = 149;
 const STAT_X = 170;
-const STAT_RIGHT = 228;
+const STAT_RIGHT = 231;
+const STAT_SIGN_X = 208;
 const STAT_TOP = 35;
 const STAT_H = 13;
 
@@ -101,29 +107,43 @@ export class PartyMonsterScene extends Scene implements DebugStateProvider {
       size(LABEL_X, ownHeight(def.heightCm)),
       label(WEIGHT_X, 28, "weight"),
       size(WEIGHT_X, ownWeight(def.weightKg)),
+      label(LABEL_X, 50, "tastes"),
       label(LABEL_X, 81, "exp_to_next_level"),
       value(LABEL_X, 90, `${earned.toLocaleString("en")}/`),
       value(LABEL_X + 8, 100, needed.toLocaleString("en")),
     ]);
     const stats = [
-      ["short_hp", monster.maxHp],
-      ["armour", monster.armor],
-      ["dodge", monster.dodge],
-      ["melee", monster.melee],
-      ["ranged", monster.ranged],
-      ["speed", monster.speed],
+      ["short_hp", "maxHp"],
+      ["armour", "armor"],
+      ["dodge", "dodge"],
+      ["melee", "melee"],
+      ["ranged", "ranged"],
+      ["speed", "speed"],
     ] as const;
-    for (const [i, [key, amount]] of stats.entries()) {
+    const { warm, cold } = monster.traits;
+    if (warm) this.page.add([value(TASTE_X, 59, t(`taste_${warm}`)), this.sign(TASTE_X, 59, true)]);
+    if (cold)
+      this.page.add([value(TASTE_X, 68, t(`taste_${cold}`)), this.sign(TASTE_X, 68, false)]);
+    for (const [i, [key, stat]] of stats.entries()) {
       const y = STAT_TOP + i * STAT_H;
-      this.page.add([label(STAT_X, y + 1, key), value(STAT_RIGHT, y, amount, true)]);
+      this.page.add([label(STAT_X, y + 1, key), value(STAT_RIGHT, y, monster[stat], true)]);
+      // Upstream draws the minus over the plus if both tastes are for one value.
+      if (cold && COLD_TASTES[cold].stat === stat) this.page.add(this.sign(STAT_SIGN_X, y, false));
+      else if (warm && WARM_TASTES[warm].stat === stat) {
+        this.page.add(this.sign(STAT_SIGN_X, y, true));
+      }
     }
     for (const [i, type] of def.types.entries()) {
-      const y = 50 + i * 14;
-      this.page.add([
-        addElementIcon(this, LABEL_X, y, type),
-        addLine(this, LABEL_X + 16, y + 4, t(type)).setColor(DARK),
-      ]);
+      this.page.add(addElementIcon(this, TYPE_X, 62 - i * 14, type));
     }
+  }
+
+  /** A plus or a minus before a text of BODY that begins at `x`. */
+  private sign(x: number, y: number, isPlus: boolean): Phaser.GameObjects.Graphics {
+    const sign = this.add.graphics().fillStyle(isPlus ? BETTER : WORSE);
+    sign.fillRect(x - 7, y + 3, 6, 2);
+    if (isPlus) sign.fillRect(x - 5, y + 1, 2, 6);
+    return sign;
   }
 
   getDebugState(): Record<string, unknown> {

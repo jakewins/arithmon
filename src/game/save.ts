@@ -11,6 +11,7 @@ import { addItem, type Inventory } from "./item/inventory";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
 import { Monster } from "./model/Monster";
 import type { StatusInstance } from "./data/statuses";
+import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
 import { MAP_REGISTRY } from "./data/maps";
 import { MONSTERS } from "./data/monsters";
@@ -39,6 +40,8 @@ interface SavedMonster {
   techniques: string[];
   /** Not in saves from before the slots. */
   status?: StatusInstance[];
+  /** Not in saves from before monsters had tastes. */
+  traits?: Traits;
 }
 
 export interface SavedLocation {
@@ -117,20 +120,54 @@ function serializeMonster(m: Monster): SavedMonster {
     currentHp: m.currentHp,
     techniques: m.techniques.map((t) => t.slug),
     status: m.status,
+    traits: m.traits,
   };
 }
 
 /** Rebuild saved monsters. One whose species is gone is left out, so that the rest still loads. */
-function deserializeMonsters(saved: SavedMonster[]): Monster[] {
+function deserializeMonsters(saved: SavedMonster[], seedOf: SeedOf): Monster[] {
   const known = saved.filter((s) => MONSTERS[s.slug]);
   for (const s of saved) {
     if (!MONSTERS[s.slug]) console.warn(`save: no monster "${s.slug}", it is left out`);
   }
-  return known.map(deserializeMonster);
+  return known.map((s) => deserializeMonster(s, seedOf));
 }
 
-function deserializeMonster(s: SavedMonster): Monster {
-  const m = Monster.spawn(s.slug, s.level);
+type SeedOf = (monster: SavedMonster) => string;
+
+/**
+ * A save has no ids for monsters. The seed for a monster's traits is the player, its kind, and how many of the kind
+ * came before it in the save. So each load gives the same traits, also after the party was put in another order.
+ */
+function countingSeeds(player: string): SeedOf {
+  const counts = new Map<string, number>();
+  return ({ slug }) => {
+    const count = counts.get(slug) ?? 0;
+    counts.set(slug, count + 1);
+    return `${player}/${slug}/${count}`;
+  };
+}
+
+/** Its health is the same share as before, and it does not faint. */
+function healthAfterChange(currentHp: number, before: number, now: number): number {
+  return currentHp > 0 ? Math.max(1, Math.round((currentHp / before) * now)) : 0;
+}
+
+function deserializeMonster(s: SavedMonster, seedOf: SeedOf): Monster {
+  if (!s.traits) return deserializeOldMonster(s, seedOf(s));
+  return withSavedState(Monster.spawn(s.slug, s.level, s.traits), s);
+}
+
+/** Like all monsters then, it had no traits. It gets them now, so that trainers have no edge over the player. */
+function deserializeOldMonster(s: SavedMonster, seed: string): Monster {
+  const before = withSavedState(Monster.spawn(s.slug, s.level, PLAIN_TRAITS), s);
+  const traits = traitsForOldMonster(s.slug, before.level, seed);
+  const now = withSavedState(Monster.spawn(s.slug, s.level, traits), s);
+  now.currentHp = healthAfterChange(before.currentHp, before.maxHp, now.maxHp);
+  return now;
+}
+
+function withSavedState(m: Monster, s: SavedMonster): Monster {
   // Restore XP (may trigger level-ups if save was mid-level)
   const xpDiff = s.totalXp - m.totalXp;
   if (xpDiff > 0) m.addXp(xpDiff);
@@ -335,12 +372,16 @@ function restoreParts(data: SaveData) {
   for (const slug of data.monsterRegistry.seen) markSeen(monsterRegistry, slug);
   for (const slug of data.monsterRegistry.caught) markCaught(monsterRegistry, slug);
 
+  const seedOf = countingSeeds(data.player.name);
+  const monsters = deserializeMonsters(data.player.monsters, seedOf);
   const kennels: Kennels = {};
-  for (const [name, { monsters, visible, limit }] of Object.entries(data.kennels ?? {})) {
-    kennels[name] = { monsters: deserializeMonsters(monsters), visible, limit };
+  for (const [name, { monsters: boxed, visible, limit }] of Object.entries(data.kennels ?? {})) {
+    kennels[name] = { monsters: deserializeMonsters(boxed, seedOf), visible, limit };
   }
   createKennel(kennels, SHELTER);
-  for (const monster of deserializeMonsters(data.monsterStorage)) storeMonster(kennels, monster);
+  for (const monster of deserializeMonsters(data.monsterStorage, seedOf)) {
+    storeMonster(kennels, monster);
+  }
 
   return {
     location: restoreLocation(data.location),
@@ -351,7 +392,7 @@ function restoreParts(data: SaveData) {
     ),
     monsterRegistry,
     kennels,
-    monsters: deserializeMonsters(data.player.monsters),
+    monsters,
     variables: Object.entries(data.player.variables),
     battleResults: data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {}),
   };

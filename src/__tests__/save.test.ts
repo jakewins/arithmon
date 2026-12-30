@@ -20,27 +20,7 @@ import { Monster } from "../game/model/Monster";
 import { MONSTERS } from "../game/data/monsters";
 import { addItem } from "../game/item/inventory";
 import { bagOf, LOCKER, session, type BattleResult } from "../game/session";
-
-// In-memory localStorage shim for vitest's node environment. save.ts wraps
-// every storage call in try/catch, but we want the actual round-trip
-// behaviour exercised here.
-class MemoryStorage {
-  isFull = false;
-  private store = new Map<string, string>();
-  getItem(key: string): string | null {
-    return this.store.get(key) ?? null;
-  }
-  setItem(key: string, value: string): void {
-    if (this.isFull) throw new Error("QuotaExceededError");
-    this.store.set(key, value);
-  }
-  removeItem(key: string): void {
-    this.store.delete(key);
-  }
-  clear(): void {
-    this.store.clear();
-  }
-}
+import { MemoryStorage } from "./_memoryStorage";
 
 let storage: MemoryStorage;
 
@@ -244,15 +224,13 @@ describe("saves", () => {
     const facts = session.player.monsters.map((m) => ({
       slug: m.slug,
       level: m.level,
-      hp: m.currentHp,
       techniques: m.techniques.map((t) => t.slug),
     }));
     expect(facts).toEqual([
-      { slug: "squabbit", level: 9, hp: 30, techniques: ["scratch", "pounce", "bodySlam"] },
+      { slug: "squabbit", level: 9, techniques: ["scratch", "pounce", "bodySlam"] },
       {
         slug: "squabbit",
         level: 9,
-        hp: 30,
         techniques: ["thunderball", "shadowBoxing", "quicksand", "fledgling"],
       },
     ]);

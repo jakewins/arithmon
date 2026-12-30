@@ -17,7 +17,7 @@ class EvolutionAction implements EventAction {
       const mon = party[i];
       const species = evolutionAtLevel(MONSTERS[mon.slug], mon.level);
       if (!species) continue;
-      const evolved = Monster.spawn(species, mon.level);
+      const evolved = Monster.spawn(species, mon.level, mon.traits);
       evolved.currentHp = Math.min(mon.currentHp, evolved.maxHp);
       evolved.totalXp = mon.totalXp;
       evolved.bond = mon.bond;

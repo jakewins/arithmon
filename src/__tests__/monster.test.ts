@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS } from "../game/model/traits";
 import { xpForLevel } from "../game/combat/formula";
 import { MONSTERS, evolutionAtLevel } from "../game/data/monsters";
 import { TECHNIQUES } from "../game/data/techniques";
@@ -9,7 +10,7 @@ describe("Monster.spawn", () => {
     // rockitten uses the upstream "hunter" shape:
     //   hp=5, melee=8, ranged=4, armor=4, dodge=8, speed=7
     // stat = base * (level + 7) = base * 12
-    const m = Monster.spawn("rockitten", 5);
+    const m = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
     expect(m.slug).toBe("rockitten");
     expect(m.name).toBe("Rockitten");
     expect(m.level).toBe(5);

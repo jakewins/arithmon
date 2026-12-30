@@ -8,6 +8,7 @@ import {
   rollFlee,
 } from "../game/combat/formula";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS } from "../game/model/traits";
 import { TECHNIQUES } from "../game/data/techniques";
 
 describe("calculateDamage", () => {
@@ -15,8 +16,8 @@ describe("calculateDamage", () => {
     // rockitten (hunter): melee 8, ranged 4, armor 4, dodge 8 — scaled by lvl+7 = 12
     // ram is melee, power 1.5, normal element. normal vs earth = 1x.
     // floor((7 + 5) * (8*12) * 1.5 / (4*12)) = floor(12 * 96 * 1.5 / 48) = floor(36) = 36
-    const attacker = Monster.spawn("rockitten", 5);
-    const defender = Monster.spawn("rockitten", 5);
+    const attacker = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
+    const defender = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
     const technique = TECHNIQUES["ram"];
 
     expect(calculateDamage(attacker, technique, defender, 1.5)).toEqual({
@@ -36,9 +37,9 @@ describe("calculateDamage", () => {
   });
 
   it("applies element effectiveness multipliers", () => {
-    const ignibus = Monster.spawn("ignibus", 5);
-    const budaye = Monster.spawn("budaye", 5); // wood
-    const grintot = Monster.spawn("grintot", 5); // earth
+    const ignibus = Monster.spawn("ignibus", 5, PLAIN_TRAITS);
+    const budaye = Monster.spawn("budaye", 5, PLAIN_TRAITS); // wood
+    const grintot = Monster.spawn("grintot", 5, PLAIN_TRAITS); // earth
     const ember = TECHNIQUES["ember"]; // fire, ranged
 
     const vsWood = calculateDamage(ignibus, ember, budaye, 1.4);
@@ -51,8 +52,8 @@ describe("calculateDamage", () => {
   });
 
   it("melee techniques use attacker.melee vs defender.armor", () => {
-    const att = Monster.spawn("rockitten", 5); // hunter: melee 96, ranged 48
-    const def = Monster.spawn("grintot", 5); // brute: armor 84, dodge 60
+    const att = Monster.spawn("rockitten", 5, PLAIN_TRAITS); // hunter: melee 96, ranged 48
+    const def = Monster.spawn("grintot", 5, PLAIN_TRAITS); // brute: armor 84, dodge 60
     const ram = TECHNIQUES["ram"]; // melee, power 1.5, normal element vs earth = 1x
 
     // floor((7+5) * 96 * 1.5 / 84) = floor(20.57) = 20
@@ -60,8 +61,8 @@ describe("calculateDamage", () => {
   });
 
   it("ranged techniques use attacker.ranged vs defender.dodge", () => {
-    const att = Monster.spawn("ignibus", 5); // polliwog: melee 48, ranged 96
-    const def = Monster.spawn("grintot", 5); // brute: armor 84, dodge 60
+    const att = Monster.spawn("ignibus", 5, PLAIN_TRAITS); // polliwog: melee 48, ranged 96
+    const def = Monster.spawn("grintot", 5, PLAIN_TRAITS); // brute: armor 84, dodge 60
     const psybeam = TECHNIQUES["psybeam"]; // ranged, power 1.8, cosmic vs earth = 1x
 
     // floor((7+5) * 96 * 1.8 / 60) = floor(34.56) = 34

@@ -9,11 +9,11 @@ describe("CombatMachine", () => {
   let machine: CombatMachine;
 
   beforeEach(() => {
+    // All attacks hit, and both monsters have the same stats.
+    vi.spyOn(Math, "random").mockReturnValue(0.1);
     player = Monster.spawn("rockitten", 5);
     enemy = Monster.spawn("rockitten", 5);
     machine = new CombatMachine(player, enemy);
-    // Make all attacks hit
-    vi.spyOn(Math, "random").mockReturnValue(0.1);
   });
 
   afterEach(() => {

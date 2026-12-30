@@ -3,21 +3,15 @@ import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
 import { freshStatStages, type StatStages } from "../combat/statStages";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
+import { drawTraits, statsAt, type MonsterStatsSnapshot, type Traits } from "./traits";
+
+export type { MonsterStatsSnapshot };
 
 /** Ids differ after each page load, so that an old id in a saved variable finds no other monster. */
 const ID_PREFIX = `mon-${Date.now().toString(36)}`;
 let nextMonsterId = 1;
 
 export const MAX_TECHNIQUES = 4;
-
-export interface MonsterStatsSnapshot {
-  maxHp: number;
-  melee: number;
-  ranged: number;
-  armor: number;
-  dodge: number;
-  speed: number;
-}
 
 export interface LevelUpResult {
   newLevel: number;
@@ -60,12 +54,13 @@ export class Monster {
   readonly slug: string;
   readonly name: string;
   level: number;
-  maxHp: number;
-  melee: number;
-  ranged: number;
-  armor: number;
-  dodge: number;
-  speed: number;
+  readonly traits: Traits;
+  maxHp!: number;
+  melee!: number;
+  ranged!: number;
+  armor!: number;
+  dodge!: number;
+  speed!: number;
   techniques: TechniqueDef[];
   totalXp: number;
   currentHp: number;
@@ -91,7 +86,7 @@ export class Monster {
     slug: string,
     name: string,
     level: number,
-    stats: MonsterStatsSnapshot,
+    traits: Traits,
     techniques: TechniqueDef[],
     totalXp: number,
   ) {
@@ -99,36 +94,23 @@ export class Monster {
     this.slug = slug;
     this.name = name;
     this.level = level;
-    this.maxHp = stats.maxHp;
-    this.melee = stats.melee;
-    this.ranged = stats.ranged;
-    this.armor = stats.armor;
-    this.dodge = stats.dodge;
-    this.speed = stats.speed;
+    this.traits = traits;
+    this.setStats();
     this.techniques = techniques;
     this.totalXp = totalXp;
-    this.currentHp = stats.maxHp;
+    this.currentHp = this.maxHp;
   }
 
-  static spawn(slug: string, level: number): Monster {
+  /** A new monster. Its traits are drawn, unless it gets those of another one. */
+  static spawn(slug: string, level: number, traits: Traits = drawTraits()): Monster {
     const def = MONSTERS[slug];
     if (!def) throw new Error(`Unknown monster: ${slug}`);
-
-    const scale = (base: number) => base * (level + 7);
-    const stats: MonsterStatsSnapshot = {
-      maxHp: scale(def.baseStats.hp),
-      melee: scale(def.baseStats.melee),
-      ranged: scale(def.baseStats.ranged),
-      armor: scale(def.baseStats.armor),
-      dodge: scale(def.baseStats.dodge),
-      speed: scale(def.baseStats.speed),
-    };
 
     return new Monster(
       def.slug,
       def.name,
       level,
-      stats,
+      traits,
       techniquesAt(def, level),
       xpForLevel(level),
     );
@@ -156,6 +138,10 @@ export class Monster {
     const range = nextLevelXp - currentLevelXp;
     if (range <= 0) return 1;
     return Math.min(1, (this.totalXp - currentLevelXp) / range);
+  }
+
+  private setStats(): void {
+    Object.assign(this, statsAt(this.slug, this.level, this.traits));
   }
 
   private snapshot(): MonsterStatsSnapshot {
@@ -208,13 +194,7 @@ export class Monster {
     const oldStats = this.snapshot();
 
     this.level++;
-    const scale = (base: number) => base * (this.level + 7);
-    this.maxHp = scale(def.baseStats.hp);
-    this.melee = scale(def.baseStats.melee);
-    this.ranged = scale(def.baseStats.ranged);
-    this.armor = scale(def.baseStats.armor);
-    this.dodge = scale(def.baseStats.dodge);
-    this.speed = scale(def.baseStats.speed);
+    this.setStats();
 
     // Learn new moves at this level
     const newMoves: TechniqueDef[] = [];

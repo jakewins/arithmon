@@ -564,7 +564,7 @@ function callOf(monster: Monster): string {
 /** What a monster would gain and learn, without a change to it. */
 function previewXp(monster: Monster, xp: number) {
   const gained = Math.floor(xp * monster.expModifier);
-  const copy = Monster.spawn(monster.slug, monster.level);
+  const copy = Monster.spawn(monster.slug, monster.level, monster.traits);
   copy.totalXp = monster.totalXp;
   copy.techniques = [...monster.techniques];
   return { gained, ...copy.addXp(gained) };

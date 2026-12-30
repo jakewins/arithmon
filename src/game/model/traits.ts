@@ -1,0 +1,126 @@
+import { MONSTERS } from "../data/monsters";
+import { roundHalfToEven } from "../units";
+
+// What makes a monster different from others of its kind. It is drawn once and kept for life.
+// Upstream's tuxemon/monster/stats.py and tuxemon/taste.py; baseline/mechanic/taste.
+
+export interface MonsterStatsSnapshot {
+  maxHp: number;
+  melee: number;
+  ranged: number;
+  armor: number;
+  dodge: number;
+  speed: number;
+}
+export type StatName = keyof MonsterStatsSnapshot;
+
+interface Taste {
+  stat: StatName;
+  factor: number;
+  /** Its share when a taste is drawn. */
+  weight: number;
+}
+
+/** Upstream's db/taste/taste.yaml. Their names are the messages `taste_<slug>`. */
+export const WARM_TASTES = {
+  peppy: { stat: "speed", factor: 1.1, weight: 1 },
+  salty: { stat: "melee", factor: 1.1, weight: 1 },
+  hearty: { stat: "armor", factor: 1.1, weight: 1 },
+  zesty: { stat: "ranged", factor: 1.1, weight: 1 },
+  refined: { stat: "dodge", factor: 1.1, weight: 1 },
+  savory: { stat: "maxHp", factor: 1.05, weight: 0.4 },
+} satisfies Record<string, Taste>;
+
+export const COLD_TASTES = {
+  mild: { stat: "speed", factor: 0.9, weight: 1 },
+  sweet: { stat: "melee", factor: 0.9, weight: 1 },
+  soft: { stat: "armor", factor: 0.9, weight: 1 },
+  flakey: { stat: "ranged", factor: 0.9, weight: 1 },
+  dry: { stat: "dodge", factor: 0.9, weight: 1 },
+  bland: { stat: "maxHp", factor: 0.95, weight: 0.4 },
+} satisfies Record<string, Taste>;
+
+export interface Traits {
+  /** Added to each stat before the tastes, from 0 to MAX_INDIVIDUAL. */
+  individual: MonsterStatsSnapshot;
+  warm: keyof typeof WARM_TASTES | null;
+  /** Null only for some monsters of old saves: see `traitsForOldMonster`. */
+  cold: keyof typeof COLD_TASTES | null;
+}
+
+export const MAX_INDIVIDUAL = 15;
+const STAT_NAMES: StatName[] = ["maxHp", "armor", "dodge", "melee", "ranged", "speed"];
+
+function fromEachStat(valueOf: (stat: StatName) => number): MonsterStatsSnapshot {
+  const entries = STAT_NAMES.map((stat) => [stat, valueOf(stat)]);
+  return Object.fromEntries(entries) as MonsterStatsSnapshot;
+}
+
+/** No random part and no tastes: the lowest stats that a kind has. Every monster was so once. */
+export const PLAIN_TRAITS: Traits = { individual: fromEachStat(() => 0), warm: null, cold: null };
+
+/** `random` gives numbers as Math.random does. */
+export function drawTraits(random: () => number = Math.random): Traits {
+  return {
+    individual: fromEachStat(() => Math.floor(random() * (MAX_INDIVIDUAL + 1))),
+    warm: drawTaste(WARM_TASTES, random),
+    cold: drawTaste(COLD_TASTES, random),
+  };
+}
+
+function drawTaste<Slug extends string>(
+  tastes: Record<Slug, Taste>,
+  random: () => number,
+): Slug | null {
+  const all = Object.entries<Taste>(tastes) as [Slug, Taste][];
+  let left = random() * all.reduce((sum, [, { weight }]) => sum + weight, 0);
+  for (const [slug, { weight }] of all) {
+    left -= weight;
+    if (left < 0) return slug;
+  }
+  return all[all.length - 1][0];
+}
+
+export function statsAt(slug: string, level: number, traits: Traits): MonsterStatsSnapshot {
+  const { hp, ...others } = MONSTERS[slug].baseStats;
+  const shape = { maxHp: hp, ...others };
+  // The cold one first, as upstream: each step rounds.
+  const tastes: Taste[] = [];
+  if (traits.cold) tastes.push(COLD_TASTES[traits.cold]);
+  if (traits.warm) tastes.push(WARM_TASTES[traits.warm]);
+  return fromEachStat((stat) =>
+    tastes
+      .filter((taste) => taste.stat === stat)
+      .reduce(
+        (value, { factor }) => roundHalfToEven(value * factor),
+        shape[stat] * (level + 7) + traits.individual[stat],
+      ),
+  );
+}
+
+/**
+ * For a monster of a save from before monsters had traits. The same seed always gives the same traits, and no stat
+ * is below the one it had: the random part makes up for the cold taste, or the monster has no cold taste.
+ */
+export function traitsForOldMonster(slug: string, level: number, seed: string): Traits {
+  const traits = drawTraits(seededRandom(seed));
+  const { stat } = COLD_TASTES[traits.cold!];
+  const before = statsAt(slug, level, PLAIN_TRAITS)[stat];
+  for (let value = traits.individual[stat]; value <= MAX_INDIVIDUAL; value++) {
+    const lifted = { ...traits, individual: { ...traits.individual, [stat]: value } };
+    if (statsAt(slug, level, lifted)[stat] >= before) return lifted;
+  }
+  return { ...traits, cold: null };
+}
+
+/** FNV-1a makes a number of the text, and mulberry32 a row of random numbers from it. */
+function seededRandom(seed: string): () => number {
+  let state = 0x811c9dc5;
+  for (const char of seed) state = Math.imul(state ^ char.codePointAt(0)!, 0x01000193);
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
+  };
+}

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS } from "../game/model/traits";
 import { xpForLevel } from "../game/combat/formula";
 import { CombatMachine, type PlayerAction } from "../game/combat/machine";
 import { createInventory, addItem } from "../game/item/inventory";
@@ -51,7 +52,7 @@ describe("Monster XP system", () => {
 
   it("recalculates stats on level-up", () => {
     // rockitten = hunter shape, base hp = 5
-    const m = Monster.spawn("rockitten", 5);
+    const m = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
     const oldMaxHp = m.maxHp; // 5 * 12 = 60
     const xpNeeded = xpForLevel(6) - xpForLevel(5);
     m.addXp(xpNeeded);
@@ -62,7 +63,7 @@ describe("Monster XP system", () => {
 
   // baseline/mechanic/experience B9 and B11.
   it("gives no health with a level, and loses what is over", () => {
-    const m = Monster.spawn("rockitten", 5);
+    const m = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
     m.currentHp = 40;
     m.addXp(1200);
     expect(m).toMatchObject({ level: 10, totalXp: 1000, currentHp: 40, maxHp: 85 });
