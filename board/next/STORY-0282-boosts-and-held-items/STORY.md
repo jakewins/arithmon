@@ -38,6 +38,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
+- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
 - [ ] Tests for each effect with upstream's numbers.
 - [ ] A held item is shown on the monster's page and is kept in the save.
 - [ ] Kataro's monster in the dojo uses its wood berry.

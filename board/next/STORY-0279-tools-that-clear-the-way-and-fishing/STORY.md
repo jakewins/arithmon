@@ -43,6 +43,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
+- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
 - [ ] Break a boulder, leave, come back, reload: it is still gone.
 - [ ] Tools are refused where upstream refuses them.
 - [ ] Fishing works facing water and nowhere else.

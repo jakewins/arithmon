@@ -42,9 +42,14 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The inventory shows every campaign item as `matches`.
+- [ ] The inventory shows every campaign item as `matches`, except those that differ only because their effect belongs to STORY-0258, 0259, 0279 or 0282. (Reworded by the coordinator.)
 - [x] Tests cover each healing and catching item with upstream's numbers.
-- [ ] An item that cannot help is refused and not used up.
+- [ ] An item that cannot help is refused and not used up, except where upstream lets it be wasted, as with Restoration. (Reworded by the coordinator.)
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Coordinator notes
+
+- A catch gives XP on purpose (8bf06e0). Keep it as a deliberate difference.
+- Reviewer: confirm in the running upstream game that Revive is sold for 100 and bought back for 750. If upstream does not allow it, bounce the story, since players could then make endless money here.

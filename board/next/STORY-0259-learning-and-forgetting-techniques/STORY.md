@@ -40,6 +40,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
+- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
 - [ ] A monster due a fifth technique asks, and either answer sticks after a save.
 - [ ] `tm_avalanche` works on the monsters upstream allows and is refused for the others.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
