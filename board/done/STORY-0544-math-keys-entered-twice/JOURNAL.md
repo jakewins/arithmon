@@ -31,3 +31,22 @@ Same fault, not fixed here:
 Same kind of listener, no visible fault: `OverworldScene` and `CutsceneScene`. Space and Z only set a flag. Escape, P, C and V pause the scene or set `inCombat`, which stops a second start. Tried Escape, P, V and Space with a second key in one frame: one start each. C started nothing in that test, because the map has no encounters, so C is from reading the code.
 
 All other scenes and choice menus poll `addKey` keys once per frame, so a repeat cannot count twice. They have the opposite fault: a tap that starts and ends inside one frame is lost. Seen in `PauseMenuScene` (`qa/local/0544-other-scenes.ts`). From reading, the same goes for Title, Shop, Bag, Party, Journal, MonsterInfo, LevelUpPopup, Combat, `translated_dialog_choice` and `choice_monster`.
+
+## 2026-12-30: Review: PASS
+
+Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+- **Cause confirmed** in Phaser 4.0.0: `KeyboardManager` pushes each event to `queue` and calls every scene at once, `KeyboardPlugin.update` goes through the whole queue, the only guard compares with the last event, and `queue` is cleared at `POST_STEP`.
+- **No press lost.** The fix compares event objects, so a second press or a repeat is always new. The listener and its set are made again for each problem.
+- **Own typing test**, `typing.ts`: 60 random key plans over the six widgets, sent three ways, with doubled keys, held keys, two keys down together, Backspace, Tab and early Enter. The expected answers come from a separate model of each widget.
+
+| Sent | Old code, wrong | New code, wrong |
+| --- | --- | --- |
+| real keys, normal frames | 2 of 60 | 0 of 60 |
+| real keys, 140 ms frames | 53 of 60 | 0 of 60 |
+| all in one frame | 54 of 60 | 0 of 60 |
+
+- **Recharge in combat**, `combat.ts`, real keys from the menu to the answer: 20 of 20 right on the new code, and Dark Power is full or empty as it should be. On the old code slow frames gave answers such as 9333 for 3.
+- `qa/math-keys.ts`: passes on the new code, 18 of 27 wrong on the old.
+
+Found, also on the old code, not fixed here: if the key that picks RECHARGE is held down, its repeats answer a radio problem at once, mostly wrong. STORY-0404 has this rule for other screens but does not name the math screen.
