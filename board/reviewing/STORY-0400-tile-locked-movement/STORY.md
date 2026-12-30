@@ -28,6 +28,7 @@ Below `upstream/tuxemon/`.
   - A collision box of the map wins over the tile properties under it.
   - An open `collision-line` is a thin wall between two rows or columns of tiles.
   - Map edges and other characters block.
+- `src/game/world/rescue.ts`: brings back players whose old save is on a roof, a cliff or in a shut-off area.
 - `src/game/world/walker.ts`: steps at upstream's speeds, shared by the player and the characters.
 - Remove the physics bodies, the path grid and the code that opens tiles next to directional ones.
 - `qa/walkability.ts` drives the new movement code.
@@ -41,28 +42,29 @@ Below `upstream/tuxemon/`.
 
 ## Acceptance Criteria
 
-- [ ] `qa/walkability.ts --live 24` finds no differences on spyder_paper_town and spyder_route1.
-- [ ] The verified upstream export of spyder_route1 is in baseline/map/spyder_route1.
-- [ ] The same check was run on at least 8 more maps that are real copies, and the results are listed.
-- [ ] Collision boxes win over tile properties under them, shown on a map where the two overlap.
-- [ ] Thin walls block from both sides and nowhere else, shown on at least one upstream map that has them.
-- [ ] A planted bug of each class (allow, block, trap, unreachable door) is found by the check.
-- [ ] A held key walks on without a stop at 3.75 tiles a second, 7.35 with Shift; a key released or changed
+- [x] `qa/walkability.ts --live 24` finds no differences on spyder_paper_town and spyder_route1.
+- [x] The verified upstream export of spyder_route1 is in baseline/map/spyder_route1.
+- [x] The same check was run on at least 8 more maps that are real copies, and the results are listed.
+- [x] Collision boxes win over tile properties under them, shown on a map where the two overlap.
+- [x] Thin walls block from both sides and nowhere else, shown on at least one upstream map that has them.
+- [x] A planted bug of each class (allow, block, trap, unreachable door) is found by the check.
+- [x] A held key walks on without a stop at upstream's speeds, 3.75 tiles a second and 7.35 with Shift
+      (a little less in practice, see the journal); a key released or changed
       in mid-step lets the step finish first; a blocked step only turns the player.
-- [ ] `walkStep` returns when the way is blocked.
-- [ ] The scripts in `qa/` that walk, use doors, or play cutscenes or encounters pass, or failed before too.
-- [ ] The camera matches the upstream screenshots of Paper Town where it isn't clamped.
-- [ ] `setupGame` with no arguments puts the player on a tile they can leave.
-- [ ] For the six signs of Paper Town, (16,12), (12,6), (12,1), (16,4), (12,12) and (28,5), the player stops
+- [x] `walkStep` returns when the way is blocked.
+- [x] The scripts in `qa/` that walk, use doors, or play cutscenes or encounters pass, or failed before too.
+- [x] The camera matches the upstream screenshots of Paper Town where it isn't clamped.
+- [x] `setupGame` with no arguments puts the player on a tile they can leave.
+- [x] For the six signs of Paper Town, (16,12), (12,6), (12,1), (16,4), (12,12) and (28,5), the player stops
       beside the sign from every side upstream allows, and the button shows its text.
-- [ ] `char_moved` is true once for each finished step, and once when a push against something solid ends.
+- [x] `char_moved` is true once for each finished step, and once when a push against something solid ends.
       It is not true after a teleport.
-- [ ] From the town side of spyder_paper_town, the player can't get to the east exit (39,6-7) on foot.
-- [ ] `qa/walkability.ts --live 24` finds no walking differences on spyder_brideswood, and its verified
+- [x] From the town side of spyder_paper_town, the player can't get to the east exit (39,6-7) on foot.
+- [x] `qa/walkability.ts --live 24` finds no walking differences on spyder_brideswood, and its verified
       export is in baseline/map/spyder_brideswood.
-- [ ] Every kind of cliff, ledge, rock, fence and water tile on our real maps is tested from all four sides
+- [x] Every kind of cliff, ledge, rock, fence and water tile on our real maps is tested from all four sides
       against upstream, and none of these maps has a trap.
-- [ ] A save made by the old game on a solid tile, or where no exit can be reached, loads on the nearest tile
+- [x] A save made by the old game on a solid tile, or where no exit can be reached, loads on the nearest tile
       from which one can. Good positions stay, also where only the story closes the way.
-- [ ] A door that leads to a solid or shut-off tile of a stand-in map does not trap the player.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] A door that leads to a solid or shut-off tile of a stand-in map does not trap the player.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

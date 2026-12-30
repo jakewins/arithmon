@@ -156,6 +156,7 @@ export const RACE_DEFAULTS: Record<string, { template: string; gender: string }>
 
 export class DebugBridge {
   private activeScene: Phaser.Scene | null = null;
+  private sceneStarts = 0;
   private eventBuffer: DebugEvent[] = [];
   private listeners: DebugEventCallback[] = [];
 
@@ -172,6 +173,7 @@ export class DebugBridge {
   /** Called by each scene in its `create()` method. */
   setScene(scene: Phaser.Scene): void {
     this.activeScene = scene;
+    this.sceneStarts++;
   }
 
   /**
@@ -608,11 +610,13 @@ export class DebugBridge {
     if (scene.isActive("CombatScene")) {
       scene.stop("CombatScene");
     }
+    const { sceneStarts } = this;
     scene.start("OverworldScene", { mapKey, spawnTileX: tileX, spawnTileY: tileY });
-    // Wait for the new scene to be ready
+    // The old scene has the same key, so only a new start shows that the new map is there.
     return new Promise((resolve) => {
       const check = () => {
-        if (this.activeScene?.scene.key === "OverworldScene") {
+        const isNew = this.sceneStarts > sceneStarts;
+        if (isNew && this.activeScene?.scene.key === "OverworldScene") {
           resolve();
           return;
         }

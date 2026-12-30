@@ -324,12 +324,15 @@ async function checkDoorLive(
   for (const push of pushes) {
     await teleport(page, baseline.map, push.x, push.y);
     await placePlayer(page, baseline.map, push);
+    await page.evaluate(() => window.A!.clearEvents());
     await page.keyboard.down(ARROWS[push.dir]);
     const arrived = await page
       .waitForFunction(
         (map) => {
           const { scene, mapKey } = window.A!.getState();
-          return scene === "OverworldScene" && mapKey !== map;
+          if (scene !== "OverworldScene" || mapKey === map) return false;
+          // The new map first loads its pictures. It reports the player after that.
+          return window.A!.events.some((e) => e.type === "player_moved" && e.data.fromX === -1);
         },
         baseline.map,
         { timeout: 1500 },
@@ -343,7 +346,7 @@ async function checkDoorLive(
     }
     // The held key can move the player on, so take the first tile that the new map reported.
     const { mapKey } = await overworldState(page);
-    const first = (await getEvents(page)).findLast(
+    const first = (await getEvents(page)).find(
       ({ type, data }) => type === "player_moved" && data.fromX === -1,
     );
     const arrival = { x: Number(first?.data.toX), y: Number(first?.data.toY) };
