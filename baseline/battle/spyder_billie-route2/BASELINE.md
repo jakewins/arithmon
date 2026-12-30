@@ -55,6 +55,10 @@ win Billie leaves for good. After a loss Billie comes again.
 - **B8** Then `route2billie` is `yes`. Stepping on the tile again does nothing (output `win`, "again").
 - **B9** After a loss the player wakes at the stored place, `route2billie` stays unset, and the whole scene comes again at the next
   step on the tiles, with the same three monsters: `baseline/event/whiteout`, B11 to B13.
+- **B10** (1,8) is also grass. If a wild monster comes at the same step, Billie walks up during the flash, and Billie's words open
+  on top of the wild battle (output `grass`). Not played further.
+- **B11** `route2billie` is set last, when Billie is gone. A player who leaves for Cotton Town while Billie walks away has won, but the
+  variable is not set (output `leave`), so by B1 the scene comes again.
 
 ## Notes
 
@@ -72,4 +76,6 @@ win Billie leaves for good. After a loss Billie comes again.
 R="baseline/tools/run baseline/battle/spyder_billie-route2/capture.py"
 $R walk 0 8 r; $R walk 2 8 l; $R walk 0 9 r; $R walk 2 9 l; $R walk 1 10 u
 $R win; $R choice dollfin; $R choice memnomnom
+E="baseline/tools/run baseline/battle/spyder_billie-route2/capture_edges.py"
+$E grass; $E leave
 ```

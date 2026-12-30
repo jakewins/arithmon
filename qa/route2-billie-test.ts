@@ -7,26 +7,13 @@
  * step the player takes into route2 from cotton_town.
  *
  * Coverage:
- *   1. First-walk-in trigger: walking east from cotton_town teleport lands
- *      the player on (0,8) → step east onto (1,8) drives the full cutscene
- *      (Billie spawns at (3,15), pathfinds to (1,10), pre-battle dialog,
- *      trainer battle with [billie_choice L6, eyenemy L6, cardiling L3],
- *      post-battle dialog, Billie walks back to (3,15) + despawn,
- *      `route2billie:yes` set).
- *   2. Re-entry does NOT re-trigger after `route2billie:yes`.
- *   3. Mid-cutscene control lock blocks player movement input.
- *   4. Battle loss path leaves `route2billie` unset and whiteouts the player.
+ *   1. The player steps from (0,8) onto (1,8). Billie comes from (3,15) to (1,10), talks, fights with three
+ *      monsters, talks again, and walks away. The win counts as soon as the fight is over.
+ *   2. Billie does not come again.
+ *   3. The player cannot walk during the scene.
+ *   4. After a loss Billie is not beaten, and the player wakes where they last healed.
  *
- * Notes:
- *   - The trigger column (1,8)–(1,9) overlaps wild encounter rect `random
- *     battle28` at (1,8). To keep the cutscene deterministic, the tests
- *     teleport the player onto the trigger (no `char_moved`), which keeps
- *     the wild encounter from firing alongside the cutscene.
- *   - `billie_choice` is populated by `setupGame()` to the player's chosen
- *     starter — verbatim port of upstream's `spyder_paper_scoop.yaml`
- *     "Billie <slug>" events (each sets `billie_choice:<same slug>` from
- *     `myintrochoice`). The assertion just checks Billie's lead monster
- *     resolved to a real monster slug (not the literal "billie_choice").
+ * Wild monsters are off: (1,8) is also grass.
  */
 import {
   launchGame,
@@ -153,23 +140,31 @@ async function waitForDialogContaining(
   throw new Error(`Dialog containing "${needle}" never opened within ${timeoutMs}ms`);
 }
 
-/**
- * Pin `random_encounter` off. (1,8) overlaps the Billie trigger column AND
- * the `random battle28` grass rect; without this every test run is at the
- * mercy of an 11% wild-encounter roll.
- */
 async function disableWildEncounters(page: Page): Promise<void> {
   await page.evaluate(() => window.A!.setSuppressEncounters(true));
 }
 
+async function walkOntoTrigger(page: Page): Promise<void> {
+  await page.keyboard.down("ArrowRight");
+  await page.waitForFunction(
+    () => (window.A!.getState() as PlayerState).player?.tileX === 1,
+    null,
+    { timeout: 5_000 },
+  );
+  await page.keyboard.up("ArrowRight");
+}
+
 /** Drive the cutscene up to the trainer battle starting. */
 async function driveCutsceneToBattleStart(page: Page): Promise<void> {
-  // create_npc runs early in the action list, then pathfind. Even if the
-  // pathfind to (1,10) fails (route2's directional tiles are restrictive
-  // enough that NPCs sometimes can't traverse the grass corridor), the
-  // sequence still progresses to the pre-battle dialog.
   await waitForNpcSpawn(page, "spyder_billie");
   await waitForDialogContaining(page, "cheapskate");
+  const billie = ((await getState(page)) as PlayerState).npcs?.find(
+    (n) => n.slug === "spyder_billie",
+  );
+  assert(
+    billie?.tileX === 1 && billie.tileY === 10 && billie.facing === "up",
+    `expected Billie on (1,10) facing up, got ${JSON.stringify(billie)}`,
+  );
   // The dialog gates `start_battle`; press through and wait for combat.
   await waitForTrainerBattle(page, "spyder_billie");
 }
@@ -178,10 +173,6 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
   console.log("[route2 billie cutscene win] launching...");
   const { page, close } = await launchGame();
   try {
-    // Seed via setupGame defaults, then teleport onto the trigger. Using a
-    // direct teleport (no `char_moved`) keeps `random battle28` from rolling
-    // alongside the cutscene — both events sit on (1,8) but only the wild
-    // encounter requires player motion.
     await setupGame(page, {
       map: "spyder_route2",
       tileX: 0,
@@ -197,8 +188,7 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
     const billieChoice = before.session?.variables?.billie_choice;
     assert(!!billieChoice, "setupGame should populate billie_choice from the starter pick");
 
-    // Step onto the trigger.
-    await teleport(page, "spyder_route2", 1, 8);
+    await walkOntoTrigger(page);
     await driveCutsceneToBattleStart(page);
 
     const trainerEv = (await getEvents(page)).find(
@@ -246,16 +236,16 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
     const paid = (await money(page)) - moneyBefore;
     assert(paid === 150, `expected a prize of 150, got ${paid}`);
 
-    // Post-battle dialog (spyder_route2_billie2), then Billie walks back to
-    // (3,15) and despawns; `route2billie:yes` is set last.
     await flushDialog(page);
-    await waitForNpcGone(page, "spyder_billie");
-
+    // The player may leave while Billie walks away.
     const s = (await getState(page)) as PlayerState;
+    assert(!!s.npcs?.some((n) => n.slug === "spyder_billie"), "expected Billie to walk away");
     assert(
       s.session?.variables?.route2billie === "yes",
       `expected route2billie=yes, got ${s.session?.variables?.route2billie}`,
     );
+
+    await waitForNpcGone(page, "spyder_billie");
 
     await screenshot(page, "route2-billie-postbattle");
     console.log("[route2 billie cutscene win] OK");
@@ -309,7 +299,7 @@ async function testMidCutsceneControlLock(): Promise<void> {
     await disableWildEncounters(page);
     await waitForIdle(page);
 
-    await teleport(page, "spyder_route2", 1, 8);
+    await walkOntoTrigger(page);
 
     // Wait until lock_controls has fired (Billie is spawned + pre-battle
     // dialog open). The lock is set as the second action in the cutscene.
@@ -348,7 +338,7 @@ async function testBattleLossKeepsGateOpen(): Promise<void> {
     await setWhiteoutPlace(page);
     await waitForIdle(page);
 
-    await teleport(page, "spyder_route2", 1, 8);
+    await walkOntoTrigger(page);
     await driveCutsceneToBattleStart(page);
 
     const { texts } = await playBattle(page);

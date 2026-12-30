@@ -1,4 +1,10 @@
-import { session, resetSession, type BattleResult, type SkillState } from "./session";
+import {
+  session,
+  resetSession,
+  type BattleResult,
+  type GameSession,
+  type SkillState,
+} from "./session";
 import { cutMusic } from "./audio";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
@@ -133,6 +139,24 @@ function resultsFromOldSave(outcomes: Record<string, string>): BattleResult[] {
   return Object.entries(outcomes).flatMap(([opponent, outcome]) =>
     outcome === "won" || outcome === "lost" ? [{ opponent, outcome }] : [],
   );
+}
+
+/**
+ * Billie comes on Route 2 until the player wins. Older versions took a loss for a win, or forgot a win
+ * if the player left while Billie walked away. A result without a map is the last fight of an old save.
+ */
+function correctRoute2Billie(
+  variables: GameSession["player"]["gameVariables"],
+  results: BattleResult[],
+) {
+  const fights = results.filter(
+    ({ opponent, location = "spyder_route2" }) =>
+      opponent === "spyder_billie" && location === "spyder_route2",
+  );
+  const last = fights[fights.length - 1];
+  if (!last) return;
+  if (last.outcome === "lost") variables.remove("route2billie");
+  if (last.outcome === "won" && last.location) variables.set("route2billie", "yes");
 }
 
 /** Where the next OverworldScene.init puts the player after a load. */
@@ -310,6 +334,7 @@ export function loadGame(slot: number): boolean {
   p.monsters = parts.monsters;
   p.inventory = parts.inventory;
   for (const [key, value] of parts.variables) p.gameVariables.set(key, value);
+  correctRoute2Billie(p.gameVariables, parts.battleResults);
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);

@@ -57,7 +57,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] With the scroll, 1000 steps raise the party's bond once, and counting starts again.
-- [ ] Billie's first monster is male, as the event asks.
+- [ ] Billie's first monster is male, as the event asks. On Route 2 the first is male and the other two female (`baseline/battle/spyder_billie-route2`, B4).
 - [ ] Tests compare a monster's stats with and without a taste to upstream's numbers.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.

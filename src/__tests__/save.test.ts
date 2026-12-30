@@ -370,6 +370,30 @@ describe("saves", () => {
     ]);
   });
 
+  const billie = (outcome: string, location?: string) => ({
+    opponent: "spyder_billie",
+    outcome,
+    location,
+  });
+  it.each([
+    ["a loss counted as a win", "yes", [billie("lost", "spyder_route2")], undefined],
+    ["the same, in a save without maps", "yes", [billie("lost")], undefined],
+    ["the player left before Billie", undefined, [billie("won", "spyder_route2")], "yes"],
+    ["won after a loss", "yes", [billie("lost"), billie("won", "spyder_route2")], "yes"],
+    ["won, in a save without maps", "yes", [billie("won")], "yes"],
+    ["won, but maybe the first fight", undefined, [billie("won")], undefined],
+    ["lost only the first fight", undefined, [billie("lost", "spyder_paper_town")], undefined],
+    ["no result", "yes", [], "yes"],
+  ])("knows if Billie on Route 2 is beaten: %s", (_name, saved, battleResults, expected) => {
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    Object.assign(save, { battleResults });
+    save.player.variables = saved ? { route2billie: saved } : {};
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame(1);
+    expect(session.player.gameVariables.get("route2billie")).toBe(expected);
+  });
+
   it("loads an old save with an item that the game no longer has", () => {
     session.player.inventory = new Map([["potion", 2]]);
     saveGame(1, here);

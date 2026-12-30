@@ -34,8 +34,6 @@ events:
       - set_environment night_grass
 
   # --- Map connections: north to City Park ---
-  # City Park is not yet ported — these teleports lead to a placeholder map
-  # until the follow-up story lands. QA does NOT walk off the north edge.
 
   Teleport to City Park A:
     x: 10
@@ -115,24 +113,32 @@ events:
   # `src/game/data/npcParties.ts`).
 
   Create Roddick:
+    x: 12
+    y: 2
     conditions:
       - not char_exists spyder_route2_roddick
     actions:
       - create_npc spyder_route2_roddick,5,3
 
   Create Marion:
+    x: 13
+    y: 2
     conditions:
       - not char_exists spyder_route2_marion
     actions:
       - create_npc spyder_route2_marion,22,9
 
   Create Graf:
+    x: 14
+    y: 2
     conditions:
       - not char_exists spyder_route2_graf
     actions:
       - create_npc spyder_route2_graf,29,3
 
   Talk Roddick:
+    x: 12
+    y: 3
     behav: talk spyder_route2_roddick
     conditions:
       - not battle_outcome player,won,spyder_route2_roddick
@@ -143,6 +149,8 @@ events:
       - char_talk spyder_route2_roddick,post_battle_lose
 
   Talk Marion:
+    x: 13
+    y: 3
     behav: talk spyder_route2_marion
     conditions:
       - not battle_outcome player,won,spyder_route2_marion
@@ -154,6 +162,8 @@ events:
       - char_talk spyder_route2_marion,post_battle_lose
 
   Talk Graf:
+    x: 14
+    y: 3
     behav: talk spyder_route2_graf
     conditions:
       - not battle_outcome player,won,spyder_route2_graf
@@ -226,6 +236,8 @@ events:
       - char_talk spyder_route2_graf,post_battle_lose
 
   Post Talk Roddick:
+    x: 12
+    y: 1
     behav: talk spyder_route2_roddick
     conditions:
       - is battle_outcome player,won,spyder_route2_roddick
@@ -233,6 +245,8 @@ events:
       - char_talk spyder_route2_roddick,post_battle_lose
 
   Post Talk Marion:
+    x: 13
+    y: 1
     behav: talk spyder_route2_marion
     conditions:
       - is battle_outcome player,won,spyder_route2_marion
@@ -240,6 +254,8 @@ events:
       - char_talk spyder_route2_marion,post_battle_lose
 
   Post Talk Graf:
+    x: 14
+    y: 1
     behav: talk spyder_route2_graf
     conditions:
       - is battle_outcome player,won,spyder_route2_graf
@@ -699,7 +715,7 @@ events:
   # `upstream/mods/tuxemon/maps/spyder_route2.tmx`. Trigger is the 1x2 column
   # one tile east of the cotton_town landing tiles ((1,8) & (1,9)) — the first
   # step the player takes into route2 from cotton_town. Once Billie's defeated
-  # the act90 `set_variable route2billie:yes` permanently gates this off.
+  # `set_variable route2billie:yes` gates this off for good.
   #
   # Action order mirrors upstream's zero-padded keys (act01..act08, then jumps
   # to act20..act25, act30, act71, act75, act80, act90). `billie_choice` is a
@@ -730,7 +746,8 @@ events:
       - add_monster cardiling,3,spyder_billie,5,10
       - set_monster_attribute add_monster,gender,female
       - start_battle player,spyder_billie
+      # Upstream sets this last. There a player who leaves while Billie walks away has to win again.
+      - set_variable route2billie:yes
       - translated_dialog spyder_route2_billie2
       - pathfind spyder_billie,3,15
       - remove_npc spyder_billie
-      - set_variable route2billie:yes
