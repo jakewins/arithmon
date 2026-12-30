@@ -114,3 +114,40 @@ used a potion at full health, which this story refuses, so its monster is hurt f
 The key presses are right now, in every case tried. One new todo: "It worked!" shows once for every map visited, because
 each map adds a "resume" listener to `OverworldScene`. It was there in the first review too, which only tried it
 before any map change. See QA.md.
+
+## 2026-12-30: one text for each item used
+
+Rebased on 0400, 0504 and 0505. In `MathProblemScene.ts`, `onKeyPress` stays, with the Tab and hint keys of `main`.
+
+`src/game/sceneEvents.ts` has `onSceneEvent`: it listens until the scene stops. `OverworldScene` uses it for
+"resume". The lint rule in `eslint.config.mjs` refuses a plain `events.on` anywhere else in `src/game`, and
+`scene-events.test.ts` restarts a scene 0, 1, 2 and 6 times. Its 4 restart tests fail without the clean-up.
+
+### Listeners looked at, in all of `src/game`
+
+| Where                                                                         | Listener                                                  | Result                                                                                                              |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `OverworldScene`                                                              | `events.on("resume")`                                     | The fault. One more for each map. Fixed.                                                                            |
+| `setBubble`                                                                   | `events.on("postupdate")`                                 | Was right: it stops when the character is destroyed, also on a new map. Uses `onSceneEvent` now, for the lint rule. |
+| All scenes                                                                    | `events.once("shutdown")` in `create`                     | Right: used up by the same stop.                                                                                    |
+| `OverworldScene`, `CombatScene`, `startBattle`, `randomEncounter`, `openShop` | `once("shutdown")` on the scene that they open            | Right: added for each opening, used up as it closes.                                                                |
+| All scenes, `renamePlayer`, math widgets                                      | `input.on`, `input.keyboard.on`, `pointerdown` on objects | Right: Phaser clears them as the scene stops.                                                                       |
+| `characterArt`                                                                | `load.once`                                               | Right: Phaser clears the loader as the scene stops.                                                                 |
+| `main.ts`, `audio.ts`                                                         | `window`, `document`, `game.events.once`                  | Right: added once, as the game starts.                                                                              |
+| `debug.ts`                                                                    | `waitForEvent` keeps its callback                         | Only for QA scripts. It does nothing after the first event. Left as it is.                                          |
+
+Nothing listens to `scale`, `registry.events` or `game.events.on`.
+
+### Real keys, `qa/local/doors.ts`
+
+Texts opened, and presses until the player walks. The same script on the code with and without the fix:
+
+| Potion used                           | Before | Now |
+| ------------------------------------- | ------ | --- |
+| after 0 doors                         | 1      | 1   |
+| after 1 door                          | 2      | 1   |
+| after 2 doors                         | 3      | 1   |
+| after 6 doors                         | 7      | 1   |
+| then after a battle                   | 7      | 1   |
+| after saving, reloading and loading   | 1      | 1   |
+| after the nurse in Cotton Town's cafe | 2      | 1   |

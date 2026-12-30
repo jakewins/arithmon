@@ -40,6 +40,7 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { updateSaveLocation, saveGame } from "../save";
 import { consumeSavedLocation } from "../save";
+import { onSceneEvent } from "../sceneEvents";
 import { rescueTile } from "../world/rescue";
 
 const TILE_SIZE = 16;
@@ -431,7 +432,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });
 
-    this.events.on("resume", (_: unknown, data?: { message?: string }) => {
+    onSceneEvent(this, "resume", (_: unknown, data?: { message?: string }) => {
       debugBridge.setScene(this);
       if (data?.message) this.eventEngine.showText(data.message);
     });

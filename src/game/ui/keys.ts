@@ -7,8 +7,10 @@ import type { Scene } from "phaser";
 const handled = new WeakSet<KeyboardEvent>();
 
 /**
- * Calls `handle` once for each key press, also in slow frames. A held key repeats: see `event.repeat`.
- * Call the returned function as the screen starts to close, because Phaser closes it only later.
+ * Calls `handle` once for each key press, also in slow frames. A held key repeats: check `event.repeat`.
+ *
+ * Only the first listener in the whole game gets a press, so have one open at a time. Call the
+ * returned function as the screen starts to close, because Phaser closes it only later.
  */
 export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void): () => void {
   const listener = (event: KeyboardEvent) => {
@@ -36,7 +38,10 @@ const MENU_KEYS: Record<number, MenuKey> = {
   8: "back", // BACKSPACE
 };
 
-/** `onKeyPress` for menus: names the key and ignores repeats, so a held key counts once. */
+/**
+ * `onKeyPress` for menus: names the key and ignores repeats, so a held key counts once.
+ * It also takes the keys that it ignores: a text field that is open too gets no letters.
+ */
 export function onMenuKey(scene: Scene, handle: (key: MenuKey) => void): () => void {
   // Keep the browser from scrolling or going back.
   scene.input.keyboard!.addCapture(Object.keys(MENU_KEYS).map(Number));

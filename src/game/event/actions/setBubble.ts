@@ -1,5 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { onSceneEvent } from "../../sceneEvents";
 import { session } from "../../session";
 
 const BUBBLES = [
@@ -45,12 +46,12 @@ function showBubble(character: Phaser.GameObjects.Sprite, name: string): () => v
     bubble.setPosition((tileX + 0.5) * TILE_SIZE, tileY * TILE_SIZE - GAP);
   };
   const remove = () => {
-    scene.events.off("postupdate", follow);
+    stopFollowing();
     character.off("destroy", remove);
     bubble.destroy();
   };
   follow();
-  scene.events.on("postupdate", follow);
+  const stopFollowing = onSceneEvent(scene, "postupdate", follow);
   character.once("destroy", remove);
   return remove;
 }
