@@ -21,3 +21,15 @@
 - A miss on the dropdown "greater than" shows only "Not quite.", so the right answer does not show (30 characters; about 8% of 1.NBT.B.3 problems have this answer).
 - The four-line radio question still has "Not quite." over its last choice, until STORY-0505.
 - Some hints break inside a sum: "Find the difference: 18 -" / "12.". The hint texts are in STORY-0511 and the other skill stories.
+
+## 2026-12-30: Review: NEEDS FIX
+
+Three todos. The first is worse than on `main`: after a miss on "greater than" the right answer shows nowhere. Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+What is right:
+
+- **Keys:** 180 random key plans on the six widgets, with `H`, held keys, Backspace, Enter, Tab, arrows and digits on open hints. Sent at normal speed, in one burst and with slow frames: 540 answers, none different from my own model. No press is lost or counted twice.
+- **The digit exception** is right: "2", `H`, "9", Enter gives 29, and a held digit counts once.
+- **Mouse:** on every widget, real clicks open all hints in turn, a click on a button behind the panel only closes it, and the answer then works. An open dropdown list is still open after the hint.
+- **Pictures:** looked at the question, longest hint and wrong answer of all 69 pairs. All fit, except the four-line radio question (STORY-0505).
+- `qa/math-variants.ts`: 68 of 69. `qa/math-keys.ts` and `qa/combat-recharge-math.ts`: PASS. My own recharge test in combat found no wrong answer.
