@@ -53,7 +53,7 @@ The picture (0408), sound, touch, Marion's loss, Graf's and Marion's loss in the
 
 # Second review, 2026-12-30: PASS
 
-Checked on the branch with STORY-0235 in it, so with maps that load on the way. The first review's numbers were not repeated.
+Checked with STORY-0235 (maps load on the way) in the branch, and again in part with STORY-0252 and STORY-0405 (save slots). The first review's numbers were not repeated.
 
 ## The whiteout rule
 
@@ -81,6 +81,12 @@ the answer to "Do you want a quick battle?".
 |---|---|
 | Each file 3 s late | "Loading", then the stored place, healed |
 | No answer at all, tried again twice | "This place did not load." with only "Try again". With the line back: the same place, healed, money the same. The next loss is normal |
+
+## Saves, through the Load screen with keys
+
+A save written by the code from before the slots, at zero on Route 1, opens healed in both cases. A loss does not write a
+save: loading gives the state before the fight. A loss that is then saved from the menu loads at the stored place. A
+stranded save whose map fails to load gets there healed with "Try again".
 
 ## Planted faults
 
