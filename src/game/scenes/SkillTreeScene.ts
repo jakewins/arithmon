@@ -16,7 +16,7 @@ const WINDOW = { x: 0, y: 98, w: SCREEN_W, h: SCREEN_H - 98 };
 const VIEW = { top: HEADER_H, bottom: WINDOW.y };
 /** Clear space around the map, also for the cursor. */
 const MARGIN = 4;
-const LINE_STEP = 8;
+const LINE_STEP = 9;
 
 const PAPER = 0xf8f8f8;
 const INK = 0x1a1a1a;
