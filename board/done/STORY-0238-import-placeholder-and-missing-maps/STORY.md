@@ -43,9 +43,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [x] `npx tsx scripts/campaign/inventory.ts` shows no placeholder and no missing map, no door to a missing map outside the 22 copied maps, and walkability `matches` for all 76.
-- [x] Every imported map opens in the browser without an error and looks like upstream. Compare a screenshot of each with the Tiled export.
+- [ ] (All open, the data is equal, the reviewer looked at 32: see QA.md) Every imported map opens in the browser without an error and looks like upstream. Compare a screenshot of each with the Tiled export.
 - [x] Running the script twice gives no diff.
 - [x] A save made on a renamed map loads.
-- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] (All but Flower City B11, the trades, which are left out on purpose) The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

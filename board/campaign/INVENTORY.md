@@ -32,18 +32,18 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 10 | 63 | 25 | 0 |
-| Events | 2449 | 278 | 231 | 1940 | 0 |
-| Doors | 434 | 89 | 137 | 208 | 0 |
-| Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 32 | 26 | 21 | 8 |
+| Maps | 98 | 61 | 37 | 0 | 0 |
+| Events | 2449 | 2093 | 118 | 238 | 0 |
+| Doors | 434 | 426 | 4 | 4 | 0 |
+| Walkability of maps | 98 | 98 | 0 | 0 | 0 |
+| Actions | 87 | 33 | 26 | 20 | 8 |
 | Conditions | 39 | 12 | 8 | 4 | 15 |
-| Mechanics | 19 | 7 | 9 | 3 | 0 |
+| Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 3 | 14 | 6 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 216 | 3 | 3 | 210 | 0 |
-| Signs and objects | 182 | 45 | 32 | 105 | 0 |
-| Cutscenes | 16 | 4 | 0 | 12 | 0 |
+| Trainer parties | 216 | 141 | 64 | 11 | 0 |
+| Signs and objects | 182 | 164 | 10 | 8 | 0 |
+| Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 2 | 0 | 6 | 0 |
 | Items | 73 | 31 | 42 | 0 | 0 |
@@ -53,8 +53,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Music | 13 | 12 | 0 | 0 | 1 |
 | Sounds played by events | 1 | 1 | 0 | 0 | 0 |
 
-51 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
-Only 22 maps are real copies of upstream's layout.
+0 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
+Only 98 maps are real copies of upstream's layout.
 
 Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 0 read differently.
 
@@ -76,7 +76,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route1 | differs |  | 25 | 12 / 9 / 4 | matches | 2 |
-| cotton_town | differs |  | 48 | 32 / 15 / 1 | matches | 5 |
+| cotton_town | differs |  | 48 | 32 / 15 / 1 | matches | 3 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
 | cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
 | healing_center | differs |  | 13 | 2 / 1 / 10 | matches |  |
@@ -84,123 +84,88 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
 | cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
 | route2 | differs |  | 59 | 50 / 9 / 0 | matches |  |
-| citypark | differs |  | 70 | 8 / 0 / 62 | matches | 1 |
-| citypark_house1 | missing |  | 5 |  |  |  |
-| leather_town | differs, placeholder map | 2490 | 56 | 1 / 10 / 45 | 243 extra, 434 lost, 2 trapped | 24 |
-| leather_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 25 extra, 0 lost, 0 trapped | 1 |
-| leather_scoop | missing |  | 5 |  |  |  |
-| leather_house1 | missing |  | 6 |  |  |  |
-| leather_house2 | missing |  | 8 |  |  |  |
-| leather_museum | differs, placeholder map | 402 | 34 | 0 / 6 / 28 | 59 extra, 95 lost, 0 trapped | 1 |
-| leather_gym | differs, placeholder map | 440 | 21 | 0 / 3 / 18 | 63 extra, 48 lost, 0 trapped | 1 |
-| leather_shaft1 | differs, placeholder map | 311 | 8 | 0 / 1 / 7 | 0 extra, 129 lost, 0 trapped | 1 |
-| leather_shaft2 | differs, placeholder map | 200 | 7 | 0 / 2 / 5 | 57 extra, 0 lost, 0 trapped | 1 |
-| route3 | differs, placeholder map | 2641 | 77 | 1 / 7 / 69 | 144 extra, 621 lost, 0 trapped | 10 |
-| wayfarer_inn1 | missing |  | 43 |  |  |  |
-| wayfarer_inn2 | missing |  | 16 |  |  |  |
-| route4 | differs, placeholder map | 1487 | 56 | 0 / 5 / 51 | 200 extra, 193 lost, 0 trapped | 4 |
-| flower_city | differs, placeholder map | 2295 | 74 | 1 / 12 / 61 | 309 extra, 173 lost, 1 trapped | 25 |
-| flower_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 25 extra, 0 lost, 0 trapped | 1 |
-| flower_scoop | differs, placeholder map | 85 | 7 | 0 / 2 / 5 | 36 extra, 0 lost, 0 trapped | 1 |
-| flower_petshop | differs, placeholder map | 174 | 16 | 0 / 0 / 16 | 17 extra, 12 lost, 0 trapped | 2 |
-| flower_house1 | differs, placeholder map | 136 | 7 | 0 / 1 / 6 | 8 extra, 6 lost, 0 trapped | 1 |
-| flower_house2 | differs, placeholder map | 70 | 7 | 0 / 3 / 4 | 8 extra, 11 lost, 0 trapped | 1 |
-| routea | differs, placeholder map | 1505 | 58 | 0 / 1 / 57 | 216 extra, 196 lost, 0 trapped | 6 |
-| mansion | differs, placeholder map | 647 | 37 | 0 / 4 / 33 | 87 extra, 58 lost, 176 trapped | 9 |
-| mansion_basement | differs, placeholder map | 788 | 33 | 0 / 1 / 32 | 0 extra, 263 lost, 0 trapped | 2 |
-| mansion_top | differs, placeholder map | 673 | 32 | 0 / 1 / 31 | 0 extra, 221 lost, 2 trapped | 4 |
-| dojo1 | differs, placeholder map | 348 | 48 | 0 / 3 / 45 | 29 extra, 114 lost, 84 trapped | 2 |
-| dojo2 | differs, placeholder map | 346 | 23 | 0 / 0 / 23 | 29 extra, 90 lost, 1 trapped | 2 |
-| dojo3 | differs, placeholder map | 346 | 23 | 0 / 0 / 23 | 29 extra, 90 lost, 1 trapped | 2 |
-| dojo4 | differs, placeholder map | 333 | 13 | 0 / 0 / 13 | 29 extra, 91 lost, 0 trapped | 1 |
-| nimrod_bottom | differs, placeholder map | 641 | 29 | 0 / 0 / 29 | 42 extra, 107 lost, 2 trapped | 4 |
-| nimrod_room | differs, placeholder map | 168 | 7 | 0 / 0 / 7 | 58 extra, 9 lost, 0 trapped | 3 |
-| nimrod_middle | differs, placeholder map | 484 | 38 | 0 / 1 / 37 | 32 extra, 131 lost, 0 trapped | 4 |
-| nimrod_top | differs, placeholder map | 506 | 23 | 0 / 1 / 22 | 0 extra, 205 lost, 0 trapped | 2 |
-| routed | missing |  | 10 |  |  |  |
-| dryadsgrove | differs, placeholder map | 2583 | 102 | 1 / 2 / 99 | 0 extra, 407 lost, 1 trapped | 9 |
-| route5 | differs, placeholder map | 2061 | 48 | 1 / 2 / 45 | 0 extra, 541 lost, 0 trapped | 2 |
-| timber_town | differs, placeholder map | 2416 | 44 | 1 / 9 / 34 | 362 extra, 363 lost, 1 trapped | 20 |
-| timber_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 22 extra, 0 lost, 0 trapped | 1 |
-| timber_scoop | differs, placeholder map | 82 | 5 | 0 / 2 / 3 | 33 extra, 0 lost, 0 trapped | 1 |
-| timber_cafe | differs, placeholder map | 214 | 14 | 0 / 1 / 13 | 0 extra, 80 lost, 0 trapped | 1 |
-| timber_house | missing |  | 5 |  |  |  |
-| scoop1 | missing |  | 27 |  |  |  |
-| scoop2 | missing |  | 10 |  |  |  |
-| scoop3 | missing |  | 15 |  |  |  |
-| scoop4 | missing |  | 31 |  |  |  |
-| tunnel | missing |  | 26 |  |  |  |
-| tunnel_below | missing |  | 18 |  |  |  |
-| route6 | differs, placeholder map | 1489 | 59 | 0 / 3 / 56 | 0 extra, 317 lost, 0 trapped | 14 |
-| candy_town | differs, placeholder map | 2216 | 39 | 1 / 8 / 30 | 402 extra, 252 lost, 2 trapped | 22 |
-| candy_cafe | differs, placeholder map | 205 | 16 | 0 / 1 / 15 | 24 extra, 34 lost, 66 trapped | 2 |
-| candy_scoop | missing |  | 7 |  |  |  |
-| candy_house1 | missing |  | 16 |  |  |  |
-| candy_house2 | missing |  | 7 |  |  |  |
-| candy_house3 | missing |  | 10 |  |  |  |
-| candy_port | differs, placeholder map | 1157 | 18 | 0 / 1 / 17 | 105 extra, 147 lost, 2 trapped | 12 |
-| candy_inn1 | differs, placeholder map | 302 | 13 | 0 / 1 / 12 | 55 extra, 65 lost, 0 trapped | 2 |
-| candy_inn2 | differs, placeholder map | 267 | 20 | 0 / 0 / 20 | 65 extra, 53 lost, 66 trapped | 2 |
-| diamond_hill | differs, placeholder map | 1824 | 4 | 1 / 2 / 1 | 0 extra, 13 lost, 0 trapped | 3 |
-| greenwash_greenhouse | differs, placeholder map | 936 | 41 | 0 / 0 / 41 | 16 extra, 231 lost, 0 trapped | 3 |
-| greenwash | differs, placeholder map | 687 | 24 | 0 / 1 / 23 | 44 extra, 189 lost, 7 trapped | 4 |
-| greenwash_level2 | differs, placeholder map | 768 | 39 | 0 / 2 / 37 | 100 extra, 189 lost, 0 trapped | 10 |
-| greenwash_level3 | differs, placeholder map | 337 | 9 | 0 / 2 / 7 | 112 extra, 16 lost, 0 trapped | 5 |
-| candy_center | differs, placeholder map | 326 | 7 | 0 / 2 / 5 | 27 extra, 40 lost, 2 trapped | 3 |
-| candy_hospital1 | differs, placeholder map | 529 | 36 | 0 / 0 / 36 | 0 extra, 234 lost, 0 trapped | 2 |
-| candy_hospital2 | differs, placeholder map | 553 | 32 | 0 / 0 / 32 | 0 extra, 218 lost, 0 trapped | 4 |
-| candy_hospital3 | differs, placeholder map | 283 | 13 | 0 / 0 / 13 | 0 extra, 58 lost, 0 trapped | 2 |
-| routec | differs, placeholder map | 2193 | 58 | 0 / 1 / 57 | 0 extra, 56 lost, 1 trapped | 10 |
-| dragonscave | differs, placeholder map | 1466 | 42 | 0 / 2 / 40 | 0 extra, 328 lost, 1 trapped | 2 |
+| citypark | differs |  | 70 | 8 / 0 / 62 | matches |  |
+| citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
+| leather_town | differs |  | 56 | 55 / 0 / 1 | matches |  |
+| leather_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
+| leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
+| leather_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
+| leather_museum | matches |  | 34 | 34 / 0 / 0 | matches |  |
+| leather_gym | differs |  | 21 | 19 / 0 / 2 | matches |  |
+| leather_shaft1 | matches |  | 8 | 8 / 0 / 0 | matches |  |
+| leather_shaft2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| route3 | differs |  | 77 | 75 / 0 / 2 | matches |  |
+| wayfarer_inn1 | matches |  | 43 | 43 / 0 / 0 | matches |  |
+| wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| route4 | matches |  | 56 | 56 / 0 / 0 | matches |  |
+| flower_city | differs |  | 74 | 65 / 0 / 9 | matches |  |
+| flower_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| flower_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| flower_petshop | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| flower_house1 | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| flower_house2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| routea | matches |  | 58 | 58 / 0 / 0 | matches |  |
+| mansion | matches |  | 37 | 37 / 0 / 0 | matches |  |
+| mansion_basement | matches |  | 33 | 33 / 0 / 0 | matches |  |
+| mansion_top | matches |  | 32 | 32 / 0 / 0 | matches |  |
+| dojo1 | differs |  | 48 | 44 / 0 / 4 | matches |  |
+| dojo2 | matches |  | 23 | 23 / 0 / 0 | matches |  |
+| dojo3 | matches |  | 23 | 23 / 0 / 0 | matches |  |
+| dojo4 | differs |  | 13 | 12 / 0 / 1 | matches |  |
+| nimrod_bottom | matches |  | 29 | 29 / 0 / 0 | matches |  |
+| nimrod_room | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| nimrod_middle | differs |  | 38 | 36 / 0 / 2 | matches |  |
+| nimrod_top | matches |  | 23 | 23 / 0 / 0 | matches |  |
+| routed | matches |  | 10 | 10 / 0 / 0 | matches |  |
+| dryadsgrove | differs |  | 102 | 98 / 0 / 4 | matches |  |
+| route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
+| timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
+| timber_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
+| timber_cafe | matches |  | 14 | 14 / 0 / 0 | matches |  |
+| timber_house | differs |  | 5 | 3 / 0 / 2 | matches |  |
+| scoop1 | matches |  | 27 | 27 / 0 / 0 | matches |  |
+| scoop2 | matches |  | 10 | 10 / 0 / 0 | matches |  |
+| scoop3 | differs |  | 15 | 12 / 1 / 2 | matches |  |
+| scoop4 | differs |  | 31 | 24 / 0 / 7 | matches |  |
+| tunnel | matches |  | 26 | 26 / 0 / 0 | matches |  |
+| tunnel_below | matches |  | 18 | 18 / 0 / 0 | matches |  |
+| route6 | matches |  | 59 | 59 / 0 / 0 | matches |  |
+| candy_town | differs |  | 39 | 32 / 0 / 7 | matches | 1 |
+| candy_cafe | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| candy_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| candy_house1 | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| candy_house2 | differs |  | 7 | 5 / 0 / 2 | matches |  |
+| candy_house3 | differs |  | 10 | 6 / 0 / 4 | matches |  |
+| candy_port | matches |  | 18 | 18 / 0 / 0 | matches |  |
+| candy_inn1 | matches |  | 13 | 13 / 0 / 0 | matches |  |
+| candy_inn2 | matches |  | 20 | 20 / 0 / 0 | matches |  |
+| diamond_hill | matches |  | 4 | 4 / 0 / 0 | matches |  |
+| greenwash_greenhouse | matches |  | 41 | 41 / 0 / 0 | matches |  |
+| greenwash | differs |  | 24 | 23 / 0 / 1 | matches |  |
+| greenwash_level2 | differs |  | 39 | 35 / 0 / 4 | matches |  |
+| greenwash_level3 | matches |  | 9 | 9 / 0 / 0 | matches |  |
+| candy_center | differs |  | 7 | 6 / 1 / 0 | matches |  |
+| candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
+| candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
+| candy_hospital3 | differs |  | 13 | 12 / 0 / 1 | matches |  |
+| routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
+| dragonscave | differs |  | 42 | 39 / 0 / 3 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
 | omnichannel1 | differs |  | 19 | 2 / 13 / 4 | matches | 2 |
-| omnichannel2 | missing |  | 18 |  |  |  |
-| omnichannel3 | missing |  | 15 |  |  |  |
-| omnichannel4 | missing |  | 16 |  |  |  |
-| radiotower | missing |  | 13 |  |  |  |
-| routee | missing |  | 16 |  |  |  |
-| routeb | differs, placeholder map | 1599 | 23 | 1 / 2 / 20 | 361 extra, 126 lost, 0 trapped | 3 |
-| datacenter | differs, placeholder map | 530 | 53 | 0 / 4 / 49 | 0 extra, 155 lost, 0 trapped | 1 |
-| timber_walledgarden1 | missing |  | 29 |  |  |  |
-| timber_walledgarden2 | missing |  | 26 |  |  |  |
+| omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
+| omnichannel3 | matches |  | 15 | 15 / 0 / 0 | matches |  |
+| omnichannel4 | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| radiotower | matches |  | 13 | 13 / 0 / 0 | matches |  |
+| routee | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
+| datacenter | differs |  | 53 | 45 / 0 / 8 | matches |  |
+| timber_walledgarden1 | matches |  | 29 | 29 / 0 / 0 | matches |  |
+| timber_walledgarden2 | matches |  | 26 | 26 / 0 / 0 | matches |  |
 
 ### Map notes
 
-- leather_town: map properties differ: north, east
-- route3: map properties differ: south, west
-- route4: map properties differ: east, west
-- flower_city: map properties differ: north, east, west
-- flower_petshop: map type should be notype, is shop
-- routea: map properties differ: north, south, slug
-- mansion: map type should be dungeon, is notype
-- mansion_basement: map type should be dungeon, is notype
-- mansion_top: map type should be dungeon, is notype
-- dojo1: map type should be dungeon, is notype
-- dojo2: map type should be dungeon, is notype
-- dojo3: map type should be dungeon, is notype
-- dojo4: map type should be dungeon, is notype
-- nimrod_bottom: map type should be dungeon, is notype
-- nimrod_room: map type should be dungeon, is notype
-- nimrod_middle: map type should be dungeon, is notype
-- nimrod_top: map type should be dungeon, is notype
-- dryadsgrove: map properties differ: east, slug
-- route5: map properties differ: south, east
-- timber_town: map properties differ: north, south
-- route6: map properties differ: south, west
-- candy_town: map properties differ: north, east
-- candy_port: inside should be false; map type should be town, is notype; map properties differ: north, east
-- diamond_hill: map properties differ: north, east, west
-- greenwash_greenhouse: map type should be dungeon, is notype
-- greenwash: map type should be dungeon, is notype
-- greenwash_level2: map type should be dungeon, is notype
-- greenwash_level3: map type should be dungeon, is notype
-- candy_hospital1: map type should be dungeon, is notype; map properties differ: slug
-- candy_hospital2: map type should be dungeon, is notype; map properties differ: slug
-- candy_hospital3: map properties differ: slug
-- routec: map properties differ: east, west, slug
-- dragonscave: map type should be dungeon, is notype; map properties differ: slug
-- routeb: map properties differ: slug
-- datacenter: map type should be dungeon, is notype
 
 ## Events shared by many maps
 
@@ -270,7 +235,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
 | add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246). |
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
-| add_tech | missing | 12 | dojo2 | Not registered. An event that names it breaks. |
+| add_tech | matches | 12 | dojo2 | Techniques that our data lacks (demiurge, panjandrum) give a warning, and the battle goes on. |
 | add_tracker | missing | 7 | cotton_town, leather_town, flower_city and 2 more | Not registered. An event that names it breaks. |
 | camera_position | matches | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
 | change_bg | differs | 14 | new game, bedroom, paper_scoop and 1 more | An R:G:B background becomes black, and there is no `item` category. The campaign uses neither. |
@@ -312,7 +277,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
-| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). |
+| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). `interior` has no picture here, so it shows grass. |
 | random_integer | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
 | remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
@@ -342,7 +307,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
-| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. Names match without case but dragonscave and dryadsgrove do not resolve. |
+| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
 | tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
@@ -418,7 +383,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
 | animated-tiles | matches | Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus. |
-| placeholder-maps | differs | 51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist. |
+| placeholder-maps | matches | scripts/import-maps.ts converts 76 maps from upstream. scripts/campaign/left-out-events.yaml lists the events that it leaves out until the game can run them. |
 | data-by-hand | matches | scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in. |
 
 ## Screens
@@ -455,349 +420,12 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | --- | --- | --- | --- | --- |
 | route1 | 0,6 | routec 39,6 | missing | no door here leads there |
 | route1 | 0,7 | routec 39,7 | missing | no door here leads there |
-| cotton_town | 0,7 | dryadsgrove 39,7 | missing | our file says spyder_dryadsgrove, which the game cannot find |
-| cotton_town | 0,8 | dryadsgrove 39,8 | missing | our file says spyder_dryadsgrove, which the game cannot find |
 | cotton_town | 27,26 | cotton_house1 6,7 | differs | ours land on 6,6 |
 | cotton_town | 25,8 | cotton_house2 6,7 | differs | ours land on 6,6 and 5,2 |
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
-| citypark | 36,3 | citypark_house1 6,7 | missing | our file says spyder_citypark_house1, which the game cannot find |
-| citypark_house1 | 6,7 | citypark 36,4 | missing | we lack a map |
-| leather_town | 39,32 | citypark 0,12 | missing | no door here leads there |
-| leather_town | 39,33 | citypark 0,13 | missing | no door here leads there |
-| leather_town | 9,0 | route3 9,39 | missing | no door here leads there |
-| leather_town | 8,0 | route3 8,39 | missing | no door here leads there |
-| leather_town | 7,0 | route3 7,39 | missing | no door here leads there |
-| leather_town | 6,0 | route3 6,39 | missing | no door here leads there |
-| leather_town | 5,0 | route3 5,39 | missing | no door here leads there |
-| leather_town | 15,9 | leather_scoop 5,10 | differs | ours land on  |
-| leather_town | 25,14 | leather_museum 1,10 | differs | ours land on 7,10 |
-| leather_town | 19,34 | leather_house1 4,7 | differs | ours land on  |
-| leather_town | 30,27 | leather_house2 2,7 | differs | ours land on  |
-| leather_town | 14,17 | flower_city 17,30 | differs | ours land on 2,13 and 2,14 |
-| leather_town | 13,18 | leather_town 17,19 | missing | no door here leads there |
-| leather_town | 12,17 | paper_town 4,13 | missing | no door here leads there |
-| leather_town | 11,18 | timber_town 8,21 | missing | no door here leads there |
-| leather_town | 10,17 | candy_port 37,13 | missing | no door here leads there |
-| leather_town | 23,9 | leather_center 6,10 | differs | ours land on 6,9 |
-| leather_town | 24,3 | leather_shaft2 4,9 | differs | ours land on 5,4 |
-| leather_town | 17,3 | leather_shaft1 12,14 | differs | ours land on 5,4 |
-| leather_town | 24,20 | leather_gym 1,10 | differs | ours land on 7,11 |
-| leather_town | 0,4 | routed 39,4 | differs | ours land on  |
-| leather_town | 0,5 | routed 39,5 | differs | ours land on  |
-| leather_town | 0,32 | routed 39,32 | differs | ours land on  |
-| leather_town | 0,33 | routed 39,33 | differs | ours land on  |
-| leather_center | 6,10 | leather_town 23,10 | differs | ours land on 10,8 |
-| leather_scoop | 5,10 | leather_town 15,10 | missing | we lack a map |
-| leather_house1 | 4,7 | leather_town 19,35 | missing | we lack a map |
-| leather_house2 | 2,7 | leather_town 30,28 | missing | we lack a map |
-| leather_museum | 1,10 | leather_town 25,15 | differs | ours land on 15,16 |
-| leather_gym | 1,10 | leather_town 24,21 | differs | ours land on 20,8 |
-| leather_shaft1 | 12,14 | leather_town 17,4 | differs | ours land on 25,16 |
-| leather_shaft2 | 4,9 | leather_town 24,4 | differs | ours land on 30,16 |
-| route3 | 9,39 | leather_town 9,0 | missing | no door here leads there |
-| route3 | 8,39 | leather_town 8,0 | missing | no door here leads there |
-| route3 | 7,39 | leather_town 7,0 | missing | no door here leads there |
-| route3 | 6,39 | leather_town 6,0 | missing | no door here leads there |
-| route3 | 5,39 | leather_town 5,0 | missing | no door here leads there |
-| route3 | 4,4 | wayfarer_inn1 11,10 | differs | ours land on  |
-| route3 | 2,2 | wayfarer_inn1 12,2 | differs | ours land on  |
-| route3 | 2,3 | wayfarer_inn1 11,2 | differs | ours land on  |
-| route3 | 0,3 | route4 19,3 | differs | ours land on 2,10 and 2,11 |
-| route3 | 0,2 | route4 19,2 | differs | ours land on 2,10 and 2,11 |
-| wayfarer_inn1 | 4,2 | wayfarer_inn2 5,2 | missing | we lack a map |
-| wayfarer_inn1 | 10,3 | wayfarer_inn2 9,3 | missing | we lack a map |
-| wayfarer_inn1 | 10,10 | route3 4,5 | missing | we lack a map |
-| wayfarer_inn1 | 11,1 | route3 2,3 | missing | we lack a map |
-| wayfarer_inn1 | 10,5 | nimrod_room 8,6 | missing | we lack a map |
-| wayfarer_inn2 | 4,2 | wayfarer_inn1 3,2 | missing | we lack a map |
-| wayfarer_inn2 | 10,3 | wayfarer_inn1 11,3 | missing | we lack a map |
-| route4 | 19,3 | route3 0,3 | differs | ours land on 21,10 and 21,11 |
-| route4 | 0,4 | flower_city 39,4 | missing | no door here leads there |
-| route4 | 0,5 | flower_city 39,5 | missing | no door here leads there |
-| route4 | 19,2 | route3 0,2 | differs | ours land on 21,10 and 21,11 |
-| flower_city | 39,4 | route4 0,4 | missing | no door here leads there |
-| flower_city | 39,5 | route4 0,5 | missing | no door here leads there |
-| flower_city | 28,0 | routea 8,39 | missing | no door here leads there |
-| flower_city | 27,0 | routea 7,39 | missing | no door here leads there |
-| flower_city | 0,9 | route5 39,9 | missing | no door here leads there |
-| flower_city | 34,17 | dojo1 11,11 | differs | ours land on 6,8 |
-| flower_city | 19,9 | nimrod_bottom 8,19 | missing | no door here leads there |
-| flower_city | 10,27 | flower_petshop 9,8 | differs | ours land on 5,7 |
-| flower_city | 23,17 | flower_house2 2,7 | differs | ours land on 4,6 |
-| flower_city | 15,21 | flower_house1 6,7 | differs | ours land on 4,6 |
-| flower_city | 11,3 | nimrod_bottom 0,17 | missing | no door here leads there |
-| flower_city | 16,15 | flower_center 6,10 | differs | ours land on 6,9 |
-| flower_city | 25,23 | flower_scoop 5,10 | differs | ours land on 6,9 |
-| flower_city | 11,31 | flower_city 17,30 | missing | no door here leads there |
-| flower_city | 10,32 | leather_town 17,19 | differs | ours land on 32,11 and 32,12 |
-| flower_city | 9,31 | paper_town 4,13 | missing | no door here leads there |
-| flower_city | 8,32 | timber_town 8,21 | missing | no door here leads there |
-| flower_city | 7,31 | candy_port 37,13 | missing | no door here leads there |
-| flower_city | 25,39 | routed 5,0 | differs | ours land on  |
-| flower_city | 26,39 | routed 6,0 | differs | ours land on  |
-| flower_city | 27,39 | routed 7,0 | differs | ours land on  |
-| flower_city | 0,32 | timber_town 39,12 | missing | no door here leads there |
-| flower_city | 0,33 | timber_town 39,13 | missing | no door here leads there |
-| flower_city | 0,34 | timber_town 39,14 | missing | no door here leads there |
-| flower_city | 8,25 | flower_petshop 1,6 | differs | ours land on 5,7 |
-| flower_center | 6,10 | flower_city 16,16 | differs | ours land on 10,10 |
-| flower_scoop | 5,10 | flower_city 25,24 | differs | ours land on 26,10 |
-| flower_petshop | 0,6 | flower_city 7,25 | differs | ours land on 18,10 |
-| flower_petshop | 9,8 | flower_city 10,28 | differs | ours land on 18,10 |
-| flower_house1 | 6,7 | flower_city 15,22 | differs | ours land on 10,19 |
-| flower_house2 | 6,7 | flower_city 23,18 | differs | ours land on 18,19 |
-| routea | 7,39 | flower_city 27,0 | missing | no door here leads there |
-| routea | 8,39 | flower_city 28,0 | missing | no door here leads there |
-| routea | 7,12 | mansion 10,17 | missing | no door here leads there |
-| routea | 6,12 | mansion 10,17 | missing | no door here leads there |
-| routea | 5,6 | mansion_top 7,18 | missing | no door here leads there |
-| routea | 8,6 | mansion_top 10,18 | missing | no door here leads there |
-| mansion | 1,1 | mansion_top 1,16 | differs | ours land on 1,4 |
-| mansion | 1,16 | mansion_basement 6,20 | differs | ours land on 10,4 |
-| mansion | 2,16 | mansion_basement 7,20 | differs | ours land on 10,4 |
-| mansion | 2,1 | mansion_top 2,16 | differs | ours land on 1,4 |
-| mansion | 9,17 | routea 6,13 | missing | no door here leads there |
-| mansion | 10,17 | routea 7,13 | missing | no door here leads there |
-| mansion | 15,3 | mansion_basement 13,3 | differs | ours land on 10,4 |
-| mansion | 11,17 | routea 7,13 | missing | no door here leads there |
-| mansion | 16,3 | mansion_basement 13,3 | differs | ours land on 10,4 |
-| mansion_basement | 6,19 | mansion 1,15 | differs | ours land on 1,4 |
-| mansion_basement | 7,19 | mansion 2,15 | differs | ours land on 1,4 |
-| mansion_top | 1,17 | mansion 1,2 | differs | ours land on 13,4 |
-| mansion_top | 2,17 | mansion 2,2 | differs | ours land on 13,4 |
-| mansion_top | 7,18 | routea 5,7 | missing | no door here leads there |
-| mansion_top | 10,18 | routea 8,7 | missing | no door here leads there |
-| dojo1 | 12,5 | dojo2 10,9 | differs | ours land on 1,4 |
-| dojo1 | 11,11 | flower_city 34,18 | differs | ours land on 30,19 |
-| dojo2 | 9,9 | dojo1 11,5 | differs | ours land on 10,4 |
-| dojo2 | 14,9 | dojo3 10,9 | differs | ours land on 1,4 |
-| dojo3 | 9,9 | dojo2 13,9 | differs | ours land on 10,4 |
-| dojo3 | 14,9 | dojo4 10,9 | differs | ours land on 1,4 |
-| dojo4 | 9,9 | dojo3 13,9 | differs | ours land on 10,4 |
-| nimrod_bottom | 8,19 | flower_city 19,10 | missing | no door here leads there |
-| nimrod_bottom | 16,17 | nimrod_middle 15,18 | differs | ours land on 1,4 |
-| nimrod_bottom | 0,16 | flower_city 11,4 | missing | no door here leads there |
-| nimrod_bottom | 0,3 | nimrod_room 8,3 | missing | no door here leads there |
-| nimrod_room | 0,0 | wayfarer_inn1 9,6 | differs | ours land on  |
-| nimrod_room | 0,0 | nimrod_middle 14,10 | missing | no door here leads there |
-| nimrod_room | 8,3 | nimrod_bottom 0,3 | missing | no door here leads there |
-| nimrod_middle | 16,18 | nimrod_bottom 16,19 | differs | ours land on 13,4 |
-| nimrod_middle | 0,18 | nimrod_top 0,17 | differs | ours land on 1,4 |
-| nimrod_middle | 5,15 | nimrod_bottom 2,15 | differs | ours land on 13,4 |
-| nimrod_middle | 16,1 | nimrod_room 8,6 | missing | no door here leads there |
-| nimrod_top | 0,15 | nimrod_middle 1,19 | differs | ours land on 13,4 |
-| nimrod_top | 3,5 | nimrod_middle 1,3 | differs | ours land on 13,4 |
-| routed | 33,39 | dryadsgrove 33,0 | missing | we lack a map |
-| routed | 34,39 | dryadsgrove 34,0 | missing | we lack a map |
-| routed | 5,0 | flower_city 25,39 | missing | we lack a map |
-| routed | 6,0 | flower_city 26,39 | missing | we lack a map |
-| routed | 7,0 | flower_city 27,39 | missing | we lack a map |
-| routed | 39,4 | leather_town 0,4 | missing | we lack a map |
-| routed | 39,5 | leather_town 0,5 | missing | we lack a map |
-| routed | 39,32 | leather_town 0,32 | missing | we lack a map |
-| routed | 39,33 | leather_town 0,33 | missing | we lack a map |
-| dryadsgrove | 39,7 | cotton_town 0,7 | missing | no door here leads there |
-| dryadsgrove | 39,8 | cotton_town 0,8 | missing | no door here leads there |
-| dryadsgrove | 33,0 | routed 33,39 | differs | ours land on  |
-| dryadsgrove | 34,0 | routed 34,39 | differs | ours land on  |
-| dryadsgrove | 36,35 | cotton_tunnel 31,3 | differs | ours land on 27,14 |
-| dryadsgrove | 3,39 | routec 3,0 | missing | no door here leads there |
-| dryadsgrove | 7,39 | routec 7,0 | missing | no door here leads there |
-| dryadsgrove | 11,39 | routec 11,0 | missing | no door here leads there |
-| dryadsgrove | 15,39 | routec 15,0 | missing | no door here leads there |
-| route5 | 4,19 | timber_town 4,0 | differs | ours land on 32,11 and 32,12 |
-| route5 | 39,9 | flower_city 0,9 | missing | no door here leads there |
-| timber_town | 4,0 | route5 4,19 | differs | ours land on 2,10 and 2,11 |
-| timber_town | 15,39 | tunnel 15,0 | differs | ours land on  |
-| timber_town | 14,39 | tunnel 14,0 | differs | ours land on  |
-| timber_town | 29,22 | scoop1 0,3 | differs | ours land on  |
-| timber_town | 8,6 | timber_center 6,10 | differs | ours land on 6,9 |
-| timber_town | 14,11 | timber_scoop 5,10 | differs | ours land on 6,9 |
-| timber_town | 8,17 | flower_city 17,30 | missing | no door here leads there |
-| timber_town | 7,18 | leather_town 17,19 | missing | no door here leads there |
-| timber_town | 6,17 | paper_town 4,13 | missing | no door here leads there |
-| timber_town | 4,17 | candy_port 37,13 | missing | no door here leads there |
-| timber_town | 5,18 | timber_town 8,21 | missing | no door here leads there |
-| timber_town | 39,12 | flower_city 0,32 | missing | no door here leads there |
-| timber_town | 39,13 | flower_city 0,33 | missing | no door here leads there |
-| timber_town | 39,14 | flower_city 0,34 | missing | no door here leads there |
-| timber_town | 33,39 | routee 13,0 | differs | ours land on  |
-| timber_town | 34,39 | routee 14,0 | differs | ours land on  |
-| timber_town | 11,18 | timber_cafe 8,11 | differs | ours land on 5,7 |
-| timber_town | 19,36 | timber_house 6,7 | differs | ours land on  |
-| timber_town | 32,7 | timber_walledgarden1 8,11 | differs | ours land on  |
-| timber_town | 31,7 | timber_walledgarden1 7,11 | differs | ours land on  |
-| timber_center | 6,10 | timber_town 8,7 | differs | ours land on 10,8 |
-| timber_scoop | 5,10 | timber_town 14,12 | differs | ours land on 15,16 |
-| timber_cafe | 8,11 | timber_town 11,19 | differs | ours land on 20,8 |
-| timber_house | 6,7 | timber_town 19,37 | missing | we lack a map |
-| scoop1 | 0,4 | timber_town 29,23 | missing | we lack a map |
-| scoop1 | 19,2 | scoop2 0,4 | missing | we lack a map |
-| scoop2 | 0,4 | scoop1 19,3 | missing | we lack a map |
-| scoop2 | 7,3 | scoop3 1,11 | missing | we lack a map |
-| scoop2 | 4,3 | timber_town 17,20 | missing | we lack a map |
-| scoop3 | 1,11 | scoop2 7,4 | missing | we lack a map |
-| scoop3 | 5,2 | scoop4 9,21 | missing | we lack a map |
-| scoop4 | 9,21 | scoop3 5,3 | missing | we lack a map |
-| scoop4 | 11,3 | timber_town 17,20 | missing | we lack a map |
-| tunnel | 12,2 | tunnel_below 7,2 | missing | we lack a map |
-| tunnel | 6,15 | tunnel_below 13,14 | missing | we lack a map |
-| tunnel | 5,26 | tunnel_below 14,25 | missing | we lack a map |
-| tunnel | 15,0 | timber_town 15,39 | missing | we lack a map |
-| tunnel | 14,0 | timber_town 14,39 | missing | we lack a map |
-| tunnel | 19,35 | route6 0,15 | missing | we lack a map |
-| tunnel | 19,34 | route6 0,14 | missing | we lack a map |
-| tunnel | 19,33 | route6 0,13 | missing | we lack a map |
-| tunnel | 19,3 | routee 0,3 | missing | we lack a map |
-| tunnel | 19,4 | routee 0,4 | missing | we lack a map |
-| tunnel | 19,29 | route6 0,9 | missing | we lack a map |
-| tunnel | 19,30 | route6 0,10 | missing | we lack a map |
-| tunnel_below | 7,2 | tunnel 12,3 | missing | we lack a map |
-| tunnel_below | 13,14 | tunnel 6,16 | missing | we lack a map |
-| tunnel_below | 14,25 | tunnel 5,27 | missing | we lack a map |
-| route6 | 0,15 | tunnel 19,35 | differs | ours land on  |
-| route6 | 0,14 | tunnel 19,34 | differs | ours land on  |
-| route6 | 0,13 | tunnel 19,33 | differs | ours land on  |
-| route6 | 30,19 | candy_town 30,0 | missing | no door here leads there |
-| route6 | 14,19 | candy_town 14,0 | missing | no door here leads there |
-| route6 | 15,19 | candy_town 15,0 | missing | no door here leads there |
-| route6 | 16,19 | candy_town 16,0 | missing | no door here leads there |
-| route6 | 17,19 | candy_town 17,0 | missing | no door here leads there |
-| route6 | 18,19 | candy_town 18,0 | missing | no door here leads there |
-| route6 | 19,19 | candy_town 19,0 | missing | no door here leads there |
-| route6 | 33,19 | candy_town 33,0 | missing | no door here leads there |
-| route6 | 34,19 | candy_town 34,0 | missing | no door here leads there |
-| route6 | 0,9 | tunnel 19,29 | differs | ours land on  |
-| route6 | 0,10 | tunnel 19,30 | differs | ours land on  |
-| candy_town | 30,0 | route6 30,19 | missing | no door here leads there |
-| candy_town | 39,28 | routec 0,8 | missing | no door here leads there |
-| candy_town | 14,0 | route6 14,19 | missing | no door here leads there |
-| candy_town | 15,0 | route6 15,19 | missing | no door here leads there |
-| candy_town | 16,0 | route6 16,19 | missing | no door here leads there |
-| candy_town | 17,0 | route6 17,19 | missing | no door here leads there |
-| candy_town | 18,0 | route6 18,19 | missing | no door here leads there |
-| candy_town | 19,0 | route6 19,19 | missing | no door here leads there |
-| candy_town | 4,30 | candy_house1 6,7 | differs | ours land on  |
-| candy_town | 14,34 | candy_center 6,10 | differs | ours land on 6,9 |
-| candy_town | 25,23 | greenwash 6,31 | differs | ours land on 7,11 |
-| candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 5,7 |
-| candy_town | 3,12 | candy_scoop 5,10 | differs | ours land on  |
-| candy_town | 33,0 | route6 33,19 | missing | no door here leads there |
-| candy_town | 34,0 | route6 34,19 | missing | no door here leads there |
-| candy_town | 30,21 | greenwash_greenhouse 25,15 | missing | no door here leads there |
-| candy_town | 2,6 | candy_house3 6,7 | differs | ours land on  |
-| candy_town | 2,24 | candy_house2 6,7 | differs | ours land on  |
-| candy_town | 2,3 | candy_house3 3,2 | differs | ours land on  |
-| candy_town | 4,18 | candy_cafe 8,11 | differs | ours land on 5,7 |
-| candy_town | 11,39 | candy_port 11,0 | differs | ours land on 7,10 |
-| candy_town | 37,39 | candy_port 37,0 | differs | ours land on 7,10 |
-| candy_cafe | 0,0 | greenwash_level3 13,2 | missing | no door here leads there |
-| candy_cafe | 8,11 | candy_town 4,19 | differs | ours land on 22,10 |
-| candy_scoop | 5,10 | candy_town 3,13 | missing | we lack a map |
-| candy_house1 | 5,7 | candy_town 4,31 | missing | we lack a map |
-| candy_house2 | 6,7 | candy_town 2,25 | missing | we lack a map |
-| candy_house3 | 6,7 | candy_town 2,7 | missing | we lack a map |
-| candy_house3 | 3,1 | candy_town 2,3 | missing | we lack a map |
-| candy_port | 0,0 | candy_port 37,13 | missing | no door here leads there |
-| candy_port | 0,0 | flower_city 17,30 | missing | no door here leads there |
-| candy_port | 0,0 | leather_town 17,19 | missing | no door here leads there |
-| candy_port | 0,0 | paper_town 4,13 | missing | no door here leads there |
-| candy_port | 0,0 | timber_town 8,21 | missing | no door here leads there |
-| candy_port | 22,4 | candy_inn1 11,10 | missing | no door here leads there |
-| candy_port | 11,0 | candy_town 11,39 | differs | ours land on 8,10 |
-| candy_port | 37,0 | candy_town 37,39 | differs | ours land on 8,10 |
-| candy_port | 0,11 | diamond_hill 19,51 | missing | no door here leads there |
-| candy_port | 0,12 | diamond_hill 19,52 | missing | no door here leads there |
-| candy_port | 0,13 | diamond_hill 19,55 | missing | no door here leads there |
-| candy_port | 39,10 | routec 0,35 | missing | no door here leads there |
-| candy_inn1 | 4,2 | candy_inn2 5,2 | differs | ours land on 1,4 |
-| candy_inn1 | 10,11 | candy_port 22,5 | missing | no door here leads there |
-| candy_inn2 | 0,0 | candy_inn2 5,6 | missing | no door here leads there |
-| candy_inn2 | 4,2 | candy_inn1 3,2 | differs | ours land on 9,4 |
-| diamond_hill | 19,51 | candy_port 0,11 | missing | no door here leads there |
-| diamond_hill | 19,52 | candy_port 0,12 | missing | no door here leads there |
-| diamond_hill | 19,53 | candy_port 0,15 | missing | no door here leads there |
-| greenwash_greenhouse | 24,15 | candy_town 30,22 | missing | no door here leads there |
-| greenwash_greenhouse | 0,7 | greenwash 14,19 | missing | no door here leads there |
-| greenwash_greenhouse | 0,8 | greenwash 14,20 | missing | no door here leads there |
-| greenwash | 15,19 | greenwash_greenhouse 1,7 | missing | no door here leads there |
-| greenwash | 15,20 | greenwash_greenhouse 1,8 | missing | no door here leads there |
-| greenwash | 5,31 | candy_town 25,24 | differs | ours land on 38,13 |
-| greenwash | 2,2 | greenwash_level2 2,4 | differs | ours land on 1,4 |
-| greenwash_level2 | 1,27 | greenwash 1,27 | differs | ours land on 13,4 |
-| greenwash_level2 | 1,2 | greenwash 1,4 | differs | ours land on 13,4 |
-| greenwash_level2 | 3,27 | greenwash 3,27 | differs | ours land on 13,4 |
-| greenwash_level2 | 2,27 | greenwash 2,27 | differs | ours land on 13,4 |
-| greenwash_level2 | 4,27 | greenwash 4,27 | differs | ours land on 13,4 |
-| greenwash_level2 | 5,27 | greenwash 5,27 | differs | ours land on 13,4 |
-| greenwash_level2 | 2,2 | greenwash 2,4 | differs | ours land on 13,4 |
-| greenwash_level2 | 5,2 | greenwash_level3 2,4 | differs | ours land on 1,4 |
-| greenwash_level2 | 10,1 | greenwash_level3 1,5 | differs | ours land on 1,4 |
-| greenwash_level2 | 14,1 | greenwash_level3 11,3 | differs | ours land on 1,4 |
-| greenwash_level3 | 0,0 | candy_cafe 4,7 | missing | no door here leads there |
-| greenwash_level3 | 0,0 | greenwash_level2 13,2 | differs | ours land on 13,4 |
-| greenwash_level3 | 0,0 | greenwash_level2 9,2 | differs | ours land on 13,4 |
-| greenwash_level3 | 1,2 | greenwash_level2 4,4 | differs | ours land on 13,4 |
-| greenwash_level3 | 2,2 | greenwash_level2 5,4 | differs | ours land on 13,4 |
-| candy_center | 0,0 | candy_hospital1 7,15 | missing | no door here leads there |
-| candy_center | 0,0 | candy_hospital2 11,15 | missing | no door here leads there |
-| candy_center | 6,10 | candy_town 14,35 | differs | ours land on 29,10 |
-| candy_hospital1 | 8,12 | candy_center 14,5 | missing | no door here leads there |
-| candy_hospital1 | 9,12 | candy_hospital2 11,15 | differs | ours land on 1,4 |
-| candy_hospital2 | 8,12 | candy_center 13,5 | missing | no door here leads there |
-| candy_hospital2 | 9,12 | candy_hospital1 11,15 | differs | ours land on 11,4 |
-| candy_hospital2 | 17,1 | candy_hospital3 5,18 | differs | ours land on 1,4 |
-| candy_hospital2 | 18,1 | candy_hospital3 6,18 | differs | ours land on 1,4 |
-| candy_hospital3 | 5,19 | candy_hospital2 17,2 | differs | ours land on 11,4 |
-| candy_hospital3 | 6,19 | candy_hospital2 18,2 | differs | ours land on 11,4 |
-| routec | 0,8 | candy_town 39,28 | missing | no door here leads there |
-| routec | 39,34 | paper_town 0,15 | missing | no door here leads there |
-| routec | 12,23 | dragonscave 12,39 | missing | no door here leads there |
-| routec | 0,30 | candy_port 39,15 | missing | no door here leads there |
-| routec | 39,6 | route1 0,6 | missing | no door here leads there |
-| routec | 39,7 | route1 0,7 | missing | no door here leads there |
-| routec | 3,0 | dryadsgrove 3,39 | missing | no door here leads there |
-| routec | 7,0 | dryadsgrove 7,39 | missing | no door here leads there |
-| routec | 11,0 | dryadsgrove 11,39 | missing | no door here leads there |
-| routec | 15,0 | dryadsgrove 15,39 | missing | no door here leads there |
-| dragonscave | 12,39 | routec 12,24 | missing | no door here leads there |
-| dragonscave | 16,1 | cotton_tunnel 3,16 | differs | ours land on 27,6 |
-| omnichannel1 | 1,9 | omnichannel2 1,12 | differs | ours land on  |
-| omnichannel1 | 2,9 | omnichannel2 2,12 | differs | ours land on  |
-| omnichannel2 | 1,9 | omnichannel3 1,12 | missing | we lack a map |
-| omnichannel2 | 2,9 | omnichannel3 1,12 | missing | we lack a map |
-| omnichannel2 | 2,13 | omnichannel1 2,10 | missing | we lack a map |
-| omnichannel2 | 1,13 | omnichannel1 1,10 | missing | we lack a map |
-| omnichannel3 | 1,13 | omnichannel2 1,10 | missing | we lack a map |
-| omnichannel3 | 2,13 | omnichannel2 2,10 | missing | we lack a map |
-| omnichannel3 | 1,9 | omnichannel4 1,12 | missing | we lack a map |
-| omnichannel3 | 2,9 | omnichannel4 2,12 | missing | we lack a map |
-| omnichannel4 | 1,13 | omnichannel3 1,10 | missing | we lack a map |
-| omnichannel4 | 2,13 | omnichannel3 2,10 | missing | we lack a map |
-| omnichannel4 | 10,1 | radiotower 2,17 | missing | we lack a map |
-| omnichannel4 | 11,1 | radiotower 3,17 | missing | we lack a map |
-| radiotower | 2,18 | omnichannel4 10,2 | missing | we lack a map |
-| radiotower | 3,18 | omnichannel4 11,2 | missing | we lack a map |
-| routee | 13,0 | timber_town 33,39 | missing | we lack a map |
-| routee | 14,0 | timber_town 34,39 | missing | we lack a map |
-| routee | 0,3 | tunnel 19,3 | missing | we lack a map |
-| routee | 0,4 | tunnel 19,4 | missing | we lack a map |
-| routee | 19,16 | routeb 0,36 | missing | we lack a map |
-| routee | 19,17 | routeb 0,37 | missing | we lack a map |
-| routeb | 0,36 | routee 19,16 | differs | ours land on  |
-| routeb | 0,37 | routee 19,17 | differs | ours land on  |
-| routeb | 6,3 | datacenter 2,19 | missing | no door here leads there |
-| datacenter | 2,19 | routeb 6,4 | missing | no door here leads there |
-| timber_walledgarden1 | 7,11 | timber_town 31,8 | missing | we lack a map |
-| timber_walledgarden1 | 7,2 | timber_walledgarden2 7,19 | missing | we lack a map |
-| timber_walledgarden1 | 2,2 | timber_walledgarden2 2,19 | missing | we lack a map |
-| timber_walledgarden1 | 13,2 | timber_walledgarden2 13,19 | missing | we lack a map |
-| timber_walledgarden1 | 8,11 | timber_town 32,8 | missing | we lack a map |
-| timber_walledgarden1 | 8,2 | timber_walledgarden2 8,19 | missing | we lack a map |
-| timber_walledgarden2 | 7,19 | timber_walledgarden1 7,3 | missing | we lack a map |
-| timber_walledgarden2 | 13,19 | timber_walledgarden1 13,3 | missing | we lack a map |
-| timber_walledgarden2 | 8,19 | timber_walledgarden1 8,3 | missing | we lack a map |
-| timber_walledgarden2 | 2,19 | timber_walledgarden1 2,3 | missing | we lack a map |
+| candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
+| omnichannel1 | 1,9 | omnichannel2 1,12 | missing | no door here leads there |
+| omnichannel1 | 2,9 | omnichannel2 2,12 | missing | no door here leads there |
 
 ## Characters
 
@@ -1251,212 +879,212 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_citypark_frances | citypark | shybulb:8 shybulb:8 | missing |
 | spyder_citypark_bobette | citypark | aardorn:10 aardorn:10 | missing |
 | spyder_citypark_edith | citypark | squabbit:8 squabbit:8 | missing |
-| spyder_leathergym_brad | leather_gym | sumchon:24 | missing |
-| spyder_leathergym_chad | leather_gym | boxali:24 | missing |
-| spyder_route3_zoolander | route3 | eruptibus:14 rockat:14 forturtle:16 grinflare:16 | missing |
-| spyder_route3_qqq | route3 | cardiling:16 cardiling:16 | missing |
-| spyder_route3_weaver | route3 | pythwire:12 squabbit:12 pythwire:12 squabbit:12 | missing |
-| spyder_route3_novak | route3 | elofly:13 elofly:13 | missing |
-| spyder_route3_curie | route3 | propellercat:13 | missing |
-| spyder_route3_connor | route3 | weavifly:12 cataspike:8 cataspike:8 cataspike:8 cataspike:8 cataspike:8 | missing |
-| spyder_route3_wanda | route3 | nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 | missing |
-| spyder_route3_twig | route3 | aardorn:11 foofle:11 aardorn:11 foofle:11 | missing |
-| spyder_route3_surat | route3 | rockat:12 foofle:12 | missing |
-| spyder_route3_roxby | route3 | rockitten:13 ignibus:13 | missing |
-| spyder_wayfarer1_morton | wayfarer_inn1 | mrmoswitch:14 | missing |
-| spyder_wayfarer1_jessie | wayfarer_inn1 | lapinou:12 cairfrey:12 | missing |
-| spyder_wayfarer1_nightshade | wayfarer_inn1 | lapinou:12 elofly:12 | missing |
-| spyder_wayfarer1_victor | wayfarer_inn1 | squabbit:14 squabbit:14 | missing |
-| spyder_wayfarer1_morningstar | wayfarer_inn1 | cairfrey:12 cairfrey:12 cairfrey:12 cairfrey:12 | missing |
-| spyder_wayfarer1_ratcher | wayfarer_inn1 | lapinou:14 | missing |
-| spyder_wayfarer1_bismuth | wayfarer_inn1 | hydrone:14 | missing |
-| spyder_wayfarer1_bravo | wayfarer_inn2 | elofly:12 flacono:12 elofly:12 flacono:12 | missing |
-| spyder_wayfarer1_james | wayfarer_inn2 | botbot:12 picc:12 b_ver_1:12 | missing |
-| spyder_route4_marshall | route4 | puparmor:16 puparmor:16 puparmor:16 puparmor:16 | missing |
-| spyder_route4_roger | route4 | rabbitosaur:16 | missing |
-| spyder_route4_wulf | route4 | cowpignon:14 cowpignon:14 shybulb:14 cowpignon:14 cowpignon:14 shybulb:14 | missing |
-| spyder_route4_rincewind | route4 | k9:16 k9:16 | missing |
-| spyder_route4_rosamund | route4 | foofle:18 foofle:18 | missing |
-| spyder_route4_beck | route4 | katapill:14 tumbleworm:12 spighter:12 katapill:14 tumbleworm:12 spighter:12 | missing |
-| spyder_billie | route4 | billie_choice:18 cardiwing:16 eyesore:16 | missing |
-| spyder_billie | routea | billie_choice:20 cardiwing:17 eyesore:17 viviphyta:17 | missing |
-| spyder_routea_vince | routea | sapsnap:18 | missing |
-| spyder_routea_doris | routea | shybulb:12 trapsnap:14 shybulb:12 trapsnap:14 | missing |
-| spyder_routea_dagger | routea | cardiwing:16 | missing |
-| spyder_routea_koan | routea | shybulb:12 budaye:12 | missing |
-| spyder_routea_lexi | routea | vamporm:14 katapill:14 | missing |
-| spyder_routea_lotu | routea | narcileaf:14 tarpeur:14 | missing |
-| spyder_routea_connie | routea | sharpfin:14 bigfin:14 | missing |
-| spyder_routea_joe | routea | katapill:16 | missing |
-| spyder_routea_rosy | routea | shammer:16 | missing |
-| spyder_mansion_gillette | mansion | djinnbo:22 ghosteeth:22 | missing |
-| spyder_mansion_lucy | mansion | elofly:15 budaye:15 | missing |
-| spyder_mansion_lyle | mansion | foofle:20 shybulb:20 | missing |
-| spyder_basement_coralli | mansion_basement | tumbleworm:22 elofly:22 | missing |
-| spyder_basement_bobby | mansion_basement | capiti:26 | missing |
-| spyder_basement_roger | mansion_basement | polyrock:22 | missing |
-| spyder_basement_catholi | mansion_basement | foofle:20 rosarin:24 | missing |
-| spyder_top_mickey | mansion_top | gectile:25 cardiwing:25 | missing |
-| spyder_top_russell | mansion_top | av8r:22 mrmoswitch:22 k9:22 | missing |
-| spyder_top_ricardo | mansion_top | lapinou:22 squabbit:22 | missing |
-| spyder_top_jackson | mansion_top | viviteel:26 | missing |
-| spyder_dojo_iroh | dojo2 | cardiwing:20 djinnbo:20 flounce:20 volconey:20 prophetoise:20 | missing |
-| spyder_dojo_yangchen | dojo2 | duggot:20 drashimi:20 coppi:20 vigueur:20 | missing |
-| spyder_dojo_kataro | dojo2 | hydrone:20 nudikill:20 | missing |
-| spyder_dojo_sokka | dojo2 | hydrone:20 pythwire:20 embazook:20 pigabyte:20 | missing |
-| spyder_dojo_toph | dojo2 | rockat:20 rhincus:20 galnec:20 sludgehog:20 eruptibus:20 vividactil:20 | missing |
-| spyder_dojo_wan | dojo2 | galnec:20 embazook:20 vigueur:20 hydrone:20 djinnbo:20 | missing |
-| spyder_dojo_saturn | dojo3 | hampotamos:30 baobaraffe:30 shnark:30 sludgehog:30 | missing |
-| spyder_dojo_hephastus | dojo3 | mystikapi:30 lightmare:30 cocrune:30 embra:30 | missing |
-| spyder_dojo_hermes | dojo3 | capiti:30 graffiki:30 volcoli:30 eaglace:30 | missing |
-| spyder_dojo_orion | dojo3 | skwib:30 miaownolith:30 grimachin:30 drashimi:30 | missing |
-| spyder_dojo_ares | dojo3 | urcine:30 flambear:30 boltnu:30 tourbidi:30 | missing |
-| spyder_dojo_tu | dojo3 | urcine:30 skwib:30 mystikapi:30 graffiki:30 sludgehog:30 | missing |
-| spyder_dojo_thri | dojo4 | sampsage:35 sampsack:35 | missing |
+| spyder_leathergym_brad | leather_gym | sumchon:24 | matches |
+| spyder_leathergym_chad | leather_gym | boxali:24 | matches |
+| spyder_route3_zoolander | route3 | eruptibus:14 rockat:14 forturtle:16 grinflare:16 | matches |
+| spyder_route3_qqq | route3 | cardiling:16 cardiling:16 | differs |
+| spyder_route3_weaver | route3 | pythwire:12 squabbit:12 pythwire:12 squabbit:12 | differs |
+| spyder_route3_novak | route3 | elofly:13 elofly:13 | differs |
+| spyder_route3_curie | route3 | propellercat:13 | matches |
+| spyder_route3_connor | route3 | weavifly:12 cataspike:8 cataspike:8 cataspike:8 cataspike:8 cataspike:8 | matches |
+| spyder_route3_wanda | route3 | nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 | differs |
+| spyder_route3_twig | route3 | aardorn:11 foofle:11 aardorn:11 foofle:11 | differs |
+| spyder_route3_surat | route3 | rockat:12 foofle:12 | matches |
+| spyder_route3_roxby | route3 | rockitten:13 ignibus:13 | matches |
+| spyder_wayfarer1_morton | wayfarer_inn1 | mrmoswitch:14 | matches |
+| spyder_wayfarer1_jessie | wayfarer_inn1 | lapinou:12 cairfrey:12 | matches |
+| spyder_wayfarer1_nightshade | wayfarer_inn1 | lapinou:12 elofly:12 | matches |
+| spyder_wayfarer1_victor | wayfarer_inn1 | squabbit:14 squabbit:14 | differs |
+| spyder_wayfarer1_morningstar | wayfarer_inn1 | cairfrey:12 cairfrey:12 cairfrey:12 cairfrey:12 | differs |
+| spyder_wayfarer1_ratcher | wayfarer_inn1 | lapinou:14 | matches |
+| spyder_wayfarer1_bismuth | wayfarer_inn1 | hydrone:14 | matches |
+| spyder_wayfarer1_bravo | wayfarer_inn2 | elofly:12 flacono:12 elofly:12 flacono:12 | differs |
+| spyder_wayfarer1_james | wayfarer_inn2 | botbot:12 picc:12 b_ver_1:12 | matches |
+| spyder_route4_marshall | route4 | puparmor:16 puparmor:16 puparmor:16 puparmor:16 | differs |
+| spyder_route4_roger | route4 | rabbitosaur:16 | matches |
+| spyder_route4_wulf | route4 | cowpignon:14 cowpignon:14 shybulb:14 cowpignon:14 cowpignon:14 shybulb:14 | differs |
+| spyder_route4_rincewind | route4 | k9:16 k9:16 | matches |
+| spyder_route4_rosamund | route4 | foofle:18 foofle:18 | differs |
+| spyder_route4_beck | route4 | katapill:14 tumbleworm:12 spighter:12 katapill:14 tumbleworm:12 spighter:12 | differs |
+| spyder_billie | route4 | billie_choice:18 cardiwing:16 eyesore:16 | matches |
+| spyder_billie | routea | billie_choice:20 cardiwing:17 eyesore:17 viviphyta:17 | matches |
+| spyder_routea_vince | routea | sapsnap:18 | matches |
+| spyder_routea_doris | routea | shybulb:12 trapsnap:14 shybulb:12 trapsnap:14 | differs |
+| spyder_routea_dagger | routea | cardiwing:16 | matches |
+| spyder_routea_koan | routea | shybulb:12 budaye:12 | matches |
+| spyder_routea_lexi | routea | vamporm:14 katapill:14 | matches |
+| spyder_routea_lotu | routea | narcileaf:14 tarpeur:14 | matches |
+| spyder_routea_connie | routea | sharpfin:14 bigfin:14 | matches |
+| spyder_routea_joe | routea | katapill:16 | matches |
+| spyder_routea_rosy | routea | shammer:16 | matches |
+| spyder_mansion_gillette | mansion | djinnbo:22 ghosteeth:22 | matches |
+| spyder_mansion_lucy | mansion | elofly:15 budaye:15 | matches |
+| spyder_mansion_lyle | mansion | foofle:20 shybulb:20 | matches |
+| spyder_basement_coralli | mansion_basement | tumbleworm:22 elofly:22 | matches |
+| spyder_basement_bobby | mansion_basement | capiti:26 | matches |
+| spyder_basement_roger | mansion_basement | polyrock:22 | matches |
+| spyder_basement_catholi | mansion_basement | foofle:20 rosarin:24 | matches |
+| spyder_top_mickey | mansion_top | gectile:25 cardiwing:25 | matches |
+| spyder_top_russell | mansion_top | av8r:22 mrmoswitch:22 k9:22 | matches |
+| spyder_top_ricardo | mansion_top | lapinou:22 squabbit:22 | matches |
+| spyder_top_jackson | mansion_top | viviteel:26 | matches |
+| spyder_dojo_iroh | dojo2 | cardiwing:20 djinnbo:20 flounce:20 volconey:20 prophetoise:20 | matches |
+| spyder_dojo_yangchen | dojo2 | duggot:20 drashimi:20 coppi:20 vigueur:20 | matches |
+| spyder_dojo_kataro | dojo2 | hydrone:20 nudikill:20 | matches |
+| spyder_dojo_sokka | dojo2 | hydrone:20 pythwire:20 embazook:20 pigabyte:20 | matches |
+| spyder_dojo_toph | dojo2 | rockat:20 rhincus:20 galnec:20 sludgehog:20 eruptibus:20 vividactil:20 | matches |
+| spyder_dojo_wan | dojo2 | galnec:20 embazook:20 vigueur:20 hydrone:20 djinnbo:20 | matches |
+| spyder_dojo_saturn | dojo3 | hampotamos:30 baobaraffe:30 shnark:30 sludgehog:30 | matches |
+| spyder_dojo_hephastus | dojo3 | mystikapi:30 lightmare:30 cocrune:30 embra:30 | matches |
+| spyder_dojo_hermes | dojo3 | capiti:30 graffiki:30 volcoli:30 eaglace:30 | matches |
+| spyder_dojo_orion | dojo3 | skwib:30 miaownolith:30 grimachin:30 drashimi:30 | matches |
+| spyder_dojo_ares | dojo3 | urcine:30 flambear:30 boltnu:30 tourbidi:30 | matches |
+| spyder_dojo_tu | dojo3 | urcine:30 skwib:30 mystikapi:30 graffiki:30 sludgehog:30 | matches |
+| spyder_dojo_thri | dojo4 | sampsage:35 sampsack:35 | matches |
 | spyder_billie | dojo4 | billie_choice:34 eyesore:30 cardiwing:30 viviphyta:30 | missing |
-| spyder_nimrod_rebel | nimrod_bottom | grimachin:25 grimachin:25 | missing |
-| spyder_nimrod_bowie | nimrod_bottom | tigrock:35 embazook:35 tigrock:35 embazook:35 | missing |
-| spyder_nimrod_tru | nimrod_bottom | grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 | missing |
-| spyder_nimrod_thatcher | nimrod_middle | squabbit:20 viviteel:25 | missing |
-| spyder_nimrod_honour | nimrod_middle | embazook:20 sharpfin:20 embazook:20 sharpfin:20 | missing |
-| spyder_nimrod_antimony | nimrod_middle | komodraw:30 komodraw:30 | missing |
-| spyder_nimrod_chromerobo | nimrod_middle | chrome_robo:20 chrome_robo:20 | missing |
-| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 chrome_robo:25 | missing |
-| spyder_nimrod_archer | nimrod_middle | sharpfin:20 av8r:20 grimachin:20 sharpfin:20 av8r:20 grimachin:20 | missing |
-| spyder_nimrod_xeon | nimrod_middle | xeon:20 | missing |
+| spyder_nimrod_rebel | nimrod_bottom | grimachin:25 grimachin:25 | differs |
+| spyder_nimrod_bowie | nimrod_bottom | tigrock:35 embazook:35 tigrock:35 embazook:35 | differs |
+| spyder_nimrod_tru | nimrod_bottom | grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 | differs |
+| spyder_nimrod_thatcher | nimrod_middle | squabbit:20 viviteel:25 | matches |
+| spyder_nimrod_honour | nimrod_middle | embazook:20 sharpfin:20 embazook:20 sharpfin:20 | differs |
+| spyder_nimrod_antimony | nimrod_middle | komodraw:30 komodraw:30 | differs |
+| spyder_nimrod_chromerobo | nimrod_middle | chrome_robo:20 chrome_robo:20 | differs |
+| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 chrome_robo:25 | differs |
+| spyder_nimrod_archer | nimrod_middle | sharpfin:20 av8r:20 grimachin:20 sharpfin:20 av8r:20 grimachin:20 | differs |
+| spyder_nimrod_xeon | nimrod_middle | xeon:20 | matches |
 | spyder_nimrod_zircon | nimrod_middle | dark_robo:25 | missing |
-| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 | missing |
-| spyder_nimrod_maverick | nimrod_top | av8r:25 av8r:25 | missing |
-| spyder_nimrod_justice | nimrod_top | ghosteeth:16 ghosteeth:16 ghosteeth:16 ghosteeth:16 | missing |
-| spyder_nimrod_zircon | nimrod_top | dark_robo:25 dark_robo:25 | missing |
-| spyder_nimrod_mace | nimrod_top | embazook:20 av8r:20 komodraw:25 embazook:20 av8r:20 komodraw:25 | missing |
-| spyder_dryadsgrove_aquemini | dryadsgrove | vivitrans:50 nudimind:50 noctalo:50 vivitrans:50 nudimind:50 noctalo:50 | missing |
-| spyder_dryadsgrove_ignatia | dryadsgrove | vivicinder:50 masknake:50 criniotherme:50 vivicinder:50 masknake:50 criniotherme:50 | missing |
-| spyder_dryadsgrove_petra | dryadsgrove | vivitron:50 sumchon:50 exapode:50 vivitron:50 sumchon:50 exapode:50 | missing |
-| spyder_dryadsgrove_sylvia | dryadsgrove | viviphyta:50 dandylion:50 narcileaf:50 | missing |
-| spyder_dryadsgrove_ferris | dryadsgrove | viviteel:50 allagon:50 araignee:50 viviteel:50 allagon:50 araignee:50 | missing |
-| spyder_route5_sara | route5 | capiti:20 capiti:20 | missing |
-| spyder_route5_goliath | route5 | spighter:35 | missing |
-| spyder_route5_edith | route5 | aardart:20 aardart:20 | missing |
-| spyder_route5_hunter | route5 | elowind:18 elofly:16 elofly:16 | missing |
-| spyder_route5_cleo | route5 | memnomnom:20 memnomnom:20 memnomnom:20 memnomnom:20 | missing |
-| spyder_route5_tryphaena | route5 | miaownolith:24 criniotherme:22 miaownolith:24 criniotherme:22 | missing |
-| spyder_scoop_lanth | scoop1 | mrmoswitch:35 picc:35 mrmoswitch:35 picc:35 | missing |
-| spyder_scoop_paine | scoop1 | possessun:35 cairfrey:30 possessun:35 cairfrey:30 | missing |
-| spyder_scoop_rubid | scoop1 | birdling:35 hatchling:30 birdling:35 hatchling:30 | missing |
-| spyder_scoop_berys | scoop1 | propellercat:40 embazook:35 propellercat:40 embazook:35 | missing |
-| spyder_scoop_turner | scoop1 | flacono:30 squabbit:30 flacono:30 squabbit:30 | missing |
-| spyder_scoop_alyssa | scoop3 | possessun:40 | missing |
-| spyder_scoop_taggart | scoop3 | elofly:30 elowind:35 lapinou:30 | missing |
-| spyder_scoop_donald | scoop3 | birdling:35 pigabyte:35 zunna:35 | missing |
+| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 | matches |
+| spyder_nimrod_maverick | nimrod_top | av8r:25 av8r:25 | differs |
+| spyder_nimrod_justice | nimrod_top | ghosteeth:16 ghosteeth:16 ghosteeth:16 ghosteeth:16 | differs |
+| spyder_nimrod_zircon | nimrod_top | dark_robo:25 dark_robo:25 | differs |
+| spyder_nimrod_mace | nimrod_top | embazook:20 av8r:20 komodraw:25 embazook:20 av8r:20 komodraw:25 | differs |
+| spyder_dryadsgrove_aquemini | dryadsgrove | vivitrans:50 nudimind:50 noctalo:50 vivitrans:50 nudimind:50 noctalo:50 | differs |
+| spyder_dryadsgrove_ignatia | dryadsgrove | vivicinder:50 masknake:50 criniotherme:50 vivicinder:50 masknake:50 criniotherme:50 | differs |
+| spyder_dryadsgrove_petra | dryadsgrove | vivitron:50 sumchon:50 exapode:50 vivitron:50 sumchon:50 exapode:50 | differs |
+| spyder_dryadsgrove_sylvia | dryadsgrove | viviphyta:50 dandylion:50 narcileaf:50 | matches |
+| spyder_dryadsgrove_ferris | dryadsgrove | viviteel:50 allagon:50 araignee:50 viviteel:50 allagon:50 araignee:50 | differs |
+| spyder_route5_sara | route5 | capiti:20 capiti:20 | differs |
+| spyder_route5_goliath | route5 | spighter:35 | matches |
+| spyder_route5_edith | route5 | aardart:20 aardart:20 | differs |
+| spyder_route5_hunter | route5 | elowind:18 elofly:16 elofly:16 | matches |
+| spyder_route5_cleo | route5 | memnomnom:20 memnomnom:20 memnomnom:20 memnomnom:20 | differs |
+| spyder_route5_tryphaena | route5 | miaownolith:24 criniotherme:22 miaownolith:24 criniotherme:22 | differs |
+| spyder_scoop_lanth | scoop1 | mrmoswitch:35 picc:35 mrmoswitch:35 picc:35 | differs |
+| spyder_scoop_paine | scoop1 | possessun:35 cairfrey:30 possessun:35 cairfrey:30 | differs |
+| spyder_scoop_rubid | scoop1 | birdling:35 hatchling:30 birdling:35 hatchling:30 | differs |
+| spyder_scoop_berys | scoop1 | propellercat:40 embazook:35 propellercat:40 embazook:35 | differs |
+| spyder_scoop_turner | scoop1 | flacono:30 squabbit:30 flacono:30 squabbit:30 | differs |
+| spyder_scoop_alyssa | scoop3 | possessun:40 | matches |
+| spyder_scoop_taggart | scoop3 | elofly:30 elowind:35 lapinou:30 | matches |
+| spyder_scoop_donald | scoop3 | birdling:35 pigabyte:35 zunna:35 | matches |
 | spyder_scoop_arachne | scoop3 | cardiwing:35 spighter:35 abesnaki:35 | missing |
 | spyder_scoop_reese | scoop3 | rockat:35 | missing |
-| spyder_scoop_orba | scoop4 | abesnaki:30 spighter:30 | missing |
-| spyder_scoop_arachne | scoop4 | cardiwing:35 spighter:35 abesnaki:35 | missing |
-| spyder_scoop_weaver | scoop4 | cardiling:30 spighter:30 | missing |
-| spyder_tunnelb_iris | tunnel | tourbidi:18 tourbidi:18 tourbidi:18 | missing |
-| spyder_tunnelb_greta | tunnel | foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 | missing |
-| spyder_tunnelb_tommy | tunnel | zunna:22 | missing |
-| spyder_tunnelb_meitner | tunnel_below | masknake:22 | missing |
-| spyder_tunnelb_lute | tunnel_below | noctula:16 noctalo:18 pipis:16 strella:20 | missing |
-| spyder_tunnelb_beryll | tunnel_below | rockat:20 ignibus:20 grintot:20 | missing |
-| spyder_route6_frances | route6 | narcileaf:30 shybulb:30 shybulb:30 | missing |
-| spyder_route6_ping | route6 | foofle:30 foofle:30 | missing |
-| spyder_route6_richard | route6 | hydrone:30 pigabyte:30 hydrone:30 pigabyte:30 | missing |
-| spyder_route6_blair | route6 | grintrock:30 grinflare:30 grintrock:30 grinflare:30 | missing |
-| spyder_route6_maxwell | route6 | propellercat:30 birdling:30 propellercat:30 birdling:30 | missing |
-| spyder_route6_orion | route6 | spighter:20 zunna:30 spighter:20 zunna:30 | missing |
-| spyder_route6_mungo | route6 | noctula:20 noctula:20 | missing |
-| spyder_route6_rigel | route6 | ignibus:30 | missing |
-| spyder_route6_gunner | route6 | enduros:20 viviteel:20 | missing |
-| spyder_billie | route6 | billie_choice:35 eyesore:35 cardiwing:35 viviphyta:35 | missing |
-| spyder_greenwash_gregor | greenwash_greenhouse | sclairus:22 cateye:22 | missing |
-| spyder_greenwash_alex | greenwash_greenhouse | shybulb:25 | missing |
-| spyder_greenwash_hunt | greenwash_greenhouse | cateye:25 propellercat:25 cateye:25 propellercat:25 | missing |
-| spyder_greenwash_lewis | greenwash_greenhouse | pharfan:24 pharfan:24 | missing |
-| spyder_greenwash_louis | greenwash_greenhouse | cateye:24 | missing |
-| spyder_greenwash_gluck | greenwash_greenhouse | narcileaf:25 narcileaf:25 | missing |
-| spyder_greenwash_looten | greenwash | bearloch:30 rocktot:30 foxko:30 agnsher:30 | missing |
-| spyder_greenwash_chip | greenwash | av8r:22 criniotherme:22 tikorch:22 | missing |
-| spyder_greenwash_clarence | greenwash | pigabyte:25 cochini:23 | missing |
-| spyder_greenwash_broer | greenwash | coleorus:26 | missing |
-| spyder_greenwash_lewie | greenwash | agnite:26 | missing |
-| spyder_greenwash_morehouse | greenwash | eyenemy:20 eyesore:20 | missing |
-| spyder_greenwash_aissa | greenwash_level2 | cateye:22 | missing |
-| spyder_greenwash_dippel | greenwash_level2 | criniotherme:22 tikorch:22 | missing |
-| spyder_greenwash_moreau | greenwash_level2 | sclairus:26 | missing |
-| spyder_greenwash_dempsey | greenwash_level2 | masknake:25 | missing |
-| spyder_greenwash_heidenstam | greenwash_level2 | foofle:10 | missing |
-| spyder_hospital1_aurora | candy_hospital1 | exclawvate:40 | missing |
-| spyder_hospital1_eleni | candy_hospital1 | boltnu:30 taupypus:30 snaki:30 galnec:30 | missing |
-| spyder_hospital1_felu | candy_hospital1 | anu:30 galnec:30 | missing |
-| spyder_hospital1_fring | candy_hospital1 | anu:30 selket:30 anu:30 selket:30 | missing |
-| spyder_hospital1_walt | candy_hospital1 | anu:34 taupypus:27 anu:34 taupypus:27 | missing |
-| spyder_hospital1_liane | candy_hospital1 | boltnu:36 snaki:36 | missing |
-| spyder_hospital1_luzia | candy_hospital2 | galnec:36 exclawvate:36 | missing |
-| spyder_hospital1_zekar | candy_hospital2 | selket:32 taupypus:32 | missing |
-| spyder_hospital1_rakez | candy_hospital2 | pipis:30 strella:30 | missing |
-| spyder_hospital1_rhizome | candy_hospital2 | flacono:33 fancair:33 | missing |
-| spyder_billie | candy_hospital3 | billie_choice:40 cardinale:40 eyesore:40 viviphyta:40 | missing |
-| spyder_searoutec_river | routec | manosting:24 | missing |
-| spyder_searoutec_wade | routec | picc:20 picc:20 picc:20 picc:20 picc:20 picc:20 | missing |
-| spyder_searoutec_gil | routec | nudiflot_female:22 nudiflot_female:22 nudimind:24 nudiflot_female:22 nudiflot_female:22 nudimind:24 | missing |
-| spyder_searoutec_leek | routec | nudikill:27 | missing |
-| spyder_searoutec_beech | routec | nostray:26 | missing |
-| spyder_searoutec_rutherford | routec | incandesfin:26 incandesfin:26 | missing |
-| spyder_searoutec_carstair | routec | axolightl:24 | missing |
-| spyder_searoutec_sandy | routec | sharpfin:22 sharpfin:22 bigfin:22 sharpfin:22 sharpfin:22 bigfin:22 | missing |
-| spyder_searoutec_more | routec | picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 | missing |
-| spyder_searoutec_nigel | routec | agnigon:36 | missing |
-| spyder_searoutec_stafford | routec | medushock:22 | missing |
-| spyder_searoutec_maurice | routec | brewdin:22 fancair:22 | missing |
-| spyder_dragonscave_tomas | dragonscave | allagon:35 allagon:35 | missing |
-| spyder_dragonscave_lessa | dragonscave | allagon:37 allagon:37 | missing |
-| spyder_dragonscave_cailin | dragonscave | dragarbor:36 dragarbor:36 | missing |
-| spyder_dragonscave_griffin | dragonscave | bigfin:35 bigfin:35 | missing |
-| spyder_dragonscave_daenny | dragonscave | eaglace:37 eaglace:37 | missing |
-| spyder_dragonscave_benden | dragonscave | dragarbor:36 sapragon:38 dragarbor:36 sapragon:38 | missing |
-| spyder_dragonscave_ray | dragonscave | ghosteeth:40 | missing |
-| spyder_nimrod_tru | dragonscave | embazook:40 arthrobolt:40 hydrone:40 | missing |
-| spyder_dragonscave_lucille | dragonscave | coleorus:40 | missing |
-| spyder_dragonscave_mal | dragonscave | djinnbo:40 | missing |
+| spyder_scoop_orba | scoop4 | abesnaki:30 spighter:30 | matches |
+| spyder_scoop_arachne | scoop4 | cardiwing:35 spighter:35 abesnaki:35 | matches |
+| spyder_scoop_weaver | scoop4 | cardiling:30 spighter:30 | matches |
+| spyder_tunnelb_iris | tunnel | tourbidi:18 tourbidi:18 tourbidi:18 | matches |
+| spyder_tunnelb_greta | tunnel | foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 | differs |
+| spyder_tunnelb_tommy | tunnel | zunna:22 | matches |
+| spyder_tunnelb_meitner | tunnel_below | masknake:22 | matches |
+| spyder_tunnelb_lute | tunnel_below | noctula:16 noctalo:18 pipis:16 strella:20 | matches |
+| spyder_tunnelb_beryll | tunnel_below | rockat:20 ignibus:20 grintot:20 | matches |
+| spyder_route6_frances | route6 | narcileaf:30 shybulb:30 shybulb:30 | matches |
+| spyder_route6_ping | route6 | foofle:30 foofle:30 | matches |
+| spyder_route6_richard | route6 | hydrone:30 pigabyte:30 hydrone:30 pigabyte:30 | differs |
+| spyder_route6_blair | route6 | grintrock:30 grinflare:30 grintrock:30 grinflare:30 | differs |
+| spyder_route6_maxwell | route6 | propellercat:30 birdling:30 propellercat:30 birdling:30 | differs |
+| spyder_route6_orion | route6 | spighter:20 zunna:30 spighter:20 zunna:30 | differs |
+| spyder_route6_mungo | route6 | noctula:20 noctula:20 | differs |
+| spyder_route6_rigel | route6 | ignibus:30 | matches |
+| spyder_route6_gunner | route6 | enduros:20 viviteel:20 | matches |
+| spyder_billie | route6 | billie_choice:35 eyesore:35 cardiwing:35 viviphyta:35 | matches |
+| spyder_greenwash_gregor | greenwash_greenhouse | sclairus:22 cateye:22 | matches |
+| spyder_greenwash_alex | greenwash_greenhouse | shybulb:25 | matches |
+| spyder_greenwash_hunt | greenwash_greenhouse | cateye:25 propellercat:25 cateye:25 propellercat:25 | differs |
+| spyder_greenwash_lewis | greenwash_greenhouse | pharfan:24 pharfan:24 | differs |
+| spyder_greenwash_louis | greenwash_greenhouse | cateye:24 | matches |
+| spyder_greenwash_gluck | greenwash_greenhouse | narcileaf:25 narcileaf:25 | differs |
+| spyder_greenwash_looten | greenwash | bearloch:30 rocktot:30 foxko:30 agnsher:30 | matches |
+| spyder_greenwash_chip | greenwash | av8r:22 criniotherme:22 tikorch:22 | matches |
+| spyder_greenwash_clarence | greenwash | pigabyte:25 cochini:23 | matches |
+| spyder_greenwash_broer | greenwash | coleorus:26 | matches |
+| spyder_greenwash_lewie | greenwash | agnite:26 | matches |
+| spyder_greenwash_morehouse | greenwash | eyenemy:20 eyesore:20 | matches |
+| spyder_greenwash_aissa | greenwash_level2 | cateye:22 | matches |
+| spyder_greenwash_dippel | greenwash_level2 | criniotherme:22 tikorch:22 | matches |
+| spyder_greenwash_moreau | greenwash_level2 | sclairus:26 | matches |
+| spyder_greenwash_dempsey | greenwash_level2 | masknake:25 | matches |
+| spyder_greenwash_heidenstam | greenwash_level2 | foofle:10 | matches |
+| spyder_hospital1_aurora | candy_hospital1 | exclawvate:40 | matches |
+| spyder_hospital1_eleni | candy_hospital1 | boltnu:30 taupypus:30 snaki:30 galnec:30 | matches |
+| spyder_hospital1_felu | candy_hospital1 | anu:30 galnec:30 | matches |
+| spyder_hospital1_fring | candy_hospital1 | anu:30 selket:30 anu:30 selket:30 | differs |
+| spyder_hospital1_walt | candy_hospital1 | anu:34 taupypus:27 anu:34 taupypus:27 | differs |
+| spyder_hospital1_liane | candy_hospital1 | boltnu:36 snaki:36 | matches |
+| spyder_hospital1_luzia | candy_hospital2 | galnec:36 exclawvate:36 | matches |
+| spyder_hospital1_zekar | candy_hospital2 | selket:32 taupypus:32 | matches |
+| spyder_hospital1_rakez | candy_hospital2 | pipis:30 strella:30 | matches |
+| spyder_hospital1_rhizome | candy_hospital2 | flacono:33 fancair:33 | matches |
+| spyder_billie | candy_hospital3 | billie_choice:40 cardinale:40 eyesore:40 viviphyta:40 | matches |
+| spyder_searoutec_river | routec | manosting:24 | matches |
+| spyder_searoutec_wade | routec | picc:20 picc:20 picc:20 picc:20 picc:20 picc:20 | matches |
+| spyder_searoutec_gil | routec | nudiflot_female:22 nudiflot_female:22 nudimind:24 nudiflot_female:22 nudiflot_female:22 nudimind:24 | differs |
+| spyder_searoutec_leek | routec | nudikill:27 | matches |
+| spyder_searoutec_beech | routec | nostray:26 | matches |
+| spyder_searoutec_rutherford | routec | incandesfin:26 incandesfin:26 | differs |
+| spyder_searoutec_carstair | routec | axolightl:24 | matches |
+| spyder_searoutec_sandy | routec | sharpfin:22 sharpfin:22 bigfin:22 sharpfin:22 sharpfin:22 bigfin:22 | differs |
+| spyder_searoutec_more | routec | picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 | differs |
+| spyder_searoutec_nigel | routec | agnigon:36 | matches |
+| spyder_searoutec_stafford | routec | medushock:22 | matches |
+| spyder_searoutec_maurice | routec | brewdin:22 fancair:22 | matches |
+| spyder_dragonscave_tomas | dragonscave | allagon:35 allagon:35 | differs |
+| spyder_dragonscave_lessa | dragonscave | allagon:37 allagon:37 | differs |
+| spyder_dragonscave_cailin | dragonscave | dragarbor:36 dragarbor:36 | differs |
+| spyder_dragonscave_griffin | dragonscave | bigfin:35 bigfin:35 | differs |
+| spyder_dragonscave_daenny | dragonscave | eaglace:37 eaglace:37 | differs |
+| spyder_dragonscave_benden | dragonscave | dragarbor:36 sapragon:38 dragarbor:36 sapragon:38 | differs |
+| spyder_dragonscave_ray | dragonscave | ghosteeth:40 | matches |
+| spyder_nimrod_tru | dragonscave | embazook:40 arthrobolt:40 hydrone:40 | matches |
+| spyder_dragonscave_lucille | dragonscave | coleorus:40 | matches |
+| spyder_dragonscave_mal | dragonscave | djinnbo:40 | matches |
 | spyder_cottontunnel_carlos | cotton_tunnel | agnidon:35 legko:35 | missing |
 | spyder_omnichannel_william | omnichannel1 | elowind:36 cardiwing:36 | missing |
 | spyder_omnichannel_enforcer | omnichannel1 | rabbitosaur:35 | missing |
-| spyder_omnichannel_schwartz | omnichannel2 | grinflare:35 strella:35 | missing |
-| spyder_omnichannel_bettger | omnichannel2 | grintrock:35 rabbitosaur:35 | missing |
-| spyder_omnichannel_tohei | omnichannel2 | sludgehog:40 | missing |
-| spyder_omnichannel_crane | omnichannel2 | cochini:35 sharpfin:35 | missing |
-| spyder_omnichannel_dempsey | omnichannel2 | squabbit:20 squabbit:20 | missing |
-| spyder_omnichannel_strauss | omnichannel3 | budaye:36 frondly:40 | missing |
-| spyder_omnichannel_carnegie | omnichannel3 | elofly:38 elostorm:38 | missing |
-| spyder_omnichannel_byrne | omnichannel3 | rockat:36 jemuar:40 | missing |
-| spyder_omnichannel_beaverbrook | radiotower | mk01_alpha:55 mk01_beta:55 | missing |
-| spyder_routee_calliope | routee | tumblebee:40 windeye:35 | missing |
-| spyder_routee_aiolos | routee | dune_pincher:35 dinoflop:40 | missing |
-| spyder_routeb_electra | routeb | dracune:35 pantherafira:45 tumbleworm:40 | missing |
-| spyder_routeb_cytherea | routeb | fluttaflap:35 criniotherme:35 tumblebee:40 | missing |
-| spyder_routeb_nephthys | routeb | conifrost:45 djinnbo:45 | missing |
-| spyder_routeb_sedna | routeb | squabbit:40 | missing |
-| spyder_routeb_calypso | routeb | ruption:40 puparmor:35 sumchon:40 | missing |
-| spyder_datacenter_fermi | datacenter | chromeye:35 angrito:35 sadito:35 happito:35 neutrito:35 | missing |
-| spyder_datacenter_onnes | datacenter | ouroboutlet:45 angrito:40 | missing |
-| spyder_datacenter_bayliss | datacenter | sockeserp:45 sadito:40 | missing |
-| spyder_datacenter_chomsky | datacenter | fancair:45 happito:40 | missing |
-| spyder_datacenter_lagrange | datacenter | windeye:45 neutrito:45 | missing |
-| spyder_walled_fugger | timber_walledgarden1 | polyrock:50 sampsage:50 sampsack:50 | missing |
-| spyder_walled_carnegie | timber_walledgarden1 | tetrchimp:45 apeoro:55 | missing |
-| spyder_walled_ford | timber_walledgarden1 | drashimi:50 mingdyn:50 firomenis:50 drashimi:50 mingdyn:50 firomenis:50 | missing |
-| spyder_walled_girard | timber_walledgarden1 | tigrock:50 anu:50 komoduel:50 | missing |
-| spyder_walled_vanderbilt | timber_walledgarden1 | angesnow:50 cowpignon:50 narcileaf:50 angesnow:50 cowpignon:50 narcileaf:50 | missing |
-| spyder_walled_astor | timber_walledgarden1 | araignee:50 spighter:50 selket:50 | missing |
-| spyder_walled_osman | timber_walledgarden2 | miaownolith:50 pyraminx:50 | missing |
-| spyder_walled_alexander | timber_walledgarden2 | embazook:50 eruptibus:50 | missing |
-| spyder_walled_musa | timber_walledgarden2 | grintrock:50 grinflare:50 | missing |
-| spyder_walled_augustus | timber_walledgarden2 | statursus:50 spycozeus:50 | missing |
-| spyder_walled_rufus | timber_walledgarden2 | bamboon:50 frondly:50 | missing |
-| spyder_walled_crassus | timber_walledgarden2 | bigfin:50 sharpfin:50 | missing |
-| spyder_walled_midas | timber_walledgarden2 | apeoro:55 brewdin:55 narcileaf:50 | missing |
+| spyder_omnichannel_schwartz | omnichannel2 | grinflare:35 strella:35 | matches |
+| spyder_omnichannel_bettger | omnichannel2 | grintrock:35 rabbitosaur:35 | matches |
+| spyder_omnichannel_tohei | omnichannel2 | sludgehog:40 | matches |
+| spyder_omnichannel_crane | omnichannel2 | cochini:35 sharpfin:35 | matches |
+| spyder_omnichannel_dempsey | omnichannel2 | squabbit:20 squabbit:20 | matches |
+| spyder_omnichannel_strauss | omnichannel3 | budaye:36 frondly:40 | matches |
+| spyder_omnichannel_carnegie | omnichannel3 | elofly:38 elostorm:38 | matches |
+| spyder_omnichannel_byrne | omnichannel3 | rockat:36 jemuar:40 | matches |
+| spyder_omnichannel_beaverbrook | radiotower | mk01_alpha:55 mk01_beta:55 | matches |
+| spyder_routee_calliope | routee | tumblebee:40 windeye:35 | matches |
+| spyder_routee_aiolos | routee | dune_pincher:35 dinoflop:40 | matches |
+| spyder_routeb_electra | routeb | dracune:35 pantherafira:45 tumbleworm:40 | matches |
+| spyder_routeb_cytherea | routeb | fluttaflap:35 criniotherme:35 tumblebee:40 | matches |
+| spyder_routeb_nephthys | routeb | conifrost:45 djinnbo:45 | matches |
+| spyder_routeb_sedna | routeb | squabbit:40 | matches |
+| spyder_routeb_calypso | routeb | ruption:40 puparmor:35 sumchon:40 | matches |
+| spyder_datacenter_fermi | datacenter | chromeye:35 angrito:35 sadito:35 happito:35 neutrito:35 | matches |
+| spyder_datacenter_onnes | datacenter | ouroboutlet:45 angrito:40 | matches |
+| spyder_datacenter_bayliss | datacenter | sockeserp:45 sadito:40 | matches |
+| spyder_datacenter_chomsky | datacenter | fancair:45 happito:40 | matches |
+| spyder_datacenter_lagrange | datacenter | windeye:45 neutrito:45 | matches |
+| spyder_walled_fugger | timber_walledgarden1 | polyrock:50 sampsage:50 sampsack:50 | matches |
+| spyder_walled_carnegie | timber_walledgarden1 | tetrchimp:45 apeoro:55 | matches |
+| spyder_walled_ford | timber_walledgarden1 | drashimi:50 mingdyn:50 firomenis:50 drashimi:50 mingdyn:50 firomenis:50 | differs |
+| spyder_walled_girard | timber_walledgarden1 | tigrock:50 anu:50 komoduel:50 | matches |
+| spyder_walled_vanderbilt | timber_walledgarden1 | angesnow:50 cowpignon:50 narcileaf:50 angesnow:50 cowpignon:50 narcileaf:50 | differs |
+| spyder_walled_astor | timber_walledgarden1 | araignee:50 spighter:50 selket:50 | matches |
+| spyder_walled_osman | timber_walledgarden2 | miaownolith:50 pyraminx:50 | matches |
+| spyder_walled_alexander | timber_walledgarden2 | embazook:50 eruptibus:50 | matches |
+| spyder_walled_musa | timber_walledgarden2 | grintrock:50 grinflare:50 | matches |
+| spyder_walled_augustus | timber_walledgarden2 | statursus:50 spycozeus:50 | matches |
+| spyder_walled_rufus | timber_walledgarden2 | bamboon:50 frondly:50 | matches |
+| spyder_walled_crassus | timber_walledgarden2 | bigfin:50 sharpfin:50 | matches |
+| spyder_walled_midas | timber_walledgarden2 | apeoro:55 brewdin:55 narcileaf:50 | matches |
 
 ## Encounter tables
 
@@ -2204,131 +1832,131 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | route2 | Sign: Route 2 | 1,7 | matches |
 | citypark | Sign: Achievement Maniac's House | 32,3 | missing |
 | citypark | Sign: Leather Town | 1,12 | missing |
-| leather_town | Sign: Route 3 | 5,1 | differs |
-| leather_town | Sign: Open Air | 9,24 | differs |
-| leather_town | Sign: Leather Town | 36,30 | differs |
-| leather_town | Sign: Shaft 1 | 14,3 | missing |
-| leather_town | Sign: Leather CBD | 18,11 | missing |
-| leather_town | Sign: Shaft 2 | 21,3 | missing |
-| leather_town | Sign: Leather Scoop | 12,9 | missing |
-| leather_town | Door locked | 27,34 | missing |
-| leather_town | Door locked | 24,27 | missing |
-| leather_town | Door locked | 13,34 | missing |
-| leather_town | Notes1 | 30,14 | missing |
-| leather_town | Notes2 | 30,13 | missing |
-| leather_town | Notes3 | 30,12 | missing |
-| leather_town | Notes4 | 30,11 | missing |
-| leather_scoop | Open Shop | 2,6 | missing |
-| leather_scoop | Open Shop | 1,7 | missing |
-| leather_house1 | Radio | 7,5 | missing |
-| leather_house2 | TV | 3,2 | missing |
-| leather_museum | Plaque - Agate | 6,7 | differs |
-| leather_museum | Plaque - Diamond | 13,7 | differs |
-| leather_museum | Plaque - Emerald | 9,7 | differs |
-| leather_museum | Plaque - Nimrod1 | 16,3 | differs |
-| leather_museum | Plaque - Nimrod2 | 19,3 | differs |
-| leather_museum | Plaque - Nimrod3 | 22,3 | missing |
-| leather_museum | Plaque - Nimrod4 | 25,3 | missing |
-| leather_museum | Plaque - Nimrod5 | 28,3 | missing |
-| leather_museum | Plaque - Opal | 7,7 | missing |
-| leather_museum | Plaque - Quartz | 12,7 | missing |
-| leather_museum | Plaque - Ruby | 10,7 | missing |
-| leather_museum | Plaque - Shaft | 7,5 | missing |
-| leather_gym | Board | 6,2 | missing |
-| leather_gym | Chadine | 5,8 | missing |
-| leather_shaft1 | Sign | 10,10 | differs |
-| leather_shaft2 | PC | 0,6 | differs |
-| leather_shaft2 | Papers | 2,6 | missing |
-| leather_shaft2 | Dude | 7,4 | missing |
-| leather_shaft2 | Achievement | 4,2 | missing |
-| route3 | Sign: Wayfarer Inn | 9,3 | differs |
-| wayfarer_inn1 | Talk Shopkeeper | 11,7 | missing |
-| wayfarer_inn1 | Guestbook | 10,6 | missing |
-| wayfarer_inn2 | Watch TV | 11,6 | missing |
-| flower_city | Sign: Flower City | 36,3 | differs |
-| flower_city | Sign: Route 5 | 2,6 | differs |
-| flower_city | Sign: Dojo | 35,17 | missing |
-| flower_city | Sign: Flower Scoop | 22,23 | missing |
-| flower_city | Door locked | 32,3 | missing |
-| flower_city | Sign Alert | 6,16 | missing |
-| flower_scoop | Open Shop 1 | 2,6 | missing |
-| flower_scoop | Open Shop 2 | 1,7 | missing |
-| flower_petshop | Talk Shop Assistant1 | 7,5 | missing |
-| flower_petshop | Talk Shop Assistant2 | 8,4 | missing |
-| flower_house1 | TV | 5,2 | missing |
-| mansion | Painting | 11,7 | differs |
-| dojo1 | Board A | 1,1 | missing |
-| dojo1 | Board B | 6,1 | missing |
-| dojo1 | Board C | 14,1 | missing |
-| dojo1 | Board D | 19,1 | missing |
-| nimrod_bottom | PC Email | 4,16 | missing |
-| nimrod_bottom | Notes | 2,16 | missing |
-| nimrod_room | Papers 1 | 6,3 | missing |
-| nimrod_room | Papers 2 | 3,3 | missing |
-| nimrod_top | PC Email | 11,15 | missing |
+| leather_town | Sign: Route 3 | 5,1 | matches |
+| leather_town | Sign: Open Air | 9,24 | matches |
+| leather_town | Sign: Leather Town | 36,30 | matches |
+| leather_town | Sign: Shaft 1 | 14,3 | matches |
+| leather_town | Sign: Leather CBD | 18,11 | matches |
+| leather_town | Sign: Shaft 2 | 21,3 | matches |
+| leather_town | Sign: Leather Scoop | 12,9 | matches |
+| leather_town | Door locked | 27,34 | matches |
+| leather_town | Door locked | 24,27 | matches |
+| leather_town | Door locked | 13,34 | matches |
+| leather_town | Notes1 | 30,14 | matches |
+| leather_town | Notes2 | 30,13 | matches |
+| leather_town | Notes3 | 30,12 | matches |
+| leather_town | Notes4 | 30,11 | matches |
+| leather_scoop | Open Shop | 2,6 | matches |
+| leather_scoop | Open Shop | 1,7 | matches |
+| leather_house1 | Radio | 7,5 | matches |
+| leather_house2 | TV | 3,2 | matches |
+| leather_museum | Plaque - Agate | 6,7 | matches |
+| leather_museum | Plaque - Diamond | 13,7 | matches |
+| leather_museum | Plaque - Emerald | 9,7 | matches |
+| leather_museum | Plaque - Nimrod1 | 16,3 | matches |
+| leather_museum | Plaque - Nimrod2 | 19,3 | matches |
+| leather_museum | Plaque - Nimrod3 | 22,3 | matches |
+| leather_museum | Plaque - Nimrod4 | 25,3 | matches |
+| leather_museum | Plaque - Nimrod5 | 28,3 | matches |
+| leather_museum | Plaque - Opal | 7,7 | matches |
+| leather_museum | Plaque - Quartz | 12,7 | matches |
+| leather_museum | Plaque - Ruby | 10,7 | matches |
+| leather_museum | Plaque - Shaft | 7,5 | matches |
+| leather_gym | Board | 6,2 | matches |
+| leather_gym | Chadine | 5,8 | matches |
+| leather_shaft1 | Sign | 10,10 | matches |
+| leather_shaft2 | PC | 0,6 | matches |
+| leather_shaft2 | Papers | 2,6 | matches |
+| leather_shaft2 | Dude | 7,4 | matches |
+| leather_shaft2 | Achievement | 4,2 | matches |
+| route3 | Sign: Wayfarer Inn | 9,3 | matches |
+| wayfarer_inn1 | Talk Shopkeeper | 11,7 | matches |
+| wayfarer_inn1 | Guestbook | 10,6 | matches |
+| wayfarer_inn2 | Watch TV | 11,6 | matches |
+| flower_city | Sign: Flower City | 36,3 | matches |
+| flower_city | Sign: Route 5 | 2,6 | matches |
+| flower_city | Sign: Dojo | 35,17 | matches |
+| flower_city | Sign: Flower Scoop | 22,23 | matches |
+| flower_city | Door locked | 32,3 | matches |
+| flower_city | Sign Alert | 6,16 | matches |
+| flower_scoop | Open Shop 1 | 2,6 | matches |
+| flower_scoop | Open Shop 2 | 1,7 | matches |
+| flower_petshop | Talk Shop Assistant1 | 7,5 | matches |
+| flower_petshop | Talk Shop Assistant2 | 8,4 | matches |
+| flower_house1 | TV | 5,2 | matches |
+| mansion | Painting | 11,7 | matches |
+| dojo1 | Board A | 1,1 | matches |
+| dojo1 | Board B | 6,1 | matches |
+| dojo1 | Board C | 14,1 | matches |
+| dojo1 | Board D | 19,1 | matches |
+| nimrod_bottom | PC Email | 4,16 | matches |
+| nimrod_bottom | Notes | 2,16 | matches |
+| nimrod_room | Papers 1 | 6,3 | matches |
+| nimrod_room | Papers 2 | 3,3 | matches |
+| nimrod_top | PC Email | 11,15 | matches |
 | dryadsgrove | Get Volcoli | 6,18 | missing |
-| timber_town | Sign: Timber Town | 6,1 | differs |
-| timber_town | Sign: Scoop | 30,23 | differs |
-| timber_town | Sign: Timber Scoop | 11,11 | differs |
-| timber_town | Door locked | 4,12 | differs |
-| timber_scoop | Open Shop | 2,6 | missing |
-| timber_scoop | Open Shop | 1,7 | missing |
-| timber_cafe | Talk Barmaid | 1,5 | missing |
-| timber_cafe | Use Computer | 10,3 | missing |
-| timber_cafe | Use Computer Kernel | 10,3 | missing |
+| timber_town | Sign: Timber Town | 6,1 | matches |
+| timber_town | Sign: Scoop | 30,23 | matches |
+| timber_town | Sign: Timber Scoop | 11,11 | matches |
+| timber_town | Door locked | 4,12 | matches |
+| timber_scoop | Open Shop | 2,6 | matches |
+| timber_scoop | Open Shop | 1,7 | matches |
+| timber_cafe | Talk Barmaid | 1,5 | matches |
+| timber_cafe | Use Computer | 10,3 | matches |
+| timber_cafe | Use Computer Kernel | 10,3 | matches |
 | scoop3 | Intro | 10,3 | missing |
-| candy_town | Mart Sign | 8,14 | differs |
-| candy_cafe | Talk Barmaid | 1,5 | missing |
-| candy_cafe | Use Computer | 10,3 | missing |
-| candy_cafe | Use Computer Kernel | 10,3 | missing |
-| candy_scoop | Open Shop | 2,6 | missing |
-| candy_scoop | Open Shop | 1,7 | missing |
-| candy_scoop | Open Tech | 2,4 | missing |
-| candy_house1 | TV | 1,1 | missing |
-| candy_inn1 | Talk Cott | 11,7 | missing |
-| greenwash_level2 | Flashback Fossilator | 9,1 | missing |
-| greenwash_level2 | Flashback Dempsey | 13,1 | missing |
-| greenwash_level3 | Note | 8,3 | missing |
-| greenwash_level3 | PC1 | 7,3 | missing |
-| greenwash_level3 | PC2 | 9,3 | missing |
-| greenwash_level3 | PC3 | 10,10 | missing |
-| candy_center | Elevator1 | 13,4 | missing |
-| candy_center | Elevator2 | 17,4 | missing |
-| candy_hospital1 | Elevator1a | 7,14 | missing |
-| candy_hospital1 | Elevator2a | 11,14 | missing |
-| candy_hospital1 | Elevator1b | 8,14 | missing |
-| candy_hospital1 | Elevator2b | 12,14 | missing |
-| candy_hospital1 | PC Researcher 1 | 4,1 | missing |
-| candy_hospital1 | PC Researcher 2 | 16,1 | missing |
-| candy_hospital2 | Elevator1a | 7,14 | missing |
-| candy_hospital2 | Elevator2a | 11,14 | missing |
-| candy_hospital2 | Elevator1b | 8,14 | missing |
-| candy_hospital2 | Elevator2b | 12,14 | missing |
-| candy_hospital2 | PC Dr Lee 1 | 2,3 | missing |
-| candy_hospital2 | PC Dr Lee 2 | 8,1 | missing |
-| candy_hospital3 | The cure! | 5,6 | missing |
+| candy_town | Mart Sign | 8,14 | matches |
+| candy_cafe | Talk Barmaid | 1,5 | matches |
+| candy_cafe | Use Computer | 10,3 | matches |
+| candy_cafe | Use Computer Kernel | 10,3 | matches |
+| candy_scoop | Open Shop | 2,6 | matches |
+| candy_scoop | Open Shop | 1,7 | matches |
+| candy_scoop | Open Tech | 2,4 | matches |
+| candy_house1 | TV | 1,1 | matches |
+| candy_inn1 | Talk Cott | 11,7 | matches |
+| greenwash_level2 | Flashback Fossilator | 9,1 | matches |
+| greenwash_level2 | Flashback Dempsey | 13,1 | matches |
+| greenwash_level3 | Note | 8,3 | matches |
+| greenwash_level3 | PC1 | 7,3 | matches |
+| greenwash_level3 | PC2 | 9,3 | matches |
+| greenwash_level3 | PC3 | 10,10 | matches |
+| candy_center | Elevator1 | 13,4 | matches |
+| candy_center | Elevator2 | 17,4 | matches |
+| candy_hospital1 | Elevator1a | 7,14 | matches |
+| candy_hospital1 | Elevator2a | 11,14 | matches |
+| candy_hospital1 | Elevator1b | 8,14 | matches |
+| candy_hospital1 | Elevator2b | 12,14 | matches |
+| candy_hospital1 | PC Researcher 1 | 4,1 | matches |
+| candy_hospital1 | PC Researcher 2 | 16,1 | matches |
+| candy_hospital2 | Elevator1a | 7,14 | matches |
+| candy_hospital2 | Elevator2a | 11,14 | matches |
+| candy_hospital2 | Elevator1b | 8,14 | matches |
+| candy_hospital2 | Elevator2b | 12,14 | matches |
+| candy_hospital2 | PC Dr Lee 1 | 2,3 | matches |
+| candy_hospital2 | PC Dr Lee 2 | 8,1 | matches |
+| candy_hospital3 | The cure! | 5,6 | matches |
 | dragonscave | Get Drokoro | 13,3 | missing |
 | dragonscave | Get Drokoro | 12,2 | missing |
 | omnichannel1 | Pass1 | 9,18 | differs |
-| omnichannel2 | PC | 1,17 | missing |
-| omnichannel4 | Note | 2,3 | missing |
-| omnichannel4 | No Pass 2 | 12,1 | missing |
-| omnichannel4 | No Pass 1 | 9,1 | missing |
-| omnichannel4 | Pass 1 | 9,1 | missing |
-| omnichannel4 | Pass 2 | 12,1 | missing |
-| omnichannel4 | Intro 2 | 12,16 | missing |
-| omnichannel4 | Intro 1 | 12,6 | missing |
-| routeb | Sign: Datacenter | 7,6 | differs |
-| datacenter | PC1 | 1,3 | differs |
+| omnichannel2 | PC | 1,17 | matches |
+| omnichannel4 | Note | 2,3 | matches |
+| omnichannel4 | No Pass 2 | 12,1 | matches |
+| omnichannel4 | No Pass 1 | 9,1 | matches |
+| omnichannel4 | Pass 1 | 9,1 | matches |
+| omnichannel4 | Pass 2 | 12,1 | matches |
+| omnichannel4 | Intro 2 | 12,16 | matches |
+| omnichannel4 | Intro 1 | 12,6 | matches |
+| routeb | Sign: Datacenter | 7,6 | matches |
+| datacenter | PC1 | 1,3 | matches |
 | datacenter | PC2 | 7,3 | missing |
-| datacenter | PC3 | 15,3 | differs |
-| datacenter | PC4 | 4,8 | missing |
-| datacenter | PC6 | 17,8 | missing |
-| datacenter | PC8 | 14,13 | missing |
-| datacenter | PC7 | 7,13 | missing |
-| datacenter | PC9 | 11,18 | missing |
-| datacenter | PC10 | 17,18 | missing |
-| datacenter | PC5 | 11,8 | missing |
+| datacenter | PC3 | 15,3 | matches |
+| datacenter | PC4 | 4,8 | matches |
+| datacenter | PC6 | 17,8 | matches |
+| datacenter | PC8 | 14,13 | matches |
+| datacenter | PC7 | 7,13 | matches |
+| datacenter | PC9 | 11,18 | matches |
+| datacenter | PC10 | 17,18 | matches |
+| datacenter | PC5 | 11,8 | matches |
 
 ## Cutscenes
 
@@ -2338,18 +1966,18 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | paper_scoop | Intro Storekeeper | matches |
 | paper_rival_downstairs | TV Yes | matches |
 | paper_daycare | FlashBack Billie Grandma | matches |
-| leather_town | Flashback | missing |
-| flower_scoop | Flashback | missing |
-| nimrod_bottom | Flashback Xeon | missing |
-| nimrod_room | Enforcers Rapid Response | missing |
-| nimrod_room | FlashBack Zircon and Argon | missing |
-| timber_cafe | Flashback | missing |
+| leather_town | Flashback | matches |
+| flower_scoop | Flashback | matches |
+| nimrod_bottom | Flashback Xeon | matches |
+| nimrod_room | Enforcers Rapid Response | matches |
+| nimrod_room | FlashBack Zircon and Argon | matches |
+| timber_cafe | Flashback | matches |
 | scoop3 | Watch | missing |
-| greenwash_level3 | FlashBack Incident | missing |
-| greenwash_level3 | Flashback Dempsey | missing |
-| greenwash_level3 | Flashback Fossilator | missing |
-| omnichannel4 | Watch 2 | missing |
-| omnichannel4 | Watch 1 | missing |
+| greenwash_level3 | FlashBack Incident | matches |
+| greenwash_level3 | Flashback Dempsey | matches |
+| greenwash_level3 | Flashback Fossilator | matches |
+| omnichannel4 | Watch 2 | matches |
+| omnichannel4 | Watch 1 | matches |
 
 ## Story variables
 
