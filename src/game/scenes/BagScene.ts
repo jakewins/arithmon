@@ -6,6 +6,7 @@ import { bagPages, battleBag, worldBag, type BagEntry } from "../item/bag";
 import { removeItem, type Inventory } from "../item/inventory";
 import type { ItemDef } from "../item/item";
 import { isTool, toolProblem } from "../item/tool";
+import { itemRefusal } from "../combat/statusHandler";
 import { applyItemResult, canUseItem, itemProblem, itemResult, itemResultText } from "../item/use";
 import type { Monster } from "../model/Monster";
 import { session } from "../session";
@@ -261,15 +262,19 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
       ? toolProblem(item, this.map.facingTile())
       : itemProblem(item, this.party, this.battle ? "combat" : "overworld");
     if (problem) {
-      const box = new DialogBox(this, [problem]);
-      box.start();
-      debugBridge.emit("dialog_opened", { text: problem });
-      this.view = { mode: "message", box };
+      this.refuse(problem);
     } else if (this.battle) {
       this.openTargets(item);
     } else {
       this.openConfirm(item, 0);
     }
+  }
+
+  private refuse(problem: string) {
+    const box = new DialogBox(this, [problem]);
+    box.start();
+    debugBridge.emit("dialog_opened", { text: problem });
+    this.view = { mode: "message", box };
   }
 
   private updateNumber({ item, picker }: View & { mode: "number" }, dt: number) {
@@ -289,6 +294,12 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
 
   private useOn(item: ItemDef, targetIndex: number) {
     if (this.battle) {
+      const problem = itemRefusal(this.party[targetIndex]);
+      if (problem) {
+        if (this.view.mode === "target") this.view.monsters.destroy();
+        this.refuse(problem);
+        return;
+      }
       this.closeBattle({ type: "item", itemSlug: item.slug, targetIndex });
       return;
     }

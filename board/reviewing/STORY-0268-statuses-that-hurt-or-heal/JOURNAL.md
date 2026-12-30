@@ -19,8 +19,8 @@
   Static Field, Frighten, Arcane Eye and others would cost Dark Power and do nothing. So here the records count: Hard Shell
   gives half as much armor again, and so on. To go back to upstream's play, let `battleStat` return the plain stat.
 - Speed keeps upstream's odd rule that the lower number acts first, so a slowed or softened monster acts earlier.
-- **Poison takes no health on the way.** Upstream takes 1 health at the tenth step of a monster's life and never again
-  (B11), although its record says 1 for each 10 steps. The criterion about walking stays open for a decision.
+- **Poison takes no health on the way**, by decision. Upstream takes 1 health at the tenth step of a monster's life and never again
+  (B11), although its record says 1 for each 10 steps.
 - Fire monsters can burn and venom ones can be poisoned, as upstream plays.
 - A monster that loses its turn pays no Dark Power.
 - The text of Elemental Shield also shows once when it comes, so that the player learns what it is.
@@ -33,3 +33,30 @@
   refusal to swap while grabbed, icons in battle and in the party.
 - Simulation, 48,000 battles against Billie to Bobette and City Park's wild monsters: none got stuck.
 - Old saves: a list with `poisoned` and turns becomes poison, and sleep is dropped.
+
+## 2026-12-30: decisions, and what cures poison and burns
+
+Deliberate differences, decided by the coordinator. Upstream's code makes these do nothing, by a plain fault, and here its
+records count:
+
+- the changes of stats of all statuses (`battleStat`),
+- Elemental Shield, and with STORY-0269 also Prickly, Feedback, Retaliate and Revenge (`endTurnStatus`),
+- Die Hard (`afterHealthChange`).
+
+Poison and burns last until something ends them, also after the battle. What ends them, up to Leather Town:
+
+| what                                   | where                                         | checked                            |
+| -------------------------------------- | --------------------------------------------- | ---------------------------------- |
+| bed                                    | Paper Town, at home                           | in the running game                |
+| barmaid                                | cafe of Cotton Town                           | in the running game                |
+| nurse                                  | healing center of Cotton Town                 | in the running game                |
+| nurse                                  | City Park                                     | in the running game                |
+| nurse                                  | tunnel                                        | in the running game                |
+| Eula                                   | Leather Town, outside                         | in the running game                |
+| nurse                                  | center of Leather Town                        | in the running game                |
+| Cure-All, $250                         | shop of Leather Town, not that of Cotton Town | test only                          |
+| Restoration, one                       | lies in City Park                             | test only                          |
+| Rest after the first fight with Billie | Paper Town                                    | the event has the same two actions |
+| Another status in battle, or a faint   |                                               | tests                              |
+
+For each healer both monsters had 1 health, one with poison and one with a burn. A potion gives health, and the status stays.

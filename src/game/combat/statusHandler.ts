@@ -1,6 +1,7 @@
 import type { Monster } from "../model/Monster";
 import { STATUSES, type StatusInstance } from "../data/statuses";
 import type { TechniqueDef } from "../data/techniques";
+import { calculateDamage } from "./formula";
 
 // The rules are in baseline/battle/status-damage and baseline/battle/status-control.
 
@@ -32,9 +33,67 @@ export function endBonds(monster: Monster): void {
   if (monster.status && STATUSES[monster.status.slug].isBond) monster.status = null;
 }
 
-/** Before a monster acts. It can lose its turn. */
+/** Before a monster acts. It can lose its turn, and health with it. */
 export function losesTurn(monster: Monster): boolean {
-  return hasStatus(monster, "noddingoff");
+  const { status, maxHp } = monster;
+  if (!status) return false;
+  const { amount, loss } = STATUSES[status.slug];
+  switch (status.slug) {
+    case "noddingoff":
+      return true;
+    case "flinching":
+      if (Math.random() <= amount!) return false;
+      monster.status = null;
+      return true;
+    case "wild":
+      if (Math.random() <= amount!) return false;
+      loseHealth(monster, Math.floor(maxHp / loss!));
+      return true;
+    default:
+      return false;
+  }
+}
+
+/** Whether a confused monster uses any technique in place of the chosen one. */
+export function getsMuddled(monster: Monster): boolean {
+  return hasStatus(monster, "confused") && Math.random() < STATUSES.confused.amount!;
+}
+
+/** Whether a charmed monster misses its foe. */
+export function isTooSmitten(monster: Monster): boolean {
+  return hasStatus(monster, "charmed") && Math.random() > STATUSES.charmed.amount!;
+}
+
+/** A harpooned monster is hurt when it goes back or comes in. */
+export function afterSwap(monster: Monster): void {
+  if (!hasStatus(monster, "harpooned")) return;
+  loseHealth(monster, Math.floor(monster.maxHp / STATUSES.harpooned.amount!));
+}
+
+/** Why the monster cannot go back, or null. Upstream's words, as in itemRefusal. */
+export function swapRefusal({ name, status }: Monster): string | null {
+  if (status?.slug !== "grabbed" && status?.slug !== "stuck") return null;
+  const word = STATUSES[status.slug].name.toLowerCase();
+  return `Can't switch monsters.\n${name.toUpperCase()} is ${word}!`;
+}
+
+/** Why no item can be used on the monster, or null. */
+export function itemRefusal(monster: Monster): string | null {
+  if (!hasStatus(monster, "lockdown")) return null;
+  return `Items cannot be used on ${monster.name.toUpperCase()} while it is locked down.`;
+}
+
+/** Why the technique cannot be chosen against this foe, or null. Upstream only shows it in grey. */
+export function techniqueRefusal({ foeConditions = [] }: TechniqueDef, foe: Monster) {
+  const failed = foeConditions.find((c) => hasStatus(foe, c.status) !== c.isPresent);
+  if (!failed) return null;
+  const { status, isPresent } = failed;
+  const word = status === "noddingoff" ? "asleep" : STATUSES[status].name.toLowerCase();
+  return `${isPresent ? "Only" : "Not"} while ${foe.name} is ${word}.`;
+}
+
+function loseHealth(monster: Monster, health: number): void {
+  monster.currentHp = Math.max(0, monster.currentHp - health);
 }
 
 /** After a monster has acted, or lost its turn. Returns what to say. */
@@ -97,7 +156,7 @@ export function endTurnStatus(monster: Monster, hit?: Hit): string | null {
   switch (status.slug) {
     case "poison":
     case "burn":
-      monster.currentHp = Math.max(0, monster.currentHp - share);
+      loseHealth(monster, share);
       break;
     case "recover": {
       const healing = Math.min(share, maxHp - monster.currentHp);
@@ -117,15 +176,27 @@ export function endTurnStatus(monster: Monster, hit?: Hit): string | null {
       break;
     }
     case "elementalshield":
+    case "prickly":
+    case "feedback":
+    case "retaliate":
+    case "revenge": {
       if (!strikesBack(status, hit)) return wasSettled ? null : tell(text, monster);
-      hit.user.currentHp = Math.max(0, hit.user.currentHp - share);
+      const { user, technique } = hit;
+      const isSame = status.slug === "retaliate" || status.slug === "revenge";
+      const damage = isSame ? calculateDamage(user, technique, monster).damage : share;
+      loseHealth(user, damage);
+      if (status.slug === "revenge")
+        monster.currentHp = Math.min(maxHp, monster.currentHp + damage);
       break;
+    }
   }
   return tell(text, monster);
 }
 
 function strikesBack({ slug }: StatusInstance, hit?: Hit): hit is Hit {
-  return !!hit && !hit.user.fainted && STATUSES[slug].ranges!.includes(hit.technique.range);
+  if (!hit || hit.user.fainted) return false;
+  const { range } = hit.technique;
+  return STATUSES[slug].ranges?.includes(range) ?? range !== "special";
 }
 
 function tell(text: string, { name }: Monster): string {

@@ -22,6 +22,12 @@ export type TechniqueEffect =
 
 export type Target = "user" | "foe";
 
+/** The technique can be chosen only while the foe has the status, or has not. */
+export interface FoeCondition {
+  status: string;
+  isPresent: boolean;
+}
+
 /** A technique as upstream has it. */
 export interface TechniqueRecord {
   slug: string;
@@ -40,7 +46,8 @@ export interface TechniqueRecord {
   successText?: string;
   failText?: string;
   effects: TechniqueEffect[];
-  /** In upstream's words: effects and conditions that do nothing here yet. */
+  foeConditions?: FoeCondition[];
+  /** In upstream's words: effects that do nothing here yet. */
   unbuilt: string[];
 }
 

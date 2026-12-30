@@ -25,6 +25,8 @@ export interface StatusRecord {
   isBond?: boolean;
   /** A divisor of the full health, a chance, or health, by the status. */
   amount?: number;
+  /** A second divisor of the full health. */
+  loss?: number;
   /** The techniques that it is about. */
   ranges?: TechniqueRange[];
   /** Factors. */

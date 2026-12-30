@@ -803,7 +803,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   // --- Technique submenu ---
 
   private getVisibleTechniques(): TechniqueDef[] {
-    return this.machine.player.techniques;
+    return this.machine.playerTechniques();
   }
 
   private buildTechLabels() {
@@ -846,14 +846,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     for (let i = 0; i < techniques.length; i++) {
       const tech = techniques[i];
-      const canAfford = this.machine.canAfford(tech);
+      const canUse = this.machine.canAfford(tech) && !this.machine.techniqueProblem(tech);
       const rowY = this.techPopupOriginY + i * OPTION_H;
       const label = addText(
         this,
         this.techPopupOriginX,
         rowY,
         tech.name,
-        canAfford ? SMALL : withColor(SMALL, DISABLED_COLOR),
+        canUse ? SMALL : withColor(SMALL, DISABLED_COLOR),
       );
       label.setDepth(101);
       label.setInteractive({ useHandCursor: true });
@@ -1045,11 +1045,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     if (this.techSelected < techniques.length) {
       const tech = techniques[this.techSelected];
-      if (!this.machine.canAfford(tech)) {
+      const problem =
+        this.machine.techniqueProblem(tech) ??
+        (this.machine.canAfford(tech) ? null : "Not enough Dark Power!");
+      if (problem) {
         // Surface the error in the bottom-left panel; hide the info card so
         // the message isn't covered by the technique-details overlay.
         this.renderInfoCard(null);
-        this.messageText.setText("Not enough Dark Power!");
+        this.messageText.setText(problem);
         return;
       }
       this.setMenuMode("hidden");

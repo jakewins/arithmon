@@ -36,8 +36,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Tests for each status match upstream's rules, with fixed dice.
-- [ ] A held monster cannot be swapped where upstream forbids it, and the menu says why.
+- [x] Tests for each status match upstream's rules, with fixed dice.
+- [x] A held monster cannot be swapped where upstream forbids it, and the menu says why.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

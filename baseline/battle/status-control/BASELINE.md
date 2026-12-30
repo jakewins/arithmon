@@ -59,7 +59,7 @@ The part of `capture.py` is in brackets.
 
 ## Ours by design
 
-- The records count for B10 and B11, as these techniques would do nothing.
+- By decision, the records count for B10 and B11, as these techniques would do nothing.
 - Who loses a turn pays no Dark Power for it.
 
 ## Assets

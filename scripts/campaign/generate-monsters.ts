@@ -174,10 +174,11 @@ const SPEEDS = "extremely_slow very_slow slow normal fast very_fast extremely_fa
 
 const RANGES = ["melee", "touch", "ranged", "reach", "reliable", "special"];
 
-/** The statuses that we have. */
+/** Each status that a technique of the campaign gives. */
 const STATUSES = (
-  "blinded burn chargedup charging diehard elementalshield enraged exhausted festering focused grabbed hardshell " +
-  "lifeleech noddingoff poison recover slow sniping softened"
+  "blinded burn chargedup charging charmed confused diehard elementalshield enraged exhausted feedback festering " +
+  "flinching focused grabbed hardshell harpooned lifeleech lockdown noddingoff poison prickly recover retaliate " +
+  "revenge slow sniping softened stuck wild"
 ).split(" ");
 
 /** Upstream's targets. Each side has one monster in battle, so a team is that monster. */
@@ -227,6 +228,12 @@ function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
   }
 }
 
+/** Upstream's conditions are all about a status of the foe. */
+function toCondition({ type, parameters = [], operator }: Part): FoeCondition {
+  if (type !== "status" || parameters.length !== 1) throw new Error(`Unknown condition: ${type}`);
+  return { status: parameters[0], isPresent: operator === "is" };
+}
+
 /** What each technique says. Only the others have their own text. */
 const COMMON_TEXTS = [null, "combat_miss"];
 
@@ -250,7 +257,8 @@ function toTechnique(up: UpstreamTechnique, names: Map<string, string>): Techniq
     successText: textOf(up.use_success),
     failText: textOf(up.use_failure),
     effects: up.effects.flatMap((e) => toEffect(e) ?? []),
-    unbuilt: [...up.effects.filter((e) => !toEffect(e)), ...(up.conditions ?? [])].map(partText),
+    foeConditions: up.conditions?.map(toCondition),
+    unbuilt: up.effects.filter((e) => !toEffect(e)).map(partText),
   };
 }
 
@@ -280,6 +288,7 @@ function toStatus(up: UpstreamStatus, names: Map<string, string>): StatusRecord 
     persists: up.behaviors.persists_after_combat,
     isBond: up.bond,
     amount: amount === undefined ? undefined : Number(amount),
+    loss: Number(words) || undefined,
     ranges: (ranges?.length ? ranges : undefined) as StatusRecord["ranges"],
     stats: Object.fromEntries(
       Object.entries(stats).map(([stat, { value }]) => [stat === "armour" ? "armor" : stat, value]),

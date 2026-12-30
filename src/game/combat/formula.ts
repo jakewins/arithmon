@@ -37,7 +37,7 @@ export function battleStat(monster: Monster, stat: BattleStat): number {
 
 /** A held monster has half the power and potency with some ranges. */
 export function heldFactor({ status }: Monster, { range }: TechniqueDef): number {
-  if (status?.slug !== "grabbed" || !status.isSettled) return 1;
+  if (!status?.isSettled || !["grabbed", "stuck"].includes(status.slug)) return 1;
   const { ranges, amount } = STATUSES[status.slug];
   return ranges!.includes(range) ? 1 / amount! : 1;
 }

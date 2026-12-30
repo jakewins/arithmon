@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calculateDamage } from "../game/combat/formula";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
-import { applyStatus } from "../game/combat/statusHandler";
+import { applyStatus, itemRefusal } from "../game/combat/statusHandler";
 import { STATUSES } from "../game/data/statuses";
 import { TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
@@ -149,14 +149,76 @@ describe("a status that decides what a monster can do", () => {
     expect([mine.status, foe.status, machine.state]).toEqual([null, null, "DECISION"]);
   });
 
-  it("holds a grabbed monster in battle until the other side changes", () => {
-    applyStatus(mine, "grabbed", foe);
+  it.each(["grabbed", "stuck"])("holds a %s monster in battle until the foe changes", (slug) => {
+    applyStatus(mine, slug, foe);
     expect(machine.submitAction({ type: "swap", partyIndex: 1 })).toEqual([]);
-    expect(machine.swapProblem()).toBe("Can't switch monsters.\nROCKITTEN is grabbed!");
+    expect(machine.swapProblem()).toBe(`Can't switch monsters.\nROCKITTEN is ${slug}!`);
     mine.currentHp = 0;
     machine.state = "FORCE_SWAP";
     show(machine.submitForceSwap(1));
     expect(machine.player.slug).toBe("budaye");
+  });
+
+  // The first die is the status's own. Upstream's chances: status-control B2 to B5.
+  it.each([
+    ["flinching", 0.4, "Rockitten used Ram!", 600, "flinching"],
+    ["flinching", 0.6, "Rockitten skips the turn!", 600, undefined],
+    ["wild", 0.2, "Rockitten used Ram!", 600, "wild"],
+    ["wild", 0.3, "Rockitten skips the turn!", 500, "wild"],
+    ["charmed", 0.4, "Rockitten used Ram!", 600, "charmed"],
+    [
+      "charmed",
+      0.6,
+      "Rockitten used Ram!\nRockitten is too smitten!\nIt missed...",
+      600,
+      "charmed",
+    ],
+    [
+      "confused",
+      0.4,
+      "Rockitten used Ram!\nROCKITTEN gets muddled and not SCOPE!",
+      600,
+      "confused",
+    ],
+    ["confused", 0.6, "Rockitten used Scope!", 600, "confused"],
+  ])("%s with the die %s", (slug, die, text, health, left) => {
+    mine.techniques = [TECHNIQUES.ram];
+    applyStatus(mine, slug);
+    // Ours only: the choice of the foe comes first.
+    dice.mockReturnValueOnce(0).mockReturnValueOnce(die);
+    const texts = turn(slug === "confused" ? "scope" : "ram");
+    expect(texts.find((t) => t.startsWith("Rockitten"))).toBe(text);
+    expect(mine.currentHp).toBe(health);
+    expect(mine.status?.slug).toBe(left);
+  });
+
+  it("never lets a confused monster use what confuses", () => {
+    mine.techniques = [TECHNIQUES.pollenBlast];
+    applyStatus(mine, "confused");
+    expect(turn("pollenBlast")[0]).toBe("Rockitten skips the turn!");
+  });
+
+  it("hurts a harpooned monster as it goes back, and as it comes in", () => {
+    applyStatus(mine, "harpooned");
+    show(machine.submitAction({ type: "swap", partyIndex: 1 }));
+    expect(mine.currentHp).toBe(500);
+    show(machine.submitAction({ type: "swap", partyIndex: 0 }));
+    expect(mine.currentHp).toBe(400);
+    mine.currentHp = 90;
+    expect(show(machine.submitAction({ type: "swap", partyIndex: 1 }))).toContain(
+      "Rockitten fainted!",
+    );
+    expect(machine.state).toBe("DECISION");
+  });
+
+  it("keeps items from a monster in lockdown", () => {
+    machine.inventory.set("potion", 1);
+    applyStatus(mine, "lockdown");
+    const action = { type: "item", itemSlug: "potion", targetIndex: 0 } as const;
+    expect(machine.submitAction(action)).toEqual([]);
+    expect(itemRefusal(mine)).toBe("Items cannot be used on ROCKITTEN while it is locked down.");
+    mine.status = null;
+    expect(machine.submitAction(action)).not.toEqual([]);
   });
 
   it("lets a monster with Die Hard keep 1 health, once", () => {
@@ -169,14 +231,46 @@ describe("a status that decides what a monster can do", () => {
     expect(mine.fainted).toBe(true);
   });
 
-  it("strikes back from an elemental shield at a special technique only", () => {
-    applyStatus(mine, "elementalshield");
-    foe.techniques = [TECHNIQUES.ram];
+  // Its health was 600. Ram takes 25, and what comes back is the same or an eighth.
+  it.each([
+    ["elementalshield", "ram", 600, 575],
+    ["elementalshield", "electroplate", 550, 600],
+    ["prickly", "ram", 500, 575],
+    ["prickly", "splinter", 600, 558],
+    ["feedback", "ram", 600, 575],
+    ["feedback", "splinter", 500, 558],
+    ["retaliate", "ram", 575, 575],
+    ["retaliate", "electroplate", 600, 600],
+    ["revenge", "ram", 575, 600],
+  ])("%s strikes back at %s or not", (slug, technique, theirs, ours) => {
+    applyStatus(mine, slug);
+    foe.techniques = [TECHNIQUES[technique]];
+    dice.mockReturnValue(0.5); // It hits, and Splinter does not blind.
     turn();
-    expect(foe.currentHp).toBe(600);
-    foe.techniques = [TECHNIQUES.electroplate];
-    turn();
-    expect(foe.currentHp).toBe(550);
+    expect([foe.currentHp, mine.currentHp]).toEqual([theirs, ours]);
+  });
+});
+
+describe("a technique that depends on the foe's status", () => {
+  const useOn = (technique: string) => turn(technique).length > 0;
+
+  it("can be chosen only while the foe has it, or has not", () => {
+    mine.techniques = [TECHNIQUES.dreamwalk, TECHNIQUES.altitude];
+    expect(machine.techniqueProblem(TECHNIQUES.dreamwalk)).toBe("Only while Rockat is asleep.");
+    expect([useOn("dreamwalk"), useOn("altitude")]).toEqual([false, true]);
+    applyStatus(foe, "noddingoff");
+    expect(useOn("dreamwalk")).toBe(true);
+    applyStatus(foe, "grabbed");
+    expect([useOn("dreamwalk"), useOn("altitude")]).toEqual([false, false]);
+  });
+
+  it("gives way to Struggle when nothing else can be chosen, on either side", () => {
+    mine.techniques = [TECHNIQUES.dreamwalk];
+    foe.techniques = [TECHNIQUES.dreamwalk];
+    expect(machine.playerTechniques().map((t) => t.slug)).toEqual(["struggle"]);
+    const texts = turn("struggle").join();
+    expect(texts).toContain("Rockitten used Struggle!");
+    expect(texts).toContain("Rockat used Struggle!");
   });
 });
 

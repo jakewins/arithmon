@@ -11,6 +11,8 @@ export interface TechniqueUse {
   technique: TechniqueDef;
   /** The hour of the day, or null inside. */
   sunHour: number | null;
+  /** It misses, whatever the accuracy. */
+  isSmitten?: boolean;
 }
 
 export interface TechniqueResult {
@@ -43,8 +45,9 @@ function describeEffectiveness(effectiveness: number): string[] {
  * Use a technique: this changes the monsters. The rules are in baseline/mechanic/damage-ranges and
  * baseline/battle/technique-special-effects. What is in `unbuilt` does nothing, and no text speaks of it.
  */
-export function executeTechnique({ user, foe, technique, sunHour }: TechniqueUse): TechniqueResult {
-  const hit = rollAccuracy(technique.accuracy);
+export function executeTechnique(use: TechniqueUse): TechniqueResult {
+  const { user, foe, technique, sunHour, isSmitten } = use;
+  const hit = !isSmitten && rollAccuracy(technique.accuracy);
   const { damage: full, effectiveness } = calculateDamage(user, technique, foe);
   const potency = technique.potency * heldFactor(user, technique);
   const takesHold = () => hit && (debugFlags.forceStatusApply || Math.random() <= potency);

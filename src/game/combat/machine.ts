@@ -10,15 +10,20 @@ import { executeTechnique } from "./techniqueExecutor";
 import {
   afterAction,
   afterHealthChange,
+  afterSwap,
   endBonds,
   endTurnStatus,
+  getsMuddled,
   hasStatus,
+  isTooSmitten,
+  itemRefusal,
   lastingStatus,
   losesTurn,
+  swapRefusal,
+  techniqueRefusal,
   type Hit,
 } from "./statusHandler";
 import { MONSTERS } from "../data/monsters";
-import { STATUSES } from "../data/statuses";
 import { MONSTER_SOUNDS, TECHNIQUE_SOUNDS } from "../data/audio";
 import { debugBridge } from "../debug";
 
@@ -139,7 +144,18 @@ export class CombatMachine {
   }
 
   canFight(): boolean {
-    return this.player.techniques.some((t) => this.darkPower >= t.dpCost);
+    return this.playerTechniques().some((t) => this.canAfford(t) && !this.techniqueProblem(t));
+  }
+
+  /** What the player can choose from: Struggle if the foe's status forbids all others. */
+  playerTechniques(): TechniqueDef[] {
+    const { techniques } = this.player;
+    return techniques.some((t) => !this.techniqueProblem(t)) ? techniques : [STRUGGLE];
+  }
+
+  /** Why the player cannot choose the technique now, whatever the Dark Power, or null. */
+  techniqueProblem(technique: TechniqueDef): string | null {
+    return techniqueRefusal(technique, this.enemy);
   }
 
   canAfford(technique: TechniqueDef): boolean {
@@ -165,12 +181,9 @@ export class CombatMachine {
     ];
   }
 
-  /** Why the player's monster cannot go back now, or null. Upstream's words. */
+  /** Why the player's monster cannot go back now, or null. */
   swapProblem(): string | null {
-    const { player } = this;
-    if (this.state === "FORCE_SWAP" || !hasStatus(player, "grabbed")) return null;
-    const status = STATUSES[player.status!.slug].name.toLowerCase();
-    return `Can't switch monsters.\n${player.name.toUpperCase()} is ${status}!`;
+    return this.state === "FORCE_SWAP" ? null : swapRefusal(this.player);
   }
 
   /** Check if a party index is valid for swapping to. */
@@ -221,18 +234,18 @@ export class CombatMachine {
 
   private isAllowed(action: PlayerAction): boolean {
     switch (action.type) {
-      case "fight":
-        if (!TECHNIQUES[action.technique]) {
-          throw new Error(`Unknown technique: ${action.technique}`);
-        }
-        return this.canAfford(TECHNIQUES[action.technique]);
+      case "fight": {
+        const technique = TECHNIQUES[action.technique];
+        if (!technique) throw new Error(`Unknown technique: ${action.technique}`);
+        return this.canAfford(technique) && !this.techniqueProblem(technique);
+      }
       case "run":
         return this.isWild;
       case "swap":
         return this.canSwapTo(action.partyIndex);
       case "item": {
         const target = this.party[action.targetIndex];
-        return target !== undefined && canUseItem(ITEMS[action.itemSlug], target);
+        return target && canUseItem(ITEMS[action.itemSlug], target) && !itemRefusal(target);
       }
       case "capture":
         return canUseItem(ITEMS[action.itemSlug], this.enemy, this.isWild);
@@ -314,9 +327,18 @@ export class CombatMachine {
 
   /** As upstream's AI: any technique that is ready, whether the monster is wild or a trainer's. */
   private chooseEnemyTechnique(): TechniqueDef {
-    const readyTurns = this.readyTurns.get(this.enemy);
-    const ready = this.enemy.techniques.filter((t) => this.turns >= (readyTurns?.get(t.slug) ?? 0));
-    return ready[Math.floor(Math.random() * ready.length)] ?? STRUGGLE;
+    return pickAny(this.readyTechniques(this.enemy)) ?? STRUGGLE;
+  }
+
+  private readyTechniques(monster: Monster): TechniqueDef[] {
+    const isPlayer = monster === this.player;
+    const foe = isPlayer ? this.enemy : this.player;
+    const readyTurns = this.readyTurns.get(monster);
+    return monster.techniques.filter(
+      (t) =>
+        !techniqueRefusal(t, foe) &&
+        (isPlayer ? this.canAfford(t) : this.turns >= (readyTurns?.get(t.slug) ?? 0)),
+    );
   }
 
   private run(events: CombatEvent[]): boolean {
@@ -345,11 +367,14 @@ export class CombatMachine {
     // Upstream leaves the second text out in the first turn.
     const isFirst = this.turns === 0;
     if (!isFirst) this.tell(events, go);
+    const leaving = this.player;
     const sent = this.sendOut(target);
+    for (const monster of [leaving, target]) afterSwap(monster);
     this.tell(
       events,
       isFirst ? { ...go, type: "swap_in", sounds: [PULSE_SOUND, ...sent.sounds!] } : sent,
     );
+    this.checkFaints(events, [leaving, target]);
   }
 
   /** Put a monster into play. Returns what to tell. */
@@ -383,13 +408,17 @@ export class CombatMachine {
   }
 
   /** Nothing happens if one of the two has fainted before it. */
-  private attack(events: CombatEvent[], attacker: Monster, technique: TechniqueDef): void {
+  private attack(events: CombatEvent[], attacker: Monster, chosen: TechniqueDef): void {
     const isPlayer = attacker === this.player;
     const defender = isPlayer ? this.enemy : this.player;
     if (attacker.fainted || defender.fainted) return;
 
+    // As upstream, a muddled monster can hit on the chosen one, but not on one that confuses.
+    const technique = getsMuddled(attacker)
+      ? pickAny(this.readyTechniques(attacker).filter((t) => !confuses(t)))
+      : chosen;
     // Who loses the turn does not pay.
-    if (losesTurn(attacker)) {
+    if (losesTurn(attacker) || !technique) {
       this.tellPages(events, [`${attacker.name} skips the turn!`, ...afterAction(attacker)], {
         type: "turn_lost",
         sounds: [PULSE_SOUND],
@@ -413,8 +442,11 @@ export class CombatMachine {
     }
 
     const { sunHour } = this;
-    const result = executeTechnique({ user: attacker, foe: defender, technique, sunHour });
-    if (result.hit && isAimedAtFoe(technique)) {
+    const isAimed = isAimedAtFoe(technique);
+    const isSmitten = isAimed && isTooSmitten(attacker);
+    const use = { user: attacker, foe: defender, technique, sunHour, isSmitten };
+    const result = executeTechnique(use);
+    if (result.hit && isAimed) {
       this.hits.set(defender, { user: attacker, technique });
     }
     if (result.damage) {
@@ -424,7 +456,13 @@ export class CombatMachine {
     // Upstream is silent on a miss.
     const sound = result.worked && TECHNIQUE_SOUNDS[technique.slug];
     const used = `${attacker.name} used ${technique.name}!`;
-    this.tellPages(events, [used, ...afterAction(attacker), ...result.texts], {
+    const troubles: string[] = [];
+    if (technique !== chosen) {
+      const name = attacker.name.toUpperCase();
+      troubles.push(`${name} gets muddled and not ${chosen.name.toUpperCase()}!`);
+    }
+    if (isSmitten) troubles.push(`${attacker.name} is too smitten!`);
+    this.tellPages(events, [used, ...troubles, ...afterAction(attacker), ...result.texts], {
       type: isPlayer ? "player_attack" : "enemy_attack",
       sounds: sound ? [sound] : undefined,
     });
@@ -447,16 +485,15 @@ export class CombatMachine {
     this.checkFaints(events);
   }
 
-  /** Tell of the monsters in battle that have fainted since the last check. */
-  private checkFaints(events: CombatEvent[]): void {
-    for (const monster of [this.player, this.enemy]) {
+  /** Tell of the monsters that have fainted since the last check. */
+  private checkFaints(events: CombatEvent[], monsters = [this.player, this.enemy]): void {
+    for (const monster of monsters) {
       if (!monster.fainted || this.fallen.has(monster)) continue;
       this.fallen.add(monster);
       for (const attackers of this.attackers.values()) attackers.delete(monster);
-      const isLast = (monster === this.player ? this.party : this.enemyParty).every(
-        (m) => m.fainted,
-      );
-      const endMusic = monster === this.player ? "music_gameover" : "music_win_battle_boss";
+      const isOurs = this.party.includes(monster);
+      const isLast = (isOurs ? this.party : this.enemyParty).every((m) => m.fainted);
+      const endMusic = isOurs ? "music_gameover" : "music_win_battle_boss";
       this.tell(events, {
         type: "faint",
         message: `${monster.name} fainted!`,
@@ -593,6 +630,14 @@ export class CombatMachine {
     // Not with `tell`: nothing else in this turn depends on it.
     events.push(...summaries);
   }
+}
+
+function pickAny<T>(list: T[]): T | undefined {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function confuses({ effects }: TechniqueDef): boolean {
+  return effects.some((e) => e.kind === "status" && e.status === "confused");
 }
 
 function isAimedAtFoe({ effects }: TechniqueDef): boolean {
