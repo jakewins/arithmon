@@ -1,0 +1,52 @@
+# STORY-0502 Journal
+
+## 2026-12-30: Implemented
+
+### Changes
+
+- `SkillState.passed`: set at box 2, stays after a miss.
+- `SkillTree.isUnlocked()`: all prerequisites passed, or the skill was asked before.
+- `SkillTree.restore()` takes over the progress from a save. `save.ts` only calls it (3 lines), because STORY-0405 owns that file. It also drops the progress of the game played before, which the old merge kept for skills missing in the save.
+- Links between the 14 skills match `board/math/SKILLTREE.md` (compared by script). The pass mark is still two right answers in a row.
+
+### Old saves
+
+`qa/local/0502-saves.ts` played saves with the code of `main` and of c874b0f (May), at 50%, 80% and 100% right, for 0 to 600 problems: 2,520 saves, loaded with the new code.
+
+- No skill that was asked before closed. No box or problem count changed. No crash.
+- **A skill that was open but never asked can wait again,** because of the new links. After 7 problems, about half of the saves at 80% right have one (K.OA.A.4 or 1.OA.C.6); after 60 problems, 2 of 360 saves. The player has not seen that skill, and nothing on screen shows it.
+
+In the running game, `qa/local/0502-browser.ts` put six of these saves (7, 60 and 600 problems, both versions) in the browser, with a place and one monster added. It chose Continue, missed 8 problems on real math screens, saved and loaded again: nothing closed and the second load was the same.
+
+### Simulation
+
+Median of 200 runs. "Closed" is the number of skills that close per 100 problems. The old rule is the code of `main`.
+
+| Player | Tree | 5th skill | 10th skill | All skills | First grade 2 | Closed | Kindergarten problems |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 80% right | 14 skills, old | 9 | 26 | 46 | - | 13 | 37% |
+| 80% right | 14 skills, new | 13 | 31 | 54 | - | 0 | 37% |
+| 50% right | 14 skills, old | 17 | 83 | 190 | - | 12.6 | 45% |
+| 50% right | 14 skills, new | 28 | 79 | 159 | - | 0 | 41% |
+| 80% right | 42 planned, old | 7 | 25 | 252 | 33 | 13.4 | 34% |
+| 80% right | 42 planned, new | 7 | 24 | 209 | 32 | 0 | 32% |
+| 50% right | 42 planned, old | 10 | 62 | 2946 | 99 | 10.6 | 70% |
+| 50% right | 42 planned, new | 10 | 57 | 770 | 84 | 0 | 52% |
+
+- The numbers agree with the backlog's (3,000 to 760 at 50%, 240 to 220 at 80%).
+- With today's 14 skills, skills open a little later at 80% right. The new links make a longer chain: 1.OA.C.6 now waits for 1.OA.B.4 and K.OA.A.4.
+- **A player who finds grade 1 hard gets fewer easy problems.** With 85% right in Kindergarten, 40% in grade 1 and 20% in grade 2, over the first 500 problems:
+
+| Tree | Kindergarten problems | Right answers | Longest run without a Kindergarten problem |
+| --- | --- | --- | --- |
+| 14 skills, old | 22% | 50% | 27 |
+| 14 skills, new | 15% | 47% | 35 |
+| 42 planned, old | 34% | 53% | 19 |
+| 42 planned, new | 22% | 45% | 37 |
+
+The cause is the box rule, which this story must not change: skills that are missed often stay at box 0 and are asked most. Closing skills used to hide part of it.
+
+### Tests
+
+- New tests cover each criterion. Each part was removed in turn (the `passed` mark, the gap filling, the "asked before" rule), and a test failed each time.
+- No widget or problem text changed, so there are no new screenshots. That criterion is open for the same reason as in STORY-0503: hints leave the panel until STORY-0504.

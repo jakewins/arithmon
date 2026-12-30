@@ -152,8 +152,8 @@ All 70,000 marked answers are right, except in the 1.OA.B.4 dropdown (1,227 of i
 
 ## Unlocking and saves
 
-- **Grade 2 can be reached** with the current rule (all prerequisites at box 2 or higher). Simulated from a new game with the full planned tree, the median first grade 2 problem comes after about 35 problems at 80% right.
-- **Skills close again.** A miss puts a skill back to box 0 and closes what depends on it, 11 to 17 times per 100 problems. At 50% right, the median player had not seen every skill after 3,000 problems. STORY-0502 keeps skills open.
-- **New nodes in old saves** get box 0 and work. New prerequisites would close skills a player already has. STORY-0502 handles that too, and must land before any new node.
+- **A skill opens** when its prerequisites are passed (box 2 once), and stays open. A miss still puts its box back to 0.
+- **Before STORY-0502** a miss closed what depends on the skill, 11 to 17 times per 100 problems. With the full planned tree, the median player at 50% right had not seen every skill after about 3,000 problems. Now it takes about 770. The first grade 2 problem comes after about 32 problems at 80% right.
+- **Old saves:** a skill that was asked before stays open. A new skill that comes before one of those starts passed. Other new skills start at box 0.
 
 The simulation asks problems with the game's own priority rule. It assumes the same chance of a right answer for every skill, which is not true of a real child.

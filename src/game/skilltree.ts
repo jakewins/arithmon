@@ -14,7 +14,7 @@ export type SkillNodeId = NodeKId | Node1OaId | Node1NbtId | Node2OaId | Node2Nb
 
 export interface SkillNode<Id extends string = SkillNodeId, PrerequisiteId extends string = Id> {
   id: Id;
-  /** IDs of prerequisite nodes that must be at box >= 2 to unlock this node. */
+  /** IDs of nodes that the player must pass (reach box 2) before this node opens. */
   prerequisites: PrerequisiteId[];
   /** Generates a problem for this skill. */
   generate: () => PerseusProblem;
@@ -31,6 +31,7 @@ export const SKILL_NODES: SkillNode[] = [
 ];
 
 const BOX_WEIGHT = [1, 2, 4, 8, 16] as const;
+const PASS_BOX = 2;
 
 /**
  * Manages math problem selection using Leitner spaced-repetition.
@@ -71,14 +72,41 @@ export class SkillTree<Id extends string = SkillNodeId> {
     this.activeProblemNodeId = null;
   }
 
-  /** Returns true if a node is unlocked (all prerequisites at box >= 2). */
+  /**
+   * Takes over the skill progress from a save. A node that is not in the save, but comes before
+   * a node that the player was asked, starts passed: its skill is newer than the save.
+   */
+  restore(saved: Record<string, SkillState>, encounter: number): void {
+    const earlier = new Set<string>();
+    const addPrerequisites = (id: Id) => {
+      for (const prerequisite of this.nodes.get(id)?.prerequisites ?? []) {
+        if (earlier.has(prerequisite)) continue;
+        earlier.add(prerequisite);
+        addPrerequisites(prerequisite);
+      }
+    };
+    for (const id of this.nodes.keys()) if (saved[id]?.lastSeen > 0) addPrerequisites(id);
+
+    this.reseed();
+    this.session.skillEncounter = encounter;
+    for (const id of earlier) {
+      this.session.skillStates[id] = { box: PASS_BOX, lastSeen: encounter, passed: true };
+    }
+    for (const [id, state] of Object.entries(saved)) {
+      const passed = state.passed || state.box >= PASS_BOX;
+      this.session.skillStates[id] = passed ? { ...state, passed } : { ...state };
+    }
+  }
+
+  /** True if the player passed all prerequisites, or was asked this node before. */
   isUnlocked(nodeId: Id): boolean {
     const node = this.nodes.get(nodeId);
     if (!node) return false;
-    return node.prerequisites.every((prereq) => {
-      const s = this.session.skillStates[prereq];
-      return s !== undefined && s.box >= 2;
-    });
+    const { skillStates } = this.session;
+    return (
+      skillStates[nodeId].lastSeen > 0 ||
+      node.prerequisites.every((prerequisite) => skillStates[prerequisite]?.passed)
+    );
   }
 
   /** Returns the skill state for a node, or undefined if not registered. */
@@ -137,6 +165,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
       if (s) {
         if (result.correct) {
           s.box = Math.min(s.box + 1, 4);
+          if (s.box >= PASS_BOX) s.passed = true;
         } else {
           s.box = 0;
         }

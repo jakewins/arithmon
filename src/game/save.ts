@@ -1,4 +1,4 @@
-import { session, resetSession, type CombatOutcome } from "./session";
+import { session, resetSession, type CombatOutcome, type SkillState } from "./session";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { Monster } from "./model/Monster";
 import { createInventory, addItem } from "./item/inventory";
@@ -43,7 +43,7 @@ interface SaveData {
   };
   location: SavedLocation;
   faintTeleport?: { mapKey: string; tileX: number; tileY: number };
-  skillStates: Record<string, { box: number; lastSeen: number }>;
+  skillStates: Record<string, SkillState>;
   skillEncounter: number;
   monsterStorage: SavedMonster[];
   monsterRegistry: { seen: string[]; caught: string[] };
@@ -220,12 +220,7 @@ export function loadGame(): SavedLocation | null {
   // Faint teleport
   session.faintTeleport = data.faintTeleport;
 
-  // Skill states — merge saved entries onto the register-initialized state
-  // so nodes added since the save was created keep their default entries.
-  for (const [id, state] of Object.entries(data.skillStates ?? {})) {
-    session.skillStates[id] = state;
-  }
-  session.skillEncounter = data.skillEncounter;
+  skillTree.restore(data.skillStates ?? {}, data.skillEncounter);
 
   // Monster storage
   session.monsterStorage = deserializeMonsters(data.monsterStorage);

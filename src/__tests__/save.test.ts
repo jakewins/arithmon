@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { clearSave, hasSave, loadGame, saveGame } from "../game/save";
 import { session } from "../game/session";
+import { skillTree } from "../game/skilltree";
 
 // In-memory localStorage shim for vitest's node environment. save.ts wraps
 // every storage call in try/catch, but we want the actual round-trip
@@ -59,6 +60,34 @@ describe("save helpers", () => {
     expect(session.player.money).toBe(500);
     expect(session.player.gameVariables.has("scenario_choice")).toBe(false);
     expect(session.skillEncounter).toBe(0);
+  });
+
+  it("loads skill progress from a save without `passed`", () => {
+    clearSave();
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.skillStates = {
+      "K.OA.A.5": { box: 0, lastSeen: 9 },
+      "K.OA.A.2": { box: 2, lastSeen: 8 },
+      // The old links opened 1.OA.C.6 without these two.
+      "K.OA.A.4": { box: 0, lastSeen: 0 },
+      "1.OA.B.4": { box: 0, lastSeen: 0 },
+      "1.OA.C.6": { box: 1, lastSeen: 7 },
+    };
+    save.skillEncounter = 9;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame();
+
+    expect(session.skillEncounter).toBe(9);
+    expect(session.skillStates["K.OA.A.5"]).toEqual({ box: 0, lastSeen: 9 });
+    expect(session.skillStates["K.OA.A.2"]).toEqual({ box: 2, lastSeen: 8, passed: true });
+    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(true);
+    expect(skillTree.isUnlocked("1.OA.D.7")).toBe(false);
+
+    saveGame();
+    clearSave();
+    expect(Object.values(session.skillStates).filter((s) => s.box > 0 || s.passed)).toEqual([]);
+    expect(skillTree.isUnlocked("1.OA.C.6")).toBe(false);
   });
 
   it("clearSave followed by loadGame yields no resume", () => {

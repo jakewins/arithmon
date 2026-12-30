@@ -1,5 +1,12 @@
 import { describe, expect, it, beforeEach } from "vitest";
-import { SKILL_NODES, SkillTree, type SkillNode } from "../game/skilltree";
+import { gradeProblem } from "../game/data/problems";
+import {
+  createSkillTree,
+  SKILL_NODES,
+  SkillTree,
+  type SkillNode,
+  type SkillNodeId,
+} from "../game/skilltree";
 import type { GameSession } from "../game/session";
 
 type TestId = "A" | "B" | "C";
@@ -150,6 +157,20 @@ describe("SkillTree Leitner progression", () => {
     expect(problem.standard).toBe("B");
   });
 
+  it("keeps a node open when its prerequisite is missed later", () => {
+    tree.register({ id: "B", prerequisites: ["A"], generate: makeGenerator("B") });
+    tree.register({ id: "C", prerequisites: ["B"], generate: makeGenerator("C") });
+    for (const answer of [2, 2]) tree.gradeAnswer(tree.getNextProblem().id, answer);
+    expect(tree.isUnlocked("B")).toBe(true);
+
+    let missed = tree.getNextProblem();
+    while (missed.standard !== "A") missed = tree.getNextProblem();
+    tree.gradeAnswer(missed.id, 999);
+    expect(tree.getState("A")!.box).toBe(0);
+    expect(tree.isUnlocked("B")).toBe(true);
+    expect(tree.isUnlocked("C")).toBe(false);
+  });
+
   it("prioritizes nodes not seen recently over well-known nodes", () => {
     const nodeB: SkillNode<TestId> = {
       id: "B",
@@ -219,7 +240,81 @@ describe("SkillTree Leitner progression", () => {
   });
 });
 
+describe("SkillTree.restore", () => {
+  const SAVED = Object.fromEntries(
+    SKILL_NODES.map((node, i) => [node.id, { box: 3, lastSeen: i + 1 }]),
+  );
+  const EXTRA = "TEST.NEW";
+  type Id = SkillNodeId | typeof EXTRA;
+
+  /** The game's tree with a new skill between 1.OA.C.6 and its prerequisites. */
+  function makeNewerTree(gameSession: GameSession): SkillTree<Id> {
+    const newerTree = new SkillTree<Id>(gameSession);
+    newerTree.register({ id: EXTRA, prerequisites: ["K.OA.A.2"], generate: makeGenerator(EXTRA) });
+    for (const node of SKILL_NODES) {
+      const prerequisites: Id[] =
+        node.id === "1.OA.C.6" ? [...node.prerequisites, EXTRA] : node.prerequisites;
+      newerTree.register({ ...node, prerequisites });
+    }
+    return newerTree;
+  }
+
+  it("keeps all skills of a finished save open when a new one comes before them", () => {
+    const newerTree = makeNewerTree(makeSession());
+    newerTree.restore(SAVED, 100);
+
+    expect(SKILL_NODES.filter(({ id }) => !newerTree.isUnlocked(id))).toEqual([]);
+    expect(newerTree.getState(EXTRA)).toEqual({ box: 2, lastSeen: 100, passed: true });
+    expect(newerTree.getState("1.OA.C.6")).toEqual({ ...SAVED["1.OA.C.6"], passed: true });
+    expect(newerTree.getEncounter()).toBe(100);
+  });
+
+  it("does not pass a new skill that comes before skills the player was not asked", () => {
+    const newerTree = makeNewerTree(makeSession());
+    const unseen = { box: 0, lastSeen: 0 };
+    newerTree.restore(
+      {
+        ...SAVED,
+        "1.OA.C.6": unseen,
+        "1.OA.D.7": unseen,
+        "1.OA.D.8": unseen,
+        "1.OA.A.1": unseen,
+        "1.NBT.C.4": unseen,
+      },
+      100,
+    );
+    expect(newerTree.getState(EXTRA)).toEqual(unseen);
+    expect(newerTree.isUnlocked(EXTRA)).toBe(true);
+    expect(newerTree.isUnlocked("1.OA.C.6")).toBe(false);
+  });
+
+  it("removes the progress of the game played before", () => {
+    const gameSession = makeSession();
+    const tree = makeNewerTree(gameSession);
+    for (let i = 0; i < 20; i++) tree.getNextProblem();
+    tree.restore({}, 0);
+    expect(Object.values(gameSession.skillStates).every((state) => state.lastSeen === 0)).toBe(
+      true,
+    );
+  });
+});
+
 describe("SKILL_NODES", () => {
+  it("opens only the nodes without prerequisites in a new game", () => {
+    const tree = createSkillTree(makeSession());
+    const open = SKILL_NODES.filter(({ id }) => tree.isUnlocked(id));
+    expect(open).toEqual(SKILL_NODES.filter(({ prerequisites }) => prerequisites.length === 0));
+  });
+
+  it("reaches every node if the player is always right", () => {
+    const tree = createSkillTree(makeSession());
+    for (let i = 0; i < 40 * SKILL_NODES.length; i++) {
+      const problem = tree.getNextProblem();
+      expect(tree.gradeAnswer(problem.id, gradeProblem(problem, NaN).expected).correct).toBe(true);
+    }
+    expect(SKILL_NODES.filter(({ id }) => !tree.getState(id)?.passed)).toEqual([]);
+  });
+
   const ids = SKILL_NODES.map((node) => node.id);
 
   it("has each id once", () => {

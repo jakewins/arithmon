@@ -37,10 +37,10 @@ How often each box is asked, and the pass mark of two right answers in a row.
 
 ## Acceptance criteria
 
-- [ ] Test: after a prerequisite is passed and then missed, the node that depends on it stays open.
-- [ ] Test: a version 1 save with all 14 current nodes at box 3, loaded into a tree with an extra node placed before 1.OA.C.6, keeps all 14 open, and the extra node starts passed.
-- [ ] Test: a new game opens only the nodes with no prerequisites, and `clearSave()` still resets everything.
-- [ ] Test: a simulated player who is always right reaches every registered node.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Test: after a prerequisite is passed and then missed, the node that depends on it stays open.
+- [x] Test: a version 1 save with all 14 current nodes at box 3, loaded into a tree with an extra node placed before 1.OA.C.6, keeps all 14 open, and the extra node starts passed.
+- [x] Test: a new game opens only the nodes with no prerequisites, and `clearSave()` still resets everything.
+- [x] Test: a simulated player who is always right reaches every registered node.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
 - [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

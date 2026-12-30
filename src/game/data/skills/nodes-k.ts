@@ -10,7 +10,7 @@ export type NodeKId = "K.OA.A.5" | "K.OA.A.2" | "K.OA.A.4" | "K.OA.A.3" | "K.NBT
 export const NODES_K: SkillNode<NodeKId, SkillNodeId>[] = [
   { id: "K.OA.A.5", prerequisites: [], generate: generateKOAA5 },
   { id: "K.OA.A.2", prerequisites: ["K.OA.A.5"], generate: generateKOAA2 },
-  { id: "K.OA.A.4", prerequisites: ["K.OA.A.2"], generate: generateKOAA4 },
+  { id: "K.OA.A.4", prerequisites: ["K.OA.A.3"], generate: generateKOAA4 },
   { id: "K.OA.A.3", prerequisites: ["K.OA.A.2"], generate: generateKOAA3 },
-  { id: "K.NBT.A.1", prerequisites: ["K.OA.A.3", "K.OA.A.4"], generate: generateKNBTA1 },
+  { id: "K.NBT.A.1", prerequisites: ["K.OA.A.3"], generate: generateKNBTA1 },
 ];

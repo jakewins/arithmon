@@ -37,6 +37,8 @@ export interface SkillState {
   box: number;
   /** Global encounter counter value when this node was last practiced. */
   lastSeen: number;
+  /** The node has reached box 2. Stays true after a miss, when the box goes back to 0. */
+  passed?: boolean;
 }
 
 export type CombatOutcome = "won" | "lost" | "fled";
