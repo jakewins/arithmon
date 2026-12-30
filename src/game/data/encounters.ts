@@ -1,3 +1,4 @@
+import type { ConditionDef } from "../event/types";
 import { ENCOUNTER_TABLES } from "./generated/encounters";
 
 /** A row of generated/encounters.ts, which scripts/campaign/generate-monsters.ts writes. */
@@ -24,6 +25,9 @@ export interface WildMonster {
 /** Upstream's chance when an event gives none. */
 const DEFAULT_CHANCE = 1;
 
+/** Upstream updates 60 times a second and walks 3.75 tiles a second. */
+const UPDATES_PER_WALKED_STEP = 60 / 3.75;
+
 /** Get an encounter table by upstream's slug, or undefined if there is none. */
 export function getEncounterTable(slug: string): EncounterEntry[] | undefined {
   return ENCOUNTER_TABLES[slug];
@@ -45,17 +49,31 @@ const rowsAt = (table: EncounterEntry[], daytime?: boolean) =>
 
 /**
  * Roll once, for one completed step: the monster that attacks, or null.
- * `chance` is out of 100, the second argument of `random_encounter`.
+ * `chance` is out of 100, from `chancePerStep`.
  */
 export function rollStep(
   table: EncounterEntry[],
-  chance: number | undefined,
+  chance: number,
   daytime: boolean,
   random: () => number = Math.random,
 ): WildMonster | null {
   const rows = rowsAt(table, daytime);
-  if (rows.length === 0 || random() * 100 >= (chance || DEFAULT_CHANCE)) return null;
+  if (rows.length === 0 || random() * 100 >= chance) return null;
   return pickMonster(rows, random);
+}
+
+/**
+ * The chance out of 100 for one step, in a zone with these conditions. Upstream rolls once a step if
+ * the zone has `char_moved`, and on every update if it only asks that the player is moving.
+ */
+export function chancePerStep(chance: number | undefined, conditions: ConditionDef[]): number {
+  const perRoll = chance || DEFAULT_CHANCE;
+  const rollsOnce = conditions.some((c) => c.type === "char_moved");
+  const rollsWhileMoving = conditions.some(
+    (c) => c.operator === "is" && c.type === "check_char_parameter" && c.args[1] === "moving",
+  );
+  if (rollsOnce || !rollsWhileMoving) return perRoll;
+  return 100 * (1 - (1 - perRoll / 100) ** UPDATES_PER_WALKED_STEP);
 }
 
 /** Pick a monster without rolling for the chance first. */

@@ -1,6 +1,13 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getEncounterTable, isDaytime, rollEncounter, rollStep } from "../game/data/encounters";
+import {
+  chancePerStep,
+  getEncounterTable,
+  isDaytime,
+  rollEncounter,
+  rollStep,
+} from "../game/data/encounters";
+import type { ConditionDef } from "../game/event/types";
 import { ENCOUNTER_TABLES } from "../game/data/generated/encounters";
 import { MONSTERS } from "../game/data/monsters";
 
@@ -55,16 +62,27 @@ describe("rollStep", () => {
     expectShare(countBy(met).squabbit, met.length, 1 / 10);
   });
 
-  it("uses a chance of 1 in 100 if the event gives none", () => {
-    const table = getEncounterTable("spyder_route4")!;
-    expect(rollStep(table, undefined, true, () => 0.0099)).not.toBeNull();
-    expect(rollStep(table, undefined, true, () => 0.0101)).toBeNull();
-  });
-
   it("never attacks if no row applies at this time", () => {
     const nightOnly = getEncounterTable("spyder_route1")!.filter((e) => !e.daytime);
     expect(rollStep(nightOnly, 100, true)).toBeNull();
     expect(() => rollEncounter(nightOnly, true)).toThrow("time of day");
+  });
+});
+
+describe("chancePerStep", () => {
+  const is = (type: string, ...args: string[]): ConditionDef => ({ operator: "is", type, args });
+  const moving = is("check_char_parameter", "player", "moving", "1");
+
+  it("is the event's own chance in grass, and 1 in 100 if it gives none", () => {
+    const grass = [is("char_at", "player"), is("char_moved", "player")];
+    expect(chancePerStep(11, grass)).toBe(11);
+    expect(chancePerStep(undefined, grass)).toBe(1);
+  });
+
+  it("is upstream's 9% a step in zones that roll while the player moves", () => {
+    expect(chancePerStep(0.6, [moving])).toBeCloseTo(9.18, 2);
+    // Upstream met a monster in 1,489 of 16,000 steps: baseline/mechanic/random-encounters, B10.
+    expectShare(1489, 16_000, chancePerStep(0.6, [moving]) / 100);
   });
 });
 

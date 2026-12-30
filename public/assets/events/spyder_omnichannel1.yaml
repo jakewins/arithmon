@@ -171,7 +171,7 @@ events:
 
   # Upstream Threats (object id 48). Gated on the puzzle-solved flag so the
   # north half of HQ only spawns wild battles after the player can actually
-  # reach it. `check_char_parameter player,moving,1` fires once per tile step.
+  # reach it.
   Threats:
     conditions:
       - is variable_set omnichannel1wall:yes

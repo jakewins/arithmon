@@ -3,7 +3,7 @@
 ## Tuxemon
 
 Tilesets and character sprites from the [Tuxemon](https://github.com/Tuxemon/Tuxemon)
-project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) unless listed otherwise below.
 
 - `core_outdoor.png` — outdoor tileset
 - `core_city_and_country.png` — city and country tileset
@@ -11,8 +11,29 @@ project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-s
 - `core_set pieces.png` — set pieces tileset
 - `cotton_town.json` — Cotton Town map (exported from TMX via Tiled CLI)
 - `adventurer.png` — player character spritesheet
-- `public/assets/sprites/battle/*-sheet.png` — monster battle spritesheets, copied unchanged from
-  `mods/tuxemon/gfx/sprites/battle/`
+
+### Monster battle sheets
+
+`public/assets/sprites/battle/*-sheet.png` are copied unchanged from `mods/tuxemon/gfx/sprites/battle/`. Their
+artists and licences are in upstream's
+[ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md)
+at the commit we copy from. Most that it names are CC BY-SA 4.0. The exceptions:
+
+| Monsters | Artist | Licence |
+|---|---|---|
+| Nut, Bolt | TacoBot | [public domain (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Aardorn, Aardart (as "Arrdart") | Magic-Purple-Hermit | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Conileaf | Catch Challenger; face by Sanglorian | "Creative Commons Attribution", no version given |
+| Chrome Robo, Dark Robo | Redshrike (front) | none given |
+| Xeon, Xeon-2 | Redshrike | none given |
+| Mk01 Alpha, Mk01 Beta | Serpexnessie | none given |
+| Mauai | Chairry-Art (front) | none given |
+
+ATTRIBUTIONS.md names neither artist nor licence for the battle sheets of the other 192 monsters, such as
+Rockitten, Budaye and Squabbit. Upstream's general licence statement covers its code only, so we make no claim
+about these. Each monster has a page on [wiki.tuxemon.org](https://wiki.tuxemon.org).
+
+### Monster data
 
 Monster and encounter data in `src/game/data/generated/` is converted from upstream's
 `mods/tuxemon/db/{monster,shape,encounter}`, which its README puts under the

@@ -26,9 +26,7 @@ class CheckCharParameterCondition implements EventCondition {
       case "template":
         return ctx.session.player.template === this.value;
       case "moving":
-        // Upstream uses this to gate random-encounter Threats events on
-        // active movement. `playerMoved` is true on the frame the player
-        // transitions to a new tile, matching upstream's per-step polling.
+        // True once for each step. Upstream's is true on every frame of it: see `chancePerStep`.
         return (this.value === "1" || this.value === "true") === ctx.playerMoved;
       default:
         return false;

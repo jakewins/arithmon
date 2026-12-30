@@ -40,3 +40,36 @@ Data, old saves, evolutions, Routes 1 and 2 pass. Two faults block it, see QA.md
   Upstream rolls their 0.6 on each frame of a step, about 9% per step; ours is 0.6%.
 - 02: the new descriptions cover the evolution heading for 71 more monsters, Ignibus in the scoop among them.
 - 03, small: CREDITS.md gives one licence for art that has several.
+
+## 2026-12-30: review todos done
+
+01, dungeon encounters:
+
+- Upstream rolls 16 times in a walked step and 9 times in a run step. The frame rate of the screen changes
+  nothing (30, 60 and 144 tried): its main loop always updates 60 times a second. Recorded in
+  baseline/mechanic/random-encounters, B10 to B13.
+- Ours rolls once for each completed step, with the chance of 16 rolls: `chancePerStep` in
+  `src/game/data/encounters.ts`. It looks at the event's conditions, so the five maps now have upstream's
+  `is check_char_parameter player,moving,1`, and omnichannel1 is fixed too.
+- The chance is for walking speed. When STORY-0400 brings running, a run step will keep 9.2%, where upstream has
+  about 5%. In engine-audit.yaml.
+
+Steps that met a monster, 0.6 in 100 for each roll (formula: 9.2%). Ours: real arrow keys held in the browser.
+
+| | upstream | ours |
+|---|---|---|
+| mansion_basement | 352 of 4,000, 8.8% | 149 of 1,760, 8.5% |
+| mansion_top | 764 of 8,000, 9.6% | 154 of 1,700, 9.1% |
+| dragonscave | 373 of 4,000, 9.3% | not walked |
+
+One standard error of ours is 0.7 points. A basement walk with the processor slowed eight times, about 45 frames
+a second, gave 24 of 288, 8.3%. The three other slowed walks stalled after their first battle and count for
+nothing.
+
+02, the info page: done in STORY-0403.
+
+03, credits: CREDITS.md links upstream's ATTRIBUTIONS.md at the pin and names each exception. 192 battle
+sheets have no artist or licence there, not only the 15 new ones. Upstream's general licence statement covers
+its code only, so whether we may use them is an open question for the owner.
+
+Experience is unchanged. STORY-0249 now asks for upstream's formula, with the reviewer's table.

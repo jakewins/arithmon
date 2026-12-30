@@ -33,7 +33,7 @@ export class RunningEvent {
         }
         const actionDef = this.actions[this.currentIndex];
         this.currentAction = createAction(actionDef.type, actionDef.args);
-        this.currentAction.start(ctx);
+        this.currentAction.start(ctx, this.def);
       }
 
       if (this.currentAction.done) {

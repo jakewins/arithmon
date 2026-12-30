@@ -1,6 +1,12 @@
-import type { EventAction, EventContext } from "../types";
+import type { EventAction, EventContext, EventDef } from "../types";
 import { registerAction } from "../registry";
-import { encounterDebugFlags, getEncounterTable, isDaytime, rollStep } from "../../data/encounters";
+import {
+  chancePerStep,
+  encounterDebugFlags,
+  getEncounterTable,
+  isDaytime,
+  rollStep,
+} from "../../data/encounters";
 import { Monster, getLeadMonster } from "../../model/Monster";
 import { session } from "../../session";
 import { debugBridge } from "../../debug";
@@ -10,8 +16,8 @@ import { getMapDef } from "../../data/maps";
  * Tuxemon syntax:
  *   random_encounter <encounter_slug>[,<chance out of 100>]
  *
- * Runs once for each completed step, because its event has `is char_moved player`.
- * If `rollStep` gives a monster, starts a wild combat with it.
+ * Runs once for each completed step, because its event has `is char_moved player` or
+ * `is check_char_parameter player,moving,1`. If `rollStep` gives a monster, starts a wild combat with it.
  *
  * Single-frame when no encounter triggers. Multi-frame when combat starts
  * (stays done=false until CombatScene shuts down).
@@ -27,7 +33,7 @@ class RandomEncounterAction implements EventAction {
     this.chance = args[1] ? Number(args[1]) : undefined;
   }
 
-  start(ctx: EventContext): void {
+  start(ctx: EventContext, event?: EventDef): void {
     if (encounterDebugFlags.suppress) {
       this.done = true;
       return;
@@ -47,7 +53,9 @@ class RandomEncounterAction implements EventAction {
       return;
     }
 
-    const chance = encounterDebugFlags.forceRoll ? 100 : this.chance;
+    const chance = encounterDebugFlags.forceRoll
+      ? 100
+      : chancePerStep(this.chance, event?.conditions ?? []);
     const wild = rollStep(table, chance, isDaytime(session.timeStage));
     if (!wild) {
       this.done = true;

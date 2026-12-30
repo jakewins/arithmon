@@ -92,7 +92,8 @@ export interface EventCondition {
 export interface EventAction {
   type: string;
   done: boolean;
-  start(ctx: EventContext): void;
+  /** `event` is missing if the scene starts the action itself. */
+  start(ctx: EventContext, event?: EventDef): void;
   update(ctx: EventContext, dt: number): void;
   cleanup(ctx: EventContext): void;
 }

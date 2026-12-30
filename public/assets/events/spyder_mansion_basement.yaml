@@ -7,7 +7,7 @@ events:
     width: 10
     height: 10
     conditions:
-      - is char_moved player
+      - is check_char_parameter player,moving,1
       - is char_at player
     actions:
       - random_encounter spyder_mansion,0.6

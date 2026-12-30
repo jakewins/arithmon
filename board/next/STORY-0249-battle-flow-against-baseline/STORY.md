@@ -45,7 +45,20 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - [ ] Tests give upstream's numbers for damage, experience and catch chance on five worked examples taken from the baseline.
 - [ ] Billie's first fight and a wild fight on Route 1 match the baseline apart from Dark Power and math.
+- [ ] Wild battles give upstream's experience, `loser XP // loser level * exp_req_mod` (`tuxemon/combat/experience_strategies.py`), checked against the table below.
 - [ ] Beating a trainer pays upstream's reward.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Experience in the wild, for reference
+
+From the review of STORY-0242: the average for one wild battle, computed from the encounter tables. "Ours"
+uses the made-up `baseXpYield`, which this story replaces. In the wild, upstream's formula comes to the loser's
+level squared, times 3.
+
+| | ours before 0242 | ours after 0242 | upstream's formula |
+|---|---|---|---|
+| Route 1, day / night | 31 / 31 | 36 / 48 | 29 / 50 |
+| Route 2, day / night | 52 / 64 | 55 / 69 | 67 / 104 |
+| Route 5, day / night | 248 / 248 | 258 / 300 | 1161 / 1338 |

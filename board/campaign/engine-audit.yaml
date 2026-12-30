@@ -60,7 +60,7 @@ actions:
   random_encounter:
     {
       status: differs,
-      note: "Tables, chance and day or night follow upstream. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
+      note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
     }
   remove_monster: { status: differs, note: "No monster from a variable." }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
