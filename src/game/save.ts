@@ -94,8 +94,8 @@ export function consumeSavedLocation(): SavedLocation | null {
   return loc;
 }
 
-/** Serialize session to JSON and write to localStorage. */
-export function saveGame(): void {
+/** Serialize session to JSON and write to localStorage. False if the browser refused it. */
+export function saveGame(): boolean {
   const p = session.player;
   const data: SaveData = {
     version: 1,
@@ -122,8 +122,10 @@ export function saveGame(): void {
   };
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    return true;
   } catch {
     // localStorage may be unavailable (private browsing, quota exceeded)
+    return false;
   }
 }
 

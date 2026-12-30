@@ -1,6 +1,7 @@
 import { Scene } from "phaser";
 import { debugBridge } from "../debug";
 import { session } from "../session";
+import type { OverworldScene } from "./OverworldScene";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addText, BODY } from "../ui/textStyle";
 
@@ -78,7 +79,7 @@ export class PauseMenuScene extends Scene {
       {
         label: "Save",
         visible: () => true,
-        action: () => this.showStub("Saved!"),
+        action: () => this.save(),
       },
       {
         label: "Close",
@@ -202,6 +203,11 @@ export class PauseMenuScene extends Scene {
         this.stubMessage = null;
       }
     });
+  }
+
+  private save() {
+    const saved = (this.scene.get("OverworldScene") as OverworldScene).saveHere();
+    this.showStub(saved ? "Saved!" : "Could not save!");
   }
 
   private openBag() {

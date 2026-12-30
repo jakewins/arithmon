@@ -1014,6 +1014,13 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     };
   }
 
+  /** Save where the player stands, as the pause menu's Save does upstream. */
+  saveHere(): boolean {
+    const { tileX, tileY } = this.playerTile();
+    updateSaveLocation(this.mapKey, tileX, tileY, this.playerFacing);
+    return saveGame();
+  }
+
   private startMathProblem() {
     this.inCombat = true; // reuse flag to block other interactions
     this.player.setVelocity(0);

@@ -2,9 +2,9 @@
 
 ## Description
 
-Several screens exist and have never been compared with upstream: title, party, monster page, bag, journal, pause menu, saving. Compare them and fix what differs.
+Several screens exist and have never been compared with upstream: title, party, monster page, bag, journal, pause menu. Saving is STORY-0405. Compare them and fix what differs.
 
-Covers: screen:title, screen:party, screen:monster-info, screen:journal, screen:pause-menu, screen:save-and-load, action:open_journal, action:set_tuxepedia, condition:has_tuxepedia
+Covers: screen:title, screen:party, screen:monster-info, screen:journal, screen:pause-menu, action:open_journal, action:set_tuxepedia, condition:has_tuxepedia
 Depends on: none
 Touches: src/game/scenes/TitleScene.ts, src/game/scenes/PartyScreen.ts, src/game/scenes/PauseMenuScene.ts, src/game/scenes/JournalScene.ts
 
