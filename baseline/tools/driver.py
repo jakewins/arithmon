@@ -716,6 +716,32 @@ class Game:
         self.choose(name)
         return self.wait_turn()
 
+    def open_bag(self) -> dict[str, Any]:
+        """Open the bag, from the world or from the player's turn in a battle. Returns the menu."""
+        if self.combat() is not None:
+            self.choose("item")
+        else:
+            self.press("menu")
+            self.choose("bag")
+        self.wait_menu()
+        self.step(30)
+        return self.menu() or {}
+
+    def use_item(self, name: str, on: str | None = None) -> bool | None:
+        """Use an item from the bag by its shown name, on a monster by its shown name.
+
+        Throw a tuxeball without `on`. In a battle this returns wait_turn(): False if it ended. In
+        the world it returns None and leaves the dialog with the result open.
+        """
+        in_battle = self.combat() is not None
+        self.open_bag()
+        self.choose(name)
+        if not in_battle:
+            self.choose("use")
+        if on is not None:
+            self.choose(on)
+        return self.wait_turn() if in_battle else None
+
     def battle_result(self) -> str:
         """How the last battle ended: won, lost, draw, or ended (ran away, captured)."""
         return {(False, True): "won", (True, False): "lost", (True, True): "draw"}.get(
