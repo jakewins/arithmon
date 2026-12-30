@@ -77,6 +77,23 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/event/sarah-flashback`
 - `baseline/event/open-air-cafe`
 
+## Decided by the coordinator
+
+Where the baselines list a fault of upstream, we do this instead:
+
+- **The nurse asks once and heals once**, at every visit, also after waking up in the clinic, as in STORY-0262. She charges as
+  upstream does, but never doubles and never locks the player. No negative amount is shown.
+  (`baseline/map/spyder_leather_center` B6 to B9 and its faults; `baseline/event/heal-at-the-cathedral` B3;
+  `baseline/event/whiteout` B17 to B21)
+- **The wall above the shelves and the way behind the counter of the Scoop are closed.** The walkability check gets an exception for
+  these 47 tiles, by name, and no others: (0..12,0), (0..12,1), (0..2,2), (4..12,2), (0,3), (1,3), (10,3), (0,4), (1,4), (0,5),
+  (1,5), (0,6), (1,6). (`baseline/map/spyder_leather_scoop` B2 and its fault)
+- **The brown light of Sarah's memory shows at night too, and her reply to NO comes at once.**
+  (`baseline/event/sarah-flashback` B3, B7 and its faults)
+- **The radio in house 1 plays `spyder_leatherhouse1_radio` in the afternoon.** (`baseline/map/spyder_leather_house1` B7 and its fault)
+- **Eula says "Welcome back" at the first meeting too**, as upstream. (`baseline/event/open-air-cafe` B2)
+- **The captain asks once in each state of `seentimber` and `seencandy`.** (`baseline/map/spyder_leather_town` B17 and its fault)
+
 ## Out of scope
 
 - Museum and Shaft (0276), gym (0278).
