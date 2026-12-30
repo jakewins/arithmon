@@ -95,7 +95,7 @@ Individual values on both sides, as upstream, change this by 3 points at most. O
 
 ## 2026-12-30: fixes after the review
 
-Rebased on `main` 1d9f4fd.
+Rebased on `main` 1265cc1.
 
 ### Todo 01, a lost fight under a lock
 
@@ -109,9 +109,9 @@ where every new game's first fight puts it. Before, it healed on the spot, and B
 
 "No event is running" means upstream's test: nothing is open above the map. An event that only waits does not hold it back.
 
-| Lost with real keys | Before | Now: wakes in the bedroom, healed, walks, fight comes again |
+| Lost with real keys | Before | Now: wakes in the healing center, healed, walks, fight comes again |
 |---|---|---|
-| Wild, Route 1 | not run | yes |
+| Wild, Route 1 | not reproduced, my script missed the grass | yes |
 | Bjorn | stranded at 0 | yes |
 | Billie, Route 2 | whiteout | yes |
 | Roddick, Marion, Graf | whiteout | yes |
@@ -130,6 +130,10 @@ fight the player's attack was made harmless.
 - Prize not paid: `route2-billie-test` ("expected a prize of 150, got 0") and `route2-trainers-test` (80, got 0) fail.
 - No whiteout: `route2-billie-test` ("expected to wake at the healing center, got spyder_route2") and
   `lost-battles-test bjorn` ("the party is not healed: 0/45,0/72") fail.
+
+- `playBattle` now answers every kind of problem, by keys that the game accepted as right. It stopped at a dropdown before.
+- A QA script must not set the session through `import("/src/game/session.ts")` in the page: on a server whose source files changed
+  that is a second session. `setWhiteoutPlace` in `qa/battle.ts` uses the game's own.
 
 ### Todo 03, swapping with two monsters
 

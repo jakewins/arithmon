@@ -8,7 +8,7 @@
  */
 import type { Browser, Page } from "@playwright/test";
 import { getEvents, getState, launchBrowser, openGame, setupGame, teleport } from "./harness";
-import { playBattle } from "./battle";
+import { WHITEOUT_PLACE, playBattle, setWhiteoutPlace } from "./battle";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -40,7 +40,6 @@ const FIGHTS: Record<string, Fight> = {
   chad: { map: "spyder_leather_gym", tile: [5, 7], key: "Space", npc: "spyder_leather_chad" },
   brad: { map: "spyder_leather_gym", tile: [9, 7], key: "Space", npc: "spyder_leather_brad" },
 };
-const WAKE = { mapKey: "spyder_bedroom", tileX: 3, tileY: 4 };
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(`Assertion failed: ${message}`);
@@ -97,11 +96,10 @@ async function loseFight(browser: Browser, name: string): Promise<void> {
       { slug: "nut", level: 2 },
     ],
   });
-  await page.evaluate(async (wake) => {
-    const { session } = await import("/src/game/session.ts" as string);
-    session.faintTeleport = wake;
+  await setWhiteoutPlace(page);
+  await page.evaluate(() => {
     for (const index of [0, 1]) window.A!.setMonsterHp(index, 1);
-  }, WAKE);
+  });
 
   await startFight(page, fight);
   const { texts } = await playBattle(page);
@@ -114,12 +112,13 @@ async function loseFight(browser: Browser, name: string): Promise<void> {
   );
   assert(woke.isHealthy, `${name}: the party is not healed: ${woke.health}`);
   assert(
-    woke.mapKey === WAKE.mapKey && woke.tile === `${WAKE.tileX},${WAKE.tileY}`,
+    woke.mapKey === WHITEOUT_PLACE.mapKey &&
+      woke.tile === `${WHITEOUT_PLACE.tileX},${WHITEOUT_PLACE.tileY}`,
     `${name}: woke at ${woke.mapKey} ${woke.tile}`,
   );
   assert(!woke.blocking && woke.money === 500, `${name}: ${JSON.stringify(woke)}`);
 
-  await page.keyboard.press("ArrowRight", { delay: 300 });
+  await page.keyboard.press("ArrowDown", { delay: 300 });
   await page.waitForTimeout(400);
   const walked = await look(page);
   assert(walked.tile !== woke.tile, `${name}: the player cannot walk from ${woke.tile}`);

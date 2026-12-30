@@ -39,7 +39,7 @@ import {
   teleport,
   setVariable,
 } from "./harness";
-import { money, playBattle } from "./battle";
+import { WHITEOUT_PLACE, money, playBattle, setWhiteoutPlace } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface NpcSnap {
@@ -60,19 +60,8 @@ interface PlayerState {
   };
 }
 
-/** Not where an old save without a place wakes, so that this checks the stored one. */
-const WHITEOUT_PLACE = { mapKey: "spyder_healing_center", tileX: 6, tileY: 7 };
-
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(`Assertion failed: ${msg}`);
-}
-
-/** As the nurse does, which setupGame skips. */
-async function setWhiteoutPlace(page: Page): Promise<void> {
-  await page.evaluate(async (place) => {
-    const { session } = await import("/src/game/session.ts" as string);
-    session.faintTeleport = place;
-  }, WHITEOUT_PLACE);
 }
 
 /** Press interact while a dialog is open until it closes or `maxPresses` exhausted. */

@@ -82,7 +82,7 @@ async function viewBattle(page: Page, speed: number): Promise<BattleView> {
 }
 
 /** The keys that answer a problem correctly. */
-function answerKeys(widget: ProblemWidget): string[] {
+export function answerKeys(widget: ProblemWidget): string[] {
   switch (widget.type) {
     case "numeric-input": {
       const answer = widget.options.answers.find((a) => a.status === "correct")!;
@@ -92,8 +92,22 @@ function answerKeys(widget: ProblemWidget): string[] {
       const index = widget.options.choices.findIndex((c) => c.correct);
       return [...Array<string>(index).fill("ArrowRight"), "Enter"];
     }
-    default:
-      throw new Error(`no keys known for ${widget.type}; a new game does not give it`);
+    case "dropdown": {
+      const index = widget.options.choices.findIndex((c) => c.correct);
+      return [...Array<string>(index + 1).fill("ArrowDown"), "Enter"];
+    }
+    case "dual-input": {
+      const [first, second] = widget.options.answers.map(({ value }) => [...String(value)]);
+      return [...first, "Tab", ...second, "Enter"];
+    }
+    case "comparison":
+      return [widget.options.answer];
+    case "number-line": {
+      const { range, start = range[0], step, answer } = widget.options;
+      const steps = Math.round((answer - start) / step);
+      const key = steps < 0 ? "ArrowLeft" : "ArrowRight";
+      return [...Array<string>(Math.abs(steps)).fill(key), "Enter"];
+    }
   }
 }
 
@@ -142,4 +156,14 @@ export async function playBattle(
 /** The player's money, read from the session. */
 export async function money(page: Page): Promise<number> {
   return page.evaluate(() => (window.A!.getState() as any).session.money);
+}
+
+/** Not where an old save without a place wakes, so a check sees whether the stored place is used. */
+export const WHITEOUT_PLACE = { mapKey: "spyder_healing_center", tileX: 6, tileY: 7 };
+
+/** Store the place as the nurse does. Needs the map. An `import` in the page can give a second session. */
+export async function setWhiteoutPlace(page: Page): Promise<void> {
+  await page.evaluate((place) => {
+    (window.A as any).getActiveScene().buildDebugContext().session.faintTeleport = place;
+  }, WHITEOUT_PLACE);
 }
