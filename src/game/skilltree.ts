@@ -27,7 +27,7 @@ export interface GameSkill<
 > extends SkillNode<Id, PrerequisiteId> {
   /** In words that a child can read, for the parents too. */
   name: string;
-  /** A short problem of this kind. */
+  /** A short problem of this kind. Without an 8, which looks like a 9 in the font of the screen. */
   example: string;
 }
 

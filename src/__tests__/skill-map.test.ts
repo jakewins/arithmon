@@ -77,6 +77,8 @@ describe("texts of the skill screen", () => {
     const names = prerequisites.map((id) => SKILL_NODES.find((node) => node.id === id)!.name);
     expect(countLines(`Waits for: ${names.join(", ")}`)).toBeLessThanOrEqual(2);
     expect(`${name} ${example}`).not.toMatch(/[A-Z0-9]+\.[A-Z]+\./);
+    // An 8 looks like a 9 in this font.
+    expect(example).not.toContain("8");
   });
 
   it("has a name of its own for each skill", () => {

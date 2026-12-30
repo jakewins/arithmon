@@ -39,7 +39,7 @@ export const NODES_K: GameSkill<NodeKId, SkillNodeId>[] = [
   {
     id: "K.NBT.A.1",
     name: "Numbers from 11 to 19",
-    example: "18 = 10 + ?",
+    example: "17 = 10 + ?",
     prerequisites: ["K.OA.A.3"],
     generate: generateKNBTA1,
   },

@@ -22,7 +22,7 @@ export const NODES_1_OA: GameSkill<Node1OaId, SkillNodeId>[] = [
   {
     id: "1.OA.B.3",
     name: "Add in any order",
-    example: "7 + 1 = 8. So 1 + 7 = ?",
+    example: "5 + 2 = 7. So 2 + 5 = ?",
     prerequisites: ["K.OA.A.2"],
     generate: generate1OAB3,
   },
@@ -36,7 +36,7 @@ export const NODES_1_OA: GameSkill<Node1OaId, SkillNodeId>[] = [
   {
     id: "1.OA.C.6",
     name: "Add and subtract to 20",
-    example: "8 + 7 = ?",
+    example: "9 + 4 = ?",
     prerequisites: ["1.OA.B.3", "1.OA.B.4", "1.OA.C.5", "K.OA.A.4"],
     generate: generate1OAC6,
   },
@@ -71,7 +71,7 @@ export const NODES_1_OA: GameSkill<Node1OaId, SkillNodeId>[] = [
   {
     id: "1.OA.A.2",
     name: "Stories with 3 numbers",
-    example: "3 red, 5 blue and 8 green gems. How many?",
+    example: "3 red, 5 blue and 2 green gems. How many?",
     prerequisites: ["1.OA.A.1"],
     generate: generate1OAA2,
   },

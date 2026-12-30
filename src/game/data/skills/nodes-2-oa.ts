@@ -7,7 +7,7 @@ export const NODES_2_OA: GameSkill<Node2OaId, SkillNodeId>[] = [
   {
     id: "2.OA.B.2",
     name: "Facts to 20 by heart",
-    example: "8 + 7 = ?",
+    example: "15 - 9 = ?",
     prerequisites: ["1.OA.C.6"],
     generate: generate2OAB2,
   },
