@@ -16,6 +16,22 @@ events:
     conditions: []
     actions:
       - translated_dialog spyder_leathergym_brad1
+  Bradfort:
+    behav:
+      - talk spyder_leathergym_brad
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_bradfort1
+      - start_battle spyder_leathergym_chad,spyder_leathergym_brad
+      - set_variable chadvsbrad:done
+  Chad:
+    behav:
+      - talk spyder_leathergym_chad
+    conditions: []
+    actions:
+      - translated_dialog spyder_leathergym_chad1
+      - start_battle spyder_leathergym_brad,spyder_leathergym_chad
+      - set_variable chadvsbrad:done
   Chadine:
     x: 5
     y: 8

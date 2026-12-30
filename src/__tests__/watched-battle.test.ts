@@ -1,4 +1,5 @@
 import { EventEmitter } from "node:events";
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
 import { EventEngine } from "../game/event/engine";
@@ -39,6 +40,7 @@ function setUp(events: EventDef[], here = ["chad", "brad"]) {
   step();
   return {
     launched,
+    step,
     finish(outcome: string) {
       combat.data.set("outcome", outcome);
       combat.events.emit("shutdown");
@@ -107,6 +109,39 @@ describe("start_battle with two characters", () => {
     expect(setUp(FIGHT, here).launched).toEqual([]);
     expect(variable("on")).toBe("yes");
   });
+});
+
+it("the gym counts each fight once, a draw not at all, and heals both", () => {
+  const [chad, brad] = ["spyder_leathergym_chad", "spyder_leathergym_brad"];
+  setParty(chad, Monster.spawn("boxali", 24));
+  setParty(brad, Monster.spawn("sumchon", 24));
+  const events = loadEventsFromYaml(
+    readFileSync("public/assets/events/spyder_leather_gym.yaml", "utf8"),
+  ).filter(({ name }) => /^(Variables|Points .*|Chad)$/.test(name));
+  // Chad fights when the test asks, and says nothing.
+  const talk = events.find(({ name }) => name === "Chad")!;
+  talk.conditions = [{ operator: "is", type: "variable_set", args: ["asked:yes"] }];
+  talk.actions = talk.actions.filter(({ type }) => type !== "translated_dialog");
+  const gym = setUp(events, [chad, brad]);
+
+  // Brad is the first when Chad is asked.
+  for (const [outcome, score] of [
+    ["win", "0:1"],
+    ["draw", "0:1"],
+    ["lose", "1:1"],
+    ["win", "1:2"],
+  ]) {
+    session.player.gameVariables.set("asked", "yes");
+    gym.step();
+    session.player.gameVariables.remove("asked");
+    const fighters = [chad, brad].flatMap((slug) => session.npcParties.get(slug)!);
+    for (const monster of fighters) monster.currentHp = 1;
+    gym.finish(outcome);
+    for (let i = 0; i < 3; i++) gym.step();
+    expect(`${variable("chad_points")}:${variable("brad_points")}`).toBe(score);
+    expect(fighters.map((m) => m.currentHp)).toEqual(fighters.map((m) => m.maxHp));
+  }
+  expect(gym.launched).toHaveLength(4);
 });
 
 describe("a watched battle", () => {

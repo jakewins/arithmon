@@ -256,14 +256,6 @@ spyder_leather_museum:
           - set_variable paymuseum:null
           - unlock_controls
 
-spyder_leather_gym:
-  Bradfort:
-    because: "`start_battle` between two characters is missing: the player would have to fight."
-    story: STORY-0278
-  Chad:
-    because: "`start_battle` between two characters is missing: the player would have to fight."
-    story: STORY-0278
-
 spyder_route3:
   Create Boulder:
     because: "Before the sledgehammer worked there was no boulder. Who comes from the north or is on its tile has passed it, so it is gone. Upstream's player can only be there after breaking it."
