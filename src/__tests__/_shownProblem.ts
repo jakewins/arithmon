@@ -20,7 +20,7 @@ export function toShownProblem({ question, hints }: PerseusProblem): ShownProble
 }
 
 /** The value of `7`, `10 - 3` or `3 tens 5 ones`. */
-function valueOf(text: string): number {
+export function valueOf(text: string): number {
   const places = text.match(/^(\d+) tens? (?:and )?(\d+) ones?$/);
   if (places) return Number(places[1]) * 10 + Number(places[2]);
   const sum = text.match(/^(\d+)(?: ([+-]) (\d+))?$/);

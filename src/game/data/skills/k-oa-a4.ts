@@ -31,7 +31,7 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
 
   if (useRadio) {
-    widget = makeRadioWidget(answer, 0, 10);
+    widget = makeRadioWidget(answer, 0, 10, [known, 10, answer - 1, answer + 1]);
     widgetKey = "radio 1";
   } else {
     widget = {

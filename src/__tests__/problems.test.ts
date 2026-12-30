@@ -7,7 +7,7 @@ import {
   type ProblemWidget,
 } from "../game/data/problems";
 import { SKILL_NODES, type SkillNodeId } from "../game/skilltree";
-import { falseStatements, solveShown, textFaults, toShownProblem } from "./_shownProblem";
+import { falseStatements, solveShown, textFaults, toShownProblem, valueOf } from "./_shownProblem";
 import { fontCharacters } from "./_fontCharacters";
 
 const NUMERIC: ProblemWidget = {
@@ -110,6 +110,9 @@ function shownFaults(problem: PerseusProblem, largest: number): string[] {
 
   if (solved !== marked) faults.push(`the answer is ${solved}, not ${marked}`);
   if (numbers.some((n) => Number(n) > largest)) faults.push(`a number is over ${largest}`);
+  const values = shown.choices.filter((choice) => /\d/.test(choice)).map(valueOf);
+  if (values.some((n) => n < 0 || n > largest)) faults.push(`a choice is not within ${largest}`);
+  if (new Set(values).size !== values.length) faults.push("two choices have the same value");
   for (const hint of shown.hints) {
     for (const text of falseStatements(hint, solved)) faults.push(`false hint: ${text}`);
   }

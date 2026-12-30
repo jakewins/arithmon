@@ -7,7 +7,8 @@
  * `qa/screenshots/math-<standard>-<variant>-<widget>.png`, then the same name with `-list` (open
  * dropdown), `-hint` (longest hint open) and `-wrong` (after one hint and a wrong answer). It
  * exits with 1 if visible text goes outside the panel, overlaps other text, is wider than the
- * box or button it is in, or takes the place of the feedback line. It also fails if the mouse or
+ * box or button it is in, or takes the place of the feedback line. It also fails if two buttons
+ * overlap, the mouse or
  * the H key does not open every hint, a click does not close it, an open hint covers the
  * question, or the feedback does not say the right answer. Sampling is seeded, so two
  * runs show the same problems.
@@ -174,6 +175,31 @@ async function textsOnScreen(page: Page): Promise<TextOnScreen[]> {
   });
 }
 
+/** Pairs of buttons that touch each other, also where their letters are clear. */
+async function buttonFaults(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const objects = window.A!.getActiveScene()!.children.list as GameObjects.Text[];
+    const buttons = objects.filter(
+      ({ visible, input, type, style, fillAlpha }: GameObjects.Text & { fillAlpha?: number }) =>
+        visible && input?.enabled && (type === "Text" ? style.backgroundColor : fillAlpha),
+    );
+    const nameOf = (button: GameObjects.Text) => button.text ?? "a box";
+    return buttons.flatMap((a, i) =>
+      buttons.slice(i + 1).flatMap((b) => {
+        const [boxA, boxB] = [a.getBounds(), b.getBounds()];
+        // An open dropdown list is above the buttons that it covers.
+        const isApart =
+          a.depth !== b.depth ||
+          boxA.right <= boxB.left ||
+          boxB.right <= boxA.left ||
+          boxA.bottom <= boxB.top ||
+          boxB.bottom <= boxA.top;
+        return isApart ? [] : [`buttons overlap: "${nameOf(a)}" and "${nameOf(b)}"`];
+      }),
+    );
+  });
+}
+
 function overlaps(a: Box, b: Box): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 }
@@ -286,7 +312,8 @@ async function checkProblem(
   const question = toDisplayText(problem.question.content).replace(/\s+/g, " ");
   const check = async (state: string) => {
     const texts = await textsOnScreen(page);
-    faults.push(...layoutFaults(texts).map((fault) => `${state}: ${fault}`));
+    const found = [...layoutFaults(texts), ...(await buttonFaults(page))];
+    faults.push(...found.map((fault) => `${state}: ${fault}`));
     return texts;
   };
   const checkQuestion = async (state: string) => {

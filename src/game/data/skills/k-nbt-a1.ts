@@ -9,7 +9,7 @@
  * - "Which shows N?" → radio with choices like "10+3", "10+4", "10+2"
  */
 import type { PerseusProblem } from "../problems";
-import { shuffle } from "../radio-helpers";
+import { pickWrongAnswers, shuffle } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -96,18 +96,9 @@ export function generate(): PerseusProblem {
     case "which_shows": {
       // "Which shows 13?" with choices like "10+3", "10+4", "10+2"
       const correctContent = `$10 + ${ones}$`;
-      const distractors = new Set<number>();
-      for (const offset of [1, -1, 2, -2, 3, -3]) {
-        const d = ones + offset;
-        if (d >= 1 && d <= 9 && d !== ones) {
-          distractors.add(d);
-        }
-        if (distractors.size >= 3) break;
-      }
-
       const choices = shuffle([
         { content: correctContent, correct: true },
-        ...[...distractors].map((d) => ({
+        ...pickWrongAnswers(ones, 1, 9).map((d) => ({
           content: `$10 + ${d}$`,
           correct: false,
         })),

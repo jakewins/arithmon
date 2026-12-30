@@ -6,7 +6,7 @@
  * Variants:
  * - "What is 10 more than 34?" → numeric-input (44)
  * - "What is 10 less than 56?" → numeric-input (46)
- * - Radio variant with nearby distractors (±1, ±10, ±11)
+ * - Radio variant
  * - Number-line variant: "Start at 47. Find 10 more." → number-line widget
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
@@ -49,7 +49,10 @@ export function generate(): PerseusProblem {
     widgetKey = "number-line 1";
     phrasing = pick(NL_PHRASINGS)(base, direction);
   } else if (roll < 0.45) {
-    widget = makeRadioWidget(answer, 0, 99);
+    // Went the wrong way, changed the ones digit, or one ten off.
+    const step = isTenMore ? 1 : -1;
+    const mistakes = [base - 10 * step, base + step, answer - 10, answer + 10];
+    widget = makeRadioWidget(answer, 10, 99, mistakes);
     widgetKey = "radio 1";
     phrasing = `**What is $10$ ${direction} than $${base}$?**`;
   } else {

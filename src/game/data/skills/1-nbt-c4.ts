@@ -9,7 +9,7 @@
  * - Number-line variant (tens only): "Show 34 + 20 on the number line"
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
-import { makeRadioWidget } from "../radio-helpers";
+import { makeRadioWidget, sumMistakes } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -65,7 +65,11 @@ export function generate(): PerseusProblem {
     widgetKey = "number-line 1";
     phrasing = pick(NL_PHRASINGS)(a, b);
   } else if (roll < 0.45) {
-    widget = makeRadioWidget(answer, 0, 99);
+    // For tens: changed the ones digit (23 + 40 = 27), or one ten off.
+    const mistakes = isTensVariant
+      ? [a + b / 10, Math.abs(a - b), answer - 10, answer + 10]
+      : sumMistakes(a, b);
+    widget = makeRadioWidget(answer, 10, 99, mistakes);
     widgetKey = "radio 1";
     phrasing = `**${pick(TEXT_PHRASINGS)(a, b)}**`;
   } else {

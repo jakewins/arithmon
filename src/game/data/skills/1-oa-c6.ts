@@ -3,7 +3,7 @@
  * "Add and subtract within 20"
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
-import { makeRadioWidget } from "../radio-helpers";
+import { differenceMistakes, makeRadioWidget, sumMistakes } from "../radio-helpers";
 
 const ADDITION_PHRASINGS = [
   (a: number, b: number) => `**What is $${a} + ${b}$?**`,
@@ -76,6 +76,7 @@ export function generate(): PerseusProblem {
   const isAddition = Math.random() < 0.5;
   const { a, b, answer } = isAddition ? generateAddition() : generateSubtraction();
   const hints = isAddition ? additionHint(a, b, answer) : subtractionHint(a, b, answer);
+  const mistakes = isAddition ? sumMistakes(a, b) : differenceMistakes(a, b);
   const id = `1-oa-c6-gen-${++counter}`;
 
   const roll = Math.random();
@@ -91,7 +92,7 @@ export function generate(): PerseusProblem {
     widgetKey = "number-line 1";
     phrasing = pick(isAddition ? NL_ADDITION_PHRASINGS : NL_SUBTRACTION_PHRASINGS)(a, b);
   } else if (roll < 0.45) {
-    widget = makeRadioWidget(answer, 0, 20);
+    widget = makeRadioWidget(answer, 0, 20, mistakes);
     widgetKey = "radio 1";
     phrasing = pick(isAddition ? ADDITION_PHRASINGS : SUBTRACTION_PHRASINGS)(a, b);
   } else {

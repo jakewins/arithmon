@@ -9,7 +9,7 @@
  * - "Which shows 62?" → radio with choices like "6 tens 2 ones", etc.
  */
 import type { PerseusProblem } from "../problems";
-import { shuffle } from "../radio-helpers";
+import { pickWrongAnswers, shuffle } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -87,36 +87,13 @@ export function generate(): PerseusProblem {
     case "which_shows": {
       // "Which shows 62?" with choices like "6 tens 2 ones", "2 tens 6 ones", etc.
       const correctContent = `${count(tens, "ten")} ${count(ones, "one")}`;
-      const distractorPairs = new Set<string>();
-
-      // Swap digits
-      if (ones !== tens) {
-        distractorPairs.add(`${ones},${tens}`);
-      }
-      // Off-by-one on tens
-      for (const offset of [1, -1]) {
-        const dt = tens + offset;
-        if (dt >= 0 && dt <= 9) {
-          distractorPairs.add(`${dt},${ones}`);
-        }
-      }
-      // Off-by-one on ones
-      for (const offset of [1, -1]) {
-        const d = ones + offset;
-        if (d >= 0 && d <= 9) {
-          const key = `${tens},${d}`;
-          if (key !== `${tens},${ones}`) {
-            distractorPairs.add(key);
-          }
-        }
-      }
-
-      const distractors = [...distractorPairs].slice(0, 3).map((pair) => {
-        const [t, o] = pair.split(",").map(Number);
-        return { content: `${count(t, "ten")} ${count(o, "one")}`, correct: false };
-      });
-
-      const choices = shuffle([{ content: correctContent, correct: true }, ...distractors]);
+      // Swapped the digits, or one off in a digit.
+      const mistakes = [ones * 10 + tens, target - 10, target + 10, target - 1, target + 1];
+      const wrong = pickWrongAnswers(target, 10, 99, mistakes).map((n) => ({
+        content: `${count(Math.floor(n / 10), "ten")} ${count(n % 10, "one")}`,
+        correct: false,
+      }));
+      const choices = shuffle([{ content: correctContent, correct: true }, ...wrong]);
 
       return {
         id,

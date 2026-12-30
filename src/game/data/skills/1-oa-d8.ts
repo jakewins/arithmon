@@ -4,7 +4,7 @@
  * equation relating three whole numbers."
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
-import { makeRadioWidget } from "../radio-helpers";
+import { differenceMistakes, makeRadioWidget, sumMistakes } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -25,6 +25,7 @@ type Form =
 interface Equation {
   display: string;
   answer: number;
+  mistakes: number[];
   form: Form;
 }
 
@@ -44,42 +45,42 @@ function generateEquation(): Equation {
       const c = randInt(2, 20);
       const a = randInt(0, c);
       const answer = c - a;
-      return { display: `$${a} + ? = ${c}$`, answer, form };
+      return { display: `$${a} + ? = ${c}$`, answer, mistakes: differenceMistakes(c, a), form };
     }
     case "add_missing_first": {
       // ? + b = c
       const c = randInt(2, 20);
       const b = randInt(0, c);
       const answer = c - b;
-      return { display: `$? + ${b} = ${c}$`, answer, form };
+      return { display: `$? + ${b} = ${c}$`, answer, mistakes: differenceMistakes(c, b), form };
     }
     case "sub_missing_sub": {
       // a - ? = c
       const a = randInt(2, 20);
       const c = randInt(0, a);
       const answer = a - c;
-      return { display: `$${a} - ? = ${c}$`, answer, form };
+      return { display: `$${a} - ? = ${c}$`, answer, mistakes: differenceMistakes(a, c), form };
     }
     case "sub_missing_min": {
       // ? - b = c
       const b = randInt(1, 19);
       const c = randInt(0, 20 - b);
       const answer = b + c;
-      return { display: `$? - ${b} = ${c}$`, answer, form };
+      return { display: `$? - ${b} = ${c}$`, answer, mistakes: sumMistakes(b, c), form };
     }
     case "add_missing_sum": {
       // a + b = ?
       const sum = randInt(2, 20);
       const a = randInt(0, sum);
       const b = sum - a;
-      return { display: `$${a} + ${b} = ?$`, answer: sum, form };
+      return { display: `$${a} + ${b} = ?$`, answer: sum, mistakes: sumMistakes(a, b), form };
     }
     case "sub_missing_diff": {
       // a - b = ?
       const a = randInt(2, 20);
       const b = randInt(0, a);
       const answer = a - b;
-      return { display: `$${a} - ${b} = ?$`, answer, form };
+      return { display: `$${a} - ${b} = ?$`, answer, mistakes: differenceMistakes(a, b), form };
     }
   }
 }
@@ -95,7 +96,7 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
 
   if (useRadio) {
-    widget = makeRadioWidget(eq.answer, 0, 20);
+    widget = makeRadioWidget(eq.answer, 0, 20, eq.mistakes);
     widgetKey = "radio 1";
   } else {
     widget = {

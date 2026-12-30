@@ -3,7 +3,7 @@ import { addText, BIG_LIGHT } from "../../ui/textStyle";
 import { CENTER_X, highlightButton, markButton, type MathWidget, type WidgetHost } from "./widget";
 
 const SYMBOLS = [">", "=", "<"] as const;
-const BUTTON_SPACING = 22;
+const BUTTON_SPACING = 26;
 
 export function createComparison(
   host: WidgetHost,

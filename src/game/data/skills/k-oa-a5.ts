@@ -3,7 +3,7 @@
  * "Fluently add and subtract within 5"
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
-import { makeRadioWidget } from "../radio-helpers";
+import { differenceMistakes, makeRadioWidget, sumMistakes } from "../radio-helpers";
 
 const ADDITION_PHRASINGS = [
   (a: number, b: number) => `**What is $${a} + ${b}$?**`,
@@ -69,6 +69,7 @@ export function generate(): PerseusProblem {
   const isAddition = Math.random() < 0.5;
   const { a, b, answer, phrasing } = isAddition ? generateAddition() : generateSubtraction();
   const hints = isAddition ? additionHint(a, b, answer) : subtractionHint(a, b, answer);
+  const mistakes = isAddition ? sumMistakes(a, b) : differenceMistakes(a, b);
   const id = `k-oa-a5-gen-${++counter}`;
 
   const useRadio = Math.random() < 0.3;
@@ -76,7 +77,7 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
 
   if (useRadio) {
-    widget = makeRadioWidget(answer, 0, 5);
+    widget = makeRadioWidget(answer, 0, 5, mistakes);
     widgetKey = "radio 1";
   } else {
     widget = {

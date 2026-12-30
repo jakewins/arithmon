@@ -3,7 +3,7 @@
  * "Use addition and subtraction within 20 to solve word problems."
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
-import { makeRadioWidget } from "../radio-helpers";
+import { differenceMistakes, makeRadioWidget, sumMistakes } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -39,6 +39,7 @@ type ProblemType = "add_to" | "take_from" | "put_together" | "compare";
 interface WordProblem {
   text: string;
   answer: number;
+  mistakes: number[];
   hint: string;
   type: ProblemType;
 }
@@ -52,6 +53,7 @@ function generateAddTo(): WordProblem {
   return {
     text: `${name} has ${count(a, obj)}. ${name} gets ${b} more. How many ${obj} does ${name} have now?`,
     answer: total,
+    mistakes: sumMistakes(a, b),
     hint: `You need to add: $${a} + ${b}$.`,
     type: "add_to",
   };
@@ -67,6 +69,7 @@ function generateTakeFrom(): WordProblem {
   return {
     text: `${name} has ${count(a, obj)}. ${name} ${verb} ${b}. How many ${obj} are left?`,
     answer,
+    mistakes: differenceMistakes(a, b),
     hint: `You need to subtract: $${a} - ${b}$.`,
     type: "take_from",
   };
@@ -83,6 +86,7 @@ function generatePutTogether(): WordProblem {
   return {
     text: `There ${a === 1 ? "is" : "are"} ${count(a, obj, color1)} and ${count(b, obj, color2)}. How many ${obj} are there in all?`,
     answer: total,
+    mistakes: sumMistakes(a, b),
     hint: `Put the groups together: $${a} + ${b}$.`,
     type: "put_together",
   };
@@ -99,6 +103,7 @@ function generateCompare(): WordProblem {
   return {
     text: `${name1} has ${count(big, obj)}. ${name2} has ${count(small, obj)}. How many more does ${name1} have than ${name2}?`,
     answer,
+    mistakes: differenceMistakes(big, small),
     hint: `Find the difference: $${big} - ${small}$.`,
     type: "compare",
   };
@@ -122,7 +127,7 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
 
   if (useRadio) {
-    widget = makeRadioWidget(wp.answer, 0, 20);
+    widget = makeRadioWidget(wp.answer, 0, 20, wp.mistakes);
     widgetKey = "radio 1";
   } else {
     widget = {

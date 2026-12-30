@@ -43,9 +43,9 @@ Skills that do not use radio.
 
 ## Acceptance criteria
 
-- [ ] Over 10,000 samples each within 0-20 and 0-99, the right answer holds each size rank between 10% and 45% of the time.
-- [ ] Always one right choice, no repeats, all within range.
-- [ ] The existing skill tests pass.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Over 10,000 samples each within 0-20 and 0-99, the right answer holds each size rank between 10% and 45% of the time.
+- [x] Always one right choice, no repeats, all within range.
+- [x] The existing skill tests pass.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

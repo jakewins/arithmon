@@ -118,18 +118,13 @@ describe("1.OA.B.4 problem generator", () => {
     expect(seenAddendFraming).toBe(true);
   });
 
-  it("dropdown has 4 choices with distractors near the answer", () => {
-    for (let i = 0; i < 300; i++) {
-      const problem = generate();
-      const widget = Object.values(problem.question.widgets)[0];
+  it("dropdown has 4 choices within 20", () => {
+    for (let i = 0; i < 1000; i++) {
+      const widget = Object.values(generate().question.widgets)[0];
       if (widget.type !== "dropdown") continue;
-      expect(widget.options.choices.length).toBe(4);
-      const correct = widget.options.choices.find((c) => c.correct)!;
-      const answer = parseInt(correct.content, 10);
-      for (const choice of widget.options.choices) {
-        const val = parseInt(choice.content, 10);
-        expect(Math.abs(val - answer)).toBeLessThanOrEqual(2);
-      }
+      const values = widget.options.choices.map(({ content }) => Number(content));
+      expect(values.length).toBe(4);
+      expect(values.every((n) => n >= 0 && n <= 20)).toBe(true);
     }
   });
 });
