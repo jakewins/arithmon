@@ -4,8 +4,15 @@ import { generate as generate2NBTA2 } from "./2-nbt-a2";
 import { generate as generate2NBTA3 } from "./2-nbt-a3";
 import { generate as generate2NBTA4 } from "./2-nbt-a4";
 import { generate as generate2NBTB5 } from "./2-nbt-b5";
+import { generate as generate2NBTB8 } from "./2-nbt-b8";
 
-export type Node2NbtId = "2.NBT.A.2" | "2.NBT.A.1" | "2.NBT.A.3" | "2.NBT.A.4" | "2.NBT.B.5";
+export type Node2NbtId =
+  | "2.NBT.A.2"
+  | "2.NBT.A.1"
+  | "2.NBT.A.3"
+  | "2.NBT.A.4"
+  | "2.NBT.B.5"
+  | "2.NBT.B.8";
 
 export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
   {
@@ -42,5 +49,12 @@ export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
     example: "63 - 27 = ?",
     prerequisites: ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "2.OA.B.2"],
     generate: generate2NBTB5,
+  },
+  {
+    id: "2.NBT.B.8",
+    name: "10 or 100 more or less",
+    example: "What is 100 more than 457?",
+    prerequisites: ["2.NBT.A.1"],
+    generate: generate2NBTB8,
   },
 ];

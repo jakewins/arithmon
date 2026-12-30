@@ -206,8 +206,8 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     ([rows, inRow]) => rows * inRow,
   ],
   [/^Which pair of numbers makes (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
-  [/^What is 10 more than (\d+)\?$/, ([n]) => n + 10],
-  [/^What is 10 less than (\d+)\?$/, ([n]) => n - 10],
+  [/^What is (10|100) more than (\d+)\?$/, ([step, n]) => n + step],
+  [/^What is (10|100) less than (\d+)\?$/, ([step, n]) => n - step],
   [/^Start at (\d+)\. Find 10 more\.$/, ([n]) => n + 10],
   [/^Start at (\d+)\. Find 10 less\.$/, ([n]) => n - 10],
   [
@@ -395,6 +395,10 @@ export function falseStatements(text: string, answer: string): string[] {
     return Number(a) - Number(b) === Number(left);
   });
   check(/(\d+) and (\d+) more is (\d+)/g, adds);
+  check(
+    /(\d+) (?:hundred|ten)s? (and|take away) 1(?: more)?\s+is (\d+) (?:hundred|ten)/g,
+    ([a, word, b]) => Number(a) + (word === "and" ? 1 : -1) === Number(b),
+  );
   check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
   check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
   check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {

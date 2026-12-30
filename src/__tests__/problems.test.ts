@@ -137,6 +137,7 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   "2.NBT.A.3": 1000,
   "2.NBT.A.4": 999,
   "2.NBT.B.5": 100,
+  "2.NBT.B.8": 1000,
 };
 
 /** Written as it is heard, seven hundred forty-two is 70042. */
