@@ -25,7 +25,7 @@ Scripts are in `qa/local/scenes/`, images in `qa/screenshots/0247/` of the `tree
 
 ### Differences from upstream that remain
 
-The first criterion is not ticked because of these:
+These remained at the first review:
 
 1. Dialogs are always at the bottom and larger, so they cover the characters in the daycare, and the feet of the pictures in the advert (STORY-0244).
 2. A map narrower than the screen is at the left edge, not in the center (camera, STORY-0400).
@@ -33,6 +33,16 @@ The first criterion is not ticked because of these:
 
 By choice: the last advert picture fades out with the map change, and a bubble goes away on a map change.
 
-### Before landing
+## 2026-12-30: On top of STORY-0241
 
-The CEO's picture comes with STORY-0241. Until then the advert starts with the background only. `changeBgChar.ts` uses `getNpcSprite(slug).spritesheet`; on top of STORY-0241 it must use `getNpc(slug)?.combatSheet`.
+- `change_bg_char` shows the battle picture from the registry (`combatSheet`). It is loaded with the map, or by the action if an outside event asks for it. A picture that comes late still appears, unless another background replaced it.
+- We leave out 153 battle pictures, because upstream does not say who made them. Upstream always has one, so it has no rule for this. These characters show their map picture at twice its size. The campaign uses the action only for the CEO, who has a battle picture.
+- An unknown character gives an error in the log and the background only. Upstream stops with an error.
+- `drawLook` uses `createWalkAnims` of STORY-0241. `create_npc` and the characters' data are unchanged.
+- The tests of `change_bg_char` now name the battle picture's texture, and their scene stub has `image`.
+
+Evidence: the advert, both flashbacks, bubbles, camera, the four looks in five cases, and old saves were run again, with the same results. The CEO's real picture has 0 pixels differing from upstream above the text box. The pause menu's new Save, called while the player is hidden, loads with the chosen look; the menu does not open with Escape, M or Enter while a scene locks the controls. New image: `after-0241.png`.
+
+`bedroom-intro-test` fails in some runs, also on `main` (5 of 8 here, 2 of 5 there): it reads the player's tile while the next map still loads. Its other steps pass.
+
+The first criterion is now ticked, with the differences that the coordinator accepted or moved to other stories (see the notes in STORY.md). Billie and Granny end each walk on upstream's tile.
