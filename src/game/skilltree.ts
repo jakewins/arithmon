@@ -193,17 +193,14 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   /**
    * How long a skill waits. A known one waits longer the more of the skills above it are known.
-   * A weak one waits longer the more skills are weak, but those above it do not count.
+   * A weak one waits longer the more skills are weak.
    */
   private waitOf(nodeId: Id, weakSkills: Id[]): number {
     const { skillStates } = this.session;
     const { box } = skillStates[nodeId];
-    const above = this.skillsAbove(nodeId);
-    if (box < PASS_BOX) {
-      const others = weakSkills.filter((id) => !above.includes(id));
-      return BOX_WEIGHT[box] * Math.max(1, others.length / WEAK_LIMIT);
-    }
-    const asked = above.filter((id) => skillStates[id].lastSeen > 0);
+    if (box < PASS_BOX) return BOX_WEIGHT[box] * Math.max(1, weakSkills.length / WEAK_LIMIT);
+
+    const asked = this.skillsAbove(nodeId).filter((id) => skillStates[id].lastSeen > 0);
     const known = asked.filter((id) => skillStates[id].box >= PASS_BOX);
     // The extra 1 keeps the share low while only a few skills were asked.
     const share = known.length / (asked.length + 1);

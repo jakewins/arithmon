@@ -24,3 +24,18 @@
 - Held arrow, Enter and Escape count once. Mashed Enter does nothing. Hangs of 150, 300 and 500 ms lose no key and close only one screen.
 - The pause menu with 11 lines (STORY-0411 merged in a scratch copy, stand-ins for NU PHONE and MISSIONS) has room for all.
 - The four states differ in a grey picture as well. `qa/title-screen-test.ts` passes.
+
+## 2026-12-30: simpler wait of a weak skill (follow-up to STORY-0547)
+
+The review of STORY-0547 found that `waitOf` can count all weak skills, also those above the skill. Simulated 250 games of 500 problems, before and after:
+
+| Skills | Player                | Right before | Right after |
+| ------ | --------------------- | ------------ | ----------- |
+| 20     | grade 1 is hard       | 51.1%        | 51.9%       |
+| 20     | weak in tens and ones | 57.4%        | 59.0%       |
+| 20     | weak in add and take  | 44.7%        | 46.9%       |
+| 35     | grade 1 is hard       | 51.1%        | 51.4%       |
+| 35     | weak in tens and ones | 59.5%        | 62.4%       |
+| 35     | weak in add and take  | 51.3%        | 53.6%       |
+
+The longest wait of a very good player (88 and 153) and the time until all skills up to grade 1 were seen (69 and 70 problems) stay the same or get better. No limit in the tests breaks.
