@@ -27,7 +27,8 @@ LAST_NUM=$(find "$BOARD_DIR" -mindepth 2 -maxdepth 2 -type d -name 'STORY-*' \
   | sort -n \
   | tail -1 || true)
 
-NEXT_NUM=$(printf "%04d" $(( 10#${LAST_NUM:-0} + 1 )))
+# STORY_NUM overrides the number, so parallel worktrees can use separate ranges.
+NEXT_NUM=$(printf "%04d" "$(( 10#${STORY_NUM:-$(( 10#${LAST_NUM:-0} + 1 ))} ))")
 STORY_ID="STORY-$NEXT_NUM"
 STORY_DIR="$BOARD_DIR/$LANE/$STORY_ID-$SLUG"
 

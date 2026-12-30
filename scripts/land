@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Run from a worktree: rebase on main, run the pre-commit checks, fast-forward main.
+# A lock lets one worktree land at a time. Never pushes.
+set -euo pipefail
+TREE="$(git rev-parse --show-toplevel)"
+ROOT="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+[ "$TREE" != "$ROOT" ] || { echo "land: run this from a worktree" >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "land: commit your changes first" >&2; exit 1; }
+[ "$(git -C "$ROOT" symbolic-ref --short HEAD)" = main ] || { echo "land: root checkout is not on main" >&2; exit 1; }
+cd "$TREE"
+exec 9>"$ROOT/.git/land.lock"
+flock -w 600 9 || { echo "land: timed out waiting for the lock" >&2; exit 1; }
+git rebase -q main || { echo "land: resolve the rebase, then run land again" >&2; exit 1; }
+
+LOGS="$(mktemp -d)"
+trap 'rm -rf "$LOGS"' EXIT
+npm run format:check >"$LOGS/format" 2>&1 & P1=$!
+npm run lint >"$LOGS/lint" 2>&1 & P2=$!
+npx tsc --noEmit >"$LOGS/tsc" 2>&1 & P3=$!
+npm test >"$LOGS/test" 2>&1 & P4=$!
+FAILED=0
+wait $P1 || { cat "$LOGS/format"; FAILED=1; }
+wait $P2 || { cat "$LOGS/lint"; FAILED=1; }
+wait $P3 || { cat "$LOGS/tsc"; FAILED=1; }
+wait $P4 || { cat "$LOGS/test"; FAILED=1; }
+[ $FAILED = 0 ] || { echo "land: checks failed, main is unchanged" >&2; exit 1; }
+git -C "$ROOT" merge --ff-only "$(git symbolic-ref --short HEAD)"

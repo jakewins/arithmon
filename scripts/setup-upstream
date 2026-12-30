@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Clone upstream Tuxemon and check out the commit our port is measured against.
+set -euo pipefail
+ROOT="$(dirname "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)")"
+PIN="$(cat "$(dirname "$0")/upstream.commit")"
+[ -d "$ROOT/upstream/.git" ] || git clone https://github.com/Tuxemon/Tuxemon.git "$ROOT/upstream"
+git -C "$ROOT/upstream" cat-file -e "$PIN^{commit}" 2>/dev/null || git -C "$ROOT/upstream" fetch origin
+git -C "$ROOT/upstream" checkout -q --detach "$PIN"
+echo "upstream at $PIN"

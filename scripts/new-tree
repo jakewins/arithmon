@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Create worktree trees/<name> on branch wip/<name>, from main, ready to run.
+set -euo pipefail
+NAME="${1:?Usage: $0 <name>}"
+ROOT="$(dirname "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)")"
+TREE="$ROOT/trees/$NAME"
+git -C "$ROOT" worktree add -q -b "wip/$NAME" "$TREE" main
+ln -s "$ROOT/upstream" "$TREE/upstream"
+(cd "$TREE" && npm ci --prefer-offline --no-audit --no-fund --silent)
+echo "$TREE"
