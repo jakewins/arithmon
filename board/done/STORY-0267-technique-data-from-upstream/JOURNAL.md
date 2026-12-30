@@ -184,3 +184,78 @@ statuses. The starters are Rockitten, Lambert, Nut, Tweesher and Agnite in equal
 | Bobette | with two | 72/93 -> 49/88 | 48/94 -> 24/68 |
 
 The starter counts for more than the level. Billie at level 7, alone, strong: Nut 99, Rockitten 47, Agnite 8, Lambert and Tweesher 0.
+
+## 2026-12-30: why two simulations differed, and the last table
+
+With two helpers at level 7, "strong" won 57 to 69 in the first table and 49 to 51 in that of the review. Both were run again on one
+version, and one difference at a time was changed (4000 battles each):
+
+| Difference | Billie | Marion | Bobette |
+| --- | --- | --- | --- |
+| Builder: always the strongest technique, with a sum as soon as it is too dear | 62 | 60 | 60 |
+| Review: the strongest that the Dark Power left can pay, and a sum only when nothing can be paid | 56 | 48 | 50 |
+| And Billie's first monster is one of the player's five, as in the review | 50 | 48 | 51 |
+
+- The first difference makes about all of it: after a strong technique the review's player goes on with a weak one, not with a sum.
+- Billie's first monster is Budaye, Dollfin, Grintot, Ignibus or Memnomnom (`billie_choice`), so the review's Billie was too strong.
+- Statuses, the choice of the foe, changes of monster (the next one after a faint) and healing are the same in both, as both use the
+  game's own battle. The hour of the day, and counting techniques that hit several times, change it by at most 1.
+
+"Always the strongest" is nearer to a child who does the sums, since the game says "Not enough Dark Power!" with Recharge in the same menu.
+"The strongest it can pay" is nearer to one who avoids them. How the child plays was not recorded. Neither uses potions, or changes a
+monster before it faints.
+
+Wins in 100, `main` (84f13e42) -> a trial merge of this branch, with the immunities, and `wip/bond` (STORY-0246). 4000 battles for each number,
+which makes them good to about 2. The five starters in equal parts, "with two" adds Cardiling and Aardorn two levels lower. It replaces the tables above.
+
+| Fight | Party | Moves | Level 7 | Level 8 | Level 9 | Sums at level 7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Billie, Route 2 | alone | strongest | 38 -> 35 | 45 -> 43 | 57 -> 49 | 4.5 -> 5.4 |
+| Billie, Route 2 | alone | strongest it can pay | 34 -> 33 | 44 -> 40 | 52 -> 48 | 3 -> 4 |
+| Billie, Route 2 | alone | random | 20 -> 11 | 26 -> 20 | 37 -> 28 | 2.9 -> 3.3 |
+| Billie, Route 2 | with two | strongest | 71 -> 65 | 87 -> 82 | 96 -> 98 | 6.3 -> 6.8 |
+| Billie, Route 2 | with two | strongest it can pay | 67 -> 60 | 86 -> 80 | 96 -> 94 | 5 -> 5.3 |
+| Billie, Route 2 | with two | random | 45 -> 30 | 65 -> 49 | 92 -> 81 | 6.6 -> 5.2 |
+| Roddick | alone | strongest | 52 -> 51 | 62 -> 58 | 70 -> 67 | 2.6 -> 2.8 |
+| Roddick | alone | strongest it can pay | 44 -> 45 | 57 -> 55 | 65 -> 63 | 1.9 -> 2.3 |
+| Roddick | alone | random | 15 -> 17 | 25 -> 28 | 37 -> 38 | 1.7 -> 2.1 |
+| Roddick | with two | strongest | 82 -> 62 | 95 -> 72 | 100 -> 94 | 3.6 -> 4.1 |
+| Roddick | with two | strongest it can pay | 78 -> 53 | 92 -> 66 | 99 -> 85 | 3 -> 3.4 |
+| Roddick | with two | random | 31 -> 20 | 60 -> 30 | 97 -> 78 | 4.3 -> 4.1 |
+| Marion | alone | strongest | 44 -> 39 | 56 -> 47 | 65 -> 55 | 4.1 -> 4.3 |
+| Marion | alone | strongest it can pay | 36 -> 34 | 48 -> 40 | 60 -> 48 | 2.7 -> 3.5 |
+| Marion | alone | random | 31 -> 12 | 35 -> 21 | 42 -> 29 | 5.4 -> 2.9 |
+| Marion | with two | strongest | 71 -> 66 | 92 -> 84 | 100 -> 100 | 4.8 -> 5.4 |
+| Marion | with two | strongest it can pay | 70 -> 54 | 92 -> 74 | 100 -> 97 | 3.7 -> 4.7 |
+| Marion | with two | random | 54 -> 24 | 78 -> 41 | 98 -> 78 | 7.5 -> 4.9 |
+| Graf | alone | strongest | 38 -> 48 | 52 -> 55 | 58 -> 63 | 5.8 -> 6.5 |
+| Graf | alone | strongest it can pay | 30 -> 46 | 45 -> 55 | 50 -> 61 | 4.3 -> 5.2 |
+| Graf | alone | random | 3 -> 11 | 5 -> 17 | 9 -> 25 | 2.9 -> 3.6 |
+| Graf | with two | strongest | 50 -> 58 | 70 -> 69 | 86 -> 92 | 8 -> 8.5 |
+| Graf | with two | strongest it can pay | 46 -> 56 | 66 -> 66 | 80 -> 86 | 6.7 -> 6.9 |
+| Graf | with two | random | 10 -> 19 | 24 -> 33 | 61 -> 71 | 8.5 -> 7.2 |
+| Bobette | alone | strongest | 39 -> 35 | 44 -> 45 | 62 -> 54 | 2.1 -> 2.3 |
+| Bobette | alone | strongest it can pay | 33 -> 33 | 39 -> 39 | 56 -> 46 | 1.4 -> 1.8 |
+| Bobette | alone | random | 24 -> 12 | 29 -> 19 | 38 -> 28 | 3.4 -> 1.5 |
+| Bobette | with two | strongest | 74 -> 65 | 82 -> 80 | 95 -> 97 | 2.8 -> 3.1 |
+| Bobette | with two | strongest it can pay | 70 -> 56 | 80 -> 71 | 93 -> 90 | 2.3 -> 2.7 |
+| Bobette | with two | random | 48 -> 27 | 59 -> 39 | 93 -> 74 | 5 -> 2.7 |
+| Wild, City Park | alone | strongest | 50 -> 48 | 57 -> 54 | 63 -> 60 | 2.3 -> 2.5 |
+| Wild, City Park | alone | strongest it can pay | 48 -> 47 | 56 -> 52 | 62 -> 59 | 1.7 -> 2 |
+| Wild, City Park | alone | random | 30 -> 28 | 38 -> 34 | 46 -> 42 | 1.8 -> 1.7 |
+| Wild, City Park | with two | strongest | 78 -> 70 | 85 -> 77 | 90 -> 90 | 2.9 -> 3.2 |
+| Wild, City Park | with two | strongest it can pay | 76 -> 64 | 82 -> 74 | 89 -> 84 | 2.3 -> 2.7 |
+| Wild, City Park | with two | random | 54 -> 46 | 63 -> 52 | 82 -> 72 | 3.5 -> 2.9 |
+
+With two, always the strongest, level 7, by starter, `main` -> merge:
+
+| Fight | Rockitten | Lambert | Nut | Tweesher | Agnite |
+| --- | --- | --- | --- | --- | --- |
+| Billie | 90 -> 89 | 53 -> 47 | 87 -> 90 | 60 -> 40 | 65 -> 59 |
+| Roddick | 96 -> 78 | 61 -> 3 | 99 -> 99 | 57 -> 38 | 99 -> 95 |
+| Marion | 87 -> 93 | 67 -> 73 | 100 -> 100 | 11 -> 22 | 92 -> 43 |
+| Graf | 54 -> 67 | 3 -> 0 | 94 -> 93 | 45 -> 27 | 56 -> 100 |
+| Bobette | 83 -> 78 | 81 -> 72 | 100 -> 100 | 22 -> 24 | 84 -> 51 |
+| Wild, City Park | 86 -> 82 | 65 -> 53 | 87 -> 78 | 70 -> 59 | 83 -> 77 |
+
+No battle got stuck.
