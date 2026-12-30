@@ -100,7 +100,7 @@ export const STRUGGLE = TECHNIQUES.struggle;
 const OLD_TECHNIQUES: Record<string, string> = {
   scratch: "gnaw", // the weak normal attack without a wait
   bite: "gnaw", // the same idea
-  tackle: "ram", // runs into the foe
+  tackle: "gnaw", // both 1 with 1 Dark Power. Aardorn knew it together with hornAttack
   hornAttack: "ram", // 1.4 at 85%: 1.5 at 85%
   bodySlam: "assault", // 1.6 at 85%: 1.7 at 90%
   pounce: "crushingBite", // 1.8 at 80%: 1.8 at 90%
