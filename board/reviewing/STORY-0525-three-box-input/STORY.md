@@ -43,9 +43,9 @@ More than three boxes.
 
 ## Acceptance criteria
 
-- [ ] Two boxes look as before (compare screenshots) and three fit, with labels that do not touch.
-- [ ] All boxes must be filled before submit. A 0 counts as filled.
-- [ ] The debug bridge accepts `7,0,6`.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Two boxes look as before (compare screenshots) and three fit, with labels that do not touch.
+- [x] All boxes must be filled before submit. A 0 counts as filled.
+- [x] The debug bridge accepts `7,0,6`.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

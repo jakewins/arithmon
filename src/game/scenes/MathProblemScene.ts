@@ -15,8 +15,8 @@ import { onKeyPress } from "../ui/keys";
 import { BODY_LIGHT, withColor } from "../ui/textStyle";
 import { createComparison } from "./math/comparison";
 import { createDropdown } from "./math/dropdown";
-import { createDualInput } from "./math/dual-input";
 import { drawFigure, type ProblemLayout } from "./math/figure";
+import { createMultiInput } from "./math/multi-input";
 import { createNumberLine } from "./math/number-line";
 import { createNumericInput } from "./math/numeric-input";
 import { createRadio } from "./math/radio";
@@ -339,8 +339,8 @@ function createWidget(host: WidgetHost, widget: ProblemWidget): MathWidget {
   switch (widget.type) {
     case "numeric-input":
       return createNumericInput(host);
-    case "dual-input":
-      return createDualInput(host, widget.options);
+    case "multi-input":
+      return createMultiInput(host, widget.options);
     case "radio":
       return createRadio(host, widget.options);
     case "comparison":

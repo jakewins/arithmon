@@ -1,7 +1,7 @@
 /**
  * QA: MathProblemScene widget spacing (STORY-0226).
  *
- * For each of the six widget types (numeric-input, radio, dual-input,
+ * For each of the six widget types (numeric-input, radio, multi-input,
  * comparison, number-line, dropdown) we drive `showProblem` twice — once
  * with a short one-line question, once with a long question that wraps
  * to two lines — and screenshot the rendered scene before the answer is
@@ -83,19 +83,21 @@ function buildProblem(widget: string, question: string): PerseusProblem {
         hints: [{ content: "It's between 11 and 13." }],
       };
 
-    case "dual-input":
+    case "multi-input":
       return {
-        id: `qa-spacing-dual-${question.length}`,
+        id: `qa-spacing-multi-${question.length}`,
         standard: "1.NBT.B.2",
         variant: "qa",
         question: {
           content: question,
           widgets: {
-            "dual 1": {
-              type: "dual-input",
+            "multi 1": {
+              type: "multi-input",
               options: {
-                labels: ["tens", "ones"],
-                answers: [{ value: 1 }, { value: 7 }],
+                fields: [
+                  { label: "tens", answer: 1 },
+                  { label: "ones", answer: 7 },
+                ],
               },
             },
           },
@@ -191,7 +193,7 @@ async function runCase(page: Page, widget: string, label: keyof typeof QUESTIONS
         window.A!.typeAnswer("0");
         window.A!.submitAnswer();
         break;
-      case "dual-input":
+      case "multi-input":
         window.A!.typeAnswer("9,9");
         window.A!.submitAnswer();
         break;
@@ -223,7 +225,7 @@ async function main(): Promise<void> {
     const widgets = [
       "numeric-input",
       "radio",
-      "dual-input",
+      "multi-input",
       "comparison",
       "number-line",
       "dropdown",

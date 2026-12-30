@@ -5,7 +5,7 @@
  * Variants:
  * - "N = 10 + ?" → numeric-input
  * - "10 + ? = N" → numeric-input
- * - "How many tens and ones in N?" → dual-input (1 ten, N-10 ones)
+ * - "How many tens and ones in N?" → multi-input (1 ten, N-10 ones)
  * - "Which shows N?" → radio with choices like "10+3", "10+4", "10+2"
  */
 import type { PerseusProblem } from "../problems";
@@ -70,19 +70,21 @@ export function generate(): PerseusProblem {
       };
 
     case "tens_ones":
-      // "How many tens and ones in 16?" → dual-input (1, 6)
+      // "How many tens and ones in 16?" → multi-input (1, 6)
       return {
         id,
         standard: "K.NBT.A.1",
         variant,
         question: {
-          content: `**How many tens and ones in $${target}$?**\n\n[[☃ dual-input 1]]`,
+          content: `**How many tens and ones in $${target}$?**\n\n[[☃ multi-input 1]]`,
           widgets: {
-            "dual-input 1": {
-              type: "dual-input",
+            "multi-input 1": {
+              type: "multi-input",
               options: {
-                labels: ["tens", "ones"],
-                answers: [{ value: 1 }, { value: ones }],
+                fields: [
+                  { label: "tens", answer: 1 },
+                  { label: "ones", answer: ones },
+                ],
               },
             },
           },

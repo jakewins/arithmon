@@ -36,7 +36,7 @@ describe("1.NBT.B.2 problem generator", () => {
     }
   });
 
-  it("tens-ones variant has correct dual-input answer", () => {
+  it("tens-ones variant has correct multi-input answer", () => {
     for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = toDisplayText(problem.question.content);
@@ -44,10 +44,10 @@ describe("1.NBT.B.2 problem generator", () => {
 
       const target = parseInt(content.match(/in (\d+)/)![1], 10);
       const widget = Object.values(problem.question.widgets)[0];
-      expect(widget.type).toBe("dual-input");
-      if (widget.type !== "dual-input") continue;
-      expect(widget.options.answers[0].value).toBe(Math.floor(target / 10));
-      expect(widget.options.answers[1].value).toBe(target % 10);
+      expect(widget.type).toBe("multi-input");
+      if (widget.type !== "multi-input") continue;
+      expect(widget.options.fields[0].answer).toBe(Math.floor(target / 10));
+      expect(widget.options.fields[1].answer).toBe(target % 10);
     }
   });
 

@@ -4,7 +4,7 @@
  * amounts of tens and ones."
  *
  * Variants:
- * - "How many tens and ones in 47?" → dual-input (4 tens, 7 ones)
+ * - "How many tens and ones in 47?" → multi-input (4 tens, 7 ones)
  * - "What number has 3 tens and 5 ones?" → numeric-input (35)
  * - "Which shows 62?" → radio with choices like "6 tens 2 ones", etc.
  */
@@ -34,19 +34,21 @@ export function generate(): PerseusProblem {
 
   switch (variant) {
     case "tens_ones":
-      // "How many tens and ones in 47?" → dual-input (4, 7)
+      // "How many tens and ones in 47?" → multi-input (4, 7)
       return {
         id,
         standard: "1.NBT.B.2",
         variant,
         question: {
-          content: `**How many tens and ones in $${target}$?**\n\n[[☃ dual-input 1]]`,
+          content: `**How many tens and ones in $${target}$?**\n\n[[☃ multi-input 1]]`,
           widgets: {
-            "dual-input 1": {
-              type: "dual-input",
+            "multi-input 1": {
+              type: "multi-input",
               options: {
-                labels: ["tens", "ones"],
-                answers: [{ value: tens }, { value: ones }],
+                fields: [
+                  { label: "tens", answer: tens },
+                  { label: "ones", answer: ones },
+                ],
               },
             },
           },

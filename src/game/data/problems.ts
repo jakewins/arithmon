@@ -24,11 +24,11 @@ export interface RadioWidget {
   };
 }
 
-export interface DualInputWidget {
-  type: "dual-input";
+export interface MultiInputWidget {
+  type: "multi-input";
   options: {
-    labels: [string, string];
-    answers: [{ value: number }, { value: number }];
+    /** Two or three boxes. More do not fit. */
+    fields: { label: string; answer: number }[];
   };
 }
 
@@ -69,7 +69,7 @@ export interface DropdownWidget {
 export type ProblemWidget =
   | NumericInputWidget
   | RadioWidget
-  | DualInputWidget
+  | MultiInputWidget
   | ComparisonWidget
   | NumberLineWidget
   | DropdownWidget;
@@ -117,8 +117,8 @@ export function keepSumsTogether(text: string): string {
     .replace(/(?<=\d) (?=(?:tens?|ones?)\b)/g, "\u00a0");
 }
 
-/** Radio and dropdown answers are the choice text; dual-input answers are both numbers. */
-export type Answer = number | string | [number, number];
+/** Radio and dropdown answers are the choice text; multi-input answers are all numbers. */
+export type Answer = number | string | number[];
 
 export interface GradeResult {
   correct: boolean;
@@ -132,11 +132,10 @@ export function gradeProblem(problem: PerseusProblem, answer: Answer): GradeResu
       const expected = widget.options.answers.find((a) => a.status === "correct")?.value ?? 0;
       return { correct: answer === expected, expected };
     }
-    case "dual-input": {
-      const [first, second] = widget.options.answers;
-      const correct =
-        Array.isArray(answer) && answer[0] === first.value && answer[1] === second.value;
-      return { correct, expected: [first.value, second.value] };
+    case "multi-input": {
+      const expected = widget.options.fields.map((field) => field.answer);
+      const correct = Array.isArray(answer) && answer.join() === expected.join();
+      return { correct, expected };
     }
     case "radio":
     case "dropdown": {

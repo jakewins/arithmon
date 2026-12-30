@@ -33,10 +33,40 @@ const NUMERIC: ProblemWidget = {
   type: "numeric-input",
   options: { answers: [{ value: 29, status: "correct" }] },
 };
-const DUAL: ProblemWidget = {
-  type: "dual-input",
-  options: { labels: ["tens", "ones"], answers: [{ value: 1 }, { value: 7 }] },
+const TWO_BOXES: ProblemWidget = {
+  type: "multi-input",
+  options: {
+    fields: [
+      { label: "tens", answer: 1 },
+      { label: "ones", answer: 7 },
+    ],
+  },
 };
+const THREE_BOXES: ProblemWidget = {
+  type: "multi-input",
+  options: {
+    fields: [
+      { label: "hundreds", answer: 7 },
+      { label: "tens", answer: 0 },
+      { label: "ones", answer: 6 },
+    ],
+  },
+};
+
+/** Each row: the box input, keys with a space between them, and the answer. */
+const BOX_KEYS: [ProblemWidget, string, string][] = [
+  [TWO_BOXES, "1 Tab 7 Enter", "1,7"],
+  [TWO_BOXES, "1 Enter 7 Enter", "1,7"],
+  [THREE_BOXES, "7 ArrowRight 0 ArrowRight 6 Enter", "7,0,6"],
+  // Round both ends.
+  [THREE_BOXES, "ArrowLeft 6 ArrowRight 7 ArrowRight 0 ArrowRight Enter", "7,0,6"],
+  // Not sent with a box empty: goes to that box.
+  [THREE_BOXES, "7 Tab Tab 6 Enter 0 Enter Enter", "7,0,6"],
+  [THREE_BOXES, "7 Tab 5 Backspace 0 Backspace Backspace 0 Tab 6 Enter", "7,0,6"],
+  // A held Enter goes on by one box only.
+  [THREE_BOXES, "7 Enter*5 0 Enter*5 6 Enter*5", "7,0,6"],
+  [THREE_BOXES, "7 h Tab*3 Tab 0 h Enter*3 Enter 6 Enter", "7,0,6"],
+];
 const NUMBER_LINE: ProblemWidget = {
   type: "number-line",
   options: { range: [0, 20], step: 1, labelStep: 5, answer: 3 },
@@ -95,12 +125,14 @@ const CASES: KeyCase[] = [
     keys: ["2", "9", "Backspace", "5", "Enter"],
     answer: "25",
   },
-  {
-    name: "dual input",
-    widget: DUAL,
-    keys: ["1", "Tab", "7", "Enter"],
-    answer: "1,7",
-  },
+  ...BOX_KEYS.map(
+    ([widget, keys, answer]): KeyCase => ({
+      name: `boxes for ${answer}, ${keys}`,
+      widget,
+      keys: keys.split(" "),
+      answer,
+    }),
+  ),
   {
     name: "radio",
     widget: { type: "radio", options: { choices: CHOICES } },
@@ -142,7 +174,7 @@ const CASES: KeyCase[] = [
   { name: "digit on an open hint", widget: NUMERIC, keys: ["2", "h", "9", "Enter"], answer: "29" },
   {
     name: "held Tab on an open hint",
-    widget: DUAL,
+    widget: TWO_BOXES,
     keys: ["1", "h", "Tab*3", "Tab", "7", "Enter"],
     answer: "1,7",
   },

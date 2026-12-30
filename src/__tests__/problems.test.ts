@@ -22,9 +22,24 @@ const NUMERIC: ProblemWidget = {
   type: "numeric-input",
   options: { answers: [{ value: 12, status: "correct" }] },
 };
-const DUAL: ProblemWidget = {
-  type: "dual-input",
-  options: { labels: ["tens", "ones"], answers: [{ value: 1 }, { value: 7 }] },
+const TWO_BOXES: ProblemWidget = {
+  type: "multi-input",
+  options: {
+    fields: [
+      { label: "tens", answer: 1 },
+      { label: "ones", answer: 7 },
+    ],
+  },
+};
+const THREE_BOXES: ProblemWidget = {
+  type: "multi-input",
+  options: {
+    fields: [
+      { label: "hundreds", answer: 7 },
+      { label: "tens", answer: 0 },
+      { label: "ones", answer: 6 },
+    ],
+  },
 };
 const CHOICES = [
   { content: "$2 + 3$", correct: false },
@@ -49,9 +64,13 @@ describe("gradeProblem", () => {
     { widget: NUMERIC, answer: 12, correct: true, expected: 12 },
     { widget: NUMERIC, answer: 21, correct: false, expected: 12 },
     { widget: NUMERIC, answer: NaN, correct: false, expected: 12 },
-    { widget: DUAL, answer: [1, 7], correct: true, expected: [1, 7] },
-    { widget: DUAL, answer: [7, 1], correct: false, expected: [1, 7] },
-    { widget: DUAL, answer: [1, 8], correct: false, expected: [1, 7] },
+    { widget: TWO_BOXES, answer: [1, 7], correct: true, expected: [1, 7] },
+    { widget: TWO_BOXES, answer: [7, 1], correct: false, expected: [1, 7] },
+    { widget: TWO_BOXES, answer: [1, 8], correct: false, expected: [1, 7] },
+    { widget: TWO_BOXES, answer: 17, correct: false, expected: [1, 7] },
+    { widget: THREE_BOXES, answer: [7, 0, 6], correct: true, expected: [7, 0, 6] },
+    { widget: THREE_BOXES, answer: [7, 6], correct: false, expected: [7, 0, 6] },
+    { widget: THREE_BOXES, answer: [7, 0, 5], correct: false, expected: [7, 0, 6] },
     { widget: RADIO, answer: "$2 + 4$", correct: true, expected: "$2 + 4$" },
     { widget: RADIO, answer: "$2 + 3$", correct: false, expected: "$2 + 4$" },
     { widget: DROPDOWN, answer: "$2 + 4$", correct: true, expected: "$2 + 4$" },

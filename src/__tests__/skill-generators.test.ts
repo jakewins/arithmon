@@ -15,8 +15,8 @@ function markedAnswers(widget: ProblemWidget): Answer[] {
   switch (widget.type) {
     case "numeric-input":
       return widget.options.answers.map((answer) => answer.value);
-    case "dual-input":
-      return [[widget.options.answers[0].value, widget.options.answers[1].value]];
+    case "multi-input":
+      return [widget.options.fields.map((field) => field.answer)];
     case "radio":
     case "dropdown":
       return widget.options.choices.filter((c) => c.correct).map((c) => c.content);
@@ -43,6 +43,10 @@ function faultsIn(problem: PerseusProblem, standard: string): string[] {
     const contents = widget.options.choices.map((c) => c.content);
     if (new Set(contents).size !== contents.length) faults.push("a choice is there twice");
     if (contents.length < 2) faults.push("fewer than two choices");
+  }
+  if (widget.type === "multi-input") {
+    const count = widget.options.fields.length;
+    if (count < 2 || count > 3) faults.push(`${count} boxes`);
   }
   if (widget.type === "number-line") {
     const { range, step, start = range[0], answer } = widget.options;

@@ -1,23 +1,26 @@
-import type { DualInputWidget } from "../../data/problems";
+import type { MultiInputWidget } from "../../data/problems";
 import { addText, BODY_LIGHT, withColor } from "../../ui/textStyle";
 import { C_HINT, C_INPUT, CENTER_X, type MathWidget, type WidgetHost } from "./widget";
 
 const BOX_W = 40;
-const GAP = 12;
+/** From one box to the next. "hundreds" is 64 px wide and still clear of "tens". */
+const SPACING = 64;
 
-export function createDualInput(
+/** A row of number boxes, each with a label above it. */
+export function createMultiInput(
   host: WidgetHost,
-  { labels }: DualInputWidget["options"],
+  { fields }: MultiInputWidget["options"],
 ): MathWidget {
   const { scene, top } = host;
   const inputY = top + 18;
-  const xs = [CENTER_X - GAP - BOX_W / 2, CENTER_X + GAP + BOX_W / 2];
-  const typed = ["", ""];
+  const last = fields.length - 1;
+  const xs = fields.map((_, i) => CENTER_X + (i - last / 2) * SPACING);
+  const typed = fields.map(() => "");
   let active = 0;
 
   // Phaser text boxes include line leading, so a top origin keeps the labels below `top`.
-  xs.forEach((x, i) =>
-    addText(scene, x, top, labels[i], withColor(BODY_LIGHT, C_HINT)).setOrigin(0.5, 0),
+  fields.forEach(({ label }, i) =>
+    addText(scene, xs[i], top, label, withColor(BODY_LIGHT, C_HINT)).setOrigin(0.5, 0),
   );
   const boxes = xs.map((x, i) =>
     scene.add
@@ -37,36 +40,46 @@ export function createDualInput(
     );
   }
 
+  /** After the last box comes the first one again. */
+  function moveBy(steps: number) {
+    focus((active + steps + fields.length) % fields.length);
+  }
+
   function setTyped(field: number, text: string) {
     typed[field] = text;
     texts[field].setText(text || "_");
   }
 
+  /** Goes to the first empty box if there is one. */
   function submit() {
-    if (typed[0] === "" || typed[1] === "") return;
-    const first = parseInt(typed[0], 10);
-    const second = parseInt(typed[1], 10);
-    host.submit([first, second], `${first},${second}`);
+    const empty = typed.indexOf("");
+    if (empty >= 0) focus(empty);
+    else host.submit(typed.map(Number), typed.join(","));
   }
 
   return {
     submitY: inputY + 18,
     handleKey(event) {
       if (event.key === "Tab") {
-        focus(active === 0 ? 1 : 0);
+        moveBy(event.shiftKey ? -1 : 1);
+      } else if (event.key === "ArrowRight") {
+        moveBy(1);
+      } else if (event.key === "ArrowLeft") {
+        moveBy(-1);
       } else if (event.key >= "0" && event.key <= "9") {
         if (typed[active].length < 3) setTyped(active, typed[active] + event.key);
       } else if (event.key === "Backspace") {
         setTyped(active, typed[active].slice(0, -1));
-      } else if (event.key === "Enter") {
-        submit();
+      } else if (event.key === "Enter" && !event.repeat) {
+        // A held key must not run through the boxes and submit.
+        if (active < last) moveBy(1);
+        else submit();
       }
     },
-    /** `text` is both numbers with a comma between them, such as "1,7". */
+    /** `text` is the numbers with commas between them, such as "7,0,6". */
     typeAnswer(text) {
       const parts = text.split(",");
-      setTyped(0, parts[0] ?? "");
-      setTyped(1, parts[1] ?? "");
+      fields.forEach((_, i) => setTyped(i, parts[i] ?? ""));
     },
     submit,
   };

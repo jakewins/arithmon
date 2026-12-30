@@ -96,10 +96,8 @@ export function answerKeys(widget: ProblemWidget): string[] {
       const index = widget.options.choices.findIndex((c) => c.correct);
       return [...Array<string>(index + 1).fill("ArrowDown"), "Enter"];
     }
-    case "dual-input": {
-      const [first, second] = widget.options.answers.map(({ value }) => [...String(value)]);
-      return [...first, "Tab", ...second, "Enter"];
-    }
+    case "multi-input":
+      return widget.options.fields.flatMap(({ answer }) => [...String(answer), "Enter"]);
     case "comparison":
       return [widget.options.answer];
     case "number-line": {
