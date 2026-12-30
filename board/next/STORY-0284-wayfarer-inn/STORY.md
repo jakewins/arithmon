@@ -63,7 +63,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] The flashback goes to `spyder_nimrod_room` and back to (9,6) at the inn, with the player visible again.
-- [ ] The botbot is given once and is infected. Upstream infects the whole party with it, and leaves the botbot healthy when it goes to the box: to be decided, see `baseline/event/botbot-gift`.
+- [ ] The botbot is given once, and the whole party is infected with it. When the botbot goes to the box it stays healthy, as upstream (`baseline/event/botbot-gift`).
 - [ ] Both stairs lead to the right end of the upper floor, and the thin walls hold.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
@@ -71,6 +71,5 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Decided by the coordinator
 
-- **Open: does the Botbot infect the whole party, or only itself?** The plague is recorded now (`baseline/mechanic/plague`, `baseline/mechanic/quarantine`). Proposal: only the Botbot. No later scene needs
-  an infected monster, and a fully infected party loses every monster in Candy Town. Upstream
-  infects all, see `baseline/event/botbot-gift` B3.
+- **The Botbot infects the whole party**, as upstream (`baseline/event/botbot-gift`, B3). The illness is mild and its cure is free
+  (`baseline/mechanic/plague`). That a player whose whole party is taken can get stuck in the café is cured there, in STORY-0281.

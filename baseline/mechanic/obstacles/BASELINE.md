@@ -48,7 +48,7 @@ while the obstacle is there. The boulder and the log work without this: `baselin
 
 ## Looks like a fault upstream
 
-- One can lose Drokoro and Volcoli, the only ones in the game's story, by running away (B3).
+- A player who runs away from Drokoro or Volcoli never meets that one again (B3).
 
 ## Notes
 

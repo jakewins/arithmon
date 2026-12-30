@@ -55,7 +55,17 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] Billie stops the player once, on any of the four tiles at 2,6.
+- [ ] After a battle on Route 4 the route's music plays again.
+- [ ] Billie and the player look at each other before the battle, and Marshall and Beck look at the player from every tile of their line of sight.
 - [ ] The super potion and the boost can be picked up once.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+These differ from upstream on purpose (`baseline/map/spyder_route4`, `baseline/battle/spyder_billie-route4`, `baseline/battle/spyder_route4_rosamund`, faults):
+
+- **Route 4 gets its own route music back after a battle.** Upstream's battle music goes on until the player leaves the map.
+- **Billie turns the player**, as upstream means to but doesn't, because of a wrong name.
+- **Marshall and Beck look at the player** who stands next to them. Upstream's look down.

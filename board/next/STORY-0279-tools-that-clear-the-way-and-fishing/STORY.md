@@ -30,7 +30,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - `remove_entity` sets the variable the map checks (`spyder_boulder:remove_entity`), so the obstacle stays gone.
 - The two monsters go away for good after any end of the battle, the two screens open by a variable or an item (`baseline/mechanic/obstacles`).
 - `remove_collision label` opens tiles whose region has that `key`.
-- Fishing by upstream's table and conditions.
+- Fishing by upstream's table and conditions, with a short line of text during the wait (see below).
 
 ## Baselines to capture
 
@@ -48,6 +48,15 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [ ] Break a boulder, leave, come back, reload: it is still gone.
 - [ ] Tools are refused where upstream refuses them.
 - [ ] Fishing works facing water and nowhere else.
+- [ ] While fishing a short line of text shows for the 4.5 seconds, and no key does anything.
+- [ ] Drokoro and Volcoli are gone for good after a win, a loss, a catch and running away.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+- **The log on Route 6 stays, and the player gets no hatchet**, as upstream. Another door to Candy Town is open without it.
+- **Fishing shows a short line of text during the 4.5 seconds.** This differs from upstream on purpose: upstream shows nothing, which looks like
+  a hang. Chances and time are upstream's, and keys do nothing then. (`baseline/item/fishing_rod`, B2)
+- **Drokoro and Volcoli stay gone after any end of the battle**, as upstream and as decided in STORY-0273.
