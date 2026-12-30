@@ -3,7 +3,7 @@
  * put another away, pick it up, save, reload the page and load.
  */
 import type { Page } from "@playwright/test";
-import { getState, launchGame, setupGame, teleport } from "./harness";
+import { getEvents, getState, launchGame, reloadGame, setupGame, teleport } from "./harness";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -84,18 +84,13 @@ async function main(): Promise<void> {
   assertEqual("the caught one is last in the party", slugs((await session(page)).monsters), party);
 
   await press(page, "Escape");
-  const save = await page.evaluate(() =>
-    (window.A as any)
-      .getActiveScene()
-      .scene.get("PauseMenuScene")
-      .visibleOptions.findIndex((o: any) => o.label === "Save"),
-  );
+  const [menu] = (await getEvents(page)).filter(({ type }) => type === "pause_menu_opened");
+  const save = (menu.data.options as string[]).indexOf("SAVE");
   for (let i = 0; i < save; i++) await press(page, "ArrowDown");
   await press(page, "Space", "Space");
   await page.waitForFunction(() => localStorage.getItem("arithmon_save") !== null);
 
-  await page.reload();
-  await waitForScene(page, "TitleScene");
+  await reloadGame(page);
   await page.waitForTimeout(800);
   await press(page, "Space", "Space"); // Load, slot 1
   await waitForScene(page, "OverworldScene");
