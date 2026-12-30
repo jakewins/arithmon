@@ -1,0 +1,41 @@
+# STORY-0504: A hint panel and feedback that fit
+
+## Description
+
+Hints are drawn under the buttons, where there is often no room. Two-line questions with a three-line hint run off the bottom of the 256x144 screen (measured bottoms: 154, 147, 146 and 145). This happens in 1.NBT.B.2, 1.OA.A.1, 1.OA.D.8 and K.NBT.A.1. On number lines the HINT button does nothing: the scene writes to a hidden text. Radio and comparison problems have no hint at all. The feedback line "INCORRECT — answer was ..." is wider than the screen for long answers (measured x from -32 to 288), and it covers the last choice under a four-line question.
+
+## Standard
+
+None directly. This is shared work that the skill stories need.
+
+## What to build
+
+1. Show hints in a panel over the question area, 28 characters a line and up to 8 lines. Any key or a click closes it. Each press of hint shows the next one; after the last, start again.
+2. Put one small `? HINT` button in the title row for every widget, and let the `H` key open it. This frees the space under SUBMIT.
+3. Say "CORRECT!" or "Not quite. It is 45." If the text is wider than the panel, or the widget already marks the right answer (radio, comparison), say only "Not quite."
+4. Keep the feedback line clear of the widget. The question and widget must end at or above y = 120.
+
+## Depends on
+
+Stories 0503.
+
+## Files likely touched
+
+- `src/game/scenes/MathProblemScene.ts`
+- `src/game/scenes/math/*.ts`
+- `src/game/debug.ts`
+- `qa/math-variants.ts`
+
+## Out of scope
+
+Showing the worked answer after a miss.
+
+## Acceptance criteria
+
+- [ ] `qa/math-variants.ts` reports no text outside the panel and no overlap with a hint open, for all 14 skills, except four-line radio questions (STORY-0505).
+- [ ] Every widget type can open every hint by mouse and by `H`.
+- [ ] Typing an answer still works after the hint panel closes, and the digits typed before it opened are kept.
+- [ ] `qa/combat-recharge-math.ts` passes.
+- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
