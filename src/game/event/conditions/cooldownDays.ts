@@ -8,8 +8,8 @@ const MAX_SET_BACK = 7;
 /**
  * cooldown_days <days>,<variable>: true if this many midnights have passed since the event ran.
  *
- * The variable holds the day on which the wait is over. Upstream starts the wait when it tests this, which is
- * on each frame, so its gardener never gives anything. Ours starts it when the event has run.
+ * The variable holds the day on which the wait is over. Upstream starts the wait when it tests this,
+ * on each frame, so its gardener never gives anything.
  */
 class CooldownDaysCondition implements EventCondition {
   type = "cooldown_days";

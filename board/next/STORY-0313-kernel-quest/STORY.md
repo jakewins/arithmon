@@ -53,6 +53,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Six wrong-answer events ask for two different values of one variable at once, so they can never run. The one at 8,12 (`PC7 No`) runs on the right answer. Record what upstream does with a wrong answer and match it.
 
+- After a right answer at any of the seven computers "Correct!" comes again without end, and the player is stuck: no condition ends
+  the `PC… Yes` events. Upstream's data is the same. Seen at computer 7 in STORY-0273, and again in its review. It was so before.
+- STORY-0273 brought back six wrong answers, which cannot run, and `PC2` (Kernel), once only. `PC7 No` is still left out.
+
 ## Variable states to check for walkability
 
 These open, close or fill tiles. Export the baseline and run the check with each one set and not set.

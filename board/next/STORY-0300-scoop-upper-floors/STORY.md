@@ -48,6 +48,13 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `spyder_scoop4`: `scoopcochinia:yes`, `scoopcochinib:yes`, `scoopcochinic:yes`, `scooplandrace:yes`, `scooplapinoua:yes`, `scooplapinoub:yes`, `scooplapinouc:yes`
 - `spyder_scoop4`, before and after beating: `spyder_scoop_orba`
 
+## Found in STORY-0273
+
+- `Create LapinouB` makes the second Lapinou at (2,4), on the tile of the first, though its event lies at (10,16). Both then wander.
+  If the player talks to them while they share a tile, one battle sometimes takes both away and sometimes one. Upstream was not played
+  there. Decide if ours starts at (10,16).
+- The battles with the six animals and Landrace are built and were played to each end: won, caught, ran, lost.
+
 ## Baselines to capture
 
 - `baseline/map/spyder_scoop3`

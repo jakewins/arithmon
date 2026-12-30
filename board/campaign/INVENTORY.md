@@ -32,17 +32,17 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 67 | 31 | 0 | 0 |
-| Events | 2449 | 2220 | 95 | 134 | 0 |
+| Maps | 98 | 68 | 30 | 0 | 0 |
+| Events | 2449 | 2238 | 96 | 115 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 38 | 21 | 18 | 10 |
-| Conditions | 39 | 14 | 6 | 3 | 16 |
+| Actions | 87 | 40 | 22 | 15 | 10 |
+| Conditions | 39 | 14 | 7 | 2 | 16 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 207 | 0 | 8 | 0 |
-| Signs and objects | 182 | 166 | 10 | 6 | 0 |
+| Signs and objects | 182 | 169 | 11 | 2 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -118,7 +118,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | nimrod_middle | differs |  | 38 | 36 / 0 / 2 | matches |  |
 | nimrod_top | matches |  | 23 | 23 / 0 / 0 | matches |  |
 | routed | matches |  | 10 | 10 / 0 / 0 | matches |  |
-| dryadsgrove | differs |  | 102 | 98 / 0 / 4 | matches |  |
+| dryadsgrove | differs |  | 102 | 99 / 0 / 3 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
 | timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
@@ -128,11 +128,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | scoop1 | matches |  | 27 | 27 / 0 / 0 | matches |  |
 | scoop2 | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | scoop3 | differs |  | 15 | 12 / 1 / 2 | matches |  |
-| scoop4 | differs |  | 31 | 24 / 0 / 7 | matches |  |
+| scoop4 | matches |  | 31 | 31 / 0 / 0 | matches |  |
 | tunnel | matches |  | 26 | 26 / 0 / 0 | matches |  |
 | tunnel_below | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | route6 | matches |  | 59 | 59 / 0 / 0 | matches |  |
-| candy_town | differs |  | 39 | 32 / 0 / 7 | matches | 1 |
+| candy_town | differs |  | 39 | 34 / 0 / 5 | matches | 1 |
 | candy_cafe | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | candy_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_house1 | matches |  | 16 | 16 / 0 / 0 | matches |  |
@@ -151,7 +151,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
 | candy_hospital3 | differs |  | 13 | 12 / 0 / 1 | matches |  |
 | routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
-| dragonscave | differs |  | 42 | 39 / 0 / 3 | matches |  |
+| dragonscave | differs |  | 42 | 41 / 0 / 1 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
 | omnichannel1 | differs |  | 19 | 2 / 13 / 4 | matches | 2 |
 | omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
@@ -160,7 +160,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | radiotower | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | routee | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
-| datacenter | differs |  | 53 | 45 / 0 / 8 | matches |  |
+| datacenter | differs |  | 53 | 51 / 1 / 1 | matches |  |
 | timber_walledgarden1 | matches |  | 29 | 29 / 0 / 0 | matches |  |
 | timber_walledgarden2 | matches |  | 26 | 26 / 0 / 0 | matches |  |
 
@@ -281,7 +281,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
 | random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). `interior` has no picture here, so it shows grass. |
-| random_integer | missing | 1 | candy_town | Not registered. An event that names it breaks. |
+| random_integer | matches | 1 | candy_town |  |
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
 | remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
@@ -302,7 +302,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a part or a number of health). The campaign has none. |
 | set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a status to give). The campaign has none. |
 | set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |
-| set_random_variable | missing | 1 | candy_town | Not registered. An event that names it breaks. |
+| set_random_variable | matches | 1 | candy_town |  |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
 | set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
 | set_tuxepedia | matches | 6 | dojo4 | The player only. A wrong label is a warning, not a crash. |
@@ -319,7 +319,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | update_time | unverified | 1 | every map |  |
 | variable_math | matches | 5 | leather_gym, clinics | By its code. STORY-0260 still compares each line of the campaign. |
 | wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
-| wild_encounter | missing | 18 | dryadsgrove, scoop4, dragonscave and 1 more | Not registered. An event that names it breaks. |
+| wild_encounter | differs | 18 | dryadsgrove, scoop4, dragonscave and 1 more | With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them. |
 
 ## Engine: conditions
 
@@ -345,7 +345,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | check_max_tech | unverified | 1 | every map |  |
 | check_party_parameter | unverified | 14 | dojo1 |  |
 | check_world | differs | 3 | every map | Without a colour it is true when there is no tint. Upstream's is then always true, so the night takes away the colour of a flashback. |
-| cooldown_days | missing | 2 | candy_town | Not registered. An event that names it breaks. |
+| cooldown_days | differs | 2 | candy_town | The wait starts when the event has run, not when it is asked, so the gardener gives her present. A wait that is more than a week too long, from a wrong clock, starts again. |
 | current_state | unverified | 13 | dojo1, every map |  |
 | environment_is | unverified | 74 | paper_town, route1, cotton_town and 49 more |  |
 | has_item | matches | 88 | cotton_town, cotton_artshop, flower_city and 7 more | For the player and for characters, with the optional comparison. |
@@ -1894,7 +1894,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | nimrod_room | Papers 1 | 6,3 | matches |
 | nimrod_room | Papers 2 | 3,3 | matches |
 | nimrod_top | PC Email | 11,15 | matches |
-| dryadsgrove | Get Volcoli | 6,18 | missing |
+| dryadsgrove | Get Volcoli | 6,18 | matches |
 | timber_town | Sign: Timber Town | 6,1 | matches |
 | timber_town | Sign: Scoop | 30,23 | matches |
 | timber_town | Sign: Timber Scoop | 11,11 | matches |
@@ -1935,8 +1935,8 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | candy_hospital2 | PC Dr Lee 1 | 2,3 | matches |
 | candy_hospital2 | PC Dr Lee 2 | 8,1 | matches |
 | candy_hospital3 | The cure! | 5,6 | matches |
-| dragonscave | Get Drokoro | 13,3 | missing |
-| dragonscave | Get Drokoro | 12,2 | missing |
+| dragonscave | Get Drokoro | 13,3 | matches |
+| dragonscave | Get Drokoro | 12,2 | matches |
 | omnichannel1 | Pass1 | 9,18 | differs |
 | omnichannel2 | PC | 1,17 | matches |
 | omnichannel4 | Note | 2,3 | matches |
@@ -1948,7 +1948,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | omnichannel4 | Intro 1 | 12,6 | matches |
 | routeb | Sign: Datacenter | 7,6 | matches |
 | datacenter | PC1 | 1,3 | matches |
-| datacenter | PC2 | 7,3 | missing |
+| datacenter | PC2 | 7,3 | differs |
 | datacenter | PC3 | 15,3 | matches |
 | datacenter | PC4 | 4,8 | matches |
 | datacenter | PC6 | 17,8 | matches |

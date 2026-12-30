@@ -56,7 +56,7 @@ Where upstream has a fault or leaves a choice, we do this:
 ## Acceptance Criteria
 
 - [x] Tests for each action with fixed dice and a fixed clock.
-- [ ] Catching, beating and running from a scripted monster each leave the variables as upstream does.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] Catching, beating and running from a scripted monster each leave the variables as upstream does.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

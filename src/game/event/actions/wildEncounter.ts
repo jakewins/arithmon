@@ -7,9 +7,8 @@ import { startWildBattle } from "../wildBattle";
 /**
  * wild_encounter <monster>,<level>[,<experience factor>][,<money factor>][,<background>][,<flash color>][,<held item>]
  *
- * Upstream's money factor and background change nothing. No event of the campaign gives the last two.
- * The event goes on after each end of the battle. With a team that cannot fight there is no battle and the
- * event ends, so that the monster stays. Upstream goes on there too, and the monster is lost without a fight.
+ * The values from the money factor on do nothing. The event goes on after each end of the battle.
+ * If no monster can fight, the event ends. Upstream goes on, and the wild monster is lost.
  */
 class WildEncounterAction implements EventAction {
   type = "wild_encounter";
