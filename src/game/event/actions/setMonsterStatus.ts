@@ -1,24 +1,21 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { monstersOf } from "../monsterVariable";
 
+/** `set_monster_status [variable]`: no status for the monster whose id is in the variable, or for the party. */
 class SetMonsterStatusAction implements EventAction {
   type = "set_monster_status";
   done = false;
 
+  constructor(private args: string[]) {}
+
   start(ctx: EventContext): void {
-    for (const monster of ctx.session.player.monsters) {
-      monster.status = [];
-    }
+    for (const monster of monstersOf(ctx, this.args[0])) monster.status = [];
     this.done = true;
   }
 
-  update(): void {
-    // single-frame action
-  }
-
-  cleanup(): void {
-    // nothing to clean up
-  }
+  update(): void {}
+  cleanup(): void {}
 }
 
-registerAction("set_monster_status", () => new SetMonsterStatusAction());
+registerAction("set_monster_status", (args) => new SetMonsterStatusAction(args));

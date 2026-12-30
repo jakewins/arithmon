@@ -1,40 +1,21 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+/** `format_variable <variable>,int|float|-int|-float`. The minus turns the sign. */
 class FormatVariableAction implements EventAction {
   type = "format_variable";
   done = false;
 
-  private key: string;
-  private targetType: string;
-
-  constructor(args: string[]) {
-    this.key = args[0];
-    this.targetType = args[1] ?? "int";
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const raw = ctx.variables.get(this.key);
-    if (raw === undefined) {
-      this.done = true;
-      return;
+    const [name, format] = this.args;
+    const value = ctx.variables.get(name);
+    if (value !== undefined) {
+      const number = Number(value) * (format.startsWith("-") ? -1 : 1);
+      // String makes "0" of -0.
+      ctx.variables.set(name, String(format.endsWith("int") ? Math.trunc(number) : number));
     }
-
-    let converted: string;
-    switch (this.targetType) {
-      case "int":
-        converted = String(Math.floor(parseFloat(raw)) || 0);
-        break;
-      case "float":
-        converted = String(parseFloat(raw) || 0);
-        break;
-      case "string":
-      default:
-        converted = raw;
-        break;
-    }
-
-    ctx.variables.set(this.key, converted);
     this.done = true;
   }
 

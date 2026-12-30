@@ -125,7 +125,7 @@ describe("loading a map", () => {
   /** Has every picture, so only the map and its events are fetched. */
   const game = {
     textures: { exists: () => true },
-    cache: { tilemap: { add() {} } },
+    cache: { tilemap: { add() {} }, text: { add() {} } },
   } as unknown as Phaser.Game;
   const realFetch = globalThis.fetch;
   let asked: string[] = [];
@@ -157,6 +157,7 @@ describe("loading a map", () => {
     await loadMap(game, "spyder_route1");
     expect(asked.sort()).toEqual([
       "assets/events/spyder.yaml",
+      "assets/events/spyder_cathedral.yaml",
       "assets/events/spyder_route1.yaml",
       "assets/maps/spyder_route1.json",
     ]);

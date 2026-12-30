@@ -181,6 +181,9 @@ export function renderInventory(inv: Inventory): string {
   add(
     "## Events shared by many maps",
     "",
+    "Healing is free on purpose (STORY-0262, a decision of the user). So the events of `maps/spyder_cathedral.yaml` about",
+    "money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.",
+    "",
     table(
       ["File", "Event", "Status"],
       inv.shared.flatMap((s) => s.events.map((e) => [s.file, e.name, e.status])),

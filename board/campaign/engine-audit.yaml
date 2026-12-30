@@ -39,8 +39,7 @@ actions:
       status: matches,
       note: "Lines come from npcs.json. The place argument is ignored: no campaign event gives one.",
     }
-  copy_variable:
-    { status: differs, note: "Skips the first argument, upstream no longer passes a character." }
+  copy_variable: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
   choice_monster:
     {
       status: matches,
@@ -75,7 +74,7 @@ actions:
       status: differs,
       note: "Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258).",
     }
-  format_variable: { status: differs, note: "Knows int and float, not -int." }
+  format_variable: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
   get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
   get_player_monster:
     {
@@ -94,8 +93,8 @@ actions:
     }
   lock_controls:
     { status: matches, note: "Locks count. Ours all end when the map changes, upstream's do not." }
-  modify_bill: { status: differs, note: "No amount from a variable." }
-  modify_money: { status: differs, note: "No amount from a variable." }
+  modify_bill: { status: differs, note: "No amount from a variable. Nothing uses it: healing is free on purpose (0262)." }
+  modify_money: { status: differs, note: "Stops at 0. Upstream stops the event with an error." }
   modify_monster_bond:
     { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
@@ -134,7 +133,7 @@ actions:
       note: "SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse.",
     }
   screen_transition: { status: matches }
-  set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
+  set_bill: { status: differs, note: "Keeps the amount only. Nothing reads a bill: healing is free on purpose (0262)." }
   set_bubble:
     {
       status: differs,
@@ -147,16 +146,8 @@ actions:
     }
   set_economy: { status: matches, note: "All shops of the campaign, from upstream's data." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
-  set_monster_health:
-    {
-      status: differs,
-      note: "Always heals the player's whole party and ignores which monster was named.",
-    }
-  set_monster_status:
-    {
-      status: differs,
-      note: "Always clears the player's whole party and ignores which monster was named.",
-    }
+  set_monster_health: { status: differs, note: "No second argument (a part or a number of health). The campaign has none." }
+  set_monster_status: { status: differs, note: "No second argument (a status to give). The campaign has none." }
   set_party_status:
     {
       status: matches,
@@ -182,11 +173,7 @@ actions:
   translated_dialog: { status: matches }
   translated_dialog_choice: { status: matches }
   update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
-  variable_math:
-    {
-      status: differs,
-      note: "Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result.",
-    }
+  variable_math: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
   wait: { status: matches }
   unlock_controls: { status: matches, note: "Takes away one lock." }
 conditions:
@@ -197,11 +184,7 @@ conditions:
   char_at: { status: matches, note: "The player only. No campaign event asks about another." }
   char_exists: { status: matches }
   char_facing: { status: matches }
-  char_facing_char:
-    {
-      status: differs,
-      note: "Also true two tiles away from our nurse in the healing center, behind her counter (0262). The first character is always the player, as in the campaign.",
-    }
+  char_facing_char: { status: matches, note: "The first character is always the player, as in the campaign." }
   char_facing_tile:
     { status: differs, note: "Ignores a tile kind such as surfable. One campaign event uses it." }
   char_moved:
@@ -223,7 +206,7 @@ conditions:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
   has_kennel: { status: matches }
-  money_is: { status: differs, note: "No amount from a variable." }
+  money_is: { status: matches, note: "By its code. STORY-0260 still compares each line of the campaign." }
   step_tracker: { status: differs, note: "Always false." }
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
   time_is:

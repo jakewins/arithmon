@@ -26,13 +26,8 @@ export interface NpcDef {
   speech?: NpcSpeech;
 }
 
-/** Upstream does not have her: remove her when the healing center is upstream's (STORY-0262). */
-const STAND_IN_NPCS: Record<string, NpcDef> = {
-  spyder_healing_center_nurse: { spritesheet: "shopassistant" },
-};
-
 /** npcs.json holds the campaign's characters. scripts/generate-npcs.ts writes it: do not edit. */
-const NPC_REGISTRY: Record<string, NpcDef> = { ...campaignNpcs, ...STAND_IN_NPCS };
+const NPC_REGISTRY: Record<string, NpcDef> = campaignNpcs;
 
 export function getNpc(slug: string): NpcDef | undefined {
   return NPC_REGISTRY[slug];

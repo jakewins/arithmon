@@ -1,25 +1,17 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+/** `copy_variable <to>,<from>` */
 class CopyVariableAction implements EventAction {
   type = "copy_variable";
   done = false;
 
-  private sourceKey: string;
-  private destKey: string;
-
-  constructor(args: string[]) {
-    // Format: player,source_key,dest_key
-    const [, sourceKey, destKey] = args;
-    this.sourceKey = sourceKey;
-    this.destKey = destKey;
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const value = ctx.variables.get(this.sourceKey);
-    if (value !== undefined) {
-      ctx.variables.set(this.destKey, value);
-    }
+    const [to, from] = this.args;
+    const value = ctx.variables.get(from);
+    if (value !== undefined) ctx.variables.set(to, value);
     this.done = true;
   }
 

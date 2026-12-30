@@ -1,5 +1,12 @@
 # Written by scripts/import-maps.ts. Do not edit.
 events:
+  Create Nurse:
+    conditions:
+      - not char_exists spyder_cathedral_nurse
+    actions:
+      - create_npc spyder_cathedral_nurse,5,4
+      - set_teleport_faint player,spyder_timber_center.tmx,6,7
+      - load_yaml spyder_cathedral
   Go Outside:
     x: 6
     y: 10
@@ -14,25 +21,3 @@ events:
       - not music_playing music_cathedral_theme
     actions:
       - play_music music_cathedral_theme
-  Create Nurse:
-    conditions:
-      - not char_exists spyder_cathedral_nurse
-    actions:
-      - create_npc spyder_cathedral_nurse,5,4
-      - set_teleport_faint player,spyder_timber_center.tmx,6,7
-  Talk Nurse:
-    x: 5
-    y: 5
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Welcome to the healing center!
-      - dialog Let me take care of your monsters...
-      - set_monster_health
-      - set_monster_status
-      - lock_controls
-      - screen_transition 1
-      - wait 0.5
-      - unlock_controls
-      - dialog All healed up! Take care out there.

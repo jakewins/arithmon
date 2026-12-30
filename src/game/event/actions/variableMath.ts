@@ -1,42 +1,35 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { numberOrVariable } from "../numbers";
 
+function compute(a: number, operator: string, b: number): number {
+  switch (operator) {
+    case "+":
+      return a + b;
+    case "-":
+      return a - b;
+    case "*":
+      return a * b;
+    case "/":
+      return a / b;
+    case "=":
+      return b;
+    default:
+      throw new Error(`variable_math does not know "${operator}"`);
+  }
+}
+
+/** `variable_math <variable>,<operator>,<number or variable>[,<result>]`. Without a result it changes the first. */
 class VariableMathAction implements EventAction {
   type = "variable_math";
   done = false;
 
-  private varName: string;
-  private operator: string;
-  private operand: number;
-
-  constructor(args: string[]) {
-    // Format: player,variable_name,operator,operand
-    const [, varName, operator, operand] = args;
-    this.varName = varName;
-    this.operator = operator;
-    this.operand = Number(operand);
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const current = Number(ctx.variables.get(this.varName) ?? "0");
-    let result: number;
-    switch (this.operator) {
-      case "+":
-        result = current + this.operand;
-        break;
-      case "-":
-        result = current - this.operand;
-        break;
-      case "*":
-        result = current * this.operand;
-        break;
-      case "/":
-        result = this.operand !== 0 ? current / this.operand : current;
-        break;
-      default:
-        result = current;
-    }
-    ctx.variables.set(this.varName, String(result));
+    const [name, operator, operand, result = name] = this.args;
+    const value = compute(numberOrVariable(ctx, name), operator, numberOrVariable(ctx, operand));
+    ctx.variables.set(result, String(value));
     this.done = true;
   }
 

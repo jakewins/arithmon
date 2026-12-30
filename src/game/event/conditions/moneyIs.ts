@@ -1,38 +1,17 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { compareNumbers } from "../compare";
+import { numberOrVariable } from "../numbers";
 
-function compare(value: number, operator: string, target: number): boolean {
-  switch (operator) {
-    case "greater_than":
-      return value > target;
-    case "less_than":
-      return value < target;
-    case "equals":
-      return value === target;
-    case "greater_or_equal":
-      return value >= target;
-    case "less_or_equal":
-      return value <= target;
-    default:
-      console.warn(`money_is: unknown operator "${operator}"`);
-      return false;
-  }
-}
-
+/** `money_is player,<comparison>,<number or variable>` */
 class MoneyIsCondition implements EventCondition {
   type = "money_is";
 
-  private operator: string;
-  private amount: number;
-
-  constructor(args: string[]) {
-    // Format: player,operator,amount
-    this.operator = args[1];
-    this.amount = Number(args[2]);
-  }
+  constructor(private args: string[]) {}
 
   test(ctx: EventContext): boolean {
-    return compare(ctx.session.player.money, this.operator, this.amount);
+    const [, operator, amount] = this.args;
+    return compareNumbers(ctx.session.player.money, operator, numberOrVariable(ctx, amount));
   }
 }
 

@@ -1,3 +1,6 @@
+# The nurse of the clinics is not in this list: `spyder_cathedral.yaml` is our own file, no script writes it, and healing
+# is free there on purpose (STORY-0262, a decision of the user). Do not replace it with upstream's.
+#
 # Events of upstream that scripts/import-maps.ts leaves out, because the game lacks something they need.
 #
 # With such an event the player could be locked in, stand before a way that never opens, or get or
@@ -40,73 +43,6 @@ spyder_leather_town:
         actions:
           - translated_dialog spyder_leather_sarah_no
           - "set_variable sarah_flashback:"
-
-spyder_leather_center:
-  Create Nurse:
-    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
-    story: STORY-0262
-    instead:
-      Create Nurse:
-        conditions:
-          - not char_exists spyder_cathedral_nurse
-        actions:
-          - create_npc spyder_cathedral_nurse,5,4
-          - set_teleport_faint player,spyder_leather_center.tmx,6,7
-      Talk Nurse: &healing
-        x: 5
-        y: 5
-        conditions:
-          - is char_facing_tile player
-          - is button_pressed INTERACT
-        actions:
-          - dialog Welcome to the healing center!
-          - dialog Let me take care of your monsters...
-          - set_monster_health
-          - set_monster_status
-          - lock_controls
-          - screen_transition 1
-          - wait 0.5
-          - unlock_controls
-          - dialog All healed up! Take care out there.
-
-spyder_flower_center:
-  Create Nurse:
-    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
-    story: STORY-0286
-    instead:
-      Create Nurse:
-        conditions:
-          - not char_exists spyder_cathedral_nurse
-        actions:
-          - create_npc spyder_cathedral_nurse,5,4
-          - set_teleport_faint player,spyder_flower_center.tmx,6,7
-      Talk Nurse: *healing
-
-spyder_timber_center:
-  Create Nurse:
-    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
-    story: STORY-0297
-    instead:
-      Create Nurse:
-        conditions:
-          - not char_exists spyder_cathedral_nurse
-        actions:
-          - create_npc spyder_cathedral_nurse,5,4
-          - set_teleport_faint player,spyder_timber_center.tmx,6,7
-      Talk Nurse: *healing
-
-spyder_candy_center:
-  Create Nurse:
-    because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
-    story: STORY-0303
-    instead:
-      Create Nurse:
-        conditions:
-          - not char_exists spyder_cathedral_nurse
-        actions:
-          - create_npc spyder_cathedral_nurse,5,4
-          - set_teleport_faint player,spyder_candy_center.tmx,6,7
-      Talk Nurse: *healing
 
 spyder_leather_gym:
   Bradfort:

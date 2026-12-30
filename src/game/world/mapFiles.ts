@@ -3,7 +3,7 @@ import { MAP_REGISTRY, getMapEntry, isKnownMap, toMapKey } from "../data/maps";
 import { allCharacterArt, characterArtOf, type ArtFile } from "../event/characterArt";
 import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../event/loader";
 import type { EventDef } from "../event/types";
-import { CAMPAIGN, readyCampaignEvents } from "../event/campaignEvents";
+import { CAMPAIGN, LOADED_BY_EVENTS, readyCampaignEvents } from "../event/campaignEvents";
 import { tilesetImage, type TiledMap } from "./collision";
 import { dropFile, isFileKept, loadFile, tryFile, wait } from "./files";
 
@@ -60,7 +60,7 @@ function loadMapFiles(game: Game, mapKey: string): Promise<void> {
     const ownEvents = fileEvents ?? loadEventsFromTiled(objects, tiled.tilewidth);
     const scenario = tiled.properties?.find((p) => p.name === "scenario")?.value;
     const events =
-      scenario === CAMPAIGN ? [...ownEvents, ...(await loadCampaignEvents())] : ownEvents;
+      scenario === CAMPAIGN ? [...ownEvents, ...(await loadCampaignEvents(game))] : ownEvents;
 
     await Promise.all([
       ...tilesetArt(tiled).map((file) => loadTexture(game, file)),
@@ -75,12 +75,21 @@ function loadMapFiles(game: Game, mapKey: string): Promise<void> {
   });
 }
 
+/** Puts a file where the action `load_yaml` looks for it. */
+async function loadForEvents(game: Game, name: string): Promise<void> {
+  const text = await loadFile(eventsPath(name), (file) => file.text());
+  game.cache.text.add(`events-${name}`, text);
+}
+
 let campaignEvents: Promise<EventDef[]> | undefined;
 
-/** Loads the file once. After a failure the next map tries again. */
-function loadCampaignEvents(): Promise<EventDef[]> {
-  campaignEvents ??= loadFile(eventsPath(CAMPAIGN), toEvents)
-    .then(readyCampaignEvents)
+/** Loads the campaign's files once. After a failure the next map tries again. */
+function loadCampaignEvents(game: Game): Promise<EventDef[]> {
+  campaignEvents ??= Promise.all([
+    loadFile(eventsPath(CAMPAIGN), toEvents),
+    ...LOADED_BY_EVENTS.map((name) => loadForEvents(game, name)),
+  ])
+    .then(([events]) => readyCampaignEvents(events))
     .catch((error) => {
       campaignEvents = undefined;
       throw error;

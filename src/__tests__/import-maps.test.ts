@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { convertEvents, convertMap, type LeftOut } from "../../scripts/campaign/convert";
 import "../game/event/engine";
+import { LOADED_BY_EVENTS } from "../game/event/campaignEvents";
 import { loadEventsFromYaml } from "../game/event/loader";
 import { isKnownAction, isKnownCondition } from "../game/event/registry";
 import { buildCollision, canStep, type TiledMap } from "../game/world/collision";
@@ -98,6 +99,16 @@ describe("the converted maps", () => {
   const converted = readdirSync("public/assets/events")
     .map((file) => ({ file, text: read(`public/assets/events/${file}`) }))
     .filter(({ text }) => text.startsWith("# Written by scripts/import-maps.ts"));
+
+  it("load only files that are there before the events run", () => {
+    const named = converted.flatMap(({ text }) =>
+      loadEventsFromYaml(text)
+        .flatMap(({ actions }) => actions)
+        .filter(({ type }) => type === "load_yaml")
+        .map(({ args }) => args[0]),
+    );
+    expect(LOADED_BY_EVENTS).toEqual([...new Set(named)]);
+  });
 
   // An unknown action ends its event there, maybe with the controls locked.
   it("have only events that the game can run. Others go into left-out-events.yaml", () => {

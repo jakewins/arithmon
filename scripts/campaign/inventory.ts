@@ -4,7 +4,7 @@
  *   npx tsx scripts/campaign/inventory.ts                 write board/campaign/{inventory.json,INVENTORY.md}
  *   npx tsx scripts/campaign/inventory.ts spyder_route1   print every difference on one map
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { buildCatalog, type Entry, type Placed } from "./catalog";
@@ -261,8 +261,8 @@ export function takeStock(): Inventory {
 
   const upShared = (f: string) => yamlEvents(join(MOD, "maps", `${f}.yaml`)).events;
   const shared = SHARED_FILES.map((file): SharedFile => {
-    const own = file === "start_tuxemon" ? join(ROOT, "public/assets/events", `${file}.yaml`) : "";
-    const { events } = compareEvents(upShared(file), own ? yamlEvents(own).events : []);
+    const own = join(ROOT, "public/assets/events", `${file}.yaml`);
+    const { events } = compareEvents(upShared(file), existsSync(own) ? yamlEvents(own).events : []);
     const statuses = new Set(events.map((e) => e.status));
     const status = statuses.size === 1 ? [...statuses][0] : "differs";
     return { file: `maps/${file}.yaml`, status, events };

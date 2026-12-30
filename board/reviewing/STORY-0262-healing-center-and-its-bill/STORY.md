@@ -1,5 +1,11 @@
 # STORY-0262: healing-center-and-its-bill
 
+## Decision: healing stays free
+
+The user decided on 2026-12-30 that healing stays free for now. The nurse heals in all five clinics without a price, a bill, a
+share of the prizes or a buyer for monsters. The version with all of that, built and tested, is commit `3c168378`. If the user
+changes their mind, take it from there. What the sections below say about money describes upstream and that commit.
+
 ## Description
 
 The cathedral in Cotton Town heals for money and writes a bill when the player cannot pay. Each unpaid visit adds a tenth of the whole bill; time adds nothing. Half of each prize goes to the bill. A guest takes monsters against the bill, not for cash. Five clinics share these events. Ten of the 13 events on the map are missing, and `spyder_cathedral.yaml` was never copied.
@@ -63,17 +69,17 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Out of scope
 
-- The clinics in other towns.
+- The clinics in other towns, apart from the nurse, her bill and the buyer. Those five clinics share since STORY-0238.
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Heal with enough money, with too little, and with a bill already open. Each matches upstream's price and words.
-- [ ] Selling a monster lowers the bill by upstream's price and cannot sell the last one (upstream can, by mistake: `baseline/event/sell-a-monster`).
-- [ ] Being beaten far from town ends at the last clinic used.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Heal with money, without, and with an old bill in the save: always free, with upstream's words that are not about money. (Was: upstream's price.)
+- [x] Nobody offers to buy a monster. (Was: selling lowers the bill.)
+- [x] Being beaten far from town ends at the last clinic used.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

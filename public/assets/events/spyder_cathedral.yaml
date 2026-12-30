@@ -1,0 +1,62 @@
+# The nurse and the computer of all five clinics. A clinic adds them with load_yaml.
+#
+# Healing is free ON PURPOSE. The user decided it (STORY-0262). Do not copy upstream's file over this one: there the
+# nurse takes money or writes a bill, a buyer takes monsters against the bill, and a sign says how to pay.
+# The version with all of that is commit 3c168378.
+#
+# After a loss the party arrives here without health. An event that makes the nurse speak first would belong in this
+# file, with the condition `is char_defeated player`.
+events:
+  Talk Nurse:
+    actions:
+      - translated_dialog spyder_billing_cathedral1
+      - translated_dialog_choice yes:no,billcathedral
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set chooses:yes
+    type: event
+    x: 5
+    y: 5
+  Heal No:
+    actions:
+      - set_variable billcathedral:null
+    conditions:
+      - is variable_set billcathedral:no
+    type: event
+  # Upstream's "Heal Afford", without the price.
+  Heal Yes:
+    actions:
+      - set_variable billcathedral:null
+      - set_monster_health
+      - set_monster_status
+      - char_face spyder_cathedral_nurse,up
+      - lock_controls
+      - wait 1
+      - play_sound coinecho
+      - unlock_controls
+      - char_face spyder_cathedral_nurse,down
+      - translated_dialog spyder_billing_cathedral6
+    conditions:
+      - is variable_set billcathedral:yes
+    type: event
+  Use Computer:
+    actions:
+      - access_pc player
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set kernelquest:yes
+    type: event
+    x: 10
+    y: 3
+  Use Computer Kernel:
+    actions:
+      - translated_dialog spyder_pc_alert
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is variable_set kernelquest:yes
+    type: event
+    x: 10
+    y: 3

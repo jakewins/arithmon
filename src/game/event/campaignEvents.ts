@@ -3,6 +3,9 @@ import type { ConditionDef, EventDef } from "./types";
 /** The file of upstream's `spyder.yaml`. Its events belong to every map whose `scenario` is this name. */
 export const CAMPAIGN = "spyder";
 
+/** Files that maps add with `load_yaml`. The five clinics share this one. */
+export const LOADED_BY_EVENTS = ["spyder_cathedral"];
+
 /**
  * Events of the file that would do harm today, because a story still has to build what they need. The story
  * takes its line out.

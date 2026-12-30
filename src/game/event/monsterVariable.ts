@@ -20,3 +20,10 @@ export function partyMonsterInVariable(
   const parties = [session.player.monsters, ...session.npcParties.values()];
   return parties.flat().find((monster) => monster.id === id);
 }
+
+/** That monster, or the whole party of the player without a name. */
+export function monstersOf(ctx: EventContext, name?: string): Monster[] {
+  if (!name) return ctx.session.player.monsters;
+  const monster = partyMonsterInVariable(ctx, name);
+  return monster ? [monster] : [];
+}

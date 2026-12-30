@@ -1,6 +1,6 @@
 import { createAction } from "../game/event/registry";
 import { readFileSync } from "node:fs";
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { afterEach, describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
 import { session } from "../game/session";
@@ -1714,7 +1714,7 @@ events:
     conditions:
       - is char_at player
     actions:
-      - variable_math player,score,+,3
+      - variable_math score,+,3
     x: 20
     y: 19
     width: 1
@@ -1732,7 +1732,7 @@ events:
     conditions:
       - is char_at player
     actions:
-      - variable_math player,gold,+,10
+      - variable_math gold,+,10
     x: 20
     y: 19
     width: 1
@@ -1751,7 +1751,7 @@ events:
     conditions:
       - is char_at player
     actions:
-      - variable_math player,score,*,3
+      - variable_math score,*,3
     x: 20
     y: 19
     width: 1
@@ -1777,7 +1777,7 @@ events:
     conditions:
       - is char_at player
     actions:
-      - copy_variable player,src_var,dest_var
+      - copy_variable dest_var,src_var
     x: 20
     y: 19
     width: 1
@@ -1796,7 +1796,7 @@ events:
     conditions:
       - is char_at player
     actions:
-      - copy_variable player,missing,dest_var
+      - copy_variable dest_var,missing
     x: 20
     y: 19
     width: 1
@@ -2085,5 +2085,44 @@ events:
         warn.mockRestore();
       },
     );
+  });
+});
+
+describe("actions with a value from a variable", () => {
+  afterEach(() => session.npcParties.clear());
+
+  function runAction(line: string): void {
+    const events = loadEventsFromYaml(
+      `events:\n  Run:\n    conditions:\n      - not variable_set never:yes\n    actions:\n      - "${line}"\n`,
+    );
+    new EventEngine(events).update(makeCtx(), 0.016);
+  }
+
+  it("heals only the monster that the variable names, also one of a trainer", () => {
+    const own = Monster.spawn("nut", 5);
+    const theirs = Monster.spawn("rockitten", 5);
+    own.currentHp = theirs.currentHp = 1;
+    session.player.monsters = [own];
+    session.npcParties.set("trainer", [theirs]);
+    gameVariables.set("iid_slot_0", theirs.id);
+    runAction("set_monster_health iid_slot_0");
+    expect([own.currentHp, theirs.currentHp]).toEqual([1, theirs.maxHp]);
+  });
+
+  it.each([
+    ["-30", 70],
+    ["-0.5", 50],
+    ["-200", 0],
+  ])("changes money of 100 by %s", (change, left) => {
+    session.player.money = 100;
+    gameVariables.set("change", change);
+    runAction("modify_money player,,change");
+    expect(session.player.money).toBe(left);
+  });
+
+  it("turns the sign with -int", () => {
+    gameVariables.set("change", "27.9");
+    runAction("format_variable change,-int");
+    expect(gameVariables.get("change")).toBe("-27");
   });
 });

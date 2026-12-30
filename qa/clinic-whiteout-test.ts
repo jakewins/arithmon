@@ -1,6 +1,7 @@
 /**
- * A beaten party arrives in a clinic with no health, as upstream. The nurse must always heal it, for free.
- * The nurse stands at x=6 in our healing center and at x=5 in upstream's clinics. The keys are real. In each clinic: arrive, leave, be brought back, talk to the nurse, leave for good.
+ * A beaten party arrives in a clinic with no health, as upstream. The nurse must always heal it, for free,
+ * also with an old bill in the save. The keys are real. In each clinic: arrive, leave, be brought back, say
+ * NO to the nurse, say YES, leave for good.
  *
  *   npx tsx qa/clinic-whiteout-test.ts
  */
@@ -9,16 +10,18 @@ import { getState, launchBrowser, openGame, setupGame } from "./harness";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+const OLD_BILL = 400;
 const CLINICS = ["healing", "timber", "flower", "leather", "candy"];
 
 async function look(page: Page) {
   const { mapKey, player, session, blocking } = (await getState(page)) as any;
-  const { monsters, money } = session;
+  const { monsters, money, bills } = session;
   return {
     mapKey,
     tile: `${player?.tileX},${player?.tileY}`,
     blocking,
     money,
+    bill: bills?.bill_cathedral,
     isFainted: monsters.every((m: any) => m.currentHp === 0),
     isHealthy: monsters.every((m: any) => m.currentHp === m.maxHp),
   };
@@ -57,17 +60,42 @@ async function tapToColumn(page: Page, column: number): Promise<void> {
   throw new Error(`could not go to column ${column}: ${JSON.stringify(await look(page))}`);
 }
 
+/** One talk with the nurse, until the player can walk. */
+async function askNurse(page: Page, answer: "yes" | "no"): Promise<void> {
+  const seen = await page.evaluate(() => window.A!.events.length);
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Space", { delay: 60 });
+  await page.waitForTimeout(200);
+  const isAsked = () =>
+    page.evaluate(
+      (n) => window.A!.events.slice(n).some((e) => e.type === "choice_presented"),
+      seen,
+    );
+  const deadline = Date.now() + 20_000;
+  let isAnswered = false;
+  while (!isAnswered || (await look(page)).blocking) {
+    if (Date.now() > deadline) throw new Error(`the talk does not end after ${answer}`);
+    if (!isAnswered && (await isAsked())) {
+      if (answer === "no") await page.keyboard.press("ArrowDown", { delay: 60 });
+      isAnswered = true;
+    }
+    await page.keyboard.press("Space", { delay: 60 });
+    await page.waitForTimeout(150);
+  }
+}
+
 async function testClinic(page: Page, clinic: string): Promise<void> {
   const mapKey = `spyder_${clinic}_center`;
   await setupGame(page, { map: "spyder_route1", tileX: 13, tileY: 13 });
   await page.evaluate(
-    (place) => {
+    ({ place, bill }) => {
       const { session } = (window.A as any).getActiveScene().buildDebugContext();
       session.faintTeleport = place;
       session.player.money = 0;
+      session.bills.bill_cathedral = bill;
       for (const monster of session.player.monsters) monster.currentHp = 0;
     },
-    { mapKey, tileX: 6, tileY: 7 },
+    { place: { mapKey, tileX: 6, tileY: 7 }, bill: OLD_BILL },
   );
 
   const isInside = (now: Look) => now.mapKey === mapKey && !now.blocking;
@@ -77,18 +105,14 @@ async function testClinic(page: Page, clinic: string): Promise<void> {
   await hold(page, "ArrowDown", "could not leave", (now) => now.mapKey !== mapKey);
   await until(page, "was not brought back", (now) => isInside(now) && now.tile === "6,7");
 
-  const x = clinic === "healing" ? 6 : 5;
-  await tapToColumn(page, x);
-  await hold(page, "ArrowUp", "could not go to the nurse", (now) => now.tile === `${x},6`);
-  await page.waitForTimeout(300);
-  await page.keyboard.press("Space", { delay: 60 });
-  const deadline = Date.now() + 20_000;
-  await page.waitForTimeout(200);
-  for (let now = await look(page); now.blocking || !now.isHealthy; now = await look(page)) {
-    if (Date.now() > deadline) throw new Error(`not healed: ${JSON.stringify(now)}`);
-    if (now.blocking) await page.keyboard.press("Space", { delay: 60 });
-    await page.waitForTimeout(150);
-  }
+  await tapToColumn(page, 5);
+  await hold(page, "ArrowUp", "could not go to the nurse", (now) => now.tile === "5,6");
+  await askNurse(page, "no");
+  const refused = await look(page);
+  if (!refused.isFainted) throw new Error(JSON.stringify(refused));
+  await askNurse(page, "yes");
+  const healed = await look(page);
+  if (!healed.isHealthy || healed.bill !== OLD_BILL) throw new Error(JSON.stringify(healed));
 
   await tapToColumn(page, 6);
   await hold(page, "ArrowDown", "could not leave healthy", (now) => now.mapKey !== mapKey);
