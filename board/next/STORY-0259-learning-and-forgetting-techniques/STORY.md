@@ -2,7 +2,7 @@
 
 ## Description
 
-Upstream's monsters know at most four techniques. When a fifth is due, the campaign file asks which one to drop. Technique machines teach outside of levels. `get_pending_moves` and `add_tech` do not exist here.
+Upstream's monsters know at most four techniques. When a fifth is due, the campaign file asks which one to drop. Technique machines teach outside of levels. `get_pending_moves` does not exist here.
 
 Covers: action:get_pending_moves, action:remove_tech, action:add_tech, condition:check_max_tech
 Depends on: STORY-0239, STORY-0242, STORY-0257
@@ -28,7 +28,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - The campaign file is loaded since STORY-0239, but `WAITING_EVENTS` in `src/game/event/campaignEvents.ts` holds back this story's events. Take its lines out.
 - The question which technique to drop, after a battle.
 - Technique machines check who may learn, by the item's conditions.
-- `add_tech iid_slot_0,peregrine` gives a trainer's monster a technique, by the names `get_party_monster` stores (STORY-0277).
+- `add_tech` is done since STORY-0238 (`src/game/event/actions/addTech.ts`). Not done: a save keeps only the names of the player's techniques, so other power, potency or accuracy is lost after a load. No campaign event gives those numbers.
+- `add_tech` can teach a fifth technique, as upstream. See that the question about the fifth copes with it.
 
 ## Baselines to capture
 

@@ -2,7 +2,7 @@
 
 ## Description
 
-In the gym, Chad and Brad fight each other, and at Nimrod Argon fights Zircon. The player watches. `start_battle` here is always the player against one character, and `get_party_monster` stores something else than upstream.
+In the gym, Chad and Brad fight each other, and at Nimrod Argon fights Zircon. The player watches. `start_battle` here is always the player against one character.
 
 Covers: action:start_battle, action:get_party_monster
 Depends on: STORY-0237, STORY-0249
@@ -26,7 +26,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Two characters, both played by the computer, no math problems and no menu.
 - `battle_last_winner` and `battle_last_result` are set after every battle.
-- `get_party_monster` stores the party's ids as `iid_slot_0` and up, for the actions that take one.
+- `get_party_monster` stores the party's ids as `iid_slot_0` and up (done), and `add_tech` takes them (done in STORY-0238). `set_monster_health iid_slot_0` in the gym still ignores the name and heals the player's party.
 
 ## Baselines to capture
 

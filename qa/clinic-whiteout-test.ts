@@ -46,6 +46,17 @@ async function hold(page: Page, key: string, what: string, test: (now: Look) => 
   }
 }
 
+/** Short taps to a column: on a busy machine a held key is let go too late, and the player walks past. */
+async function tapToColumn(page: Page, column: number): Promise<void> {
+  for (let tries = 0; tries < 20; tries++) {
+    await page.waitForTimeout(400);
+    const x = Number((await look(page)).tile.split(",")[0]);
+    if (x === column) return;
+    await page.keyboard.press(x > column ? "ArrowLeft" : "ArrowRight", { delay: 60 });
+  }
+  throw new Error(`could not go to column ${column}: ${JSON.stringify(await look(page))}`);
+}
+
 async function testClinic(page: Page, clinic: string): Promise<void> {
   const mapKey = `spyder_${clinic}_center`;
   await setupGame(page, { map: "spyder_route1", tileX: 13, tileY: 13 });
@@ -67,9 +78,7 @@ async function testClinic(page: Page, clinic: string): Promise<void> {
   await until(page, "was not brought back", (now) => isInside(now) && now.tile === "6,7");
 
   const x = clinic === "healing" ? 6 : 5;
-  if (x < 6)
-    await hold(page, "ArrowLeft", "could not go to the nurse", (now) => now.tile === "5,7");
-  await page.waitForTimeout(300);
+  await tapToColumn(page, x);
   await hold(page, "ArrowUp", "could not go to the nurse", (now) => now.tile === `${x},6`);
   await page.waitForTimeout(300);
   await page.keyboard.press("Space", { delay: 60 });
@@ -81,9 +90,7 @@ async function testClinic(page: Page, clinic: string): Promise<void> {
     await page.waitForTimeout(150);
   }
 
-  if (x < 6)
-    await hold(page, "ArrowRight", "could not go to the door", (now) => now.tile === "6,6");
-  await page.waitForTimeout(300);
+  await tapToColumn(page, 6);
   await hold(page, "ArrowDown", "could not leave healthy", (now) => now.mapKey !== mapKey);
   await page.waitForTimeout(2500);
   const outside = await look(page);

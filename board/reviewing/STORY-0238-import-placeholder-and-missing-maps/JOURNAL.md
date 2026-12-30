@@ -6,7 +6,7 @@
 
 ### Decisions
 
-- `scripts/campaign/left-out-events.yaml` is the list of events that we leave out: 81 on 27 maps, each with the reason and the story that puts it back. `instead` holds events for the time until then (the nurse in four clinics heals without a bill). The story deletes its entries and runs the script. A test fails if a converted map has an action or condition that the game lacks, or if a story is done and its entries are still there.
+- `scripts/campaign/left-out-events.yaml` is the list of events that we leave out: 81 on 27 maps (75 on 25 since the fix below), each with the reason and the story that puts it back. `instead` holds events for the time until then (the nurse in four clinics heals without a bill). The story deletes its entries and runs the script. A test fails if a converted map has an action or condition that the game lacks, or if a story is done and its entries are still there.
 - The boulder on Route 3 is left out: the sledgehammer does nothing yet (STORY-0279), so the road would end there.
 - Radio tower: `Stop!` has its battle under a lock and gives progress after a loss. `Stop! (2)` would then give the radio message for nothing. Both wait for STORY-0239.
 - Old saves: `RENAMED_MAPS` in `src/game/save.ts` has the five renamed maps. `CUT_OFF_MAPS` in `OverworldScene.ts` brings saves on Route B, Route C, the datacenter, Dragon's Cave and Dryad's Grove to the gate of Leather Town, as there is no way out of them without surfing or story progress.
@@ -31,3 +31,53 @@ Title to map: 294 requests, 1.92 MB, 11.6 s on the slow line (150 ms, 1.6 Mbit),
 
 - The QA skill by someone else.
 - A whole play-through from Citypark to Candy Town in one game. The road is from a simulation, the scenes were played one at a time.
+
+## 2026-12-30: the road ended in Flower City
+
+The review found it with real keys. Iroh, Yangchen, Kataro and Wan in `spyder_dojo2` were left out, because `add_tech` was missing. So Wan never left the door to floor 3, `dojothrimonster:yes` was never set, and Bowie stayed in front of Nimrod.
+
+### What changed
+
+- `add_tech` is built as upstream has it. The four fights are back.
+- `Stop!` and `Stop! (2)` of the radio tower are back: since STORY-0239 a lost battle stops the event.
+- `demiurge` (Iroh) and `panjandrum` (Kataro) are not in our techniques. The game warns, and those two monsters fight with their own four.
+- Yangchen's event calls `add_tech` without `get_party_monster`, in upstream too. So her monsters learn nothing, or the ids belong to an earlier trainer. We follow upstream.
+- Monster ids now have the time in them. Before, an old id in a saved variable could be the id of another monster after a page load.
+- `water_end_of_desert`, the map behind the intro, creates `water_picnicker`. Upstream has this character, but it is not in the campaign's inventory. `generate-npcs.ts` now takes it too. The test for unknown characters skipped maps with their events in the map file. Now it reads all maps, and finds no other.
+
+### Why the simulation missed it
+
+`spyder_wayfarer_inn1` shows a flashback in `spyder_nimrod_room`, and the scene brings the player back. The simulation let the player walk out of that room, and so came past Bowie. Now such a scene is no place to walk from. The new simulation gives 46 of 98 maps without this fix, ending in Flower City, and 83 with it.
+
+### Reachable before the import, but not now
+
+Of the 52 maps that `main` reaches, 50 can be reached. The other two are closed as in upstream:
+
+- `spyder_routec`: over water only, from Candy Town and Candy Port (surfing, STORY-0307).
+- `spyder_routeb`: from Route E after Calliope, who lets nobody pass before the end of the Omnichannel story.
+
+### Still cut off
+
+| Maps | Why |
+| --- | --- |
+| `routec`, `routed`, `routee`, `dryadsgrove`, `cotton_tunnel` | surfing (STORY-0307) |
+| `omnichannel2`, `3`, `4` | the way down waits for STORY-0311 |
+| `radiotower` | after the top of the Omnichannel (STORY-0312) |
+| `routeb`, `datacenter` | Calliope, until `kernelquestbegin:yes` (Cotton Town, after the Omnichannel) |
+| `timber_walledgarden1`, `2` | the gold pass, which is in the datacenter |
+| `dragonscave`, `brideswood` | through Route B, or later in the story |
+
+`Billie encounter` in `spyder_dojo4` still waits for `set_tuxepedia`. It does not block the road.
+
+### Evidence
+
+Real keys, on port 8115, each part in a new game with two monsters of level 90:
+
+- Iroh, Yangchen, Kataro and Wan won, Wan left the door, up to floor 3. Lost to Iroh and to Wan: woke in the clinic of Flower City and could walk.
+- Floor 3: all five and Tu. Floor 4: Thri, his gift, and `dojothrimonster:yes`.
+- Without that variable Bowie stands before Nimrod. With it Bowie is gone; in through the door, the rebel, up, the flashback scenes and their fights, and down on the other side.
+- Tru and Bowie in Nimrod won, the guard gone, out to the west side, Route 5, Goliath, Timber Town.
+- Radio tower: Beaverbrook won and lost, and the announcement.
+- `qa/clinic-whiteout-test.ts` in five clinics (in four the nurse stands at x=5), and `qa/lost-battles-test.ts zoolander`.
+
+The parts were not played in one game. Variables and won battles of earlier parts were set by script.
