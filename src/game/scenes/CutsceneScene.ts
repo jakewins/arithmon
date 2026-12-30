@@ -147,6 +147,7 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
         spawnTileX: teleport.tileX,
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
+        arrival: { at: performance.now(), fadeMs: durationMs },
         isNewGame: !this.callerScene,
         picture,
       } satisfies OverworldInitData);

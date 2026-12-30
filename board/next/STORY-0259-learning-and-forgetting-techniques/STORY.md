@@ -25,6 +25,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
+- The campaign file is loaded since STORY-0239, but `WAITING_EVENTS` in `src/game/event/campaignEvents.ts` holds back this story's events. Take its lines out.
 - The question which technique to drop, after a battle.
 - Technique machines check who may learn, by the item's conditions.
 - `add_tech iid_slot_0,peregrine` gives a trainer's monster a technique, by the names `get_party_monster` stores (STORY-0277).

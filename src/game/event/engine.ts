@@ -209,9 +209,9 @@ export class EventEngine {
   /** The event of a battle that the player just lost ends there, and frees the controls. */
   private stopLostBattles(ctx: EventContext): void {
     // No journey follows if the player stands on the stored tile. Then the trainer can be fought again.
-    if (!isPartyDefeated(ctx.session) && !ctx.controls.pendingTeleport) {
-      this.running = this.running.filter((event) => !event.isStopped);
-    }
+    this.running = this.running.filter(
+      (event) => !event.isStopped || isPartyDefeated(ctx.session) || ctx.controls.pendingTeleport,
+    );
     for (const event of this.running) {
       const { currentAction } = event;
       if (currentAction?.screen !== "CombatState" || !currentAction.done) continue;

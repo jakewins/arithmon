@@ -26,6 +26,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
+- The campaign file is loaded since STORY-0239, but `WAITING_EVENTS` in `src/game/event/campaignEvents.ts` holds back this story's events. Take its lines out.
 - Offer an evolution when upstream does, with its question and animation, and let the player refuse.
 - All causes the campaign's monsters use: level, item, gender, bond, tastes, stats, steps, technique and party.
 - Morph items in the bag start it.

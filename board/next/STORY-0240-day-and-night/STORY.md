@@ -25,6 +25,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
+- The campaign file is loaded since STORY-0239, but `WAITING_EVENTS` in `src/game/event/campaignEvents.ts` holds back this story's events. Take its lines out.
 - `time_is daytime,equals,true` and every field and operator the campaign uses.
 - `check_world layer,0:0:128:128` compares the tint. Without a value upstream's condition is always true. Its own text says it should ask if there is no tint.
 - `random_encounter` and trainer battles use the background `set_environment` set.

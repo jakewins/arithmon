@@ -70,17 +70,17 @@ actions:
       note: "Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258).",
     }
   format_variable: { status: differs, note: "Knows int and float, not -int." }
-  get_party_monster:
-    {
-      status: differs,
-      note: "Upstream stores the party's ids in iid_slot_0 and up. Ours reads other arguments and stores one variable.",
-    }
+  get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
   get_player_monster:
     {
       status: differs,
       note: "Always takes the first monster. Upstream opens a picker, with an optional filter.",
     }
-  info: { status: differs, note: "Sets `level`, upstream sets `info_level`." }
+  info:
+    {
+      status: matches,
+      note: "An attribute that our monster lacks gives a warning. The campaign asks only for level.",
+    }
   load_yaml:
     {
       status: matches,
@@ -112,7 +112,7 @@ actions:
       status: differs,
       note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
     }
-  remove_monster: { status: differs, note: "No monster from a variable." }
+  remove_monster: { status: matches, note: "Takes the variable that holds the monster's id." }
   remove_npc:
     {
       status: differs,
@@ -149,8 +149,8 @@ actions:
     }
   set_party_status:
     {
-      status: differs,
-      note: "Does nothing. Upstream records whether the party is healthy and what was lost.",
+      status: matches,
+      note: "Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5).",
     }
   set_template:
     {
@@ -198,11 +198,12 @@ conditions:
       note: "The player only, once for each step. No campaign event asks about another.",
     }
   char_in: { status: differs, note: "Always false." }
-  char_sprite: { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
+  char_sprite:
+    { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
   has_item:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
-  kennel: { status: differs, note: "Does not know hidden." }
+  kennel: { status: matches }
   money_is: { status: differs, note: "No amount from a variable." }
   step_tracker: { status: differs, note: "Always false." }
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
@@ -224,10 +225,7 @@ mechanics:
       note: "Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet.",
     }
   tile-steps:
-    {
-      status: matches,
-      note: "src/game/world/walker.ts, for the player and the characters.",
-    }
+    { status: matches, note: "src/game/world/walker.ts, for the player and the characters." }
   character-paths:
     {
       status: differs,
@@ -240,8 +238,8 @@ mechanics:
     }
   campaign-events:
     {
-      status: missing,
-      note: "maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here.",
+      status: differs,
+      note: "maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back eight of its 25 events until their stories: 0240, 0246, 0258, 0259.",
     }
   event-loop:
     {
@@ -255,8 +253,8 @@ mechanics:
     }
   whiteout:
     {
-      status: unverified,
-      note: "src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in a clinic too, and has no fade out (0239). A lost battle gives no reward, unlike upstream, by decision.",
+      status: differs,
+      note: "The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put.",
     }
   day-night:
     {
@@ -317,20 +315,32 @@ screens:
       note: "Has Tuxemon, Journal, Bag, Save, Load, Options (sound only) and Close. Upstream adds missions, phone and player card.",
     }
   party: { status: unverified, note: "PartyScreen" }
-  monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping." }
+  monster-info:
+    {
+      status: differs,
+      note: "Laid out as upstream, but long texts use the thin font instead of overlapping.",
+    }
   bag:
     {
       status: differs,
       note: "BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items.",
     }
   journal: { status: unverified, note: "JournalScene" }
-  shop: { status: differs, note: "ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop." }
+  shop:
+    {
+      status: differs,
+      note: "ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop.",
+    }
   combat:
     {
       status: differs,
       note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268).",
     }
-  level-up: { status: differs, note: "LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408)." }
+  level-up:
+    {
+      status: differs,
+      note: "LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408).",
+    }
   save-and-load:
     {
       status: differs,
