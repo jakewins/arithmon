@@ -67,21 +67,47 @@ function placesValue(text: string): number {
   return parts.reduce((sum, [, n, unit]) => sum + Number(n) * units[unit as keyof typeof units], 0);
 }
 
+const WORDS_TO_NINE = "one two three four five six seven eight nine".split(" ");
+const WORDS_FROM_TEN =
+  "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const WORDS_FOR_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+const DIGIT_WORD = WORDS_TO_NINE.join("|");
+const NUMBER_WORDS = new RegExp(
+  `^(?:(${DIGIT_WORD}) hundred(?: |$))?(?:(${WORDS_FROM_TEN.join("|")})|` +
+    `(?:(${WORDS_FOR_TENS.join("|")})(?:-|$))?(${DIGIT_WORD})?)$`,
+);
+
+/** The value of "seven hundred six". Throws for other spellings, such as "forty two". */
+export function wordsValue(words: string): number {
+  if (words === "one thousand") return 1000;
+  const match = words.match(NUMBER_WORDS);
+  if (!match || /[ -]$|^$/.test(words)) throw new Error(`Not a number in words: "${words}"`);
+  const [, hundreds, teen, tens, ones] = match;
+  const digit = (word?: string) => (word ? WORDS_TO_NINE.indexOf(word) + 1 : 0);
+  const rest = teen
+    ? WORDS_FROM_TEN.indexOf(teen) + 10
+    : (tens ? WORDS_FOR_TENS.indexOf(tens) + 2 : 0) * 10 + digit(ones);
+  return digit(hundreds) * 100 + rest;
+}
+
 const TERM = String.raw`(?:\d+|\?)`;
 const SIDE = String.raw`${TERM}(?: [+-] ${TERM})*`;
 const EQUATION = new RegExp(`(${SIDE}) = (${SIDE})`, "g");
 
-/** The one number from 0 to 100 that makes every equation in the text true. */
+/** The one number that makes every equation in the text true. */
 function unknownIn(text: string): number {
   const equations = [...text.replace(/___/g, "?").matchAll(EQUATION)];
-  const fits = Array.from({ length: 101 }, (_, n) => n).filter((n) =>
-    equations.every(([, ...sides]) => {
-      const [left, right] = sides.map((side: string) => valueOf(side.replace("?", String(n))));
-      return left === right;
-    }),
-  );
-  if (equations.length === 0 || fits.length !== 1) throw new Error(`${fits.length} answers`);
-  return fits[0];
+  /** Left side less right side of each equation. */
+  const differencesWith = (n: number) =>
+    equations.map(([, left, right]) => {
+      return valueOf(left.replace("?", String(n))) - valueOf(right.replace("?", String(n)));
+    });
+  // There are only sums, so each step of the unknown changes the difference by the same amount.
+  const [[atZero], [atOne]] = [differencesWith(0), differencesWith(1)];
+  const unknown = atZero / (atZero - atOne);
+  if (!Number.isInteger(unknown) || unknown < 0 || differencesWith(unknown).some(Boolean))
+    throw new Error(`no answer: ${unknown}`);
+  return unknown;
 }
 
 function choiceWorth(target: number, choices: string[]): string {
@@ -122,6 +148,10 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [
     new RegExp(`^What number (?:has|is) (${PLACES})\\?$`),
     (_, __, [, places]) => placesValue(places),
+  ],
+  [
+    /^(?:Write with digits:|Which number is this\?)\n([a-z -]+)$/,
+    (_, __, [, words]) => wordsValue(words),
   ],
   [/^(\d+)00 is how many hundreds\?$/, ([n]) => n],
   [/^How many tens make (\d+)\?$/, ([n]) => n / 10],
@@ -348,6 +378,13 @@ export function falseStatements(text: string, answer: string): string[] {
   check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
   check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));
   check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
+  check(/^([A-Z][a-z-]+(?: hundred| thousand)?) is (.+)\.$/gm, ([words, digits]) => {
+    // "It is" and "The answer is" are not about words for numbers.
+    if (!NUMBER_WORDS.test(words.toLowerCase()) && words !== "One thousand") return true;
+    const tens = digits.match(/^(\d+) tens?$/)?.[1];
+    const value = tens ? Number(tens) * 10 : valueOf(digits.replace(" and ", " + "));
+    return wordsValue(words.toLowerCase()) === value;
+  });
   const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
   check(/(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds);
   check(/(\d+) tens? take away (\d+) tens?\s+is (\d+) tens?/g, ([a, b, left]) => {

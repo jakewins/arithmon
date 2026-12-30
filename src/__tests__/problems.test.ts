@@ -134,12 +134,16 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   "2.NBT.A.2": 1000,
   // 9099 for 999 is a wrong choice. All others are checked in `2-nbt-a1.test.ts`.
   "2.NBT.A.1": 9099,
+  "2.NBT.A.3": 1000,
   "2.NBT.B.5": 100,
 };
 
+/** Written as it is heard, seven hundred forty-two is 70042. */
+const LARGEST_CHOICE: Partial<Record<SkillNodeId, number>> = { "2.NBT.A.3": 90099 };
+
 const FONT = fontCharacters("public/assets/font/PressStart2P.ttf");
 
-function shownFaults(problem: PerseusProblem, largest: number): string[] {
+function shownFaults(problem: PerseusProblem, largest: number, largestChoice = largest): string[] {
   const widget = Object.values(problem.question.widgets)[0];
   const shown = toShownProblem(problem);
   const texts = [shown.question, ...shown.choices, ...shown.hints];
@@ -151,7 +155,8 @@ function shownFaults(problem: PerseusProblem, largest: number): string[] {
   if (solved !== marked) faults.push(`the answer is ${solved}, not ${marked}`);
   if (numbers.some((n) => Number(n) > largest)) faults.push(`a number is over ${largest}`);
   const values = shown.choices.filter((choice) => /\d/.test(choice)).map(valueOf);
-  if (values.some((n) => n < 0 || n > largest)) faults.push(`a choice is not within ${largest}`);
+  if (values.some((n) => n < 0 || n > largestChoice))
+    faults.push(`a choice is not within ${largestChoice}`);
   // "5 + 7" is wrong for 12 as two equal groups, but has the same value.
   const distinct = shown.question.includes("equal groups") ? shown.choices : values;
   if (new Set<number | string>(distinct).size !== distinct.length)
@@ -189,7 +194,7 @@ describe("shown text", () => {
   it.each(SKILL_NODES)("$id is clean and true", ({ id, generate }) => {
     const problems = Array.from({ length: 1000 }, () => ({ ...generate(), id: "" }));
     const faults = different(problems).flatMap((problem) =>
-      shownFaults(problem, LARGEST_NUMBER[id]).map(
+      shownFaults(problem, LARGEST_NUMBER[id], LARGEST_CHOICE[id]).map(
         (fault) => `${fault}: ${JSON.stringify(problem)}`,
       ),
     );

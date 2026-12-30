@@ -54,7 +54,7 @@ const PASS_BOX = 2;
 const FADE = 60;
 /** So high that one hard skill in three above it stops nearly all of the fading. */
 const FADE_POWER = 10;
-const MAX_WAIT = 55;
+const MAX_WAIT = 40;
 /** With more weak skills than this, each waits longer. So they never push out the easy ones. */
 const WEAK_LIMIT = 4;
 

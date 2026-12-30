@@ -1,9 +1,10 @@
 import type { GameSkill, SkillNodeId } from "../../skilltree";
 import { generate as generate2NBTA1 } from "./2-nbt-a1";
 import { generate as generate2NBTA2 } from "./2-nbt-a2";
+import { generate as generate2NBTA3 } from "./2-nbt-a3";
 import { generate as generate2NBTB5 } from "./2-nbt-b5";
 
-export type Node2NbtId = "2.NBT.A.2" | "2.NBT.A.1" | "2.NBT.B.5";
+export type Node2NbtId = "2.NBT.A.2" | "2.NBT.A.1" | "2.NBT.A.3" | "2.NBT.B.5";
 
 export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
   {
@@ -19,6 +20,13 @@ export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
     example: "Put 706 in hundreds, tens and ones.",
     prerequisites: ["1.NBT.B.2", "2.NBT.A.2"],
     generate: generate2NBTA1,
+  },
+  {
+    id: "2.NBT.A.3",
+    name: "Numbers in words",
+    example: "seven hundred six = ?",
+    prerequisites: ["2.NBT.A.1"],
+    generate: generate2NBTA3,
   },
   {
     id: "2.NBT.B.5",
