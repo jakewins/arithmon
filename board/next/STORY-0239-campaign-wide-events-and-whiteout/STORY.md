@@ -32,6 +32,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - `info` sets `info_level` and the other names upstream sets. The campaign uses only `info_level`.
 - `current_state` knows WorldState, MainCombatMenuState, WorldMenuState and TeleporterState, also joined with a colon.
 
+- After a lost trainer battle nothing of the victory happens: no reward, no story mark, no scene. Upstream's events run on during the fade and give them (`baseline/event/whiteout`). That is plainly a fault, so we don't copy it. The trainer can be fought again.
+
 ## Baselines to capture
 
 - `baseline/event/whiteout`

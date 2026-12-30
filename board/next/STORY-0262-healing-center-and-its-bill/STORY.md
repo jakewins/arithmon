@@ -46,6 +46,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Bills with interest and a limit, kept in the save.
 - `set_monster_health` and `set_monster_status` heal the named monster. Without a name they heal the player's party.
 
+- The nurse charges as upstream. Upstream's faults with her stay out: her events double at each visit, and a second visit without enough money locks the game (`baseline/event/whiteout`). The player can always leave healed.
+
 ## Variable states to check for walkability
 
 These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
