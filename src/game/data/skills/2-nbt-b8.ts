@@ -47,11 +47,16 @@ function hintsForTen({ base, isMore }: Task, answer: number): string[] {
   const tens = Math.floor((base % 100) / 10);
   const start = `$10$ is $1$ ten.\nLook at the tens of $${base}$.`;
   if (changesHundred({ base, step: 10, isMore })) {
+    const hundreds = Math.floor(answer / 100);
+    const left = `${hundreds ? count(hundreds, "hundred") : "No hundreds"} ${hundreds === 1 ? "is" : "are"} left.`;
     const steps = isMore
-      ? ["$9$ tens and $1$ more\nis $10$ tens.", "That is a new hundred,\nand no tens are left."]
+      ? [
+          "$9$ tens and $1$ more\nis $10$ tens.",
+          `That is a new hundred.\nNow there are $${hundreds}$ hundreds\nand no tens.`,
+        ]
       : [
-          "There are no tens.\nTake a hundred apart:\nit is $10$ tens.",
-          "Take $1$ ten away.\nThen $9$ tens are left.",
+          "There are no tens.\nTake $1$ hundred apart:\nit is $10$ tens.",
+          `${left}\nTake $1$ ten away.\nThen $9$ tens are left.`,
         ];
     // The sum of 100 would be "100 = 100".
     const sum = toSum(answer);
