@@ -39,3 +39,7 @@ Door times include the 0.3 s fade. Loading ahead costs one frame of about 70 ms 
 ### Failure cases
 
 `qa/local/map-faults.ts` against the production config: slow file, 404, no answer, broken connection, missing character picture, three doors in a row, a second map during a load, reload during a load, a save on a map that fails, a new game whose first map fails, no internet, keys held since the door. Each ends with a player who can walk.
+
+## 2026-12-30: Review, needs fix
+
+`QA.md` has the evidence. All 78 maps are as on `main`, and no failure of a file leaves the player stuck. Three todos: an old tab can lock the player after a deploy (01, the one that matters), the failure menu loses quick presses (02), `list-maps.ts` says too little (03). A press during the fade can leave an event half done, as upstream does: noted in STORY-0404.

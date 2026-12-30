@@ -10,6 +10,8 @@ STORY-0544 fixed the math screen, where keys that arrive within one slow frame w
 
 Checked in STORY-0237 with a page that hangs for 150 to 500 ms: dialogs and event choices do not count a press twice, on `main` or after it. Two fast presses within the hang count as one.
 
+From the reviews of STORY-0244 and STORY-0235: a press while the map fades out can still start an event, and the new map then drops it half done. Checked with an event of variable, text, variable: only the first variable was set. Upstream does the same, so this is no fault to fix here without a decision. It can only happen in the 0.3 s of the fade: a slow load does not make it longer.
+
 Depends on: 0544, 0237, 0243, 0244, 0257 (they change several of these files)
 Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/scenes/math/*.ts, src/game/event/ui/
 
