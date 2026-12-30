@@ -104,6 +104,33 @@ events:
     actions:
       - transition_teleport player,spyder_route4.tmx,19,2,0.3
       - char_face player,left
+  Shaft Plot Revealed:
+    x: 4
+    y: 6
+    width: 2
+    conditions:
+      - is char_at player
+      - not variable_set shaftscheme:yes
+    actions:
+      - lock_controls
+      - remove_npc spyder_route3_zoolander
+      - create_npc spyder_route3_zoolander,11,11
+      - pathfind spyder_route3_zoolander,13,5
+      - char_face spyder_route3_zoolander,left
+      - create_npc spyder_route3_ryland,11,11
+      - pathfind spyder_route3_ryland,11,5
+      - char_face spyder_route3_ryland,right
+      - char_face player,right
+      - translated_dialog spyder_route3_drag1
+      - play_tile_animation 10,4,dragonbirth,0.1,noloop
+      - wait 6.0
+      - translated_dialog spyder_route3_drag2
+      - pathfind spyder_route3_ryland,11,11
+      - remove_npc spyder_route3_ryland
+      - pathfind spyder_route3_zoolander,11,11
+      - remove_npc spyder_route3_zoolander
+      - set_variable shaftscheme:yes
+      - unlock_controls
   Make Zoolander:
     x: 5
     y: 20
@@ -112,23 +139,6 @@ events:
       - not variable_set shaftscheme:yes
     actions:
       - create_npc spyder_route3_zoolander,5,20
-  Zoolander Talk:
-    x: 4
-    y: 20
-    behav:
-      - talk spyder_route3_zoolander
-    conditions:
-      - not battle_outcome player,won,spyder_route3_zoolander
-    actions:
-      - char_talk spyder_route3_zoolander,pre_battle
-      - add_monster eruptibus,14,spyder_route3_zoolander,5,10
-      - add_monster rockat,14,spyder_route3_zoolander,5,10
-      - add_monster forturtle,16,spyder_route3_zoolander,5,10
-      - add_monster grinflare,16,spyder_route3_zoolander,5,10
-      - start_battle player,spyder_route3_zoolander
-      - char_talk spyder_route3_zoolander,post_battle_lose
-      - add_item sledgehammer
-      - translated_dialog sledgehammer,,center,center,center
   Make Rookie:
     x: 1
     y: 2
@@ -364,25 +374,6 @@ events:
       - not char_exists spyder_route3_wanda
     actions:
       - create_npc spyder_route3_wanda,32,17
-  Talk Wanda:
-    x: 33
-    y: 20
-    behav:
-      - talk spyder_route3_wanda
-    conditions:
-      - not battle_outcome player,won,spyder_route3_wanda
-    actions:
-      - char_talk spyder_route3_wanda,pre_battle
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - start_battle player,spyder_route3_wanda
-      - char_talk spyder_route3_wanda,post_battle_lose
-      - add_item fishing_rod
-      - translated_dialog fishing_rod,,center,center,center
   Create Twig:
     x: 26
     y: 15
@@ -536,28 +527,6 @@ events:
       - add_monster foofle,11,spyder_route3_twig,5,10
       - start_battle player,spyder_route3_twig
       - char_talk spyder_route3_twig,post_battle_lose
-  Talk Wanda (2):
-    x: 32
-    y: 18
-    conditions:
-      - not battle_outcome player,won,spyder_route3_wanda
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_route3_wanda
-      - char_talk spyder_route3_wanda,pre_battle
-      - unlock_controls
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
-      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
-      - start_battle player,spyder_route3_wanda
-      - char_talk spyder_route3_wanda,post_battle_lose
-      - add_item fishing_rod
-      - translated_dialog fishing_rod,,center,center,center
   Novak Talk (2):
     x: 12
     y: 30
@@ -759,3 +728,279 @@ events:
       - is char_moved player
     actions:
       - random_encounter spyder_route3_desert,3
+  Create Boulder:
+    x: 32
+    y: 7
+    conditions:
+      - not char_exists spyder_boulder
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - create_npc spyder_boulder,32,7
+  Behind Boulder:
+    x: 0
+    y: 2
+    width: 3
+    height: 3
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 2:
+    x: 4
+    y: 2
+    width: 29
+    height: 3
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 3:
+    x: 4
+    y: 5
+    width: 7
+    height: 2
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 4:
+    x: 14
+    y: 5
+    width: 2
+    height: 2
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 5:
+    x: 12
+    y: 7
+    width: 4
+    height: 2
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 6:
+    x: 12
+    y: 9
+    width: 2
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 7:
+    x: 27
+    y: 5
+    width: 6
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Behind Boulder 8:
+    x: 32
+    y: 6
+    height: 2
+    conditions:
+      - is char_at player
+      - not variable_set spyder_boulder:remove_entity
+    actions:
+      - set_variable spyder_boulder:remove_entity
+      - remove_npc spyder_boulder
+  Zoolander Talk:
+    x: 4
+    y: 20
+    behav:
+      - talk spyder_route3_zoolander
+    conditions:
+      - not battle_outcome player,won,spyder_route3_zoolander
+      - not variable_set route3_sledgehammer:yes
+    actions:
+      - char_talk spyder_route3_zoolander,pre_battle
+      - add_monster eruptibus,14,spyder_route3_zoolander,5,10
+      - add_monster rockat,14,spyder_route3_zoolander,5,10
+      - add_monster forturtle,16,spyder_route3_zoolander,5,10
+      - add_monster grinflare,16,spyder_route3_zoolander,5,10
+      - start_battle player,spyder_route3_zoolander
+      - char_talk spyder_route3_zoolander,post_battle_lose
+      - add_item sledgehammer
+      - set_variable route3_sledgehammer:yes
+      - translated_dialog sledgehammer,,center,center,center
+  Zoolander Talk Again:
+    x: 4
+    y: 20
+    behav:
+      - talk spyder_route3_zoolander
+    conditions:
+      - not battle_outcome player,won,spyder_route3_zoolander
+      - is variable_set route3_sledgehammer:yes
+    actions:
+      - char_talk spyder_route3_zoolander,pre_battle
+      - add_monster eruptibus,14,spyder_route3_zoolander,5,10
+      - add_monster rockat,14,spyder_route3_zoolander,5,10
+      - add_monster forturtle,16,spyder_route3_zoolander,5,10
+      - add_monster grinflare,16,spyder_route3_zoolander,5,10
+      - start_battle player,spyder_route3_zoolander
+      - char_talk spyder_route3_zoolander,post_battle_lose
+  Sledgehammer From Before:
+    x: 4
+    y: 20
+    conditions:
+      - is has_item player,sledgehammer
+      - not variable_set route3_sledgehammer:yes
+    actions:
+      - set_variable route3_sledgehammer:yes
+  Sledgehammer After a Loss:
+    x: 4
+    y: 20
+    conditions:
+      - is battle_outcome player,lost,spyder_route3_zoolander
+      - not battle_outcome player,won,spyder_route3_zoolander
+      - not variable_set route3_sledgehammer:yes
+      - not has_item player,sledgehammer
+    actions:
+      - add_item sledgehammer
+      - set_variable route3_sledgehammer:yes
+      - translated_dialog sledgehammer,,center,center,center
+  Sledgehammer After a Draw:
+    x: 4
+    y: 20
+    conditions:
+      - is battle_outcome player,draw,spyder_route3_zoolander
+      - not battle_outcome player,won,spyder_route3_zoolander
+      - not variable_set route3_sledgehammer:yes
+      - not has_item player,sledgehammer
+    actions:
+      - add_item sledgehammer
+      - set_variable route3_sledgehammer:yes
+      - translated_dialog sledgehammer,,center,center,center
+  Talk Wanda:
+    x: 33
+    y: 20
+    behav:
+      - talk spyder_route3_wanda
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+      - not variable_set route3_fishing_rod:yes
+    actions:
+      - char_talk spyder_route3_wanda,pre_battle
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
+      - add_item fishing_rod
+      - set_variable route3_fishing_rod:yes
+      - translated_dialog fishing_rod,,center,center,center
+  Talk Wanda Again:
+    x: 33
+    y: 20
+    behav:
+      - talk spyder_route3_wanda
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+      - is variable_set route3_fishing_rod:yes
+    actions:
+      - char_talk spyder_route3_wanda,pre_battle
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
+  Fishing Rod From Before:
+    x: 33
+    y: 20
+    conditions:
+      - is has_item player,fishing_rod
+      - not variable_set route3_fishing_rod:yes
+    actions:
+      - set_variable route3_fishing_rod:yes
+  Fishing Rod After a Loss:
+    x: 33
+    y: 20
+    conditions:
+      - is battle_outcome player,lost,spyder_route3_wanda
+      - not battle_outcome player,won,spyder_route3_wanda
+      - not variable_set route3_fishing_rod:yes
+      - not has_item player,fishing_rod
+    actions:
+      - add_item fishing_rod
+      - set_variable route3_fishing_rod:yes
+      - translated_dialog fishing_rod,,center,center,center
+  Fishing Rod After a Draw:
+    x: 33
+    y: 20
+    conditions:
+      - is battle_outcome player,draw,spyder_route3_wanda
+      - not battle_outcome player,won,spyder_route3_wanda
+      - not variable_set route3_fishing_rod:yes
+      - not has_item player,fishing_rod
+    actions:
+      - add_item fishing_rod
+      - set_variable route3_fishing_rod:yes
+      - translated_dialog fishing_rod,,center,center,center
+  Talk Wanda (2):
+    x: 32
+    y: 18
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+      - not variable_set route3_fishing_rod:yes
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,pre_battle
+      - unlock_controls
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
+      - add_item fishing_rod
+      - set_variable route3_fishing_rod:yes
+      - translated_dialog fishing_rod,,center,center,center
+  Talk Wanda (2) Again:
+    x: 32
+    y: 18
+    conditions:
+      - not battle_outcome player,won,spyder_route3_wanda
+      - is variable_set route3_fishing_rod:yes
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,pre_battle
+      - unlock_controls
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_male,8,spyder_route3_wanda,5,10
+      - add_monster nudiflot_female,8,spyder_route3_wanda,5,10
+      - start_battle player,spyder_route3_wanda
+      - char_talk spyder_route3_wanda,post_battle_lose
