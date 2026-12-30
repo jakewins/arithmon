@@ -4,6 +4,8 @@ import type { StatusInstance } from "../data/statuses";
 import { freshStatStages, type StatStages } from "../combat/statStages";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 
+/** Ids differ after each page load, so that an old id in a saved variable finds no other monster. */
+const ID_PREFIX = `mon-${Date.now().toString(36)}`;
 let nextMonsterId = 1;
 
 export const MAX_TECHNIQUES = 4;
@@ -93,7 +95,7 @@ export class Monster {
     techniques: TechniqueDef[],
     totalXp: number,
   ) {
-    this.id = `mon-${nextMonsterId++}`;
+    this.id = `${ID_PREFIX}-${nextMonsterId++}`;
     this.slug = slug;
     this.name = name;
     this.level = level;

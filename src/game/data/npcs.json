@@ -1540,5 +1540,6 @@
   },
   "spyder_wayfarer1_wes": { "spritesheet": "maniac_violet" },
   "spyder_wayfarer2_gae": { "spritesheet": "granny" },
-  "spyder_wayfarer2_kim": { "spritesheet": "maniac" }
+  "spyder_wayfarer2_kim": { "spritesheet": "maniac" },
+  "water_picnicker": { "spritesheet": "picnicker", "combatSheet": "picnicker" }
 }

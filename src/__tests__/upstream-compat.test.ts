@@ -82,6 +82,7 @@ const UPSTREAM_ACTIONS = [
   "add_step_tracker",
   "remove_step_tracker",
   "remove_tech",
+  "add_tech",
 ];
 
 /**
@@ -141,7 +142,7 @@ describe("Upstream Spyder YAML compatibility", () => {
       }
     }
     expect(missing).toEqual([]);
-    expect(UPSTREAM_ACTIONS).toHaveLength(71);
+    expect(UPSTREAM_ACTIONS).toHaveLength(72);
   });
 
   it("all 32 upstream condition types are registered", () => {

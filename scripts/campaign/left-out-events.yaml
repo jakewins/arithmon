@@ -143,20 +143,6 @@ spyder_dojo1:
     because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
     story: STORY-0291
 
-spyder_dojo2:
-  Talk Iroh:
-    because: "`add_tech` is missing. The event stops before the battle."
-    story: STORY-0292
-  Talk Yangchen:
-    because: "`add_tech` is missing. The event stops before the battle."
-    story: STORY-0292
-  Talk Kataro:
-    because: "`add_tech` is missing. The event stops before the battle."
-    story: STORY-0292
-  Talk Wan2:
-    because: "`add_tech` is missing. The event stops before the battle."
-    story: STORY-0292
-
 spyder_dojo4:
   Billie encounter:
     because: "`set_tuxepedia` is missing. The event stops before it notes the battle, so the battle repeats."
@@ -339,11 +325,3 @@ spyder_datacenter:
   PC10 No:
     because: "`wild_encounter` is missing. The event stops there and starts again without end."
     story: STORY-0313
-
-spyder_radiotower:
-  Stop!:
-    because: "Battle under a lock: after a loss the event goes on and sets `kernelquest:yes`."
-    story: STORY-0239
-  Stop! (2):
-    because: "Without the battle of `Stop!` the player would get the radio message for nothing."
-    story: STORY-0239

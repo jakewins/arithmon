@@ -51,6 +51,7 @@ import "./actions/clearVariable";
 import "./actions/formatVariable";
 import "./actions/addItem";
 import "./actions/addMonster";
+import "./actions/addTech";
 import "./actions/removeMonster";
 import "./actions/renamePlayer";
 import "./actions/charPosition";

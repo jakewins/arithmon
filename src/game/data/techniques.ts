@@ -20,6 +20,10 @@ export interface TechniqueDef {
   effects: TechniqueEffect[];
 }
 
+/** Our key of an upstream technique: `ice_claw` is `iceClaw`. */
+export const techniqueKey = (slug: string) =>
+  slug.replace(/_([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
+
 /** What a monster of the other side does when none of its techniques is ready. */
 export const STRUGGLE: TechniqueDef = {
   slug: "struggle",

@@ -13,6 +13,7 @@ import { format, resolveConfig } from "prettier";
 import { parse } from "yaml";
 import type { MonsterEvolution, MonsterDef } from "../../src/game/data/monsters";
 import type { EncounterEntry } from "../../src/game/data/encounters";
+import { techniqueKey } from "../../src/game/data/techniques";
 import { readMessages } from "./ours";
 import { MOD, ROOT, readDb } from "./upstream";
 
@@ -47,9 +48,6 @@ interface ShapeRecord {
   attributes: Record<"hp" | "melee" | "ranged" | "armour" | "dodge" | "speed", number>;
 }
 
-/** Techniques have camelCase slugs in our code: `ice_claw` is `iceClaw`. */
-const camel = (slug: string) => slug.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
-
 /** Stops on a field we do not port, so that a new pin cannot lose data in silence. */
 function rejectUnknown(record: Fields, known: string[], where: string): void {
   const unknown = Object.keys(record).filter((k) => !known.includes(k));
@@ -73,7 +71,7 @@ function toEvolution(e: Fields, where: string): MonsterEvolution {
     gender,
     element,
     inside,
-    technique: tech && camel(tech as string),
+    technique: tech && techniqueKey(tech as string),
     bond,
     stats: compared && {
       stat: compared.stat_type,
@@ -101,7 +99,7 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     // `struggle` is the only fallback. The machine knows it.
     moveset: up.moveset
       .filter((m) => m.learning_method !== "fallback")
-      .map((m) => ({ slug: camel(m.technique), learnedAt: m.level_learned })),
+      .map((m) => ({ slug: techniqueKey(m.technique), learnedAt: m.level_learned })),
     evolutions: up.evolutions.map((e) => toEvolution(e, up.slug)),
     txmnId: up.txmn_id,
     species: up.species,
@@ -140,7 +138,7 @@ function timingSource(): string {
     .sort((a, b) => (a.slug < b.slug ? -1 : 1))
     .map(({ slug, speed, recharge = 0 }): [string, unknown] => {
       if (!SPEEDS.includes(speed)) throw new Error(`${slug}: unknown speed ${speed}`);
-      return [camel(slug), { speed: SPEEDS.indexOf(speed) - 3, recharge }];
+      return [techniqueKey(slug), { speed: SPEEDS.indexOf(speed) - 3, recharge }];
     });
   return `${HEADER}
     export interface TechniqueTiming {

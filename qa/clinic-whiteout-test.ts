@@ -1,6 +1,6 @@
 /**
  * A beaten party arrives in a clinic with no health, as upstream. The nurse must always heal it, for free.
- * The keys are real. In each clinic: arrive, leave, be brought back, talk to the nurse, leave for good.
+ * The nurse stands at x=6 in our healing center and at x=5 in upstream's clinics. The keys are real. In each clinic: arrive, leave, be brought back, talk to the nurse, leave for good.
  *
  *   npx tsx qa/clinic-whiteout-test.ts
  */
@@ -66,8 +66,11 @@ async function testClinic(page: Page, clinic: string): Promise<void> {
   await hold(page, "ArrowDown", "could not leave", (now) => now.mapKey !== mapKey);
   await until(page, "was not brought back", (now) => isInside(now) && now.tile === "6,7");
 
-  // In our small healing center there is a counter in front of the nurse.
-  await hold(page, "ArrowUp", "could not go to the nurse", (now) => now.tile === "6,6");
+  const x = clinic === "healing" ? 6 : 5;
+  if (x < 6)
+    await hold(page, "ArrowLeft", "could not go to the nurse", (now) => now.tile === "5,7");
+  await page.waitForTimeout(300);
+  await hold(page, "ArrowUp", "could not go to the nurse", (now) => now.tile === `${x},6`);
   await page.waitForTimeout(300);
   await page.keyboard.press("Space", { delay: 60 });
   const deadline = Date.now() + 20_000;
@@ -78,6 +81,9 @@ async function testClinic(page: Page, clinic: string): Promise<void> {
     await page.waitForTimeout(150);
   }
 
+  if (x < 6)
+    await hold(page, "ArrowRight", "could not go to the door", (now) => now.tile === "6,6");
+  await page.waitForTimeout(300);
   await hold(page, "ArrowDown", "could not leave healthy", (now) => now.mapKey !== mapKey);
   await page.waitForTimeout(2500);
   const outside = await look(page);

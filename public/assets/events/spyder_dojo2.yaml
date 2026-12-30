@@ -84,6 +84,69 @@ events:
       - not battle_outcome player,won,spyder_dojo_wan
     actions:
       - translated_dialog spyder_dojo_wan3
+  Talk Iroh:
+    x: 8
+    y: 0
+    behav:
+      - talk spyder_dojo_iroh
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_iroh
+    actions:
+      - char_talk spyder_dojo_iroh,pre_battle
+      - add_monster cardiwing,20,spyder_dojo_iroh,5,10
+      - add_monster djinnbo,20,spyder_dojo_iroh,5,10
+      - add_monster flounce,20,spyder_dojo_iroh,5,10
+      - add_monster volconey,20,spyder_dojo_iroh,5,10
+      - add_monster prophetoise,20,spyder_dojo_iroh,5,10
+      - get_party_monster spyder_dojo_iroh
+      - add_tech iid_slot_0,peregrine
+      - add_tech iid_slot_1,shapechange
+      - add_tech iid_slot_2,lightning_spheres
+      - add_tech iid_slot_3,radiance
+      - add_tech iid_slot_4,demiurge
+      - start_battle player,spyder_dojo_iroh
+      - char_talk spyder_dojo_iroh,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Talk Yangchen:
+    x: 9
+    y: 0
+    behav:
+      - talk spyder_dojo_yangchen
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_yangchen
+    actions:
+      - char_talk spyder_dojo_yangchen,pre_battle
+      - add_monster duggot,20,spyder_dojo_yangchen,5,10
+      - add_tech iid_slot_0,salamander
+      - add_monster drashimi,20,spyder_dojo_yangchen,5,10
+      - add_tech iid_slot_1,sunburst
+      - add_monster coppi,20,spyder_dojo_yangchen,5,10
+      - add_tech iid_slot_2,oven
+      - add_monster vigueur,20,spyder_dojo_yangchen,5,10
+      - add_tech iid_slot_3,magma
+      - start_battle player,spyder_dojo_yangchen
+      - char_talk spyder_dojo_yangchen,post_battle_lose
+      - set_monster_health
+      - set_monster_status
+  Talk Kataro:
+    x: 10
+    y: 0
+    behav:
+      - talk spyder_dojo_kataro
+    conditions:
+      - not battle_outcome player,won,spyder_dojo_kataro
+    actions:
+      - char_talk spyder_dojo_kataro,pre_battle
+      - add_monster hydrone,20,spyder_dojo_kataro,5,10
+      - add_monster nudikill,20,spyder_dojo_kataro,5,10
+      - get_party_monster spyder_dojo_kataro
+      - add_tech iid_slot_0,panjandrum
+      - add_item wood_berry,1,spyder_dojo_kataro
+      - start_battle player,spyder_dojo_kataro
+      - char_talk spyder_dojo_kataro,post_battle_lose
+      - set_monster_health
+      - set_monster_status
   Talk Sokka:
     x: 11
     y: 0
@@ -138,6 +201,36 @@ events:
       - pathfind spyder_dojo_wan,13,9
       - char_face spyder_dojo_wan,left
       - set_variable wanintro:yes
+  Talk Wan2:
+    x: 5
+    y: 0
+    behav:
+      - talk spyder_dojo_wan
+    conditions:
+      - is variable_set wanintro:yes
+      - is battle_outcome player,won,spyder_dojo_iroh
+      - is battle_outcome player,won,spyder_dojo_yangchen
+      - is battle_outcome player,won,spyder_dojo_kataro
+      - is battle_outcome player,won,spyder_dojo_sokka
+      - is battle_outcome player,won,spyder_dojo_toph
+      - not battle_outcome player,won,spyder_dojo_wan
+    actions:
+      - translated_dialog spyder_dojo_wan4
+      - add_monster galnec,20,spyder_dojo_wan,5,10
+      - add_monster embazook,20,spyder_dojo_wan,5,10
+      - add_monster vigueur,20,spyder_dojo_wan,5,10
+      - add_monster hydrone,20,spyder_dojo_wan,5,10
+      - add_monster djinnbo,20,spyder_dojo_wan,5,10
+      - get_party_monster spyder_dojo_wan
+      - add_tech iid_slot_2,magma
+      - add_tech iid_slot_4,shapechange
+      - start_battle player,spyder_dojo_wan
+      - set_monster_health
+      - set_monster_status
+      - lock_controls
+      - pathfind spyder_dojo_wan,9,9
+      - remove_npc spyder_dojo_wan
+      - unlock_controls
   Post Talk Iroh:
     x: 8
     y: 1

@@ -6,6 +6,7 @@ import { createAction, createCondition } from "../game/event/registry";
 import { storeMonster } from "../game/model/kennels";
 import { bagOf, session } from "../game/session";
 import { windowStub } from "./_windowStub";
+import { TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
 import { addItem, getItemCount } from "../game/item/inventory";
 import { createInventory } from "../game/item/inventory";
@@ -317,6 +318,60 @@ describe("monsterInVariable", () => {
       return monsterInVariable(makeCtx(), "my_monster");
     });
     expect(found).toEqual([inParty, stored, hidden, undefined]);
+  });
+});
+
+describe("add_tech action", () => {
+  const known = (monster: Monster) => monster.techniques.map(({ slug }) => slug);
+  const run = (...actions: [string, ...string[]][]) =>
+    triggerEvent({
+      id: 135,
+      name: "Teach",
+      conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
+      actions: actions.map(([type, ...args]) => ({ type, args })),
+      ...inZone(),
+    });
+
+  beforeEach(() => {
+    session.player.monsters = [Monster.spawn("rockitten", 5)];
+    session.npcParties.clear();
+  });
+
+  it("teaches a trainer's monster by the slot that get_party_monster stores", () => {
+    run(
+      ["add_monster", "cardiwing", "20", "spyder_dojo_iroh"],
+      ["add_monster", "flounce", "20", "spyder_dojo_iroh"],
+      ["get_party_monster", "spyder_dojo_iroh"],
+      ["add_tech", "iid_slot_1", "lightning_spheres"],
+      ["add_tech", "iid_slot_1", "lightning_spheres"],
+    );
+    const [first, second] = session.npcParties.get("spyder_dojo_iroh")!;
+    const own = known(Monster.spawn("flounce", 20));
+    expect(known(second)).toEqual([...own, "lightningSpheres"]);
+    expect(known(first)).toEqual(known(Monster.spawn("cardiwing", 20)));
+    expect(known(session.player.monsters[0])).toEqual(known(Monster.spawn("rockitten", 5)));
+  });
+
+  it("changes power, potency and accuracy for that monster only", () => {
+    run(["get_party_monster"], ["add_tech", "iid_slot_0", "peregrine", "2.5", "", "0.4"]);
+    const [taught] = session.player.monsters[0].techniques.slice(-1);
+    expect(taught).toMatchObject({ slug: "peregrine", accuracy: 0.4 });
+    expect(taught.effects).toContainEqual({ kind: "damage", power: 2.5 });
+    expect(TECHNIQUES.peregrine.effects).not.toContainEqual({ kind: "damage", power: 2.5 });
+  });
+
+  it.each([
+    ["a variable without a monster", ["nobody", "peregrine"]],
+    ["an id from another page load", ["old_id", "peregrine"]],
+    ["a technique that we lack", ["iid_slot_0", "no_such_technique"]],
+    ["a power above 3", ["iid_slot_0", "peregrine", "3.1"]],
+    ["an accuracy above 1", ["iid_slot_0", "peregrine", "", "", "1.1"]],
+  ])("does nothing for %s, and the event goes on", (_, args) => {
+    gameVariables.set("old_id", "mon-1");
+    gameVariables.set("went_on", "no");
+    run(["get_party_monster"], ["add_tech", ...args], ["set_variable", "went_on:yes"]);
+    expect(known(session.player.monsters[0])).toEqual(known(Monster.spawn("rockitten", 5)));
+    expect(gameVariables.get("went_on")).toBe("yes");
   });
 });
 

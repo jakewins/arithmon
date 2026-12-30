@@ -63,6 +63,49 @@ events:
       - not battle_outcome_count player,won,spyder_omnichannel_beaverbrook,1
     actions:
       - create_npc spyder_omnichannel_beaverbrook,9,12
+  Stop!:
+    x: 1
+    y: 16
+    width: 12
+    conditions:
+      - is battle_outcome_count player,won,spyder_omnichannel_beaverbrook,0
+      - not battle_outcome_count player,won,spyder_omnichannel_beaverbrook,1
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_dante,3,18
+      - create_npc spyder_billie,2,18
+      - char_face spyder_dante,up
+      - char_face spyder_billie,up
+      - translated_dialog spyder_omnichannel_billie1
+      - pathfind spyder_billie,7,15
+      - char_face spyder_billie,up
+      - translated_dialog spyder_omnichannel_dante1
+      - pathfind spyder_dante,11,15
+      - char_face spyder_dante,up
+      - translated_dialog spyder_omnichannel_beaverbrook1
+      - pathfind player,9,13
+      - add_monster mk01_alpha,55,spyder_omnichannel_beaverbrook,5,10
+      - add_monster mk01_beta,55,spyder_omnichannel_beaverbrook,5,10
+      - start_battle player,spyder_omnichannel_beaverbrook
+      - pathfind spyder_dante,9,14
+      - char_face spyder_dante,up
+      - char_face player,down
+      - translated_dialog spyder_omnichannel_dante2
+      - pathfind spyder_dante,3,18
+      - remove_npc spyder_dante
+      - pathfind spyder_billie,9,14
+      - char_face spyder_billie,up
+      - translated_dialog spyder_omnichannel_billie2
+      - pathfind spyder_billie,2,18
+      - remove_npc spyder_billie
+      - char_face player,up
+      - translated_dialog spyder_omnichannel_beaverbrook2
+      - pathfind spyder_omnichannel_beaverbrook,9,4
+      - set_variable kernelquest:yes
+      - unlock_controls
   Create Worm:
     x: 5
     y: 2
@@ -77,6 +120,23 @@ events:
       - not char_exists spyder_omnichannel_thedukeofdeadair
     actions:
       - create_npc spyder_omnichannel_thedukeofdeadair,8,2
+  Stop! (2):
+    x: 1
+    y: 5
+    width: 12
+    conditions:
+      - is char_at player
+      - not variable_set omnichannelradioannounce:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - translated_dialog spyder_omnichannel_radioannounce
+      - remove_npc spyder_scoop_donald
+      - remove_npc spyder_route3_zoolander
+      - pathfind spyder_omnichannel_beaverbrook,9,12
+      - remove_npc spyder_omnichannel_beaverbrook
+      - set_variable omnichannelradioannounce:yes
+      - unlock_controls
   Environment:
     x: 1
     y: 0

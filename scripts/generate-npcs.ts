@@ -3,12 +3,15 @@
  *
  *   npx tsx scripts/generate-npcs.ts
  *
- * Takes each character that board/campaign/inventory.json lists.
+ * Takes each character that board/campaign/inventory.json lists, and those of `OTHER_MAPS`.
  */
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NpcDef, NpcSpeech } from "../src/game/data/npcs";
 import { MOD, ROOT, readDb } from "./campaign/upstream";
+
+/** On maps that are not in the campaign. The intro shows `water_end_of_desert` behind its menus. */
+const OTHER_MAPS = ["water_picnicker"];
 
 interface NpcRecord {
   slug: string;
@@ -66,23 +69,20 @@ const records = readDb<NpcRecord>("npc");
 rmSync(TRAINERS, { recursive: true, force: true });
 mkdirSync(TRAINERS, { recursive: true });
 
-const lines = inventory.catalog.npcs
-  .map((n) => n.slug)
-  .sort()
-  .map((slug) => {
-    const record = records.get(slug);
-    if (!record) throw new Error(`${slug}: not in upstream's db/npc`);
-    const def = toNpcDef(record);
-    const folder = def.staticProp ? "sprites_obj" : "sprites";
-    copyFileSync(
-      join(MOD, folder, `${def.spritesheet}.png`),
-      join(SPRITES, `${def.spritesheet}.png`),
-    );
-    if (def.combatSheet) {
-      const battle = `${def.combatSheet}.png`;
-      copyFileSync(join(MOD, "gfx/sprites/player", battle), join(TRAINERS, battle));
-    }
-    return `  ${JSON.stringify(slug)}: ${JSON.stringify(def)}`;
-  });
+const lines = [...inventory.catalog.npcs.map((n) => n.slug), ...OTHER_MAPS].sort().map((slug) => {
+  const record = records.get(slug);
+  if (!record) throw new Error(`${slug}: not in upstream's db/npc`);
+  const def = toNpcDef(record);
+  const folder = def.staticProp ? "sprites_obj" : "sprites";
+  copyFileSync(
+    join(MOD, folder, `${def.spritesheet}.png`),
+    join(SPRITES, `${def.spritesheet}.png`),
+  );
+  if (def.combatSheet) {
+    const battle = `${def.combatSheet}.png`;
+    copyFileSync(join(MOD, "gfx/sprites/player", battle), join(TRAINERS, battle));
+  }
+  return `  ${JSON.stringify(slug)}: ${JSON.stringify(def)}`;
+});
 writeFileSync(TARGET, `{\n${lines.join(",\n")}\n}\n`);
 console.log(`${lines.length} characters`);

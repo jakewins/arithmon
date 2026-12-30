@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import npcs from "../game/data/npcs.json";
 import { getNpc, npcsInEvents, type NpcDef } from "../game/data/npcs";
-import { loadEventsFromYaml } from "../game/event/loader";
+import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../game/event/loader";
+import type { TiledMap } from "../game/world/collision";
 import { MAP_REGISTRY } from "../game/data/maps";
 import { loadPO, t } from "../game/i18n";
 
@@ -32,10 +33,15 @@ describe("campaign characters", () => {
   });
 
   it("include each character that our maps create", () => {
-    const missing = Object.keys(MAP_REGISTRY).flatMap((map) => {
-      const path = `${ASSETS}/events/${map}.yaml`;
-      if (!existsSync(path)) return [];
-      return npcsInEvents(loadEventsFromYaml(readFileSync(path, "utf8")))
+    const read = (path: string) => readFileSync(`${ASSETS}/${path}`, "utf8");
+    const missing = Object.entries(MAP_REGISTRY).flatMap(([map, { hasEventsFile }]) => {
+      // Without a file of their own, the events are in the map file.
+      const { layers, tilewidth } = JSON.parse(read(`maps/${map}.json`)) as TiledMap;
+      const objects = layers.flatMap((layer) => layer.objects ?? []) as TiledObject[];
+      const events = hasEventsFile
+        ? loadEventsFromYaml(read(`events/${map}.yaml`))
+        : loadEventsFromTiled(objects, tilewidth);
+      return npcsInEvents(events)
         .filter((slug) => !getNpc(slug))
         .map((slug) => `${map}: ${slug}`);
     });
