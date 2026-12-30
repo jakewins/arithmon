@@ -27,3 +27,11 @@
   potion in lockdown. The potion is kept and the turn is not lost.
 - 40,000 random battles of two against two, with the monsters' own techniques: the player always had a choice. One had no
   end within 1,500 turns, in which neither side could hurt the other faster than Solar Synthesis heals. No status caused it.
+
+## 2026-12-30: review, passed
+
+- In the same models as STORY-0268. Confused was counted apart: 20,000 turns with four techniques, as upstream's chances.
+- Watched: harpooned monsters that faint as they go back or come in, both sides asleep for six turns, both faint by poison in one turn,
+  Die Hard, and the refusals of a swap, an item and a technique.
+- Keys in the running game, with a random status on both sides between turns: tapped, held and mashed, with hangs of up to 500 ms:
+  about 190 turns, no action twice and no Dark Power lost.

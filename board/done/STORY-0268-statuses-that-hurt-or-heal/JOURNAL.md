@@ -67,3 +67,23 @@ Sudden Glow and Mystic Blending gave Focused to the foe, which ends a bad status
 sides. The records name the foe, but these techniques are aimed at their user, and used by the player upstream does give
 the user the status (`technique-special-effects` B13). Now a good status goes to the user of such a technique. The same rule gives
 Revenge Stance (STORY-0269) to its user. A bad status still goes to the foe: Sleeping Powder and Static Field.
+
+## 2026-12-30: review, passed
+
+- Records: all 30 statuses compared with `db/status`. None differs in what it does.
+- An own model of up to six turns: 30 statuses on either side, 10 techniques of all ranges, both orders, four dice: 27,278 turns,
+  none different in health or status.
+- 60,000 random battles with any techniques, statuses, items, balls, swaps and running: the player always had a choice, health and
+  Dark Power stayed in their limits, Dark Power was never paid without an attack, and only poison and burns were left at the end.
+- All 124,593 texts of such battles fit the box.
+- Healers up to Leather Town, Cureall and Restoration in the running game: all cure. Restoration cannot be used at full health, as upstream.
+- An old save from a clinic after a loss: the nurse heals the party.
+- Changed: the icon of the foe's status hid the lowest row of its level.
+
+### Noted
+
+- Icons: Recover, Revenge and Die Hard are all like a green cross. The text at the end of each turn names them.
+- Fire monsters burn and venom ones can be poisoned, as upstream plays, though its records say no by a fault in the code. By the
+  rule that the records count this would be the other way round. It needs a decision.
+- Life Surge leaves its user exhausted at once, as upstream.
+- "is having their lifeforce stolen" also shows when the thief is at full health and takes nothing, as upstream.

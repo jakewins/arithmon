@@ -37,3 +37,16 @@ As upstream plays, though a child may be surprised:
   Combat Clone, Pouch, Scope and Solar Synthesis.
 - 50,000 random battles of two against two. The player always had a choice. Three had no end within 1,500 turns, each with
   Solar Synthesis on the other side, which heals more than the last monster can take. Upstream has the same.
+
+## 2026-12-30: review, passed
+
+- In the same models as STORY-0267 and STORY-0268. The later hit of Combat Clone and hiding were watched apart.
+- Solar Synthesis: up to City Park only Frances has it. 48,000 battles against her with twelve kinds of monster alone, and 24,000 with
+  the starters, all ended. The longest took 302 turns, by a player who only used the strongest technique. A trainer's battle has no
+  RUN, as upstream, so a child in such a battle has to go on or load the last save.
+- Text: "Eyenemy has gotten amnesia." is about the wrong monster, as upstream.
+- The first fight, the way from a new game to Cotton Town with keys only, Route 2 and City Park were played in the browser.
+
+### Not checked
+
+- Trainers after City Park, and trades.

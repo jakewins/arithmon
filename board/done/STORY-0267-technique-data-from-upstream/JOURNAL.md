@@ -156,3 +156,31 @@ to 0270, for the foes too. The second goes away with those stories, so the numbe
 
 - The effects that do nothing, in the browser one by one. Boulder was: "Rockitten used Boulder!", and the turn goes on.
 - Trainers after City Park.
+
+## 2026-12-30: review, passed
+
+By an agent that did not build it, with its own reading of upstream's records and code.
+
+- Records: all 236 techniques compared field by field with `db/technique` and `base.po`. Nine differ in spelling only.
+- Damage, order and effects: an own model of one turn, 235 techniques on both sides with four dice, with and without poison:
+  3760 cases, none different. A model broken on purpose gave 1610. Dreamwalk was watched apart from it, by its texts and health.
+- Saves: all 20 old names on a party and in the kennel, written by the version of `main`, load here, and that version loads our new save.
+  Loading writes nothing.
+- The page of the techniques, all of them: no text is cut off or lies on another.
+- Changed: an old Tackle becomes Gnaw, not Ram. Aardorn knew it together with Horn Attack, and lost one of its three techniques.
+
+### Difficulty with all four stories
+
+Own simulation, wins in 100 at level 7/9, 2000 battles each, today -> new. It replaces the table above, which was made before the
+statuses. The starters are Rockitten, Lambert, Nut, Tweesher and Agnite in equal parts.
+
+| Fight | Party | Strong | Random |
+| --- | --- | --- | --- |
+| Billie, Route 2 | alone | 35/47 -> 31/44 | 16/31 -> 13/24 |
+| Billie, Route 2 | with two | 63/93 -> 51/89 | 37/89 -> 26/71 |
+| Marion | alone | 36/61 -> 34/47 | 30/42 -> 11/26 |
+| Marion | with two | 70/100 -> 49/97 | 51/98 -> 21/74 |
+| Bobette | alone | 34/58 -> 30/42 | 24/39 -> 12/26 |
+| Bobette | with two | 72/93 -> 49/88 | 48/94 -> 24/68 |
+
+The starter counts for more than the level. Billie at level 7, alone, strong: Nut 99, Rockitten 47, Agnite 8, Lambert and Tweesher 0.

@@ -48,8 +48,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Shops | 8 | 8 | 0 | 0 | 0 |
 | Items | 73 | 33 | 40 | 0 | 0 |
 | Monsters | 275 | 275 | 0 | 0 | 0 |
-| Techniques | 235 | 37 | 190 | 8 | 0 |
-| Statuses | 30 | 0 | 0 | 28 | 2 |
+| Techniques | 235 | 235 | 0 | 0 | 0 |
+| Statuses | 30 | 30 | 0 | 0 | 0 |
 | Music | 13 | 12 | 0 | 0 | 1 |
 | Sounds played by events | 1 | 1 | 0 | 0 | 0 |
 
@@ -238,7 +238,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
 | add_monster | matches | 641 | paper_town, cotton_town, cotton_cafe and 47 more | No training points yet (0409). |
 | add_step_tracker | unverified | 2 | every map |  |
-| add_tech | matches | 12 | dojo2 | Techniques that our data lacks (demiurge, panjandrum) give a warning, and the battle goes on. |
+| add_tech | matches | 12 | dojo2 | The changed power, potency and accuracy are lost in a save. |
 | add_tracker | unverified | 7 | cotton_town, leather_town, flower_city and 2 more |  |
 | camera_position | matches | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
 | change_bg | differs | 14 | new game, bedroom, paper_scoop and 1 more | An R:G:B background becomes black, and there is no `item` category. The campaign uses neither. |
@@ -380,7 +380,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
-| statuses | differs | Three of upstream's 35 statuses exist. |
+| statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
@@ -405,7 +405,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |
-| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |
+| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the icons of statuses. |
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
@@ -1487,275 +1487,275 @@ Known by those monsters at some level, taught by an item, or given to a trainer.
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
 | peregrine | matches | dojo2 | db/technique/peregrine.yaml |  |
-| shapechange | differs | dojo2 | db/technique/shapechange.yaml | effect not ported: switch own_monster random |
+| shapechange | matches | dojo2 | db/technique/shapechange.yaml |  |
 | lightning_spheres | matches | dojo2 | db/technique/lightning_spheres.yaml |  |
 | radiance | matches | dojo2 | db/technique/radiance.yaml |  |
-| demiurge | missing | dojo2 | db/technique/demiurge.yaml |  |
-| salamander | differs | dojo2 | db/technique/salamander.yaml | range: upstream reach, ours melee |
-| sunburst | differs | dojo2 | db/technique/sunburst.yaml | effect not ported: give blinded enemy_monster |
-| oven | differs | dojo2 | db/technique/oven.yaml | power: upstream 1, ours 2, effect not ported: disappear fire_ball |
+| demiurge | matches | dojo2 | db/technique/demiurge.yaml |  |
+| salamander | matches | dojo2 | db/technique/salamander.yaml |  |
+| sunburst | matches | dojo2 | db/technique/sunburst.yaml |  |
+| oven | matches | dojo2 | db/technique/oven.yaml |  |
 | magma | matches | dojo2 | db/technique/magma.yaml |  |
-| panjandrum | missing | dojo2 | db/technique/panjandrum.yaml |  |
-| struggle | missing | paper_scoop | db/technique/struggle.yaml |  |
-| stick | differs | paper_scoop | db/technique/stick.yaml | range: upstream reach, ours melee |
-| clamp_on | differs | paper_scoop | db/technique/clamp_on.yaml | range: upstream special, ours ranged, effect not ported: give diehard own_monster, effect not ported: give grabbed enemy_monster |
-| mending | differs | paper_scoop | db/technique/mending.yaml | range: upstream special, ours ranged, effect not ported: healing |
-| tail_lash | differs | paper_scoop | db/technique/tail_lash.yaml | effect not ported: give flinching enemy_monster |
+| panjandrum | matches | dojo2 | db/technique/panjandrum.yaml |  |
+| struggle | matches | paper_scoop | db/technique/struggle.yaml |  |
+| stick | matches | paper_scoop | db/technique/stick.yaml |  |
+| clamp_on | matches | paper_scoop | db/technique/clamp_on.yaml |  |
+| mending | matches | paper_scoop | db/technique/mending.yaml |  |
+| tail_lash | matches | paper_scoop | db/technique/tail_lash.yaml |  |
 | mobbing | matches | paper_scoop | db/technique/mobbing.yaml |  |
-| stabilo | differs | paper_scoop | db/technique/stabilo.yaml | range: upstream reliable, ours ranged, power: upstream 1, ours 2.5, effect not ported: multiattack 3 |
-| overgrowth | differs | paper_scoop | db/technique/overgrowth.yaml | effect not ported: give grabbed enemy_monster |
-| all_in | differs | paper_scoop | db/technique/all_in.yaml | range: upstream touch, ours melee, effect not ported: give recover own_monster |
-| flower_bloom | differs | paper_scoop | db/technique/flower_bloom.yaml | effect not ported: splash 2 |
-| goad | differs | paper_scoop | db/technique/goad.yaml | effect not ported: give enraged enemy_monster |
-| flood | differs | paper_scoop | db/technique/flood.yaml | effect not ported: splash 2 |
-| geyser | differs | paper_scoop | db/technique/geyser.yaml | range: upstream special, ours ranged, power: upstream 0, ours 1.5, effect not ported: switch enemy_monster water |
-| grinding | differs | paper_scoop | db/technique/grinding.yaml | element: upstream earth,metal, ours earth |
-| flow | differs | paper_scoop | db/technique/flow.yaml | effect not ported: splash 2 |
-| boulder | differs | paper_scoop | db/technique/boulder.yaml | range: upstream special, ours ranged, effect not ported: give hardshell own_monster |
-| sand_spray | differs | paper_scoop | db/technique/sand_spray.yaml | range: upstream touch, ours melee, effect not ported: give blinded enemy_monster |
-| electroplate | differs | paper_scoop | db/technique/electroplate.yaml | range: upstream special, ours ranged, power: upstream 0, ours 1.5, effect not ported: switch enemy_monster metal |
-| stonehenge | differs | paper_scoop | db/technique/stonehenge.yaml | range: upstream reach, ours melee, effect not ported: splash 2 |
-| avalanche | differs | paper_scoop | db/technique/avalanche.yaml | effect not ported: give exhausted enemy_monster, effect not ported: splash 2 |
+| stabilo | matches | paper_scoop | db/technique/stabilo.yaml |  |
+| overgrowth | matches | paper_scoop | db/technique/overgrowth.yaml |  |
+| all_in | matches | paper_scoop | db/technique/all_in.yaml |  |
+| flower_bloom | matches | paper_scoop | db/technique/flower_bloom.yaml |  |
+| goad | matches | paper_scoop | db/technique/goad.yaml |  |
+| flood | matches | paper_scoop | db/technique/flood.yaml |  |
+| geyser | matches | paper_scoop | db/technique/geyser.yaml |  |
+| grinding | matches | paper_scoop | db/technique/grinding.yaml |  |
+| flow | matches | paper_scoop | db/technique/flow.yaml |  |
+| boulder | matches | paper_scoop | db/technique/boulder.yaml |  |
+| sand_spray | matches | paper_scoop | db/technique/sand_spray.yaml |  |
+| electroplate | matches | paper_scoop | db/technique/electroplate.yaml |  |
+| stonehenge | matches | paper_scoop | db/technique/stonehenge.yaml |  |
+| avalanche | matches | paper_scoop | db/technique/avalanche.yaml |  |
 | fire_ball | matches | paper_scoop | db/technique/fire_ball.yaml |  |
-| one_two | differs | paper_scoop | db/technique/one_two.yaml | range: upstream touch, ours melee |
-| fire_claw | differs | paper_scoop | db/technique/fire_claw.yaml | range: upstream reach, ours melee |
-| tinder | differs | paper_scoop | db/technique/tinder.yaml | range: upstream special, ours ranged |
-| eyebite | differs | paper_scoop | db/technique/eyebite.yaml | range: upstream special, ours ranged, effect not ported: give exhausted enemy_monster |
-| feint | differs | paper_scoop | db/technique/feint.yaml | effect not ported: give focused own_monster, effect not ported: remove positive enemy_monster |
-| shuriken | differs | paper_scoop | db/technique/shuriken.yaml | effect not ported: give diehard own_monster |
+| one_two | matches | paper_scoop | db/technique/one_two.yaml |  |
+| fire_claw | matches | paper_scoop | db/technique/fire_claw.yaml |  |
+| tinder | matches | paper_scoop | db/technique/tinder.yaml |  |
+| eyebite | matches | paper_scoop | db/technique/eyebite.yaml |  |
+| feint | matches | paper_scoop | db/technique/feint.yaml |  |
+| shuriken | matches | paper_scoop | db/technique/shuriken.yaml |  |
 | slice | matches | paper_scoop | db/technique/slice.yaml |  |
 | ram | matches | paper_town | db/technique/ram.yaml |  |
-| mudslide | differs | paper_town | db/technique/mudslide.yaml | effect not ported: give softened enemy_monster |
+| mudslide | matches | paper_town | db/technique/mudslide.yaml |  |
 | assault | matches | paper_town | db/technique/assault.yaml |  |
-| thunderball | differs | paper_town | db/technique/thunderball.yaml | effect not ported: give flinching enemy_monster |
-| glower | differs | paper_town | db/technique/glower.yaml | range: upstream special, ours ranged, effect not ported: give softened enemy_monster |
+| thunderball | matches | paper_town | db/technique/thunderball.yaml |  |
+| glower | matches | paper_town | db/technique/glower.yaml |  |
 | ice_claw | matches | paper_town | db/technique/ice_claw.yaml |  |
-| surge | differs | paper_town | db/technique/surge.yaml | effect not ported: remove positive own_monster |
-| stampede | differs | paper_town | db/technique/stampede.yaml | effect not ported: remove positive own_monster |
-| earthquake | differs | paper_town | db/technique/earthquake.yaml | range: upstream touch, ours melee |
-| biting_winds | differs | paper_town | db/technique/biting_winds.yaml | effect not ported: give softened enemy_monster |
+| surge | matches | paper_town | db/technique/surge.yaml |  |
+| stampede | matches | paper_town | db/technique/stampede.yaml |  |
+| earthquake | matches | paper_town | db/technique/earthquake.yaml |  |
+| biting_winds | matches | paper_town | db/technique/biting_winds.yaml |  |
 | sting | matches | paper_town | db/technique/sting.yaml |  |
-| blossom | differs | paper_town | db/technique/blossom.yaml | effect not ported: prop_healing own_monster 0.2 |
-| poison_courtship | differs | paper_town | db/technique/poison_courtship.yaml | range: upstream special, ours ranged |
-| splinter | differs | paper_town | db/technique/splinter.yaml | range: upstream reach, ours ranged, effect not ported: give blinded enemy_monster |
+| blossom | matches | paper_town | db/technique/blossom.yaml |  |
+| poison_courtship | matches | paper_town | db/technique/poison_courtship.yaml |  |
+| splinter | matches | paper_town | db/technique/splinter.yaml |  |
 | spit_poison | matches | paper_town | db/technique/spit_poison.yaml |  |
-| shadow_boxing | differs | paper_town | db/technique/shadow_boxing.yaml | range: upstream touch, ours melee |
-| invictus | differs | paper_town | db/technique/invictus.yaml | range: upstream touch, ours melee, effect not ported: give enraged own_monster, effect not ported: give grabbed enemy_monster |
+| shadow_boxing | matches | paper_town | db/technique/shadow_boxing.yaml |  |
+| invictus | matches | paper_town | db/technique/invictus.yaml |  |
 | bullet | matches | paper_town | db/technique/bullet.yaml |  |
-| static_field | differs | paper_town | db/technique/static_field.yaml | range: upstream special, ours ranged, effect not ported: give exhausted enemy_monster, effect not ported: give hardshell own_monster |
-| muddle | differs | paper_town | db/technique/muddle.yaml | range: upstream reach, ours melee, effect not ported: give focused own_team:enemy_team |
-| bubble_trap | differs | paper_town | db/technique/bubble_trap.yaml | range: upstream reach, ours melee, effect not ported: give grabbed enemy_monster:own_monster |
-| beam | differs | paper_town | db/technique/beam.yaml | effect not ported: give blinded enemy_monster |
-| thunderclap | differs | paper_town | db/technique/thunderclap.yaml | effect not ported: give exhausted enemy_monster |
-| peck | differs | paper_town | db/technique/peck.yaml | accuracy: upstream 1, ours 0.95, range: upstream reach, ours melee, power: upstream 1.25, ours 1.1 |
-| orbs | differs | paper_town | db/technique/orbs.yaml | effect not ported: switch enemy_monster random |
-| energy_field | differs | paper_town | db/technique/energy_field.yaml | range: upstream special, ours ranged, effect not ported: give charging own_monster, effect not ported: give exhausted enemy_monster |
-| icicle_spear | differs | paper_town | db/technique/icicle_spear.yaml | effect not ported: splash 2 |
-| font | differs | paper_town | db/technique/font.yaml | effect not ported: give recover own_monster |
-| chill_mist | differs | paper_town | db/technique/chill_mist.yaml | effect not ported: splash 2 |
-| snowstorm | differs | paper_town | db/technique/snowstorm.yaml | effect not ported: give exhausted enemy_monster, effect not ported: splash 2 |
-| gnaw | differs | paper_town | db/technique/gnaw.yaml | range: upstream touch, ours melee |
-| fume | differs | paper_town | db/technique/fume.yaml | range: upstream special, ours ranged, effect not ported: give enraged own_monster |
+| static_field | matches | paper_town | db/technique/static_field.yaml |  |
+| muddle | matches | paper_town | db/technique/muddle.yaml |  |
+| bubble_trap | matches | paper_town | db/technique/bubble_trap.yaml |  |
+| beam | matches | paper_town | db/technique/beam.yaml |  |
+| thunderclap | matches | paper_town | db/technique/thunderclap.yaml |  |
+| peck | matches | paper_town | db/technique/peck.yaml |  |
+| orbs | matches | paper_town | db/technique/orbs.yaml |  |
+| energy_field | matches | paper_town | db/technique/energy_field.yaml |  |
+| icicle_spear | matches | paper_town | db/technique/icicle_spear.yaml |  |
+| font | matches | paper_town | db/technique/font.yaml |  |
+| chill_mist | matches | paper_town | db/technique/chill_mist.yaml |  |
+| snowstorm | matches | paper_town | db/technique/snowstorm.yaml |  |
+| gnaw | matches | paper_town | db/technique/gnaw.yaml |  |
+| fume | matches | paper_town | db/technique/fume.yaml |  |
 | saber | matches | paper_town | db/technique/saber.yaml |  |
-| tooth_for_tooth | differs | paper_town | db/technique/tooth_for_tooth.yaml | power: upstream 0, ours 3, effect not ported: prop_damage own_monster 0.5, effect not ported: prop_damage enemy_monster 0.5 |
-| kindling_flame | differs | paper_town | db/technique/kindling_flame.yaml | effect not ported: give enraged own_monster |
-| energy_claws | differs | paper_town | db/technique/energy_claws.yaml | effect not ported: give sniping own_monster |
-| supernova | differs | paper_town | db/technique/supernova.yaml | effect not ported: give chargedup enemy_monster |
+| tooth_for_tooth | matches | paper_town | db/technique/tooth_for_tooth.yaml |  |
+| kindling_flame | matches | paper_town | db/technique/kindling_flame.yaml |  |
+| energy_claws | matches | paper_town | db/technique/energy_claws.yaml |  |
+| supernova | matches | paper_town | db/technique/supernova.yaml |  |
 | blade | matches | paper_town | db/technique/blade.yaml |  |
-| woodsmash | differs | paper_town | db/technique/woodsmash.yaml | element: upstream heroic,wood, ours heroic |
-| give_all | differs | paper_town | db/technique/give_all.yaml | effect not ported: give exhausted own_monster |
-| refresh | differs | paper_town | db/technique/refresh.yaml | range: upstream special, ours ranged, effect not ported: give recover own_monster, effect not ported: healing |
-| starfall | differs | paper_town | db/technique/starfall.yaml | effect not ported: give focused own_monster, effect not ported: remove positive enemy_monster |
+| woodsmash | matches | paper_town | db/technique/woodsmash.yaml |  |
+| give_all | matches | paper_town | db/technique/give_all.yaml |  |
+| refresh | matches | paper_town | db/technique/refresh.yaml |  |
+| starfall | matches | paper_town | db/technique/starfall.yaml |  |
 | water_blast | matches | paper_town | db/technique/water_blast.yaml |  |
 | energy_beam | matches | paper_town | db/technique/energy_beam.yaml |  |
 | hammerhead | matches | paper_town | db/technique/hammerhead.yaml |  |
-| berserk | differs | paper_town | db/technique/berserk.yaml | effect not ported: give enraged own_monster |
-| hibernate | differs | paper_town | db/technique/hibernate.yaml | range: upstream special, ours ranged, effect not ported: give noddingoff own_monster, effect not ported: prop_healing own_monster 0.66 |
-| petrify | differs | paper_town | db/technique/petrify.yaml | range: upstream special, ours ranged, effect not ported: give stuck enemy_monster |
-| fluff_up | differs | paper_town | db/technique/fluff_up.yaml | range: upstream special, ours ranged, effect not ported: give recover own_monster |
-| oedipus | differs | paper_town | db/technique/oedipus.yaml | range: upstream reach, ours melee, effect not ported: give slow own_monster, effect not ported: give confused enemy_monster |
+| berserk | matches | paper_town | db/technique/berserk.yaml |  |
+| hibernate | matches | paper_town | db/technique/hibernate.yaml |  |
+| petrify | matches | paper_town | db/technique/petrify.yaml |  |
+| fluff_up | matches | paper_town | db/technique/fluff_up.yaml |  |
+| oedipus | matches | paper_town | db/technique/oedipus.yaml |  |
 | whirlwind | matches | cotton_town | db/technique/whirlwind.yaml |  |
-| negation | differs | cotton_town | db/technique/negation.yaml | range: upstream special, ours ranged, effect not ported: give festering enemy_monster |
+| negation | matches | cotton_town | db/technique/negation.yaml |  |
 | gust | matches | cotton_town | db/technique/gust.yaml |  |
 | wing_tip | matches | cotton_town | db/technique/wing_tip.yaml |  |
 | punch | matches | cotton_town | db/technique/punch.yaml |  |
-| walls | differs | cotton_town | db/technique/walls.yaml | range: upstream touch, ours melee, effect not ported: give hardshell own_monster |
-| changeling | differs | cotton_town | db/technique/changeling.yaml | range: upstream special, ours ranged, effect not ported: give recover own_monster |
+| walls | matches | cotton_town | db/technique/walls.yaml |  |
+| changeling | matches | cotton_town | db/technique/changeling.yaml |  |
 | phantasmal_force | matches | cotton_town | db/technique/phantasmal_force.yaml |  |
-| clairaudience | differs | cotton_town | db/technique/clairaudience.yaml | range: upstream special, ours ranged, effect not ported: give feedback own_monster |
-| pseudopod | differs | cotton_town | db/technique/pseudopod.yaml | range: upstream reach, ours melee, effect not ported: give festering enemy_monster |
-| sylvan | differs | cotton_town | db/technique/sylvan.yaml | range: upstream special, ours ranged, power: upstream 0, ours 1.5, effect not ported: switch enemy_monster wood |
-| amnesia | differs | route2 | db/technique/amnesia.yaml | range: upstream reach, ours melee, effect not ported: give exhausted enemy_monster:own_monster |
-| sleep_bomb | differs | route2 | db/technique/sleep_bomb.yaml | range: upstream reach, ours melee, effect not ported: give noddingoff own_team:enemy_team |
-| breath | differs | route2 | db/technique/breath.yaml | range: upstream special, ours ranged, effect not ported: give noddingoff enemy_monster |
-| dreamwalk | differs | route2 | db/technique/dreamwalk.yaml | element: upstream cosmic,shadow, ours cosmic, range: upstream reliable, ours ranged |
-| arcane_eye | differs | route2 | db/technique/arcane_eye.yaml | range: upstream special, ours ranged, effect not ported: give elementalshield own_monster |
+| clairaudience | matches | cotton_town | db/technique/clairaudience.yaml |  |
+| pseudopod | matches | cotton_town | db/technique/pseudopod.yaml |  |
+| sylvan | matches | cotton_town | db/technique/sylvan.yaml |  |
+| amnesia | matches | route2 | db/technique/amnesia.yaml |  |
+| sleep_bomb | matches | route2 | db/technique/sleep_bomb.yaml |  |
+| breath | matches | route2 | db/technique/breath.yaml |  |
+| dreamwalk | matches | route2 | db/technique/dreamwalk.yaml |  |
+| arcane_eye | matches | route2 | db/technique/arcane_eye.yaml |  |
 | breathe_fire | matches | route2 | db/technique/breathe_fire.yaml |  |
-| ten_thousand_feathers | differs | route2 | db/technique/ten_thousand_feathers.yaml | effect not ported: give charging own_monster |
+| ten_thousand_feathers | matches | route2 | db/technique/ten_thousand_feathers.yaml |  |
 | flamethrower | matches | route2 | db/technique/flamethrower.yaml |  |
-| evasion | differs | route2 | db/technique/evasion.yaml | range: upstream special, ours ranged, effect not ported: give focused own_monster |
-| lick_lash | differs | route2 | db/technique/lick_lash.yaml | element: upstream normal,earth, ours normal, effect not ported: give flinching enemy_monster |
-| tonguespear | differs | route2 | db/technique/tonguespear.yaml | effect not ported: give lifeleech enemy_monster |
-| frighten | differs | route2 | db/technique/frighten.yaml | range: upstream special, ours ranged, effect not ported: give sniping enemy_monster |
-| buzz | differs | route2 | db/technique/buzz.yaml | effect not ported: give flinching enemy_monster |
-| perfect_cut | differs | route2 | db/technique/perfect_cut.yaml | range: upstream reliable, ours ranged |
-| lineage | differs | route2 | db/technique/lineage.yaml | range: upstream reach, ours melee |
-| viper | differs | route2 | db/technique/viper.yaml | range: upstream reliable, ours ranged |
-| take_cover | differs | citypark | db/technique/take_cover.yaml | range: upstream special, ours ranged, effect not ported: give sniping own_monster |
-| ants | differs | citypark | db/technique/ants.yaml | range: upstream special, ours ranged, power: upstream 0, ours 1.5, effect not ported: switch enemy_monster earth |
-| solar_synthesis | differs | citypark | db/technique/solar_synthesis.yaml | range: upstream special, ours ranged, effect not ported: photogenesis 6 12 18 |
-| sleeping_powder | differs | citypark | db/technique/sleeping_powder.yaml | range: upstream special, ours ranged, effect not ported: give noddingoff enemy_team |
-| fester | differs | citypark | db/technique/fester.yaml | range: upstream reach, ours melee, effect not ported: give festering own_monster, effect not ported: give festering enemy_monster |
-| quicksand | differs | citypark | db/technique/quicksand.yaml | range: upstream touch, ours melee, effect not ported: give stuck enemy_monster |
+| evasion | matches | route2 | db/technique/evasion.yaml |  |
+| lick_lash | matches | route2 | db/technique/lick_lash.yaml |  |
+| tonguespear | matches | route2 | db/technique/tonguespear.yaml |  |
+| frighten | matches | route2 | db/technique/frighten.yaml |  |
+| buzz | matches | route2 | db/technique/buzz.yaml |  |
+| perfect_cut | matches | route2 | db/technique/perfect_cut.yaml |  |
+| lineage | matches | route2 | db/technique/lineage.yaml |  |
+| viper | matches | route2 | db/technique/viper.yaml |  |
+| take_cover | matches | citypark | db/technique/take_cover.yaml |  |
+| ants | matches | citypark | db/technique/ants.yaml |  |
+| solar_synthesis | matches | citypark | db/technique/solar_synthesis.yaml |  |
+| sleeping_powder | matches | citypark | db/technique/sleeping_powder.yaml |  |
+| fester | matches | citypark | db/technique/fester.yaml |  |
+| quicksand | matches | citypark | db/technique/quicksand.yaml |  |
 | fledgling | matches | citypark | db/technique/fledgling.yaml |  |
-| electrical_storm | differs | citypark | db/technique/electrical_storm.yaml | effect not ported: splash 2 |
-| wall_of_steel | differs | leather_gym | db/technique/wall_of_steel.yaml | effect not ported: give hardshell own_monster |
-| suplex | differs | leather_gym | db/technique/suplex.yaml | effect not ported: give diehard own_monster, effect not ported: give exhausted enemy_monster |
-| strike | differs | leather_gym | db/technique/strike.yaml | range: upstream reliable, ours ranged, effect not ported: appear |
+| electrical_storm | matches | citypark | db/technique/electrical_storm.yaml |  |
+| wall_of_steel | matches | leather_gym | db/technique/wall_of_steel.yaml |  |
+| suplex | matches | leather_gym | db/technique/suplex.yaml |  |
+| strike | matches | leather_gym | db/technique/strike.yaml |  |
 | crystal | matches | leather_gym | db/technique/crystal.yaml |  |
-| time_crisis | differs | leather_gym | db/technique/time_crisis.yaml | effect not ported: give slow enemy_monster |
-| riposte | differs | leather_gym | db/technique/riposte.yaml | range: upstream special, ours melee, effect not ported: give retaliate own_monster |
-| terror | differs | leather_gym | db/technique/terror.yaml | range: upstream special, ours ranged, effect not ported: give lockdown enemy_monster |
-| undertaker | differs | leather_gym | db/technique/undertaker.yaml | effect not ported: give prickly enemy_monster, effect not ported: sacrifice 1 |
-| meltdown | differs | leather_gym | db/technique/meltdown.yaml | range: upstream reach, ours melee, effect not ported: give festering enemy_monster |
-| pouch | differs | leather_gym | db/technique/pouch.yaml | range: upstream special, ours ranged, effect not ported: cooldown_modifier own_monster 0 sort damage |
-| rock | differs | route3 | db/technique/rock.yaml | range: upstream touch, ours melee |
-| muck | differs | route3 | db/technique/muck.yaml | range: upstream reach, ours melee |
-| staff_smash | differs | route3 | db/technique/staff_smash.yaml | element: upstream metal,wood, ours metal |
-| divinity_beam | differs | route3 | db/technique/divinity_beam.yaml | effect not ported: give blinded enemy_monster |
-| constrict | differs | route3 | db/technique/constrict.yaml | range: upstream reliable, ours melee, effect not ported: give grabbed enemy_monster |
-| altitude | differs | route3 | db/technique/altitude.yaml | power: upstream 1, ours 2, effect not ported: disappear hawk |
-| one_million_talons | differs | route3 | db/technique/one_million_talons.yaml | effect not ported: give flinching enemy_monster |
-| tip | differs | route3 | db/technique/tip.yaml | effect not ported: give festering enemy_monster |
-| shrapnel | differs | route3 | db/technique/shrapnel.yaml | effect not ported: splash 2 |
-| tornado | differs | route3 | db/technique/tornado.yaml | effect not ported: give slow enemy_monster |
-| fiery | differs | route3 | db/technique/fiery.yaml | range: upstream special, ours ranged, effect not ported: switch enemy_monster fire |
-| suck_poison | differs | route3 | db/technique/suck_poison.yaml | effect not ported: transfer poison user_to_target |
-| rot | differs | route3 | db/technique/rot.yaml | range: upstream special, ours ranged |
+| time_crisis | matches | leather_gym | db/technique/time_crisis.yaml |  |
+| riposte | matches | leather_gym | db/technique/riposte.yaml |  |
+| terror | matches | leather_gym | db/technique/terror.yaml |  |
+| undertaker | matches | leather_gym | db/technique/undertaker.yaml |  |
+| meltdown | matches | leather_gym | db/technique/meltdown.yaml |  |
+| pouch | matches | leather_gym | db/technique/pouch.yaml |  |
+| rock | matches | route3 | db/technique/rock.yaml |  |
+| muck | matches | route3 | db/technique/muck.yaml |  |
+| staff_smash | matches | route3 | db/technique/staff_smash.yaml |  |
+| divinity_beam | matches | route3 | db/technique/divinity_beam.yaml |  |
+| constrict | matches | route3 | db/technique/constrict.yaml |  |
+| altitude | matches | route3 | db/technique/altitude.yaml |  |
+| one_million_talons | matches | route3 | db/technique/one_million_talons.yaml |  |
+| tip | matches | route3 | db/technique/tip.yaml |  |
+| shrapnel | matches | route3 | db/technique/shrapnel.yaml |  |
+| tornado | matches | route3 | db/technique/tornado.yaml |  |
+| fiery | matches | route3 | db/technique/fiery.yaml |  |
+| suck_poison | matches | route3 | db/technique/suck_poison.yaml |  |
+| rot | matches | route3 | db/technique/rot.yaml |  |
 | caustic_spray | matches | route3 | db/technique/caustic_spray.yaml |  |
-| lust | differs | route3 | db/technique/lust.yaml | range: upstream special, ours ranged, effect not ported: give charmed enemy_monster |
-| nest | differs | route3 | db/technique/nest.yaml | range: upstream special, ours ranged, effect not ported: give sniping own_monster, effect not ported: healing |
-| mystic_blending | differs | route3 | db/technique/mystic_blending.yaml | range: upstream special, ours ranged, effect not ported: give recover own_monster, effect not ported: give focused enemy_monster, effect not ported: healing |
-| platinum | differs | route3 | db/technique/platinum.yaml | effect not ported: give focused own_monster, effect not ported: give softened enemy_monster |
-| levitate | differs | wayfarer_inn1 | db/technique/levitate.yaml | range: upstream special, ours ranged, effect not ported: give sniping own_team:enemy_team |
-| battery_discharge | differs | wayfarer_inn1 | db/technique/battery_discharge.yaml | effect not ported: prop_healing own_monster 0.2 |
-| rust_bomb | differs | wayfarer_inn1 | db/technique/rust_bomb.yaml | effect not ported: splash 2 |
-| ruby | differs | wayfarer_inn1 | db/technique/ruby.yaml | range: upstream reach, ours melee |
-| greenstone | differs | wayfarer_inn1 | db/technique/greenstone.yaml | range: upstream touch, ours melee |
-| burrow_blast | differs | route4 | db/technique/burrow_blast.yaml | power: upstream 1, ours 2, effect not ported: disappear strike |
-| fungal_spore | differs | route4 | db/technique/fungal_spore.yaml | range: upstream touch, ours melee, effect not ported: give lifeleech enemy_monster |
-| hallucinogen_spore | differs | route4 | db/technique/hallucinogen_spore.yaml | element: upstream cosmic,wood, ours cosmic, effect not ported: give confused enemy_monster |
-| mind_explosion | differs | route4 | db/technique/mind_explosion.yaml | element: upstream cosmic,wood, ours cosmic, effect not ported: give exhausted own_monster, effect not ported: give confused enemy_monster |
-| web | differs | route4 | db/technique/web.yaml | effect not ported: give grabbed enemy_monster |
+| lust | matches | route3 | db/technique/lust.yaml |  |
+| nest | matches | route3 | db/technique/nest.yaml |  |
+| mystic_blending | matches | route3 | db/technique/mystic_blending.yaml |  |
+| platinum | matches | route3 | db/technique/platinum.yaml |  |
+| levitate | matches | wayfarer_inn1 | db/technique/levitate.yaml |  |
+| battery_discharge | matches | wayfarer_inn1 | db/technique/battery_discharge.yaml |  |
+| rust_bomb | matches | wayfarer_inn1 | db/technique/rust_bomb.yaml |  |
+| ruby | matches | wayfarer_inn1 | db/technique/ruby.yaml |  |
+| greenstone | matches | wayfarer_inn1 | db/technique/greenstone.yaml |  |
+| burrow_blast | matches | route4 | db/technique/burrow_blast.yaml |  |
+| fungal_spore | matches | route4 | db/technique/fungal_spore.yaml |  |
+| hallucinogen_spore | matches | route4 | db/technique/hallucinogen_spore.yaml |  |
+| mind_explosion | matches | route4 | db/technique/mind_explosion.yaml |  |
+| web | matches | route4 | db/technique/web.yaml |  |
 | leaf_stab | matches | flower_city | db/technique/leaf_stab.yaml |  |
-| leaf_barrage | differs | flower_city | db/technique/leaf_barrage.yaml | range: upstream reach, ours melee, power: upstream 1.3, ours 2, effect not ported: multiattack 2 |
-| chameleon | differs | flower_city | db/technique/chameleon.yaml | range: upstream special, ours ranged, effect not ported: give hardshell own_monster, effect not ported: switch own_monster wood |
-| torch | differs | flower_city | db/technique/torch.yaml | range: upstream reach, ours melee, effect not ported: give flinching enemy_monster |
+| leaf_barrage | matches | flower_city | db/technique/leaf_barrage.yaml |  |
+| chameleon | matches | flower_city | db/technique/chameleon.yaml |  |
+| torch | matches | flower_city | db/technique/torch.yaml |  |
 | lava | matches | flower_city | db/technique/lava.yaml |  |
-| wallow | differs | flower_city | db/technique/wallow.yaml | range: upstream special, ours ranged, effect not ported: give focused own_monster, effect not ported: healing |
-| canine | differs | flower_city | db/technique/canine.yaml | range: upstream special, ours ranged, effect not ported: give wild enemy_monster |
-| tsunami | differs | flower_city | db/technique/tsunami.yaml | range: upstream reach, ours melee |
-| sands_of_time | differs | flower_city | db/technique/sands_of_time.yaml | element: upstream earth,cosmic, ours earth, range: upstream touch, ours melee, effect not ported: give slow enemy_monster |
-| entomb | differs | flower_city | db/technique/entomb.yaml | element: upstream earth,shadow, ours earth |
+| wallow | matches | flower_city | db/technique/wallow.yaml |  |
+| canine | matches | flower_city | db/technique/canine.yaml |  |
+| tsunami | matches | flower_city | db/technique/tsunami.yaml |  |
+| sands_of_time | matches | flower_city | db/technique/sands_of_time.yaml |  |
+| entomb | matches | flower_city | db/technique/entomb.yaml |  |
 | strangulation | matches | flower_city | db/technique/strangulation.yaml |  |
 | water_bullet | matches | flower_city | db/technique/water_bullet.yaml |  |
 | kraken | matches | flower_city | db/technique/kraken.yaml |  |
-| stone_rot | differs | flower_petshop | db/technique/stone_rot.yaml | range: upstream special, ours ranged |
-| infectious_bite | differs | routea | db/technique/infectious_bite.yaml | element: upstream venom,wood, ours venom, range: upstream touch, ours melee, effect not ported: give festering enemy_monster |
-| flower_armor | differs | routea | db/technique/flower_armor.yaml | range: upstream special, ours ranged, effect not ported: give elementalshield own_monster |
-| cutting_leaves | differs | routea | db/technique/cutting_leaves.yaml | effect not ported: give grabbed enemy_monster |
-| proboscis | differs | routea | db/technique/proboscis.yaml | range: upstream reach, ours melee, effect not ported: give lifeleech enemy_monster, effect not ported: splash 2 |
-| venomous_tentacle | differs | routea | db/technique/venomous_tentacle.yaml | range: upstream reach, ours melee |
-| shadow_blast | differs | routea | db/technique/shadow_blast.yaml | effect not ported: prop_healing own_monster 0.2 |
-| diet | differs | routea | db/technique/diet.yaml | range: upstream special, ours ranged, effect not ported: give diehard own_monster |
-| life_surge | differs | routea | db/technique/life_surge.yaml | range: upstream special, ours ranged, effect not ported: give chargedup own_monster, effect not ported: healing |
-| rocky_barrage | differs | routea | db/technique/rocky_barrage.yaml | power: upstream 1, ours 2.5, effect not ported: multiattack 3 |
-| frostbite | differs | routea | db/technique/frostbite.yaml | range: upstream reach, ours melee, effect not ported: splash 2 |
-| crushing_bite | differs | routea | db/technique/crushing_bite.yaml | range: upstream touch, ours melee, effect not ported: give stuck enemy_monster |
-| steel_jaws | differs | routea | db/technique/steel_jaws.yaml | range: upstream touch, ours melee |
-| wall_fire | differs | mansion | db/technique/wall_fire.yaml | range: upstream reach, ours melee, effect not ported: give elementalshield own_monster |
+| stone_rot | matches | flower_petshop | db/technique/stone_rot.yaml |  |
+| infectious_bite | matches | routea | db/technique/infectious_bite.yaml |  |
+| flower_armor | matches | routea | db/technique/flower_armor.yaml |  |
+| cutting_leaves | matches | routea | db/technique/cutting_leaves.yaml |  |
+| proboscis | matches | routea | db/technique/proboscis.yaml |  |
+| venomous_tentacle | matches | routea | db/technique/venomous_tentacle.yaml |  |
+| shadow_blast | matches | routea | db/technique/shadow_blast.yaml |  |
+| diet | matches | routea | db/technique/diet.yaml |  |
+| life_surge | matches | routea | db/technique/life_surge.yaml |  |
+| rocky_barrage | matches | routea | db/technique/rocky_barrage.yaml |  |
+| frostbite | matches | routea | db/technique/frostbite.yaml |  |
+| crushing_bite | matches | routea | db/technique/crushing_bite.yaml |  |
+| steel_jaws | matches | routea | db/technique/steel_jaws.yaml |  |
+| wall_fire | matches | mansion | db/technique/wall_fire.yaml |  |
 | midnight_mantle | matches | mansion | db/technique/midnight_mantle.yaml |  |
-| blood_bond | differs | mansion | db/technique/blood_bond.yaml | range: upstream touch, ours melee, effect not ported: give lifeleech enemy_monster:own_monster |
-| mind_vise | differs | mansion | db/technique/mind_vise.yaml | effect not ported: give stuck enemy_monster |
-| pit | differs | mansion_basement | db/technique/pit.yaml | range: upstream touch, ours melee, effect not ported: give harpooned enemy_monster |
-| revenge_stance | differs | mansion_top | db/technique/revenge_stance.yaml | range: upstream special, ours ranged, effect not ported: give revenge enemy_monster |
-| needle | differs | mansion_top | db/technique/needle.yaml | element: upstream metal,wood, ours metal |
-| thorn_burst | differs | mansion_top | db/technique/thorn_burst.yaml | effect not ported: give stuck enemy_monster |
-| magnetic_body | differs | dojo2 | db/technique/magnetic_body.yaml | element: upstream lightning,metal, ours lightning, effect not ported: give grabbed own_monster:enemy_monster |
-| roll | differs | dojo2 | db/technique/roll.yaml | effect not ported: give hardshell own_monster |
-| rift_dash | differs | dojo2 | db/technique/rift_dash.yaml | element: upstream lightning,cosmic, ours lightning, power: upstream 1, ours 2, effect not ported: disappear strike |
+| blood_bond | matches | mansion | db/technique/blood_bond.yaml |  |
+| mind_vise | matches | mansion | db/technique/mind_vise.yaml |  |
+| pit | matches | mansion_basement | db/technique/pit.yaml |  |
+| revenge_stance | matches | mansion_top | db/technique/revenge_stance.yaml |  |
+| needle | matches | mansion_top | db/technique/needle.yaml |  |
+| thorn_burst | matches | mansion_top | db/technique/thorn_burst.yaml |  |
+| magnetic_body | matches | dojo2 | db/technique/magnetic_body.yaml |  |
+| roll | matches | dojo2 | db/technique/roll.yaml |  |
+| rift_dash | matches | dojo2 | db/technique/rift_dash.yaml |  |
 | battery_acid | matches | dojo2 | db/technique/battery_acid.yaml |  |
-| air_chain | differs | dojo2 | db/technique/air_chain.yaml | range: upstream reach, ours melee, power: upstream 1, ours 2.5, effect not ported: multiattack 3 |
-| slime | differs | dojo2 | db/technique/slime.yaml | range: upstream reach, ours melee, effect not ported: give festering enemy_monster |
+| air_chain | matches | dojo2 | db/technique/air_chain.yaml |  |
+| slime | matches | dojo2 | db/technique/slime.yaml |  |
 | lantern | matches | dojo2 | db/technique/lantern.yaml |  |
-| blood_nets | differs | dojo2 | db/technique/blood_nets.yaml | range: upstream special, ours ranged, effect not ported: give lifeleech enemy_monster |
-| overfeed | differs | dojo3 | db/technique/overfeed.yaml | range: upstream special, ours ranged, effect not ported: give slow enemy_monster |
-| trample | differs | dojo3 | db/technique/trample.yaml | effect not ported: give stuck enemy_monster |
-| insanity | differs | dojo3 | db/technique/insanity.yaml | range: upstream special, ours ranged, effect not ported: give diehard enemy_monster |
-| horn | differs | dojo3 | db/technique/horn.yaml | range: upstream touch, ours melee |
-| sudden_glow | differs | dojo3 | db/technique/sudden_glow.yaml | range: upstream special, ours ranged, effect not ported: give focused enemy_monster, effect not ported: give recover own_monster, effect not ported: healing |
-| fire_shield | differs | dojo3 | db/technique/fire_shield.yaml | range: upstream special, ours ranged, effect not ported: give elementalshield own_monster |
-| conjurer | differs | dojo3 | db/technique/conjurer.yaml | range: upstream special, ours ranged, effect not ported: give grabbed enemy_monster |
-| pyrokinesis | differs | dojo3 | db/technique/pyrokinesis.yaml | element: upstream fire,cosmic, ours fire |
-| pollen_blast | differs | dojo3 | db/technique/pollen_blast.yaml | effect not ported: give confused enemy_monster |
-| ring | missing | dojo3 | db/technique/ring.yaml |  |
-| gold_digger | differs | nimrod_middle | db/technique/gold_digger.yaml | effect not ported: money |
-| firestorm | differs | dryadsgrove | db/technique/firestorm.yaml | range: upstream reach, ours melee |
-| electric_multibite | differs | dryadsgrove | db/technique/electric_multibite.yaml | range: upstream touch, ours melee, power: upstream 1.2, ours 2.4, effect not ported: give slow enemy_monster, effect not ported: multiattack 2 |
-| barking | differs | dryadsgrove | db/technique/barking.yaml | range: upstream special, ours ranged, effect not ported: give flinching enemy_monster |
+| blood_nets | matches | dojo2 | db/technique/blood_nets.yaml |  |
+| overfeed | matches | dojo3 | db/technique/overfeed.yaml |  |
+| trample | matches | dojo3 | db/technique/trample.yaml |  |
+| insanity | matches | dojo3 | db/technique/insanity.yaml |  |
+| horn | matches | dojo3 | db/technique/horn.yaml |  |
+| sudden_glow | matches | dojo3 | db/technique/sudden_glow.yaml |  |
+| fire_shield | matches | dojo3 | db/technique/fire_shield.yaml |  |
+| conjurer | matches | dojo3 | db/technique/conjurer.yaml |  |
+| pyrokinesis | matches | dojo3 | db/technique/pyrokinesis.yaml |  |
+| pollen_blast | matches | dojo3 | db/technique/pollen_blast.yaml |  |
+| ring | matches | dojo3 | db/technique/ring.yaml |  |
+| gold_digger | matches | nimrod_middle | db/technique/gold_digger.yaml |  |
+| firestorm | matches | dryadsgrove | db/technique/firestorm.yaml |  |
+| electric_multibite | matches | dryadsgrove | db/technique/electric_multibite.yaml |  |
+| barking | matches | dryadsgrove | db/technique/barking.yaml |  |
 | ice_storm | matches | dryadsgrove | db/technique/ice_storm.yaml |  |
-| egg_smash | differs | scoop1 | db/technique/egg_smash.yaml | element: upstream normal,sky, ours normal |
-| acid | differs | candy_house2 | db/technique/acid.yaml | range: upstream reliable, ours ranged |
-| cat_calling | differs | greenwash | db/technique/cat_calling.yaml | range: upstream special, ours ranged, effect not ported: give charmed enemy_monster |
-| ice_shield | differs | candy_hospital1 | db/technique/ice_shield.yaml | range: upstream special, ours ranged, effect not ported: give elementalshield own_monster, effect not ported: give slow enemy_monster |
-| laser_beam | differs | dragonscave | db/technique/laser_beam.yaml | element: upstream lightning,metal, ours lightning, effect not ported: give blinded enemy_monster |
-| adamantine | differs | routee | db/technique/adamantine.yaml | range: upstream touch, ours melee |
-| webs_wind | differs | timber_walledgarden1 | db/technique/webs_wind.yaml | power: upstream 0.5, ours 2, effect not ported: give slow enemy_monster, effect not ported: multiattack 5 |
-| neutralize | differs | timber_walledgarden1 | db/technique/neutralize.yaml | range: upstream special, ours ranged, effect not ported: remove all own_monster:enemy_monster, effect not ported: reverse enemy_team:own_team |
-| gourmet | differs | flower_petshop | db/technique/gourmet.yaml | range: upstream special, ours ranged, effect not ported: give recover own_monster, effect not ported: healing |
-| snowball | missing | route4 | db/technique/snowball.yaml |  |
-| lock_horns | missing | route4 | db/technique/lock_horns.yaml |  |
-| depth_charge | differs | flower_petshop | db/technique/depth_charge.yaml | power: upstream 1, ours 3, effect not ported: disappear strike |
-| combat_clone | differs | dojo2 | db/technique/combat_clone.yaml | power: upstream 1, ours 0, effect not ported: foresight 3, effect not ported: give elementalshield own_monster |
-| damage_division | differs | dojo2 | db/technique/damage_division.yaml | element: upstream normal,wood, ours normal, range: upstream special, ours ranged, effect not ported: prop_healing own_monster 0.5 |
-| vorpal | differs | route4 | db/technique/vorpal.yaml | effect not ported: give revenge enemy_monster |
-| ubuntu | missing | mansion_top | db/technique/ubuntu.yaml |  |
-| scope | missing | dojo3 | db/technique/scope.yaml |  |
+| egg_smash | matches | scoop1 | db/technique/egg_smash.yaml |  |
+| acid | matches | candy_house2 | db/technique/acid.yaml |  |
+| cat_calling | matches | greenwash | db/technique/cat_calling.yaml |  |
+| ice_shield | matches | candy_hospital1 | db/technique/ice_shield.yaml |  |
+| laser_beam | matches | dragonscave | db/technique/laser_beam.yaml |  |
+| adamantine | matches | routee | db/technique/adamantine.yaml |  |
+| webs_wind | matches | timber_walledgarden1 | db/technique/webs_wind.yaml |  |
+| neutralize | matches | timber_walledgarden1 | db/technique/neutralize.yaml |  |
+| gourmet | matches | flower_petshop | db/technique/gourmet.yaml |  |
+| snowball | matches | route4 | db/technique/snowball.yaml |  |
+| lock_horns | matches | route4 | db/technique/lock_horns.yaml |  |
+| depth_charge | matches | flower_petshop | db/technique/depth_charge.yaml |  |
+| combat_clone | matches | dojo2 | db/technique/combat_clone.yaml |  |
+| damage_division | matches | dojo2 | db/technique/damage_division.yaml |  |
+| vorpal | matches | route4 | db/technique/vorpal.yaml |  |
+| ubuntu | matches | mansion_top | db/technique/ubuntu.yaml |  |
+| scope | matches | dojo3 | db/technique/scope.yaml |  |
 
 ## Statuses
 
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
-| recover | missing | dojo2 | db/status/recover.yaml |  |
-| confused | missing | dojo2 | db/status/confused.yaml |  |
-| poison | unverified | dojo2 | db/status/poison.yaml | ours is written by hand |
-| blinded | missing | dojo2 | db/status/blinded.yaml |  |
-| diehard | missing | paper_scoop | db/status/diehard.yaml |  |
-| grabbed | missing | paper_scoop | db/status/grabbed.yaml |  |
-| flinching | missing | paper_scoop | db/status/flinching.yaml |  |
-| enraged | missing | paper_scoop | db/status/enraged.yaml |  |
-| hardshell | missing | paper_scoop | db/status/hardshell.yaml |  |
-| exhausted | missing | paper_scoop | db/status/exhausted.yaml |  |
-| burn | unverified | paper_scoop | db/status/burn.yaml | ours is written by hand |
-| focused | missing | paper_scoop | db/status/focused.yaml |  |
-| softened | missing | paper_town | db/status/softened.yaml |  |
-| charging | missing | paper_town | db/status/charging.yaml |  |
-| sniping | missing | paper_town | db/status/sniping.yaml |  |
-| chargedup | missing | paper_town | db/status/chargedup.yaml |  |
-| noddingoff | missing | paper_town | db/status/noddingoff.yaml |  |
-| stuck | missing | paper_town | db/status/stuck.yaml |  |
-| slow | missing | paper_town | db/status/slow.yaml |  |
-| festering | missing | cotton_town | db/status/festering.yaml |  |
-| feedback | missing | cotton_town | db/status/feedback.yaml |  |
-| elementalshield | missing | route2 | db/status/elementalshield.yaml |  |
-| lifeleech | missing | route2 | db/status/lifeleech.yaml |  |
-| retaliate | missing | leather_gym | db/status/retaliate.yaml |  |
-| lockdown | missing | leather_gym | db/status/lockdown.yaml |  |
-| prickly | missing | leather_gym | db/status/prickly.yaml |  |
-| charmed | missing | route3 | db/status/charmed.yaml |  |
-| wild | missing | flower_city | db/status/wild.yaml |  |
-| harpooned | missing | mansion_basement | db/status/harpooned.yaml |  |
-| revenge | missing | mansion_top | db/status/revenge.yaml |  |
+| recover | matches | dojo2 | db/status/recover.yaml |  |
+| confused | matches | dojo2 | db/status/confused.yaml |  |
+| poison | matches | dojo2 | db/status/poison.yaml |  |
+| blinded | matches | dojo2 | db/status/blinded.yaml |  |
+| diehard | matches | paper_scoop | db/status/diehard.yaml |  |
+| grabbed | matches | paper_scoop | db/status/grabbed.yaml |  |
+| flinching | matches | paper_scoop | db/status/flinching.yaml |  |
+| enraged | matches | paper_scoop | db/status/enraged.yaml |  |
+| hardshell | matches | paper_scoop | db/status/hardshell.yaml |  |
+| exhausted | matches | paper_scoop | db/status/exhausted.yaml |  |
+| burn | matches | paper_scoop | db/status/burn.yaml |  |
+| focused | matches | paper_scoop | db/status/focused.yaml |  |
+| softened | matches | paper_town | db/status/softened.yaml |  |
+| charging | matches | paper_town | db/status/charging.yaml |  |
+| sniping | matches | paper_town | db/status/sniping.yaml |  |
+| chargedup | matches | paper_town | db/status/chargedup.yaml |  |
+| noddingoff | matches | paper_town | db/status/noddingoff.yaml |  |
+| stuck | matches | paper_town | db/status/stuck.yaml |  |
+| slow | matches | paper_town | db/status/slow.yaml |  |
+| festering | matches | cotton_town | db/status/festering.yaml |  |
+| feedback | matches | cotton_town | db/status/feedback.yaml |  |
+| elementalshield | matches | route2 | db/status/elementalshield.yaml |  |
+| lifeleech | matches | route2 | db/status/lifeleech.yaml |  |
+| retaliate | matches | leather_gym | db/status/retaliate.yaml |  |
+| lockdown | matches | leather_gym | db/status/lockdown.yaml |  |
+| prickly | matches | leather_gym | db/status/prickly.yaml |  |
+| charmed | matches | route3 | db/status/charmed.yaml |  |
+| wild | matches | flower_city | db/status/wild.yaml |  |
+| harpooned | matches | mansion_basement | db/status/harpooned.yaml |  |
+| revenge | matches | mansion_top | db/status/revenge.yaml |  |
 
 ## Music
 
