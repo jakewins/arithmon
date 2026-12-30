@@ -103,15 +103,16 @@ function makeBuild(): Task {
     tens ? `${count(tens, "ten")} is $${tens * 10}$.` : "No tens: put a $0$ there.",
     ...(ones ? [] : ["No ones: put a $0$ there."]),
   ];
-  // The 0 left out, two digits swapped, or one digit wrong.
+  // The 0 left out, the hundreds written out (7006 for 706), two digits swapped, or one digit wrong.
   const mistakes = [
     ...(tens && ones ? [] : [Number(digits.filter(Boolean).join(""))]),
     ...shuffle([
+      hundreds * 1000 + tens * 10 + ones,
       toNumber([hundreds, ones, tens]),
       toNumber([ones, tens, hundreds]),
       toNumber([tens, hundreds, ones]),
     ]),
-    ...shuffle([n - 100, n + 100, n - 10, n + 10]),
+    ...shuffle([n - 100, n + 100, n - 10, n + 10].filter((other) => other < 1000)),
   ];
   return {
     variant: "build",
@@ -122,7 +123,7 @@ function makeBuild(): Task {
       lines.join("\n"),
       `${toSum(digits).slice(0, -1)} = ${n}$.\nThe answer is $${n}$.`,
     ],
-    widget: Math.random() < 0.5 ? makeRadioWidget(n, 10, 999, mistakes) : undefined,
+    widget: Math.random() < 0.5 ? makeRadioWidget(n, 10, 9999, mistakes) : undefined,
   };
 }
 

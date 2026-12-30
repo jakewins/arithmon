@@ -46,6 +46,18 @@ describe("2.NBT.A.1 problem generator", () => {
     expect(faulty.slice(0, 3)).toEqual([]);
   });
 
+  it("has numbers over 999 only in a wrong choice", () => {
+    const largest = (texts: string[]) => Math.max(...texts.join(" ").match(/\d+/g)!.map(Number));
+    const faulty = PROBLEMS.filter(
+      ({ question, hints, answer }) => largest([question, ...hints, answer]) > 999,
+    );
+    expect(faulty.slice(0, 3)).toEqual([]);
+    const writtenOut = withVariant("build").filter(({ choices, answer }) =>
+      choices.includes(`${answer[0]}0${answer.slice(1)}`),
+    );
+    expect(writtenOut.length).toBeGreaterThan(100);
+  });
+
   it("keeps the lines of the hints, and has the answer only in the last one", () => {
     const parts = PROBLEMS.map(({ hints, answer }) => ({ hints, answer }));
     const faulty = different(parts).filter(({ hints, answer }) => {
