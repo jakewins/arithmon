@@ -33,13 +33,13 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 62 | 36 | 0 | 0 |
-| Events | 2449 | 2174 | 99 | 176 | 0 |
+| Events | 2449 | 2176 | 99 | 174 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 35 | 24 | 20 | 8 |
-| Conditions | 39 | 12 | 8 | 4 | 15 |
+| Actions | 87 | 35 | 24 | 19 | 9 |
+| Conditions | 39 | 12 | 8 | 3 | 16 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
-| Screens | 23 | 4 | 13 | 6 | 0 |
+| Screens | 23 | 4 | 14 | 5 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 207 | 0 | 8 | 0 |
 | Signs and objects | 182 | 166 | 10 | 6 | 0 |
@@ -86,7 +86,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
 | citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
-| leather_town | differs |  | 56 | 53 / 2 / 1 | matches |  |
+| leather_town | differs |  | 56 | 54 / 2 / 0 | matches |  |
 | leather_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
@@ -99,7 +99,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | wayfarer_inn1 | matches |  | 43 | 43 / 0 / 0 | matches |  |
 | wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | route4 | matches |  | 56 | 56 / 0 / 0 | matches |  |
-| flower_city | differs |  | 74 | 65 / 0 / 9 | matches |  |
+| flower_city | differs |  | 74 | 66 / 0 / 8 | matches |  |
 | flower_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
 | flower_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | flower_petshop | matches |  | 16 | 16 / 0 / 0 | matches |  |
@@ -236,7 +236,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246). |
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
 | add_tech | matches | 12 | dojo2 | Techniques that our data lacks (demiurge, panjandrum) give a warning, and the battle goes on. |
-| add_tracker | missing | 7 | cotton_town, leather_town, flower_city and 2 more | Not registered. An event that names it breaks. |
+| add_tracker | unverified | 7 | cotton_town, leather_town, flower_city and 2 more |  |
 | camera_position | matches | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
 | change_bg | differs | 14 | new game, bedroom, paper_scoop and 1 more | An R:G:B background becomes black, and there is no `item` category. The campaign uses neither. |
 | change_bg_char | differs | 3 | bedroom, omnichannel4 | 153 of 431 characters have no battle picture here and show their map picture at twice its size. The campaign shows only the CEO, who has one. |
@@ -359,7 +359,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | step_tracker | differs | 1 | every map | Always false. |
 | tile_property_updated | differs | 2 | every map | Reads a flag, not a tile. |
 | time_is | matches | 43 | paper_town, route1, cotton_town and 17 more | Every fact of the clock, with equals only: the campaign uses nothing else. Another operator is an error. |
-| tracker | missing | 5 | leather_town, flower_city, timber_town and 1 more | Not registered. An event that names it breaks. |
+| tracker | unverified | 5 | leather_town, flower_city, timber_town and 1 more |  |
 | variable_set | unverified | 728 | new game, bedroom, paper_scoop and 70 more |  |
 
 ## Engine: mechanics
@@ -396,7 +396,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The phone (0265) and missions (0275) are missing. |
+| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). Missions (0275) are missing. |
 | party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet. |
 | monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412). |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
@@ -409,7 +409,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
-| phone | missing | states/phone*.py: map, contacts, banking, radio |
+| phone | differs | The phone and its map (0265), with a map drawn by us. Banking, contacts and radio are missing. |
 | missions | missing | states/mission.py |
 | trading | missing | states/transition_trading.py |
 | daycare | missing | states/daycare.py |
