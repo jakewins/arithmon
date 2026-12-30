@@ -46,3 +46,15 @@ Median problem, and 10 to 90% of 300 players:
 - The limits of `skilltree.test.ts` (STORY-0547 and 0549) hold with 26 skills.
 
 **Small:** with few real mistakes in range, some choices are only near the answer.
+
+## 2026-12-30: Review passed
+
+- Own solver, 80,000 stories: it reads the text of each of the 11 kinds and both harder wordings, and always gets the marked answer. The right choice is each of the four sizes in 24 to 25%.
+- Read 221 stories, 17 or so of each kind. All make sense, with one right answer, right plurals and no pronoun for a child. In the harder wording the first hint says who has more ("Omar has more.").
+- Hints: each step follows, the split is explained ("Now take away 6 more: first 5, then 1."), and "The answer is" comes only in the last one. The first hint, the story in short with its equation, is clearer than the story again.
+- At 256 by 144 with the longest names and numbers, all hints and both widgets: 274 pictures, 0 faults. The longest hint line wraps and fits.
+- A whole battle with only these stories. 12 old saves through the real Load screen: nothing lost.
+- With 26 skills he first meets it at problem 81 (63-101) at 85% right, and never right after another new skill.
+- Limits of STORY-0547 with 26 skills, own simulation: a struggler has 51.7% right (longest wrong run 7), one weak branch 59 to 60%, Kindergarten 6.2% at 85% right, longest wait 119 problems (130 at most). The two known exceptions are as before: the weakest profile 47.0%, a weak OA branch with Kindergarten 52.9%.
+
+**Changed in the review:** Joy instead of Nia. "Nia has 12 more than Mia" is hard to read for a first grader.
