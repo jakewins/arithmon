@@ -84,6 +84,26 @@ describe("K.OA.A.2 problem generator", () => {
     }
   });
 
+  it("has few zeros, on either side of plus, and all other pairs equally often", () => {
+    const counts = new Map<string, number>();
+    let zeros = 0;
+    for (let i = 0; i < 5000; i++) {
+      const [, a, sign, b] = generate().question.content.match(/(\d+) ([+-]) (\d+)/)!;
+      const pair = `${a} ${sign} ${b}`;
+      if (a === "0" || b === "0") zeros++;
+      counts.set(pair, (counts.get(pair) ?? 0) + 1);
+    }
+    expect(zeros).toBeLessThanOrEqual(500);
+    expect([...counts.keys()].some((pair) => pair.startsWith("0 +"))).toBe(true);
+    expect([...counts.keys()].some((pair) => pair.endsWith("+ 0"))).toBe(true);
+    for (const sign of ["+", "-"]) {
+      const found = [...counts].filter(([pair]) => pair.includes(sign) && !/\b0\b/.test(pair));
+      expect(found.length).toBe(sign === "+" ? 45 : 55);
+      const sizes = found.map(([, count]) => count);
+      expect(Math.max(...sizes)).toBeLessThan(5 * Math.min(...sizes));
+    }
+  });
+
   it("produces both addition and subtraction problems", () => {
     const ops = new Set<string>();
     for (let i = 0; i < 100; i++) {

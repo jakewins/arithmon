@@ -47,12 +47,10 @@ describe("K.OA.A.4 problem generator", () => {
     }
   });
 
-  it("answer is always between 0 and 9", () => {
-    for (let i = 0; i < 1000; i++) {
-      const answer = getAnswer(generate());
-      expect(answer).toBeGreaterThanOrEqual(0);
-      expect(answer).toBeLessThanOrEqual(9);
-    }
+  it("given number and answer go from 1 to 9", () => {
+    const answers = Array.from({ length: 1000 }, () => getAnswer(generate()));
+    // The given number is 10 minus the answer, see above.
+    expect([...new Set(answers)].sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
   });
 
   it("produces both numeric-input and radio widget types", () => {

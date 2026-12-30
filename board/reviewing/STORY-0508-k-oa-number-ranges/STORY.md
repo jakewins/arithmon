@@ -69,8 +69,8 @@ Stories 0500-0506. In the K lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] K.OA.A.4 never uses 0 or 10 as the given number.
-- [ ] At most 10% of K.OA.A.5 and K.OA.A.2 problems contain a 0 operand (5,000 samples).
-- [ ] A test samples at least 1,000 problems from each generator. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts K.OA.A.5 K.OA.A.2 K.OA.A.4` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] K.OA.A.4 never uses 0 or 10 as the given number.
+- [x] At most 10% of K.OA.A.5 and K.OA.A.2 problems contain a 0 operand (5,000 samples).
+- [x] A test samples at least 1,000 problems from each generator. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts K.OA.A.5 K.OA.A.2 K.OA.A.4` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

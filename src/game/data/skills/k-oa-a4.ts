@@ -21,7 +21,7 @@ function pick<T>(arr: T[]): T {
 let counter = 0;
 
 export function generate(): PerseusProblem {
-  const known = Math.floor(Math.random() * 10) + 1; // 1–10
+  const known = Math.floor(Math.random() * 9) + 1; // 1–9
   const answer = 10 - known;
   const phrasing = pick(PHRASINGS)(known);
   const id = `k-oa-a4-gen-${++counter}`;
@@ -50,8 +50,11 @@ export function generate(): PerseusProblem {
       widgets: { [widgetKey]: widget },
     },
     hints: [
-      { content: `Think: what do you add to ${known} to get 10?` },
-      { content: `The answer is $${known} + ${answer} = 10$.` },
+      { content: `Start at $${known}$. Count up to $10$. How many did you count?` },
+      {
+        content: `Hold up $${known}$ ${known === 1 ? "finger" : "fingers"}. How many are still down?`,
+      },
+      { content: `$${known} + ${answer} = 10$. The answer is $${answer}$.` },
     ],
   };
 }

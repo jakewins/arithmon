@@ -5,6 +5,10 @@
 import type { PerseusProblem, ProblemWidget } from "../problems";
 import { differenceMistakes, makeRadioWidget, sumMistakes } from "../radio-helpers";
 
+const MAX = 10;
+/** Few problems add or take away 0. The story allows 10%. */
+const ZERO_SHARE = 0.08;
+
 const ADDITION_PHRASINGS = [
   (a: number, b: number) => `**What is $${a} + ${b}$?**`,
   (a: number, b: number) => `**Solve: $${a} + ${b}$**`,
@@ -25,20 +29,18 @@ function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-function generateAddition(): { a: number; b: number; answer: number; phrasing: string } {
-  const a = randInt(1, 10);
-  const b = randInt(0, 10 - a);
-  return { a, b, answer: a + b, phrasing: pick(ADDITION_PHRASINGS)(a, b) };
-}
-
-function generateSubtraction(): { a: number; b: number; answer: number; phrasing: string } {
-  const a = randInt(1, 10);
-  const b = randInt(0, a);
-  return { a, b, answer: a - b, phrasing: pick(SUBTRACTION_PHRASINGS)(a, b) };
+/** Even over all pairs with the same number of zeros, so that big sums are not rare. */
+function pickOperands(isAddition: boolean): [number, number] {
+  const hasZero = Math.random() < ZERO_SHARE;
+  for (;;) {
+    const [a, b] = [randInt(0, MAX), randInt(0, MAX)];
+    const isInRange = isAddition ? a + b <= MAX : b <= a;
+    if (isInRange && a + b > 0 && (a === 0 || b === 0) === hasZero) return [a, b];
+  }
 }
 
 function additionHint(a: number, b: number, answer: number): { content: string }[] {
-  if (b === 0) {
+  if (a === 0 || b === 0) {
     return [
       { content: `Adding zero doesn't change the number.` },
       { content: `The answer is $${a} + ${b} = ${answer}$.` },
@@ -67,7 +69,9 @@ let counter = 0;
 
 export function generate(): PerseusProblem {
   const isAddition = Math.random() < 0.5;
-  const { a, b, answer, phrasing } = isAddition ? generateAddition() : generateSubtraction();
+  const [a, b] = pickOperands(isAddition);
+  const answer = isAddition ? a + b : a - b;
+  const phrasing = pick(isAddition ? ADDITION_PHRASINGS : SUBTRACTION_PHRASINGS)(a, b);
   const hints = isAddition ? additionHint(a, b, answer) : subtractionHint(a, b, answer);
   const mistakes = isAddition ? sumMistakes(a, b) : differenceMistakes(a, b);
   const id = `k-oa-a2-gen-${++counter}`;
@@ -77,7 +81,7 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
 
   if (useRadio) {
-    widget = makeRadioWidget(answer, 0, 10, mistakes);
+    widget = makeRadioWidget(answer, 0, MAX, mistakes);
     widgetKey = "radio 1";
   } else {
     widget = {
