@@ -86,3 +86,4 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0545 | Enough easy problems for players who struggle | - | Shared | 0502 |
 | 0546 | Fewer easy problems once mastered | - | Shared | 0545, 0522 |
 | 0547 | Help that does not shrink | - | Shared | 0546; before any grade 2 skill |
+| 0550 | The choice of skills holds for all 36 | - | Shared | 0536, 0547, 0549 |

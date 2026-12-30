@@ -54,13 +54,13 @@ const PASS_BOX = 2;
 const FADE = 60;
 /** So high that one hard skill in three above it stops nearly all of the fading. */
 const FADE_POWER = 10;
+const MAX_WAIT = 70;
 /**
- * The longest wait is this divided by the number of skills. With more skills, every skill comes
- * later than its wait says, so the longest wait gets shorter and the easy ones still come back.
+ * With more weak or known skills than this, each of them waits longer. So both kinds keep their
+ * part of the problems, however many skills there are.
  */
-const MAX_WAIT_FACTOR = 1400;
-/** With more weak skills than this, each waits longer. So they never push out the easy ones. */
 const WEAK_LIMIT = 4;
+const KNOWN_LIMIT = 17;
 
 function isCount(value: unknown): value is number {
   return Number.isSafeInteger(value) && (value as number) >= 0;
@@ -196,29 +196,29 @@ export class SkillTree<Id extends string = SkillNodeId> {
   }
 
   /**
-   * How long a skill waits. A known one waits longer the more of the skills above it are known.
-   * A weak one waits longer the more skills are weak.
+   * How long a skill waits: longer, the more weak or known skills it shares its turns with. A known
+   * one also waits longer the more of the skills above it are known.
    */
-  private waitOf(nodeId: Id, weakSkills: Id[]): number {
+  private waitOf(nodeId: Id, weakCount: number, knownCount: number): number {
     const { skillStates } = this.session;
     const { box } = skillStates[nodeId];
-    if (box < PASS_BOX) return BOX_WEIGHT[box] * Math.max(1, weakSkills.length / WEAK_LIMIT);
+    if (box < PASS_BOX) return BOX_WEIGHT[box] * Math.max(1, weakCount / WEAK_LIMIT);
 
     const asked = this.skillsAbove(nodeId).filter((id) => skillStates[id].lastSeen > 0);
     const known = asked.filter((id) => skillStates[id].box >= PASS_BOX);
     // The extra 1 keeps the share low while only a few skills were asked.
     const share = known.length / (asked.length + 1);
-    const maxWait = MAX_WAIT_FACTOR / this.nodes.size;
-    return Math.min(maxWait, BOX_WEIGHT[box] * (1 + FADE * share ** FADE_POWER));
+    const turns = Math.max(1, knownCount / KNOWN_LIMIT);
+    return Math.min(MAX_WAIT, BOX_WEIGHT[box] * turns * (1 + FADE * share ** FADE_POWER));
   }
 
   getNextProblem(): PerseusProblem {
     this.session.skillEncounter++;
 
     const { skillStates } = this.session;
-    const weakSkills = [...this.nodes.keys()].filter(
-      (id) => skillStates[id].lastSeen > 0 && skillStates[id].box < PASS_BOX,
-    );
+    const asked = [...this.nodes.keys()].filter((id) => skillStates[id].lastSeen > 0);
+    const weakSkills = asked.filter((id) => skillStates[id].box < PASS_BOX);
+    const knownCount = asked.length - weakSkills.length;
     // A new skill comes only after a passed one, so that new ones never follow each other.
     const isAfterUnpassed = weakSkills.some(
       (id) =>
@@ -231,7 +231,8 @@ export class SkillTree<Id extends string = SkillNodeId> {
       const encountersSinceLastSeen = this.session.skillEncounter - s.lastSeen;
       const isNew = s.lastSeen === 0;
       if (isNew && isAfterUnpassed) continue;
-      const priority = encountersSinceLastSeen / (isNew ? 1 : this.waitOf(nodeId, weakSkills));
+      const wait = isNew ? 1 : this.waitOf(nodeId, weakSkills.length, knownCount);
+      const priority = encountersSinceLastSeen / wait;
       candidates.push({ nodeId, priority });
     }
 
