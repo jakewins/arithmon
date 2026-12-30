@@ -49,3 +49,10 @@ In saves of May and this morning only the last result is kept. Who won there, le
 | Trainers B4, B5, B7, B8 | not checked by the reviewer |
 
 A key held through a door: STORY-0414. The checks (format, lint, tsc, 1175 tests, build) pass.
+
+## Second look, by the coordinator
+
+PASS. The fault above is fixed in the commit "a win over Billie on Route 2 counts for good". Read, not played again:
+a recorded win on Route 2 always sets `route2billie`; a loss removes it only if no win that may be from Route 2 is
+recorded. The builder of the fix loaded the reviewer's save (won, left early, lost) through the Load screen, and Billie
+stays away. Still open: the points under "Not checked".
