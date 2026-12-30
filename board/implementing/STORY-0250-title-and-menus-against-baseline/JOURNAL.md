@@ -108,3 +108,17 @@ hang opens the menu and does not close it again. A held Escape opens it once.
 ### Not checked
 
 Sound by ear, a browser other than Chromium, touch.
+
+## 2026-12-30: review, needs fix
+
+One todo: LOAD in the pause menu loses unsaved play after two presses, without a question. The rest passes; see QA.md.
+
+Rebased on STORY-0239. The menu keeps its call for events that wait for `WorldMenuState`, when it opens and when a
+screen closes. Played: `party_lost_hp` is right after both.
+
+The claim about the tuxepedia holds, in git and with saves in the old format. A save from before the café scene has no
+journal in the menu until that talk, as upstream.
+
+`qa/text-substitution.ts` failed twice while another script ran, and passed three times alone.
+
+The inventory was not regenerated, because the story does not pass yet.
