@@ -1,7 +1,8 @@
 import type { GameSkill, SkillNodeId } from "../../skilltree";
 import { generate as generate2NBTA2 } from "./2-nbt-a2";
+import { generate as generate2NBTB5 } from "./2-nbt-b5";
 
-export type Node2NbtId = "2.NBT.A.2";
+export type Node2NbtId = "2.NBT.A.2" | "2.NBT.B.5";
 
 export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
   {
@@ -10,5 +11,12 @@ export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
     example: "Count by fives: 135, 140, ?",
     prerequisites: ["1.NBT.B.2"],
     generate: generate2NBTA2,
+  },
+  {
+    id: "2.NBT.B.5",
+    name: "Plus and minus to 100",
+    example: "63 - 27 = ?",
+    prerequisites: ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "2.OA.B.2"],
+    generate: generate2NBTB5,
   },
 ];

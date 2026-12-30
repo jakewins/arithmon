@@ -59,8 +59,8 @@ Stories 0500-0506, 0524, 0526. In the 2.NBT lane, do one story at a time, in num
 
 ## Acceptance criteria
 
-- [ ] 40-60% of problems make or open a ten.
-- [ ] A hint never talks about opening a ten when none is needed. Hint steps are right for 10,000 random problems.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.NBT.B.5` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] 40-60% of problems make or open a ten.
+- [x] A hint never talks about opening a ten when none is needed. Hint steps are right for 10,000 random problems.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.NBT.B.5` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
