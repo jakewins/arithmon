@@ -30,3 +30,9 @@ Notes:
   `sfx_pulse` and `sfx_tornado`. To ship one, add its credit to `CREDITS` in the script and run it.
 - `inventory.ts` ran and its result looked right: 12 of 13 tunes and `coinecho` match. INVENTORY.md and
   inventory.json are left for the coordinator, as `board/TEAM.md` says, so that criterion is not ticked.
+
+## 2026-12-30: reviewed, needs fix
+
+See `QA.md` and the three todos. The licences are settled, and the reviewer changed the data for it: Yubatake's tunes
+are CC BY 4.0, and the menu sound is replaced. That file is also out of this branch's history, so do not merge an older
+copy of the branch.
