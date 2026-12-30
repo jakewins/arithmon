@@ -93,14 +93,23 @@ the fishing rod. The rookie leaves after losing.
 
 ## Notes
 
-- How hard it is: a single Rockitten 60 lost against Zoolander once, to his last monster, Grinflare 16. The computer chose the
-  player's moves without a plan, so this says little about a real player, but the four in a row wear a team down.
+- **How hard Zoolander is**: `odds.py` fights him 40 times each with four monsters at full health, always with the strongest ready move by upstream's formula. No item, no change of monster except
+  after a faint, no evolved monsters. The computer drops the weakest move when a new one is learned.
+
+  | All four at level | Budaye, Axolightl, Cardiling, Elofly | Dollfin, Shybulb, Cardiling, Elofly |
+  | ----------------- | ------------------------------------ | ----------------------------------- |
+  | 12                | 9 of 40                              | 13 of 40                            |
+  | 15                | 12 of 40                             | 36 of 40                            |
+  | 18                | 32 of 40                             | 39 of 40                            |
+
+  His last monster, Grinflare 16 (earth and fire), was the only one left in 57 of the 99 lost fights. Water in front helps a lot, wood in front hardly at all. Who changes monsters and uses potions does better than this.
+
 - The inventory gives the rookie, Weaver, Novak, Wanda and Twig twice their party, because it adds up two events, by A and by sight.
   Each battle has the party of B2.
 
-## Decision needed
+## Decided
 
-- Should a loss give the sledgehammer and the rod, as upstream does? The story says "once each".
+- Our game gives the sledgehammer and the rod after the first fight, also after a loss, but only once (STORY-0280).
 
 ## Reproduce
 
@@ -111,4 +120,6 @@ for n in zoolander qqq weaver novak curie wanda; do $R $n loss; done
 for n in zoolander weaver novak curie connor wanda twig surat roxby; do for i in 0 1 2; do $R $n side $i; done; done  # some have two sides
 $R weaver sight 17 10 u; $R weaver sight 17 8 d; $R novak sight 11 30 r; $R novak sight 11 31 r; $R wanda sight 32 19 u
 $R twig sight 24 14 d; $R twig sight 25 14 d; $R qqq sight 2 3 l; $R qqq sight 0 3 r
+O="baseline/tools/run baseline/battle/spyder_route3_zoolander/odds.py"  # level, fights, seed, seconds at most, team
+for l in 12 15 18; do $O $l 40 1 165 budaye,axolightl,cardiling,elofly; $O $l 40 1 165 dollfin,shybulb,cardiling,elofly; done
 ```
