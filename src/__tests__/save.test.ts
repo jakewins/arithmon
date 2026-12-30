@@ -58,7 +58,7 @@ describe("save helpers", () => {
 
     clearSave();
 
-    expect(session.player.name).toBe("Player");
+    expect(session.player.name).toBe("Red");
     expect(session.player.money).toBe(500);
     expect(session.player.gameVariables.has("scenario_choice")).toBe(false);
     expect(session.skillEncounter).toBe(0);

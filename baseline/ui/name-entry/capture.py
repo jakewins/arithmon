@@ -102,6 +102,15 @@ for char, code in (("q", pg.K_q), ("é", 233), (" ", pg.K_SPACE), ("?", pg.K_QUE
 type_key("", pg.K_BACKSPACE)
 tell("typed backspace")
 typed = name()
+for key in ("up", "down"):
+    moves = []
+    for i, option in enumerate(g.menu()["options"]):
+        state.change_selection(i, animate=False)
+        g.step(3)
+        g.press(key, after=6)
+        menu = g.menu()
+        moves.append(f"{option}>{menu['options'][menu['selected']]}")
+    print(key, "from each key", " ".join(moves))
 g.highlight("END")
 g.press("a", after=20)
 print("END:", repr(typed), "->", repr(g.player.name), g.client.current_state.name, "free", g.is_free())

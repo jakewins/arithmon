@@ -1,4 +1,5 @@
 import type { Direction } from "../event/types";
+import { Heap, setOrder } from "./pathOrder";
 import { tileMovement, type MovementProperties } from "../data/blockedTiles";
 
 /** The parts of a Tiled JSON map that we read ourselves. Phaser reads the tiles. */
@@ -220,23 +221,41 @@ export function carriedDirection(
   return endure.length > 1 ? facing : endure[0];
 }
 
-/** The steps of a shortest path, or undefined if there is none. */
+interface PathNode {
+  tile: Tile;
+  steps: Direction[];
+  /** The steps so far and at least so many to go. */
+  estimate: number;
+}
+
+/** The steps of a shortest path, or undefined if there is none. The same one as upstream's Pathfinder. */
 export function findPath(
   collision: Collision,
   from: Tile,
   to: Tile,
   isOccupied?: (tile: Tile) => boolean,
 ): Direction[] | undefined {
-  const paths = new Map<string, Direction[]>([[keyOf(from), []]]);
-  const queue = [from];
-  for (let tile = queue.shift(); tile; tile = queue.shift()) {
-    const path = paths.get(keyOf(tile))!;
-    if (tile.x === to.x && tile.y === to.y) return path;
-    for (const dir of DIRECTIONS) {
-      const next = neighbor(tile, dir);
-      if (paths.has(keyOf(next)) || !canStep(collision, tile, dir, isOccupied)) continue;
-      paths.set(keyOf(next), [...path, dir]);
-      queue.push(next);
+  const node = (tile: Tile, steps: Direction[]): PathNode => {
+    const toGo = Math.abs(tile.x - to.x) + Math.abs(tile.y - to.y);
+    return { tile, steps, estimate: steps.length + toGo };
+  };
+  const open = new Heap<PathNode>(
+    (a, b) =>
+      a.estimate < b.estimate || (a.estimate === b.estimate && a.steps.length < b.steps.length),
+  );
+  const known = new Set<string>();
+  open.push(node(from, []));
+  for (let here = open.pop(); here; here = open.pop()) {
+    const { tile, steps } = here;
+    if (tile.x === to.x && tile.y === to.y) return steps;
+    const exits = DIRECTIONS.map((dir) => ({ dir, tile: neighbor(tile, dir) })).filter(
+      (exit) => !known.has(keyOf(exit.tile)) && canStep(collision, tile, exit.dir, isOccupied),
+    );
+    for (const exit of setOrder(exits)) {
+      // Upstream drops the start only here, and that can change the order of the others.
+      if (exit.tile.x === from.x && exit.tile.y === from.y) continue;
+      known.add(keyOf(exit.tile));
+      open.push(node(exit.tile, [...steps, exit.dir]));
     }
   }
   return undefined;

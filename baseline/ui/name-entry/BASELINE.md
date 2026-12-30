@@ -35,7 +35,9 @@ All pixels are of the 1280x720 screen. "Output" is what `capture.py` prints.
   with ←, END and RANDOM. Columns are 89 pixels apart, rows 67 (open.png; output "buttons", "item").
 - **B4** The cursor is `gfx/arrow.png`, left of the key. It starts on A (open.png).
 - **B5** Right goes on through the rows, left goes back and around from A to RANDOM. Down goes through a column and
-  on to the top of the next one. Up on the top row does nothing (output "left", "right", "up", "down").
+  on to the top of the next one. Up goes back the same way: from B to ←, from C to END, from E to 4. Up on A and
+  down on ! do nothing. A held arrow key moves again after half a second and then every 5 frames (output "left",
+  "right", "up", "down", "up from each key", "down from each key"; the held key was measured by hand).
 - **B6** The confirm key on a letter adds it. ← takes the last one away (output "press on", "6 times ←").
 - **B7** With 15 letters one more does not go in. "Text too long!" shows in place of the name, with 0 left, until
   ← or another change (too-long.png; output "17 times Z", "then ←").

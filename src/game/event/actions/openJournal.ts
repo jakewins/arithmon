@@ -1,6 +1,5 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { markSeen } from "../../model/monsterRegistry";
 
 /**
  * `open_journal <monster_slug>` — pushes `MonsterInfoScene` (single-monster
@@ -34,11 +33,6 @@ class OpenJournalAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    // Match upstream: looking at a monster in the journal marks it as seen.
-    if (this.monsterSlug) {
-      markSeen(ctx.session.monsterRegistry, this.monsterSlug);
-    }
-
     if (!this.monsterSlug) {
       // No slug → nothing to show; succeed immediately.
       this.done = true;

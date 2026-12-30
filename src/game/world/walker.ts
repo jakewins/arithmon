@@ -31,6 +31,15 @@ export interface Walker {
   tileY: number;
   facing: Direction;
   step?: Step;
+  /** The rest of the path that `walkTowards` found. It is left only if something is in the way. */
+  route?: Route;
+}
+
+interface Route {
+  goal: Tile;
+  /** The tile where `steps` go on. */
+  from: Tile;
+  steps: Direction[];
 }
 
 /** What a walker can bump into. `walkers` can include the walker itself. */
@@ -114,8 +123,21 @@ export function walkTowards(world: Surroundings, walker: Walker, goal: Tile): Wa
   const from = restTile(walker);
   if (from.x === goal.x && from.y === goal.y) return "arrived";
   const others = world.walkers.filter((other) => other !== walker);
-  const path = findPath(world.collision, from, goal, isOccupiedBy(others));
-  if (!path) return "no_path";
-  startStep(world, walker, path[0]); // Or wait for a character that crosses.
+  if (walker.route && isSameTile(walker.route.goal, goal) && isSameTile(walker.route.from, from)) {
+    if (followRoute(world, walker, walker.route)) return "walking";
+  }
+  const steps = findPath(world.collision, from, goal, isOccupiedBy(others));
+  if (!steps) return "no_path";
+  followRoute(world, walker, { goal, from, steps }); // Or wait for a character that crosses.
   return "walking";
 }
+
+function followRoute(world: Surroundings, walker: Walker, route: Route): boolean {
+  const [dir, ...steps] = route.steps;
+  walker.route = undefined;
+  if (!dir || !startStep(world, walker, dir)) return false;
+  walker.route = { goal: route.goal, from: neighbor(route.from, dir), steps };
+  return true;
+}
+
+const isSameTile = (a: Tile, b: Tile) => a.x === b.x && a.y === b.y;

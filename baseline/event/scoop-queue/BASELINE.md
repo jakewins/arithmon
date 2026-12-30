@@ -79,6 +79,8 @@ gets there, one that walks left or up when it leaves the old one.
 - **B20** The map changes to `spyder_bedroom`, (3,4). The player faces down, as in the last step, and the music
   is `music_home` (output "back at"; home.png).
 
+- **B24** While the controls are locked a red dot shows in the bottom right corner of the screen (queue.png).
+
 ### Afterwards
 
 - **B21** `intro_scoop` is `done` and `choice_phase` is `progress`. The player can walk, has the new name, 500

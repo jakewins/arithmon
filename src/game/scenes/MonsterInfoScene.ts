@@ -1,6 +1,6 @@
 /**
  * The info page of one monster. The `open_journal <slug>` action opens it, for example at the bins in
- * Paper Town. B, X, ESC, BACKSPACE and SPACE close it.
+ * Paper Town. Each confirm and cancel key closes it.
  *
  * Places and fonts are upstream's (tuxemon/states/journal_info.py, baseline/ui/monster-info).
  */
@@ -11,6 +11,7 @@ import { MONSTERS, type MonsterDef } from "../data/monsters";
 import { t } from "../i18n";
 import { formatText } from "../textFormatter";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { onMenuKey } from "../ui/keys";
 import { addText, BODY, MINIMAL, SMALL, withWrap } from "../ui/textStyle";
 
 const PICTURE = { x: 49, y: 8 };
@@ -68,20 +69,12 @@ const ELEMENT_ICONS = [
   "wood",
 ] as const;
 
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
-const KEY_B = 66;
-const KEY_SPACE = 32;
-
 export interface MonsterInfoSceneData {
   slug: string;
 }
 
 export class MonsterInfoScene extends Scene implements DebugStateProvider {
   private slug = "";
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
   private previousScene: Phaser.Scene | null = null;
 
   constructor() {
@@ -105,8 +98,6 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
   }
 
   create() {
-    this.prevKeys = {};
-
     this.add.image(SCREEN_W / 2, SCREEN_H / 2, "tux_info").setDepth(1);
 
     const def = MONSTERS[this.slug];
@@ -120,13 +111,11 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
         .setDepth(5);
     }
 
-    this.keys = {
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backB: this.input.keyboard!.addKey(KEY_B),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-      backSpace: this.input.keyboard!.addKey(KEY_SPACE),
-    };
+    const stopListening = onMenuKey(this, (key) => {
+      if (key !== "confirm" && key !== "back") return;
+      stopListening();
+      this.scene.stop();
+    });
 
     // Stash the previous DebugBridge scene so we can restore it on shutdown —
     // we're launched on top (not via pause/resume), so the parent scene won't
@@ -139,16 +128,6 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
       if (this.previousScene) debugBridge.setScene(this.previousScene);
       debugBridge.emit("scene_stopped", { scene: "MonsterInfoScene" });
     });
-  }
-
-  update() {
-    if (this.isBackPressed()) {
-      this.closeScreen();
-      return;
-    }
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
-    }
   }
 
   getDebugState(): Record<string, unknown> {
@@ -211,26 +190,6 @@ export class MonsterInfoScene extends Scene implements DebugStateProvider {
     return addText(this, x, y - font.lift, text, style)
       .setLineSpacing(font.lineSpacing)
       .setDepth(5);
-  }
-
-  // --- Input ---
-
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
-  }
-
-  private isBackPressed(): boolean {
-    return (
-      this.justPressed("back") ||
-      this.justPressed("backX") ||
-      this.justPressed("backB") ||
-      this.justPressed("backspace") ||
-      this.justPressed("backSpace")
-    );
-  }
-
-  private closeScreen() {
-    this.scene.stop("MonsterInfoScene");
   }
 }
 

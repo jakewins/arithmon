@@ -247,6 +247,15 @@ export async function startCombat(page: Page): Promise<void> {
   await page.evaluate(() => window.A!.startCombat());
 }
 
+/** On the name entry screen: type a name in place of the one there, and choose END. */
+export async function enterName(page: Page, name: string): Promise<void> {
+  await page.waitForTimeout(100);
+  for (let i = 0; i < 15; i++) await page.keyboard.press("Backspace");
+  await page.keyboard.type(name);
+  // The cursor starts on A. RANDOM and END are before it.
+  for (const key of ["ArrowLeft", "ArrowLeft", "Enter"]) await page.keyboard.press(key);
+}
+
 /** Wait until the event engine is no longer blocking. */
 export async function waitForIdle(page: Page): Promise<void> {
   await page.evaluate(() => window.A!.waitForIdle());
@@ -417,7 +426,11 @@ export async function nativeScreenshot(page: Page, file: string, zoom = 1): Prom
   const size = { width: NATIVE.width * zoom, height: NATIVE.height * zoom };
   await page.setViewportSize(size);
   await page.waitForFunction(
-    (width) => document.querySelector("canvas")?.getBoundingClientRect().width === width,
+    // Text boxes have canvases of their own, which can be hidden.
+    (width) =>
+      [...document.querySelectorAll("canvas")].some(
+        (canvas) => canvas.getBoundingClientRect().width === width,
+      ),
     size.width,
   );
   await page.waitForTimeout(100);

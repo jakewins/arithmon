@@ -12,7 +12,15 @@
  *      records the choice via `myintrochoice` / `billie_choice` but never
  *      grants the player a monster. The starter comes from paper_town's bins.
  */
-import { launchGame, setupGame, waitForIdle, getState, screenshot, interact } from "./harness";
+import {
+  enterName,
+  launchGame,
+  setupGame,
+  waitForIdle,
+  getState,
+  screenshot,
+  interact,
+} from "./harness";
 import type { Page } from "@playwright/test";
 
 interface NpcSnapshot {
@@ -120,12 +128,7 @@ async function testIntroCutscene(): Promise<void> {
     // give it plenty of headroom.
     await pressUntilEvent(page, ["rename_started"], 120, 150);
 
-    // Type a name and press Enter to confirm. The Enter handler sets
-    // `done = true` immediately, then the engine ticks through the trailing
-    // `set_variable choice_phase:yes` and `unlock_controls` actions.
-    await page.evaluate(() => {
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-    });
+    await enterName(page, "Test");
     await page.waitForTimeout(500);
 
     let st = (await getState(page)) as unknown as ScoopState;

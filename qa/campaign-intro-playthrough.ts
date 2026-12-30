@@ -17,6 +17,7 @@
  * Run with: HEADLESS=1 ARITHMON_PORT=8081 npx tsx qa/campaign-intro-playthrough.ts
  */
 import {
+  enterName,
   launchGame,
   getState,
   getEvents,
@@ -299,19 +300,8 @@ async function phase3_scoopCutscene(page: Page): Promise<void> {
   //     followed by the rename prompt. Drive through with interacts.
   await pressUntilEvent(page, ["rename_started"], 150, 200);
 
-  // 11. Type a name and submit. The Enter handler is the document KeyboardEvent
-  //     listener attached by RenamePlayerAction. The action pre-fills a random
-  //     name, so Enter alone is enough — but we also type "Test" first so the
-  //     screenshot below shows a stable name in the input box.
-  for (const ch of "Test") {
-    await page.evaluate((c) => {
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: c, bubbles: true }));
-    }, ch);
-    await page.waitForTimeout(40);
-  }
-  await page.evaluate(() => {
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-  });
+  // 11. Type a name and submit.
+  await enterName(page, "Test");
 
   // After rename the engine ticks set_variable choice_phase:yes (post-action)
   // then the Choice event auto-fires choice_monster with choice_phase=next.

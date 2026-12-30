@@ -35,6 +35,11 @@ actions:
     }
   copy_variable:
     { status: differs, note: "Skips the first argument, upstream no longer passes a character." }
+  choice_monster:
+    {
+      status: matches,
+      note: "Checked with one list of five names. The map shows around the window, and keys only, no mouse.",
+    }
   create_npc:
     {
       status: differs,
@@ -68,6 +73,7 @@ actions:
   modify_money: { status: differs, note: "No amount from a variable." }
   modify_monster_bond:
     { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
+  open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
   open_shop:
     { status: differs, note: "Knows three shops, items only. No monster shop and no stock limits." }
   play_music:
@@ -82,6 +88,16 @@ actions:
       note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
     }
   remove_monster: { status: differs, note: "No monster from a variable." }
+  remove_npc:
+    {
+      status: differs,
+      note: "Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades.",
+    }
+  rename_player:
+    {
+      status: differs,
+      note: "SPACE is our confirm key, so it types a space only after a typed letter. The first press always counts, upstream can lose it. Keys only, no mouse.",
+    }
   screen_transition: { status: matches }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
   set_bubble:
@@ -165,6 +181,11 @@ mechanics:
       status: matches,
       note: "src/game/world/walker.ts, for the player and the characters.",
     }
+  character-paths:
+    {
+      status: differs,
+      note: "findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around.",
+    }
   draw-order:
     {
       status: differs,
@@ -241,13 +262,15 @@ screens:
   character-creation: { status: unverified, note: "CutsceneScene with start_tuxemon.yaml" }
   dialog: { status: matches, note: "baseline/ui/dialog-box" }
   choice-menu: { status: matches, note: "baseline/ui/choice-menu" }
+  name-entry: { status: differs, note: "baseline/ui/name-entry. See rename_player." }
+  choose-monster: { status: matches, note: "baseline/ui/choose-monster" }
   pause-menu:
     {
       status: differs,
       note: "Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card.",
     }
   party: { status: unverified, note: "PartyScreen" }
-  monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it." }
+  monster-info: { status: differs, note: "Laid out as upstream, but long texts use the thin font instead of overlapping." }
   bag:
     {
       status: differs,

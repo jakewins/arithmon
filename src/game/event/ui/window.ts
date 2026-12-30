@@ -23,6 +23,12 @@ export interface Rect {
   h: number;
 }
 
+/** How large a window is while it opens, from 0.01 to 1. As upstream's PopInClamped. */
+export function openingSize(openFor: number): number {
+  const progress = 1 - (1 - Math.min(1, openFor / OPENING_TIME)) ** 5;
+  return Math.max(0.01, Math.sin((progress * Math.PI) / 2));
+}
+
 /** Load the art of dialogs and choice menus. Call this in the preload of the first scenes. */
 export function preloadWindowArt(scene: Phaser.Scene): void {
   for (const border of BORDERS) scene.load.image(border, `assets/ui/borders/${border}.png`);
@@ -71,6 +77,15 @@ export class WindowCanvas {
     this.g.fillRect(x, y, w, h);
   }
 
+  /** Draw a thin line along the inside of `area`. */
+  outline(color: string, { x, y, w, h }: Rect, zoom: number): void {
+    const line = Math.max(1, Math.round(zoom / 5));
+    this.fill(color, { x, y, w, h: line });
+    this.fill(color, { x, y: y + h - line, w, h: line });
+    this.fill(color, { x, y, w: line, h });
+    this.fill(color, { x: x + w - line, y, w: line, h });
+  }
+
   /** Draw what `draw` draws, but only inside `area`. */
   clipped({ x, y, w, h }: Rect, draw: () => void): void {
     this.g.save();
@@ -107,9 +122,14 @@ export class WindowCanvas {
     this.g.drawImage(source, x, y, source.width * zoom, source.height * zoom);
   }
 
+  /** Draw one frame of a loaded picture. `frame` is in pixels of the picture. */
+  picture(key: string, frame: Rect, { x, y, w, h }: Rect): void {
+    this.g.drawImage(this.image(key), frame.x, frame.y, frame.w, frame.h, x, y, w, h);
+  }
+
   /** Draw text with its top left corner at x, y. */
-  text(text: string, x: number, y: number, color: string, zoom: number): void {
-    this.g.font = `${LETTER * zoom}px ${UI_FONT_FAMILY}`;
+  text(text: string, x: number, y: number, color: string, zoom: number, size = LETTER): void {
+    this.g.font = `${size * zoom}px ${UI_FONT_FAMILY}`;
     this.g.fillStyle = color;
     this.g.fillText(text, x, y + this.g.measureText(text).fontBoundingBoxAscent);
   }

@@ -1,133 +1,37 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { MONSTERS } from "../../data/monsters";
 import { debugBridge } from "../../debug";
-import { SCREEN_W, SCREEN_H } from "../../screen";
-import { addText, BODY } from "../../ui/textStyle";
+import { formatText } from "../../textFormatter";
+import { MonsterChoice } from "../ui/monsterChoice";
 
-// Sized to match `event/ui/dialogBox.ts` + `translatedDialogChoice.ts` so the
-// three overlays render at the same scale on the 256×144 logical canvas.
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-const FONT_SIZE = 8;
-const LINE_SPACING = 2;
-const OPTION_H = FONT_SIZE + LINE_SPACING;
-const PAD_X = 8;
-const PAD_Y = 4;
-const BOX_H = 48;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
-
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-
+/** choice_monster <slug>:<slug>...,<variable> */
 class ChoiceMonsterAction implements EventAction {
   type = "choice_monster";
   screen = "ChoiceMonster";
   done = false;
 
-  private slugs: string[];
-  private variable: string;
-  private selected = 0;
-  private bg!: Phaser.GameObjects.NineSlice;
-  private labels: Phaser.GameObjects.Text[] = [];
-  private cursor!: Phaser.GameObjects.Text;
-  private upKey!: Phaser.Input.Keyboard.Key;
-  private downKey!: Phaser.Input.Keyboard.Key;
-  private prevUp = false;
-  private prevDown = false;
+  private slugs: string[] = [];
+  private window!: MonsterChoice;
 
-  constructor(args: string[]) {
-    // Syntax: choice_monster slug1:slug2:slug3,variable_name
-    this.slugs = args[0].split(":");
-    this.variable = args[1];
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const scene = ctx.scene;
-
-    const names = this.slugs.map((s) => MONSTERS[s]?.name ?? s);
-    const boxHeight = Math.max(BOX_H, names.length * OPTION_H + PAD_Y * 2);
-    const boxY = HEIGHT - boxHeight;
-
-    this.bg = scene.add.nineslice(
-      WIDTH / 2,
-      boxY + boxHeight / 2,
-      BORDER_TEXTURE,
-      undefined,
-      WIDTH,
-      boxHeight,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.bg.setDepth(100).setScrollFactor(0);
-
-    for (let i = 0; i < names.length; i++) {
-      const label = addText(scene, PAD_X + 8, boxY + PAD_Y + i * OPTION_H, names[i], BODY);
-      label.setDepth(100).setScrollFactor(0);
-      this.labels.push(label);
-    }
-
-    this.cursor = addText(scene, PAD_X, boxY + PAD_Y, "\u25b6", BODY);
-    this.cursor.setDepth(100).setScrollFactor(0);
-
-    this.upKey = scene.input.keyboard!.addKey(KEY_UP);
-    this.downKey = scene.input.keyboard!.addKey(KEY_DOWN);
-
-    debugBridge.emit("choice_presented", { options: names });
+    this.slugs = formatText(this.args[0]).split(":");
+    this.window = new MonsterChoice(ctx.scene, this.slugs);
+    debugBridge.emit("choice_presented", { options: this.slugs });
   }
 
-  update(ctx: EventContext): void {
-    if (!ctx.hasFocus) return;
-    const upDown = this.upKey.isDown;
-    const downDown = this.downKey.isDown;
-
-    if (upDown && !this.prevUp) {
-      this.selected = (this.selected - 1 + this.slugs.length) % this.slugs.length;
-    }
-    if (downDown && !this.prevDown) {
-      this.selected = (this.selected + 1) % this.slugs.length;
-    }
-
-    this.prevUp = upDown;
-    this.prevDown = downDown;
-
-    const boxY = this.bg.y - this.bg.height / 2;
-    this.cursor.setY(boxY + PAD_Y + this.selected * OPTION_H);
-
-    // Debug override
-    if (ctx.debugChoiceOverride !== undefined) {
-      const idx = ctx.debugChoiceOverride;
-      if (idx >= 0 && idx < this.slugs.length) {
-        this.selected = idx;
-        ctx.variables.set(this.variable, this.slugs[this.selected]);
-        debugBridge.emit("choice_selected", {
-          index: this.selected,
-          text: this.slugs[this.selected],
-        });
-        this.done = true;
-      }
-      return;
-    }
-
-    if (ctx.interactPressed) {
-      ctx.variables.set(this.variable, this.slugs[this.selected]);
-      debugBridge.emit("choice_selected", {
-        index: this.selected,
-        text: this.slugs[this.selected],
-      });
-      this.done = true;
-    }
+  update(ctx: EventContext, dt: number): void {
+    this.window.update(dt);
+    const picked = this.slugs[ctx.debugChoiceOverride ?? -1] ?? this.window.result;
+    if (picked === undefined) return;
+    ctx.variables.set(this.args[1], picked);
+    debugBridge.emit("choice_selected", { index: this.slugs.indexOf(picked), text: picked });
+    this.done = true;
   }
 
   cleanup(): void {
-    this.bg.destroy();
-    for (const label of this.labels) {
-      label.destroy();
-    }
-    this.cursor.destroy();
+    this.window.destroy();
   }
 }
 

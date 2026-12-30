@@ -21,7 +21,7 @@
  *   - Event-action overlays: translatedDialogChoice, choiceMonster, renamePlayer, setBubble
  */
 
-import { launchGame, setupGame, screenshot, waitForIdle } from "./harness";
+import { enterName, launchGame, setupGame, screenshot, waitForIdle } from "./harness";
 import type { Page } from "@playwright/test";
 
 const KEY_ESC = 27;
@@ -383,10 +383,7 @@ async function checkEventActionOverlays(page: Page): Promise<void> {
       await screenshot(page, "font-17-rename-player");
       renameShot = true;
       renameCountAtSnap = renameCount;
-      // Accept the default random name. RenamePlayerAction subscribes on the
-      // scene's keyboard plugin; Playwright's real keypress dispatches an
-      // OS-level Enter that Phaser picks up reliably.
-      await page.keyboard.press("Enter");
+      await enterName(page, "Test");
       await page.waitForTimeout(400);
       continue;
     }

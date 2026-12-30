@@ -23,7 +23,37 @@ export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void)
   return () => keyboard.off("keydown", listener);
 }
 
+/** Measures how long a key stays down. */
+export class KeyHold {
+  private key?: Phaser.Input.Keyboard.Key;
+  private seconds = 0;
+  private isNew = false;
+
+  start(key: Phaser.Input.Keyboard.Key): void {
+    this.key = key;
+    this.isNew = true;
+  }
+
+  stop(): void {
+    this.key = undefined;
+  }
+
+  /** Call once in each frame. Returns the seconds since the press, or 0 if the key is up. */
+  update(dt: number): number {
+    if (!this.key?.isDown) {
+      this.stop();
+      return 0;
+    }
+    // The time of a slow frame may be from before the press.
+    this.seconds = this.isNew ? 0 : this.seconds + dt;
+    this.isNew = false;
+    return this.seconds;
+  }
+}
+
 export type MenuKey = "up" | "down" | "left" | "right" | "confirm" | "back";
+
+export const ARROW_KEYS = { up: 38, down: 40, left: 37, right: 39 };
 
 const MENU_KEYS: Record<number, MenuKey> = {
   38: "up",
@@ -35,6 +65,7 @@ const MENU_KEYS: Record<number, MenuKey> = {
   13: "confirm", // ENTER
   27: "back", // ESC
   88: "back", // X
+  66: "back", // B
   8: "back", // BACKSPACE
 };
 

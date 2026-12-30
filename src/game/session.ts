@@ -156,7 +156,7 @@ function createSession(): GameSession {
 
   return {
     player: {
-      name: "Player",
+      name: "Red",
       gender: null,
       template: "adventurer",
       monsters: [],

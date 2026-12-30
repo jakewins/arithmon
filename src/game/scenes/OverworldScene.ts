@@ -267,17 +267,17 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     if (import.meta.env.DEV) {
       // Debug: press C to force a combat encounter
       this.input.keyboard!.on("keydown-C", () => {
-        if (!this.inCombat) this.startCombat();
+        if (!this.inCombat && !this.eventEngine.blocking) this.startCombat();
       });
 
       // Debug: press P to launch a math problem
       this.input.keyboard!.on("keydown-P", () => {
-        if (!this.inCombat) this.startMathProblem();
+        if (!this.inCombat && !this.eventEngine.blocking) this.startMathProblem();
       });
 
       // Debug: press V to launch a sample cutscene
       this.input.keyboard!.on("keydown-V", () => {
-        if (!this.inCombat) this.startCutscene();
+        if (!this.inCombat && !this.eventEngine.blocking) this.startCutscene();
       });
     }
 

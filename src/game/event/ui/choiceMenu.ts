@@ -1,6 +1,6 @@
 import { playSound } from "../../audio";
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { LETTER, OPENING_TIME, WindowCanvas } from "./window";
+import { LETTER, OPENING_TIME, openingSize, WindowCanvas } from "./window";
 
 // Sizes from upstream/tuxemon/states/choice_state.py and menu/theme.py, for the 256x144 screen.
 const BORDER = 6;
@@ -16,7 +16,7 @@ const MAX_WITHOUT_SCROLL = 13;
 const REPEAT_DELAY = 0.5;
 
 // Key codes, because the Phaser global is not there when the module loads.
-const KEYS = { up: 38, down: 40, space: 32, z: 90, escape: 27, x: 88, backspace: 8 };
+const KEYS = { up: 38, down: 40, space: 32, z: 90, enter: 13, escape: 27, x: 88, backspace: 8 };
 type KeyName = keyof typeof KEYS;
 
 /** The list that a choice action shows. The player picks an option or cancels. */
@@ -38,6 +38,7 @@ export class ChoiceMenu {
   constructor(
     scene: Phaser.Scene,
     private labels: string[],
+    private canCancel = true,
   ) {
     this.maxLetters = Math.max(...labels.map((label) => label.length));
     this.canvas = new WindowCanvas(scene);
@@ -85,7 +86,8 @@ export class ChoiceMenu {
     if (this.result) return;
     if (name === "up") this.moveBy(-1);
     else if (name === "down") this.moveBy(1);
-    else this.result = name === "space" || name === "z" ? "chosen" : "cancelled";
+    else if (name === "space" || name === "z" || name === "enter") this.result = "chosen";
+    else if (this.canCancel) this.result = "cancelled";
   }
 
   private repeatHeldArrow(isNew: boolean, dt: number): void {
@@ -109,8 +111,7 @@ export class ChoiceMenu {
       w: (ARROW_W + 2 * PAD_X + this.maxLetters * LETTER) * zoom,
       h: Math.min(contentH, Math.floor(MAX_H * zoom)),
     };
-    const progress = 1 - (1 - Math.min(1, this.openFor / OPENING_TIME)) ** 5;
-    const size = Math.max(0.01, Math.sin((progress * Math.PI) / 2));
+    const size = openingSize(this.openFor);
     const [w, h] = [Math.floor(full.w * size), Math.floor(full.h * size)];
     const x = (SCREEN_W * zoom - w) >> 1;
     const y = (SCREEN_H * zoom - h) >> 1;

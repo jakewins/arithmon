@@ -12,12 +12,15 @@ class RemoveNpcAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
+    this.done = true;
+    // The map is fading out and its characters go with it. Upstream removes this one already now,
+    // so that it vanishes or stands somewhere else before the screen is dark.
+    if (ctx.controls.pendingTeleport) return;
     const npc = ctx.npcs.get(this.slug);
     if (npc) {
       npc.sprite.destroy();
       ctx.npcs.delete(this.slug);
     }
-    this.done = true;
   }
 
   update(): void {

@@ -7,6 +7,7 @@ import {
   carriedDirection,
   findPath,
   neighbor,
+  type Tile,
   type TiledMap,
 } from "../game/world/collision";
 import { rescueTile } from "../game/world/rescue";
@@ -219,6 +220,17 @@ describe("findPath", () => {
       tile = neighbor(tile, dir);
     }
     expect(tile).toEqual({ x: 23, y: 13 });
+  });
+
+  it("takes upstream's path of several short ones", () => {
+    const collision = buildCollision(readJson("public/assets/maps/spyder_paper_scoop.json"));
+    // Dante's walks in baseline/event/scoop-queue.
+    const queue = [3, 4, 5, 6, 7, 8].map((y) => ({ x: 4, y }));
+    const isOccupied = ({ x, y }: Tile) =>
+      [...queue, { x: 7, y: 6 }].some((tile) => tile.x === x && tile.y === y);
+    const path = (from: Tile, to: Tile) => findPath(collision, from, to, isOccupied);
+    expect(path({ x: 7, y: 7 }, { x: 5, y: 3 })).toEqual(["left", "up", "up", "left", "up", "up"]);
+    expect(path({ x: 5, y: 8 }, { x: 7, y: 7 })).toEqual(["right", "up", "right"]);
   });
 
   it("finds nothing when the way is closed", () => {

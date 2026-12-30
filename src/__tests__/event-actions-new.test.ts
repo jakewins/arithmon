@@ -347,35 +347,8 @@ describe("play_sound action", () => {
   });
 });
 
-describe("choice_monster action", () => {
-  beforeEach(() => gameVariables.remove("starter"));
-
-  it("stores selected monster slug in variable", () => {
-    const scene = stubSceneWithUI();
-    const event: EventDef = {
-      id: 180,
-      name: "Choose monster",
-      conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
-      actions: [{ type: "choice_monster", args: ["rockitten:dollfin", "starter"] }],
-      ...inZone(),
-    };
-    const engine = new EventEngine([event]);
-
-    // Trigger
-    engine.update(makeCtx({ scene, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
-    expect(engine.blocking).toBe(true);
-
-    // Skip first frame
-    engine.update(makeCtx({ scene }), 0.016);
-
-    // Confirm (default = first option)
-    engine.update(makeCtx({ scene, interactPressed: true }), 0.016);
-    expect(gameVariables.get("starter")).toBe("rockitten");
-  });
-});
-
 describe("open_journal action", () => {
-  it("launches MonsterInfoScene and marks monster as seen", () => {
+  it("launches MonsterInfoScene and, as upstream, leaves the journal alone", () => {
     const scene = stubSceneWithUI();
     const launchSpy = (scene as unknown as { scene: { launch: ReturnType<typeof vi.fn> } }).scene
       .launch;
@@ -392,7 +365,7 @@ describe("open_journal action", () => {
     );
 
     expect(launchSpy).toHaveBeenCalledWith("MonsterInfoScene", { slug: "dollfin" });
-    expect(session.monsterRegistry.seen.has("dollfin")).toBe(true);
+    expect(session.monsterRegistry.seen.has("dollfin")).toBe(false);
   });
 
   it("stays blocking while MonsterInfoScene is active and completes when it closes", () => {
