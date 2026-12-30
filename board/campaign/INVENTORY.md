@@ -36,11 +36,11 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 269 | 232 | 1948 | 0 |
 | Doors | 434 | 87 | 139 | 208 | 0 |
 | Walkability of maps | 98 | 13 | 60 | 25 | 0 |
-| Actions | 87 | 0 | 32 | 25 | 30 |
+| Actions | 87 | 1 | 31 | 25 | 30 |
 | Conditions | 39 | 0 | 8 | 5 | 26 |
 | Mechanics | 17 | 0 | 7 | 9 | 1 |
 | Screens | 20 | 0 | 4 | 7 | 9 |
-| Characters | 431 | 231 | 197 | 3 | 0 |
+| Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
 | Cutscenes | 16 | 4 | 0 | 12 | 0 |
@@ -290,13 +290,13 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_position | unverified | 1 | paper_rival_downstairs |  |
 | char_run | missing | 1 | route1 | Not registered. An event that names it breaks. |
 | char_stop | unverified | 44 | bedroom, paper_town, cotton_town and 24 more |  |
-| char_talk | differs | 656 | route2, citypark, route3 and 36 more | Shows only lines copied into npcs.ts. An npc without them says nothing. The place argument is ignored. |
+| char_talk | matches | 656 | route2, citypark, route3 and 36 more | Lines come from npcs.json. The place argument is ignored: no campaign event gives one. |
 | char_wander | missing | 9 | downstairs, cotton_cafe, leather_museum and 1 more | Registered, but only logs a warning. |
 | choice_monster | unverified | 1 | paper_scoop |  |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
 | copy_variable | differs | 2 | clinics | Skips the first argument, upstream no longer passes a character. |
 | create_kennel | unverified | 1 | every map |  |
-| create_npc | differs | 534 | paper_scoop, downstairs, paper_town and 89 more | Ignores the wander argument. An unknown npc gets the player's sprite. |
+| create_npc | differs | 534 | paper_scoop, downstairs, paper_town and 89 more | Ignores the wander argument. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
 | evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Item morphs are guessed from level. |
@@ -424,7 +424,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
 | animated-tiles | missing | Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play. |
 | placeholder-maps | differs | 51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist. |
-| data-by-hand | differs | Each new map means edits to maps.ts, npcs.ts and OverworldScene.ts, so parallel map stories collide. |
+| data-by-hand | differs | Each new map means edits to maps.ts and OverworldScene.ts, so parallel map stories collide. |
 
 ## Screens
 
@@ -833,11 +833,11 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_statue_grey | matches | cotton_town | db/npc/ |  |
 | spyder_statue_green | matches | cotton_town | db/npc/ |  |
 | spyder_dragonscave_lazybrute | matches | cotton_town | db/npc/ |  |
-| spyder_confusedperson | differs | cotton_town | db/npc/ | speech post_battle_lose should be spyder_confused2 |
+| spyder_confusedperson | matches | cotton_town | db/npc/ |  |
 | spyder_cottontown_barmaid | matches | cotton_cafe | db/npc/ |  |
 | spyder_cottoncafe_juliana | matches | cotton_cafe | db/npc/ |  |
 | spyder_cottoncafe_lotus | matches | cotton_cafe | db/npc/ |  |
-| spyder_cottoncafe_cayden | differs | cotton_cafe | db/npc/ | speech post_battle_lose should be spyder_lostfight |
+| spyder_cottoncafe_cayden | matches | cotton_cafe | db/npc/ |  |
 | spyder_cottoncafe_wilford | matches | cotton_cafe | db/npc/ |  |
 | spyder_cottoncafe_hillary | matches | cotton_cafe | db/npc/ |  |
 | spyder_shopassistant | matches | cotton_scoop | db/npc/ |  |
@@ -863,9 +863,9 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_citypark_magdalene | matches | citypark | db/npc/ |  |
 | spyder_citypark_prue | matches | citypark | db/npc/ |  |
 | spyder_citypark_florist | matches | citypark | db/npc/ |  |
-| spyder_citypark_frances | differs | citypark | db/npc/ | speech pre_battle should be spyder_citypark_frances1, speech post_battle_lose should be spyder_citypark_frances2 |
-| spyder_citypark_bobette | differs | citypark | db/npc/ | speech pre_battle should be spyder_citypark_bobette1, speech post_battle_lose should be spyder_citypark_bobette2 |
-| spyder_citypark_edith | differs | citypark | db/npc/ | speech pre_battle should be spyder_citypark_edith1, speech post_battle_lose should be spyder_citypark_edith2 |
+| spyder_citypark_frances | matches | citypark | db/npc/ |  |
+| spyder_citypark_bobette | matches | citypark | db/npc/ |  |
+| spyder_citypark_edith | matches | citypark | db/npc/ |  |
 | spyder_citypark_potion1 | matches | citypark | db/npc/ |  |
 | spyder_citypark_potion2 | matches | citypark | db/npc/ |  |
 | spyder_citypark_restoration | matches | citypark | db/npc/ |  |
@@ -876,7 +876,7 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_leather_filbur | matches | leather_town | db/npc/ |  |
 | spyder_leather_eula | matches | leather_town | db/npc/ |  |
 | spyder_leathermuseum_visitor | matches | leather_town | db/npc/ |  |
-| spyder_route3_zoolander | differs | leather_town | db/npc/ | speech pre_battle should be spyder_route3_zoolander1, speech post_battle_lose should be spyder_route3_zoolander2 |
+| spyder_route3_zoolander | matches | leather_town | db/npc/ |  |
 | spyder_leatherhouse1_gail | matches | leather_house1 | db/npc/ |  |
 | spyder_leatherhouse1_roger | matches | leather_house1 | db/npc/ |  |
 | spyder_leatherhouse2_gabe | matches | leather_house2 | db/npc/ |  |
@@ -901,38 +901,38 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_leathershaft1_roxby | matches | leather_shaft1 | db/npc/ |  |
 | spyder_leathershaft2_colin | matches | leather_shaft2 | db/npc/ |  |
 | spyder_route3_ryland | matches | route3 | db/npc/ |  |
-| spyder_route3_qqq | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_qqq1, speech post_battle_lose should be spyder_route3_qqq2 |
-| spyder_route3_weaver | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_weaver1, speech post_battle_lose should be spyder_route3_weaver2 |
-| spyder_route3_novak | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_novak1, speech post_battle_lose should be spyder_route3_novak2 |
-| spyder_route3_curie | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_curie1, speech post_battle_lose should be spyder_route3_curie2 |
-| spyder_route3_connor | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_connor1, speech post_battle_lose should be spyder_route3_connor2 |
-| spyder_route3_wanda | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_wanda1, speech post_battle_lose should be spyder_route3_wanda2 |
-| spyder_route3_twig | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_twig1, speech post_battle_lose should be spyder_route3_twig2 |
-| spyder_route3_surat | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_surat1, speech post_battle_lose should be spyder_route3_surat2 |
-| spyder_route3_roxby | differs | route3 | db/npc/ | speech pre_battle should be spyder_route3_roxby1, speech post_battle_lose should be spyder_route3_roxby2 |
+| spyder_route3_qqq | matches | route3 | db/npc/ |  |
+| spyder_route3_weaver | matches | route3 | db/npc/ |  |
+| spyder_route3_novak | matches | route3 | db/npc/ |  |
+| spyder_route3_curie | matches | route3 | db/npc/ |  |
+| spyder_route3_connor | matches | route3 | db/npc/ |  |
+| spyder_route3_wanda | matches | route3 | db/npc/ |  |
+| spyder_route3_twig | matches | route3 | db/npc/ |  |
+| spyder_route3_surat | matches | route3 | db/npc/ |  |
+| spyder_route3_roxby | matches | route3 | db/npc/ |  |
 | spyder_boulder | matches | route3 | db/npc/spyder_boulder.yaml |  |
 | spyder_route3_miner2 | matches | route3 | db/npc/ |  |
 | spyder_route3_miner3 | matches | route3 | db/npc/ |  |
 | spyder_route3_miner1 | matches | route3 | db/npc/ |  |
 | spyder_wayfarer1_addy | matches | wayfarer_inn1 | db/npc/ |  |
 | spyder_wayfarer1_wes | matches | wayfarer_inn1 | db/npc/ |  |
-| spyder_wayfarer1_morton | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_morton1, speech post_battle_lose should be spyder_wayfarer1_morton2 |
-| spyder_wayfarer1_jessie | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_jessie1, speech post_battle_lose should be spyder_wayfarer1_jessie2 |
-| spyder_wayfarer1_nightshade | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_nightshade1, speech post_battle_lose should be spyder_wayfarer1_nightshade2 |
-| spyder_wayfarer1_victor | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_victor1, speech post_battle_lose should be spyder_wayfarer1_victor2 |
-| spyder_wayfarer1_morningstar | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_morningstar1, speech post_battle_lose should be spyder_wayfarer1_morningstar2 |
-| spyder_wayfarer1_ratcher | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_ratcher1, speech post_battle_lose should be spyder_wayfarer1_ratcher2 |
-| spyder_wayfarer1_bismuth | differs | wayfarer_inn1 | db/npc/ | speech pre_battle should be spyder_wayfarer1_bismuth1, speech post_battle_lose should be spyder_wayfarer1_bismuth2 |
+| spyder_wayfarer1_morton | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_jessie | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_nightshade | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_victor | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_morningstar | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_ratcher | matches | wayfarer_inn1 | db/npc/ |  |
+| spyder_wayfarer1_bismuth | matches | wayfarer_inn1 | db/npc/ |  |
 | spyder_wayfarer2_gae | matches | wayfarer_inn2 | db/npc/ |  |
 | spyder_wayfarer2_kim | matches | wayfarer_inn2 | db/npc/ |  |
-| spyder_wayfarer1_bravo | differs | wayfarer_inn2 | db/npc/ | speech pre_battle should be spyder_wayfarer1_bravo1, speech post_battle_lose should be spyder_wayfarer1_bravo2 |
-| spyder_wayfarer1_james | differs | wayfarer_inn2 | db/npc/ | speech pre_battle should be spyder_wayfarer1_james1, speech post_battle_lose should be spyder_wayfarer1_james2 |
-| spyder_route4_marshall | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_marshall1, speech post_battle_lose should be spyder_route4_marshall2 |
-| spyder_route4_roger | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_roger1, speech post_battle_lose should be spyder_route4_roger2 |
-| spyder_route4_wulf | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_wulf1, speech post_battle_lose should be spyder_route4_wulf2 |
-| spyder_route4_rincewind | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_rincewind1, speech post_battle_lose should be spyder_route4_rincewind2 |
-| spyder_route4_rosamund | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_rosamund1, speech post_battle_lose should be spyder_route4_rosamund2 |
-| spyder_route4_beck | differs | route4 | db/npc/ | speech pre_battle should be spyder_route4_beck1, speech post_battle_lose should be spyder_route4_beck2 |
+| spyder_wayfarer1_bravo | matches | wayfarer_inn2 | db/npc/ |  |
+| spyder_wayfarer1_james | matches | wayfarer_inn2 | db/npc/ |  |
+| spyder_route4_marshall | matches | route4 | db/npc/ |  |
+| spyder_route4_roger | matches | route4 | db/npc/ |  |
+| spyder_route4_wulf | matches | route4 | db/npc/ |  |
+| spyder_route4_rincewind | matches | route4 | db/npc/ |  |
+| spyder_route4_rosamund | matches | route4 | db/npc/ |  |
+| spyder_route4_beck | matches | route4 | db/npc/ |  |
 | spyder_route4_super | matches | route4 | db/npc/ |  |
 | spyder_route4_boost | matches | route4 | db/npc/ |  |
 | spyder_route4_nurse | matches | route4 | db/npc/ |  |
@@ -945,10 +945,10 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_flower_monk | matches | flower_city | db/npc/ |  |
 | spyder_sign_flower1 | matches | flower_city | db/npc/ |  |
 | spyder_sign_flower2 | matches | flower_city | db/npc/ |  |
-| spyder_nimrod_bowie | differs | flower_city | db/npc/ | speech pre_battle should be spyder_nimrod_bowie1, speech post_battle_lose should be spyder_nimrod_bowie2 |
-| spyder_flower_rockitten | missing | flower_city | db/npc/ | shown with the player's sprite |
-| spyder_flower_conileaf | missing | flower_city | db/npc/ | shown with the player's sprite |
-| spyder_flower_fisher | missing | flower_city | db/npc/ | shown with the player's sprite |
+| spyder_nimrod_bowie | matches | flower_city | db/npc/ |  |
+| spyder_flower_rockitten | matches | flower_city | db/npc/ |  |
+| spyder_flower_conileaf | matches | flower_city | db/npc/ |  |
+| spyder_flower_fisher | matches | flower_city | db/npc/ |  |
 | spyder_mansion_drinkingbuddya | matches | flower_scoop | db/npc/ |  |
 | spyder_mansion_drinkingbuddyb | matches | flower_scoop | db/npc/ |  |
 | spyder_mansion_rolo | matches | flower_scoop | db/npc/ |  |
@@ -958,15 +958,15 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_flowerhouse1_jonette | matches | flower_house1 | db/npc/ |  |
 | spyder_flowerhouse2_bruce | matches | flower_house2 | db/npc/ |  |
 | spyder_flowerhouse2_pip | matches | flower_house2 | db/npc/ |  |
-| spyder_routea_vince | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_vince1, speech post_battle_lose should be spyder_routea_vince2 |
-| spyder_routea_doris | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_doris1, speech post_battle_lose should be spyder_routea_doris2 |
-| spyder_routea_dagger | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_dagger1, speech post_battle_lose should be spyder_routea_dagger2 |
-| spyder_routea_koan | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_koan1, speech post_battle_lose should be spyder_routea_koan2 |
-| spyder_routea_lexi | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_lexi1, speech post_battle_lose should be spyder_routea_lexi2 |
-| spyder_routea_lotu | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_lotu1, speech post_battle_lose should be spyder_routea_lotu2 |
-| spyder_routea_connie | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_connie1, speech post_battle_lose should be spyder_routea_connie2 |
-| spyder_routea_joe | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_joe1, speech post_battle_lose should be spyder_routea_joe2 |
-| spyder_routea_rosy | differs | routea | db/npc/ | speech pre_battle should be spyder_routea_rosy1, speech post_battle_lose should be spyder_routea_rosy2 |
+| spyder_routea_vince | matches | routea | db/npc/ |  |
+| spyder_routea_doris | matches | routea | db/npc/ |  |
+| spyder_routea_dagger | matches | routea | db/npc/ |  |
+| spyder_routea_koan | matches | routea | db/npc/ |  |
+| spyder_routea_lexi | matches | routea | db/npc/ |  |
+| spyder_routea_lotu | matches | routea | db/npc/ |  |
+| spyder_routea_connie | matches | routea | db/npc/ |  |
+| spyder_routea_joe | matches | routea | db/npc/ |  |
+| spyder_routea_rosy | matches | routea | db/npc/ |  |
 | spyder_routea_john | matches | routea | db/npc/ |  |
 | spyder_routea_jarod | matches | routea | db/npc/ |  |
 | spyder_routea_super | matches | routea | db/npc/ |  |
@@ -975,33 +975,33 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_routea_nurse | matches | routea | db/npc/ |  |
 | spyder_mansion_lainey | matches | mansion | db/npc/ |  |
 | spyder_mansion_tamara | matches | mansion | db/npc/ |  |
-| spyder_mansion_lucy | differs | mansion | db/npc/ | speech pre_battle should be spyder_mansion_lucy1, speech post_battle_lose should be spyder_mansion_lucy2 |
+| spyder_mansion_lucy | matches | mansion | db/npc/ |  |
 | spyder_mansion_wayne | matches | mansion | db/npc/ |  |
-| spyder_mansion_lyle | differs | mansion | db/npc/ | speech pre_battle should be spyder_mansion_pirate1, speech post_battle_lose should be spyder_mansion_pirate2 |
-| spyder_mansion_gillette | differs | mansion | db/npc/ | speech pre_battle should be spyder_mansion_gillette1, speech post_battle_lose should be spyder_mansion_gillette2 |
+| spyder_mansion_lyle | matches | mansion | db/npc/ |  |
+| spyder_mansion_gillette | matches | mansion | db/npc/ |  |
 | spyder_mansion_reed | matches | mansion | db/npc/ |  |
 | spyder_mansion_nurse | matches | mansion | db/npc/ |  |
 | spyder_basement_flick | matches | mansion_basement | db/npc/ |  |
 | spyder_basement_garret | matches | mansion_basement | db/npc/ |  |
-| spyder_basement_roger | differs | mansion_basement | db/npc/ | speech pre_battle should be spyder_basement_roger1, speech post_battle_lose should be spyder_basement_roger2 |
-| spyder_basement_catholi | differs | mansion_basement | db/npc/ | speech pre_battle should be spyder_basement_catholi1, speech post_battle_lose should be spyder_basement_catholi2 |
-| spyder_basement_coralli | differs | mansion_basement | db/npc/ | speech pre_battle should be spyder_basement_coralli1, speech post_battle_lose should be spyder_basement_coralli2 |
-| spyder_basement_bobby | differs | mansion_basement | db/npc/ | speech pre_battle should be spyder_basement_bobby1, speech post_battle_lose should be spyder_basement_bobby2 |
+| spyder_basement_roger | matches | mansion_basement | db/npc/ |  |
+| spyder_basement_catholi | matches | mansion_basement | db/npc/ |  |
+| spyder_basement_coralli | matches | mansion_basement | db/npc/ |  |
+| spyder_basement_bobby | matches | mansion_basement | db/npc/ |  |
 | spyder_basement_josh | matches | mansion_basement | db/npc/ |  |
 | spyder_basement_josephine | matches | mansion_basement | db/npc/ |  |
-| spyder_mansion_tmiceshield | differs | mansion_basement | db/npc/ | sprite: upstream box, ours tm_generic |
+| spyder_mansion_tmiceshield | matches | mansion_basement | db/npc/ |  |
 | spyder_mansion_grandtux | matches | mansion_basement | db/npc/ |  |
-| spyder_mansion_tea | differs | mansion_basement | db/npc/ | sprite: upstream box, ours tea |
-| spyder_top_mickey | differs | mansion_top | db/npc/ | speech pre_battle should be spyder_top_mickey1, speech post_battle_lose should be spyder_top_mickey2 |
-| spyder_top_jackson | differs | mansion_top | db/npc/ | speech pre_battle should be spyder_top_jackson1, speech post_battle_lose should be spyder_top_jackson2 |
-| spyder_top_russell | differs | mansion_top | db/npc/ | speech pre_battle should be spyder_top_russell1, speech post_battle_lose should be spyder_top_russell2 |
+| spyder_mansion_tea | matches | mansion_basement | db/npc/ |  |
+| spyder_top_mickey | matches | mansion_top | db/npc/ |  |
+| spyder_top_jackson | matches | mansion_top | db/npc/ |  |
+| spyder_top_russell | matches | mansion_top | db/npc/ |  |
 | spyder_top_maura | matches | mansion_top | db/npc/ |  |
 | spyder_top_penelope | matches | mansion_top | db/npc/ |  |
-| spyder_top_ricardo | differs | mansion_top | db/npc/ | speech pre_battle should be spyder_top_ricardo1, speech post_battle_lose should be spyder_top_ricardo2 |
+| spyder_top_ricardo | matches | mansion_top | db/npc/ |  |
 | spyder_top_lenny | matches | mansion_top | db/npc/ |  |
-| spyder_mansion_tmubuntu | differs | mansion_top | db/npc/ | sprite: upstream box, ours tm_generic |
+| spyder_mansion_tmubuntu | matches | mansion_top | db/npc/ |  |
 | spyder_mansion_berry | matches | mansion_top | db/npc/ |  |
-| spyder_mansion_potion | differs | mansion_top | db/npc/ | sprite: upstream box, ours potion |
+| spyder_mansion_potion | matches | mansion_top | db/npc/ |  |
 | spyder_dojo_fu | matches | dojo1 | db/npc/ |  |
 | spyder_dojo_fu_student1 | matches | dojo1 | db/npc/ |  |
 | spyder_dojo_fu_student2 | matches | dojo1 | db/npc/ |  |
@@ -1009,97 +1009,97 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_dojo_yin | matches | dojo1 | db/npc/ |  |
 | spyder_dojo_zhao | matches | dojo1 | db/npc/ |  |
 | spyder_dojo_zhu | matches | dojo1 | db/npc/ |  |
-| spyder_dojo_toph | differs | dojo2 | db/npc/ | speech pre_battle should be spyder_dojo_toph1, speech post_battle_lose should be spyder_dojo_toph2 |
-| spyder_dojo_sokka | differs | dojo2 | db/npc/ | speech pre_battle should be spyder_dojo_sokka1, speech post_battle_lose should be spyder_dojo_sokka2 |
-| spyder_dojo_kataro | differs | dojo2 | db/npc/ | speech pre_battle should be spyder_dojo_kataro1, speech post_battle_lose should be spyder_dojo_kataro2 |
-| spyder_dojo_yangchen | differs | dojo2 | db/npc/ | speech pre_battle should be spyder_dojo_yangchen1, speech post_battle_lose should be spyder_dojo_yangchen2 |
-| spyder_dojo_iroh | differs | dojo2 | db/npc/ | speech pre_battle should be spyder_dojo_iroh1, speech post_battle_lose should be spyder_dojo_iroh2 |
+| spyder_dojo_toph | matches | dojo2 | db/npc/ |  |
+| spyder_dojo_sokka | matches | dojo2 | db/npc/ |  |
+| spyder_dojo_kataro | matches | dojo2 | db/npc/ |  |
+| spyder_dojo_yangchen | matches | dojo2 | db/npc/ |  |
+| spyder_dojo_iroh | matches | dojo2 | db/npc/ |  |
 | spyder_dojo_wan | matches | dojo2 | db/npc/ |  |
-| spyder_dojo_ares | differs | dojo3 | db/npc/ | speech pre_battle should be spyder_dojo_ares1, speech post_battle_lose should be spyder_dojo_ares2 |
-| spyder_dojo_orion | differs | dojo3 | db/npc/ | speech pre_battle should be spyder_dojo_orion1, speech post_battle_lose should be spyder_dojo_orion2 |
-| spyder_dojo_hermes | differs | dojo3 | db/npc/ | speech pre_battle should be spyder_dojo_hermes1, speech post_battle_lose should be spyder_dojo_hermes2 |
-| spyder_dojo_hephastus | differs | dojo3 | db/npc/ | speech pre_battle should be spyder_dojo_hephastus1, speech post_battle_lose should be spyder_dojo_hephastus2 |
-| spyder_dojo_saturn | differs | dojo3 | db/npc/ | speech pre_battle should be spyder_dojo_saturn1, speech post_battle_lose should be spyder_dojo_saturn2 |
+| spyder_dojo_ares | matches | dojo3 | db/npc/ |  |
+| spyder_dojo_orion | matches | dojo3 | db/npc/ |  |
+| spyder_dojo_hermes | matches | dojo3 | db/npc/ |  |
+| spyder_dojo_hephastus | matches | dojo3 | db/npc/ |  |
+| spyder_dojo_saturn | matches | dojo3 | db/npc/ |  |
 | spyder_dojo_tu | matches | dojo3 | db/npc/ |  |
 | spyder_dojo_thri | matches | dojo4 | db/npc/ |  |
 | spyder_nimrod_dirk | matches | nimrod_bottom | db/npc/ |  |
 | spyder_nimrod_jake | matches | nimrod_bottom | db/npc/ |  |
-| spyder_nimrod_rebel | differs | nimrod_bottom | db/npc/ | speech pre_battle should be spyder_nimrod_rebel1, speech post_battle_lose should be spyder_nimrod_rebel2 |
-| spyder_nimrod_tru | differs | nimrod_bottom | db/npc/ | speech pre_battle should be spyder_nimrod_tru1, speech post_battle_lose should be spyder_nimrod_tru2 |
-| spyder_nimrod_zircon | differs | nimrod_bottom | db/npc/ | speech pre_battle should be spyder_nimrod_zircon1, speech post_battle_lose should be spyder_nimrod_zircon2 |
-| spyder_nimrod_argon | differs | nimrod_bottom | db/npc/ | speech pre_battle should be spyder_nimrod_argon1, speech post_battle_lose should be spyder_nimrod_argon2 |
-| spyder_nimrod_xeon | differs | nimrod_bottom | db/npc/ | speech pre_battle should be spyder_nimrod_xeon1, speech post_battle_lose should be spyder_nimrod_xeon2 |
+| spyder_nimrod_rebel | matches | nimrod_bottom | db/npc/ |  |
+| spyder_nimrod_tru | matches | nimrod_bottom | db/npc/ |  |
+| spyder_nimrod_zircon | matches | nimrod_bottom | db/npc/ |  |
+| spyder_nimrod_argon | matches | nimrod_bottom | db/npc/ |  |
+| spyder_nimrod_xeon | matches | nimrod_bottom | db/npc/ |  |
 | spyder_nimrod_elara | matches | nimrod_bottom | db/npc/ |  |
-| spyder_nimrod_thatcher | differs | nimrod_room | db/npc/ | speech pre_battle should be spyder_nimrod_thatcher1, speech post_battle_lose should be spyder_nimrod_thatcher2 |
-| spyder_nimrod_mace | differs | nimrod_room | db/npc/ | speech pre_battle should be spyder_nimrod_mace1, speech post_battle_lose should be spyder_nimrod_mace2 |
-| spyder_nimrod_honour | differs | nimrod_room | db/npc/ | speech pre_battle should be spyder_nimrod_honour1, speech post_battle_lose should be spyder_nimrod_honour2 |
-| spyder_nimrod_antimony | differs | nimrod_middle | db/npc/ | speech pre_battle should be spyder_nimrod_antimony1, speech post_battle_lose should be spyder_nimrod_antimony2 |
-| spyder_nimrod_chromerobo | differs | nimrod_middle | db/npc/ | speech pre_battle should be spyder_nimrod_chromerobo1, speech post_battle_lose should be spyder_nimrod_chromerobo2 |
-| spyder_nimrod_archer | differs | nimrod_middle | db/npc/ | speech pre_battle should be spyder_nimrod_archer1, speech post_battle_lose should be spyder_nimrod_archer2 |
+| spyder_nimrod_thatcher | matches | nimrod_room | db/npc/ |  |
+| spyder_nimrod_mace | matches | nimrod_room | db/npc/ |  |
+| spyder_nimrod_honour | matches | nimrod_room | db/npc/ |  |
+| spyder_nimrod_antimony | matches | nimrod_middle | db/npc/ |  |
+| spyder_nimrod_chromerobo | matches | nimrod_middle | db/npc/ |  |
+| spyder_nimrod_archer | matches | nimrod_middle | db/npc/ |  |
 | spyder_nimrod_jervis | matches | nimrod_top | db/npc/ |  |
-| spyder_nimrod_maverick | differs | nimrod_top | db/npc/ | speech pre_battle should be spyder_nimrod_maverick1, speech post_battle_lose should be spyder_nimrod_maverick2 |
-| spyder_nimrod_justice | differs | nimrod_top | db/npc/ | speech pre_battle should be spyder_nimrod_justice1, speech post_battle_lose should be spyder_nimrod_justice2 |
-| spyder_dryadsgrove_aquemini | differs | dryadsgrove | db/npc/ | speech pre_battle should be spyder_dryadsgrove_aquemini1, speech post_battle_lose should be spyder_dryadsgrove_aquemini2 |
-| spyder_dryadsgrove_ignatia | differs | dryadsgrove | db/npc/ | speech pre_battle should be spyder_dryadsgrove_ignatia1, speech post_battle_lose should be spyder_dryadsgrove_ignatia2 |
-| spyder_dryadsgrove_petra | differs | dryadsgrove | db/npc/ | speech pre_battle should be spyder_dryadsgrove_petra1, speech post_battle_lose should be spyder_dryadsgrove_petra2 |
-| spyder_dryadsgrove_sylvia | differs | dryadsgrove | db/npc/ | speech pre_battle should be spyder_dryadsgrove_sylvia1, speech post_battle_lose should be spyder_dryadsgrove_sylvia2 |
-| spyder_dryadsgrove_ferris | differs | dryadsgrove | db/npc/ | speech pre_battle should be spyder_dryadsgrove_ferris1, speech post_battle_lose should be spyder_dryadsgrove_ferris2 |
+| spyder_nimrod_maverick | matches | nimrod_top | db/npc/ |  |
+| spyder_nimrod_justice | matches | nimrod_top | db/npc/ |  |
+| spyder_dryadsgrove_aquemini | matches | dryadsgrove | db/npc/ |  |
+| spyder_dryadsgrove_ignatia | matches | dryadsgrove | db/npc/ |  |
+| spyder_dryadsgrove_petra | matches | dryadsgrove | db/npc/ |  |
+| spyder_dryadsgrove_sylvia | matches | dryadsgrove | db/npc/ |  |
+| spyder_dryadsgrove_ferris | matches | dryadsgrove | db/npc/ |  |
 | spyder_volcoli | matches | dryadsgrove | db/npc/ |  |
 | spyder_dryadsgrove_boy | matches | dryadsgrove | db/npc/ |  |
 | spyder_dryadsgrove_dad | matches | dryadsgrove | db/npc/ |  |
 | spyder_route5_lexia | matches | route5 | db/npc/ |  |
-| spyder_route5_sara | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_sara1, speech post_battle_lose should be spyder_route5_sara2 |
-| spyder_route5_goliath | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_goliath1, speech post_battle_lose should be spyder_route5_goliath2 |
-| spyder_route5_edith | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_edith1, speech post_battle_lose should be spyder_route5_edith2 |
-| spyder_route5_hunter | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_hunter1, speech post_battle_lose should be spyder_route5_hunter2 |
-| spyder_route5_cleo | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_cleo1, speech post_battle_lose should be spyder_route5_cleo2 |
-| spyder_route5_tryphaena | differs | route5 | db/npc/ | speech pre_battle should be spyder_route5_tryphaena1, speech post_battle_lose should be spyder_route5_tryphaena2 |
+| spyder_route5_sara | matches | route5 | db/npc/ |  |
+| spyder_route5_goliath | matches | route5 | db/npc/ |  |
+| spyder_route5_edith | matches | route5 | db/npc/ |  |
+| spyder_route5_hunter | matches | route5 | db/npc/ |  |
+| spyder_route5_cleo | matches | route5 | db/npc/ |  |
+| spyder_route5_tryphaena | matches | route5 | db/npc/ |  |
 | spyder_route5_nurse | matches | route5 | db/npc/ |  |
 | spyder_outsidewalled_rogue | matches | timber_town | db/npc/ |  |
 | spyder_outsidewalled_midas | matches | timber_town | db/npc/ |  |
 | spyder_timbercafe_grady | matches | timber_cafe | db/npc/ |  |
-| spyder_greenwash_gluck | differs | timber_cafe | db/npc/ | speech pre_battle should be spyder_greenwash_gluck1, speech post_battle_lose should be spyder_greenwash_gluck2 |
-| spyder_greenwash_alex | differs | timber_cafe | db/npc/ | speech pre_battle should be spyder_greenwash_alex1, speech post_battle_lose should be spyder_greenwash_alex2 |
+| spyder_greenwash_gluck | matches | timber_cafe | db/npc/ |  |
+| spyder_greenwash_alex | matches | timber_cafe | db/npc/ |  |
 | spyder_timberhouse_zed | matches | timber_house | db/npc/ |  |
-| spyder_scoop_lanth | differs | scoop1 | db/npc/ | speech pre_battle should be spyder_scoop_lanth1, speech post_battle_lose should be spyder_scoop_lanth2 |
-| spyder_scoop_paine | differs | scoop1 | db/npc/ | speech pre_battle should be spyder_scoop_paine1, speech post_battle_lose should be spyder_scoop_paine2 |
-| spyder_scoop_rubid | differs | scoop1 | db/npc/ | speech pre_battle should be spyder_scoop_rubid1, speech post_battle_lose should be spyder_scoop_rubid2 |
-| spyder_scoop_berys | differs | scoop1 | db/npc/ | speech pre_battle should be spyder_scoop_berys1, speech post_battle_lose should be spyder_scoop_berys2 |
-| spyder_scoop_turner | differs | scoop1 | db/npc/ | speech pre_battle should be spyder_scoop_turner1, speech post_battle_lose should be spyder_scoop_turner2 |
+| spyder_scoop_lanth | matches | scoop1 | db/npc/ |  |
+| spyder_scoop_paine | matches | scoop1 | db/npc/ |  |
+| spyder_scoop_rubid | matches | scoop1 | db/npc/ |  |
+| spyder_scoop_berys | matches | scoop1 | db/npc/ |  |
+| spyder_scoop_turner | matches | scoop1 | db/npc/ |  |
 | spyder_scoop_lapinoua | matches | scoop1 | db/npc/ |  |
 | spyder_scoop_cochinia | matches | scoop1 | db/npc/ |  |
 | spyder_scoop_landrace | matches | scoop1 | db/npc/ |  |
 | spyder_scoop_reese | matches | scoop2 | db/npc/ |  |
-| spyder_scoop_alyssa | differs | scoop3 | db/npc/ | speech pre_battle should be spyder_scoop_alyssa1, speech post_battle_lose should be spyder_scoop_alyssa2 |
-| spyder_scoop_taggart | differs | scoop3 | db/npc/ | speech pre_battle should be spyder_scoop_taggart1, speech post_battle_lose should be spyder_scoop_taggart2 |
-| spyder_scoop_donald | differs | scoop3 | db/npc/ | speech pre_battle should be spyder_scoop_donald1, speech post_battle_lose should be spyder_scoop_donald2 |
+| spyder_scoop_alyssa | matches | scoop3 | db/npc/ |  |
+| spyder_scoop_taggart | matches | scoop3 | db/npc/ |  |
+| spyder_scoop_donald | matches | scoop3 | db/npc/ |  |
 | spyder_scoop_nash | matches | scoop3 | db/npc/ |  |
 | spyder_scoop_arachne | matches | scoop3 | db/npc/ |  |
-| spyder_scoop_orba | differs | scoop4 | db/npc/ | speech pre_battle should be spyder_scoop_orba1, speech post_battle_lose should be spyder_scoop_orba2 |
-| spyder_scoop_weaver | differs | scoop4 | db/npc/ | speech pre_battle should be spyder_scoop_weaver1, speech post_battle_lose should be spyder_scoop_weaver2 |
+| spyder_scoop_orba | matches | scoop4 | db/npc/ |  |
+| spyder_scoop_weaver | matches | scoop4 | db/npc/ |  |
 | spyder_scoop_lapinoub | matches | scoop4 | db/npc/ |  |
 | spyder_scoop_lapinouc | matches | scoop4 | db/npc/ |  |
 | spyder_scoop_cochinib | matches | scoop4 | db/npc/ |  |
 | spyder_scoop_cochinic | matches | scoop4 | db/npc/ |  |
-| spyder_tunnelb_iris | differs | tunnel | db/npc/ | speech pre_battle should be spyder_tunnelb_iris1, speech post_battle_lose should be spyder_tunnelb_iris2 |
-| spyder_tunnelb_greta | differs | tunnel | db/npc/ | speech pre_battle should be spyder_tunnelb_greta1, speech post_battle_lose should be spyder_tunnelb_greta2 |
-| spyder_tunnelb_tommy | differs | tunnel | db/npc/ | speech pre_battle should be spyder_tunnelb_tommy1, speech post_battle_lose should be spyder_tunnelb_tommy2 |
+| spyder_tunnelb_iris | matches | tunnel | db/npc/ |  |
+| spyder_tunnelb_greta | matches | tunnel | db/npc/ |  |
+| spyder_tunnelb_tommy | matches | tunnel | db/npc/ |  |
 | spyder_tunnelb_nurse | matches | tunnel | db/npc/ |  |
-| spyder_tunnelb_beryll | differs | tunnel_below | db/npc/ | speech pre_battle should be spyder_tunnelb_beryll1, speech post_battle_lose should be spyder_tunnelb_beryll2 |
-| spyder_tunnelb_lute | differs | tunnel_below | db/npc/ | speech pre_battle should be spyder_tunnelb_lute1, speech post_battle_lose should be spyder_tunnelb_lute2 |
-| spyder_tunnelb_meitner | differs | tunnel_below | db/npc/ | speech pre_battle should be spyder_tunnelb_meitner1, speech post_battle_lose should be spyder_tunnelb_meitner2 |
+| spyder_tunnelb_beryll | matches | tunnel_below | db/npc/ |  |
+| spyder_tunnelb_lute | matches | tunnel_below | db/npc/ |  |
+| spyder_tunnelb_meitner | matches | tunnel_below | db/npc/ |  |
 | spyder_tunnelb_shammer | matches | tunnel_below | db/npc/ |  |
 | spyder_tunnelb_rhincus | matches | tunnel_below | db/npc/ |  |
 | spyder_log | matches | route6 | db/npc/spyder_log.yaml |  |
-| spyder_route6_frances | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_frances1, speech post_battle_lose should be spyder_route6_frances2 |
-| spyder_route6_ping | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_ping1, speech post_battle_lose should be spyder_route6_ping2 |
-| spyder_route6_richard | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_richard1, speech post_battle_lose should be spyder_route6_richard2 |
-| spyder_route6_blair | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_blair1, speech post_battle_lose should be spyder_route6_blair2 |
-| spyder_route6_maxwell | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_maxwell1, speech post_battle_lose should be spyder_route6_maxwell2 |
-| spyder_route6_orion | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_orion1, speech post_battle_lose should be spyder_route6_orion2 |
-| spyder_route6_mungo | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_mungo1, speech post_battle_lose should be spyder_route6_mungo2 |
-| spyder_route6_rigel | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_rigel1, speech post_battle_lose should be spyder_route6_rigel2 |
-| spyder_route6_gunner | differs | route6 | db/npc/ | speech pre_battle should be spyder_route6_gunner1, speech post_battle_lose should be spyder_route6_gunner2 |
+| spyder_route6_frances | matches | route6 | db/npc/ |  |
+| spyder_route6_ping | matches | route6 | db/npc/ |  |
+| spyder_route6_richard | matches | route6 | db/npc/ |  |
+| spyder_route6_blair | matches | route6 | db/npc/ |  |
+| spyder_route6_maxwell | matches | route6 | db/npc/ |  |
+| spyder_route6_orion | matches | route6 | db/npc/ |  |
+| spyder_route6_mungo | matches | route6 | db/npc/ |  |
+| spyder_route6_rigel | matches | route6 | db/npc/ |  |
+| spyder_route6_gunner | matches | route6 | db/npc/ |  |
 | spyder_candy_henrik | matches | candy_town | db/npc/ |  |
 | spyder_greenwash_guard | matches | candy_town | db/npc/ |  |
 | spyder_candy_eliane | matches | candy_town | db/npc/ |  |
@@ -1117,70 +1117,70 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_candyinn_james | matches | candy_inn2 | db/npc/ |  |
 | spyder_candyinn_jess | matches | candy_inn2 | db/npc/ |  |
 | spyder_candyinn_monk | matches | candy_inn2 | db/npc/ |  |
-| spyder_greenwash_gregor | differs | greenwash_greenhouse | db/npc/ | speech pre_battle should be spyder_greenwash_gregor1, speech post_battle_lose should be spyder_greenwash_gregor2 |
-| spyder_greenwash_hunt | differs | greenwash_greenhouse | db/npc/ | speech pre_battle should be spyder_greenwash_hunt1, speech post_battle_lose should be spyder_greenwash_hunt2 |
-| spyder_greenwash_lewis | differs | greenwash_greenhouse | db/npc/ | speech pre_battle should be spyder_greenwash_lewis1, speech post_battle_lose should be spyder_greenwash_lewis2 |
-| spyder_greenwash_louis | differs | greenwash_greenhouse | db/npc/ | speech pre_battle should be spyder_greenwash_louis1, speech post_battle_lose should be spyder_greenwash_louis2 |
+| spyder_greenwash_gregor | matches | greenwash_greenhouse | db/npc/ |  |
+| spyder_greenwash_hunt | matches | greenwash_greenhouse | db/npc/ |  |
+| spyder_greenwash_lewis | matches | greenwash_greenhouse | db/npc/ |  |
+| spyder_greenwash_louis | matches | greenwash_greenhouse | db/npc/ |  |
 | spyder_greenwash_norton | matches | greenwash_greenhouse | db/npc/ |  |
-| spyder_greenwash_looten | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_looten1, speech post_battle_lose should be spyder_greenwash_looten2 |
-| spyder_greenwash_chip | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_chip1, speech post_battle_lose should be spyder_greenwash_chip2 |
-| spyder_greenwash_clarence | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_clarence1, speech post_battle_lose should be spyder_greenwash_clarence2 |
-| spyder_greenwash_broer | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_broer1, speech post_battle_lose should be spyder_greenwash_broer2 |
-| spyder_greenwash_lewie | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_lewie1, speech post_battle_lose should be spyder_greenwash_lewie2 |
-| spyder_greenwash_morehouse | differs | greenwash | db/npc/ | speech pre_battle should be spyder_greenwash_morehouse1, speech post_battle_lose should be spyder_greenwash_morehouse2 |
-| spyder_greenwash_aissa | differs | greenwash_level2 | db/npc/ | speech pre_battle should be spyder_greenwash_aissa1, speech post_battle_lose should be spyder_greenwash_aissa2 |
-| spyder_greenwash_moreau | differs | greenwash_level2 | db/npc/ | speech pre_battle should be spyder_greenwash_moreau1, speech post_battle_lose should be spyder_greenwash_moreau2 |
-| spyder_greenwash_dippel | differs | greenwash_level2 | db/npc/ | speech pre_battle should be spyder_greenwash_dippel1, speech post_battle_lose should be spyder_greenwash_dippel2 |
-| spyder_greenwash_dempsey | differs | greenwash_level2 | db/npc/ | speech pre_battle should be spyder_greenwash_dempsey1, speech post_battle_lose should be spyder_greenwash_dempsey1 |
-| spyder_greenwash_heidenstam | differs | greenwash_level2 | db/npc/ | speech pre_battle should be spyder_greenwash_heidenstam1, speech post_battle_lose should be spyder_greenwash_heidenstam2 |
+| spyder_greenwash_looten | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_chip | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_clarence | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_broer | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_lewie | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_morehouse | matches | greenwash | db/npc/ |  |
+| spyder_greenwash_aissa | matches | greenwash_level2 | db/npc/ |  |
+| spyder_greenwash_moreau | matches | greenwash_level2 | db/npc/ |  |
+| spyder_greenwash_dippel | matches | greenwash_level2 | db/npc/ |  |
+| spyder_greenwash_dempsey | matches | greenwash_level2 | db/npc/ |  |
+| spyder_greenwash_heidenstam | matches | greenwash_level2 | db/npc/ |  |
 | spyder_greenwash_selby | matches | greenwash_level2 | db/npc/ |  |
-| spyder_hospital1_eleni | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_eleni1, speech post_battle_lose should be spyder_hospital1_eleni2 |
-| spyder_hospital1_aurora | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_aurora1, speech post_battle_lose should be spyder_hospital1_aurora2 |
-| spyder_hospital1_felu | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_felu1, speech post_battle_lose should be spyder_hospital1_felu2 |
-| spyder_hospital1_fring | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_fring1, speech post_battle_lose should be spyder_hospital1_fring2 |
-| spyder_hospital1_walt | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_walt1, speech post_battle_lose should be spyder_hospital1_walt2 |
-| spyder_hospital1_liane | differs | candy_hospital1 | db/npc/ | speech pre_battle should be spyder_hospital1_liane1, speech post_battle_lose should be spyder_hospital1_liane2 |
+| spyder_hospital1_eleni | matches | candy_hospital1 | db/npc/ |  |
+| spyder_hospital1_aurora | matches | candy_hospital1 | db/npc/ |  |
+| spyder_hospital1_felu | matches | candy_hospital1 | db/npc/ |  |
+| spyder_hospital1_fring | matches | candy_hospital1 | db/npc/ |  |
+| spyder_hospital1_walt | matches | candy_hospital1 | db/npc/ |  |
+| spyder_hospital1_liane | matches | candy_hospital1 | db/npc/ |  |
 | spyder_hospital1_marylyn | matches | candy_hospital1 | db/npc/ |  |
 | spyder_hospital1_pem | matches | candy_hospital1 | db/npc/ |  |
 | spyder_hospital1_smith | matches | candy_hospital1 | db/npc/ |  |
 | spyder_hospital1_lesley | matches | candy_hospital2 | db/npc/ |  |
-| spyder_hospital1_luzia | differs | candy_hospital2 | db/npc/ | speech pre_battle should be spyder_hospital1_luzia1, speech post_battle_lose should be spyder_hospital1_luzia2 |
-| spyder_hospital1_zekar | differs | candy_hospital2 | db/npc/ | speech pre_battle should be spyder_hospital1_zekar1, speech post_battle_lose should be spyder_hospital1_zekar2 |
+| spyder_hospital1_luzia | matches | candy_hospital2 | db/npc/ |  |
+| spyder_hospital1_zekar | matches | candy_hospital2 | db/npc/ |  |
 | spyder_hospital1_rea | matches | candy_hospital2 | db/npc/ |  |
-| spyder_hospital1_rakez | differs | candy_hospital2 | db/npc/ | speech pre_battle should be spyder_hospital1_rakez1, speech post_battle_lose should be spyder_hospital1_rakez2 |
-| spyder_hospital1_rhizome | differs | candy_hospital2 | db/npc/ | speech pre_battle should be spyder_hospital1_rhizome1, speech post_battle_lose should be spyder_hospital1_rhizome2 |
+| spyder_hospital1_rakez | matches | candy_hospital2 | db/npc/ |  |
+| spyder_hospital1_rhizome | matches | candy_hospital2 | db/npc/ |  |
 | spyder_hospital1_trafford | matches | candy_hospital2 | db/npc/ |  |
 | spyder_hospital1_melanie | matches | candy_hospital2 | db/npc/ |  |
 | spyder_hospital1_audie | matches | candy_hospital3 | db/npc/ |  |
 | spyder_screen | matches | candy_hospital3 | db/npc/spyder_screen.yaml |  |
-| spyder_searoutec_river | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_river1, speech post_battle_lose should be spyder_searoutec_river2 |
-| spyder_searoutec_wade | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_wade1, speech post_battle_lose should be spyder_searoutec_wade2 |
-| spyder_searoutec_gil | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_gil1, speech post_battle_lose should be spyder_searoutec_gil2 |
-| spyder_searoutec_leek | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_leek1, speech post_battle_lose should be spyder_searoutec_leek2 |
-| spyder_searoutec_beech | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_beech1, speech post_battle_lose should be spyder_searoutec_beech2 |
-| spyder_searoutec_rutherford | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_rutherford1, speech post_battle_lose should be spyder_searoutec_rutherford2 |
-| spyder_searoutec_carstair | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_carstair1, speech post_battle_lose should be spyder_searoutec_carstair2 |
-| spyder_searoutec_sandy | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_sandy1, speech post_battle_lose should be spyder_searoutec_sandy2 |
-| spyder_searoutec_more | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_more1, speech post_battle_lose should be spyder_searoutec_more2 |
-| spyder_searoutec_nigel | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_nigel1, speech post_battle_lose should be spyder_searoutec_nigel2 |
+| spyder_searoutec_river | matches | routec | db/npc/ |  |
+| spyder_searoutec_wade | matches | routec | db/npc/ |  |
+| spyder_searoutec_gil | matches | routec | db/npc/ |  |
+| spyder_searoutec_leek | matches | routec | db/npc/ |  |
+| spyder_searoutec_beech | matches | routec | db/npc/ |  |
+| spyder_searoutec_rutherford | matches | routec | db/npc/ |  |
+| spyder_searoutec_carstair | matches | routec | db/npc/ |  |
+| spyder_searoutec_sandy | matches | routec | db/npc/ |  |
+| spyder_searoutec_more | matches | routec | db/npc/ |  |
+| spyder_searoutec_nigel | matches | routec | db/npc/ |  |
 | spyder_searoutec_alpha | matches | routec | db/npc/ |  |
 | spyder_searoutec_beta | matches | routec | db/npc/ |  |
-| spyder_searoutec_stafford | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_stafford1, speech post_battle_lose should be spyder_searoutec_stafford2 |
-| spyder_searoutec_maurice | differs | routec | db/npc/ | speech pre_battle should be spyder_searoutec_maurice1, speech post_battle_lose should be spyder_searoutec_maurice2 |
-| spyder_dragonscave_tomas | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_tomas1, speech post_battle_lose should be spyder_dragonscave_tomas2 |
-| spyder_dragonscave_lessa | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_lessa1, speech post_battle_lose should be spyder_dragonscave_lessa2 |
-| spyder_dragonscave_cailin | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_cailin1, speech post_battle_lose should be spyder_dragonscave_cailin2 |
-| spyder_dragonscave_griffin | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_griffin1, speech post_battle_lose should be spyder_dragonscave_griffin2 |
-| spyder_dragonscave_daenny | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_daenny1, speech post_battle_lose should be spyder_dragonscave_daenny2 |
-| spyder_dragonscave_benden | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_benden1, speech post_battle_lose should be spyder_dragonscave_benden2 |
-| spyder_dragonscave_mal | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_mal1, speech post_battle_lose should be spyder_dragonscave_mal2 |
-| spyder_dragonscave_ray | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_ray1, speech post_battle_lose should be spyder_dragonscave_ray2 |
-| spyder_dragonscave_lucille | differs | dragonscave | db/npc/ | speech pre_battle should be spyder_dragonscave_lucille1, speech post_battle_lose should be spyder_dragonscave_lucille2 |
+| spyder_searoutec_stafford | matches | routec | db/npc/ |  |
+| spyder_searoutec_maurice | matches | routec | db/npc/ |  |
+| spyder_dragonscave_tomas | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_lessa | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_cailin | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_griffin | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_daenny | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_benden | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_mal | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_ray | matches | dragonscave | db/npc/ |  |
+| spyder_dragonscave_lucille | matches | dragonscave | db/npc/ |  |
 | spyder_drokoro | matches | dragonscave | db/npc/ |  |
 | spyder_dragonscave_nurse | matches | dragonscave | db/npc/ |  |
 | spyder_dragonscave_angrybrute | matches | cotton_tunnel | db/npc/ |  |
 | spyder_cottontunnel_box2 | matches | cotton_tunnel | db/npc/ |  |
-| spyder_cottontunnel_carlos | differs | cotton_tunnel | db/npc/ | speech pre_battle should be spyder_cottontunnel_carlos1, speech post_battle_lose should be spyder_cottontunnel_carlos2 |
+| spyder_cottontunnel_carlos | matches | cotton_tunnel | db/npc/ |  |
 | spyder_dragonscave_concernedbrute | matches | cotton_tunnel | db/npc/ |  |
 | spyder_cottontunnel_box5 | matches | cotton_tunnel | db/npc/ |  |
 | spyder_cottontunnel_box4 | matches | cotton_tunnel | db/npc/ |  |
@@ -1189,35 +1189,35 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_cottontunnel_professor | matches | cotton_tunnel | db/npc/ |  |
 | spyder_cottontunnel_box6 | matches | cotton_tunnel | db/npc/ |  |
 | spyder_cottontunnel_shopassistant | matches | cotton_tunnel | db/npc/ |  |
-| spyder_omnichannel_william | differs | omnichannel1 | db/npc/ | speech pre_battle should be spyder_omnichannel_william1, speech post_battle_lose should be spyder_omnichannel_william2 |
+| spyder_omnichannel_william | matches | omnichannel1 | db/npc/ |  |
 | spyder_omnichannel_enforcer | matches | omnichannel1 | db/npc/ |  |
 | spyder_omnichannel_ethan | matches | omnichannel1 | db/npc/ |  |
 | spyder_omnichannel_danita | matches | omnichannel1 | db/npc/ |  |
 | spyder_omnichannel_talbot | matches | omnichannel1 | db/npc/ |  |
-| spyder_omnichannel_bettger | differs | omnichannel2 | db/npc/ | speech pre_battle should be spyder_omnichannel_bettger1, speech post_battle_lose should be spyder_omnichannel_bettger2 |
-| spyder_omnichannel_schwartz | differs | omnichannel2 | db/npc/ | speech pre_battle should be spyder_omnichannel_schwartz1, speech post_battle_lose should be spyder_omnichannel_schwartz2 |
-| spyder_omnichannel_tohei | differs | omnichannel2 | db/npc/ | speech pre_battle should be spyder_omnichannel_tohei1, speech post_battle_lose should be spyder_omnichannel_tohei2 |
-| spyder_omnichannel_crane | differs | omnichannel2 | db/npc/ | speech pre_battle should be spyder_omnichannel_crane1, speech post_battle_lose should be spyder_omnichannel_crane2 |
-| spyder_omnichannel_dempsey | differs | omnichannel2 | db/npc/ | speech pre_battle should be spyder_omnichannel_dempsey1, speech post_battle_lose should be spyder_omnichannel_dempsey2 |
-| spyder_omnichannel_carnegie | differs | omnichannel3 | db/npc/ | speech pre_battle should be spyder_omnichannel_carnegie1, speech post_battle_lose should be spyder_omnichannel_carnegie2 |
-| spyder_omnichannel_byrne | differs | omnichannel3 | db/npc/ | speech pre_battle should be spyder_omnichannel_byrne1, speech post_battle_lose should be spyder_omnichannel_byrne2 |
-| spyder_omnichannel_strauss | differs | omnichannel3 | db/npc/ | speech pre_battle should be spyder_omnichannel_strauss1, speech post_battle_lose should be spyder_omnichannel_strauss2 |
+| spyder_omnichannel_bettger | matches | omnichannel2 | db/npc/ |  |
+| spyder_omnichannel_schwartz | matches | omnichannel2 | db/npc/ |  |
+| spyder_omnichannel_tohei | matches | omnichannel2 | db/npc/ |  |
+| spyder_omnichannel_crane | matches | omnichannel2 | db/npc/ |  |
+| spyder_omnichannel_dempsey | matches | omnichannel2 | db/npc/ |  |
+| spyder_omnichannel_carnegie | matches | omnichannel3 | db/npc/ |  |
+| spyder_omnichannel_byrne | matches | omnichannel3 | db/npc/ |  |
+| spyder_omnichannel_strauss | matches | omnichannel3 | db/npc/ |  |
 | spyder_omnichannel_gore | matches | omnichannel3 | db/npc/ |  |
 | spyder_omnichannel_beaverbrook | matches | radiotower | db/npc/ |  |
 | spyder_omnichannel_worm | matches | radiotower | db/npc/ |  |
 | spyder_omnichannel_thedukeofdeadair | matches | radiotower | db/npc/ |  |
-| spyder_routee_calliope | differs | routee | db/npc/ | speech pre_battle should be spyder_routee_calliope1, speech post_battle_lose should be spyder_routee_calliope2 |
-| spyder_routee_aiolos | differs | routee | db/npc/ | speech pre_battle should be spyder_routee_aiolos1, speech post_battle_lose should be spyder_routee_aiolos2 |
-| spyder_routeb_electra | differs | routeb | db/npc/ | speech pre_battle should be spyder_routeb_electra1, speech post_battle_lose should be spyder_routeb_electra2 |
-| spyder_routeb_cytherea | differs | routeb | db/npc/ | speech pre_battle should be spyder_routeb_cytherea1, speech post_battle_lose should be spyder_routeb_cytherea2 |
-| spyder_routeb_nephthys | differs | routeb | db/npc/ | speech pre_battle should be spyder_routeb_nephthys1, speech post_battle_lose should be spyder_routeb_nephthys2 |
-| spyder_routeb_sedna | differs | routeb | db/npc/ | speech pre_battle should be spyder_routeb_sedna1, speech post_battle_lose should be spyder_routeb_sedna2 |
-| spyder_routeb_calypso | differs | routeb | db/npc/ | speech pre_battle should be spyder_routeb_calypso1, speech post_battle_lose should be spyder_routeb_calypso2 |
-| spyder_datacenter_fermi | differs | datacenter | db/npc/ | speech pre_battle should be spyder_datacenter_fermi1, speech post_battle_lose should be spyder_datacenter_fermi2 |
-| spyder_datacenter_onnes | differs | datacenter | db/npc/ | speech pre_battle should be spyder_datacenter_onnes1, speech post_battle_lose should be spyder_datacenter_onnes2 |
-| spyder_datacenter_bayliss | differs | datacenter | db/npc/ | speech pre_battle should be spyder_datacenter_bayliss1, speech post_battle_lose should be spyder_datacenter_bayliss2 |
-| spyder_datacenter_chomsky | differs | datacenter | db/npc/ | speech pre_battle should be spyder_datacenter_chomsky1, speech post_battle_lose should be spyder_datacenter_chomsky2 |
-| spyder_datacenter_lagrange | differs | datacenter | db/npc/ | speech pre_battle should be spyder_datacenter_lagrange1, speech post_battle_lose should be spyder_datacenter_lagrange2 |
+| spyder_routee_calliope | matches | routee | db/npc/ |  |
+| spyder_routee_aiolos | matches | routee | db/npc/ |  |
+| spyder_routeb_electra | matches | routeb | db/npc/ |  |
+| spyder_routeb_cytherea | matches | routeb | db/npc/ |  |
+| spyder_routeb_nephthys | matches | routeb | db/npc/ |  |
+| spyder_routeb_sedna | matches | routeb | db/npc/ |  |
+| spyder_routeb_calypso | matches | routeb | db/npc/ |  |
+| spyder_datacenter_fermi | matches | datacenter | db/npc/ |  |
+| spyder_datacenter_onnes | matches | datacenter | db/npc/ |  |
+| spyder_datacenter_bayliss | matches | datacenter | db/npc/ |  |
+| spyder_datacenter_chomsky | matches | datacenter | db/npc/ |  |
+| spyder_datacenter_lagrange | matches | datacenter | db/npc/ |  |
 | spyder_box_goldpass | matches | datacenter | db/npc/ |  |
 | spyder_datacenter_s1 | matches | datacenter | db/npc/ |  |
 | spyder_datacenter_s2 | matches | datacenter | db/npc/ |  |
@@ -1226,19 +1226,19 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_datacenter_s7 | matches | datacenter | db/npc/ |  |
 | spyder_datacenter_s6 | matches | datacenter | db/npc/ |  |
 | spyder_datacenter_s5 | matches | datacenter | db/npc/ |  |
-| spyder_walled_fugger | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_fugger1, speech post_battle_lose should be spyder_walled_fugger2 |
-| spyder_walled_carnegie | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_carnegie1, speech post_battle_lose should be spyder_walled_carnegie2 |
-| spyder_walled_ford | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_ford1, speech post_battle_lose should be spyder_walled_ford2 |
-| spyder_walled_girard | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_girard1, speech post_battle_lose should be spyder_walled_girard2 |
-| spyder_walled_vanderbilt | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_vanderbilt1, speech post_battle_lose should be spyder_walled_vanderbilt2 |
-| spyder_walled_astor | differs | timber_walledgarden1 | db/npc/ | speech pre_battle should be spyder_walled_astor1, speech post_battle_lose should be spyder_walled_astor2 |
-| spyder_walled_osman | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_osman1, speech post_battle_lose should be spyder_walled_osman2 |
-| spyder_walled_alexander | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_alexander1, speech post_battle_lose should be spyder_walled_alexander2 |
-| spyder_walled_musa | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_musa1, speech post_battle_lose should be spyder_walled_musa2 |
-| spyder_walled_augustus | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_augustus1, speech post_battle_lose should be spyder_walled_augustus2 |
-| spyder_walled_rufus | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_rufus1, speech post_battle_lose should be spyder_walled_rufus2 |
-| spyder_walled_crassus | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_crassus1, speech post_battle_lose should be spyder_walled_crassus2 |
-| spyder_walled_midas | differs | timber_walledgarden2 | db/npc/ | speech pre_battle should be spyder_walled_midas1, speech post_battle_lose should be spyder_walled_midas2 |
+| spyder_walled_fugger | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_carnegie | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_ford | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_girard | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_vanderbilt | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_astor | matches | timber_walledgarden1 | db/npc/ |  |
+| spyder_walled_osman | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_alexander | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_musa | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_augustus | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_rufus | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_crassus | matches | timber_walledgarden2 | db/npc/ |  |
+| spyder_walled_midas | matches | timber_walledgarden2 | db/npc/ |  |
 | spyder_shady | matches | clinics | db/npc/ |  |
 
 ## Trainers

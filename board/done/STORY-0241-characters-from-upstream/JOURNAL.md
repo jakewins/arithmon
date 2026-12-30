@@ -88,3 +88,11 @@ inventory or the upstream commit changes.
 - Run again: 431 `matches`, the generator gives the same file twice, first load 13 character sheets (26 KB), 78 maps
   opened without a missing picture, Roddick B1 to B7.
 - Two older tests of `change_bg_char` said that no picture is loaded. They now have the one they show, as in the game.
+
+## 2026-12-30: second review, passed
+
+- `QA.md` has the evidence. Todos 01 to 04 are fixed, checked with new scripts on slow, failing and hanging requests.
+- Six facts are deferred, not passed: Roddick B8, Rockitten B1, B3, B4 and B5, Drokoro B1.
+- For STORY-0237 and STORY-0239, which bring events from other files: a picture that takes more than a second leaves an
+  invisible character that blocks its tile, and one that walks meanwhile slides until it next turns.
+- The campaign inventory was run again and committed.
