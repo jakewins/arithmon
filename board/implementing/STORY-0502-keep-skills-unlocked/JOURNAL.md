@@ -50,3 +50,11 @@ The cause is the box rule, which this story must not change: skills that are mis
 
 - New tests cover each criterion. Each part was removed in turn (the `passed` mark, the gap filling, the "asked before" rule), and a test failed each time.
 - No widget or problem text changed, so there are no new screenshots. That criterion is open for the same reason as in STORY-0503: hints leave the panel until STORY-0504.
+
+## 2026-12-30: Review: NEEDS FIX
+
+One problem: a damaged skill record stops the game from starting (`todos/open/01`). The rest is right. Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+- **Old saves:** 6,240 sets of skill progress made with the code of `main` and of c874b0f: no asked skill closed, no box, `lastSeen` or problem count changed. Three full saves from each version load through Continue in the running game.
+- **Skills that wait again:** true, and harmless. No screen shows skills. The starting skill and all asked skills stay open, so there is always a problem. At 80% right, 40% of saves with 5 to 7 problems have one, 2% after 25. It opens again after about 10 problems (median). Every save could still reach all skills.
+- **Fewer Kindergarten problems:** true. Own simulation, 85% right in Kindergarten and 40% in grade 1, 500 problems: 22% before, 16% now; longest run without one 27 before, 36 now (medians). The cause is that skills stay open, not the new links. A change to how skills are chosen is a new story.
