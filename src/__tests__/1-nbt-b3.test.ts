@@ -134,7 +134,7 @@ describe("1.NBT.B.3 problem generator", () => {
     }
   });
 
-  it("dropdown has exactly one correct choice from [greater, less, equal]", () => {
+  it("dropdown has exactly one correct choice from [greater than, less than, equal to]", () => {
     for (let i = 0; i < 500; i++) {
       const problem = generate();
       const widget = Object.values(problem.question.widgets)[0];
@@ -143,7 +143,7 @@ describe("1.NBT.B.3 problem generator", () => {
       expect(choices).toHaveLength(3);
       const correctChoices = choices.filter((c) => c.correct);
       expect(correctChoices).toHaveLength(1);
-      expect(["greater", "less", "equal"]).toContain(correctChoices[0].content);
+      expect(["greater than", "less than", "equal to"]).toContain(correctChoices[0].content);
     }
   });
 
@@ -158,9 +158,9 @@ describe("1.NBT.B.3 problem generator", () => {
       const left = parseInt(nums[0].replace(/\$/g, ""), 10);
       const right = parseInt(nums[1].replace(/\$/g, ""), 10);
       const correct = widget.options.choices.find((c) => c.correct)!.content;
-      if (left > right) expect(correct).toBe("greater");
-      else if (left < right) expect(correct).toBe("less");
-      else expect(correct).toBe("equal");
+      if (left > right) expect(correct).toBe("greater than");
+      else if (left < right) expect(correct).toBe("less than");
+      else expect(correct).toBe("equal to");
     }
   });
 });

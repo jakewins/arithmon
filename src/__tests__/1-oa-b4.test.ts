@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { toDisplayText } from "../game/data/problems";
 import { generate } from "../game/data/skills/1-oa-b4";
 
 function getAnswer(problem: ReturnType<typeof generate>): number {
@@ -35,14 +36,14 @@ describe("1.OA.B.4 problem generator", () => {
     for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
-      const content = problem.question.content;
+      const content = toDisplayText(problem.question.content);
 
       // Extract the two numbers from the problem content
-      // Patterns: "$A - B = {?}$" or "added to $B$ makes $A$" or "$B + {?} = A$"
-      // Dropdown: "$A - B$ is the same as $B$ +"
-      const subMatch = content.match(/\$(\d+)\s*-\s*(\d+)/);
-      const addToMatch = content.match(/added to \$(\d+)\$ makes \$(\d+)\$/);
-      const plusMatch = content.match(/\$(\d+)\s*\+\s*\{\?\}\s*=\s*(\d+)\$/);
+      // Patterns: "A - B = ?" or "added to B makes A" or "B + ? = A"
+      // Dropdown: "To find A - B, think:"
+      const subMatch = content.match(/(\d+)\s*-\s*(\d+)/);
+      const addToMatch = content.match(/added to (\d+) makes (\d+)/);
+      const plusMatch = content.match(/(\d+)\s*\+\s*\?\s*=\s*(\d+)/);
 
       if (subMatch) {
         const minuend = parseInt(subMatch[1]);
@@ -66,11 +67,11 @@ describe("1.OA.B.4 problem generator", () => {
     for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
-      const content = problem.question.content;
+      const content = toDisplayText(problem.question.content);
 
-      const subMatch = content.match(/\$(\d+)\s*-\s*(\d+)/);
-      const addToMatch = content.match(/added to \$(\d+)\$ makes \$(\d+)\$/);
-      const plusMatch = content.match(/\$(\d+)\s*\+\s*\{\?\}\s*=\s*(\d+)\$/);
+      const subMatch = content.match(/(\d+)\s*-\s*(\d+)/);
+      const addToMatch = content.match(/added to (\d+) makes (\d+)/);
+      const plusMatch = content.match(/(\d+)\s*\+\s*\?\s*=\s*(\d+)/);
 
       let minuend: number;
       if (subMatch) minuend = parseInt(subMatch[1]);
@@ -108,13 +109,8 @@ describe("1.OA.B.4 problem generator", () => {
   it("frames subtraction as unknown-addend in content", () => {
     let seenAddendFraming = false;
     for (let i = 0; i < 100; i++) {
-      const content = generate().question.content;
-      if (
-        content.includes("+ {?} =") ||
-        content.includes("added to") ||
-        content.includes("is the same as") ||
-        content.includes("equals")
-      ) {
+      const content = toDisplayText(generate().question.content);
+      if (content.includes("+ ? =") || content.includes("added to")) {
         seenAddendFraming = true;
         break;
       }

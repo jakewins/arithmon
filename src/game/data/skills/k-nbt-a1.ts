@@ -34,7 +34,7 @@ export function generate(): PerseusProblem {
         standard: "K.NBT.A.1",
         variant,
         question: {
-          content: `**$${target} = 10 + \\ ?$**\n\n[[☃ numeric-input 1]]`,
+          content: `**$${target} = 10 + ?$**\n\n[[☃ numeric-input 1]]`,
           widgets: {
             "numeric-input 1": {
               type: "numeric-input",
@@ -55,7 +55,7 @@ export function generate(): PerseusProblem {
         standard: "K.NBT.A.1",
         variant,
         question: {
-          content: `**$10 + ${ones} = \\ ?$**\n\n[[☃ numeric-input 1]]`,
+          content: `**$10 + ${ones} = ?$**\n\n[[☃ numeric-input 1]]`,
           widgets: {
             "numeric-input 1": {
               type: "numeric-input",
@@ -89,7 +89,7 @@ export function generate(): PerseusProblem {
         },
         hints: [
           { content: "Think of it as one group of ten plus some extra ones." },
-          { content: `$${target}$ has $1$ ten and $${ones}$ ones.` },
+          { content: `$${target}$ has $1$ ten and $${ones}$ ${ones === 1 ? "one" : "ones"}.` },
         ],
       };
 

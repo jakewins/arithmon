@@ -1,4 +1,4 @@
-import type { DropdownWidget } from "../../data/problems";
+import { toDisplayText, type DropdownWidget } from "../../data/problems";
 import { BODY_LIGHT, withColor } from "../../ui/textStyle";
 import {
   C_HINT,
@@ -11,6 +11,7 @@ import {
 } from "./widget";
 
 const ITEM_H = 14;
+const CHAR_W = 8;
 
 export function createDropdown(
   host: WidgetHost,
@@ -18,13 +19,15 @@ export function createDropdown(
 ): MathWidget {
   const { scene } = host;
   const boxY = host.top + 9;
+  const longest = Math.max(...choices.map(({ content }) => toDisplayText(content).length));
+  const boxW = Math.max(88, longest * CHAR_W + 24);
   let selected: string | null = null;
   let listObjects: Phaser.GameObjects.GameObject[] = [];
   // Only the arrow keys move this; a click or the debug bridge does not.
   let keyIndex = -1;
 
   scene.add
-    .rectangle(CENTER_X, boxY, 88, 16, 0x222244)
+    .rectangle(CENTER_X, boxY, boxW, 16, 0x222244)
     .setStrokeStyle(2, 0x4488cc)
     .setInteractive({ useHandCursor: true })
     .on("pointerdown", () => {
@@ -40,16 +43,16 @@ export function createDropdown(
     const listH = choices.length * ITEM_H + 4;
     const listY = boxY + 12;
     const background = scene.add
-      .rectangle(CENTER_X, listY + listH / 2, 96, listH, 0x111133, 0.96)
+      .rectangle(CENTER_X, listY + listH / 2, boxW + 8, listH, 0x111133, 0.96)
       .setStrokeStyle(1, 0x4488cc)
       .setDepth(10);
     const items = choices.map((choice, i) =>
       scene.add
-        .text(CENTER_X, listY + 2 + i * ITEM_H + ITEM_H / 2, choice.content, {
+        .text(CENTER_X, listY + 2 + i * ITEM_H + ITEM_H / 2, toDisplayText(choice.content), {
           ...BODY_LIGHT,
           backgroundColor: "#333355",
           padding: { x: 6, y: 2 },
-          fixedWidth: 80,
+          fixedWidth: boxW - 8,
           align: "center",
         })
         .setOrigin(0.5)
@@ -67,7 +70,7 @@ export function createDropdown(
 
   function select(index: number) {
     selected = choices[index].content;
-    boxText.setText(selected).setColor(C_INPUT);
+    boxText.setText(toDisplayText(selected)).setColor(C_INPUT);
     closeList();
   }
 

@@ -39,16 +39,20 @@ const NL_PHRASINGS = [
   (n: number) => `**Find $${n}$ on the number line.**`,
 ];
 
-function compareWord(a: number, b: number): "greater" | "less" | "equal" {
-  if (a > b) return "greater";
-  if (a < b) return "less";
-  return "equal";
+const COMPARE_WORDS = ["greater than", "less than", "equal to"] as const;
+
+function compareWords(a: number, b: number): (typeof COMPARE_WORDS)[number] {
+  if (a > b) return "greater than";
+  if (a < b) return "less than";
+  return "equal to";
 }
 
-const DROPDOWN_PHRASINGS = [
-  (left: number, right: number) => `**$${left}$ is [[☃ answer]] than $${right}$.**`,
-  (left: number, right: number) => `**$${left}$ is [[☃ answer]] $${right}$.**`,
-];
+function placeHint(n: number): string {
+  if (n === 10) return "$10$ is $1$ ten.";
+  if (n % 10 === 0) return `$${n}$ is $${n / 10}$ tens.`;
+  const ten = Math.floor(n / 10) * 10;
+  return `$${n}$ is between $${ten}$ and $${ten + 10}$.`;
+}
 
 export function generate(): PerseusProblem {
   const id = `1-nbt-b3-gen-${++counter}`;
@@ -84,17 +88,12 @@ export function generate(): PerseusProblem {
       }
     }
 
-    const correct = compareWord(left, right);
-    const phrasing = pick(DROPDOWN_PHRASINGS)(left, right);
+    const correct = compareWords(left, right);
     const widget: ProblemWidget = {
       type: "dropdown",
       options: {
         placeholder: "___",
-        choices: [
-          { content: "greater", correct: correct === "greater" },
-          { content: "less", correct: correct === "less" },
-          { content: "equal", correct: correct === "equal" },
-        ],
+        choices: COMPARE_WORDS.map((words) => ({ content: words, correct: words === correct })),
       },
     };
 
@@ -103,14 +102,14 @@ export function generate(): PerseusProblem {
       standard: "1.NBT.B.3",
       variant,
       question: {
-        content: phrasing,
+        content: `**$${left}$ is [[☃ answer]] $${right}$.**`,
         widgets: { answer: widget },
       },
       hints: [
         {
           content: "First compare the tens. If the tens are the same, compare the ones.",
         },
-        { content: `$${left}$ is ${correct} than $${right}$.` },
+        { content: `$${left}$ is ${correct} $${right}$.` },
       ],
     };
   }
@@ -131,12 +130,7 @@ export function generate(): PerseusProblem {
         content: `${phrasing}\n\n[[☃ number-line 1]]`,
         widgets: { "number-line 1": widget },
       },
-      hints: [
-        { content: "Think about which tens it is between." },
-        {
-          content: `$${answer}$ is between $${Math.floor(answer / 10) * 10}$ and $${Math.ceil(answer / 10) * 10}$.`,
-        },
-      ],
+      hints: [{ content: "Think about which tens it is between." }, { content: placeHint(answer) }],
     };
   }
 
@@ -177,7 +171,7 @@ export function generate(): PerseusProblem {
   const answer = compare(left, right);
 
   const phrasings = [
-    `**Compare: $${left}$ ○ $${right}$**`,
+    `**Compare: $${left}$ ? $${right}$**`,
     `**Which symbol goes between $${left}$ and $${right}$?**`,
   ];
   const phrasing = phrasings[Math.floor(Math.random() * phrasings.length)];

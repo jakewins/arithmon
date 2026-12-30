@@ -4,14 +4,20 @@
  * Usage: npx tsx qa/math-variants.ts <standard> [...]     for example 1.OA.C.6 K.OA.A.5
  *
  * For each variant and widget it shows the longest of 2,000 sampled questions and saves
- * `qa/screenshots/math-<standard>-<variant>-<widget>.png`, then the same name with `-hint` (last
- * hint open) and `-wrong` (after a wrong answer). It exits with 1 if visible text goes outside
- * the panel or overlaps other text; it checks every hint. Sampling is seeded, so two runs show
- * the same problems. It does not open the dropdown list.
+ * `qa/screenshots/math-<standard>-<variant>-<widget>.png`, then the same name with `-list` (open
+ * dropdown), `-hint` (last hint open) and `-wrong` (after a wrong answer). It exits with 1 if
+ * visible text goes outside the panel, overlaps other text, or is wider than the box or button
+ * it is in; it checks every hint and dropdown choice. Sampling is seeded, so two runs show the
+ * same problems.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { GameObjects } from "phaser";
-import type { PerseusProblem, ProblemWidget } from "../src/game/data/problems";
+import {
+  gradeProblem,
+  toDisplayText,
+  type PerseusProblem,
+  type ProblemWidget,
+} from "../src/game/data/problems";
 import { SKILL_NODES, type SkillNode } from "../src/game/skilltree";
 import { launchBrowser, openGame, screenshot, setupGame, showProblem } from "./harness";
 
@@ -32,6 +38,10 @@ interface TextOnScreen {
   letters: Box;
   /** Around the letters, or around the background color if the text has one. */
   painted: Box;
+  /** The filled rectangle that the text is on. */
+  container: Box | null;
+  /** The text is wider than its own fixed width, so its ends are cut off. */
+  cutOff: boolean;
 }
 
 interface VariantReport {
@@ -56,17 +66,19 @@ function widgetOf(problem: PerseusProblem): ProblemWidget {
   return Object.values(problem.question.widgets)[0];
 }
 
-/** The problem with the longest question for each variant and widget pair. */
+/** The problem with the longest question, then answer, for each variant and widget pair. */
 function longestProblems(node: SkillNode): PerseusProblem[] {
   seedRandom(1);
+  const lengthOf = (problem: PerseusProblem) => {
+    const answer = [gradeProblem(problem, NaN).expected].flat().join(", ");
+    return toDisplayText(problem.question.content).length * 100 + toDisplayText(answer).length;
+  };
   const longest = new Map<string, PerseusProblem>();
   for (let i = 0; i < SAMPLES; i++) {
     const problem = node.generate();
     const key = `${problem.variant}-${widgetOf(problem).type}`;
     const best = longest.get(key);
-    if (!best || problem.question.content.length > best.question.content.length) {
-      longest.set(key, problem);
-    }
+    if (!best || lengthOf(problem) > lengthOf(best)) longest.set(key, problem);
   }
   return [...longest.values()];
 }
@@ -95,11 +107,26 @@ function wrongAnswer(widget: ProblemWidget): string {
 async function textsOnScreen(page: Page): Promise<TextOnScreen[]> {
   return page.evaluate(() => {
     const scene = window.A!.getActiveScene()!;
-    const texts = scene.children.list.filter(
-      (object): object is GameObjects.Text =>
-        object.type === "Text" && (object as GameObjects.Text).visible,
+    // In the order that the scene draws them.
+    const drawn = [...scene.children.list].sort(
+      (a, b) => (a as GameObjects.Text).depth - (b as GameObjects.Text).depth,
     );
-    return texts.flatMap((object) => {
+    const isText = (object: GameObjects.GameObject): object is GameObjects.Text =>
+      object.type === "Text" && (object as GameObjects.Text).visible;
+    const isFilled = (object: GameObjects.GameObject): object is GameObjects.Rectangle =>
+      object.type === "Rectangle" &&
+      (object as GameObjects.Rectangle).visible &&
+      (object as GameObjects.Rectangle).fillAlpha > 0;
+    const boxesAround = (text: GameObjects.Text, objects: GameObjects.GameObject[]) =>
+      objects
+        .filter(isFilled)
+        .map((rectangle) => rectangle.getBounds())
+        .filter((box) => box.contains(text.getBounds().centerX, text.getBounds().centerY));
+
+    return drawn.flatMap((object, index) => {
+      if (!isText(object)) return [];
+      // An open dropdown list hides what is behind it.
+      if (boxesAround(object, drawn.slice(index + 1)).length > 0) return [];
       const { width, height } = object.canvas;
       const pixels = object.canvas.getContext("2d")!.getImageData(0, 0, width, height).data;
       const background = parseInt((object.style.backgroundColor || "#0").slice(1), 16);
@@ -126,7 +153,19 @@ async function textsOnScreen(page: Page): Promise<TextOnScreen[]> {
       };
       const { left, right, top, bottom } = bounds;
       const painted = object.style.backgroundColor ? { left, right, top, bottom } : letters;
-      return [{ text: object.text.replace(/\s+/g, " "), letters, painted }];
+      const [box] = boxesAround(object, drawn.slice(0, index)).sort((a, b) => a.width - b.width);
+      const container = box
+        ? { left: box.left, right: box.right, top: box.top, bottom: box.bottom }
+        : null;
+
+      const { fixedWidth } = object.style;
+      const { left: padLeft, right: padRight } = object.padding as { left: number; right: number };
+      object.style.syncFont(object.canvas, object.context);
+      const widest = Math.max(
+        ...object.getWrappedText().map((line) => object.context.measureText(line).width),
+      );
+      const cutOff = fixedWidth > 0 && widest > fixedWidth - padLeft - padRight;
+      return [{ text: object.text.replace(/\s+/g, " "), letters, painted, container, cutOff }];
     });
   });
 }
@@ -154,7 +193,13 @@ function layoutFaults(texts: TextOnScreen[]): string[] {
       .filter((b) => overlaps(a.letters, b.painted) || overlaps(b.letters, a.painted))
       .map((b) => `overlap: "${a.text}" and "${b.text}"`),
   );
-  return [...outside, ...overlapping];
+  const tooWide = texts
+    .filter(
+      ({ letters, container, cutOff }) =>
+        cutOff || (container && (letters.left < container.left || letters.right > container.right)),
+    )
+    .map(({ text }) => `wider than its box: "${text}"`);
+  return [...outside, ...overlapping, ...tooWide];
 }
 
 /** Closes the problem now. After an answer the scene would take 2 seconds. */
@@ -165,6 +210,16 @@ async function closeProblem(page: Page): Promise<void> {
     scene.resume("OverworldScene");
   });
   await page.waitForFunction(() => window.A!.getActiveScene()?.scene.key === "OverworldScene");
+}
+
+/** Opens the dropdown list with a click on its box, the only rectangle that takes clicks. */
+async function openDropdown(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const { list } = window.A!.getActiveScene()!.children;
+    list
+      .find((object) => object.type === "Rectangle" && object.input?.enabled)!
+      .emit("pointerdown");
+  });
 }
 
 /** Presses HINT once. Returns false if that changes no text. */
@@ -200,6 +255,15 @@ async function checkProblem(
   await showProblem(page, problem);
   await check("question");
   await capture("");
+  if (widget.type === "dropdown") {
+    await openDropdown(page);
+    await check("list");
+    await capture("-list");
+    for (const [i, { content }] of widget.options.choices.entries()) {
+      await page.evaluate((text) => window.A!.typeAnswer(text), String(i));
+      await check(`choice "${content}"`);
+    }
+  }
   let hintsShown = 0;
   while (hintsShown < problem.hints.length && (await pressHint(page))) {
     hintsShown++;

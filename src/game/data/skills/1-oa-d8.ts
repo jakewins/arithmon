@@ -38,50 +38,48 @@ function generateEquation(): Equation {
     "sub_missing_diff",
   ]);
 
-  const blank = pick(["?", "_"]);
-
   switch (form) {
     case "add_missing_second": {
       // a + ? = c
       const c = randInt(2, 20);
       const a = randInt(0, c);
       const answer = c - a;
-      return { display: `$${a} + ${blank} = ${c}$`, answer, form };
+      return { display: `$${a} + ? = ${c}$`, answer, form };
     }
     case "add_missing_first": {
       // ? + b = c
       const c = randInt(2, 20);
       const b = randInt(0, c);
       const answer = c - b;
-      return { display: `$${blank} + ${b} = ${c}$`, answer, form };
+      return { display: `$? + ${b} = ${c}$`, answer, form };
     }
     case "sub_missing_sub": {
       // a - ? = c
       const a = randInt(2, 20);
       const c = randInt(0, a);
       const answer = a - c;
-      return { display: `$${a} - ${blank} = ${c}$`, answer, form };
+      return { display: `$${a} - ? = ${c}$`, answer, form };
     }
     case "sub_missing_min": {
       // ? - b = c
       const b = randInt(1, 19);
       const c = randInt(0, 20 - b);
       const answer = b + c;
-      return { display: `$${blank} - ${b} = ${c}$`, answer, form };
+      return { display: `$? - ${b} = ${c}$`, answer, form };
     }
     case "add_missing_sum": {
       // a + b = ?
       const sum = randInt(2, 20);
       const a = randInt(0, sum);
       const b = sum - a;
-      return { display: `$${a} + ${b} = ${blank}$`, answer: sum, form };
+      return { display: `$${a} + ${b} = ?$`, answer: sum, form };
     }
     case "sub_missing_diff": {
       // a - b = ?
       const a = randInt(2, 20);
       const b = randInt(0, a);
       const answer = a - b;
-      return { display: `$${a} - ${b} = ${blank}$`, answer, form };
+      return { display: `$${a} - ${b} = ?$`, answer, form };
     }
   }
 }
@@ -117,7 +115,7 @@ export function generate(): PerseusProblem {
     },
     hints: [
       {
-        content: `Cover the ${eq.display.includes("?") ? "?" : "_"} and think about what number makes both sides equal.`,
+        content: `Cover the ? and think about what number makes both sides equal.`,
       },
       { content: `The missing number is **${eq.answer}**.` },
     ],

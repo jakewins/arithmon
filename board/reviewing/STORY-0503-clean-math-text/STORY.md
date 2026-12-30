@@ -64,10 +64,10 @@ Text that does not fit: STORY-0504 and STORY-0505.
 
 ## Acceptance criteria
 
-- [ ] A test samples 1,000 problems from every registered node and finds none of `$ { } \ *`, no double space and no `☃` in the displayed question, choices or hints. Allow `$` where the source has `\$`.
-- [ ] With its answer filled in, every 1.OA.B.4 sentence is true. The test parses the shown text and works it out.
-- [ ] A dropdown in the middle of a sentence shows `___` in its place.
-- [ ] No displayed character is missing from PressStart2P.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] A test samples 1,000 problems from every registered node and finds none of `$ { } \ *`, no double space and no `☃` in the displayed question, choices or hints. Allow `$` where the source has `\$`.
+- [x] With its answer filled in, every 1.OA.B.4 sentence is true. The test parses the shown text and works it out.
+- [x] A dropdown in the middle of a sentence shows `___` in its place.
+- [x] No displayed character is missing from PressStart2P.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
 - [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

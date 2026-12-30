@@ -10,7 +10,7 @@ import { makeRadioWidget } from "../radio-helpers";
 const PHRASINGS = [
   (known: number) => `**What number added to $${known}$ makes $10$?**`,
   (known: number) => `**$? + ${known} = 10$**`,
-  (known: number) => `**$10 = ${known} + {?}$**`,
+  (known: number) => `**$10 = ${known} + ?$**`,
   (known: number) => `**$${known} + ? = 10$**`,
 ];
 

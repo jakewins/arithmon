@@ -2,6 +2,7 @@ import { Scene } from "phaser";
 import { skillTree } from "../skilltree";
 import {
   gradeProblem,
+  toDisplayText,
   type Answer,
   type GradeResult,
   type PerseusProblem,
@@ -66,13 +67,6 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
 
     const widget = Object.values(this.problem.question.widgets)[0];
 
-    // Extract display text from Perseus content: strip markdown bold and LaTeX $
-    const displayQuestion = this.problem.question.content
-      .replace(/\[\[☃.*?\]\]/g, "") // remove widget placeholders
-      .replace(/\*\*/g, "") // strip bold markers
-      .replace(/\$/g, "") // strip LaTeX delimiters
-      .trim();
-
     this.cameras.main.setBackgroundColor("#1a1a2e");
 
     // --- Outer frame --- nearly fills the 256×144 viewport with a small bezel
@@ -99,7 +93,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     // Question text — always 8 px (PressStart2P's native grid). Long question
     // word-wraps; short questions just render at the same size centered.
     const questionObj = this.add
-      .text(WIDTH / 2, panelY + 22, displayQuestion, {
+      .text(WIDTH / 2, panelY + 22, toDisplayText(this.problem.question.content), {
         ...BODY_LIGHT,
         fontStyle: "bold",
         wordWrap: { width: PANEL_W - 12 },
@@ -221,8 +215,9 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     if (result.correct) {
       this.feedbackText.setText("CORRECT!").setColor(C_RIGHT);
     } else {
-      const expected = [result.expected].flat().join(", ");
+      const expected = toDisplayText([result.expected].flat().join(", "));
       this.feedbackText.setText(`INCORRECT — answer was ${expected}`).setColor(C_WRONG);
+      if (this.feedbackText.width > PANEL_W) this.feedbackText.setText(`Answer: ${expected}`);
     }
 
     this.time.delayedCall(2000, () => {
@@ -243,11 +238,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     if (this.resolved) return;
     if (this.hintIndex >= this.problem.hints.length) return;
 
-    const hint = this.problem.hints[this.hintIndex];
-    // Strip markdown formatting for display
-    const displayHint = hint.content.replace(/\*\*/g, "").replace(/\$/g, "").trim();
-
-    this.hintText?.setText(displayHint);
+    this.hintText?.setText(toDisplayText(this.problem.hints[this.hintIndex].content));
     this.hintIndex++;
   }
 }

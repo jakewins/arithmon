@@ -1,4 +1,4 @@
-import type { RadioWidget } from "../../data/problems";
+import { toDisplayText, type RadioWidget } from "../../data/problems";
 import { BODY_LIGHT } from "../../ui/textStyle";
 import {
   CENTER_X,
@@ -17,7 +17,7 @@ export function createRadio(host: WidgetHost, { choices }: RadioWidget["options"
 
   const buttons = choices.map((choice, i) =>
     host.scene.add
-      .text(CENTER_X, host.top + i * ROW_H, choice.content, {
+      .text(CENTER_X, host.top + i * ROW_H, toDisplayText(choice.content), {
         ...BODY_LIGHT,
         backgroundColor: "#333355",
         padding: { x: 6, y: 2 },

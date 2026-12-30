@@ -15,6 +15,11 @@ function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
+/** `count(1, "ten")` gives "$1$ ten", `count(3, "ten")` gives "$3$ tens". */
+function count(n: number, unit: "ten" | "one"): string {
+  return `$${n}$ ${unit}${n === 1 ? "" : "s"}`;
+}
+
 let counter = 0;
 
 type Variant = "tens_ones" | "compose" | "which_shows";
@@ -51,7 +56,7 @@ export function generate(): PerseusProblem {
             content:
               "The first digit tells you how many tens. The second digit tells you how many ones.",
           },
-          { content: `$${target}$ has $${tens}$ tens and $${ones}$ ones.` },
+          { content: `$${target}$ has ${count(tens, "ten")} and ${count(ones, "one")}.` },
         ],
       };
 
@@ -62,7 +67,7 @@ export function generate(): PerseusProblem {
         standard: "1.NBT.B.2",
         variant,
         question: {
-          content: `**What number has $${tens}$ tens and $${ones}$ ones?**\n\n[[☃ numeric-input 1]]`,
+          content: `**What number has ${count(tens, "ten")} and ${count(ones, "one")}?**\n\n[[☃ numeric-input 1]]`,
           widgets: {
             "numeric-input 1": {
               type: "numeric-input",
@@ -75,13 +80,13 @@ export function generate(): PerseusProblem {
             content:
               "The first digit tells you how many tens. The second digit tells you how many ones.",
           },
-          { content: `$${tens}$ tens and $${ones}$ ones $= ${target}$` },
+          { content: `${count(tens, "ten")} and ${count(ones, "one")} $= ${target}$` },
         ],
       };
 
     case "which_shows": {
       // "Which shows 62?" with choices like "6 tens 2 ones", "2 tens 6 ones", etc.
-      const correctContent = `$${tens}$ tens $${ones}$ ones`;
+      const correctContent = `${count(tens, "ten")} ${count(ones, "one")}`;
       const distractorPairs = new Set<string>();
 
       // Swap digits
@@ -108,7 +113,7 @@ export function generate(): PerseusProblem {
 
       const distractors = [...distractorPairs].slice(0, 3).map((pair) => {
         const [t, o] = pair.split(",").map(Number);
-        return { content: `$${t}$ tens $${o}$ ones`, correct: false };
+        return { content: `${count(t, "ten")} ${count(o, "one")}`, correct: false };
       });
 
       const choices = shuffle([{ content: correctContent, correct: true }, ...distractors]);
@@ -131,7 +136,7 @@ export function generate(): PerseusProblem {
             content:
               "The first digit tells you how many tens. The second digit tells you how many ones.",
           },
-          { content: `$${target} = ${tens}$ tens and $${ones}$ ones` },
+          { content: `$${target}$ = ${count(tens, "ten")} and ${count(ones, "one")}` },
         ],
       };
     }

@@ -1,0 +1,179 @@
+/** Reads a math problem as the player sees it and works out the answer from that text alone. */
+import { toDisplayText, type PerseusProblem } from "../game/data/problems";
+
+export interface ShownProblem {
+  question: string;
+  /** Choices in order, for radio and dropdown problems. */
+  choices: string[];
+  hints: string[];
+}
+
+export function toShownProblem({ question, hints }: PerseusProblem): ShownProblem {
+  const widget = Object.values(question.widgets)[0];
+  const choices =
+    widget.type === "radio" || widget.type === "dropdown" ? widget.options.choices : [];
+  return {
+    question: toDisplayText(question.content),
+    choices: choices.map((choice) => toDisplayText(choice.content)),
+    hints: hints.map((hint) => toDisplayText(hint.content)),
+  };
+}
+
+/** The value of `7`, `10 - 3` or `3 tens 5 ones`. */
+function valueOf(text: string): number {
+  const places = text.match(/^(\d+) tens? (?:and )?(\d+) ones?$/);
+  if (places) return Number(places[1]) * 10 + Number(places[2]);
+  const sum = text.match(/^(\d+)(?: ([+-]) (\d+))?$/);
+  if (!sum) throw new Error(`Not a number, sum or difference: "${text}"`);
+  const [, first, sign, second = "0"] = sum;
+  return sign === "-" ? Number(first) - Number(second) : Number(first) + Number(second);
+}
+
+const TERM = String.raw`(?:\d+|\?)`;
+const SIDE = String.raw`${TERM}(?: [+-] ${TERM})?`;
+const EQUATION = new RegExp(`(${SIDE}) = (${SIDE})`, "g");
+
+/** The one number from 0 to 100 that makes every equation in the text true. */
+function unknownIn(text: string): number {
+  const equations = [...text.replace(/___/g, "?").matchAll(EQUATION)];
+  const fits = Array.from({ length: 101 }, (_, n) => n).filter((n) =>
+    equations.every(([, ...sides]) => {
+      const [left, right] = sides.map((side: string) => valueOf(side.replace("?", String(n))));
+      return left === right;
+    }),
+  );
+  if (equations.length === 0 || fits.length !== 1) throw new Error(`${fits.length} answers`);
+  return fits[0];
+}
+
+function choiceWorth(target: number, choices: string[]): string {
+  const right = choices.filter((choice) => valueOf(choice) === target);
+  if (right.length !== 1) throw new Error(`${right.length} right choices`);
+  return right[0];
+}
+
+function orderWords(left: number, right: number): string {
+  if (left > right) return "greater than";
+  return left < right ? "less than" : "equal to";
+}
+
+const OBJECT = String.raw`(?:(?:red|blue|green|yellow) )?[a-z]+`;
+
+/** Question patterns with a rule for the answer. `n` has the numbers in the pattern's groups. */
+const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => string | number][] = [
+  [/^(?:What is|Solve:) (\d+ [+-] \d+)\??$/, (_, __, [, sum]) => valueOf(sum)],
+  [/^(?:Show|Find) (\d+ [+-] \d+) on the number line\.$/, (_, __, [, sum]) => valueOf(sum)],
+  [/^(?:Place|Find) (\d+) on the number line\.$/, ([n]) => n],
+  [/^What number added to (\d+) makes (\d+)\?$/, ([part, whole]) => whole - part],
+  [/^What number has (\d+) tens? and (\d+) ones?\?$/, ([tens, ones]) => tens * 10 + ones],
+  [/^How many tens and ones in (\d+)\?$/, ([n]) => `${Math.floor(n / 10)},${n % 10}`],
+  [/^Which shows (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
+  [/^Which pair of numbers makes (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
+  [/^What is 10 more than (\d+)\?$/, ([n]) => n + 10],
+  [/^What is 10 less than (\d+)\?$/, ([n]) => n - 10],
+  [/^Start at (\d+)\. Find 10 more\.$/, ([n]) => n + 10],
+  [/^Start at (\d+)\. Find 10 less\.$/, ([n]) => n - 10],
+  [/^Show 10 more than (\d+) on the number line\.$/, ([n]) => n + 10],
+  [/^Show 10 less than (\d+) on the number line\.$/, ([n]) => n - 10],
+  [/^(\d+) is ___ (\d+)\.$/, ([left, right]) => orderWords(left, right)],
+  [
+    /^(?:Compare: (\d+) \? (\d+)|Which symbol goes between (\d+) and (\d+)\?)$/,
+    (n) => {
+      const [left, right] = n.filter((value) => !isNaN(value));
+      return left === right ? "=" : left > right ? ">" : "<";
+    },
+  ],
+  [
+    /^(?:Is this equation true or false\?\s+(.+) = (.+)|Is (.+) = (.+) true or false\?)$/,
+    (_, __, [, ...sides]) => {
+      const [left, right] = sides.filter(Boolean).map(valueOf);
+      return left === right ? "True" : "False";
+    },
+  ],
+  [
+    /^To find (\d+ - \d+), think:\n(.+)\.$/,
+    (_, __, [, difference, equation]) => {
+      const unknown = unknownIn(equation);
+      if (valueOf(difference) !== unknown) throw new Error("the two parts do not agree");
+      return unknown;
+    },
+  ],
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) ${OBJECT}\. \1 gets (\d+) more\. How many ${OBJECT} does \1 have now\?$`,
+    ),
+    ([, a, b]) => a + b,
+  ],
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) ${OBJECT}\. \1 [a-z ]+ (\d+)\. How many ${OBJECT} are left\?$`,
+    ),
+    ([, a, b]) => a - b,
+  ],
+  [
+    new RegExp(
+      String.raw`^There (?:is|are) (\d+) ${OBJECT} and (\d+) ${OBJECT}\. How many ${OBJECT} are there in all\?$`,
+    ),
+    ([a, b]) => a + b,
+  ],
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) ${OBJECT}\. (\w+) has (\d+) ${OBJECT}\. How many more does \1 have than \3\?$`,
+    ),
+    ([, a, , b]) => a - b,
+  ],
+  // An equation with an unknown, with or without a line of text above it.
+  [
+    new RegExp(
+      `^(?:Find the missing number:\\s+)?${SIDE} = ${SIDE}(?:\\nThink: ${SIDE} = ${SIDE})?$`,
+    ),
+    (_, { question }) => unknownIn(question),
+  ],
+];
+
+/** The right answer, as the player types or picks it. Throws if the text is not understood. */
+export function solveShown(shown: ShownProblem): string {
+  const rules = RULES.filter(([pattern]) => pattern.test(shown.question));
+  if (rules.length !== 1) throw new Error(`${rules.length} rules for "${shown.question}"`);
+  const [[pattern, answer]] = rules;
+  const match = shown.question.match(pattern)!;
+  return String(answer(match.slice(1).map(Number), shown, match));
+}
+
+/** Statements in a hint that are false. `answer` is the right answer to the question. */
+export function falseStatements(hint: string, answer: string): string[] {
+  const found: string[] = [];
+  const check = (pattern: RegExp, isTrue: (parts: string[]) => boolean) => {
+    for (const [text, ...parts] of hint.matchAll(pattern)) if (!isTrue(parts)) found.push(text);
+  };
+  const [n, places] = [String.raw`(\d+)`, String.raw`(\d+ tens? and \d+ ones?)`];
+  const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)?)(?! tens?)`;
+  check(new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b));
+  check(new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
+  check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
+  check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {
+    return Number(low) < Number(a) && Number(a) < Number(high);
+  });
+  check(new RegExp(`${n} is (greater than|less than|equal to) ${n}`, "g"), ([a, words, b]) => {
+    return orderWords(Number(a), Number(b)) === words;
+  });
+  check(new RegExp(`${n} ([<>]) ${n}`, "g"), ([a, sign, b]) => {
+    return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
+  });
+  check(/(?:answer|missing number) is (\d+)\./g, ([a]) => a === answer);
+  check(/the equation is (true|false)/g, ([a]) => a === answer.toLowerCase());
+  return found;
+}
+
+/** Text that a player must never see: markup, double spaces, broken grammar. */
+export function textFaults(text: string): string[] {
+  const patterns = [
+    /[{}\\*☃[\]]/,
+    /\$(?!\d)/, // A dollar sign is right only in front of an amount.
+    / {2}/,
+    /\bis {2}|equal than|(?:greater|less) (?!than)\w/,
+    /\b(?:There are 1|1 (?:red |blue |green |yellow )?(?!makes\b|less\b|is\b)[a-z]+s)\b/,
+    /undefined|NaN/,
+  ];
+  return patterns.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
+}

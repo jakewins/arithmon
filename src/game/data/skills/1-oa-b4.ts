@@ -6,9 +6,9 @@ import type { PerseusProblem, ProblemWidget } from "../problems";
 import { makeRadioWidget } from "../radio-helpers";
 
 const PHRASINGS = [
-  (a: number, b: number) => `**$${a} - ${b} = {?}$** Think: $${b} + {?} = ${a}$`,
+  (a: number, b: number) => `**$${a} - ${b} = ?$**\nThink: $${b} + ? = ${a}$`,
   (a: number, b: number) => `**What number added to $${b}$ makes $${a}$?**`,
-  (a: number, b: number) => `**$${b} + {?} = ${a}$**`,
+  (a: number, b: number) => `**$${b} + ? = ${a}$**`,
 ];
 
 function pick<T>(arr: T[]): T {
@@ -39,11 +39,6 @@ function makeDistractors(answer: number): number[] {
   return arr.slice(0, 3);
 }
 
-const DROPDOWN_PHRASINGS = [
-  (a: number, b: number) => `**$${a} - ${b}$ is the same as $${b}$ + [[☃ answer]].**`,
-  (a: number, b: number) => `**$${a} - ${b}$ equals $${b}$ + [[☃ answer]].**`,
-];
-
 export function generate(): PerseusProblem {
   const minuend = randInt(5, 20);
   const subtrahend = randInt(1, minuend - 1);
@@ -61,7 +56,6 @@ export function generate(): PerseusProblem {
       [allChoices[i], allChoices[j]] = [allChoices[j], allChoices[i]];
     }
 
-    const phrasing = pick(DROPDOWN_PHRASINGS)(minuend, subtrahend);
     const widget: ProblemWidget = {
       type: "dropdown",
       options: {
@@ -78,7 +72,7 @@ export function generate(): PerseusProblem {
       standard: "1.OA.B.4",
       variant: "missing_addend",
       question: {
-        content: phrasing,
+        content: `**To find $${minuend} - ${subtrahend}$, think:\n$${subtrahend}$ + [[☃ answer]] = $${minuend}$.**`,
         widgets: { answer: widget },
       },
       hints: [

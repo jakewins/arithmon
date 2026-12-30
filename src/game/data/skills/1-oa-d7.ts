@@ -96,7 +96,7 @@ export function generate(): PerseusProblem {
       standard: "1.OA.D.7",
       variant: isTrue ? "true_equation" : "false_equation",
       question: {
-        content: `**Is $${eq.left} = ${eq.right}$ true or false?** [[☃ answer]]`,
+        content: `**Is $${eq.left} = ${eq.right}$ true or false?**\n\n[[☃ answer]]`,
         widgets: { answer: widget },
       },
       hints: [

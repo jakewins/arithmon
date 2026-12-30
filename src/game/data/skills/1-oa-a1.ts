@@ -28,6 +28,12 @@ const OBJECTS = [
   "books",
 ];
 
+/** Such as "1 apple" or "3 apples", or "1 red apple" with a color. */
+function count(n: number, objects: string, color?: string): string {
+  const noun = n === 1 && objects.endsWith("s") ? objects.slice(0, -1) : objects;
+  return [n, color, noun].filter(Boolean).join(" ");
+}
+
 type ProblemType = "add_to" | "take_from" | "put_together" | "compare";
 
 interface WordProblem {
@@ -44,7 +50,7 @@ function generateAddTo(): WordProblem {
   const name = pick(NAMES);
   const obj = pick(OBJECTS);
   return {
-    text: `${name} has ${a} ${obj}. ${name} gets ${b} more. How many ${obj} does ${name} have now?`,
+    text: `${name} has ${count(a, obj)}. ${name} gets ${b} more. How many ${obj} does ${name} have now?`,
     answer: total,
     hint: `You need to add: $${a} + ${b}$.`,
     type: "add_to",
@@ -59,7 +65,7 @@ function generateTakeFrom(): WordProblem {
   const obj = pick(OBJECTS);
   const verb = pick(["gives away", "loses", "eats", "uses"]);
   return {
-    text: `${name} has ${a} ${obj}. ${name} ${verb} ${b}. How many ${obj} are left?`,
+    text: `${name} has ${count(a, obj)}. ${name} ${verb} ${b}. How many ${obj} are left?`,
     answer,
     hint: `You need to subtract: $${a} - ${b}$.`,
     type: "take_from",
@@ -75,7 +81,7 @@ function generatePutTogether(): WordProblem {
   while (color2 === color1) color2 = pick(["red", "blue", "green", "yellow"]);
   const obj = pick(OBJECTS);
   return {
-    text: `There are ${a} ${color1} ${obj} and ${b} ${color2} ${obj}. How many ${obj} are there in all?`,
+    text: `There ${a === 1 ? "is" : "are"} ${count(a, obj, color1)} and ${count(b, obj, color2)}. How many ${obj} are there in all?`,
     answer: total,
     hint: `Put the groups together: $${a} + ${b}$.`,
     type: "put_together",
@@ -91,7 +97,7 @@ function generateCompare(): WordProblem {
   while (name2 === name1) name2 = pick(NAMES);
   const obj = pick(OBJECTS);
   return {
-    text: `${name1} has ${big} ${obj}. ${name2} has ${small} ${obj}. How many more does ${name1} have than ${name2}?`,
+    text: `${name1} has ${count(big, obj)}. ${name2} has ${count(small, obj)}. How many more does ${name1} have than ${name2}?`,
     answer,
     hint: `Find the difference: $${big} - ${small}$.`,
     type: "compare",

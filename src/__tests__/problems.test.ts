@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { gradeProblem, type Answer, type ProblemWidget } from "../game/data/problems";
+import {
+  gradeProblem,
+  toDisplayText,
+  type Answer,
+  type PerseusProblem,
+  type ProblemWidget,
+} from "../game/data/problems";
+import { SKILL_NODES, type SkillNodeId } from "../game/skilltree";
+import { falseStatements, solveShown, textFaults, toShownProblem } from "./_shownProblem";
+import { fontCharacters } from "./_fontCharacters";
 
 const NUMERIC: ProblemWidget = {
   type: "numeric-input",
@@ -52,5 +61,74 @@ describe("gradeProblem", () => {
       hints: [],
     };
     expect(gradeProblem(problem, answer)).toEqual({ correct, expected });
+  });
+});
+
+describe("toDisplayText", () => {
+  it.each([
+    ["**What is $3 + 2$?**\n\n[[☃ numeric-input 1]]", "What is 3 + 2?"],
+    ["**$96$ is [[☃ answer]] $42$.**", "96 is ___ 42."],
+    ["$10$ + [[☃ answer]] = $12$", "10 + ___ = 12"],
+    ["[[☃ answer]] + $2$ = $12$", "___ + 2 = 12"],
+    ["$3$ tens $5$ ones", "3 tens 5 ones"],
+    ["Is $6 = 6$ true?\n\n$$6 = 6$$\n\n[[☃ radio 1]]", "Is 6 = 6 true?\n\n6 = 6"],
+    ["Mia has \\$5. $5 + ? = 9$", "Mia has $5. 5 + ? = 9"],
+    ["$5 + {?} = 9$", "5 + ? = 9"],
+  ])("%j shows as %j", (markup, shown) => {
+    expect(toDisplayText(markup)).toBe(shown);
+  });
+});
+
+/** The largest number that a question or its answer may have. */
+const LARGEST_NUMBER: Record<SkillNodeId, number> = {
+  "K.OA.A.5": 5,
+  "K.OA.A.2": 10,
+  "K.OA.A.3": 10,
+  "K.OA.A.4": 10,
+  "K.NBT.A.1": 19,
+  "1.OA.A.1": 20,
+  "1.OA.B.4": 20,
+  "1.OA.C.6": 20,
+  "1.OA.D.7": 20,
+  "1.OA.D.8": 20,
+  "1.NBT.B.2": 99,
+  "1.NBT.B.3": 99,
+  "1.NBT.C.4": 99,
+  "1.NBT.C.5": 99,
+};
+
+const FONT = fontCharacters("public/assets/font/PressStart2P.ttf");
+
+function shownFaults(problem: PerseusProblem, largest: number): string[] {
+  const widget = Object.values(problem.question.widgets)[0];
+  const shown = toShownProblem(problem);
+  const texts = [shown.question, ...shown.choices, ...shown.hints];
+  const solved = solveShown(shown);
+  const marked = toDisplayText([gradeProblem(problem, NaN).expected].flat().join(","));
+  const numbers = `${shown.question} ${marked}`.match(/\d+/g) ?? [];
+  const faults = texts.flatMap(textFaults).map((fault) => `shows "${fault}"`);
+
+  if (solved !== marked) faults.push(`the answer is ${solved}, not ${marked}`);
+  if (numbers.some((n) => Number(n) > largest)) faults.push(`a number is over ${largest}`);
+  for (const hint of shown.hints) {
+    for (const text of falseStatements(hint, solved)) faults.push(`false hint: ${text}`);
+  }
+  for (const character of texts.join("").replace(/\s/g, "")) {
+    if (!FONT.has(character)) faults.push(`"${character}" is not in the font`);
+  }
+  if (widget.type === "dropdown" && widget.options.placeholder === "___") {
+    if (shown.question.split("___").length !== 2) faults.push("no gap in the sentence");
+  }
+  return faults;
+}
+
+describe("shown text", () => {
+  it.each(SKILL_NODES)("$id is clean and true", ({ id, generate }) => {
+    const faults = Array.from({ length: 1000 }, generate).flatMap((problem) =>
+      shownFaults(problem, LARGEST_NUMBER[id]).map(
+        (fault) => `${fault}: ${JSON.stringify(problem)}`,
+      ),
+    );
+    expect(faults.slice(0, 3)).toEqual([]);
   });
 });

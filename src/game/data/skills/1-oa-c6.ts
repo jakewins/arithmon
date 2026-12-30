@@ -8,13 +8,13 @@ import { makeRadioWidget } from "../radio-helpers";
 const ADDITION_PHRASINGS = [
   (a: number, b: number) => `**What is $${a} + ${b}$?**`,
   (a: number, b: number) => `**Solve: $${a} + ${b}$**`,
-  (a: number, b: number) => `**$${a} + ${b} = {?}$**`,
+  (a: number, b: number) => `**$${a} + ${b} = ?$**`,
 ];
 
 const SUBTRACTION_PHRASINGS = [
   (a: number, b: number) => `**What is $${a} - ${b}$?**`,
   (a: number, b: number) => `**Solve: $${a} - ${b}$**`,
-  (a: number, b: number) => `**$${a} - ${b} = {?}$**`,
+  (a: number, b: number) => `**$${a} - ${b} = ?$**`,
 ];
 
 const NL_ADDITION_PHRASINGS = [

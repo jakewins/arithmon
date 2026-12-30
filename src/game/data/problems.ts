@@ -85,6 +85,18 @@ export interface PerseusProblem {
   hints: { content: string }[];
 }
 
+/**
+ * Text as the player sees it. A placeholder on its own line goes away, and one inside a
+ * sentence becomes `___`. Markdown and LaTeX marks go away; `\$` is a real dollar sign.
+ */
+export function toDisplayText(markup: string): string {
+  return markup
+    .replace(/^[ \t]*\[\[☃[^\]]*\]\][ \t]*$/gm, "")
+    .replace(/\[\[☃[^\]]*\]\]/g, "___")
+    .replace(/\\\$|\*\*|[${}]/g, (mark) => (mark === "\\$" ? "$" : ""))
+    .trim();
+}
+
 /** Radio and dropdown answers are the choice text; dual-input answers are both numbers. */
 export type Answer = number | string | [number, number];
 
