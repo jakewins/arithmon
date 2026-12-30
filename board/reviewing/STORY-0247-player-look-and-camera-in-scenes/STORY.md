@@ -46,3 +46,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Coordinator notes
+
+- Lands after STORY-0241. On top of it, `changeBgChar.ts` must use `getNpc(slug)?.combatSheet`; test with the real picture.
+- Accepted difference: Billie and Granny Piper may take another route than upstream if it is as short and on open tiles. Upstream's choice comes from Python's set order. Where they stand at the end must match.
+- Deferred: dialog size and place to STORY-0244. Maps narrower than the screen should be centred: STORY-0400 if it covers it, otherwise a new story.

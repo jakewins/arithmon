@@ -47,6 +47,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
+- [ ] The title "Tuxemon: Spyder and the Cathedral" fits on the title screen. Today it runs off the right edge.
 - [ ] Each screen matches its baseline or the difference is written down as our choice, with the reason.
 - [ ] The party order can be changed and survives a save.
 - [ ] Every screen can be used with the keyboard alone, and closing it returns to the same place.
