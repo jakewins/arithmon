@@ -76,3 +76,11 @@ campaign-intro-playthrough and paper-town-bins failed before and pass now.
 - Bjorn stands on (13,12), not upstream's (13,11): there he shuts in a player who comes down the ledge.
   STORY-0245 must put him back when he can wander.
 - `create_npc ... wander`, `char_run`, `remove_collision` and surfing.
+
+## 2026-12-30: reviewed, passed
+
+Rebased on `main` 6b0133a, which has STORY-0247. QA.md has the evidence. For later stories:
+
+- `rescueTile` does not count characters. No known save is shut in by one, but a new blocker could do it.
+- A walk whose goal is a ledge tile never ends, because the ledge carries the character on. Check this when a story lets a trainer walk up to a player on a ledge (Citypark has 43 ledge tiles).
+- STORY-0279 and STORY-0307 do not mention `CUT_OFF_MAP` yet. While it is there, each save in Brideswood goes back to Paper Town.

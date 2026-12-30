@@ -32,13 +32,13 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 6 | 67 | 25 | 0 |
+| Maps | 98 | 8 | 65 | 25 | 0 |
 | Events | 2449 | 274 | 230 | 1945 | 0 |
-| Doors | 434 | 87 | 139 | 208 | 0 |
-| Walkability of maps | 98 | 13 | 60 | 25 | 0 |
+| Doors | 434 | 89 | 137 | 208 | 0 |
+| Walkability of maps | 98 | 22 | 51 | 25 | 0 |
 | Actions | 87 | 9 | 30 | 25 | 23 |
 | Conditions | 39 | 2 | 8 | 4 | 25 |
-| Mechanics | 17 | 2 | 6 | 8 | 1 |
+| Mechanics | 17 | 5 | 4 | 7 | 1 |
 | Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -67,24 +67,24 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | --- | --- | --- | --- | --- | --- | --- |
 | bedroom | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | paper_scoop | matches |  | 27 | 27 / 0 / 0 | matches |  |
-| downstairs | differs |  | 12 | 12 / 0 / 0 | 10 extra, 0 lost, 0 trapped |  |
-| paper_town | differs |  | 53 | 53 / 0 / 0 | 134 extra, 0 lost, 0 trapped |  |
-| paper_rival_downstairs | differs |  | 10 | 10 / 0 / 0 | 6 extra, 0 lost, 0 trapped |  |
+| downstairs | matches |  | 12 | 12 / 0 / 0 | matches |  |
+| paper_town | differs |  | 53 | 53 / 0 / 0 | matches |  |
+| paper_rival_downstairs | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | paper_rival_bedroom | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | paper_rival_office | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | paper_manor | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
-| brideswood | differs |  | 7 | 7 / 0 / 0 | 1152 extra, 0 lost, 0 trapped |  |
-| route1 | differs |  | 25 | 10 / 9 / 6 | 398 extra, 0 lost, 0 trapped | 4 |
-| cotton_town | differs |  | 48 | 30 / 15 / 3 | 453 extra, 0 lost, 0 trapped | 5 |
+| brideswood | differs |  | 7 | 7 / 0 / 0 | matches |  |
+| route1 | differs |  | 25 | 10 / 9 / 6 | matches | 2 |
+| cotton_town | differs |  | 48 | 30 / 15 / 3 | matches | 5 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
 | cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
 | healing_center | differs |  | 13 | 2 / 1 / 10 | matches |  |
 | cotton_artshop | differs |  | 32 | 2 / 23 / 7 | matches |  |
 | cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
 | cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
-| route2 | differs |  | 59 | 50 / 9 / 0 | 169 extra, 0 lost, 0 trapped |  |
-| citypark | differs |  | 70 | 6 / 0 / 64 | 602 extra, 0 lost, 0 trapped | 1 |
+| route2 | differs |  | 59 | 50 / 9 / 0 | matches |  |
+| citypark | differs |  | 70 | 6 / 0 / 64 | matches | 1 |
 | citypark_house1 | missing |  | 5 |  |  |  |
 | leather_town | differs, placeholder map | 2490 | 56 | 1 / 10 / 45 | 243 extra, 434 lost, 2 trapped | 24 |
 | leather_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 25 extra, 0 lost, 0 trapped | 1 |
@@ -153,7 +153,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routec | differs, placeholder map | 2193 | 58 | 0 / 1 / 57 | 0 extra, 56 lost, 1 trapped | 10 |
 | dragonscave | differs, placeholder map | 1466 | 42 | 0 / 2 / 40 | 0 extra, 328 lost, 1 trapped | 2 |
 | cotton_tunnel | differs |  | 34 | 1 / 4 / 29 | matches |  |
-| omnichannel1 | differs |  | 19 | 2 / 13 / 4 | 6 extra, 0 lost, 0 trapped | 2 |
+| omnichannel1 | differs |  | 19 | 2 / 13 / 4 | matches | 2 |
 | omnichannel2 | missing |  | 18 |  |  |  |
 | omnichannel3 | missing |  | 15 |  |  |  |
 | omnichannel4 | missing |  | 16 |  |  |  |
@@ -408,9 +408,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | What we found |
 | --- | --- | --- |
-| walkability | differs | OverworldScene opens all four neighbours of a directional tile and lets tiles win over collision boxes. Upstream does neither. Seen in the running game: the player walks up the wall in the bedroom's downstairs and onto the hedge on Route 1. |
-| collision-lines | missing | Thin walls drawn as open lines on ten maps (dojo floors, greenhouse, inns, scoop2, tunnel_below, mansion_basement) are ignored. |
-| tile-steps | differs | Upstream moves tile by tile. Ours moves a 12 pixel body and guesses the tile it is on. |
+| walkability | matches | src/game/world/collision.ts. qa/walkability.ts finds no differing step on 22 real maps. |
+| collision-lines | matches | Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet. |
+| tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
 | event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
@@ -455,8 +455,6 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | From | At | To | Status | Notes |
 | --- | --- | --- | --- | --- |
-| route1 | 14,19 | paper_town 14,0 | differs | ours land on 13,1 and 14,1 |
-| route1 | 13,19 | paper_town 13,0 | differs | ours land on 13,1 and 14,1 |
 | route1 | 0,6 | routec 39,6 | missing | no door here leads there |
 | route1 | 0,7 | routec 39,7 | missing | no door here leads there |
 | cotton_town | 0,7 | dryadsgrove 39,7 | missing | our file says spyder_dryadsgrove, which the game cannot find |

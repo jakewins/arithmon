@@ -40,10 +40,10 @@ Check each fact of a baseline in our running game, record the evidence, and give
    ```bash
    npx tsx qa/walkability.ts baseline/map/<slug> --live 24
    ```
-   It tries every direction from every tile with the real input and physics code, also from off the tile center, and compares with `walkability.json`. `--live` then walks through every door and tries a sample of moves with real key presses. Exit codes:
+   It tries every direction from every tile with the real movement code, also with a key that goes down in the middle of a step, and compares with `walkability.json`. `--live` then walks through every door and tries a sample of moves with real key presses. Exit codes:
    - 0: no differences.
    - 1: differences.
-   - 2: **not checked**. The map has no upstream export, the export was not verified with real key presses upstream (`walkability.py --verify` in the `baseline` skill), or upstream has steps longer than one tile, such as ledge jumps, that you must try by hand. This is never a PASS.
+   - 2: **not checked**. The map has no upstream export, or the export was not verified with real key presses upstream (`walkability.py --verify` in the `baseline` skill). This is never a PASS.
 
    Then:
    - Look at `overlay.png`. Each difference in the output is a `fail`, unless you show in `QA.md` why no player can meet it.
@@ -65,16 +65,16 @@ Check each fact of a baseline in our running game, record the evidence, and give
 
    Anything on the wrong side is a `fail`. Spots you did not try are `not checked`.
 
-   **Always try every interactive object on a map.** Same data as upstream does not mean that it works. For each sign, object, item and NPC, walk up with real arrow keys from every side upstream allows, also from slightly off-centre, and press the button. The player must stop next to it, not on it, and the right text or result must appear. `board/campaign/INVENTORY.md` lists the objects of each map. One that does nothing is a `fail`.
+   **Always try every interactive object on a map.** Same data as upstream does not mean that it works. For each sign, object, item and NPC, walk up with real arrow keys from every side upstream allows, and press the button. The player must stop next to it, not on it, and the right text or result must appear. `board/campaign/INVENTORY.md` lists the objects of each map. One that does nothing is a `fail`.
 
    **Always check a screen with its worst real data**: the longest name and text, two types, the fullest list. Text that overlaps other text, crosses a border or leaves the screen is a `fail`.
 
 5. **Check every B-numbered fact** in a throwaway script in `qa/local/`. See the `puppeteer` skill.
-   - Set the same state as the `setup` line of the baseline. `setupGame` skips the intro and sets story variables. Always give it `map`, `tileX` and `tileY`: its default tile, (20,11) in paper town, is inside a building and the player cannot move there. Unset with `null` those that the baseline does not have.
+   - Set the same state as the `setup` line of the baseline. `setupGame` skips the intro and sets story variables. Give it `map`, `tileX` and `tileY`. Its default is (20,13) in paper town, just south of the mart. Unset with `null` those that the baseline does not have.
    - Compare dialog word for word, in order, and check every branch of a choice.
    - A trigger has two sides: it fires when it should, and does not fire when it should not (before the condition, or a second time).
    - Check that the player can move and leave after the event ends.
-   - **Do not use `walkTo` or `teleport` as proof that the player can get somewhere.** `walkTo` finds its path on a separate grid. Hold the arrow keys: `page.keyboard.down("ArrowUp")`.
+   - **Do not use `walkTo` or `teleport` as proof that the player can get somewhere.** `walkTo` follows the same rule as the keys, but it does not test the keys, and `teleport` tests nothing. Hold the arrow keys: `page.keyboard.down("ArrowUp")`.
 
 6. **Write `QA.md`** in the story directory. Without a story, give the same text in your report and write no file. Copy the images you cite next to it, in `qa/`; `qa/screenshots/` is not in git.
 
@@ -118,7 +118,7 @@ Check each fact of a baseline in our running game, record the evidence, and give
 Cover these by hand when they apply:
 
 - It runs for the one set of story variables in `walkability.json`. For a state that opens or closes a path, export that state upstream with `--var` and `--out`, and run the check on that directory.
-- It starts each tap from a tile center and tries two tap lengths. Longer walks can end at other offsets.
+- It tries one step, and pairs of steps with two key timings. It does not try longer walks or three keys at once.
 - It ignores NPCs as obstacles. An NPC that stands in the only path shows up only as an NPC difference.
 - It does not run events. A trigger that locks or moves the player is a B-numbered fact.
 - It does not check which way the player must face to use a door, or faces on arrival.

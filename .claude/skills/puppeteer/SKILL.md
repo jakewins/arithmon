@@ -66,8 +66,8 @@ All imported from `./harness`:
 
 ```ts
 await setupGame(page, {
-  map: "spyder_paper_town",         // default: "spyder_cotton_town"
-  tileX: 20, tileY: 19,      // default: (20, 19)
+  map: "spyder_paper_town",         // default
+  tileX: 20, tileY: 13,      // default, just south of the mart
   scenario: "spyder_campaign", // default
   gender: "gender_male",       // default
   race: "white_male",          // default (sets player sprite template)

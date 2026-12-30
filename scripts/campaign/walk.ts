@@ -126,11 +126,6 @@ function buildSteps(map: TiledMap, allowed: (x: number, y: number, d: Dir) => bo
   return out;
 }
 
-export interface OurTiles {
-  blocked: Map<string, Set<number>>;
-  directional: Map<string, Map<number, { enter_from?: string[]; exit_from?: string[] }>>;
-}
-
 /** By the game's own rule. */
 export function ourSteps(map: TiledMap, collision: Collision): Steps {
   return buildSteps(map, (x, y, d) => canStep(collision, { x, y }, d));
