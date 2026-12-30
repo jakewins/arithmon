@@ -20,7 +20,6 @@ From the Learning Commons Knowledge Graph v1.18.0 (CC BY 4.0). See `board/math/S
 2. 1.NBT.C.4: use multiples of ten for both numbers on the 0-100 line, for example 30 + 40.
 3. Start the marker at the left end. For C.5, start it at the given number.
 4. Widget: Up and Down move by one label step. Skip a label that would touch its neighbour, and keep end labels inside the panel.
-5. 1.NBT.B.3 hint for multiples of ten: it now says "30 is between 30 and 30" (9% of number-line problems). Say "30 is 3 tens."
 
 ## Numbers and problem types
 

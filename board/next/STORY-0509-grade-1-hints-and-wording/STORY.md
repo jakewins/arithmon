@@ -2,7 +2,7 @@
 
 ## Description
 
-1.OA.C.6 says "Try making a ten first" even for sums of 10 or less, such as 2 + 3 (16% of its addition problems). 1.NBT.C.4 asks "Do you need to regroup?", a word young children do not know. 1.NBT.B.2 says "1 tens" and "1 ones".
+1.OA.C.6 says "Try making a ten first" even for sums of 10 or less, such as 2 + 3 (16% of its addition problems). 1.NBT.C.4 asks "Do you need to regroup?", a word young children do not know. The first hint of 1.NBT.B.2 is too long. (STORY-0503 already fixed "1 tens" and "1 ones".)
 
 ## Standard
 
@@ -23,7 +23,7 @@ From the Learning Commons Knowledge Graph v1.18.0 (CC BY 4.0). See `board/math/S
 
 - 1.OA.C.6: show the make-a-ten hint only when the sum is over 10 and both numbers are under 10, and show the steps. When taking away crosses 10, go through ten. Otherwise count on or back, or use the matching plus fact.
 - 1.NBT.C.4: hint with the ones and tens in words.
-- 1.NBT.B.2: "1 ten", "1 one"; shorter first hint: "The first digit is tens. The next is ones."
+- 1.NBT.B.2: shorter first hint: "The first digit is tens. The next is ones."
 
 ## Example problems
 
@@ -73,7 +73,6 @@ Stories 0500-0506, 0507. In the 1.NBT lane, do one story at a time, in number or
 ## Acceptance criteria
 
 - [ ] The make-a-ten hint appears only for sums over 10 with both numbers under 10, and every number in it is right (checked for all such pairs).
-- [ ] No text says "1 tens" or "1 ones".
 - [ ] A test samples at least 1,000 problems from each generator. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
 - [ ] `npx tsx qa/math-variants.ts 1.OA.C.6 1.NBT.B.2 1.NBT.C.4` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

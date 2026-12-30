@@ -2,7 +2,7 @@
 
 ## Description
 
-1.OA.A.1 asks for "unknowns in all positions". We only ask for the result, total or difference. The text also has faults: "Mia has 1 flowers" (6%), "Ana eats 5" crayons (4%), "Ben uses 1" cookie. STORY-0512, 0522, 0535, 0536 and 0541 need the same pieces.
+1.OA.A.1 asks for "unknowns in all positions". We only ask for the result, total or difference. The text also has faults: "Ana eats 5" crayons (4%), "Ben uses 1" cookie. (STORY-0503 already fixed "1 flowers".) STORY-0512, 0522, 0535, 0536 and 0541 need the same pieces.
 
 ## Standard
 

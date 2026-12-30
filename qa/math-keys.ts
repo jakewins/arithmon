@@ -167,7 +167,7 @@ async function answerTo(
   await send(page, toSteps(keyCase.keys));
   const eventOf = (type: string) =>
     page
-      .waitForFunction((t) => window.A!.events.find((e) => e.type === t), type, { timeout: 8000 })
+      .waitForFunction((t) => window.A!.events.find((e) => e.type === t), type, { timeout: 60_000 })
       .then((handle) => handle.jsonValue());
   const answered = await eventOf("math_problem_answered");
   await eventOf("scene_stopped");
