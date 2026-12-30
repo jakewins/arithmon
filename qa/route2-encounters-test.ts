@@ -14,6 +14,7 @@
  *      levels; cardiling keeps the same range).
  *   3. Walking a non-grass dirt-road tile does NOT fire an encounter even
  *      with the force flag set — the rect just isn't there.
+ *   4. A teleport onto grass does not roll; a push against a solid tile does.
  *
  * The deterministic short-circuit lives on a single `random_encounter` debug
  * flag (`setForceEncounterRoll`). Monkey-patching `Math.random` globally was
@@ -29,6 +30,7 @@ import {
   getEvents,
   walkStep,
   screenshot,
+  teleport,
 } from "./harness";
 import type { Page } from "@playwright/test";
 
@@ -209,10 +211,41 @@ async function testSafePathNoEncounter(): Promise<void> {
   }
 }
 
+/**
+ * Test 4: on Route 1 grass next to a solid tile. As measured upstream, a teleport does not roll,
+ * and a push against the solid tile rolls once, when the key comes up.
+ */
+async function testTeleportAndPush(): Promise<void> {
+  console.log("[encounters: teleport and push] launching...");
+  const { page, close } = await launchGame();
+  try {
+    const countEncounters = async () =>
+      (await getEvents(page)).filter((e) => e.type === "encounter_started").length;
+    await setupGame(page);
+    await setForceEncounterRoll(page, true);
+    await teleport(page, "spyder_route1", 27, 13);
+    await page.waitForTimeout(500);
+    assert((await countEncounters()) === 0, "a teleport onto grass must not roll");
+
+    await page.keyboard.down("ArrowRight");
+    await page.waitForTimeout(500);
+    assert((await countEncounters()) === 0, "a push must not roll while the key is down");
+    await page.keyboard.up("ArrowRight");
+    await page.waitForTimeout(300);
+    const count = await countEncounters();
+    assert(count === 1, `a push must roll once, got ${count}`);
+    await waitForCombatSettled(page);
+    console.log("[encounters: teleport and push] OK");
+  } finally {
+    await close();
+  }
+}
+
 async function main(): Promise<void> {
   await testGrassEncounterDay();
   await testGrassEncounterNight();
   await testSafePathNoEncounter();
+  await testTeleportAndPush();
   console.log("route2-encounters-test: OK");
 }
 

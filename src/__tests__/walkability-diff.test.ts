@@ -80,6 +80,14 @@ describe("diffWalkability", () => {
     expect(diff.lost.map((target) => target.name)).toEqual(["npc npc"]);
   });
 
+  it("does not report what lies behind a door in both games", () => {
+    const rows = ["##.####", "##.####", "#...###", "#....#.", "#...###"];
+    const baseline = baselineOf(rows);
+    baseline.teleports[0].y = 1;
+    const probed = { width: 7, height: 5, moves: movesOf(rows), leaks: [], snags: [] };
+    expect(diffWalkability(baseline, probed, baseline.npcs).lost).toEqual([]);
+  });
+
   it("allows a one-way ledge that upstream has too", () => {
     const baseline = baselineOf(UPSTREAM);
     baseline.moves["1,3"] = "r";

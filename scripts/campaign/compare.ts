@@ -1,5 +1,4 @@
 /** Compares one upstream campaign map with our copy: tiles, events, doors and steps. */
-import blockedTileSets, { directionalTileSets } from "../../src/game/data/blockedTiles";
 import { ourMapKey, type OurMap } from "./ours";
 import { argsOf, nameOf, type CampaignMap, type GameEvent } from "./upstream";
 import { DIRS, ourSteps, reach, traps, upstreamSteps, type Dir, type Steps } from "./walk";
@@ -136,10 +135,7 @@ function usable(e: GameEvent, reachable: Set<string>): boolean | undefined {
 
 function compareWalk(up: CampaignMap, ours: OurMap, landings: string[]): WalkResult {
   const upSteps = upstreamSteps(up.tiled, up.tileProps, up.collisions);
-  const oursSteps = ourSteps(ours.tiled, {
-    blocked: blockedTileSets,
-    directional: directionalTileSets,
-  });
+  const oursSteps = ourSteps(ours.tiled, ours.collision);
   const upReach = reach(upSteps, landings);
   const ourReach = reach(oursSteps, landings);
   const goals = teleportsOf(up.events).flatMap((t) => boxTiles(t.event.box));

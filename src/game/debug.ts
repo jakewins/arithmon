@@ -31,7 +31,7 @@ export interface DebugCommandHandler {
   debugWalkTo?(tileX: number, tileY: number, facing?: Direction): Promise<void>;
   debugWalkStep?(dir: Direction): Promise<{ tileX: number; tileY: number }>;
   debugPlacePlayer?(tileX: number, tileY: number): void;
-  debugProbeMoves?(stepsPerFrame: number): ProbedMoves;
+  debugProbeMoves?(framesPerSecond: number): ProbedMoves;
   debugStartCombat?(): void;
   debugSetEnemyHp?(hp: number): void;
   debugSubmitCombatAction?(action: unknown): { type: string; message: string }[];
@@ -104,9 +104,9 @@ function isDebugCommandHandler(scene: unknown): scene is DebugCommandHandler {
 export interface SetupGameOptions {
   /** Map to teleport to (default: "spyder_paper_town"). */
   map?: string;
-  /** Spawn tile X (default: 20). Chosen for the post-intro town centre. */
+  /** Spawn tile X (default: 20). */
   tileX?: number;
-  /** Spawn tile Y (default: 11). Free-roam tile north of the mart. */
+  /** Spawn tile Y (default: 13), just south of the mart. */
   tileY?: number;
   /** Campaign choice — written to `scenario_choice` (default: "spyder_campaign"). */
   scenario?: string;
@@ -321,8 +321,7 @@ export class DebugBridge {
 
   /**
    * Walk the player exactly one tile in the given direction, using the
-   * normal keyboard-input code path (respects directional restrictions and
-   * physics collisions).  Resolves with the player's tile after the step.
+   * same rule as the arrow keys. Resolves with the player's tile after the step.
    * If the direction is blocked the player stays put.
    */
   async walkStep(dir: Direction): Promise<{ tileX: number; tileY: number }> {
@@ -342,12 +341,12 @@ export class DebugBridge {
 
   /**
    * Try each direction from each tile of the current map with the real input and
-   * physics code. `stepsPerFrame` 2 acts like a device that draws at 30 fps.
+   * movement code, as on a device that draws `framesPerSecond`.
    */
-  probeMoves(stepsPerFrame = 1): ProbedMoves {
+  probeMoves(framesPerSecond = 60): ProbedMoves {
     const handler = this.getCommandHandler();
     if (!handler?.debugProbeMoves) throw new Error("probeMoves needs the overworld");
-    return handler.debugProbeMoves(stepsPerFrame);
+    return handler.debugProbeMoves(framesPerSecond);
   }
 
   /**
@@ -687,7 +686,7 @@ export class DebugBridge {
     const race = opts.race ?? "white_male";
     const map = opts.map ?? "spyder_paper_town";
     const tileX = opts.tileX ?? 20;
-    const tileY = opts.tileY ?? 11;
+    const tileY = opts.tileY ?? 13;
     const monsters = opts.monsters ?? [{ slug: "budaye", level: 5 }];
 
     // If the title screen is up (the default boot state on launchGame),

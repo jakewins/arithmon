@@ -1,0 +1,291 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { Direction, EventDef } from "../game/event/types";
+import {
+  buildCollision,
+  canStep,
+  carriedDirection,
+  findPath,
+  neighbor,
+  type TiledMap,
+} from "../game/world/collision";
+import { rescueTile } from "../game/world/rescue";
+import {
+  WALK_SPEED,
+  advanceStep,
+  restTile,
+  startStep,
+  walkTowards,
+  type Walker,
+} from "../game/world/walker";
+
+const DIRECTIONS: Direction[] = ["up", "down", "left", "right"];
+
+const readJson = (path: string) =>
+  JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
+
+/** Together these have every kind of ledge, cliff, fence and water tile of our real maps. */
+const REAL_MAPS = [
+  "spyder_brideswood",
+  "spyder_citypark",
+  "spyder_cotton_cafe",
+  "spyder_cotton_scoop",
+  "spyder_cotton_town",
+  "spyder_downstairs",
+  "spyder_omnichannel1",
+  "spyder_paper_rival_downstairs",
+  "spyder_paper_town",
+  "spyder_route1",
+  "spyder_route2",
+];
+
+type Properties = Record<string, string | undefined>;
+
+/** A 3x3 map with one object, or one tile of a real tileset, on its middle tile. */
+function mapWith(options: {
+  tile?: number;
+  box?: Properties;
+  line?: { x: number; y: number }[];
+}): TiledMap {
+  const { tile = 0, box, line } = options;
+  const objects = [];
+  if (box) {
+    const properties = Object.entries(box).map(([name, value]) => ({ name, value }));
+    objects.push({ type: "collision", x: 16, y: 16, width: 16, height: 16, properties });
+  }
+  if (line) {
+    objects.push({ type: "collision-line", x: 16, y: 16, width: 0, height: 0, polyline: line });
+  }
+  return {
+    width: 3,
+    height: 3,
+    tilewidth: 16,
+    tilesets: [{ name: "core_outdoor_water", firstgid: 1 }],
+    layers: [
+      { type: "tilelayer", name: "Ground", data: [0, 0, 0, 0, tile, 0, 0, 0, 0] },
+      { type: "objectgroup", name: "Objects", objects },
+    ],
+  };
+}
+
+const MIDDLE = { x: 1, y: 1 };
+/** Where to start so that a step in the direction ends in the middle. */
+const BEFORE_MIDDLE = {
+  up: { x: 1, y: 2 },
+  down: { x: 1, y: 0 },
+  left: { x: 2, y: 1 },
+  right: { x: 0, y: 1 },
+};
+
+/** The directions in which a character can step into and out of the middle, as "udlr". */
+function middleOf(map: TiledMap) {
+  const collision = buildCollision(map);
+  const letters = (dirs: Direction[]) => dirs.map((dir) => dir[0]).join("");
+  return {
+    into: letters(DIRECTIONS.filter((dir) => canStep(collision, BEFORE_MIDDLE[dir], dir))),
+    out: letters(DIRECTIONS.filter((dir) => canStep(collision, MIDDLE, dir))),
+  };
+}
+
+describe("canStep", () => {
+  it.each([
+    { name: "an empty tile", map: {}, into: "udlr", out: "udlr" },
+    { name: "a plain box", map: { box: {} }, into: "", out: "udlr" },
+    {
+      name: "entry from two sides",
+      map: { box: { enter_from: "up, left" } },
+      into: "dr",
+      out: "udlr",
+    },
+    {
+      name: "exits only: the other sides let in",
+      map: { box: { exit_from: "down" } },
+      into: "dlr",
+      out: "d",
+    },
+    { name: "a ledge", map: { box: { enter_from: "up", endure: "down" } }, into: "d", out: "d" },
+    { name: "water", map: { tile: 1 }, into: "", out: "udlr" },
+    {
+      name: "a box over water",
+      map: { tile: 1, box: { enter_from: "up" } },
+      into: "d",
+      out: "udlr",
+    },
+    { name: "ice", map: { box: { key: "slide" } }, into: "udlr", out: "udlr" },
+    {
+      name: "a line above and left",
+      map: {
+        line: [
+          { x: 0, y: 16 },
+          { x: 0, y: 0 },
+          { x: 16, y: 0 },
+        ],
+      },
+      into: "ul",
+      out: "dr",
+    },
+  ])("$name", ({ map, into, out }) => {
+    expect(middleOf(mapWith(map))).toEqual({ into, out });
+  });
+
+  it("stops at the map edge and at other characters", () => {
+    const collision = buildCollision(mapWith({}));
+    expect(canStep(collision, { x: 0, y: 0 }, "left")).toBe(false);
+    expect(canStep(collision, { x: 0, y: 1 }, "right", ({ x, y }) => x === 1 && y === 1)).toBe(
+      false,
+    );
+  });
+
+  it.each(REAL_MAPS)("agrees with upstream on %s", (map) => {
+    const collision = buildCollision(readJson(`public/assets/maps/${map}.json`));
+    const upstream: { moves: Record<string, string> } = readJson(
+      `baseline/map/${map}/walkability.json`,
+    );
+    const differing = [];
+    for (let y = 0; y < collision.height; y++) {
+      for (let x = 0; x < collision.width; x++) {
+        for (const dir of DIRECTIONS) {
+          const isOpen = upstream.moves[`${x},${y}`]?.includes(dir[0]) ?? false;
+          if (canStep(collision, { x, y }, dir) !== isOpen) differing.push(`${x},${y} ${dir}`);
+        }
+      }
+    }
+    expect(differing).toEqual([]);
+  });
+});
+
+describe("rescueTile", () => {
+  const door = (x: number, y: number): EventDef => ({
+    id: 1,
+    name: "door",
+    x,
+    y,
+    conditions: [{ operator: "is", type: "variable_set", args: ["story:done"] }],
+    actions: [{ type: "transition_teleport", args: ["player", "town.tmx", "1", "1", "0.3"] }],
+  });
+  const isTown = (map: string) => map === "town";
+  // A wall between the rows 0 and 1, so that the top row is shut off.
+  const line = [
+    { x: -16, y: 0 },
+    { x: 32, y: 0 },
+  ];
+
+  it.each([
+    { name: "keeps a good tile, also if the door waits for the story", start: [0, 2], end: [0, 2] },
+    { name: "leaves a part without a door", start: [0, 0], end: [0, 1] },
+    { name: "comes back onto the map", start: [9, 2], end: [2, 2] },
+  ])("$name", ({ start, end }) => {
+    const collision = buildCollision(mapWith({ line }));
+    const [x, y] = start;
+    expect(rescueTile(collision, [door(2, 2)], { x, y }, isTown)).toEqual({ x: end[0], y: end[1] });
+  });
+
+  it("leaves a solid tile, also without doors on the map", () => {
+    const collision = buildCollision(mapWith({ box: {} }));
+    for (const events of [[], [door(2, 2)]]) {
+      const tile = rescueTile(collision, events, MIDDLE, isTown);
+      expect(tile).not.toEqual(MIDDLE);
+      expect(Math.abs(tile.x - 1) + Math.abs(tile.y - 1)).toBe(1);
+    }
+  });
+
+  it("does not count a door to a map that we do not have", () => {
+    const collision = buildCollision(mapWith({ line }));
+    expect(rescueTile(collision, [door(0, 0)], { x: 1, y: 2 }, () => false)).toEqual({
+      x: 1,
+      y: 2,
+    });
+  });
+});
+
+describe("findPath", () => {
+  it("goes around a thin wall", () => {
+    const collision = buildCollision(
+      mapWith({
+        line: [
+          { x: 0, y: 0 },
+          { x: 32, y: 0 },
+        ],
+      }),
+    );
+    expect(findPath(collision, { x: 1, y: 0 }, MIDDLE)).toEqual(["left", "down", "right"]);
+  });
+
+  it("goes around one-way tiles in Paper Town", () => {
+    const collision = buildCollision(readJson("public/assets/maps/spyder_paper_town.json"));
+    let tile = { x: 13, y: 5 };
+    for (const dir of findPath(collision, tile, { x: 23, y: 13 }) ?? []) {
+      expect(canStep(collision, tile, dir)).toBe(true);
+      tile = neighbor(tile, dir);
+    }
+    expect(tile).toEqual({ x: 23, y: 13 });
+  });
+
+  it("finds nothing when the way is closed", () => {
+    expect(findPath(buildCollision(mapWith({ box: {} })), { x: 0, y: 0 }, MIDDLE)).toBeUndefined();
+  });
+});
+
+describe("walker", () => {
+  const TILE_TIME = 1 / WALK_SPEED;
+  const at = (x: number, y: number, facing: Direction = "down"): Walker => ({
+    tileX: x,
+    tileY: y,
+    facing,
+  });
+
+  // As upstream, whose tile position rounds down.
+  it.each([
+    { dir: "up", during: { tileX: 1, tileY: 0 } },
+    { dir: "down", during: { tileX: 1, tileY: 1 } },
+    { dir: "left", during: { tileX: 0, tileY: 1 } },
+    { dir: "right", during: { tileX: 1, tileY: 1 } },
+  ] as const)("is on tile $during in the middle of a step $dir", ({ dir, during }) => {
+    const world = { collision: buildCollision(mapWith({})), walkers: [] };
+    const walker = at(1, 1);
+    expect(startStep(world, walker, dir)).toBe(true);
+    expect(advanceStep(world, walker, TILE_TIME / 2)).toBe(false);
+    expect(walker).toMatchObject(during);
+    expect(advanceStep(world, walker, TILE_TIME)).toBe(true);
+    expect({ x: walker.tileX, y: walker.tileY }).toEqual(restTile(walker));
+    expect(walker.step).toBeUndefined();
+  });
+
+  it("only turns when it is blocked", () => {
+    const walker = at(1, 0);
+    const world = { collision: buildCollision(mapWith({ box: {} })), walkers: [walker] };
+    expect(startStep(world, walker, "down")).toBe(false);
+    expect(walker).toEqual(at(1, 0, "down"));
+  });
+
+  it("is carried on by a ledge", () => {
+    const map = mapWith({ box: { enter_from: "up", endure: "down" } });
+    const world = { collision: buildCollision(map), walkers: [] };
+    expect(carriedDirection(world.collision, MIDDLE, "down")).toBe("down");
+    const walker = at(1, 0);
+    startStep(world, walker, "down");
+    advanceStep(world, walker, TILE_TIME);
+    advanceStep(world, walker, TILE_TIME);
+    expect(walker).toEqual(at(1, 2));
+  });
+
+  it("does not share a tile with another walker", () => {
+    const [a, b] = [at(0, 1), at(2, 1)];
+    const world = { collision: buildCollision(mapWith({})), walkers: [a, b] };
+    startStep(world, a, "right");
+    expect(startStep(world, b, "left")).toBe(false);
+  });
+
+  it("walks around a character to its goal", () => {
+    const walker = at(0, 1);
+    const world = { collision: buildCollision(mapWith({})), walkers: [walker, at(1, 1)] };
+    const goal = { x: 2, y: 1 };
+    let frames = 0;
+    while (walkTowards(world, walker, goal) === "walking" && frames++ < 200) {
+      advanceStep(world, walker, 1 / 60);
+      expect(restTile(walker)).not.toEqual(MIDDLE);
+    }
+    expect(walkTowards(world, walker, goal)).toBe("arrived");
+    expect(walkTowards(world, walker, MIDDLE)).toBe("no_path");
+  });
+});

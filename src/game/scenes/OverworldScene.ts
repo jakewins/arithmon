@@ -7,12 +7,13 @@ import type {
   Direction,
   EventAction,
   EventContext,
+  EventDef,
   NpcState,
   PendingTeleport,
 } from "../event/types";
 import { createAction } from "../event/registry";
 import { loadCharacterArt, preloadMapCharacters } from "../event/characterArt";
-import { PLAYER_SPRITE_TEMPLATES, setNpcSprite } from "../data/npcs";
+import { PLAYER_SPRITE_TEMPLATES, getNpc, npcHasFacings, setNpcSprite } from "../data/npcs";
 import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../data/maps";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
@@ -21,25 +22,45 @@ import { createGradientBlue, shownPicture } from "../event/actions/changeBgShare
 import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble";
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
-import { buildGrid, findPath, type CollisionRect } from "../event/pathfinding";
-import type PF from "pathfinding";
+import { followPlayer } from "../event/actions/cameraPosition";
+import { DIRECTIONS, buildCollision, type Collision, type TiledMap } from "../world/collision";
+import {
+  RUN_SPEED,
+  WALK_SPEED,
+  advanceStep,
+  placeWalker,
+  startStep,
+  walkTowards,
+  walkerPosition,
+  type Step,
+  type Surroundings,
+  type Walker,
+} from "../world/walker";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
-import { DIRECTIONS, probeMoves, type ProbedMoves } from "../moveProbe";
+import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { updateSaveLocation, saveGame } from "../save";
 import { consumeSavedLocation } from "../save";
-import blockedTileSets, { directionalTileSets, type AllowedDirs } from "../data/blockedTiles";
+import { rescueTile } from "../world/rescue";
 
-const PLAYER_SPEED = 80;
 const TILE_SIZE = 16;
 
 const DEFAULT_MAP = "starter";
 const DEFAULT_SPAWN = { tileX: 10, tileY: 7, facing: "down" as Direction };
+
+/**
+ * Rocks and pines shut off Brideswood, and the parts of three maps that lead to it, until the
+ * player has tools (STORY-0279). Old saves can be in there: bring them back to Paper Town.
+ */
+const CUT_OFF_MAP = "spyder_brideswood";
+const CUT_OFF_MAP_DOOR = { mapKey: "spyder_paper_town", tileX: 39, tileY: 6, facing: "left" };
 
 export interface OverworldInitData {
   mapKey?: string;
   spawnTileX?: number;
   spawnTileY?: number;
   spawnFacing?: Direction;
+  /** Move the player if there is no way out from the spawn tile. */
+  isArrival?: boolean;
 }
 
 /**
@@ -76,16 +97,56 @@ function readMapMeta(properties: object | object[] | undefined): {
   };
 }
 
+/** A walk that a debug command asked for. It takes the place of the arrow keys. */
+type DebugWalk =
+  | {
+      type: "walk_to";
+      goal: { x: number; y: number };
+      facing?: Direction;
+      resolve: () => void;
+      reject: (error: Error) => void;
+    }
+  | {
+      type: "walk_step";
+      dir: Direction;
+      isStarted: boolean;
+      resolve: (tile: { tileX: number; tileY: number }) => void;
+    };
+
+/** `animation` is the start of its walk animation's name. Things without one keep their frame. */
+function drawWalker(
+  sprite: Phaser.GameObjects.Sprite,
+  walker: Walker,
+  animation: string | undefined,
+): void {
+  const { x, y } = walkerPosition(walker);
+  sprite.setPosition(Math.round(x * TILE_SIZE) + TILE_SIZE / 2, Math.round(y * TILE_SIZE));
+  if (!animation) return;
+  if (walker.step) {
+    sprite.anims.play(`${animation}-${walker.facing}`, true);
+    sprite.anims.timeScale = walker.step.speed / WALK_SPEED;
+  } else {
+    sprite.anims.stop();
+    sprite.setFrame(FACING_FRAMES[walker.facing]);
+  }
+}
+
 export class OverworldScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   // Exposed so char_face action can update player sprite frame
-  player!: Phaser.Physics.Arcade.Sprite;
+  player!: Phaser.GameObjects.Sprite;
+  private playerWalker: Walker = { tileX: 0, tileY: 0, facing: "down" };
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
-  private collisionBodies!: Phaser.Physics.Arcade.StaticGroup;
-  private tileLayers: (Phaser.Tilemaps.TilemapLayer | Phaser.Tilemaps.TilemapGPULayer)[] = [];
+  private collision!: Collision;
+  /** The step that a key press started. */
+  private keyStep?: Step;
+  /** The direction in which the player pushes against something solid. */
+  private pushDir?: Direction;
+  /** The player comes from a save or a door, not from a debug command. */
+  private isArrival = false;
+  private isLoaded = false;
   private lastTileX = -1;
   private lastTileY = -1;
   private inCombat = false;
-  private playerFacing: Direction = "down";
   private interactPressed = false;
   private eventEngine!: EventEngine;
   private npcs = new Map<string, NpcState>();
@@ -97,25 +158,10 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private spawnTileY = DEFAULT_SPAWN.tileY;
   private spawnFacing: Direction = DEFAULT_SPAWN.facing;
   private teleporting = false;
-  private walkGrid?: PF.Grid;
   private pendingChoiceOverride?: number;
   /** Debug-only actions ticked by the scene update loop. Each resolves on done. */
   private debugActions: { action: EventAction; resolve: () => void }[] = [];
-  /** Per-tile directional restrictions keyed by "x,y" → AllowedDirs. */
-  private directionalGrid = new Map<string, AllowedDirs>();
-
-  // walkTo state
-  private walkToWaypoints: [number, number][] = [];
-  private walkToIndex = 0;
-  private walkToTargetPixelX = 0;
-  private walkToTargetPixelY = 0;
-  private walkToFacing?: Direction;
-  private walkToResolve?: () => void;
-
-  // walkStep state (single-tile keyboard-style movement for debug/tests)
-  private walkStepDir?: Direction;
-  private walkStepStartTile?: { tileX: number; tileY: number };
-  private walkStepResolve?: (result: { tileX: number; tileY: number }) => void;
+  private debugWalk?: DebugWalk;
 
   constructor() {
     super("OverworldScene");
@@ -123,7 +169,10 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   init(data: OverworldInitData = {}) {
     // On first boot, check for a saved location to resume from
-    const saved = consumeSavedLocation();
+    this.isLoaded = data.mapKey === undefined;
+    this.isArrival = data.isArrival ?? this.isLoaded;
+    const location = consumeSavedLocation();
+    const saved = location?.mapKey === CUT_OFF_MAP ? CUT_OFF_MAP_DOOR : location;
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
@@ -138,11 +187,13 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.controlsState = { locked: false };
     this.lastTileX = -1;
     this.lastTileY = -1;
-    this.tileLayers = [];
-    this.walkToWaypoints = [];
-    this.walkToResolve = undefined;
-    this.walkStepDir = undefined;
-    this.walkStepResolve = undefined;
+    this.playerWalker = {
+      tileX: this.spawnTileX,
+      tileY: this.spawnTileY,
+      facing: this.spawnFacing,
+    };
+    this.debugWalk = undefined;
+    this.pushDir = undefined;
   }
 
   preload() {
@@ -295,20 +346,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     const tilesets = mapDef.tilesets.map((t) => map.addTilesetImage(t.name, t.imageKey)!);
 
-    // Compute the set of global tile IDs (GIDs) that are impassable, by
-    // combining each tileset's firstgid with the per-tileset blocked-tile
-    // lookup extracted from the original Tuxemon .tsx files.
-    const blockedGids: number[] = [];
-    for (const ts of mapDef.tilesets) {
-      const localIds = blockedTileSets.get(ts.name);
-      if (!localIds) continue;
-      const phaserTs = map.tilesets.find((t) => t.name === ts.name);
-      if (!phaserTs) continue;
-      const firstgid = phaserTs.firstgid;
-      for (const id of localIds) {
-        blockedGids.push(firstgid + id);
-      }
-    }
+    this.collision = buildCollision(this.cache.tilemap.get(mapDef.jsonKey).data as TiledMap);
 
     // Create tile layers — pass all tilesets so any layer can use any tile.
     // A layer named "Above Player" (any case) draws above the player; a
@@ -318,180 +356,17 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       if (layerData.name.toLowerCase() === "above player") {
         layer.setDepth(10);
       }
-      // Mark blocked tiles as collidable so Phaser physics stops the player.
-      if (blockedGids.length > 0) {
-        layer.setCollision(blockedGids);
-      }
-      this.tileLayers.push(layer);
     }
 
     // Player — use the session template to pick the spritesheet
     const playerTexture = session.player.template;
-    const startX = this.spawnTileX * TILE_SIZE + TILE_SIZE / 2;
-    const startY = this.spawnTileY * TILE_SIZE;
-    this.playerFacing = this.spawnFacing;
-    this.player = this.physics.add.sprite(
-      startX,
-      startY,
-      playerTexture,
-      FACING_FRAMES[this.spawnFacing],
-    );
-    this.player.setSize(12, 12);
-    this.player.setOffset(2, 18);
+    this.player = this.add.sprite(0, 0, playerTexture, FACING_FRAMES[this.spawnFacing]);
     this.player.setDepth(5);
 
     drawLook(this.player, playerTexture, this.spawnFacing);
     restorePlayerBubble(this.player);
 
-    this.collisionBodies = this.physics.add.staticGroup();
-
-    // Build per-tile directional restriction lookup first — tiles with
-    // directional properties are managed by the directional system and should
-    // NOT be covered by collision-rect physics bodies (matching Tuxemon
-    // behaviour where directional tile rules override collision zones).
-    const dirGidMap = new Map<number, AllowedDirs>();
-    for (const ts of mapDef.tilesets) {
-      const dirLocal = directionalTileSets.get(ts.name);
-      if (!dirLocal) continue;
-      const phaserTs = map.tilesets.find((t) => t.name === ts.name);
-      if (!phaserTs) continue;
-      const firstgid = phaserTs.firstgid;
-      for (const [localId, dirs] of dirLocal) {
-        dirGidMap.set(firstgid + localId, dirs);
-      }
-    }
-    this.directionalGrid = new Map<string, AllowedDirs>();
-    const directionalTileCoords = new Set<string>();
-    if (dirGidMap.size > 0) {
-      for (const layer of this.tileLayers) {
-        for (let ty = 0; ty < map.height; ty++) {
-          for (let tx = 0; tx < map.width; tx++) {
-            const tile = layer.getTileAt(tx, ty);
-            if (tile && dirGidMap.has(tile.index)) {
-              const key = `${tx},${ty}`;
-              directionalTileCoords.add(key);
-              const existing = this.directionalGrid.get(key);
-              const incoming = dirGidMap.get(tile.index)!;
-              if (existing) {
-                // Merge: use the most restrictive (intersection of allowed dirs)
-                const mergedEnter =
-                  existing.enter_from && incoming.enter_from
-                    ? existing.enter_from.filter((d) => incoming.enter_from!.includes(d))
-                    : (existing.enter_from ?? incoming.enter_from);
-                const mergedExit =
-                  existing.exit_from && incoming.exit_from
-                    ? existing.exit_from.filter((d) => incoming.exit_from!.includes(d))
-                    : (existing.exit_from ?? incoming.exit_from);
-                this.directionalGrid.set(key, {
-                  ...(mergedEnter ? { enter_from: mergedEnter } : {}),
-                  ...(mergedExit ? { exit_from: mergedExit } : {}),
-                });
-              } else {
-                this.directionalGrid.set(key, incoming);
-              }
-            }
-          }
-        }
-      }
-    }
-
-    // Compute "approach tiles" — non-directional tiles adjacent to
-    // directional tiles from which entry is allowed.  These must remain
-    // walkable so the player can stand right next to fences / ledges,
-    // matching Tuxemon's tile-based collision where directional rules
-    // override collision zones.  We only mark non-directional tiles as
-    // approach tiles so that directional tiles don't remove each other's
-    // collision bodies.
-    const approachTileCoords = new Set<string>();
-    for (const [key] of this.directionalGrid) {
-      const [tx, ty] = key.split(",").map(Number);
-      // Mark all four neighbours as approach tiles so the player can
-      // walk right up to the fence/ledge from any side.  The
-      // directional enter_from / exit_from checks will still prevent
-      // crossing onto the tile from a disallowed direction.
-      for (const [dx, dy] of [
-        [-1, 0],
-        [1, 0],
-        [0, -1],
-        [0, 1],
-      ]) {
-        const akey = `${tx + dx},${ty + dy}`;
-        if (!directionalTileCoords.has(akey)) {
-          approachTileCoords.add(akey);
-        }
-      }
-    }
-
-    // Collision from object layer rectangles — exclude approach tiles so the
-    // player can walk right up to directional boundaries (fences / ledges).
-    const collisionRects: CollisionRect[] = [];
-    const collisionLayer = map.getObjectLayer("Collisions");
-    if (collisionLayer) {
-      for (const obj of collisionLayer.objects) {
-        collisionRects.push({
-          x: obj.x!,
-          y: obj.y!,
-          width: obj.width!,
-          height: obj.height!,
-        });
-        // Create per-tile collision bodies, skipping approach tiles and
-        // directional tiles.  Directional tiles (fences, ledges) are
-        // handled by the isDirectionBlocked() check, not physics bodies.
-        const startCol = Math.floor(obj.x! / TILE_SIZE);
-        const endCol = Math.ceil((obj.x! + obj.width!) / TILE_SIZE);
-        const startRow = Math.floor(obj.y! / TILE_SIZE);
-        const endRow = Math.ceil((obj.y! + obj.height!) / TILE_SIZE);
-        for (let ty = startRow; ty < endRow; ty++) {
-          for (let tx = startCol; tx < endCol; tx++) {
-            const key = `${tx},${ty}`;
-            if (approachTileCoords.has(key) || directionalTileCoords.has(key)) continue;
-            const rect = this.add.rectangle(
-              tx * TILE_SIZE + TILE_SIZE / 2,
-              ty * TILE_SIZE + TILE_SIZE / 2,
-              TILE_SIZE,
-              TILE_SIZE,
-            );
-            rect.setVisible(false);
-            this.collisionBodies.add(rect);
-          }
-        }
-      }
-    }
-    this.physics.add.collider(this.player, this.collisionBodies);
-
-    // Add physics collider between player and each tile layer so that tiles
-    // marked with setCollision() above actually stop the player.
-    for (const layer of this.tileLayers) {
-      this.physics.add.collider(this.player, layer);
-    }
-
-    // Build walkability grid for A* pathfinding.
-    // Also mark tile-based blocked tiles so A* pathfinding respects them.
-    this.walkGrid = buildGrid(collisionRects, map.width, map.height, TILE_SIZE);
-    const blockedGidSet = new Set(blockedGids);
-    for (const layer of this.tileLayers) {
-      for (let ty = 0; ty < map.height; ty++) {
-        for (let tx = 0; tx < map.width; tx++) {
-          const tile = layer.getTileAt(tx, ty);
-          if (tile && blockedGidSet.has(tile.index)) {
-            this.walkGrid.setWalkableAt(tx, ty, false);
-          }
-        }
-      }
-    }
-    // Mark directionally-restricted tiles as unwalkable for A*
-    for (const key of directionalTileCoords) {
-      const [tx, ty] = key.split(",").map(Number);
-      this.walkGrid.setWalkableAt(tx, ty, false);
-    }
-    // Re-mark approach tiles as walkable (buildGrid may have blocked them
-    // because they fall inside a collision rect).
-    for (const key of approachTileCoords) {
-      const [tx, ty] = key.split(",").map(Number);
-      if (tx >= 0 && ty >= 0 && tx < map.width && ty < map.height) {
-        this.walkGrid.setWalkableAt(tx, ty, true);
-      }
-    }
+    this.drawWalkers();
 
     // Camera: always follow the player, matching upstream Tuxemon's behaviour
     // (upstream/tuxemon/camera/camera.py). `setBounds` clamps scroll at map
@@ -499,10 +374,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // anchors the map flush against the clamped edge and fills the rest of
     // the viewport with the camera background colour (black, set below).
     const cam = this.cameras.main;
-    cam.startFollow(this.player, true);
+    followPlayer(cam, this.player);
     cam.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-    this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-    this.player.setCollideWorldBounds(true);
 
     // Reset background colour (change_bg* sets it during cutscenes) and fade in
     this.cameras.main.setBackgroundColor(0x000000);
@@ -544,8 +417,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         !this.controlsState.locked &&
         !this.teleporting
       ) {
-        this.player.setVelocity(0);
-        this.player.anims.stop();
         this.scene.pause();
         this.scene.launch("PauseMenuScene");
       }
@@ -555,6 +426,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const eventsYaml = this.cache.text.get(`events-${this.mapKey}`) as string | undefined;
     const events = eventsYaml ? loadEventsFromYaml(eventsYaml) : [];
     this.eventEngine = new EventEngine(events);
+    if (this.isArrival) this.leaveClosedTile(events);
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });
@@ -575,14 +447,15 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   getDebugState(): Record<string, unknown> {
-    const { tileX, tileY } = this.playerTile();
+    const { tileX, tileY, facing, step } = this.playerWalker;
     const cam = this.cameras.main;
     return {
       mapKey: this.mapKey,
       player: {
         tileX,
         tileY,
-        facing: this.playerFacing,
+        facing,
+        isMoving: step !== undefined,
         pixelX: this.player.x,
         pixelY: this.player.y,
         texture: this.player.texture.key,
@@ -612,10 +485,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   debugFace(direction: Direction): void {
-    this.playerFacing = direction;
-    this.player.setVelocity(0);
-    this.player.anims.stop();
-    this.player.setFrame(FACING_FRAMES[direction]);
+    this.playerWalker.facing = direction;
   }
 
   debugSelectChoice(index: number): void {
@@ -627,239 +497,96 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   debugWalkTo(tileX: number, tileY: number, facing?: Direction): Promise<void> {
-    // Reject if a walk is already in progress
-    if (this.walkToResolve) {
-      return Promise.reject(new Error("walkTo already in progress"));
-    }
-
-    const { tileX: px, tileY: py } = this.playerTile();
-
-    // Already there
-    if (px === tileX && py === tileY) {
-      if (facing) this.debugFace(facing);
-      return Promise.resolve();
-    }
-
-    if (!this.walkGrid) {
-      return Promise.reject(new Error("walkTo: no walkability grid available"));
-    }
-
-    const waypoints = findPath(
-      { x: px, y: py },
-      { x: tileX, y: tileY },
-      this.walkGrid,
-      this.npcs,
-      "__player__",
-      this.directionalGrid,
-    );
-
-    if (waypoints.length === 0) {
-      return Promise.reject(new Error(`walkTo: no path from (${px},${py}) to (${tileX},${tileY})`));
-    }
-
-    this.walkToWaypoints = waypoints;
-    this.walkToIndex = 0;
-    this.walkToFacing = facing;
-    this.setWalkToTarget();
-
-    return new Promise<void>((resolve) => {
-      this.walkToResolve = resolve;
+    if (this.debugWalk) return Promise.reject(new Error("a debug walk is already in progress"));
+    return new Promise((resolve, reject) => {
+      this.debugWalk = { type: "walk_to", goal: { x: tileX, y: tileY }, facing, resolve, reject };
     });
   }
 
-  private get walkToActive(): boolean {
-    return this.walkToResolve !== undefined;
+  debugWalkStep(dir: Direction): Promise<{ tileX: number; tileY: number }> {
+    if (this.debugWalk) return Promise.reject(new Error("a debug walk is already in progress"));
+    return new Promise((resolve) => {
+      this.debugWalk = { type: "walk_step", dir, isStarted: false, resolve };
+    });
   }
 
-  private setWalkToTarget(): void {
-    const [tx, ty] = this.walkToWaypoints[this.walkToIndex];
-    this.walkToTargetPixelX = tx * TILE_SIZE + TILE_SIZE / 2;
-    this.walkToTargetPixelY = ty * TILE_SIZE;
-  }
-
-  private finishWalkTo(): void {
-    if (this.walkToFacing) {
-      this.debugFace(this.walkToFacing);
-    } else {
-      this.player.setVelocity(0);
-      this.player.anims.stop();
-    }
-    const resolve = this.walkToResolve;
-    this.walkToResolve = undefined;
-    this.walkToWaypoints = [];
-    resolve?.();
-  }
-
-  private updateWalkTo(dt: number): void {
-    const dx = this.walkToTargetPixelX - this.player.x;
-    const dy = this.walkToTargetPixelY - this.player.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    const step = PLAYER_SPEED * dt;
-
-    // Update facing and animation based on direction to target
-    let dir: Direction;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      dir = dx > 0 ? "right" : "left";
-    } else {
-      dir = dy > 0 ? "down" : "up";
-    }
-    if (dir !== this.playerFacing) {
-      this.playerFacing = dir;
-    }
-    this.player.anims.play(`walk-${dir}`, true);
-
-    if (step >= dist || dist < 1) {
-      // Snap to waypoint
-      this.player.setPosition(this.walkToTargetPixelX, this.walkToTargetPixelY);
-      this.player.setVelocity(0);
-
-      this.walkToIndex++;
-      if (this.walkToIndex >= this.walkToWaypoints.length) {
-        this.finishWalkTo();
+  private updateDebugWalk(walk: DebugWalk): void {
+    const player = this.playerWalker;
+    switch (walk.type) {
+      case "walk_to": {
+        const status = walkTowards(this.surroundings(), player, walk.goal);
+        if (status === "walking") return;
+        this.debugWalk = undefined;
+        if (status === "no_path") {
+          const { tileX, tileY } = player;
+          const { x, y } = walk.goal;
+          walk.reject(new Error(`walkTo: no path from (${tileX},${tileY}) to (${x},${y})`));
+          return;
+        }
+        if (walk.facing) player.facing = walk.facing;
+        walk.resolve();
         return;
       }
-
-      this.setWalkToTarget();
-    } else {
-      // Move toward target using velocity (physics will move the sprite)
-      const vx = (dx / dist) * PLAYER_SPEED;
-      const vy = (dy / dist) * PLAYER_SPEED;
-      this.player.setVelocity(vx, vy);
+      case "walk_step":
+        if (player.step) return;
+        if (!walk.isStarted) {
+          walk.isStarted = true;
+          if (startStep(this.surroundings(), player, walk.dir)) return;
+        }
+        this.finishDebugWalk();
     }
+  }
+
+  /** End the debug walk where the player is now. */
+  private finishDebugWalk(): void {
+    const walk = this.debugWalk;
+    this.debugWalk = undefined;
+    if (walk?.type === "walk_to") walk.resolve();
+    if (walk?.type === "walk_step") walk.resolve(this.playerTile());
   }
 
   /** Put the player on a tile without a scene restart, so that events keep their state. */
   debugPlacePlayer(tileX: number, tileY: number): void {
-    this.player.setPosition(tileX * TILE_SIZE + TILE_SIZE / 2, tileY * TILE_SIZE);
-    this.player.setVelocity(0);
+    placeWalker(this.playerWalker, { x: tileX, y: tileY });
   }
 
   /** Runs in one call, so no event or NPC can act while the player is on a probe tile. */
-  debugProbeMoves(stepsPerFrame: number): ProbedMoves {
-    const { x, y } = this.player;
-    const facing = this.playerFacing;
-    const npcBodies = [...this.npcs.values()].flatMap((npc) => {
-      const body = npc.collisionBody?.body as Phaser.Physics.Arcade.StaticBody | undefined;
-      return body?.enable ? [body] : [];
-    });
-    for (const body of npcBodies) body.enable = false;
-    const probed = probeMoves({
-      width: this.physics.world.bounds.width / TILE_SIZE,
-      height: this.physics.world.bounds.height / TILE_SIZE,
+  debugProbeMoves(framesPerSecond: number): ProbedMoves {
+    const framesPerTile = Math.ceil(framesPerSecond / WALK_SPEED);
+    const { npcs, playerWalker } = this;
+    this.npcs = new Map();
+    this.playerWalker = { ...playerWalker };
+    const target: ProbeTarget = {
+      width: this.collision.width,
+      height: this.collision.height,
       place: (tileX, tileY) => this.debugPlacePlayer(tileX, tileY),
       tile: () => this.playerTile(),
-      position: () => ({ x: this.player.x, y: this.player.y }),
-      // Same order as a live frame: physics, then input, then sprite sync.
+      position: () => walkerPosition(this.playerWalker),
       runFrame: (held) => {
-        this.physics.world.update(0, (1000 / this.physics.world.fps) * stepsPerFrame);
-        this.moveByKeys(held);
-        this.physics.world.postUpdate();
+        const hasArrived = this.advancePlayer(1 / framesPerSecond, held);
+        this.moveByKeys(held, false, hasArrived);
       },
-      isInsideSolid: () =>
-        this.physics.overlap(this.player, this.collisionBodies) ||
-        this.tileLayers.some((layer) => {
-          const { tileX, tileY } = this.playerTile();
-          return layer.getTileAt(tileX, tileY)?.canCollide ?? false;
-        }),
-    });
-    for (const body of npcBodies) body.enable = true;
-    this.player.setPosition(x, y);
-    this.player.setVelocity(0);
-    this.debugFace(facing);
+    };
+    const probed = probeMoves(target, framesPerTile);
+    this.npcs = npcs;
+    this.playerWalker = playerWalker;
+    this.pushDir = undefined;
     return probed;
-  }
-
-  // --- walkStep: move exactly 1 tile via the normal input code path ---
-
-  debugWalkStep(dir: Direction): Promise<{ tileX: number; tileY: number }> {
-    if (this.walkStepResolve) {
-      return Promise.reject(new Error("walkStep already in progress"));
-    }
-    this.walkStepDir = dir;
-    this.walkStepStartTile = this.playerTile();
-    this.playerFacing = dir;
-    return new Promise((resolve) => {
-      this.walkStepResolve = resolve;
-    });
-  }
-
-  private updateWalkStep(): void {
-    const dir = this.walkStepDir!;
-    this.player.setVelocity(0);
-
-    // Use the same directional check as keyboard input
-    if (!this.isDirectionBlocked(dir)) {
-      if (dir === "left") this.player.setVelocityX(-PLAYER_SPEED);
-      else if (dir === "right") this.player.setVelocityX(PLAYER_SPEED);
-      else if (dir === "up") this.player.setVelocityY(-PLAYER_SPEED);
-      else if (dir === "down") this.player.setVelocityY(PLAYER_SPEED);
-      this.player.anims.play(`walk-${dir}`, true);
-    }
-
-    const cur = this.playerTile();
-    const moved =
-      cur.tileX !== this.walkStepStartTile!.tileX || cur.tileY !== this.walkStepStartTile!.tileY;
-    const stuck = this.isDirectionBlocked(dir);
-
-    if (moved || stuck) {
-      // Snap to the nearest tile center to avoid sub-pixel drift.
-      if (moved) {
-        this.player.setPosition(cur.tileX * TILE_SIZE + TILE_SIZE / 2, cur.tileY * TILE_SIZE);
-      }
-      this.player.setVelocity(0);
-      this.player.anims.stop();
-      const resolve = this.walkStepResolve;
-      this.walkStepDir = undefined;
-      this.walkStepStartTile = undefined;
-      this.walkStepResolve = undefined;
-      resolve?.(this.playerTile());
-    }
   }
 
   update(_time: number, delta: number) {
     if (this.inCombat) return;
 
-    const blocked = this.eventEngine.blocking || this.controlsState.locked || this.teleporting;
+    // Same order as upstream: a step ends, the events of the tile see it, then the next step starts.
+    // So an event that takes control holds the player on its tile.
+    const seconds = delta / 1000;
+    const held = DIRECTIONS.filter((dir) => this.cursors[dir].isDown);
+    const hasArrived = this.advancePlayer(seconds, held);
+    for (const npc of this.npcs.values()) advanceStep(this.surroundings(), npc, seconds);
+    const hasPushed = this.pushDir !== undefined && this.pushDir !== held[held.length - 1];
 
-    // If a cutscene grabs control mid-walkTo / walkStep (e.g. paper_town's
-    // "Stop!" blocker locks controls the same frame the player enters the
-    // trigger zone), resolve the pending promise so callers don't deadlock.
-    // The cutscene's pathfind drives the player from here.
-    if (blocked && this.walkToActive) {
-      this.walkToWaypoints = [];
-      const resolve = this.walkToResolve;
-      this.walkToResolve = undefined;
-      resolve?.();
-    }
-    if (blocked && this.walkStepResolve) {
-      const resolve = this.walkStepResolve;
-      this.walkStepDir = undefined;
-      this.walkStepStartTile = undefined;
-      this.walkStepResolve = undefined;
-      this.player.setVelocity(0);
-      this.player.anims.stop();
-      resolve(this.playerTile());
-    }
-
-    if (!blocked) {
-      if (this.walkStepDir) {
-        // walkStep: single-tile keyboard-style movement for debug/tests.
-        this.updateWalkStep();
-      } else if (this.walkToActive) {
-        // walkTo drives movement — suppress keyboard input
-        this.updateWalkTo(delta / 1000);
-      } else {
-        this.moveByKeys(DIRECTIONS.filter((dir) => this.cursors[dir].isDown));
-      }
-    } else {
-      this.player.setVelocity(0);
-      this.player.anims.stop();
-    }
-
-    // Build event context — use body center for tile coords (body is at feet)
-    const { tileX, tileY } = this.playerTile();
-    const moved = tileX !== this.lastTileX || tileY !== this.lastTileY;
-    if (moved) {
+    const { tileX, tileY } = this.playerWalker;
+    if (tileX !== this.lastTileX || tileY !== this.lastTileY) {
       debugBridge.emit("player_moved", {
         fromX: this.lastTileX,
         fromY: this.lastTileY,
@@ -872,28 +599,25 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const ctx: EventContext = {
       scene: this,
       session,
-      player: { tileX, tileY, facing: this.playerFacing },
-      playerSprite: this.player,
+      player: this.playerWalker,
       variables: session.player.gameVariables,
       interactPressed: this.interactPressed,
-      playerMoved: moved,
+      playerMoved: hasArrived,
+      playerPushed: hasPushed,
       npcs: this.npcs,
       controls: this.controlsState,
-      collisionBodies: this.collisionBodies,
-      walkGrid: this.walkGrid,
-      directionalGrid: this.directionalGrid,
+      collision: this.collision,
       debugChoiceOverride: this.pendingChoiceOverride,
       addEvents: (events) => this.eventEngine.mergeEvents(events),
     };
 
-    this.eventEngine.update(ctx, delta / 1000);
+    this.eventEngine.update(ctx, seconds);
     if (!this.teleporting && this.scene.isActive("PictureScene")) this.scene.stop("PictureScene");
 
     // Tick any debug-driven actions (e.g. QA-spawned pathfind_to_char)
     if (this.debugActions.length > 0) {
-      const dtSec = delta / 1000;
       this.debugActions = this.debugActions.filter((entry) => {
-        entry.action.update(ctx, dtSec);
+        entry.action.update(ctx, seconds);
         if (entry.action.done) {
           entry.action.cleanup(ctx);
           entry.resolve();
@@ -903,8 +627,15 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       });
     }
 
-    // Sync facing back from context (char_face action may have changed it)
-    this.playerFacing = ctx.player.facing;
+    const isBlocked =
+      this.debugIsBlocking() ||
+      this.teleporting ||
+      this.controlsState.pendingTeleport !== undefined;
+    this.pushDir = undefined;
+    if (isBlocked) this.finishDebugWalk();
+    else if (this.debugWalk) this.updateDebugWalk(this.debugWalk);
+    else this.moveByKeys(held, this.cursors.shift.isDown, hasArrived);
+    this.drawWalkers();
 
     // Clear per-frame input
     this.interactPressed = false;
@@ -918,8 +649,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   private beginTeleport(teleport: PendingTeleport) {
     this.teleporting = true;
-    this.player.setVelocity(0);
-    this.player.anims.stop();
 
     const picture = shownPicture(this);
     if (picture) this.scene.launch("PictureScene", picture);
@@ -933,109 +662,78 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         spawnTileX: teleport.tileX,
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
+        isArrival: true,
       } satisfies OverworldInitData);
     });
   }
 
-  /** One frame of arrow-key movement. The first held direction that is open wins. */
-  private moveByKeys(held: Direction[]): void {
-    this.player.setVelocity(0);
-    const open = held.find((dir) => !this.isDirectionBlocked(dir));
-    if (open) {
-      if (open === "left") this.player.setVelocityX(-PLAYER_SPEED);
-      else if (open === "right") this.player.setVelocityX(PLAYER_SPEED);
-      else if (open === "up") this.player.setVelocityY(-PLAYER_SPEED);
-      else this.player.setVelocityY(PLAYER_SPEED);
-      this.player.anims.play(`walk-${open}`, true);
-      this.playerFacing = open;
-      return;
-    }
-    // Still update facing even when directionally blocked
-    if (held.length > 0) this.playerFacing = held[0];
-    this.player.anims.stop();
-    // Snap to nearest tile center so a 1–2 px physics overshoot
-    // doesn't put the direction check on the wrong tile next frame.
-    this.snapToTileCenter();
+  private surroundings(): Surroundings {
+    return { collision: this.collision, walkers: [this.playerWalker, ...this.npcs.values()] };
   }
 
-  /**
-   * Check whether the player can move in the given direction based on
-   * directional enter_from / exit_from restrictions on tiles.
-   *
-   * Moving "right" means the player enters the target tile from "left",
-   * and exits the current tile toward "right".
-   */
-  private isDirectionBlocked(dir: Direction): boolean {
-    // Compute the "settled" tile: the tile whose center the player's body
-    // has passed in the movement direction.  floor() transitions at tile
-    // boundaries (the top/left edge) while the player "arrives" at a tile
-    // when reaching its center.  Use floor for increasing-coordinate
-    // movement and ceil for decreasing so the transition fires at the
-    // center in both cases.
-    //
-    // Coordinate conventions:
-    //   player.x = tileX * TILE_SIZE + TILE_SIZE/2  (tile center)
-    //   player.y = tileY * TILE_SIZE                 (tile top)
-    const tileX =
-      dir === "left"
-        ? Math.ceil((this.player.x - TILE_SIZE / 2) / TILE_SIZE)
-        : Math.floor((this.player.x - TILE_SIZE / 2) / TILE_SIZE);
-    const tileY =
-      dir === "up" ? Math.ceil(this.player.y / TILE_SIZE) : Math.floor(this.player.y / TILE_SIZE);
-    // The direction the target tile is "entered from" is the opposite of movement.
-    const enterDir: Direction =
-      dir === "left" ? "right" : dir === "right" ? "left" : dir === "up" ? "down" : "up";
-    const dx = dir === "left" ? -1 : dir === "right" ? 1 : 0;
-    const dy = dir === "up" ? -1 : dir === "down" ? 1 : 0;
-    const targetX = tileX + dx;
-    const targetY = tileY + dy;
-
-    // Check: can we EXIT the current tile in this direction?
-    const currentDirs = this.directionalGrid.get(`${tileX},${tileY}`);
-    if (currentDirs?.exit_from && !currentDirs.exit_from.includes(dir)) {
-      return true; // exit not allowed in this direction
+  /** Returns true when the player gets to a tile. */
+  private advancePlayer(seconds: number, held: Direction[]): boolean {
+    const player = this.playerWalker;
+    // Upstream drops a step whose key is up before the first frame of movement: the player only turns.
+    if (held.length === 0 && player.step === this.keyStep && player.step?.progress === 0) {
+      player.step = undefined;
     }
-
-    // Check: can we ENTER the target tile from our direction?
-    const targetDirs = this.directionalGrid.get(`${targetX},${targetY}`);
-    if (targetDirs?.enter_from && !targetDirs.enter_from.includes(enterDir)) {
-      return true; // entry not allowed from this direction
-    }
-
-    return false;
+    return advanceStep(this.surroundings(), player, seconds);
   }
 
-  /** Snap position to the nearest tile center if within a few pixels. */
-  private snapToTileCenter() {
-    const nearX = Math.round((this.player.x - TILE_SIZE / 2) / TILE_SIZE);
-    const nearY = Math.round(this.player.y / TILE_SIZE);
-    const cx = nearX * TILE_SIZE + TILE_SIZE / 2;
-    const cy = nearY * TILE_SIZE;
-    if (Math.abs(this.player.x - cx) < 3) this.player.x = cx;
-    if (Math.abs(this.player.y - cy) < 3) this.player.y = cy;
+  /** Start the next step. A key that is let go or changed in mid-step lets that step finish. */
+  private moveByKeys(held: Direction[], isRunning: boolean, hasArrived: boolean): void {
+    const dir = held[held.length - 1];
+    if (!dir || this.playerWalker.step) return;
+    // As upstream, the first step after a stop is always a walk.
+    const speed = isRunning && hasArrived ? RUN_SPEED : WALK_SPEED;
+    if (startStep(this.surroundings(), this.playerWalker, dir, speed)) {
+      this.keyStep = this.playerWalker.step;
+    } else {
+      this.pushDir = dir;
+    }
   }
 
-  /** Player tile based on physics body center (at feet, not sprite center). */
+  /** Old saves can hold a place that is now solid, and doors to an unfinished map can miss it. */
+  private leaveClosedTile(events: EventDef[]): void {
+    const { tileX, tileY, facing } = this.playerWalker;
+    const isMap = (mapKey: string) =>
+      mapKey in MAP_REGISTRY && !(this.isLoaded && mapKey === CUT_OFF_MAP);
+    const tile = rescueTile(this.collision, events, { x: tileX, y: tileY }, isMap);
+    if (tile.x === tileX && tile.y === tileY) return;
+    console.warn(
+      `${this.mapKey}: no way out from ${tileX},${tileY}, so moved to ${tile.x},${tile.y}`,
+    );
+    placeWalker(this.playerWalker, tile);
+    updateSaveLocation(this.mapKey, tile.x, tile.y, facing);
+    saveGame();
+  }
+
+  private drawWalkers(): void {
+    // A scene can hide the player, and then there may be no picture to animate.
+    drawWalker(this.player, this.playerWalker, this.player.visible ? "walk" : undefined);
+    for (const npc of this.npcs.values()) {
+      const animation = `npc-walk-${getNpc(npc.slug)?.spritesheet}`;
+      // These animations do not exist until the picture has loaded.
+      const canTurn = npcHasFacings(npc.slug) && this.anims.exists(`${animation}-${npc.facing}`);
+      drawWalker(npc.sprite, npc, canTurn ? animation : undefined);
+    }
+  }
+
   private playerTile() {
-    // Body offset (2, 18), size (12, 12) → body center is (player.x, player.y + 8)
-    const bodyCenterY = this.player.y + 8;
-    return {
-      tileX: Math.floor(this.player.x / TILE_SIZE),
-      tileY: Math.floor(bodyCenterY / TILE_SIZE),
-    };
+    const { tileX, tileY } = this.playerWalker;
+    return { tileX, tileY };
   }
 
   /** Save where the player stands, as the pause menu's Save does upstream. */
   saveHere(): boolean {
-    const { tileX, tileY } = this.playerTile();
-    updateSaveLocation(this.mapKey, tileX, tileY, this.playerFacing);
+    const { tileX, tileY, facing } = this.playerWalker;
+    updateSaveLocation(this.mapKey, tileX, tileY, facing);
     return saveGame();
   }
 
   private startMathProblem() {
     this.inCombat = true; // reuse flag to block other interactions
-    this.player.setVelocity(0);
-    this.player.anims.stop();
 
     this.scene.pause();
     this.scene.launch("MathProblemScene");
@@ -1047,8 +745,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   private startCutscene() {
     this.inCombat = true;
-    this.player.setVelocity(0);
-    this.player.anims.stop();
 
     this.scene.pause();
     this.scene.launch("CutsceneScene", {
@@ -1076,8 +772,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const enemyMonster = Monster.spawn(enemySlug, enemyLevel);
 
     this.inCombat = true;
-    this.player.setVelocity(0);
-    this.player.anims.stop();
 
     this.scene.pause();
     this.scene.launch("CombatScene", {
@@ -1127,7 +821,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const npc = this.npcs.get(slug);
     if (!npc) return false;
     npc.sprite.destroy();
-    npc.collisionBody?.destroy();
     this.npcs.delete(slug);
     return true;
   }
@@ -1137,20 +830,16 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   private buildDebugContext(): EventContext {
-    const { tileX, tileY } = this.playerTile();
     return {
       scene: this,
       session,
-      player: { tileX, tileY, facing: this.playerFacing },
-      playerSprite: this.player,
+      player: this.playerWalker,
       variables: session.player.gameVariables,
       interactPressed: false,
       playerMoved: false,
       npcs: this.npcs,
       controls: this.controlsState,
-      collisionBodies: this.collisionBodies,
-      walkGrid: this.walkGrid,
-      directionalGrid: this.directionalGrid,
+      collision: this.collision,
       addEvents: (events) => this.eventEngine.mergeEvents(events),
     };
   }
@@ -1163,8 +852,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     if (!table) return; // no encounters on this map
 
     this.inCombat = true;
-    this.player.setVelocity(0);
-    this.player.anims.stop();
 
     const { slug: enemySlug, level: enemyLevel } = rollEncounter(
       table,

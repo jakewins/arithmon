@@ -36,7 +36,7 @@ export interface NpcDiff {
 export interface WalkabilityDiff {
   /** We allow what upstream blocks. */
   extra: Move[];
-  /** As `extra`, but only when the player first stands off the tile center. */
+  /** As `extra`, but only when the key goes down in the middle of another step. */
   leaks: NudgedMove[];
   /** We block what upstream allows. */
   missing: Move[];
@@ -44,7 +44,7 @@ export interface WalkabilityDiff {
   traps: Tile[];
   lost: LostTarget[];
   npcs: NpcDiff[];
-  /** Open in both games from the tile center, but blocked here off center. */
+  /** Open in both games from a standstill, but blocked here in the middle of another step. */
   snags: NudgedMove[];
   /** Differing moves on tiles that no player gets to in either game. */
   outOfReach: number;
@@ -136,7 +136,7 @@ function ableToReach(
  */
 export function diffWalkability(
   baseline: WalkabilityBaseline,
-  probed: ProbedMoves,
+  probed: Pick<ProbedMoves, "width" | "height" | "moves" | "leaks" | "snags">,
   ourNpcs: { slug: string; x: number; y: number }[],
   starts: Tile[] = [],
 ): WalkabilityDiff {
@@ -194,8 +194,8 @@ export function diffWalkability(
   const free = [...ourReach].filter((key) => !trapped.has(key));
   const standing = free.every((key) => doors.includes(key)) ? [...ourReach] : free;
   const lostFrom = (targets: string[]): number => {
-    const canUpstream = ableToReach(upstreamSources, targets);
-    // A door takes the player away, so here it is no way through to another target.
+    // A door takes the player away in both games, so it is no way through to another target.
+    const canUpstream = ableToReach(upstreamSources, targets, doors);
     const canHere = ableToReach(ourSources, targets, doors);
     return standing.filter((key) => canUpstream.has(key) && !canHere.has(key)).length;
   };

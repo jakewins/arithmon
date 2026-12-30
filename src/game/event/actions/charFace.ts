@@ -9,7 +9,7 @@ export const FACING_FRAMES: Record<Direction, number> = {
   up: 10,
 };
 
-function directionFromTo(fromX: number, fromY: number, toX: number, toY: number): Direction {
+export function directionFromTo(fromX: number, fromY: number, toX: number, toY: number): Direction {
   const dx = toX - fromX;
   const dy = toY - fromY;
   if (Math.abs(dx) > Math.abs(dy)) {

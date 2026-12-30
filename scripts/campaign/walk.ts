@@ -1,9 +1,10 @@
 /**
  * Which steps a player may take on a map with no characters on it, once by
  * upstream's rules (tuxemon/map/loader.py, tuxemon/movement.py) and once by
- * ours (OverworldScene). Comparing the two finds traps and blocked doors.
+ * ours (src/game/world/collision.ts). Comparing the two finds traps and blocked doors.
  */
-import type { MapObject, Props, TiledMap } from "./tiled";
+import { canStep, type Collision } from "../../src/game/world/collision";
+import type { Props, TiledMap } from "./tiled";
 
 export type Dir = "up" | "down" | "left" | "right";
 export const DIRS: Record<Dir, [number, number]> = {
@@ -130,54 +131,9 @@ export interface OurTiles {
   directional: Map<string, Map<number, { enter_from?: string[]; exit_from?: string[] }>>;
 }
 
-/** Mirrors OverworldScene.create and isDirectionBlocked. Keep it in step with them. */
-export function ourSteps(map: TiledMap, tiles: OurTiles): Steps {
-  const blocked = new Set<string>();
-  const directional = new Map<string, { enter_from?: string[]; exit_from?: string[] }>();
-  const both = (a?: string[], b?: string[]) => (a && b ? a.filter((d) => b.includes(d)) : (a ?? b));
-  for (const layer of map.layers) {
-    layer.cells.forEach((cell, i) => {
-      if (!cell) return;
-      const split = cell.lastIndexOf(":");
-      const [set, id] = [cell.slice(0, split), Number(cell.slice(split + 1))];
-      const key = `${i % map.width},${Math.floor(i / map.width)}`;
-      if (tiles.blocked.get(set)?.has(id)) blocked.add(key);
-      const rule = tiles.directional.get(set)?.get(id);
-      if (!rule) return;
-      const old = directional.get(key);
-      directional.set(key, {
-        enter_from: both(old?.enter_from, rule.enter_from),
-        exit_from: both(old?.exit_from, rule.exit_from),
-      });
-    });
-  }
-  const approach = new Set<string>();
-  for (const key of directional.keys()) {
-    const [x, y] = key.split(",").map(Number);
-    for (const [dx, dy] of Object.values(DIRS)) {
-      const near = `${x + dx},${y + dy}`;
-      if (!directional.has(near)) approach.add(near);
-    }
-  }
-  for (const o of map.objects.filter(isOurCollision)) {
-    for (let y = Math.floor(o.y / TILE); y < Math.ceil((o.y + o.height) / TILE); y++) {
-      for (let x = Math.floor(o.x / TILE); x < Math.ceil((o.x + o.width) / TILE); x++) {
-        const key = `${x},${y}`;
-        if (!approach.has(key) && !directional.has(key)) blocked.add(key);
-      }
-    }
-  }
-  return buildSteps(map, (x, y, d) => {
-    const next = `${x + DIRS[d][0]},${y + DIRS[d][1]}`;
-    const [here, there] = [directional.get(`${x},${y}`), directional.get(next)];
-    if (here?.exit_from && !here.exit_from.includes(d)) return false;
-    if (there?.enter_from && !there.enter_from.includes(OPPOSITE[d])) return false;
-    return !blocked.has(next);
-  });
-}
-
-function isOurCollision(o: MapObject): boolean {
-  return o.group === "Collisions" && !o.line;
+/** By the game's own rule. */
+export function ourSteps(map: TiledMap, collision: Collision): Steps {
+  return buildSteps(map, (x, y, d) => canStep(collision, { x, y }, d));
 }
 
 export function reach(steps: Steps, from: string[]): Set<string> {

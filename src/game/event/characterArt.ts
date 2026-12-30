@@ -2,6 +2,7 @@ import type { Scene } from "phaser";
 import { getNpc, npcHasFacings, npcsInEvents, npcsInPictures } from "../data/npcs";
 import { loadEventsFromYaml } from "./loader";
 import type { Direction } from "./types";
+import { WALK_SPEED } from "../world/walker";
 
 const FACING_ROWS: ReadonlyArray<[Direction, number]> = [
   ["down", 0],
@@ -9,6 +10,9 @@ const FACING_ROWS: ReadonlyArray<[Direction, number]> = [
   ["right", 2],
   ["up", 3],
 ];
+
+/** As upstream: each frame shows for 2/3 of the time that a tile takes. */
+const WALK_FRAME_RATE = WALK_SPEED * 1.5;
 
 /** Seconds that an action waits for a picture. After that the picture still appears when it arrives. */
 export const ART_WAIT = 1;
@@ -21,7 +25,7 @@ export function createWalkAnims(scene: Scene, keyPrefix: string, textureKey: str
     scene.anims.create({
       key,
       frames: [0, 1, 2, 1].map((column) => ({ key: textureKey, frame: row * 3 + column })),
-      frameRate: 8,
+      frameRate: WALK_FRAME_RATE,
       repeat: -1,
     });
   }

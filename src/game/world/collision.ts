@@ -1,0 +1,234 @@
+import type { Direction } from "../event/types";
+import { tileMovement, type MovementProperties } from "../data/blockedTiles";
+
+/** The parts of a Tiled JSON map that decide where characters can walk. */
+export interface TiledMap {
+  width: number;
+  height: number;
+  tilewidth: number;
+  tilesets: { name: string; firstgid: number }[];
+  layers: TiledLayer[];
+}
+
+interface TiledLayer {
+  type: string;
+  name: string;
+  visible?: boolean;
+  data?: number[];
+  objects?: TiledObject[];
+}
+
+interface TiledObject {
+  type?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  polyline?: Tile[];
+  properties?: { name: string; value: unknown }[];
+}
+
+export interface Tile {
+  x: number;
+  y: number;
+}
+
+/** What a tile says about movement. A tile without a region is open on all sides. */
+interface Region {
+  /** The sides from which a character can enter. None: the tile is solid. */
+  enterFrom: Direction[];
+  /** The only ways out, if there are any here or in `endure`. */
+  exitFrom: Direction[];
+  /** The tile carries a character on: in this direction, or straight on if there are more. */
+  endure: Direction[];
+}
+
+export interface Collision {
+  width: number;
+  height: number;
+  /** By "x,y". */
+  regions: Map<string, Region>;
+  /** Thin walls, as "x,y,dir" for each step that they block. */
+  walls: Set<string>;
+}
+
+/** When more than one arrow key is held, the last of these wins, as upstream. */
+export const DIRECTIONS: Direction[] = ["up", "down", "left", "right"];
+
+export const OPPOSITE: Record<Direction, Direction> = {
+  up: "down",
+  down: "up",
+  left: "right",
+  right: "left",
+};
+
+const SOLID: Region = { enterFrom: [], exitFrom: [], endure: [] };
+
+/** Tiled keeps the flip flags of a tile in the top bits of its ID. */
+const TILE_ID_MASK = 0x1fffffff;
+
+export function neighbor({ x, y }: Tile, dir: Direction): Tile {
+  switch (dir) {
+    case "up":
+      return { x, y: y - 1 };
+    case "down":
+      return { x, y: y + 1 };
+    case "left":
+      return { x: x - 1, y };
+    case "right":
+      return { x: x + 1, y };
+  }
+}
+
+const keyOf = ({ x, y }: Tile) => `${x},${y}`;
+
+/** Same as upstream's `load_collision_data` and `get_collision_map`. */
+export function buildCollision(map: TiledMap): Collision {
+  const regions = new Map<string, Region>();
+  const closedSurfaces: string[] = [];
+  const walls = new Set<string>();
+
+  for (const layer of map.layers) {
+    if (layer.type !== "tilelayer" || layer.visible === false) continue;
+    layer.data?.forEach((id, i) => {
+      const props = movementOf(map, id & TILE_ID_MASK);
+      if (!props) return;
+      const key = keyOf({ x: i % map.width, y: Math.floor(i / map.width) });
+      const region = toRegion(props);
+      if (region) regions.set(key, region);
+      if (props.surfable !== undefined && Number(props.surfable) === 0) closedSurfaces.push(key);
+    });
+  }
+
+  // Map objects come after the tiles, so they win.
+  for (const layer of map.layers) {
+    for (const object of layer.objects ?? []) {
+      if (!(object.type || layer.name).toLowerCase().startsWith("collision")) continue;
+      if (object.polyline) {
+        for (const wall of wallSteps(object, object.polyline, map.tilewidth)) walls.add(wall);
+        continue;
+      }
+      const props = Object.fromEntries(
+        (object.properties ?? []).map(({ name, value }) => [name, String(value)]),
+      );
+      const region = toRegion(props) ?? SOLID;
+      for (const tile of tilesInside(object, map.tilewidth)) regions.set(keyOf(tile), region);
+    }
+  }
+
+  for (const key of closedSurfaces) if (!regions.has(key)) regions.set(key, SOLID);
+  return { width: map.width, height: map.height, regions, walls };
+}
+
+function movementOf(map: TiledMap, id: number): MovementProperties | undefined {
+  if (id === 0) return undefined;
+  const tileset = map.tilesets.filter((set) => set.firstgid <= id).pop();
+  return tileset && tileMovement[tileset.name]?.[id - tileset.firstgid];
+}
+
+/** Undefined when the properties say nothing about movement. */
+function toRegion(props: MovementProperties): Region | undefined {
+  const { enter_from, exit_from, endure, key } = props;
+  if ([enter_from, exit_from, endure, key].every((value) => value === undefined)) return undefined;
+  if (key === "slide") return { enterFrom: DIRECTIONS, exitFrom: DIRECTIONS, endure: DIRECTIONS };
+  const exitFrom = toDirections(exit_from);
+  const enterFrom = toDirections(enter_from);
+  return {
+    enterFrom:
+      enterFrom.length === 0 && exitFrom.length > 0
+        ? DIRECTIONS.filter((dir) => !exitFrom.includes(dir))
+        : enterFrom,
+    exitFrom,
+    endure: toDirections(endure),
+  };
+}
+
+function toDirections(text = ""): Direction[] {
+  const names = text.split(",").map((name) => name.trim());
+  return DIRECTIONS.filter((dir) => names.includes(dir));
+}
+
+function tilesInside({ x, y, width, height }: TiledObject, tileSize: number): Tile[] {
+  const [left, top, right, bottom] = [x, y, x + width, y + height].map((v) =>
+    Math.round(v / tileSize),
+  );
+  const tiles: Tile[] = [];
+  for (let ty = top; ty < bottom; ty++) {
+    for (let tx = left; tx < right; tx++) tiles.push({ x: tx, y: ty });
+  }
+  return tiles;
+}
+
+/** The steps across an open line, from both sides. */
+function wallSteps(origin: Tile, line: Tile[], tileSize: number): string[] {
+  const corners = line.map(({ x, y }) => ({
+    x: Math.round((origin.x + x) / tileSize),
+    y: Math.round((origin.y + y) / tileSize),
+  }));
+  return corners.slice(1).flatMap((to, i) => {
+    const from = corners[i];
+    const steps: string[] = [];
+    if (from.x === to.x) {
+      for (let y = Math.min(from.y, to.y); y < Math.max(from.y, to.y); y++) {
+        steps.push(`${from.x},${y},left`, `${from.x - 1},${y},right`);
+      }
+    } else if (from.y === to.y) {
+      for (let x = Math.min(from.x, to.x); x < Math.max(from.x, to.x); x++) {
+        steps.push(`${x},${from.y},up`, `${x},${from.y - 1},down`);
+      }
+    } else {
+      throw new Error(`a collision line at ${origin.x},${origin.y} is not horizontal or vertical`);
+    }
+    return steps;
+  });
+}
+
+/** The rule for each step in the game. Same as upstream's `is_tile_traversable_from`. */
+export function canStep(
+  collision: Collision,
+  from: Tile,
+  dir: Direction,
+  isOccupied: (tile: Tile) => boolean = () => false,
+): boolean {
+  const here = collision.regions.get(keyOf(from));
+  if (here) {
+    const exits = [...here.exitFrom, ...(here.endure.length > 1 ? [dir] : here.endure)];
+    if (exits.length > 0 && !exits.includes(dir)) return false;
+  }
+  const to = neighbor(from, dir);
+  if (to.x < 0 || to.y < 0 || to.x >= collision.width || to.y >= collision.height) return false;
+  if (collision.walls.has(`${keyOf(from)},${dir}`) || isOccupied(to)) return false;
+  return collision.regions.get(keyOf(to))?.enterFrom.includes(OPPOSITE[dir]) ?? true;
+}
+
+/** Where a tile such as a ledge carries a character that comes onto it. */
+export function carriedDirection(
+  collision: Collision,
+  tile: Tile,
+  facing: Direction,
+): Direction | undefined {
+  const endure = collision.regions.get(keyOf(tile))?.endure ?? [];
+  return endure.length > 1 ? facing : endure[0];
+}
+
+/** The steps of a shortest path, or undefined if there is none. */
+export function findPath(
+  collision: Collision,
+  from: Tile,
+  to: Tile,
+  isOccupied?: (tile: Tile) => boolean,
+): Direction[] | undefined {
+  const paths = new Map<string, Direction[]>([[keyOf(from), []]]);
+  const queue = [from];
+  for (let tile = queue.shift(); tile; tile = queue.shift()) {
+    const path = paths.get(keyOf(tile))!;
+    if (tile.x === to.x && tile.y === to.y) return path;
+    for (const dir of DIRECTIONS) {
+      const next = neighbor(tile, dir);
+      if (paths.has(keyOf(next)) || !canStep(collision, tile, dir, isOccupied)) continue;
+      paths.set(keyOf(next), [...path, dir]);
+      queue.push(next);
+    }
+  }
+  return undefined;
+}

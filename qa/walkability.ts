@@ -9,7 +9,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
-import type { NudgedMove, ProbedMoves } from "../src/game/moveProbe";
+import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
 import { getEvents, getState, launchBrowser, openGame, setupGame, teleport } from "./harness";
 import {
   DIR_KEYS,
@@ -34,12 +34,13 @@ interface OverworldState {
   scene: string;
   mapKey: string;
   blocking: boolean;
-  player: { tileX: number; tileY: number };
+  player: { tileX: number; tileY: number; isMoving: boolean; pixelX: number; pixelY: number };
   npcs: { slug: string; tileX: number; tileY: number }[];
   session: { variables: Record<string, string> };
 }
 
-type LiveOutcome = "moved" | "stayed" | "event";
+/** `restsAt` is where the player comes to a stop. */
+type LiveOutcome = { type: "moved"; restsAt: Tile } | { type: "stayed" } | { type: "event" };
 
 interface LiveResult {
   text: string;
@@ -59,7 +60,7 @@ interface UpstreamReach {
   closedDoors: Door[];
   /** Upstream key presses gave the same moves as the export. */
   isVerified: boolean;
-  /** Steps that take the player on by more than one tile, such as a jump down a ledge. */
+  /** Steps that take the player on by more than one tile, such as a jump down a ledge, as text. */
   longSteps: string[];
 }
 
@@ -79,8 +80,8 @@ function readReach(walkabilityFile: string): UpstreamReach {
     starts: reach.starts.map(toTile),
     closedDoors: reach.inactive_teleports,
     isVerified: reach.verified?.mismatches.length === 0,
-    longSteps: (reach.verified?.carried_further ?? []).map(
-      ({ from, move, to }) => `(${from}) ${move} goes to (${to})`,
+    longSteps: (reach.verified?.carried_further ?? []).map(({ from, move, to }) =>
+      longMoveText({ ...toTile(from), dir: move, toX: toTile(to).x, toY: toTile(to).y }),
     ),
   };
 }
@@ -108,8 +109,10 @@ function readBaseline(target: string): { baseline: WalkabilityBaseline; file: st
 const mapName = (map: string) => path.basename(map, ".tmx");
 const at = ({ x, y }: Tile) => `(${x},${y})`;
 const moveText = (move: Move) => `${at(move)} ${move.dir}`;
-const leakText = (leak: NudgedMove) =>
-  `${at(leak)} ${leak.dir[0]} after ${leak.frames} frames ${leak.nudge}`;
+const nudgedText = (move: NudgedMove) =>
+  `${at(move)} ${move.dir[0]} in mid-step ${move.nudge}, ${move.frames} frames in`;
+const longMoveText = ({ x, y, dir, toX, toY }: Omit<LongMove, "dir"> & { dir: string }) =>
+  `(${x},${y}) ${dir[0]} goes to (${toX},${toY})`;
 
 /** Load the map with the same variables as the baseline, and no others. */
 async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, tile: Tile) {
@@ -129,22 +132,52 @@ async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, til
   await page.waitForTimeout(500); // let the map's events create their NPCs
 }
 
-/** Hold an arrow key until the player changes tile, stops, or an event takes over. */
-async function holdArrow(page: Page, map: string, dir: DirKey): Promise<LiveOutcome> {
-  await page.keyboard.down(ARROWS[dir]);
-  const outcome = await page.evaluate(async (map) => {
-    const read = () => window.A!.getState() as unknown as OverworldState;
-    const start = read().player;
-    for (let frame = 0; frame < 30; frame++) {
+/** Wait until the player leaves the pixel of `start`, or an event takes over. */
+async function waitForDeparture(
+  page: Page,
+  map: string,
+  start: { pixelX: number; pixelY: number },
+): Promise<"moving" | "stayed" | "event"> {
+  return page.evaluate(
+    async ({ map, start }) => {
+      for (let frame = 0; frame < 30; frame++) {
+        await new Promise(requestAnimationFrame);
+        const { scene, mapKey, blocking, player } =
+          window.A!.getState() as unknown as OverworldState;
+        if (scene !== "OverworldScene" || mapKey !== map || blocking) return "event";
+        if (player.pixelX !== start.pixelX || player.pixelY !== start.pixelY) return "moving";
+      }
+      return "stayed";
+    },
+    { map, start },
+  );
+}
+
+/** Let the last step finish. An event can still take over at its end. */
+async function waitForRest(page: Page, map: string): Promise<LiveOutcome> {
+  const isAtRest = await page.evaluate(async (map) => {
+    for (let frame = 0, still = 0; frame < 120; frame++) {
       await new Promise(requestAnimationFrame);
-      const { scene, mapKey, blocking, player } = read();
-      if (scene !== "OverworldScene" || mapKey !== map || blocking) return "event";
-      if (player.tileX !== start.tileX || player.tileY !== start.tileY) return "moved";
+      const { scene, mapKey, blocking, player } = window.A!.getState() as unknown as OverworldState;
+      if (scene !== "OverworldScene" || mapKey !== map || blocking) return false;
+      still = player.isMoving ? 0 : still + 1;
+      if (still === 3) return true;
     }
-    return "stayed";
+    throw new Error("the player does not stop");
   }, map);
+  if (!isAtRest) return { type: "event" };
+  const { pixelX, pixelY } = (await overworldState(page)).player;
+  // From the picture, so that a stop between two tiles shows up as a fraction.
+  return { type: "moved", restsAt: { x: (pixelX - 8) / 16, y: pixelY / 16 } };
+}
+
+/** Tap an arrow key for as long as it takes to start a step. */
+async function tapArrow(page: Page, map: string, dir: DirKey): Promise<LiveOutcome> {
+  const { player } = await overworldState(page);
+  await page.keyboard.down(ARROWS[dir]);
+  const departure = await waitForDeparture(page, map, player);
   await page.keyboard.up(ARROWS[dir]);
-  return outcome;
+  return departure === "moving" ? waitForRest(page, map) : { type: departure };
 }
 
 async function placePlayer(page: Page, map: string, tile: Tile): Promise<void> {
@@ -161,41 +194,103 @@ async function checkMoveLive(
   page: Page,
   map: string,
   move: Move,
-  expected: boolean,
+  probed: ProbedMoves,
 ): Promise<LiveResult> {
   await placePlayer(page, map, move);
-  const target = neighbor(move, move.dir);
+  const expected = isOpen(probed, move);
+  const end = expected ? restingTile(probed, move) : undefined;
+  const inTheWay = [neighbor(move, move.dir), ...(end ? [end] : [])];
   const { npcs, player, blocking } = await overworldState(page);
   const text = `${moveText(move)}: computed ${expected ? "open" : "blocked"}`;
-  if (npcs.some((npc) => npc.tileX === target.x && npc.tileY === target.y)) {
+  if (npcs.some((npc) => inTheWay.some((t) => t.x === npc.tileX && t.y === npc.tileY))) {
     return { text: `${text}, an NPC stands there`, outcome: "not_checked" };
   }
   if (blocking || player.tileX !== move.x || player.tileY !== move.y) {
     return { text: `${text}, an event started on the tile`, outcome: "not_checked" };
   }
-  const outcome = await holdArrow(page, map, move.dir);
+  const outcome = await tapArrow(page, map, move.dir);
   // An event that starts mid-step can come from the old tile or the new one.
-  if (outcome === "event") {
+  if (outcome.type === "event") {
     return { text: `${text}, an event took over`, outcome: "not_checked" };
   }
-  const agrees = (outcome === "moved") === expected;
-  return { text: `${text}, player ${outcome}`, outcome: agrees ? "agrees" : "disagrees" };
+  if (outcome.type === "stayed") {
+    return { text: `${text}, player stayed`, outcome: expected ? "disagrees" : "agrees" };
+  }
+  const agrees = end?.x === outcome.restsAt.x && end.y === outcome.restsAt.y;
+  return {
+    text: `${text}, player moved to ${at(outcome.restsAt)}`,
+    outcome: agrees ? "agrees" : "disagrees",
+  };
 }
 
-/** Key timing varies by a frame or so, so try some tap lengths before giving up. */
-async function checkLeakLive(page: Page, map: string, leak: NudgedMove): Promise<LiveResult> {
-  const text = `${leakText(leak)}: computed open`;
-  for (const tapMs of [40, 50, 60, 70, 80, 90]) {
-    await placePlayer(page, map, leak);
-    await page.keyboard.press(ARROWS[leak.nudge[0] as DirKey], { delay: tapMs });
-    await page.waitForTimeout(60);
-    const { player } = await overworldState(page);
-    if (player.tileX !== leak.x || player.tileY !== leak.y) continue;
-    if ((await holdArrow(page, map, leak.dir[0] as DirKey)) === "moved") {
-      return { text: `${text}, player moved`, outcome: "agrees" };
-    }
+const isOpen = (probed: ProbedMoves, { x, y, dir }: Move): boolean =>
+  probed.moves[`${x},${y}`]?.includes(dir) ?? false;
+
+/** Where an open move takes the player, by the probe. */
+function restingTile(probed: ProbedMoves, move: Move): Tile {
+  const long = probed.longMoves.find(
+    ({ x, y, dir }) => x === move.x && y === move.y && dir[0] === move.dir,
+  );
+  return long ? { x: long.toX, y: long.toY } : neighbor(move, move.dir);
+}
+
+/** Two moves, where the key of the second goes down in the middle of the first. */
+interface Turn {
+  first: Move;
+  then: DirKey;
+}
+
+const turnText = ({ first, then }: Turn) => `${moveText(first)}, then ${then} in mid-step`;
+
+/** The step of the first key must finish, and the second one must obey the same rule as always. */
+async function checkTurnLive(
+  page: Page,
+  map: string,
+  turn: Turn,
+  probed: ProbedMoves,
+): Promise<LiveResult> {
+  const { first, then } = turn;
+  await placePlayer(page, map, first);
+  const middle = neighbor(first, first.dir);
+  const second = { ...middle, dir: then };
+  const end = isOpen(probed, second) ? restingTile(probed, second) : middle;
+  const text = `${turnText(turn)}: computed ${at(end)}`;
+  const { npcs, player } = await overworldState(page);
+  const inTheWay = [middle, neighbor(middle, then), end];
+  if (npcs.some((npc) => inTheWay.some((t) => t.x === npc.tileX && t.y === npc.tileY))) {
+    return { text: `${text}, an NPC stands there`, outcome: "not_checked" };
   }
-  return { text: `${text}, player stayed in 6 tries`, outcome: "not_checked" };
+  await page.keyboard.down(ARROWS[first.dir]);
+  const departure = await waitForDeparture(page, map, player);
+  await page.keyboard.up(ARROWS[first.dir]);
+  if (departure !== "moving") {
+    return {
+      text: `${text}, first step: ${departure}`,
+      outcome: departure === "event" ? "not_checked" : "disagrees",
+    };
+  }
+  await page.keyboard.down(ARROWS[then]);
+  await page.evaluate(async (middle) => {
+    let isTurned = false;
+    for (let frame = 0; frame < 40; frame++) {
+      await new Promise(requestAnimationFrame);
+      const { player } = window.A!.getState() as unknown as OverworldState;
+      const [dx, dy] = [player.pixelX - (middle.x * 16 + 8), player.pixelY - middle.y * 16];
+      const isPast = [dx, dy].some((d) => d !== 0) && isTurned;
+      isTurned ||= dx === 0 && dy === 0;
+      if (isPast) return;
+    }
+  }, middle);
+  await page.keyboard.up(ARROWS[then]);
+  const outcome = await waitForRest(page, map);
+  if (outcome.type !== "moved") {
+    return { text: `${text}, an event took over`, outcome: "not_checked" };
+  }
+  const { restsAt } = outcome;
+  return {
+    text: `${text}, player stops at ${at(restsAt)}`,
+    outcome: restsAt.x === end.x && restsAt.y === end.y ? "agrees" : "disagrees",
+  };
 }
 
 const hasMoveOnto = (moves: Record<string, string>, tile: Tile) =>
@@ -278,14 +373,14 @@ function sampleMoves(
   probed: ProbedMoves,
   count: number,
 ): Move[] {
-  const isOpen = ({ x, y, dir }: Move) => probed.moves[`${x},${y}`]?.includes(dir) ?? false;
   // The player does not stay on a door.
   const isDoor = (tile: Tile) => doors.some((door) => door.x === tile.x && door.y === tile.y);
   const standing = diff.tilesInPlay.filter((tile) => !isDoor(tile));
   const all = standing.flatMap((tile) => DIR_KEYS.map((dir) => ({ ...tile, dir })));
   const back: Record<DirKey, DirKey> = { u: "d", d: "u", l: "r", r: "l" };
   const oneWay = all.filter(
-    (move) => isOpen(move) !== isOpen({ ...neighbor(move, move.dir), dir: back[move.dir] }),
+    (move) =>
+      isOpen(probed, move) !== isOpen(probed, { ...neighbor(move, move.dir), dir: back[move.dir] }),
   );
   const picked = new Map(
     [
@@ -294,7 +389,7 @@ function sampleMoves(
         Math.ceil(count / 2),
       ),
       ...spread(
-        all.filter((move) => !isOpen(move)),
+        all.filter((move) => !isOpen(probed, move)),
         Math.ceil(count / 4),
       ),
       ...spread(oneWay, Math.ceil(count / 4)),
@@ -302,6 +397,34 @@ function sampleMoves(
     ].map((move) => [moveText(move), move]),
   );
   return [...picked.values()].slice(0, count);
+}
+
+/** Half of them end at a blocked move, as far as there are any. */
+function sampleTurns(
+  doors: Tile[],
+  diff: WalkabilityDiff,
+  probed: ProbedMoves,
+  count: number,
+): Turn[] {
+  const isDoor = (tile: Tile) => doors.some((door) => door.x === tile.x && door.y === tile.y);
+  const turns = diff.tilesInPlay
+    .filter((tile) => !isDoor(tile))
+    .flatMap((tile) => DIR_KEYS.map((dir) => ({ ...tile, dir })))
+    .filter((first) => isOpen(probed, first) && !isDoor(neighbor(first, first.dir)))
+    .filter((first) => {
+      const [rest, next] = [restingTile(probed, first), neighbor(first, first.dir)];
+      return rest.x === next.x && rest.y === next.y;
+    })
+    .flatMap((first) => DIR_KEYS.filter((d) => d !== first.dir).map((then) => ({ first, then })));
+  const endsOpen = ({ first, then }: Turn) =>
+    isOpen(probed, { ...neighbor(first, first.dir), dir: then });
+  return [
+    ...spread(
+      turns.filter((turn) => !endsOpen(turn)),
+      Math.ceil(count / 2),
+    ),
+    ...spread(turns.filter(endsOpen), Math.floor(count / 2)),
+  ];
 }
 
 async function runLive(
@@ -313,7 +436,16 @@ async function runLive(
   closedDoors: Door[],
   count: number,
 ): Promise<LiveResult[]> {
-  const isOpen = ({ x, y, dir }: Move) => probed.moves[`${x},${y}`]?.includes(dir) ?? false;
+  const doors = [...baseline.teleports, ...closedDoors];
+  const inPlay = new Set(diff.tilesInPlay.map(at));
+  const longMoves = probed.longMoves
+    .filter((move) => inPlay.has(at(move)))
+    .map(({ x, y, dir }) => ({ x, y, dir: dir[0] as DirKey }));
+  const differingTurns = [...diff.leaks, ...diff.snags].map(({ x, y, dir, nudge }): Turn => {
+    const { x: nextX, y: nextY } = neighbor({ x, y }, nudge[0] as DirKey);
+    const first = { x: 2 * x - nextX, y: 2 * y - nextY, dir: nudge[0] as DirKey };
+    return { first, then: dir[0] as DirKey };
+  });
   const jobs: ((page: Page) => Promise<LiveResult>)[] = [
     ...baseline.teleports.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, true),
@@ -321,11 +453,11 @@ async function runLive(
     ...closedDoors.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, false),
     ),
-    ...diff.leaks
-      .slice(0, count)
-      .map((leak) => (page: Page) => checkLeakLive(page, baseline.map, leak)),
-    ...sampleMoves([...baseline.teleports, ...closedDoors], diff, probed, count).map(
-      (move) => (page: Page) => checkMoveLive(page, baseline.map, move, isOpen(move)),
+    ...[...spread(longMoves, count), ...sampleMoves(doors, diff, probed, count)].map(
+      (move) => (page: Page) => checkMoveLive(page, baseline.map, move, probed),
+    ),
+    ...[...spread(differingTurns, count), ...sampleTurns(doors, diff, probed, count)].map(
+      (turn) => (page: Page) => checkTurnLive(page, baseline.map, turn, probed),
     ),
   ];
   const results: LiveResult[] = [];
@@ -425,7 +557,7 @@ async function drawOverlay(
       let x = PAD;
       for (const [label, color] of [
         ["we allow, upstream blocks", "#f33"],
-        ["the same, off center", "#f90"],
+        ["the same, in mid-step", "#f90"],
         ["we block, upstream allows", "#3cf"],
         ["trap", "#c0f"],
         ["target out of reach", "#ff0"],
@@ -462,7 +594,8 @@ function moveRows(moves: Move[]): string[] {
 
 function printDiff(diff: WalkabilityDiff): void {
   printList("We allow, upstream blocks", moveRows(diff.extra), diff.extra.length);
-  printList("We allow off center, upstream blocks", diff.leaks.map(leakText));
+  printList("We allow in mid-step, upstream blocks", diff.leaks.map(nudgedText));
+  printList("We block in mid-step only", diff.snags.map(nudgedText));
   printList("We block, upstream allows", moveRows(diff.missing), diff.missing.length);
   printList("Traps", diff.traps.map(at));
   printList(
@@ -476,8 +609,7 @@ function printDiff(diff: WalkabilityDiff): void {
         `${slug}: upstream ${upstream ? at(upstream) : "absent"}, here ${ours ? at(ours) : "absent"}`,
     ),
   );
-  console.log(`\nNot failures: ${diff.snags.length} moves catch on a corner when off center;`);
-  console.log(`${diff.outOfReach} differing moves are on tiles no player gets to.`);
+  console.log(`\nNot failures: ${diff.outOfReach} differing moves are on tiles no player gets to.`);
 }
 
 async function main(): Promise<number> {
@@ -505,7 +637,7 @@ async function main(): Promise<number> {
     if (state.mapKey !== baseline.map) throw new Error(`the game went to ${state.mapKey}`);
     const startedAt = Date.now();
     const probed = await page.evaluate(() => window.A!.probeMoves());
-    const slow = await page.evaluate(() => window.A!.probeMoves(2));
+    const slow = await page.evaluate(() => window.A!.probeMoves(30));
     const probeMs = Date.now() - startedAt;
     const npcs = state.npcs.map((npc) => ({ slug: npc.slug, x: npc.tileX, y: npc.tileY }));
     const diff = diffWalkability(baseline, probed, npcs, starts);
@@ -518,12 +650,27 @@ async function main(): Promise<number> {
     console.log(`Tiles in play: ${diff.tilesInPlay.length}.`);
     printDiff(diff);
     const known = new Set([...diff.extra, ...diff.missing].map(moveText));
-    const slowOnly = [...slowDiff.extra, ...slowDiff.missing].map(moveText);
-    printList(
-      "Differs only at 30 fps",
-      slowOnly.filter((text) => !known.has(text)),
-    );
-    if (reach.longSteps.length > 0) printList("Long upstream steps, not checked", reach.longSteps);
+    const slowOnly = [...slowDiff.extra, ...slowDiff.missing]
+      .map(moveText)
+      .filter((text) => !known.has(text));
+    printList("Differs only at 30 fps", slowOnly);
+    const inPlay = new Set(diff.tilesInPlay.map(at));
+    const ourLongSteps = probed.longMoves
+      .filter((move) => inPlay.has(at(move)))
+      .map((move) => longMoveText(move));
+    const differingLongSteps = [
+      ...ourLongSteps
+        .filter((text) => !reach.longSteps.includes(text))
+        .map((text) => `only here: ${text}`),
+      ...reach.longSteps
+        .filter((text) => !ourLongSteps.includes(text))
+        .map((text) => `only upstream: ${text}`),
+    ];
+    printList(`Long steps that differ, of ${reach.longSteps.length} upstream`, differingLongSteps);
+    const offCenter = [...probed.offCenter, ...slow.offCenter]
+      .filter((move) => inPlay.has(at(move)))
+      .map((move) => `${at(move)} ${move.dir}`);
+    printList("The player stops between tiles", offCenter);
     const overlay = path.join(outDir, "overlay.png");
     await drawOverlay(page, baseline, diff, overlay);
     console.log(`\nOverlay: ${overlay}`);
@@ -547,20 +694,21 @@ async function main(): Promise<number> {
     const failures =
       diff.extra.length +
       diff.leaks.length +
+      diff.snags.length +
       diff.missing.length +
       diff.traps.length +
       diff.lost.length +
       diff.npcs.length +
-      slowOnly.filter((text) => !known.has(text)).length +
+      slowOnly.length +
+      slowDiff.leaks.length +
+      slowDiff.snags.length +
+      differingLongSteps.length +
+      offCenter.length +
       live.filter((result) => result.outcome === "disagrees").length;
     console.log(`\nResult: ${failures === 0 ? "no differences" : `${failures} differences`}`);
     if (failures > 0) return 1;
-    if (reach.isVerified && reach.longSteps.length === 0) return 0;
-    console.log(
-      reach.isVerified
-        ? "NOT CHECKED: try the long upstream steps above by hand."
-        : "NOT CHECKED: the upstream export is not verified. Make it again with --verify.",
-    );
+    if (reach.isVerified) return 0;
+    console.log("NOT CHECKED: the upstream export is not verified. Make it again with --verify.");
     return 2;
   } finally {
     await browser.close();

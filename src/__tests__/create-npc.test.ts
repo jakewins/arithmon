@@ -65,13 +65,11 @@ function fakeScene() {
 
 function setUp(actions: EventDef["actions"]) {
   const scene = fakeScene();
-  const blocked: unknown[] = [];
   const context = {
     scene,
     npcs: new Map(),
     variables: new Map(),
     player: { tileX: 0, tileY: 0, facing: "down" },
-    collisionBodies: { add: (body: unknown) => blocked.push(body) },
   } as unknown as EventContext;
   const engine = new EventEngine([]);
   engine.mergeEvents([
@@ -83,7 +81,7 @@ function setUp(actions: EventDef["actions"]) {
     },
   ]);
   const sprite = () => context.npcs.get(RICHARD)!.sprite as unknown as FakeSprite;
-  return { scene, blocked, context, engine, sprite };
+  return { scene, context, engine, sprite };
 }
 
 const CREATE = { type: "create_npc", args: [RICHARD, "3", "4", "left"] };
@@ -100,14 +98,14 @@ describe("create_npc for a character whose picture is not loaded", () => {
   });
 
   it("puts it on its tile at once, and shows it when the picture arrives", async () => {
-    const { scene, blocked, context, engine, sprite } = setUp([
+    const { scene, context, engine, sprite } = setUp([
       CREATE,
       { type: "set_variable", args: ["after:yes"] },
     ]);
     engine.update(context, 0.016);
     engine.update(context, 0.016);
     expect(scene.requested).toEqual(["magician_grey"]);
-    expect(blocked).toHaveLength(1);
+    expect(context.npcs.get(RICHARD)).toMatchObject({ tileX: 3, tileY: 4 });
     expect(sprite().visible).toBe(false);
     expect(context.variables.get("after")).toBeUndefined(); // the event waits, the player does not
     expect(engine.blocking).toBe(false);

@@ -71,22 +71,12 @@ class CreateNpcAction implements EventAction {
     const sprite = ctx.scene.add.sprite(pixelX, this.tileY * TILE_SIZE, NO_PICTURE);
     sprite.setDepth(5).setVisible(false);
 
-    // Add a collision body so the player can't walk through the NPC
-    let collisionBody: Phaser.GameObjects.Rectangle | undefined;
-    if (ctx.collisionBodies) {
-      const bodyY = this.tileY * TILE_SIZE + TILE_SIZE / 2;
-      collisionBody = ctx.scene.add.rectangle(pixelX, bodyY, TILE_SIZE, TILE_SIZE);
-      collisionBody.setVisible(false);
-      ctx.collisionBodies.add(collisionBody);
-    }
-
     const npc: NpcState = {
       slug: this.slug,
       tileX: this.tileX,
       tileY: this.tileY,
       facing: this.facing,
       sprite,
-      collisionBody,
     };
     // The character is on its tile from here on, also while its picture loads.
     ctx.npcs.set(this.slug, npc);

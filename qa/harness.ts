@@ -54,7 +54,7 @@ interface DebugBridgeAPI {
   typeAnswer(text: string): Promise<void>;
   submitAnswer(): Promise<void>;
   placePlayer(tileX: number, tileY: number): void;
-  probeMoves(stepsPerFrame?: number): ProbedMoves;
+  probeMoves(framesPerSecond?: number): ProbedMoves;
   startCombat(): Promise<void>;
   setForceStatusApply(on: boolean): void;
   setForceEncounterRoll(on: boolean): void;
@@ -229,8 +229,7 @@ export async function selectChoice(page: Page, index: number): Promise<void> {
 }
 
 /**
- * Walk the player one tile in the given direction using the normal input
- * code path (respects directional restrictions and physics).
+ * Walk the player one tile in the given direction, by the same rule as the arrow keys.
  * Returns the player's tile position after the step.
  */
 export async function walkStep(

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { MAP_REGISTRY, type MapDef } from "../../src/game/data/maps";
+import { buildCollision, type Collision } from "../../src/game/world/collision";
 import { readMap, type TiledMap } from "./tiled";
 import { ROOT, yamlEvents, type GameEvent } from "./upstream";
 
@@ -12,6 +13,7 @@ export interface OurMap {
   key: string;
   def: MapDef;
   tiled: TiledMap;
+  collision: Collision;
   events: GameEvent[];
   /** The scene lists every events file by hand. A file it skips never loads. */
   eventsLoaded: boolean;
@@ -32,6 +34,7 @@ export function readOurMap(upstreamSlug: string): OurMap | undefined {
     key,
     def,
     tiled: readMap(join(PUBLIC, def.jsonPath)),
+    collision: buildCollision(JSON.parse(readFileSync(join(PUBLIC, def.jsonPath), "utf8"))),
     events: existsSync(events) ? yamlEvents(events).events : [],
     eventsLoaded: sceneSource().includes(`"events-${key}"`),
   };

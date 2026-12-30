@@ -23,7 +23,7 @@ The game has a debug bridge at `window.A` (see `src/game/debug.ts`). QA scripts 
 ```ts
 import { launchGame, setupGame, walkTo, screenshot } from "./harness";
 const { page, close } = await launchGame();
-await setupGame(page); // defaults: spyder_paper_town (20,11), party=[budaye L5]
+await setupGame(page); // defaults: spyder_paper_town (20,13), party=[budaye L5]
 // Or override anything you need:
 //   await setupGame(page, { map: "spyder_paper_scoop", tileX: 4, tileY: 8, monsters: [] });
 //   await setupGame(page, { dantefirst: null, dantebin: null }); // re-run My-First-Mon

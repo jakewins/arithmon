@@ -1,160 +1,64 @@
-import type { EventAction, EventContext, Direction } from "../types";
+import type { Direction, EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { findPath } from "../pathfinding";
-import { FACING_FRAMES } from "./charFace";
-import { getNpc, npcHasFacings } from "../../data/npcs";
+import { OPPOSITE, neighbor, type Tile } from "../../world/collision";
+import { restTile, walkTowards } from "../../world/walker";
+import { directionFromTo } from "./charFace";
 
-const TILE_SIZE = 16;
-const NPC_SPEED = 60;
-
+/**
+ * Tuxemon syntax: pathfind_to_char <target>,<mover>[,direction][,distance]
+ *
+ * The mover walks to the tile on the `direction` side of the target, `distance` tiles away.
+ * By default that is the near side and 1 tile. Blocks until the mover is there.
+ */
 class PathfindToCharAction implements EventAction {
   type = "pathfind_to_char";
   done = false;
 
-  private slug: string;
   private targetSlug: string;
-  private spritesheet = "";
-  private animated = false;
-
-  private waypoints: [number, number][] = [];
-  private waypointIndex = 0;
-  private currentTargetPixelX = 0;
-  private currentTargetPixelY = 0;
+  private slug: string;
+  private side?: Direction;
+  private distance: number;
+  private goal?: Tile;
 
   constructor(args: string[]) {
-    // Upstream syntax: `pathfind_to_char <target>,<mover>[,direction][,distance]`
-    // — the mover walks toward the target. e.g. for trainer sight-lines the
-    // TMX says `pathfind_to_char player,spyder_route2_roddick`, meaning
-    // Roddick walks up to the player. args[2] (direction) and args[3]
-    // (distance) are accepted but unused; we always approach by the shortest
-    // path and stop one tile away (see findPath's stop-adjacent semantics).
     this.targetSlug = args[0];
     this.slug = args[1];
+    this.side = (args[2] || undefined) as Direction | undefined;
+    this.distance = Math.max(1, Number(args[3] ?? 1) || 1);
   }
 
   start(ctx: EventContext): void {
-    const npc = ctx.npcs.get(this.slug);
-    if (!npc) {
+    const mover = ctx.npcs.get(this.slug);
+    const target = this.targetSlug === "player" ? ctx.player : ctx.npcs.get(this.targetSlug);
+    if (!mover || !target) {
       this.done = true;
       return;
     }
-
-    this.spritesheet = getNpc(npc.slug)?.spritesheet ?? "";
-    this.animated = npcHasFacings(npc.slug);
-
-    let targetX: number, targetY: number;
-    if (this.targetSlug === "player") {
-      targetX = ctx.player.tileX;
-      targetY = ctx.player.tileY;
-    } else {
-      const target = ctx.npcs.get(this.targetSlug);
-      if (!target) {
-        this.done = true;
-        return;
-      }
-      targetX = target.tileX;
-      targetY = target.tileY;
-    }
-
-    if (npc.tileX === targetX && npc.tileY === targetY) {
-      this.done = true;
-      return;
-    }
-
-    if (!ctx.walkGrid) {
-      console.warn(`[pathfind_to_char] No walkability grid available for NPC "${this.slug}"`);
-      this.done = true;
-      return;
-    }
-
-    this.waypoints = findPath(
-      { x: npc.tileX, y: npc.tileY },
-      { x: targetX, y: targetY },
-      ctx.walkGrid,
-      ctx.npcs,
-      this.slug,
-      ctx.directionalGrid,
-    );
-
-    // Stop one tile short of the target so the mover doesn't end up on top of
-    // it. Mirrors upstream `pathfind_to_char`'s default approach behaviour
-    // (distance defaults to 1).
-    if (this.waypoints.length > 0) {
-      this.waypoints = this.waypoints.slice(0, -1);
-    }
-
-    if (this.waypoints.length === 0) {
-      this.done = true;
-      return;
-    }
-
-    this.waypointIndex = 0;
-    this.setCurrentTarget();
-    this.updateFacing(npc);
+    const from = restTile(mover);
+    const to = restTile(target);
+    const side = this.side ?? OPPOSITE[directionFromTo(from.x, from.y, to.x, to.y)];
+    let goal = to;
+    for (let i = 0; i < this.distance; i++) goal = neighbor(goal, side);
+    this.goal = goal;
+    // Upstream turns a mover that is already there down. Most events turn it back next.
+    mover.facing = from.x === goal.x && from.y === goal.y ? "down" : side;
+    this.update(ctx);
   }
 
-  update(ctx: EventContext, dt: number): void {
-    const npc = ctx.npcs.get(this.slug);
-    if (!npc) {
+  update(ctx: EventContext): void {
+    const mover = ctx.npcs.get(this.slug);
+    if (!mover || !ctx.collision || !this.goal) {
       this.done = true;
       return;
     }
-
-    const dx = this.currentTargetPixelX - npc.sprite.x;
-    const dy = this.currentTargetPixelY - npc.sprite.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    const step = NPC_SPEED * dt;
-
-    if (step >= dist || dist < 1) {
-      npc.sprite.x = this.currentTargetPixelX;
-      npc.sprite.y = this.currentTargetPixelY;
-      npc.tileX = this.waypoints[this.waypointIndex][0];
-      npc.tileY = this.waypoints[this.waypointIndex][1];
-
-      this.waypointIndex++;
-      if (this.waypointIndex >= this.waypoints.length) {
-        if (this.animated) {
-          npc.sprite.anims.stop();
-          npc.sprite.setFrame(FACING_FRAMES[npc.facing]);
-        }
-        this.done = true;
-        return;
-      }
-
-      this.setCurrentTarget();
-      this.updateFacing(npc);
-    } else {
-      npc.sprite.x += (dx / dist) * step;
-      npc.sprite.y += (dy / dist) * step;
-      npc.tileX = Math.floor(npc.sprite.x / TILE_SIZE);
-      npc.tileY = Math.floor(npc.sprite.y / TILE_SIZE);
+    const world = { collision: ctx.collision, walkers: [ctx.player, ...ctx.npcs.values()] };
+    const status = walkTowards(world, mover, this.goal);
+    if (status === "no_path") {
+      console.warn(
+        `[pathfind_to_char] "${this.slug}" has no path to ${this.goal.x},${this.goal.y}`,
+      );
     }
-  }
-
-  private setCurrentTarget(): void {
-    const [tx, ty] = this.waypoints[this.waypointIndex];
-    this.currentTargetPixelX = tx * TILE_SIZE + TILE_SIZE / 2;
-    this.currentTargetPixelY = ty * TILE_SIZE;
-  }
-
-  private updateFacing(npc: { facing: Direction; sprite: Phaser.GameObjects.Sprite }): void {
-    const dx = this.currentTargetPixelX - npc.sprite.x;
-    const dy = this.currentTargetPixelY - npc.sprite.y;
-    let dir: Direction;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      dir = dx > 0 ? "right" : "left";
-    } else {
-      dir = dy > 0 ? "down" : "up";
-    }
-    if (dir !== npc.facing) {
-      npc.facing = dir;
-      if (!this.animated) {
-        npc.sprite.setFrame(FACING_FRAMES[dir]);
-      }
-    }
-    if (this.animated) {
-      npc.sprite.anims.play(`npc-walk-${this.spritesheet}-${dir}`, true);
-    }
+    this.done = status !== "walking";
   }
 
   cleanup(): void {}

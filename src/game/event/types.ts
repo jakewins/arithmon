@@ -1,6 +1,6 @@
 import type { GameSession } from "../session";
-import type PF from "pathfinding";
-import type { DirectionalGrid } from "./pathfinding";
+import type { Collision } from "../world/collision";
+import type { Walker } from "../world/walker";
 
 export type Direction = "up" | "down" | "left" | "right";
 
@@ -31,30 +31,22 @@ export interface EventDef {
 export interface EventContext {
   scene: Phaser.Scene;
   session: GameSession;
-  player: { tileX: number; tileY: number; facing: Direction };
-  /** The player's Phaser sprite — used by pathfind when slug is "player". */
-  playerSprite?: Phaser.GameObjects.Sprite;
+  player: Walker;
   /** Shortcut for session.player.gameVariables — avoids churn on existing actions. */
   variables: GameVariables;
   interactPressed: boolean;
-  /** True on the frame the player transitions to a new tile. */
+  /** True on the frame that a step of the player ends. */
   playerMoved: boolean;
+  /** True on the frame that the player stops pushing against something solid. */
+  playerPushed?: boolean;
   npcs: Map<string, NpcState>;
   controls: {
     locked: boolean;
     cutsceneDone?: boolean;
     pendingTeleport?: PendingTeleport;
   };
-  /** Static collision group — NPC bodies are added here for physics blocking. */
-  collisionBodies?: Phaser.Physics.Arcade.StaticGroup;
-  /** Walkability grid for A* pathfinding (built from collision layer). */
-  walkGrid?: PF.Grid;
-  /**
-   * Per-tile directional restrictions (door / fence / stair tiles). When
-   * provided to `findPath`, these tiles are re-opened in the working grid
-   * and the resulting path is validated against enter_from / exit_from.
-   */
-  directionalGrid?: DirectionalGrid;
+  /** Where characters can walk. Not set in a cutscene without a map. */
+  collision?: Collision;
   /** Debug override: when set, the choice action selects this index and confirms. */
   debugChoiceOverride?: number;
   /** Merge additional events into the running engine (used by load_yaml). */
@@ -80,13 +72,9 @@ export interface PendingTeleport {
   facing?: Direction;
 }
 
-export interface NpcState {
+export interface NpcState extends Walker {
   slug: string;
-  tileX: number;
-  tileY: number;
-  facing: Direction;
   sprite: Phaser.GameObjects.Sprite;
-  collisionBody?: Phaser.GameObjects.Rectangle;
 }
 
 export interface GameVariables {

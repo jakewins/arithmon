@@ -3,6 +3,14 @@ import { registerAction } from "../registry";
 
 const TILE_SIZE = 16;
 
+/** Keep the player's tile in the center. The sprite is 2 tiles high, so its middle is 8 px up. */
+export function followPlayer(
+  camera: Phaser.Cameras.Scene2D.Camera,
+  player: Phaser.GameObjects.Sprite,
+): void {
+  camera.startFollow(player, true, 1, 1, 0, -TILE_SIZE / 2);
+}
+
 class CameraPositionAction implements EventAction {
   type = "camera_position";
   done = false;
@@ -27,7 +35,7 @@ class CameraPositionAction implements EventAction {
       // Reset to follow player
       const player = (ctx.scene as unknown as Record<string, Phaser.GameObjects.Sprite>).player;
       if (player) {
-        cam.startFollow(player, true);
+        followPlayer(cam, player);
       }
     } else {
       const { width, height } = cam.getBounds();

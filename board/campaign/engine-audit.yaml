@@ -144,18 +144,18 @@ conditions:
 mechanics:
   walkability:
     {
-      status: differs,
-      note: "OverworldScene opens all four neighbours of a directional tile and lets tiles win over collision boxes. Upstream does neither. Seen in the running game: the player walks up the wall in the bedroom's downstairs and onto the hedge on Route 1.",
+      status: matches,
+      note: "src/game/world/collision.ts. qa/walkability.ts finds no differing step on 22 real maps.",
     }
   collision-lines:
     {
-      status: missing,
-      note: "Thin walls drawn as open lines on ten maps (dojo floors, greenhouse, inns, scoop2, tunnel_below, mansion_basement) are ignored.",
+      status: matches,
+      note: "Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet.",
     }
   tile-steps:
     {
-      status: differs,
-      note: "Upstream moves tile by tile. Ours moves a 12 pixel body and guesses the tile it is on.",
+      status: matches,
+      note: "src/game/world/walker.ts, for the player and the characters.",
     }
   campaign-events:
     {

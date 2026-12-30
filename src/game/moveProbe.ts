@@ -1,8 +1,6 @@
-/** Same as in `event/types`, which would pull the whole game into the QA scripts. */
-type Direction = "up" | "down" | "left" | "right";
-
-/** Key priority: when more than one arrow is held, the first open one wins. */
-export const DIRECTIONS: Direction[] = ["left", "right", "up", "down"];
+/** Not from `event/types`, which would pull the whole game into the QA scripts. */
+const DIRECTIONS = ["up", "down", "left", "right"] as const;
+type Direction = (typeof DIRECTIONS)[number];
 
 /** The live player, driven one frame at a time. */
 export interface ProbeTarget {
@@ -10,120 +8,125 @@ export interface ProbeTarget {
   height: number;
   place(tileX: number, tileY: number): void;
   tile(): { tileX: number; tileY: number };
+  /** In tiles, with fractions during a step. */
   position(): { x: number; y: number };
   runFrame(held: Direction[]): void;
-  /** The player overlaps something solid. Physics is erratic there, as no player starts there. */
-  isInsideSolid(): boolean;
 }
 
-/** A move whose result changes when the player stands off the tile center. */
+/** A move that gives another result when its key goes down in the middle of a step. */
 export interface NudgedMove {
   x: number;
   y: number;
   dir: Direction;
+  /** The step before it. The player starts one tile back, or on x,y if that way is blocked. */
   nudge: Direction;
   frames: number;
+}
+
+/** A step that ends on another tile than the next one, such as a jump down a ledge. */
+export interface LongMove {
+  x: number;
+  y: number;
+  dir: Direction;
+  toX: number;
+  toY: number;
 }
 
 export interface ProbedMoves {
   width: number;
   height: number;
-  /** "x,y" to the open directions from the tile center, as a subset of "udlr". */
+  /** "x,y" to the open directions, as a subset of "udlr". */
   moves: Record<string, string>;
-  /** Blocked from the tile center, open after a nudge. */
+  /** Blocked from a standstill, open in mid-step. */
   leaks: NudgedMove[];
-  /** Open from the tile center, blocked after a nudge. */
+  /** Open from a standstill, blocked in mid-step. */
   snags: NudgedMove[];
+  longMoves: LongMove[];
+  /** Tiles where the player came to rest between tiles, with the direction of the move. */
+  offCenter: { x: number; y: number; dir: Direction }[];
 }
 
-/** Shorter taps snap back to the center, longer ones reach the next tile. */
-const NUDGE_FRAMES = [3, 5];
-const RELEASE_FRAMES = 3;
-const MAX_FRAMES = 60;
-
-/** Hold `dir` until the player is on another tile or stops. */
-function enteredTile(
-  target: ProbeTarget,
-  dir: Direction,
-  onEnter: (x: number, y: number) => void,
-): boolean {
-  const start = target.tile();
-  let last = target.position();
-  let still = 0;
-  for (let i = 0; i < MAX_FRAMES && still < 4; i++) {
-    target.runFrame([dir]);
-    const { tileX, tileY } = target.tile();
-    if (tileX !== start.tileX || tileY !== start.tileY) {
-      onEnter(tileX, tileY);
-      return true;
-    }
-    const now = target.position();
-    still = now.x === last.x && now.y === last.y ? still + 1 : 0;
-    last = now;
-  }
-  return false;
-}
-
-/** Tap `nudge`, let go, and report whether the player rests off center on the same tile. */
-function nudgePlayer(
-  target: ProbeTarget,
-  x: number,
-  y: number,
-  nudge: Direction,
-  frames: number,
-): boolean {
-  target.place(x, y);
-  const center = target.position();
-  for (let i = 0; i < frames; i++) target.runFrame([nudge]);
-  for (let i = 0; i < RELEASE_FRAMES; i++) target.runFrame([]);
-  const { tileX, tileY } = target.tile();
-  const rest = target.position();
-  return tileX === x && tileY === y && (rest.x !== center.x || rest.y !== center.y);
-}
+/** How long the first key is down before the second one: at the start, and well into the step. */
+const NUDGE_FRAMES = [2, 5];
+const MAX_FRAMES = 120;
 
 /**
- * Try each direction from the center of each tile, and after a short tap to each side.
- * Solid tiles are tried only if some move gets the player onto them.
+ * Hold the keys for some frames, then let go and wait until the player rests.
+ * Returns each tile that the player comes onto.
  */
-export function probeMoves(target: ProbeTarget): ProbedMoves {
+function visitedTiles(
+  target: ProbeTarget,
+  presses: { dir: Direction; frames: number }[],
+): { x: number; y: number }[] {
+  const visited: { x: number; y: number }[] = [];
+  let last = target.tile();
+  const runFrame = (held: Direction[]) => {
+    target.runFrame(held);
+    const { tileX, tileY } = target.tile();
+    if (tileX !== last.tileX || tileY !== last.tileY) visited.push({ x: tileX, y: tileY });
+    last = { tileX, tileY };
+  };
+  for (const { dir, frames } of presses) for (let i = 0; i < frames; i++) runFrame([dir]);
+  let still = 0;
+  for (let i = 0; i < MAX_FRAMES && still < 3; i++) {
+    const before = target.position();
+    runFrame([]);
+    const after = target.position();
+    still = before.x === after.x && before.y === after.y ? still + 1 : 0;
+  }
+  return visited;
+}
+
+/** Try each direction from each tile, from a standstill and in the middle of another step. */
+export function probeMoves(target: ProbeTarget, framesPerTile: number): ProbedMoves {
   const { width, height } = target;
   const moves: Record<string, string> = {};
   const leaks: NudgedMove[] = [];
   const snags: NudgedMove[] = [];
+  const longMoves: LongMove[] = [];
+  const offCenter: ProbedMoves["offCenter"] = [];
+  const isOpen = (x: number, y: number, dir: Direction) =>
+    moves[`${x},${y}`]?.includes(dir[0]) ?? false;
 
-  const queue: { x: number; y: number }[] = [];
-  const queued = new Set<string>();
-  const enqueue = (x: number, y: number) => {
-    if (queued.has(`${x},${y}`)) return;
-    queued.add(`${x},${y}`);
-    queue.push({ x, y });
-  };
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      target.place(x, y);
-      target.runFrame([]);
-      if (!target.isInsideSolid()) enqueue(x, y);
+  const eachMove = (visit: (x: number, y: number, dir: Direction) => void) => {
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) for (const dir of DIRECTIONS) visit(x, y, dir);
     }
-  }
+  };
+  eachMove((x, y, dir) => {
+    target.place(x, y);
+    const visited = visitedTiles(target, [{ dir, frames: 2 }]);
+    if (visited.length > 0) moves[`${x},${y}`] = (moves[`${x},${y}`] ?? "") + dir[0];
+    if (visited.length > 1) {
+      const { x: toX, y: toY } = visited[visited.length - 1];
+      longMoves.push({ x, y, dir, toX, toY });
+    }
+    const rest = target.position();
+    const { tileX, tileY } = target.tile();
+    if (rest.x !== tileX || rest.y !== tileY) offCenter.push({ x, y, dir });
+  });
 
-  for (const { x, y } of queue) {
-    const open = DIRECTIONS.filter((dir) => {
-      target.place(x, y);
-      target.runFrame([]);
-      return enteredTile(target, dir, enqueue);
-    });
-    if (open.length > 0) moves[`${x},${y}`] = open.map((dir) => dir[0]).join("");
+  // Now each move that starts in mid-step must agree with the same move from a standstill.
+  eachMove((startX, startY, nudge) => {
+    if (longMoves.some((m) => m.x === startX && m.y === startY && m.dir === nudge)) return;
     for (const dir of DIRECTIONS) {
-      for (const nudge of DIRECTIONS) {
-        if (nudge === dir) continue;
-        for (const frames of NUDGE_FRAMES) {
-          if (!nudgePlayer(target, x, y, nudge, frames)) continue;
-          const crossed = enteredTile(target, dir, enqueue);
-          if (crossed === open.includes(dir)) continue;
-          (crossed ? leaks : snags).push({ x, y, dir, nudge, frames });
-        }
+      if (dir === nudge) continue;
+      for (const frames of NUDGE_FRAMES) {
+        target.place(startX, startY);
+        const visited = visitedTiles(target, [
+          { dir: nudge, frames },
+          // Long enough to start one move, too short to start two.
+          { dir, frames: framesPerTile + 4 - frames },
+        ]);
+        const hasNudged = isOpen(startX, startY, nudge);
+        const { x, y } = hasNudged
+          ? (visited.shift() ?? { x: -1, y: -1 })
+          : { x: startX, y: startY };
+        const hasMoved = visited.length > 0;
+        if (hasMoved === isOpen(x, y, dir)) continue;
+        (hasMoved ? leaks : snags).push({ x, y, dir, nudge, frames });
       }
     }
-  }
-  return { width, height, moves, leaks, snags };
+  });
+  return { width, height, moves, leaks, snags, longMoves, offCenter };
 }

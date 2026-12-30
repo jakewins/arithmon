@@ -1,0 +1,10 @@
+{
+  "map": "spyder_downstairs",
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten"},
+  "starts": ["0,2", "4,6"],
+  "reachable": ["0,1", "0,2", "1,2", "2,2", "3,2", "4,2", "5,2", "6,2", "7,2", "8,2", "0,3", "1,3", "2,3", "3,3", "4,3", "5,3", "6,3", "7,3", "8,3", "0,4", "2,4", "3,4", "4,4", "5,4", "8,4", "0,5", "1,5", "2,5", "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "3,6", "4,6", "5,6", "6,6", "7,6", "8,6"],
+  "cut_off_by_npcs": ["5,4"],
+  "one_way": [],
+  "inactive_teleports": [],
+  "verified": {"tiles": 40, "steps_walked": 120, "mismatches": [], "carried_further": []}
+}

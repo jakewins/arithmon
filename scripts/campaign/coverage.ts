@@ -27,7 +27,7 @@ const ENGINE_FIXES: Story[] = [
     touches: [
       "src/game/scenes/OverworldScene.ts",
       "src/game/data/blockedTiles.ts",
-      "src/game/event/pathfinding.ts",
+      "src/game/world/collision.ts",
       "src/game/debug.ts",
       "src/game/moveProbe.ts",
     ],

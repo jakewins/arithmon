@@ -13,7 +13,9 @@ events:
     conditions:
       - not char_exists spyder_route1_bjorn
     actions:
-      - create_npc spyder_route1_bjorn,13,11
+      # Upstream has him wander from 13,11. Until he can (STORY-0245), he stands a tile lower:
+      # on 13,11 he would lock in a player who comes down the ledge above him.
+      - create_npc spyder_route1_bjorn,13,12
 
   # --- Map connections: south to Paper Town ---
 
@@ -24,7 +26,7 @@ events:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_paper_town.tmx,13,1,0.3
+      - transition_teleport player,spyder_paper_town.tmx,13,0,0.3
 
   Go Paper Town East:
     x: 14
@@ -33,7 +35,7 @@ events:
       - is char_at player
       - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_paper_town.tmx,14,1,0.3
+      - transition_teleport player,spyder_paper_town.tmx,14,0,0.3
 
   # --- Map connections: north to Cotton Town ---
   # Route 1 north edge (x=21-27) maps to cotton_town south (x=10-16)
