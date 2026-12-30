@@ -2,7 +2,7 @@
 
 ## Description
 
-The keeper gives a vivipere and wants to see what it morphs into. It has seven forms, each with its own event. The counter sells monsters.
+The keeper gives a vivipere and wants to see what it morphs into. It has seven forms, each with its own event, but only Vivicinder's can happen (`baseline/event/vivipere-gift`). The counter sells monsters.
 
 Covers: map:spyder_flower_petshop
 Depends on: STORY-0238, STORY-0241, STORY-0258, STORY-0264, STORY-0400
@@ -57,7 +57,7 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] The gift is given once.
-- [ ] Showing each form gives what upstream gives, bugs and all.
+- [ ] Showing each form gives what upstream gives, bugs and all: a second Vivipere for Vivicinder, nothing for the six others.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
