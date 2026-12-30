@@ -34,9 +34,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Variable states to check for walkability
 
-These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
-
-- `spyder_paper_scoop`: `choice_phase:progress`, `intro_scoop:done`
+- None. Until `intro_scoop` is `done` the first scene runs and the player cannot walk (`baseline/map/spyder_paper_scoop` B14). The default state is enough.
 
 ## Baselines to capture
 
@@ -47,7 +45,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Out of scope
 
-- Shop stock limits (0264).
+- Shops (0264).
 
 ## Acceptance Criteria
 
@@ -55,9 +53,9 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] For each of the five monsters, `billie_choice` is the one upstream picks.
+- [ ] For each of the five monsters, `billie_choice` is the one upstream picks: the player's first pick, also after NO (`baseline/event/scoop-queue` B12, B13).
 - [ ] The queue walks out by upstream's paths and nobody is left in the doorway.
-- [ ] Coming back later, the shop sells and Dante has his later lines.
+- [ ] Coming back later, Dante has the later lines. The shop does not sell: upstream's shopkeeper cannot be reached and no event opens a shop (`baseline/map/spyder_paper_scoop` B6, B7, B10).
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
