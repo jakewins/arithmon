@@ -64,11 +64,11 @@ function talkToNurse(answer: "yes" | "no"): string[] {
 }
 
 const isHealthy = () =>
-  session.player.monsters.every((m) => m.currentHp === m.maxHp && m.status.length === 0);
+  session.player.monsters.every((m) => m.currentHp === m.maxHp && m.status === null);
 
 function hurt(points: number): void {
   session.player.monsters[0].currentHp -= points;
-  session.player.monsters[1].status = [{ slug: "poisoned", turnsRemaining: 2 }];
+  session.player.monsters[1].status = { slug: "poison", turns: 1, isSettled: true };
 }
 
 beforeEach(() => {

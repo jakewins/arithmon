@@ -1181,7 +1181,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     for (const icon of this.statusIcons) icon.destroy();
     const { player, enemy } = this.machine;
     const places: [Monster, number, number][] = [
-      [enemy, ENEMY_HUD_X + 5 + HP_BAR_W + 4, ENEMY_HUD_Y + 13],
+      [enemy, ENEMY_HUD_X + 5 + HP_BAR_W + 4, ENEMY_HUD_Y + 14],
       [player, PLAYER_HUD_X + 12 + PLAYER_HP_BAR_W + 4, PLAYER_HUD_Y + 18],
     ];
     this.statusIcons = places.flatMap(([{ status }, x, y]) =>
