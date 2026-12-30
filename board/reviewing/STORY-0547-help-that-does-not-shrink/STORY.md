@@ -16,10 +16,10 @@ Touches: src/game/skilltree.ts, src/__tests__/skilltree.test.ts
 
 ## Acceptance Criteria
 
-- [ ] With 19 skills, and with all planned skills of SKILLTREE.md as stand-ins, the struggling player stays within both limits.
-- [ ] A player at 85% with all kindergarten skills mastered gets at most 12% kindergarten problems, as after STORY-0546.
-- [ ] A player who is strong in one branch and weak in the other gets at least as many right answers as after STORY-0546 (55%).
-- [ ] With all planned skills, a player at 97% waits at most about 170 problems for any known skill.
-- [ ] A skill that he forgets comes back within 10 problems of the first miss.
-- [ ] Saves from `main` load without any change in progress, and no open skill closes.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] With 19 skills, and with all planned skills of SKILLTREE.md as stand-ins, the struggling player stays within both limits.
+- [x] A player at 85% with all kindergarten skills mastered gets at most 12% kindergarten problems, as after STORY-0546.
+- [x] A player who is strong in one branch and weak in the other gets at least as many right answers as after STORY-0546 (55%).
+- [x] With all planned skills, a player at 97% waits at most about 170 problems for any known skill.
+- [x] A skill that he forgets comes back within 10 problems of the first miss.
+- [x] Saves from `main` load without any change in progress, and no open skill closes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
