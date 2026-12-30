@@ -38,8 +38,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
 | Actions | 87 | 28 | 27 | 22 | 10 |
 | Conditions | 39 | 9 | 9 | 4 | 17 |
-| Mechanics | 19 | 6 | 8 | 5 | 0 |
-| Screens | 22 | 3 | 10 | 7 | 2 |
+| Mechanics | 19 | 7 | 8 | 4 | 0 |
+| Screens | 23 | 3 | 11 | 7 | 2 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -417,7 +417,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
-| animated-tiles | missing | Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play. |
+| animated-tiles | matches | Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus. |
 | placeholder-maps | differs | 51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist. |
 | data-by-hand | matches | scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in. |
 
@@ -431,7 +431,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first. The player card (0411), phone (0265) and missions (0275) are missing. |
+| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The player card (0411), phone (0265) and missions (0275) are missing. |
 | party | unverified | PartyScreen |
 | monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
@@ -440,6 +440,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
+| skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | missing | states/pc.py, pc_kennel.py, pc_locker.py |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |

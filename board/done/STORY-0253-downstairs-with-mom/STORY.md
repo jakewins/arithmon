@@ -53,6 +53,6 @@ No variable opens or closes a path here. The default state is enough.
 - [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [x] Set the variables for each of Mom's later lines and check she says upstream's words.
 - [x] The stairs, the front door, the sign and the TV work from every side upstream allows, and from no other (`baseline/map/spyder_downstairs` B4, B5, B7).
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
