@@ -39,7 +39,7 @@ In the scoop's gift the menu did not open between the variable and the Tuxeballs
 
 ## Found beside, not of this story
 
-- Scoop, answer NO with mashed Escape and Space: the menu can open during the explanation, and once the player got ten Tuxeballs, not five.
+- Scoop, answer NO with mashed Escape and Space: the menu can open during the explanation. The gift stays five Tuxeballs. An earlier version of this note said ten: the script played YES first and most likely did not empty the bag.
   Seen on `main` b80d4e23, cause not looked for. Nothing is lost by it.
 
 ## Not checked
