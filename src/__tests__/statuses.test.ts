@@ -6,6 +6,7 @@ import type { ElementSlug } from "../game/data/elements";
 import { STATUSES } from "../game/data/statuses";
 import { TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS } from "../game/model/traits";
 
 // The numbers are upstream's, from baseline/battle/status-damage and status-control: 600 of 800 health,
 // and techniques that take no health.
@@ -18,8 +19,8 @@ let machine: CombatMachine;
 let dice: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
-  mine = Monster.spawn("rockitten", 10);
-  foe = Monster.spawn("rockat", 10);
+  mine = Monster.spawn("rockitten", 10, PLAIN_TRAITS);
+  foe = Monster.spawn("rockat", 10, PLAIN_TRAITS);
   for (const monster of [mine, foe]) {
     Object.assign(monster, { maxHp: 800, currentHp: 600 });
     for (const stat of ["melee", "ranged", "armor", "dodge", "speed"] as const) monster[stat] = 100;
@@ -362,7 +363,7 @@ describe("types that a status does not harm, or harms more", () => {
   });
 
   it("a burn that came while a fire monster had another type ends with the battle", () => {
-    const agnite = Monster.spawn("agnite", 10);
+    const agnite = Monster.spawn("agnite", 10, PLAIN_TRAITS);
     machine.party.push(agnite);
     agnite.elements = ["water"];
     applyStatus(agnite, "burn");

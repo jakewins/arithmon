@@ -3,6 +3,7 @@ import { executeTechnique } from "../game/combat/techniqueExecutor";
 import { MAX_DARK_POWER } from "../game/combat/machine";
 import { savedTechniques, TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS } from "../game/model/traits";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -29,8 +30,8 @@ describe("Dark Power for a technique", () => {
 
 /** Rolls the numbers of `dice`, and says what happened to a wounded user and to the foe. */
 function use(slug: string, dice: number[], lost = 60, sunHour: number | null = null) {
-  const user = Monster.spawn("rockitten", 10);
-  const foe = Monster.spawn("rockitten", 10);
+  const user = Monster.spawn("rockitten", 10, PLAIN_TRAITS);
+  const foe = Monster.spawn("rockitten", 10, PLAIN_TRAITS);
   user.currentHp -= lost;
   const random = vi.spyOn(Math, "random").mockReturnValue(dice[dice.length - 1]);
   for (const number of dice) random.mockReturnValueOnce(number);
@@ -69,7 +70,7 @@ describe("what a technique does", () => {
 
   it("heals by its healing power and the level, or by a share of full health", () => {
     expect(use("mending", [0])).toMatchObject({ texts: [], healed: 27 });
-    const share = Math.floor(Monster.spawn("rockitten", 10).maxHp * 0.2);
+    const share = Math.floor(Monster.spawn("rockitten", 10, PLAIN_TRAITS).maxHp * 0.2);
     expect(use("blossom", [0])).toMatchObject({ healed: share });
     expect(use("mending", [0], 0)).toMatchObject({
       texts: ["But it's already at full health."],
@@ -105,12 +106,12 @@ describe("what a technique does", () => {
   ])("hits several times, until one misses: %j", (dice, hits, text) => {
     const { damage, texts } = use("stabilo", dice);
     // 17 by the level, twice for wood on earth. The foe has no more than its full health.
-    expect(damage).toBe(Math.min(hits * 34, Monster.spawn("rockitten", 10).maxHp));
+    expect(damage).toBe(Math.min(hits * 34, Monster.spawn("rockitten", 10, PLAIN_TRAITS).maxHp));
     expect(texts[0]).toBe(text);
   });
 
   it("takes shares of health", () => {
-    const { maxHp } = Monster.spawn("rockitten", 10);
+    const { maxHp } = Monster.spawn("rockitten", 10, PLAIN_TRAITS);
     const half = Math.floor(maxHp / 2);
     expect(use("toothForTooth", [0], 0)).toMatchObject({ damage: half, healed: -half, texts: [] });
     expect(use("panjandrum", [0]).damage).toBe(Math.floor(maxHp / 4));
