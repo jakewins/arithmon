@@ -31,10 +31,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "budaye", level: 4 },
     ],
   },
-  spyder_route1_bjorn: {
-    name: "Bjorn",
-    monsters: [{ slug: "aardorn", level: 3 }],
-  },
   // Route 2 trainers — upstream's TMX uses `add_monster ...,<npc_slug>` calls
   // to seed each trainer's party at battle start (see
   // `upstream/mods/tuxemon/maps/spyder_route2.tmx` events 161/162/163). The

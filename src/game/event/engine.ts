@@ -110,6 +110,7 @@ import "./conditions/kennel";
 // Todo 07: NPC speech and encounters
 import "./actions/charTalk";
 import "./actions/randomEncounter";
+import "./actions/playMapAnimation";
 import "./conditions/charIn";
 import "./conditions/charSprite";
 // Todo 08: day/night cycle

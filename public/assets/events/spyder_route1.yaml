@@ -1,66 +1,6 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Battle background ---
-
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is grass
-    actions:
-      - set_environment grass
-
-  Environment Night:
-    x: 2
-    y: 0
-    conditions:
-      - is time_is stage_of_day,equals,night
-      - not environment_is night_grass
-    actions:
-      - set_environment night_grass
-
-  # --- Music ---
-
-  Play Music:
-    conditions:
-      - not music_playing music_the_wild_places
-    actions:
-      - play_music music_the_wild_places
-
-  # --- NPC spawns ---
-
-  Create Bjorn:
-    conditions:
-      - not char_exists spyder_route1_bjorn
-    actions:
-      # Upstream has him wander from 13,11. Until he can (STORY-0245), he stands a tile lower:
-      # on 13,11 he would lock in a player who comes down the ledge above him.
-      - create_npc spyder_route1_bjorn,13,12
-
-  # --- Map connections: south to Paper Town ---
-
-  Go Paper Town West:
-    x: 13
-    y: 19
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-    actions:
-      - transition_teleport player,spyder_paper_town.tmx,13,0,0.3
-
-  Go Paper Town East:
-    x: 14
-    y: 19
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-    actions:
-      - transition_teleport player,spyder_paper_town.tmx,14,0,0.3
-
-  # --- Map connections: north to Cotton Town ---
-  # Route 1 north edge (x=21-27) maps to cotton_town south (x=10-16)
-
-  Go Cotton Town 21:
+  Teleport to Cotton Town:
     x: 21
     y: 0
     conditions:
@@ -69,93 +9,32 @@ events:
     actions:
       - transition_teleport player,spyder_cotton_town.tmx,21,39,0.3
       - char_face player,up
-
-  Go Cotton Town 22:
-    x: 22
+  Route Music:
+    x: 0
     y: 0
     conditions:
-      - is char_at player
-      - is char_facing player,up
+      - not music_playing music_the_wild_places
     actions:
-      - transition_teleport player,spyder_cotton_town.tmx,22,39,0.3
-      - char_face player,up
-
-  Go Cotton Town 23:
-    x: 23
-    y: 0
+      - play_music music_the_wild_places
+  Teleport to Route1:
+    x: 14
+    y: 19
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_cotton_town.tmx,23,39,0.3
-      - char_face player,up
-
-  Go Cotton Town 24:
-    x: 24
-    y: 0
+      - transition_teleport player,spyder_paper_town.tmx,14,0,0.3
+      - char_face player,down
+  Teleport to Route1 (2):
+    x: 13
+    y: 19
     conditions:
       - is char_at player
-      - is char_facing player,up
+      - is char_facing player,down
     actions:
-      - transition_teleport player,spyder_cotton_town.tmx,24,39,0.3
-      - char_face player,up
-
-  Go Cotton Town 25:
-    x: 25
-    y: 0
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_cotton_town.tmx,25,39,0.3
-      - char_face player,up
-
-  Go Cotton Town 26:
-    x: 26
-    y: 0
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_cotton_town.tmx,26,39,0.3
-      - char_face player,up
-
-  Go Cotton Town 27:
-    x: 27
-    y: 0
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_cotton_town.tmx,27,39,0.3
-      - char_face player,up
-
-  # --- Map connections: east to Brideswood (STORY-0216) ---
-  # Route 1 east edge at (39, 4..5) — upstream `Teleport to Brideswood A/B`.
-
-  Teleport to Brideswood A:
-    x: 39
-    y: 4
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_brideswood.tmx,0,4,0.3
-      - char_face player,right
-
-  Teleport to Brideswood B:
-    x: 39
-    y: 5
-    conditions:
-      - is char_at player
-      - is char_facing player,right
-    actions:
-      - transition_teleport player,spyder_brideswood.tmx,0,5,0.3
-      - char_face player,right
-
-  # --- Encounter zones (from upstream Tuxemon) ---
-
-  Encounters 1:
+      - transition_teleport player,spyder_paper_town.tmx,13,0,0.3
+      - char_face player,down
+  Encounters:
     x: 20
     y: 11
     width: 8
@@ -165,8 +44,8 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
-  Encounters 2:
+      - play_map_animation grass,0.1,noloop,player
+  Encounters (2):
     x: 10
     y: 11
     width: 6
@@ -176,8 +55,8 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
-  Encounters 3:
+      - play_map_animation grass,0.1,noloop,player
+  Encounters (3):
     x: 13
     y: 7
     width: 7
@@ -187,8 +66,8 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
-  Encounters 4:
+      - play_map_animation grass,0.1,noloop,player
+  Encounters (4):
     x: 10
     y: 3
     width: 9
@@ -198,7 +77,137 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
+      - play_map_animation grass,0.1,noloop,player
+  Route 1 Sign:
+    x: 24
+    y: 17
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+    actions:
+      - translated_dialog spyder_route1_routesign
+  Teleport to Cotton Town (2):
+    x: 22
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,22,39,0.3
+      - char_face player,up
+  Teleport to Cotton Town (3):
+    x: 23
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,23,39,0.3
+      - char_face player,up
+  Teleport to Cotton Town (4):
+    x: 24
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,24,39,0.3
+      - char_face player,up
+  Teleport to Cotton Town (5):
+    x: 25
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,25,39,0.3
+      - char_face player,up
+  Teleport to Cotton Town (6):
+    x: 26
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,26,39,0.3
+      - char_face player,up
+  Teleport to Cotton Town (7):
+    x: 27
+    y: 0
+    conditions:
+      - is char_at player
+      - is char_facing player,up
+    actions:
+      - transition_teleport player,spyder_cotton_town.tmx,27,39,0.3
+      - char_face player,up
+  Create Beachcomber:
+    x: 13
+    y: 11
+    conditions:
+      - not char_exists spyder_route1_bjorn
+    actions:
+      - create_npc spyder_route1_bjorn,13,11,wander
+  Talk Beachcomber:
+    x: 13
+    y: 10
+    behav:
+      - talk spyder_route1_bjorn
+    conditions: []
+    actions:
+      - translated_dialog spyder_route1_beachcomber
+      - char_run spyder_route1_bjorn
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass
+  Teleport to Brideswood B:
+    x: 39
+    y: 5
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_brideswood.tmx,0,5,0.3
+      - char_face player,right
+  Teleport to Brideswood A:
+    x: 39
+    y: 4
+    conditions:
+      - is char_at player
+      - is char_facing player,right
+    actions:
+      - transition_teleport player,spyder_brideswood.tmx,0,4,0.3
+      - char_face player,right
+  Teleport to Sea 1:
+    x: 0
+    y: 6
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routec.tmx,39,6,0.3
+      - char_face player,left
+  Teleport to Sea 2:
+    x: 0
+    y: 7
+    conditions:
+      - is char_at player
+      - is char_facing player,left
+    actions:
+      - transition_teleport player,spyder_routec.tmx,39,7,0.3
+      - char_face player,left
   Encounters West:
     x: 4
     y: 13
@@ -209,7 +218,7 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
+      - play_map_animation grass,0.1,noloop,player
   Encounters East:
     x: 32
     y: 14
@@ -220,39 +229,4 @@ events:
       - is char_at player
     actions:
       - random_encounter spyder_route1,11
-
-  # --- NPC dialogs ---
-
-  Talk Bjorn Pre Battle:
-    conditions:
-      - is char_facing_char player,spyder_route1_bjorn
-      - is button_pressed INTERACT
-      - not battle_outcome player,spyder_route1_bjorn,won
-    actions:
-      - char_face spyder_route1_bjorn,player
-      - lock_controls
-      - dialog Hey there! The name's Bjorn. I've been training out here.
-      - dialog Let me show you what I've learned!
-      - start_battle spyder_route1_bjorn
-      - unlock_controls
-
-  Talk Bjorn Post Win:
-    conditions:
-      - is char_facing_char player,spyder_route1_bjorn
-      - is button_pressed INTERACT
-      - is battle_outcome player,spyder_route1_bjorn,won
-    actions:
-      - char_face spyder_route1_bjorn,player
-      - dialog Watch out for wild monsters in the tall grass!
-      - dialog I heard there are some tough ones further north.
-
-  # --- Signs ---
-
-  Route Sign:
-    x: 24
-    y: 17
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-    actions:
-      - dialog Route 1 — Paper Town to Cotton Town
+      - play_map_animation grass,0.1,noloop,player

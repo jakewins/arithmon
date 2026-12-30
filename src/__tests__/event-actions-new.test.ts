@@ -762,3 +762,33 @@ describe("current_state condition", () => {
     gameVariables.remove("result");
   });
 });
+
+describe("play_map_animation action", () => {
+  it("shows two pictures of leaves on the player's tile, one after the other, and then nothing", () => {
+    const sprite = {
+      setOrigin: vi.fn().mockReturnThis(),
+      setDepth: vi.fn().mockReturnThis(),
+      setTexture: vi.fn(),
+      destroy: vi.fn(),
+    };
+    const calls: { ms: number; run: () => void }[] = [];
+    const context = { fillRect: vi.fn(), fillStyle: "" };
+    const scene = {
+      add: { sprite: vi.fn(() => sprite) },
+      textures: { exists: () => false, createCanvas: () => ({ context, refresh: vi.fn() }) },
+      time: { delayedCall: (ms: number, run: () => void) => calls.push({ ms, run }) },
+    };
+    const action = createAction("play_map_animation", ["grass", "0.1", "noloop", "player"]);
+    action.start(makeCtx({ scene: scene as unknown as Phaser.Scene }));
+
+    expect(action.done).toBe(true);
+    const [x, y, first] = scene.add.sprite.mock.calls[0] as unknown as [number, number, string];
+    expect([x, Math.round(y)]).toEqual([20 * 16, 19 * 16]);
+    expect(calls.map(({ ms }) => ms)).toEqual([100, 200]);
+    calls[0].run();
+    expect(sprite.setTexture.mock.calls[0][0]).not.toBe(first);
+    expect(sprite.destroy).not.toHaveBeenCalled();
+    calls[1].run();
+    expect(sprite.destroy).toHaveBeenCalledOnce();
+  });
+});

@@ -23,7 +23,6 @@ interface Fight {
 
 const FIGHTS: Record<string, Fight> = {
   wild: { map: "spyder_route1", tile: [20, 13], key: "ArrowRight" },
-  bjorn: { map: "spyder_route1", tile: [13, 13], key: "Space", npc: "spyder_route1_bjorn" },
   billie: { map: "spyder_route2", tile: [0, 8], key: "ArrowRight", npc: "spyder_billie" },
   roddick: {
     map: "spyder_route2",

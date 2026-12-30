@@ -109,6 +109,11 @@ actions:
       status: matches,
       note: "As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272).",
     }
+  play_map_animation:
+    {
+      status: matches,
+      note: "Only `grass`, once, on the character's tile. The leaves are our own drawing: upstream names no artist for its grass.png.",
+    }
   play_music:
     {
       status: matches,
