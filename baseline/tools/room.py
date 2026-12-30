@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from driver import DIR_NAMES, Game, Tile, neighbor
+from driver import DIR_NAMES, DriverError, Game, Tile, neighbor
 from walkability import place, take_control
 
 
@@ -101,7 +101,11 @@ def report_doors(g: Game) -> None:
     """Step onto each open door with a real key press. Ends on the last map."""
     home, back = g.map, g.tile
     for door in g.teleports(active_only=True):
-        arrived = g.go_through(door)
+        try:
+            arrived = g.go_through(door)
+        except DriverError as error:
+            print(f"door {(door['x'], door['y'])} not taken: {error}")
+            continue
         s = g.state()
         print(f"door {(door['x'], door['y'])} going {door['facing'] or 'any way'} ->", arrived,
               "facing", s["facing"], "music", s["music"], "npcs", s["npcs"])

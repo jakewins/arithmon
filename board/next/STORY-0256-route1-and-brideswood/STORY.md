@@ -2,7 +2,7 @@
 
 ## Description
 
-The first wild monsters. On Route 1, six events are missing and nine differ. Our Bjorn fights the player with a party and lines somebody made up. Upstream's Bjorn wanders, tells the player to hold SHIFT to run, and runs off. He does not fight. In Brideswood 1152 tiles can be walked on that upstream blocks.
+The first wild monsters. On Route 1, six events are missing and nine differ. Our Bjorn fights the player with a party and lines somebody made up. Upstream's Bjorn wanders and tells the player to hold SHIFT to run. He does not fight, and he does not run off: `char_run` is in his event but has no effect. In Brideswood 1152 tiles can be walked on that upstream blocks.
 
 Covers: map:spyder_route1, map:spyder_brideswood, action:play_map_animation
 Depends on: STORY-0237, STORY-0239, STORY-0240, STORY-0241, STORY-0242, STORY-0243, STORY-0245, STORY-0249, STORY-0400
@@ -74,8 +74,8 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Bjorn wanders, gives his running tip in upstream's words, then runs. He never fights, and his entry in `npcParties.ts` is gone.
-- [ ] Doors to the sea and to Cotton Town land on upstream's tiles.
+- [ ] Bjorn starts at (13,11) and wanders, gives his running tip in upstream's words, and goes on at walking pace. A player who comes down a ledge onto him gets free by turning away (`baseline/npc/spyder_route1_bjorn` B11 to B13). He never fights, and his entry in `npcParties.ts` is gone.
+- [ ] Doors to the sea and to Cotton Town land on upstream's tiles. Only a swimmer gets to the sea.
 - [ ] The grass moves when walked through and only there.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
