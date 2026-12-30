@@ -48,6 +48,7 @@ actions:
       note: "Takes fixed steps and waits if something is in the way. The campaign has one, in Greenwash.",
     }
   char_position: { status: matches, note: "Does not check that the tile is on the map." }
+  char_plague: { status: matches, note: "No check of who can catch it: the campaign does not use that argument." }
   char_run:
     {
       status: matches,
@@ -131,6 +132,7 @@ actions:
       status: differs,
       note: "With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them.",
     }
+  quarantine: { status: matches }
   random_encounter:
     {
       status: differs,
@@ -235,7 +237,9 @@ conditions:
   has_item:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
-  has_kennel: { status: matches }
+  has_kennel: { status: differs, note: "A shelter that was never made has no monsters. Upstream reports a fault, and its café locks the player in." }
+  char_healed: { status: matches }
+  party_infected: { status: matches }
   money_is: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260)." }
   step_tracker:
     {
@@ -315,8 +319,8 @@ mechanics:
     }
   plague:
     {
-      status: missing,
-      note: "The spyderbite illness, its spread, quarantine and cure do not exist.",
+      status: differs,
+      note: "Who sneezes pays no Dark Power. The cure comes before Billie's battle, not after. A shelter that was never made counts as empty.",
     }
   taste-and-gender:
     {

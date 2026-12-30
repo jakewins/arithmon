@@ -141,5 +141,16 @@ events:
       - is char_facing_tile player
       - is button_pressed INTERACT
       - is variable_set kernelquest:yes
+      - is party_size player,greater_than,0
     actions:
       - translated_dialog spyder_pc_alert
+  Use Computer Without Party:
+    x: 10
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is variable_set kernelquest:yes
+      - is party_size player,equals,0
+    actions:
+      - access_pc player

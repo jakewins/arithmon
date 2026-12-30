@@ -665,20 +665,75 @@ spyder_scoop3:
 
 spyder_candy_town:
   Entry Candy:
-    because: "Henrik would stand before the player for good: what sends him away needs `party_infected` (STORY-0281)."
+    because: &seizure "All of the seizure works since STORY-0281, but nobody has played it here. Until the town's story has, no enforcer may take a monster."
     story: STORY-0303
   Teleport all infected:
-    because: "`party_infected` is missing, so it never runs."
+    because: *seizure
     story: STORY-0303
   "Seen Candy + Not Infected":
-    because: "`party_infected` is missing, so it never runs."
+    because: *seizure
     story: STORY-0303
   "Seen Candy + Infected":
-    because: "`party_infected` is missing, so it never runs."
+    because: *seizure
     story: STORY-0303
   Seen Candy:
     because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0303
+
+spyder_candy_cafe:
+  Use Computer Kernel:
+    because: "While Kernel's quest runs, no PC opens, and nobody leaves the café without a monster. Whoever has all monsters in the shelter would never get out."
+    instead:
+      Use Computer Kernel:
+        x: 10
+        y: 3
+        conditions:
+          - is char_facing_tile player
+          - is button_pressed INTERACT
+          - is variable_set kernelquest:yes
+          - is party_size player,greater_than,0
+        actions:
+          - translated_dialog spyder_pc_alert
+      Use Computer Without Party:
+        x: 10
+        y: 3
+        conditions:
+          - is char_facing_tile player
+          - is button_pressed INTERACT
+          - is variable_set kernelquest:yes
+          - is party_size player,equals,0
+        actions:
+          - access_pc player
+
+spyder_candy_hospital3:
+  The cure!:
+    because: "Our engine ends the event of a lost battle, and the cure can be taken once. Upstream gives it after the battle, won or lost; ours just before."
+    instead:
+      The cure!:
+        x: 5
+        y: 6
+        width: 2
+        conditions:
+          - is char_facing_tile player
+          - is button_pressed INTERACT
+          - not variable_set hospitalcure:yes
+        actions:
+          - translated_dialog spyder_hospital_cure1
+          - set_variable hospitalcure:yes
+          - char_plague spyderbite,inoculated
+          - create_npc spyder_billie,4,12
+          - pathfind spyder_billie,5,8
+          - translated_dialog spyder_hospital_billie1
+          - add_monster billie_choice,40,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - add_monster cardinale,40,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster eyesore,40,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster viviphyta,40,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - start_battle player,spyder_billie
+          - translated_dialog spyder_hospital_billie2
 
 spyder_candy_house2:
   Talk Prof - Has Cateye:
@@ -723,10 +778,10 @@ spyder_greenwash_level2:
 
 spyder_dryadsgrove:
   Talk Boy Healthy:
-    because: "`char_healed` is missing, so it never runs. The boy says nothing."
+    because: "Not tried yet. `char_healed` works since STORY-0281, so the grove's story can put it back."
     story: STORY-0295
   Talk Boy Not Healthy:
-    because: "`char_healed` is missing, so it never runs. The boy says nothing."
+    because: "Not tried yet. `char_healed` works since STORY-0281, so the grove's story can put it back."
     story: STORY-0295
 
 spyder_datacenter:

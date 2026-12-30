@@ -13,6 +13,7 @@ import {
   type Kennel,
 } from "../model/kennels";
 import { PARTY_LIMIT, type Monster } from "../model/Monster";
+import { isInfected } from "../model/plague";
 import { bagOf, LOCKER, session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
@@ -205,10 +206,16 @@ export class StorageScene extends ViewScene implements DebugStateProvider {
     const party = session.player.monsters;
     const able = party.filter((m) => !m.fainted);
     const list = this.open(new PartyList(this, party, (m) => able.length !== 1 || m !== able[0]));
-    const chosen = await this.result(list);
-    this.close(list);
-    if (chosen === "back") return;
-    session.kennels[name].monsters.push(...party.splice(chosen, 1));
+    for (;;) {
+      const chosen = await this.result(list);
+      if (chosen !== "back" && isInfected(party[chosen])) {
+        await this.say(t("menu_storage_infected_monster"), true);
+        continue;
+      }
+      this.close(list);
+      if (chosen !== "back") session.kennels[name].monsters.push(...party.splice(chosen, 1));
+      return;
+    }
   }
 
   // --- Items ---

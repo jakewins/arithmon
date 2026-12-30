@@ -1,5 +1,11 @@
 import type { Monster } from "../model/Monster";
+import type { GameSession } from "../session";
 import type { EventContext } from "./types";
+
+/** The monsters that a character has with them. */
+export function partyOf({ player, npcParties }: GameSession, character: string): Monster[] {
+  return character === "player" ? player.monsters : (npcParties.get(character) ?? []);
+}
 
 /** The player's monster whose id is in a variable: in the party, or in storage. */
 export function monsterInVariable(

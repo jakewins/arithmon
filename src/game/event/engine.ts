@@ -134,6 +134,11 @@ import "./actions/wildEncounter";
 import "./actions/randomVariable";
 import "./conditions/cooldownDays";
 import "./actions/setMission";
+// The spyderbite
+import "./actions/charPlague";
+import "./actions/quarantine";
+import "./conditions/partyInfected";
+import "./conditions/charHealed";
 
 /**
  * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,

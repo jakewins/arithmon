@@ -11,6 +11,7 @@ import { addItem, type Inventory } from "./item/inventory";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
 import { Monster } from "./model/Monster";
 import { START_BOND, type Acquisition } from "./model/bond";
+import type { Plague } from "./model/plague";
 import type { StepTracker } from "./model/steps";
 import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
 import { applyStatus, lastingStatus } from "./combat/statusHandler";
@@ -49,6 +50,8 @@ interface SavedMonster {
   traits?: Traits;
   /** Only if it has its own. */
   name?: string;
+  /** Not in saves from before the illness. */
+  plague?: Plague | null;
   /** Not in saves from before monsters had a bond, as the next two. */
   bond?: number;
   acquisition?: Acquisition;
@@ -137,6 +140,7 @@ function serializeMonster(m: Monster): SavedMonster {
     traits: m.traits,
     name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
     bond: m.bond,
+    plague: m.plague,
     acquisition: m.acquisition,
     steps: m.steps,
   };
@@ -201,6 +205,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   m.status = lastingStatus(m);
   m.name = s.name ?? m.name;
   m.bond = s.bond ?? START_BOND;
+  m.plague = s.plague ?? null;
   m.acquisition = s.acquisition ?? "unknown";
   m.steps = s.steps ?? 0;
   return m;
@@ -269,6 +274,13 @@ function correctFirstFight(player: GameSession["player"], results: BattleResult[
   const isFought = results.some(({ opponent }) => opponent === "spyder_billie");
   if (isFought || !variables.has("firstfightdue")) variables.set("firstfightdue", "no");
   if (variables.get("firstfightdue") === "yes") inventory.delete("friendship_scroll");
+}
+
+/** Older versions had the cure in the hospital, but it did nothing. Nobody can take it twice. */
+function giveMissedCure({ player }: SaveData, monsters: Monster[]) {
+  const isOld = player.monsters.every(({ plague }) => plague === undefined);
+  if (!isOld || player.variables.hospitalcure !== "yes") return;
+  for (const monster of monsters) monster.plague = "inoculated";
 }
 
 /** Where the next OverworldScene.init puts the player after a load. */
@@ -478,6 +490,7 @@ export function loadGame(slot: number): boolean {
   correctRoute2Billie(p.gameVariables, parts.battleResults);
   correctCafeBarmaid(p.gameVariables);
   giveMissingSledgehammer(p.inventory, parts.battleResults);
+  giveMissedCure(data, p.monsters);
   p.steps = data.player.steps ?? 0;
   p.stepTrackers = data.player.stepTrackers ?? {};
   // A tab with an older version saves the variable but not the tracker. Without this, no event would add it again.

@@ -27,6 +27,4 @@ function stubAction(name: string): void {
 // Niche mechanics — stubbed with warning
 stubAction("daycare");
 stubAction("dojo_method");
-stubAction("char_plague");
-stubAction("quarantine");
 stubAction("change_taste");

@@ -1,0 +1,207 @@
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CombatMachine, type CombatEvent } from "../game/combat/machine";
+import { TECHNIQUES, type TechniqueDef } from "../game/data/techniques";
+import { EventEngine } from "../game/event/engine";
+import { loadEventsFromYaml } from "../game/event/loader";
+import { createCondition } from "../game/event/registry";
+import type { EventContext } from "../game/event/types";
+import { Monster } from "../game/model/Monster";
+import type { Plague } from "../game/model/plague";
+import { loadGame, saveGame } from "../game/save";
+import { resetSession, session } from "../game/session";
+
+// Upstream's numbers and words: baseline/mechanic/plague and baseline/mechanic/quarantine.
+
+const monster = (plague: Plague | null = null, slug = "nut") =>
+  Object.assign(Monster.spawn(slug, 14), { plague });
+const illnesses = (monsters: Monster[]) => monsters.map((m) => m.plague);
+
+beforeEach(resetSession);
+afterEach(() => vi.restoreAllMocks());
+
+describe("in battle", () => {
+  const tackle: TechniqueDef = { ...TECHNIQUES.ram, accuracy: 1 };
+
+  /** One turn in which only the player's Nut can be ill at first. The foe's attack always comes second. */
+  function turn(mine: Plague | null, theirs: Plague | null, dice: number) {
+    const [nut, foe] = [monster(mine), monster(theirs, "rockitten")];
+    nut.techniques = foe.techniques = [tackle];
+    const machine = new CombatMachine(nut, foe);
+    machine.intro();
+    vi.spyOn(Math, "random").mockReturnValue(dice);
+    const events = machine.submitAction({ type: "fight", technique: "ram" });
+    const before = foe.plague;
+    const told = (list: CombatEvent[]) => list.flatMap((e) => e.message.split("\n"));
+    for (const event of events) event.apply?.();
+    return { nut, foe, before, texts: told(events), darkPower: machine.darkPower };
+  }
+
+  it("passes to the foe in place of the attack, and only when it is told", () => {
+    const { nut, foe, before, texts, darkPower } = turn("infected", null, 0.12);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        "Ah ... Ahchoo! Nut sneezed on Rockitten.",
+        "And the technique was lost.",
+        "ROCKITTEN begins to sniffle.",
+      ]),
+    );
+    expect([before, foe.plague, nut.plague]).toEqual([null, "infected", "infected"]);
+    expect([foe.currentHp, darkPower]).toEqual([foe.maxHp, 5]);
+  });
+
+  it.each<[Plague | null, Plague | null, number, boolean]>([
+    ["infected", null, 0.13, true],
+    ["infected", "infected", 0, true],
+    ["infected", "inoculated", 0, true],
+    ["inoculated", null, 0, false],
+    [null, null, 0, false],
+  ])("%s against %s with the dice at %s: the attack goes through", (mine, theirs, dice, isHeld) => {
+    const { foe, texts } = turn(mine, theirs, dice);
+    expect(foe.plague).toBe(theirs);
+    expect(foe.currentHp).toBeLessThan(foe.maxHp);
+    expect(texts.includes("Ah ... Ah. NUT held in a sneeze.")).toBe(isHeld);
+  });
+});
+
+function makeContext(tileX = 1, tileY = 1): EventContext {
+  return {
+    scene: { scene: { key: "OverworldScene" } } as unknown as Phaser.Scene,
+    session,
+    player: { tileX, tileY, facing: "left" },
+    variables: session.player.gameVariables,
+    interactPressed: false,
+    playerMoved: false,
+    npcs: new Map(),
+    controls: { locked: false },
+  };
+}
+
+function run(...actions: string[]): void {
+  const engine = new EventEngine([]);
+  engine.runActions(
+    "test",
+    loadEventsFromYaml(`events: { A: { actions: ${JSON.stringify(actions)} } }`)[0].actions,
+  );
+  engine.update(makeContext(), 1 / 60);
+}
+
+const partyIs = (value: string) =>
+  createCondition("party_infected", ["player", "spyderbite", value]).test(makeContext(), {
+    id: 0,
+    name: "",
+    conditions: [],
+    actions: [],
+  });
+
+describe("quarantine", () => {
+  it.each<[string, (Plague | null)[], number, string[]]>([
+    ["some", ["infected", null, "infected", "inoculated"], 2, ["some"]],
+    ["all", ["infected", "infected"], 2, ["all"]],
+    ["none", [null, "inoculated"], 0, ["none"]],
+    ["nobody", [], 0, ["all", "none"]],
+  ])("with %s infected", (_, party, taken, values) => {
+    session.player.monsters = party.map((p) => monster(p));
+    const all = [...session.player.monsters];
+    expect(["all", "some", "none"].filter(partyIs)).toEqual(values);
+    run("quarantine player,spyderbite,in");
+    const { monsters } = session.kennels.quarantine;
+    expect(monsters).toHaveLength(taken);
+    expect(illnesses(monsters).every((p) => p === "inoculated")).toBe(true);
+    expect(new Set([...session.player.monsters, ...monsters])).toEqual(new Set(all));
+    run("quarantine player,spyderbite,out");
+    expect(new Set(session.player.monsters)).toEqual(new Set(all));
+  });
+
+  it("gives one back by chance, and none to a full party", () => {
+    session.player.monsters = [1, 2, 3].map(() => monster("infected"));
+    run("quarantine player,spyderbite,in", "quarantine player,spyderbite,out,1");
+    expect(session.player.monsters).toHaveLength(1);
+    session.player.monsters = [1, 2, 3, 4, 5, 6].map(() => monster());
+    run("quarantine player,spyderbite,out,1");
+    expect(session.player.monsters).toHaveLength(6);
+    expect(session.kennels.quarantine.monsters).toHaveLength(2);
+  });
+
+  it("the cure makes the party immune, and another's party stays as it is", () => {
+    session.player.monsters = [monster("infected"), monster()];
+    session.npcParties.set("spyder_billie", [monster()]);
+    run("char_plague spyderbite,inoculated");
+    expect(illnesses(session.player.monsters)).toEqual(["inoculated", "inoculated"]);
+    expect(illnesses(session.npcParties.get("spyder_billie")!)).toEqual([null]);
+    run("char_plague spyderbite,infected,spyder_billie");
+    expect(illnesses(session.npcParties.get("spyder_billie")!)).toEqual(["infected"]);
+  });
+});
+
+describe("saves", () => {
+  const place = { mapKey: "spyder_candy_cafe", tileX: 5, tileY: 3, facing: "down" };
+  beforeEach(() => {
+    const slots = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => slots.get(key) ?? null,
+      setItem: (key: string, value: string) => void slots.set(key, value),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("keep the illness, the immunity and the box", () => {
+    session.player.monsters = [monster("infected"), monster()];
+    run("quarantine player,spyderbite,in");
+    session.player.monsters.push(monster("infected"));
+    saveGame(1, place);
+    resetSession();
+    loadGame(1);
+    expect(illnesses(session.player.monsters)).toEqual([null, "infected"]);
+    expect(illnesses(session.kennels.quarantine.monsters)).toEqual(["inoculated"]);
+  });
+
+  /** The café of Candy Town after the enforcers, without its words and walks. */
+  function visitCafe(frames: number) {
+    const events = loadEventsFromYaml(
+      readFileSync("public/assets/events/spyder_candy_cafe.yaml", "utf8"),
+    ).map((event) => ({
+      ...event,
+      actions: event.actions.filter(({ type }) => /quarantine|lock|variable|monster/.test(type)),
+    }));
+    const ctx = makeContext(5, 3);
+    const engine = new EventEngine(events.filter(({ name }) => /Quarantine|^Box/.test(name)));
+    for (let i = 0; i < frames; i++) engine.update(ctx, 1 / 60);
+    return ctx.controls.locked;
+  }
+
+  // Upstream locks the game for good here if the player never opened a PC.
+  it.each([
+    ["never opened a PC", false, false, ["nudiflot_male"]],
+    ["never opened a PC, after a load", false, true, ["nudiflot_male"]],
+    ["has a monster in the shelter", true, false, []],
+  ])("a player whose whole party is taken goes on: %s", (_, hasStored, isLoaded, party) => {
+    session.player.monsters = [monster("infected"), monster("infected")];
+    if (hasStored) session.kennels.Kennel.monsters = [monster()];
+    else session.kennels = {};
+    session.player.gameVariables.set("confiscation_done", "yes");
+    expect(visitCafe(1)).toBe(true);
+    if (isLoaded) {
+      saveGame(1, place);
+      loadGame(1);
+    }
+    expect(visitCafe(3)).toBe(false);
+    expect(session.player.monsters.map((m) => m.slug)).toEqual(party);
+    expect(session.player.gameVariables.get("cafe_done")).toBe("yes");
+    expect(session.kennels.quarantine.monsters).toHaveLength(2);
+  });
+
+  it.each([
+    ["yes", "inoculated"],
+    ["no", null],
+  ])("from before the illness, with the cure taken: %s", (cure, plague) => {
+    session.player.monsters = [monster()];
+    session.player.gameVariables.set("hospitalcure", cure);
+    saveGame(1, place);
+    const old = JSON.parse(localStorage.getItem("arithmon_save")!);
+    delete old.player.monsters[0].plague;
+    localStorage.setItem("arithmon_save", JSON.stringify(old));
+    loadGame(1);
+    expect(illnesses(session.player.monsters)).toEqual([plague]);
+  });
+});

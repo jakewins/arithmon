@@ -4,6 +4,7 @@ import type { ElementSlug } from "../data/elements";
 import type { StatusInstance } from "../data/statuses";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 import { MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
+import type { Plague } from "./plague";
 import { drawTraits, statsAt, type MonsterStatsSnapshot, type Traits } from "./traits";
 
 export type { MonsterStatsSnapshot };
@@ -79,6 +80,8 @@ export class Monster {
   acquisition: Acquisition = "unknown";
   /** Walked in the player's party. */
   steps = 0;
+  /** null: healthy, and can catch it. */
+  plague: Plague | null = null;
   /**
    * Factors on what the winner gets when this monster loses. As upstream, the first also counts for
    * what this monster gains itself, until a save and load: baseline/mechanic/experience B12.

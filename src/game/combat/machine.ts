@@ -1,4 +1,5 @@
 import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
+import { isInfected, sneezesOn } from "../model/plague";
 import { STRUGGLE, TECHNIQUES, type TechniqueDef } from "../data/techniques";
 import { ITEMS } from "../data/items";
 import { getItemCount, type Inventory, removeItem } from "../item/inventory";
@@ -284,8 +285,8 @@ export class CombatMachine {
   private snapshot(): () => void {
     const { player, enemy, darkPower, foundMoney } = this;
     const monsters = [...this.party, ...this.enemyParty].map((monster) => {
-      const { currentHp, status, elements, isHidden } = monster;
-      return { monster, values: { currentHp, status, elements, isHidden } };
+      const { currentHp, status, elements, isHidden, plague } = monster;
+      return { monster, values: { currentHp, status, elements, isHidden, plague } };
     });
     return () => {
       Object.assign(this, { player, enemy, darkPower, foundMoney });
@@ -473,6 +474,12 @@ export class CombatMachine {
       return;
     }
 
+    // Who sneezes loses the technique, and does not pay for it.
+    if (isAimedAtFoe(technique) && !isFree && sneezesOn(attacker, defender)) {
+      this.sneeze(events, attacker, defender);
+      return;
+    }
+
     if (isFree) {
       // Paid for in an earlier part of the battle.
     } else if (this.paysDarkPower(attacker)) {
@@ -511,10 +518,18 @@ export class CombatMachine {
       troubles.push(`${name} gets muddled and not ${chosen.name.toUpperCase()}!`);
     }
     if (isSmitten) troubles.push(`${attacker.name} is too smitten!`);
-    this.tellPages(events, [used, ...troubles, ...afterAction(attacker), ...result.texts], {
-      type: isPlayer ? "player_attack" : "enemy_attack",
-      sounds: sound ? [sound] : undefined,
-    });
+    const held =
+      result.damage && isInfected(attacker)
+        ? [`Ah ... Ah. ${attacker.name.toUpperCase()} held in a sneeze.`]
+        : [];
+    this.tellPages(
+      events,
+      [used, ...troubles, ...afterAction(attacker), ...result.texts, ...held],
+      {
+        type: isPlayer ? "player_attack" : "enemy_attack",
+        sounds: sound ? [sound] : undefined,
+      },
+    );
     this.startLongEffects(events, attacker, technique);
     this.checkHealth(events);
   }
@@ -570,6 +585,18 @@ export class CombatMachine {
       if (lines.length) this.tellPages(events, lines, { type: "status" });
     }
     this.checkFaints(events);
+  }
+
+  /** Upstream says that the technique was lost, though the illness passes each time. */
+  private sneeze(events: CombatEvent[], attacker: Monster, defender: Monster): void {
+    const type = attacker === this.player ? "player_attack" : "enemy_attack";
+    defender.plague = "infected";
+    this.tell(events, {
+      type,
+      message: `Ah ... Ahchoo! ${attacker.name} sneezed on ${defender.name}.`,
+    });
+    const sniffle = `${defender.name.toUpperCase()} begins to sniffle.`;
+    this.tell(events, { type, message: `And the technique was lost.\n${sniffle}` });
   }
 
   /** Tell of the monsters that have fainted since the last check. */

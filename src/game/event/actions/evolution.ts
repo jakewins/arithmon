@@ -25,6 +25,7 @@ class EvolutionAction implements EventAction {
       evolved.steps = mon.steps;
       evolved.acquisition = mon.acquisition;
       if (mon.name !== MONSTERS[mon.slug].name) evolved.name = mon.name;
+      evolved.plague = mon.plague;
       party[i] = evolved;
       markCaught(ctx.session.monsterRegistry, evolved.slug);
       console.log(`${mon.name} evolved into ${evolved.name}!`);
