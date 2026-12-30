@@ -46,3 +46,14 @@ What is right:
 - `qa/math-keys.ts`: PASS, with a held Tab on an open hint, and a check that no Tab reaches the browser. Without the fix it fails in all three ways of sending keys.
 - 568,000 hints with their questions: the largest pairs are four lines of question with three of hint, and two with four. Both fit, so no hint text had to change. A five-line question with a three-line hint fits too. Four lines of hint under five of question would be tight.
 - `qa/combat-recharge-math.ts`: PASS. Looked at the pictures of all 14 skills again.
+
+## 2026-12-30: Second review: PASS
+
+Reviewed by an agent who did not write the change, with STORY-0505 on top. Scripts: `qa/local/math-review/`.
+
+- **Right answer:** in the pictures of all 69 pairs the feedback says it in words, also "It is greater than."
+- **Tab:** never reaches the browser, with and without an open hint.
+- **Hint panel:** the whole question is visible in all 69 pictures.
+- **Key line:** a child who can't read it still gets out: every key except `H` closes the hint, and so does a click anywhere except on `? HINT`. `H` and `? HINT` go round the hints.
+- **Planted faults:** panel 12 px higher, hint too tall, no key to close, no panel background, answer missing when long, wrong answer said, click that does not close, Tab not stopped. `qa/math-variants.ts` or `qa/math-keys.ts` fails for each. For the click it stops with a timeout and prints no report.
+- **Keys and mouse again:** 675 answers from random keys, with hints opened and closed by all kinds of keys, held too: none wrong. Clicks on all six widgets never go through the panel. `qa/combat-recharge-math.ts`: PASS.
