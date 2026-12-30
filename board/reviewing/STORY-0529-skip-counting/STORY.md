@@ -43,7 +43,7 @@ The wrong step size; a missed carry (690 then 600, or 6100).
 
 ## Prerequisites
 
-- **2.NBT.A.2** in the game: 1.NBT.A.1. Source: none. The source has none. We put counting to 120 first.
+- **2.NBT.A.2** in the game: 1.NBT.B.2. Source: none. The source has none. We put tens and ones first, which comes after counting to 120.
 
 ## Widget
 

@@ -7,7 +7,7 @@ export const GRADE_2_SKILLS: Record<string, string[]> = {
   "2.OA.C.3": ["1.OA.D.7"],
   "2.OA.C.4": ["1.OA.D.7"],
   "2.NBT.A.1": ["1.NBT.B.2", "2.NBT.A.2"],
-  "2.NBT.A.2": ["1.NBT.A.1"],
+  "2.NBT.A.2": ["1.NBT.B.2"],
   "2.NBT.A.3": ["2.NBT.A.1"],
   "2.NBT.A.4": ["2.NBT.A.1"],
   "2.NBT.B.5": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "2.OA.B.2"],
