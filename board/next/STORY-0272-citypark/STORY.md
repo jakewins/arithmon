@@ -20,7 +20,7 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Data: map type should be route, is unset.
 - Doors that lead nowhere: citypark_house1.
 - Doors to: citypark_house1, leather_town, route2.
-- Trainers: `spyder_citypark_frances` (shybulb:8 shybulb:8); `spyder_citypark_bobette` (aardorn:10 aardorn:10); `spyder_citypark_edith` (squabbit:8 squabbit:8).
+- Trainers: `spyder_citypark_frances` (shybulb:8 shybulb:8); `spyder_citypark_bobette` (aardorn:10, once: the inventory adds up her two events, by A and by sight); `spyder_citypark_edith` (squabbit:8 squabbit:8).
 - Wild monsters from: `db/encounter/spyder_citypark.yaml`.
 - Sets: `citypark_cd1`, `citypark_cd2`, `citypark_potion1`, `citypark_potion2`, `citypark_restoration`.
 
