@@ -80,3 +80,7 @@ Frames with the processor slowed 4 times, 12 s on each of three maps: over 100 m
 ### Also run
 
 All cases of `map-faults.ts`. All 78 maps against the reviewed build: the same state, log and screenshots. On the development server: smoke, bedroom-intro, title-screen, citypark, paper-town-buildings, route2-environment, paper-scoop-intro.
+
+## 2026-12-30: Second review, passed
+
+`QA.md` has the evidence. The three todos are fixed. Baseline fact B3, how long the screen is black, differs here and on `main`: the coordinator decides where it belongs.

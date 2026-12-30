@@ -32,13 +32,13 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 8 | 65 | 25 | 0 |
+| Maps | 98 | 10 | 63 | 25 | 0 |
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
 | Actions | 87 | 12 | 29 | 25 | 21 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
-| Mechanics | 18 | 5 | 5 | 7 | 1 |
+| Mechanics | 18 | 6 | 4 | 7 | 1 |
 | Screens | 20 | 2 | 4 | 7 | 7 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -68,13 +68,13 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | bedroom | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | paper_scoop | matches |  | 27 | 27 / 0 / 0 | matches |  |
 | downstairs | matches |  | 12 | 12 / 0 / 0 | matches |  |
-| paper_town | differs |  | 53 | 53 / 0 / 0 | matches |  |
+| paper_town | matches |  | 53 | 53 / 0 / 0 | matches |  |
 | paper_rival_downstairs | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | paper_rival_bedroom | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | paper_rival_office | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | paper_manor | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
-| brideswood | differs |  | 7 | 7 / 0 / 0 | matches |  |
+| brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route1 | differs |  | 25 | 10 / 9 / 6 | matches | 2 |
 | cotton_town | differs |  | 48 | 30 / 15 / 3 | matches | 5 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
@@ -166,48 +166,42 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 ### Map notes
 
-- paper_town: map type should be town, is unset
-- brideswood: map type should be route, is unset
-- route1: map type should be route, is unset
-- cotton_town: map type should be town, is unset
-- route2: map type should be route, is unset
-- citypark: map type should be route, is unset
-- leather_town: map type should be town, is unset; map properties differ: north, east
-- route3: map type should be route, is unset; map properties differ: south, west
-- route4: map type should be route, is unset; map properties differ: east, west
-- flower_city: map type should be town, is unset; map properties differ: north, east, west
-- routea: map type should be route, is unset; map properties differ: north, south, slug
-- mansion: map type should be dungeon, is unset
-- mansion_basement: map type should be dungeon, is unset
-- mansion_top: map type should be dungeon, is unset
-- dojo1: map type should be dungeon, is unset
-- dojo2: map type should be dungeon, is unset
-- dojo3: map type should be dungeon, is unset
-- dojo4: map type should be dungeon, is unset
-- nimrod_bottom: map type should be dungeon, is unset
-- nimrod_room: map type should be dungeon, is unset
-- nimrod_middle: map type should be dungeon, is unset
-- nimrod_top: map type should be dungeon, is unset
-- dryadsgrove: map type should be route, is unset; map properties differ: east, slug
-- route5: map type should be route, is unset; map properties differ: south, east
-- timber_town: map type should be town, is unset; map properties differ: north, south
-- route6: map type should be route, is unset; map properties differ: south, west
-- candy_town: map type should be town, is unset; map properties differ: north, east
-- candy_port: inside should be false; map type should be town, is unset; map properties differ: north, east
-- diamond_hill: map type should be route, is unset; map properties differ: north, east, west
-- greenwash_greenhouse: map type should be dungeon, is unset
-- greenwash: map type should be dungeon, is unset
-- greenwash_level2: map type should be dungeon, is unset
-- greenwash_level3: map type should be dungeon, is unset
-- candy_hospital1: map type should be dungeon, is unset; map properties differ: slug
-- candy_hospital2: map type should be dungeon, is unset; map properties differ: slug
+- leather_town: map properties differ: north, east
+- route3: map properties differ: south, west
+- route4: map properties differ: east, west
+- flower_city: map properties differ: north, east, west
+- flower_petshop: map type should be notype, is shop
+- routea: map properties differ: north, south, slug
+- mansion: map type should be dungeon, is notype
+- mansion_basement: map type should be dungeon, is notype
+- mansion_top: map type should be dungeon, is notype
+- dojo1: map type should be dungeon, is notype
+- dojo2: map type should be dungeon, is notype
+- dojo3: map type should be dungeon, is notype
+- dojo4: map type should be dungeon, is notype
+- nimrod_bottom: map type should be dungeon, is notype
+- nimrod_room: map type should be dungeon, is notype
+- nimrod_middle: map type should be dungeon, is notype
+- nimrod_top: map type should be dungeon, is notype
+- dryadsgrove: map properties differ: east, slug
+- route5: map properties differ: south, east
+- timber_town: map properties differ: north, south
+- route6: map properties differ: south, west
+- candy_town: map properties differ: north, east
+- candy_port: inside should be false; map type should be town, is notype; map properties differ: north, east
+- diamond_hill: map properties differ: north, east, west
+- greenwash_greenhouse: map type should be dungeon, is notype
+- greenwash: map type should be dungeon, is notype
+- greenwash_level2: map type should be dungeon, is notype
+- greenwash_level3: map type should be dungeon, is notype
+- candy_hospital1: map type should be dungeon, is notype; map properties differ: slug
+- candy_hospital2: map type should be dungeon, is notype; map properties differ: slug
 - candy_hospital3: map properties differ: slug
-- routec: map type should be route, is unset; map properties differ: east, west, slug
-- dragonscave: map type should be dungeon, is unset; map properties differ: slug
-- cotton_tunnel: inside should be true; map type should be dungeon, is unset; map properties differ: slug, edges
-- omnichannel1: map type should be dungeon, is unset
-- routeb: map type should be route, is unset; map properties differ: slug
-- datacenter: map type should be dungeon, is unset
+- routec: map properties differ: east, west, slug
+- dragonscave: map type should be dungeon, is notype; map properties differ: slug
+- cotton_tunnel: inside should be true; map type should be dungeon, is notype; map properties differ: slug, edges
+- routeb: map properties differ: slug
+- datacenter: map type should be dungeon, is notype
 
 ## Events shared by many maps
 
@@ -349,7 +343,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
-| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve. |
+| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. Names match without case but dragonscave and dryadsgrove do not resolve. |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
 | tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
@@ -425,7 +419,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
 | animated-tiles | missing | Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play. |
 | placeholder-maps | differs | 51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist. |
-| data-by-hand | differs | Each new map means edits to maps.ts and OverworldScene.ts, so parallel map stories collide. |
+| data-by-hand | matches | scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in. |
 
 ## Screens
 
