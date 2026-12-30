@@ -65,6 +65,6 @@ the rule, or the whiteout comes twice. Keep these points:
 - [x] Lose to Billie in Paper Town and to a wild monster on Route 1. Both times the player wakes where upstream puts them and can walk on.
 - [x] The campaign file's events run after a map change and after loading a save.
 - [x] No event from the file logs an unknown name except those owned by later stories. The story journal lists them with their story.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

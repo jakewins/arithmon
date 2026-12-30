@@ -31,6 +31,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Monsters that are infected, cured and safe, or healthy. Spreading in battle and by contact as upstream has it.
 - `quarantine` moves infected monsters to a hidden box and back, some or all.
 - Show the illness on the monster's page.
+- `The cure!` in `spyder_candy_hospital3` sets `hospitalcure:yes` before its battle and inoculates the party after it. Our engine ends the
+  event of a lost battle (`src/game/event/lostBattle.ts`), so a loss would lose the cure for good. Upstream gives it.
 
 ## Baselines to capture
 

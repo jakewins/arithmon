@@ -57,3 +57,8 @@ There were none: no event in `public/assets/events` has the name or the work of 
 
 - The radio tower, Wanda and Saturn: we have no such maps yet. A unit test loses a battle under a lock.
 - A slow or phone browser. Every door now takes about a second longer.
+
+## 2026-12-30: review passed
+
+Rebased on STORY-0245, 0406 and 0251. In `OverworldScene` a held key does not end an event's walk while a map fades in, and a new
+game's picture is above the black of the fade. When STORY-0238 lands, `qa/clinic-whiteout-test.ts` must go to the nurse one tile further left.

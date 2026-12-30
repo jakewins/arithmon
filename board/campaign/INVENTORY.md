@@ -36,9 +36,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 271 | 231 | 1947 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 24 | 31 | 22 | 10 |
-| Conditions | 39 | 8 | 10 | 4 | 17 |
-| Mechanics | 19 | 6 | 6 | 6 | 1 |
+| Actions | 87 | 28 | 27 | 22 | 10 |
+| Conditions | 39 | 9 | 9 | 4 | 17 |
+| Mechanics | 19 | 6 | 8 | 5 | 0 |
 | Screens | 22 | 3 | 9 | 7 | 3 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -199,7 +199,6 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 - candy_hospital3: map properties differ: slug
 - routec: map properties differ: east, west, slug
 - dragonscave: map type should be dungeon, is notype; map properties differ: slug
-- cotton_tunnel: inside should be true; map type should be dungeon, is notype; map properties differ: slug, edges
 - routeb: map properties differ: slug
 - datacenter: map type should be dungeon, is notype
 
@@ -295,10 +294,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
 | evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
 | format_variable | differs | 10 | leather_gym, every map, clinics | Knows int and float, not -int. |
-| get_party_monster | differs | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Upstream stores the party's ids in iid_slot_0 and up. Ours reads other arguments and stores one variable. |
+| get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
 | get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | Always takes the first monster. Upstream opens a picker, with an optional filter. |
-| info | differs | 1 | clinics | Sets `level`, upstream sets `info_level`. |
+| info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
 | modify_bill | differs | 3 | clinics | No amount from a variable. |
@@ -316,7 +315,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment. |
 | random_integer | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
-| remove_monster | differs | 4 | nimrod_middle, dryadsgrove, every map and 1 more | No monster from a variable. |
+| remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
 | remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
 | remove_step_tracker | missing | 1 | every map | Registered, but only logs a warning. |
@@ -334,7 +333,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_monster_attribute | differs | 33 | paper_town, route2, wayfarer_inn1 and 6 more | Writes to the log only. |
 | set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | Always heals the player's whole party and ignores which monster was named. |
 | set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | Always clears the player's whole party and ignores which monster was named. |
-| set_party_status | differs | 1 | every map | Does nothing. Upstream records whether the party is healthy and what was lost. |
+| set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |
 | set_random_variable | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
 | set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
@@ -385,7 +384,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | has_kennel | unverified | 2 | candy_cafe |  |
 | has_monster | unverified | 34 | flower_city, flower_petshop, dryadsgrove and 3 more |  |
 | has_tuxepedia | unverified | 2 | cotton_tunnel |  |
-| kennel | differs | 3 | every map | Does not know hidden. |
+| kennel | matches | 3 | every map |  |
 | location_inside | unverified | 3 | every map |  |
 | location_type | unverified | 1 | every map |  |
 | money_is | differs | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | No amount from a variable. |
@@ -407,10 +406,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
 | character-paths | differs | findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around. |
 | draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
-| campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
+| campaign-events | differs | maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back eight of its 25 events until their stories: 0240, 0246, 0258, 0259. |
 | event-loop | matches | Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
-| whiteout | unverified | src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in a clinic too, and has no fade out (0239). A lost battle gives no reward, unlike upstream, by decision. |
+| whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
