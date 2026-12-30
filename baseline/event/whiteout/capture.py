@@ -1,10 +1,14 @@
 """capture.py <scene>: lose a battle, and follow the player until everything is quiet. See SCENES."""
 
+import signal
 import sys
 from typing import Any
 
 from driver import DriverError, Game
 from timeline import look
+
+# End the run if it hangs. SDL swallows a plain kill, but not this signal.
+signal.alarm(300)
 
 PAPER = ("spyder_bedroom.tmx", 3, 4)
 CAFE = ("spyder_cotton_cafe.tmx", 1, 10)
