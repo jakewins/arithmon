@@ -45,6 +45,24 @@ describe("2.NBT.A.3 problem generator", () => {
     expect(offered.length / shown.length).toBeGreaterThan(0.5);
   });
 
+  // Half of the time by design, because another mistake comes first on the same side.
+  it.each([
+    [
+      "of tens for a teen, 430 for 413",
+      /^\d?1[3-9]$/,
+      (n: string) => `${n.slice(0, -2)}${n.slice(-1)}0`,
+    ],
+    [
+      "of a teen for tens, 413 for 430",
+      /^\d?[3-9]0$/,
+      (n: string) => `${n.slice(0, -2)}1${n.slice(-2, -1)}`,
+    ],
+  ])("also offers the number %s", (_, pattern, toMistake) => {
+    const shown = withVariant("words_choose").filter(({ answer }) => pattern.test(answer));
+    const offered = shown.filter(({ choices, answer }) => choices.includes(toMistake(answer)));
+    expect(offered.length / shown.length).toBeGreaterThan(0.25);
+  });
+
   it("has no words on the choices, and a line of its own for the words", () => {
     const faulty = PROBLEMS.filter(
       ({ question, choices }) =>

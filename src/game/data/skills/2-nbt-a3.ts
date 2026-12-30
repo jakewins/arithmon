@@ -70,15 +70,18 @@ function mistakesFor(n: number): number[] {
   const rest = n % 100;
   const [hundreds, tens, ones] = [Math.floor(n / 100), Math.floor(rest / 10), rest % 10];
   const near = shuffle([n - 100, n + 100, n - 10, n + 10]);
-  if (n < 100) return [ones * 10 + tens, ...near];
+  // Thirteen and thirty sound alike.
+  const alike = tens === 1 && ones > 2 ? ones * 10 : tens > 2 && !ones ? 10 + tens : undefined;
+  const heard = alike ? [hundreds * 100 + alike] : [];
+  if (n < 100) return [...heard, ones * 10 + tens, ...near];
   return [
     // As it is heard: 7006 for seven hundred six.
     ...(rest && n < 1000 ? [Number(`${hundreds}00${rest}`)] : []),
     // Without the 0: 76.
     ...(rest && (!tens || !ones) ? [Number(`${hundreds}${tens || ""}${ones || ""}`)] : []),
-    // Two digits swapped: 760. A teen is also mixed up with its tens.
+    ...heard,
+    // Two digits swapped: 760.
     ...shuffle([hundreds * 100 + ones * 10 + tens, tens * 100 + hundreds * 10 + ones]),
-    ...(tens === 1 && ones > 2 ? [hundreds * 100 + ones * 10] : []),
     ...near,
   ];
 }
@@ -116,8 +119,10 @@ function readingHints(n: number): string[] {
   const [hundreds, rest] = [Math.floor(n / 100), n % 100];
   if (!hundreds) {
     const isTeen = n < 20;
-    const start = isTeen ? 'The end "teen" means\nten and more.' : 'The end "ty" means tens.';
     const [ten, ones] = [n - (n % 10), n % 10];
+    const start = isTeen
+      ? 'The end "teen" means\nten and more.'
+      : `The "ty" in ${numberWords(ten)}\nmeans tens.`;
     const last = ones ? `$${ten} + ${ones} = ${n}$.` : `${count(ten / 10, "ten")} is $${n}$.`;
     return [start, readRest(n), `${last}\n${answer}`];
   }
