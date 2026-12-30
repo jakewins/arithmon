@@ -1,13 +1,31 @@
 # QA: Items, the bag, shops and catching
 
-**Verdict: NEEDS FIX**
+**Verdict: PASS**
 
 - Baselines: baseline/item/{potion,revive,tuxeball}, baseline/ui/bag (upstream c6b44db1)
 - Our commit: ba51639, on main 0ad9a5c
 - QA by: the reviewer agent, who did not write the change
 
-Second review: 4f917a2, on main 1fa42ce. Todo 01 is fixed. Blocking now: todo 02, "It worked!" shows once for every map
-visited. The fault was already in ba51639 and the first review missed it.
+Third review: 5be5a1f, then rebased on main 2638ab1. Todos 01 and 02 are fixed.
+
+## Third review
+
+| Checked, with real keys                                                                  | Result                                                                            |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| "It worked!" after 0 to 7 map changes in Paper Town, after two on Route 1                | pass: one text, one press, then the player walks                                  |
+| After a battle won and one lost on Route 1, a reload and load, the nurse, in the bedroom | pass: the same                                                                    |
+| Bag opened 30 to 260 ms into a step, potion used                                         | pass: the step ends on its tile, the player walks on                              |
+| Shop, catching, recharge with the hint open (right and wrong answer)                     | pass. ENTER closes the hint and does not answer                                   |
+| Bubble after 6 doors                                                                     | pass: one listener, follows the player over a map change, gone when cleared       |
+| Music after doors, battle and load                                                       | pass: the tune of the map plays                                                   |
+| 31 curated scripts                                                                       | 29 pass. route2-billie-test and route2-trainers-test fail in the same way on main |
+
+After the last rebase: format, lint, tsc, 768 tests, math-keys (93 cases), shop-purchase-test and the recharge again.
+
+The lint rule catches `scene.events.on`, not `const { events } = scene` or `addListener`. It also refuses `game.events.on`,
+where its advice is wrong; nothing uses that today.
+
+Not checked: the pictures of STORY-0247 beyond the intro playthrough, sound by ear, touch.
 
 ## Second review
 
@@ -24,7 +42,7 @@ visited. The fault was already in ba51639 and the first review missed it.
 | Healing, reviving and catching in a battle, real keys                    | pass                                                                                                                                                      |
 | Saves of c874b0f, 0ad9a5c and 1fa42ce                                    | pass: items, money and party the same                                                                                                                     |
 | Turn-count test of STORY-0237                                            | pass: still refuses two actions, then counts a potion and an attack                                                                                       |
-| Item in the world, then walk                                             | **fails** after the first map change, todo 02                                                                                                             |
+| Item in the world, then walk                                             | failed after the first map change, todo 02. Fixed since                                                                                                   |
 
 Format, lint, tsc and 713 tests pass. Not checked again: the catch shares, the look of the bag and the inventory.
 Not checked: the code merged with main after 1fa42ce.

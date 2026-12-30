@@ -151,3 +151,8 @@ Texts opened, and presses until the player walks. The same script on the code wi
 | then after a battle                   | 7      | 1   |
 | after saving, reloading and loading   | 1      | 1   |
 | after the nurse in Cotton Town's cafe | 2      | 1   |
+
+## 2026-12-30: third review passed
+
+"It worked!" shows once in every case tried. Rebased on STORY-0506, 0507 and 0508 without conflicts, and the inventory
+is regenerated. See QA.md.

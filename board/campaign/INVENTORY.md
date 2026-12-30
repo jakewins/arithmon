@@ -36,8 +36,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 9 | 30 | 25 | 23 |
-| Conditions | 39 | 2 | 8 | 4 | 25 |
+| Actions | 87 | 10 | 30 | 25 | 22 |
+| Conditions | 39 | 3 | 8 | 4 | 24 |
 | Mechanics | 17 | 5 | 4 | 7 | 1 |
 | Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
@@ -46,7 +46,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Cutscenes | 16 | 4 | 0 | 12 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 2 | 0 | 6 | 0 |
-| Items | 73 | 6 | 8 | 59 | 0 |
+| Items | 73 | 31 | 42 | 0 | 0 |
 | Monsters | 261 | 261 | 0 | 0 | 0 |
 | Techniques | 235 | 37 | 190 | 8 | 0 |
 | Statuses | 30 | 0 | 0 | 28 | 2 |
@@ -274,7 +274,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | --- | --- | --- | --- | --- |
 | access_pc | differs | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more | Shows one line of text. No kennel, locker or withdraw and deposit. |
 | add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
-| add_item | unverified | 80 | paper_town, cotton_town, cotton_cafe and 23 more |  |
+| add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
 | add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | Keeps the exp and money factors on the monster, but rewards do not use them yet (0249). |
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
 | add_tech | missing | 12 | dojo2 | Not registered. An event that names it breaks. |
@@ -387,7 +387,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cooldown_days | missing | 2 | candy_town | Not registered. An event that names it breaks. |
 | current_state | unverified | 13 | dojo1, every map |  |
 | environment_is | unverified | 74 | paper_town, route1, cotton_town and 49 more |  |
-| has_item | unverified | 88 | cotton_town, cotton_artshop, flower_city and 7 more |  |
+| has_item | matches | 88 | cotton_town, cotton_artshop, flower_city and 7 more | For the player and for characters, with the optional comparison. |
 | has_kennel | unverified | 2 | candy_cafe |  |
 | has_monster | unverified | 34 | flower_city, flower_petshop, dryadsgrove and 3 more |  |
 | has_tuxepedia | unverified | 2 | cotton_tunnel |  |
@@ -418,7 +418,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
-| item-effects | differs | Heal, revive and capture exist. No morphs, techniques, boosts, held items, fishing or tools that clear a path. |
+| item-effects | differs | Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet. |
 | npc-wander | missing | Characters stand still. Affects create_npc with wander and char_wander. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
@@ -437,9 +437,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
 | monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it. |
-| bag | differs | BagScene has no use for key items, morphs or technique machines. |
+| bag | differs | BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items. |
 | journal | unverified | JournalScene |
-| shop | differs | ShopScene sells and buys items. No monster shop. |
+| shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
 | combat | unverified | CombatScene, with Dark Power and math problems by design |
 | level-up | unverified | LevelUpPopupScene |
 | save-and-load | unverified | One browser save. Upstream has slots. |
@@ -1501,78 +1501,78 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
 | friendship_scroll | matches | paper_town | db/item/friendship_scroll.yaml |  |
-| nu_phone | missing | cotton_town | db/item/nu_phone.yaml |  |
-| app_banking | missing | cotton_town | db/item/app_banking.yaml |  |
-| app_map | missing | cotton_town | db/item/app_map.yaml |  |
-| app_tuxepedia | missing | cotton_cafe | db/item/app_tuxepedia.yaml |  |
+| nu_phone | matches | cotton_town | db/item/nu_phone.yaml |  |
+| app_banking | matches | cotton_town | db/item/app_banking.yaml |  |
+| app_map | matches | cotton_town | db/item/app_map.yaml |  |
+| app_tuxepedia | matches | cotton_cafe | db/item/app_tuxepedia.yaml |  |
 | tuxeball | matches | cotton_scoop | db/item/tuxeball.yaml |  |
 | p_starry_night | matches | cotton_artshop | db/item/p_starry_night.yaml |  |
 | p_monsters_eyes | matches | cotton_artshop | db/item/ |  |
 | p_trepidation | matches | cotton_artshop | db/item/p_trepidation.yaml |  |
-| potion | differs | citypark | db/item/potion.yaml | effect: upstream heal 50 fixed, ours heal 20 fixed |
-| restoration | missing | citypark | db/item/restoration.yaml |  |
-| book_wishes | missing | citypark_house1 | db/item/book_wishes.yaml |  |
-| sledgehammer | missing | route3 | db/item/sledgehammer.yaml |  |
-| fishing_rod | missing | route3 | db/item/fishing_rod.yaml |  |
-| super_potion | differs | route4 | db/item/super_potion.yaml | effect: upstream heal 100 fixed, ours heal 60 fixed, cost: upstream 100, ours 200 |
-| boost_ranged | missing | route4 | db/item/boost_ranged.yaml |  |
-| dojo_pass | missing | flower_city | db/item/dojo_pass.yaml |  |
-| tea | missing | routea | db/item/tea.yaml |  |
-| cureall | missing | routea | db/item/cureall.yaml |  |
-| mystery_tea | missing | mansion | db/item/mystery_tea.yaml |  |
-| tm_ice_shield | missing | mansion_basement | db/item/tm_ice_shield.yaml |  |
-| tuxeball_grand | missing | mansion_basement | db/item/tuxeball_grand.yaml |  |
-| tm_ubuntu | missing | mansion_top | db/item/tm_ubuntu.yaml |  |
-| metal_berry | missing | mansion_top | db/item/metal_berry.yaml |  |
-| wood_berry | missing | dojo2 | db/item/wood_berry.yaml |  |
-| tm_all_in | missing | dojo3 | db/item/tm_all_in.yaml |  |
-| tm_blade | missing | dojo3 | db/item/tm_blade.yaml |  |
-| tm_panjandrum | missing | dojo3 | db/item/tm_panjandrum.yaml |  |
-| tm_shadow_boxing | missing | dojo3 | db/item/tm_shadow_boxing.yaml |  |
-| tm_scope | missing | dojo3 | db/item/tm_scope.yaml |  |
-| app_contacts | missing | timber_town | db/item/app_contacts.yaml |  |
-| surfboard | missing | timber_town | db/item/surfboard.yaml |  |
-| gold_pass | missing | timber_town | db/item/gold_pass.yaml |  |
-| shammer_fossil | missing | tunnel_below | db/item/shammer_fossil.yaml |  |
-| rhincus_fossil | missing | tunnel_below | db/item/rhincus_fossil.yaml |  |
-| ancient_egg | missing | candy_house3 | db/item/ancient_egg.yaml |  |
-| aardant | missing | greenwash | db/item/aardant.yaml |  |
-| tuxeball_candy | missing | cotton_tunnel | db/item/tuxeball_candy.yaml |  |
-| imperial_potion | missing | cotton_tunnel | db/item/imperial_potion.yaml |  |
-| imperial_tea | missing | cotton_tunnel | db/item/imperial_tea.yaml |  |
-| petrified_dung | missing | cotton_tunnel | db/item/petrified_dung.yaml |  |
-| raise_melee | missing | cotton_tunnel | db/item/raise_melee.yaml |  |
+| potion | matches | citypark | db/item/potion.yaml |  |
+| restoration | matches | citypark | db/item/restoration.yaml |  |
+| book_wishes | matches | citypark_house1 | db/item/book_wishes.yaml |  |
+| sledgehammer | differs | route3 | db/item/sledgehammer.yaml | effect not ported: remove_entity |
+| fishing_rod | differs | route3 | db/item/fishing_rod.yaml | effect not ported: fishing |
+| super_potion | matches | route4 | db/item/super_potion.yaml |  |
+| boost_ranged | differs | route4 | db/item/boost_ranged.yaml | effect not ported: buff ranged 0.2 |
+| dojo_pass | matches | flower_city | db/item/dojo_pass.yaml |  |
+| tea | differs | routea | db/item/tea.yaml | effect not ported: gain_xp 125 |
+| cureall | matches | routea | db/item/cureall.yaml |  |
+| mystery_tea | differs | mansion | db/item/mystery_tea.yaml | effect not ported: gain_xp 500 |
+| tm_ice_shield | differs | mansion_basement | db/item/tm_ice_shield.yaml | effect not ported: learn_tm ice_shield |
+| tuxeball_grand | matches | mansion_basement | db/item/tuxeball_grand.yaml |  |
+| tm_ubuntu | differs | mansion_top | db/item/tm_ubuntu.yaml | effect not ported: learn_tm ubuntu |
+| metal_berry | differs | mansion_top | db/item/metal_berry.yaml | effect not ported: switch_type metal |
+| wood_berry | differs | dojo2 | db/item/wood_berry.yaml | effect not ported: switch_type wood |
+| tm_all_in | differs | dojo3 | db/item/tm_all_in.yaml | effect not ported: learn_tm all_in |
+| tm_blade | differs | dojo3 | db/item/tm_blade.yaml | effect not ported: learn_tm blade |
+| tm_panjandrum | differs | dojo3 | db/item/tm_panjandrum.yaml | effect not ported: learn_tm panjandrum |
+| tm_shadow_boxing | differs | dojo3 | db/item/tm_shadow_boxing.yaml | effect not ported: learn_tm shadow_boxing |
+| tm_scope | differs | dojo3 | db/item/tm_scope.yaml | effect not ported: learn_tm scope |
+| app_contacts | matches | timber_town | db/item/app_contacts.yaml |  |
+| surfboard | matches | timber_town | db/item/surfboard.yaml |  |
+| gold_pass | matches | timber_town | db/item/gold_pass.yaml |  |
+| shammer_fossil | differs | tunnel_below | db/item/shammer_fossil.yaml | effect not ported: evolve |
+| rhincus_fossil | differs | tunnel_below | db/item/rhincus_fossil.yaml | effect not ported: evolve |
+| ancient_egg | matches | candy_house3 | db/item/ancient_egg.yaml |  |
+| aardant | matches | greenwash | db/item/aardant.yaml |  |
+| tuxeball_candy | matches | cotton_tunnel | db/item/tuxeball_candy.yaml |  |
+| imperial_potion | matches | cotton_tunnel | db/item/imperial_potion.yaml |  |
+| imperial_tea | differs | cotton_tunnel | db/item/imperial_tea.yaml | effect not ported: gain_xp 3000 |
+| petrified_dung | differs | cotton_tunnel | db/item/petrified_dung.yaml | effect not ported: evolve |
+| raise_melee | differs | cotton_tunnel | db/item/raise_melee.yaml | effect not ported: change_stat melee 0.05 |
 | spyder_pass | matches | omnichannel1 | db/item/spyder_pass.yaml |  |
-| revive | differs | cotton_scoop | db/item/revive.yaml | effect: upstream restore, heal 20 fixed, ours restore, heal 0.5, cost: upstream 1500, ours 100 |
-| miaow_milk | differs | cotton_scoop | db/item/miaow_milk.yaml | effect: upstream evolve, ours none |
-| pyramidion | differs | cotton_scoop | db/item/pyramidion.yaml | effect: upstream evolve, ours none |
-| ox_stick | differs | cotton_scoop | db/item/ox_stick.yaml | effect: upstream evolve, ours none |
-| tm_avalanche | differs | cotton_scoop | db/item/tm_avalanche.yaml | effect: upstream learn_tm avalanche, ours none, cost: upstream 2500, ours 2000 |
-| tm_blossom | differs | cotton_scoop | db/item/tm_blossom.yaml | effect: upstream learn_tm blossom, ours none, cost: upstream 2500, ours 1000 |
-| tuxeball_noble | missing | leather_scoop | db/item/tuxeball_noble.yaml |  |
-| tuxeball_lavish | missing | leather_scoop | db/item/tuxeball_lavish.yaml |  |
-| mega_potion | missing | flower_scoop | db/item/mega_potion.yaml |  |
-| tuxeball_majestic | missing | timber_scoop | db/item/tuxeball_majestic.yaml |  |
-| tuxeball_diurnal | missing | timber_scoop | db/item/tuxeball_diurnal.yaml |  |
-| tuxeball_nocturnal | missing | timber_scoop | db/item/tuxeball_nocturnal.yaml |  |
-| peace_lily | missing | candy_scoop | db/item/peace_lily.yaml |  |
-| lucky_bamboo | missing | candy_scoop | db/item/lucky_bamboo.yaml |  |
-| tm_frostbite | missing | candy_scoop | db/item/tm_frostbite.yaml |  |
-| tm_supernova | missing | candy_scoop | db/item/tm_supernova.yaml |  |
-| tm_vorpal | missing | candy_scoop | db/item/tm_vorpal.yaml |  |
-| tm_acid | missing | candy_scoop | db/item/tm_acid.yaml |  |
-| wood_booster | missing | paper_scoop | db/item/wood_booster.yaml |  |
-| water_booster | missing | paper_scoop | db/item/water_booster.yaml |  |
-| sweet_sand | missing | paper_scoop | db/item/sweet_sand.yaml |  |
-| metal_booster | missing | paper_scoop | db/item/metal_booster.yaml |  |
-| sea_girdle | missing | paper_scoop | db/item/sea_girdle.yaml |  |
-| earth_booster | missing | paper_scoop | db/item/earth_booster.yaml |  |
-| flintstone | missing | paper_scoop | db/item/flintstone.yaml |  |
-| thunderstone | missing | paper_scoop | db/item/thunderstone.yaml |  |
-| tectonic_drill | missing | paper_scoop | db/item/tectonic_drill.yaml |  |
-| stovepipe | missing | paper_scoop | db/item/stovepipe.yaml |  |
-| fire_booster | missing | paper_scoop | db/item/fire_booster.yaml |  |
-| booster_tech | missing | wayfarer_inn1 | db/item/booster_tech.yaml |  |
+| revive | matches | cotton_scoop | db/item/revive.yaml |  |
+| miaow_milk | differs | cotton_scoop | db/item/miaow_milk.yaml | effect not ported: evolve |
+| pyramidion | differs | cotton_scoop | db/item/pyramidion.yaml | effect not ported: evolve |
+| ox_stick | differs | cotton_scoop | db/item/ox_stick.yaml | effect not ported: evolve |
+| tm_avalanche | differs | cotton_scoop | db/item/tm_avalanche.yaml | effect not ported: learn_tm avalanche |
+| tm_blossom | differs | cotton_scoop | db/item/tm_blossom.yaml | effect not ported: learn_tm blossom |
+| tuxeball_noble | matches | leather_scoop | db/item/tuxeball_noble.yaml |  |
+| tuxeball_lavish | matches | leather_scoop | db/item/tuxeball_lavish.yaml |  |
+| mega_potion | matches | flower_scoop | db/item/mega_potion.yaml |  |
+| tuxeball_majestic | matches | timber_scoop | db/item/tuxeball_majestic.yaml |  |
+| tuxeball_diurnal | matches | timber_scoop | db/item/tuxeball_diurnal.yaml |  |
+| tuxeball_nocturnal | matches | timber_scoop | db/item/tuxeball_nocturnal.yaml |  |
+| peace_lily | differs | candy_scoop | db/item/peace_lily.yaml | effect not ported: evolve |
+| lucky_bamboo | differs | candy_scoop | db/item/lucky_bamboo.yaml | effect not ported: evolve |
+| tm_frostbite | differs | candy_scoop | db/item/tm_frostbite.yaml | effect not ported: learn_tm frostbite |
+| tm_supernova | differs | candy_scoop | db/item/tm_supernova.yaml | effect not ported: learn_tm supernova |
+| tm_vorpal | differs | candy_scoop | db/item/tm_vorpal.yaml | effect not ported: learn_tm vorpal |
+| tm_acid | differs | candy_scoop | db/item/tm_acid.yaml | effect not ported: learn_tm acid |
+| wood_booster | differs | paper_scoop | db/item/wood_booster.yaml | effect not ported: evolve |
+| water_booster | differs | paper_scoop | db/item/water_booster.yaml | effect not ported: evolve |
+| sweet_sand | differs | paper_scoop | db/item/sweet_sand.yaml | effect not ported: evolve |
+| metal_booster | differs | paper_scoop | db/item/metal_booster.yaml | effect not ported: evolve |
+| sea_girdle | differs | paper_scoop | db/item/sea_girdle.yaml | effect not ported: evolve |
+| earth_booster | differs | paper_scoop | db/item/earth_booster.yaml | effect not ported: evolve |
+| flintstone | differs | paper_scoop | db/item/flintstone.yaml | effect not ported: evolve |
+| thunderstone | differs | paper_scoop | db/item/thunderstone.yaml | effect not ported: evolve |
+| tectonic_drill | differs | paper_scoop | db/item/tectonic_drill.yaml | effect not ported: evolve |
+| stovepipe | differs | paper_scoop | db/item/stovepipe.yaml | effect not ported: evolve |
+| fire_booster | differs | paper_scoop | db/item/fire_booster.yaml | effect not ported: evolve |
+| booster_tech | differs | wayfarer_inn1 | db/item/booster_tech.yaml | effect not ported: evolve |
 
 ## Monsters
 
