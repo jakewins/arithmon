@@ -35,9 +35,9 @@ Fixing what the tool finds. See STORY-0503 to STORY-0507.
 
 ## Acceptance criteria
 
-- [ ] A test checks that every prerequisite id is registered, that there are no cycles, and that every node can be reached from the starting nodes.
-- [ ] The 14 existing nodes keep their ids and prerequisites.
-- [ ] `npx tsx qa/math-variants.ts 1.OA.C.6` saves an image for each variant and widget. It is expected to report the layout faults that STORY-0503 to STORY-0505 fix; list them in the journal.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] A test checks that every prerequisite id is registered, that there are no cycles, and that every node can be reached from the starting nodes.
+- [x] The 14 existing nodes keep their ids and prerequisites.
+- [x] `npx tsx qa/math-variants.ts 1.OA.C.6` saves an image for each variant and widget. It is expected to report the layout faults that STORY-0503 to STORY-0505 fix; list them in the journal.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
 - [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

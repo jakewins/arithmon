@@ -29,7 +29,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("always produces operands where the answer is correct", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
       const content = problem.question.content;
@@ -52,7 +52,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("keeps addition sums within 20", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const addMatch = content.match(/\$(\d+)\s*\+\s*(\d+)/);
@@ -69,7 +69,7 @@ describe("1.OA.C.6 problem generator", () => {
   });
 
   it("keeps subtraction results non-negative", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const subMatch = content.match(/\$(\d+)\s*-\s*(\d+)/);

@@ -7,11 +7,12 @@
  * real keys while each frame takes 150 ms. The submitted answer must be the same each time.
  */
 import type { Browser, Page } from "@playwright/test";
+import type { ProblemWidget } from "../src/game/data/problems";
 import { launchBrowser, openGame, setupGame, showProblem } from "./harness";
 
 interface KeyCase {
   name: string;
-  widget: { type: string; options: Record<string, unknown> };
+  widget: ProblemWidget;
   /** `"ArrowRight*4"` holds the key: one press and three repeats. */
   keys: string[];
   answer: unknown;
@@ -27,11 +28,11 @@ const KEY_CODES: Record<string, number> = {
   ArrowDown: 40,
 };
 
-const NUMERIC = {
+const NUMERIC: ProblemWidget = {
   type: "numeric-input",
   options: { answers: [{ value: 29, status: "correct" }] },
 };
-const NUMBER_LINE = {
+const NUMBER_LINE: ProblemWidget = {
   type: "number-line",
   options: { range: [0, 20], step: 1, labelStep: 5, answer: 3 },
 };
@@ -159,6 +160,7 @@ async function answerTo(
   await showProblem(page, {
     id: "qa-keys",
     standard: "QA",
+    variant: "qa",
     question: { content: "What is the answer?", widgets: { answer: keyCase.widget } },
     hints: [],
   });

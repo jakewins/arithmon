@@ -28,21 +28,23 @@ describe("1.OA.A.1 problem generator", () => {
   });
 
   it("answer matches the word problem arithmetic", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
-      const text = problem.question.content;
+      const text = problem.question.content.split("[[")[0]; // "[[☃ radio 1]]" has a number too
 
       // Extract numbers from the word problem text
       const numbers = [...text.matchAll(/\b(\d+)\b/g)].map((m) => parseInt(m[1]));
-      expect(numbers.length).toBeGreaterThanOrEqual(2);
+      expect(numbers).toHaveLength(2);
+      expect(Math.min(...numbers)).toBeGreaterThanOrEqual(1);
+      expect(Math.max(...numbers)).toBeLessThanOrEqual(20);
 
       // Answer should be within [0, 20]
       expect(answer).toBeGreaterThanOrEqual(0);
       expect(answer).toBeLessThanOrEqual(20);
 
       // Verify the answer is arithmetically correct based on problem type
-      if (text.includes("more.") && text.includes("How many more")) {
+      if (text.includes("How many more")) {
         // compare: big - small
         expect(answer).toBe(numbers[0] - numbers[1]);
       } else if (text.includes("gets") && text.includes("more")) {
@@ -57,6 +59,8 @@ describe("1.OA.A.1 problem generator", () => {
       } else if (text.includes("have now")) {
         // add-to variant
         expect(answer).toBe(numbers[0] + numbers[1]);
+      } else {
+        throw new Error(`Could not read: ${text}`);
       }
     }
   });

@@ -37,7 +37,7 @@ describe("1.NBT.B.3 problem generator", () => {
   });
 
   it("comparison answer matches the actual numeric comparison", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const nums = getNumbers(problem);
       if (!nums) continue; // skip number-line variants
@@ -51,7 +51,7 @@ describe("1.NBT.B.3 problem generator", () => {
   });
 
   it("comparison numbers are two-digit (10-99)", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const nums = getNumbers(generate());
       if (!nums) continue;
       const [left, right] = nums;
@@ -115,6 +115,15 @@ describe("1.NBT.B.3 problem generator", () => {
     }
   });
 
+  it("number-line answer is the number in the question", () => {
+    for (let i = 0; i < 1000; i++) {
+      const problem = generate();
+      const widget = Object.values(problem.question.widgets)[0];
+      if (widget.type !== "number-line") continue;
+      expect(problem.question.content).toContain(`$${widget.options.answer}$`);
+    }
+  });
+
   it("number-line problems mention 'number line' in the question", () => {
     for (let i = 0; i < 200; i++) {
       const problem = generate();
@@ -139,7 +148,7 @@ describe("1.NBT.B.3 problem generator", () => {
   });
 
   it("dropdown correct choice matches actual numeric comparison", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const widget = Object.values(problem.question.widgets)[0];
       if (widget.type !== "dropdown") continue;

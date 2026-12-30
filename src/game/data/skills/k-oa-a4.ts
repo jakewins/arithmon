@@ -44,6 +44,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "K.OA.A.4",
+    variant: "make_ten",
     question: {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

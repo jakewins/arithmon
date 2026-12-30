@@ -17,8 +17,8 @@ function randInt(min: number, max: number): number {
 
 let counter = 0;
 
-type Variant = "tens-ones" | "compose" | "radio";
-const VARIANTS: Variant[] = ["tens-ones", "compose", "radio"];
+type Variant = "tens_ones" | "compose" | "which_shows";
+const VARIANTS: Variant[] = ["tens_ones", "compose", "which_shows"];
 
 export function generate(): PerseusProblem {
   const target = randInt(10, 99);
@@ -28,11 +28,12 @@ export function generate(): PerseusProblem {
   const variant = VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
 
   switch (variant) {
-    case "tens-ones":
+    case "tens_ones":
       // "How many tens and ones in 47?" → dual-input (4, 7)
       return {
         id,
         standard: "1.NBT.B.2",
+        variant,
         question: {
           content: `**How many tens and ones in $${target}$?**\n\n[[☃ dual-input 1]]`,
           widgets: {
@@ -59,6 +60,7 @@ export function generate(): PerseusProblem {
       return {
         id,
         standard: "1.NBT.B.2",
+        variant,
         question: {
           content: `**What number has $${tens}$ tens and $${ones}$ ones?**\n\n[[☃ numeric-input 1]]`,
           widgets: {
@@ -77,7 +79,7 @@ export function generate(): PerseusProblem {
         ],
       };
 
-    case "radio": {
+    case "which_shows": {
       // "Which shows 62?" with choices like "6 tens 2 ones", "2 tens 6 ones", etc.
       const correctContent = `$${tens}$ tens $${ones}$ ones`;
       const distractorPairs = new Set<string>();
@@ -114,6 +116,7 @@ export function generate(): PerseusProblem {
       return {
         id,
         standard: "1.NBT.B.2",
+        variant,
         question: {
           content: `**Which shows $${target}$?**\n\n[[☃ radio 1]]`,
           widgets: {

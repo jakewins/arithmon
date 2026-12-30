@@ -15,7 +15,7 @@ describe("1.NBT.C.4 problem generator", () => {
   });
 
   it("answer is always the correct sum", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const match = content.match(/\$(\d+) \+ (\d+)\$/);
@@ -38,7 +38,7 @@ describe("1.NBT.C.4 problem generator", () => {
   });
 
   it("sum is always ≤ 99 and operands are valid", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const match = content.match(/\$(\d+) \+ (\d+)\$/);

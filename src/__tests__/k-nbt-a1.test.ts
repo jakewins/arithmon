@@ -15,7 +15,7 @@ describe("K.NBT.A.1 problem generator", () => {
   });
 
   it("target is always between 11 and 19", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       // Extract target from various formats
@@ -44,7 +44,7 @@ describe("K.NBT.A.1 problem generator", () => {
   });
 
   it("decompose variant has correct answer", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("= 10 +")) continue;
@@ -58,7 +58,7 @@ describe("K.NBT.A.1 problem generator", () => {
   });
 
   it("compose variant has correct answer", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("10 +") || !content.includes("= \\")) continue;
@@ -72,7 +72,7 @@ describe("K.NBT.A.1 problem generator", () => {
   });
 
   it("tens-ones variant has correct dual-input answer", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("How many tens")) continue;
@@ -87,7 +87,7 @@ describe("K.NBT.A.1 problem generator", () => {
   });
 
   it("radio variant has exactly one correct choice", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("Which shows")) continue;

@@ -32,7 +32,7 @@ describe("1.OA.B.4 problem generator", () => {
   });
 
   it("answer equals minuend minus subtrahend", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
       const content = problem.question.content;
@@ -63,7 +63,7 @@ describe("1.OA.B.4 problem generator", () => {
   });
 
   it("minuend is between 5 and 20", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
       const content = problem.question.content;

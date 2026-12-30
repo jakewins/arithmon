@@ -94,6 +94,7 @@ export function generate(): PerseusProblem {
     return {
       id,
       standard: "1.OA.D.7",
+      variant: isTrue ? "true_equation" : "false_equation",
       question: {
         content: `**Is $${eq.left} = ${eq.right}$ true or false?** [[☃ answer]]`,
         widgets: { answer: widget },
@@ -122,6 +123,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.OA.D.7",
+    variant: isTrue ? "true_equation" : "false_equation",
     question: {
       content: `**Is this equation true or false?**\n\n$$${eq.left} = ${eq.right}$$\n\n[[☃ radio 1]]`,
       widgets: { "radio 1": widget },

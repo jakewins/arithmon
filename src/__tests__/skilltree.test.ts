@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from "vitest";
-import { SkillTree, type SkillNode } from "../game/skilltree";
+import { SKILL_NODES, SkillTree, type SkillNode } from "../game/skilltree";
 import type { GameSession } from "../game/session";
 
 type TestId = "A" | "B" | "C";
@@ -45,6 +45,7 @@ function makeGenerator(standard: string) {
   return () => ({
     id: `${standard}-${++counter}`,
     standard,
+    variant: "add",
     question: {
       content: `What is $1 + 1$?\n\n[[☃ numeric-input 1]]`,
       widgets: {
@@ -215,5 +216,33 @@ describe("SkillTree Leitner progression", () => {
     }
 
     expect(tree.isUnlocked("C")).toBe(false);
+  });
+});
+
+describe("SKILL_NODES", () => {
+  const ids = SKILL_NODES.map((node) => node.id);
+
+  it("has each id once", () => {
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it("has a node for every prerequisite", () => {
+    const missing = SKILL_NODES.flatMap((node) => node.prerequisites).filter(
+      (id) => !ids.includes(id),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  // A cycle, and all that depends on it, can never open, so this also finds cycles.
+  it("opens every node from the starting nodes", () => {
+    const open = new Set<string>();
+    let sizeBefore: number;
+    do {
+      sizeBefore = open.size;
+      for (const { id, prerequisites } of SKILL_NODES) {
+        if (prerequisites.every((prerequisite) => open.has(prerequisite))) open.add(id);
+      }
+    } while (open.size > sizeBefore);
+    expect(ids.filter((id) => !open.has(id))).toEqual([]);
   });
 });

@@ -89,6 +89,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "K.OA.A.5",
+    variant: isAddition ? "add" : "subtract",
     question: {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

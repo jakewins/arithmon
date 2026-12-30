@@ -3,7 +3,11 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import type { Scene } from "phaser";
+import type { PerseusProblem } from "../src/game/data/problems";
 import type { ProbedMoves } from "../src/game/moveProbe";
+
+export type { PerseusProblem };
 
 export interface DebugEvent {
   type: string;
@@ -35,23 +39,13 @@ export interface SetupGameOptions {
   variables?: Record<string, string | null>;
 }
 
-/** Problem data passed to showProblem. Matches PerseusProblem from src/game/data/problems.ts */
-export interface PerseusProblem {
-  id: string;
-  standard: string;
-  question: {
-    content: string;
-    widgets: Record<string, unknown>;
-  };
-  hints: { content: string }[];
-}
-
 /** Minimal typing for the debug bridge exposed as window.A in the game. */
 interface DebugBridgeAPI {
   ready: boolean;
   events: readonly DebugEvent[];
   clearEvents(): void;
   getState(): Record<string, unknown>;
+  getActiveScene(): Scene | null;
   interact(): Promise<void>;
   walkTo(x: number, y: number, facing?: string): Promise<void>;
   walkStep(dir: "up" | "down" | "left" | "right"): Promise<{ tileX: number; tileY: number }>;
@@ -318,10 +312,7 @@ export async function setupGame(page: Page, opts: SetupGameOptions = {}): Promis
 
 /** Launch MathProblemScene with a specific problem, bypassing combat/encounter flow. */
 export async function showProblem(page: Page, problem: PerseusProblem): Promise<void> {
-  await page.evaluate(
-    (p) => window.A!.showProblem(p as unknown as Parameters<typeof window.A.showProblem>[0]),
-    problem,
-  );
+  await page.evaluate((p) => window.A!.showProblem(p), problem);
 }
 
 /** Type an answer into the math problem scene via the debug bridge. */

@@ -72,6 +72,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "K.OA.A.3",
+    variant: "find_pair",
     question: {
       content: `**Which pair of numbers makes $${target}$?**\n\n[[☃ radio 1]]`,
       widgets: {

@@ -47,6 +47,7 @@ describe("gradeProblem", () => {
     const problem = {
       id: "p",
       standard: "X",
+      variant: "add",
       question: { content: "", widgets: { "widget 1": widget } },
       hints: [],
     };

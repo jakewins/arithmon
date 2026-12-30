@@ -15,7 +15,7 @@ describe("1.NBT.C.5 problem generator", () => {
   });
 
   it("answer is always base ± 10", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const baseMatch = content.match(/than \$(\d+)\$/) || content.match(/at \$(\d+)\$/);
@@ -37,7 +37,7 @@ describe("1.NBT.C.5 problem generator", () => {
   });
 
   it("base and answer are always in valid range", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const baseMatch = content.match(/than \$(\d+)\$/) || content.match(/at \$(\d+)\$/);

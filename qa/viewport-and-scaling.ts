@@ -277,6 +277,7 @@ async function checkUiScenes() {
     const sampleProblem: PerseusProblem = {
       id: "qa.sample.add",
       standard: "K.OA.A.1",
+      variant: "qa",
       question: {
         content: "What is 2 + 3?",
         widgets: {

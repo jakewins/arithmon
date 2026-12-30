@@ -76,6 +76,7 @@ export function generate(): PerseusProblem {
     return {
       id,
       standard: "1.OA.B.4",
+      variant: "missing_addend",
       question: {
         content: phrasing,
         widgets: { answer: widget },
@@ -109,6 +110,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.OA.B.4",
+    variant: "missing_addend",
     question: {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

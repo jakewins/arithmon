@@ -28,7 +28,7 @@ describe("K.OA.A.4 problem generator", () => {
   });
 
   it("answer always sums with the known number to make 10", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
       const content = problem.question.content;
@@ -48,7 +48,7 @@ describe("K.OA.A.4 problem generator", () => {
   });
 
   it("answer is always between 0 and 9", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const answer = getAnswer(generate());
       expect(answer).toBeGreaterThanOrEqual(0);
       expect(answer).toBeLessThanOrEqual(9);

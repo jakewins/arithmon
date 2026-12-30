@@ -1,0 +1,14 @@
+import type { SkillNode, SkillNodeId } from "../../skilltree";
+import { generate as generate1NBTB2 } from "./1-nbt-b2";
+import { generate as generate1NBTB3 } from "./1-nbt-b3";
+import { generate as generate1NBTC5 } from "./1-nbt-c5";
+import { generate as generate1NBTC4 } from "./1-nbt-c4";
+
+export type Node1NbtId = "1.NBT.B.2" | "1.NBT.B.3" | "1.NBT.C.5" | "1.NBT.C.4";
+
+export const NODES_1_NBT: SkillNode<Node1NbtId, SkillNodeId>[] = [
+  { id: "1.NBT.B.2", prerequisites: ["K.NBT.A.1"], generate: generate1NBTB2 },
+  { id: "1.NBT.B.3", prerequisites: ["1.NBT.B.2"], generate: generate1NBTB3 },
+  { id: "1.NBT.C.5", prerequisites: ["1.NBT.B.2"], generate: generate1NBTC5 },
+  { id: "1.NBT.C.4", prerequisites: ["1.NBT.B.2", "1.OA.C.6"], generate: generate1NBTC4 },
+];

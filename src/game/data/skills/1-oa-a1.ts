@@ -28,7 +28,7 @@ const OBJECTS = [
   "books",
 ];
 
-type ProblemType = "add-to" | "take-from" | "put-together" | "compare";
+type ProblemType = "add_to" | "take_from" | "put_together" | "compare";
 
 interface WordProblem {
   text: string;
@@ -47,7 +47,7 @@ function generateAddTo(): WordProblem {
     text: `${name} has ${a} ${obj}. ${name} gets ${b} more. How many ${obj} does ${name} have now?`,
     answer: total,
     hint: `You need to add: $${a} + ${b}$.`,
-    type: "add-to",
+    type: "add_to",
   };
 }
 
@@ -62,7 +62,7 @@ function generateTakeFrom(): WordProblem {
     text: `${name} has ${a} ${obj}. ${name} ${verb} ${b}. How many ${obj} are left?`,
     answer,
     hint: `You need to subtract: $${a} - ${b}$.`,
-    type: "take-from",
+    type: "take_from",
   };
 }
 
@@ -78,7 +78,7 @@ function generatePutTogether(): WordProblem {
     text: `There are ${a} ${color1} ${obj} and ${b} ${color2} ${obj}. How many ${obj} are there in all?`,
     answer: total,
     hint: `Put the groups together: $${a} + ${b}$.`,
-    type: "put-together",
+    type: "put_together",
   };
 }
 
@@ -129,6 +129,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.OA.A.1",
+    variant: wp.type,
     question: {
       content: `${wp.text}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

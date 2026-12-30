@@ -1,46 +1,34 @@
 import { gradeProblem, type Answer, type GradeResult, type PerseusProblem } from "./data/problems";
-import { generate as generateKOAA5 } from "./data/skills/k-oa-a5";
-import { generate as generateKOAA2 } from "./data/skills/k-oa-a2";
-import { generate as generateKOAA4 } from "./data/skills/k-oa-a4";
-import { generate as generateKOAA3 } from "./data/skills/k-oa-a3";
-import { generate as generateKNBTA1 } from "./data/skills/k-nbt-a1";
-import { generate as generate1OAC6 } from "./data/skills/1-oa-c6";
-import { generate as generate1OAB4 } from "./data/skills/1-oa-b4";
-import { generate as generate1OAD7 } from "./data/skills/1-oa-d7";
-import { generate as generate1OAD8 } from "./data/skills/1-oa-d8";
-import { generate as generate1NBTB2 } from "./data/skills/1-nbt-b2";
-import { generate as generate1OAA1 } from "./data/skills/1-oa-a1";
-import { generate as generate1NBTB3 } from "./data/skills/1-nbt-b3";
-import { generate as generate1NBTC5 } from "./data/skills/1-nbt-c5";
-import { generate as generate1NBTC4 } from "./data/skills/1-nbt-c4";
+import { NODES_K, type NodeKId } from "./data/skills/nodes-k";
+import { NODES_1_OA, type Node1OaId } from "./data/skills/nodes-1-oa";
+import { NODES_1_NBT, type Node1NbtId } from "./data/skills/nodes-1-nbt";
+import { NODES_2_OA, type Node2OaId } from "./data/skills/nodes-2-oa";
+import { NODES_2_NBT, type Node2NbtId } from "./data/skills/nodes-2-nbt";
+import { NODES_2_MD, type Node2MdId } from "./data/skills/nodes-2-md";
 import { session, type GameSession, type SkillState } from "./session";
 
 export type { SkillState };
 
 /** Union of all skill node IDs currently handled by the game. */
-export type SkillNodeId =
-  | "K.OA.A.5"
-  | "K.OA.A.2"
-  | "K.OA.A.4"
-  | "K.OA.A.3"
-  | "K.NBT.A.1"
-  | "1.OA.C.6"
-  | "1.OA.B.4"
-  | "1.OA.D.7"
-  | "1.OA.D.8"
-  | "1.NBT.B.2"
-  | "1.OA.A.1"
-  | "1.NBT.B.3"
-  | "1.NBT.C.5"
-  | "1.NBT.C.4";
+export type SkillNodeId = NodeKId | Node1OaId | Node1NbtId | Node2OaId | Node2NbtId | Node2MdId;
 
-export interface SkillNode<Id extends string = SkillNodeId> {
+export interface SkillNode<Id extends string = SkillNodeId, PrerequisiteId extends string = Id> {
   id: Id;
   /** IDs of prerequisite nodes that must be at box >= 2 to unlock this node. */
-  prerequisites: Id[];
+  prerequisites: PrerequisiteId[];
   /** Generates a problem for this skill. */
   generate: () => PerseusProblem;
 }
+
+/** Every skill in the game. To add one, edit only the node list of its grade and domain. */
+export const SKILL_NODES: SkillNode[] = [
+  ...NODES_K,
+  ...NODES_1_OA,
+  ...NODES_1_NBT,
+  ...NODES_2_OA,
+  ...NODES_2_NBT,
+  ...NODES_2_MD,
+];
 
 const BOX_WEIGHT = [1, 2, 4, 8, 16] as const;
 
@@ -162,104 +150,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
 export function createSkillTree(gameSession: GameSession): SkillTree {
   const tree = new SkillTree(gameSession);
 
-  // Register the K.OA.A.5 node (no prerequisites — it's the starting skill)
-  tree.register({
-    id: "K.OA.A.5",
-    prerequisites: [],
-    generate: generateKOAA5,
-  });
-
-  // Register K.OA.A.2 — unlocks once K.OA.A.5 reaches box >= 2
-  tree.register({
-    id: "K.OA.A.2",
-    prerequisites: ["K.OA.A.5"],
-    generate: generateKOAA2,
-  });
-
-  // Register K.OA.A.4 — unlocks once K.OA.A.2 reaches box >= 2
-  tree.register({
-    id: "K.OA.A.4",
-    prerequisites: ["K.OA.A.2"],
-    generate: generateKOAA4,
-  });
-
-  // Register K.OA.A.3 — unlocks once K.OA.A.2 reaches box >= 2
-  tree.register({
-    id: "K.OA.A.3",
-    prerequisites: ["K.OA.A.2"],
-    generate: generateKOAA3,
-  });
-
-  // Register K.NBT.A.1 — unlocks once both K.OA.A.3 and K.OA.A.4 reach box >= 2
-  tree.register({
-    id: "K.NBT.A.1",
-    prerequisites: ["K.OA.A.3", "K.OA.A.4"],
-    generate: generateKNBTA1,
-  });
-
-  // Register 1.OA.C.6 — unlocks once K.OA.A.2 reaches box >= 2
-  tree.register({
-    id: "1.OA.C.6",
-    prerequisites: ["K.OA.A.2"],
-    generate: generate1OAC6,
-  });
-
-  // Register 1.OA.B.4 — unlocks once 1.OA.C.6 reaches box >= 2
-  tree.register({
-    id: "1.OA.B.4",
-    prerequisites: ["1.OA.C.6"],
-    generate: generate1OAB4,
-  });
-
-  // Register 1.OA.D.7 — unlocks once 1.OA.C.6 reaches box >= 2
-  tree.register({
-    id: "1.OA.D.7",
-    prerequisites: ["1.OA.C.6"],
-    generate: generate1OAD7,
-  });
-
-  // Register 1.OA.D.8 — unlocks once 1.OA.C.6 reaches box >= 2
-  tree.register({
-    id: "1.OA.D.8",
-    prerequisites: ["1.OA.C.6"],
-    generate: generate1OAD8,
-  });
-
-  // Register 1.NBT.B.2 — unlocks once K.NBT.A.1 reaches box >= 2
-  tree.register({
-    id: "1.NBT.B.2",
-    prerequisites: ["K.NBT.A.1"],
-    generate: generate1NBTB2,
-  });
-
-  // Register 1.NBT.B.3 — unlocks once 1.NBT.B.2 reaches box >= 2
-  tree.register({
-    id: "1.NBT.B.3",
-    prerequisites: ["1.NBT.B.2"],
-    generate: generate1NBTB3,
-  });
-
-  // Register 1.NBT.C.5 — unlocks once 1.NBT.B.2 reaches box >= 2
-  tree.register({
-    id: "1.NBT.C.5",
-    prerequisites: ["1.NBT.B.2"],
-    generate: generate1NBTC5,
-  });
-
-  // Register 1.NBT.C.4 — unlocks once both 1.NBT.B.2 and 1.OA.C.6 reach box >= 2
-  tree.register({
-    id: "1.NBT.C.4",
-    prerequisites: ["1.NBT.B.2", "1.OA.C.6"],
-    generate: generate1NBTC4,
-  });
-
-  // Register 1.OA.A.1 — unlocks once both 1.OA.C.6 and 1.OA.D.8 reach box >= 2
-  tree.register({
-    id: "1.OA.A.1",
-    prerequisites: ["1.OA.C.6", "1.OA.D.8"],
-    generate: generate1OAA1,
-  });
-
+  for (const node of SKILL_NODES) tree.register(node);
   return tree;
 }
 

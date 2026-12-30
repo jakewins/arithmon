@@ -40,6 +40,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-numeric-${question.length}`,
         standard: "1.OA.A.1",
+        variant: "qa",
         question: {
           content: question,
           widgets: {
@@ -56,6 +57,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-radio-${question.length}`,
         standard: "1.OA.A.1",
+        variant: "qa",
         question: {
           content: question,
           widgets: {
@@ -79,6 +81,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-dual-${question.length}`,
         standard: "1.NBT.B.2",
+        variant: "qa",
         question: {
           content: question,
           widgets: {
@@ -98,6 +101,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-comparison-${question.length}`,
         standard: "1.NBT.B.3",
+        variant: "qa",
         question: {
           content: question,
           widgets: {
@@ -114,6 +118,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-numberline-${question.length}`,
         standard: "2.MD.B.6",
+        variant: "qa",
         question: {
           content: question,
           widgets: {
@@ -130,6 +135,7 @@ function buildProblem(widget: string, question: string): PerseusProblem {
       return {
         id: `qa-spacing-dropdown-${question.length}`,
         standard: "1.OA.D.7",
+        variant: "qa",
         question: {
           content: question,
           widgets: {

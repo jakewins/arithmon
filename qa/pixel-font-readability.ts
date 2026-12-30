@@ -253,6 +253,7 @@ async function checkMathProblem(page: Page): Promise<void> {
     window.A!.showProblem({
       id: "qa-pixel-font",
       standard: "1.OA.A.1",
+      variant: "qa",
       question: {
         content: "What is 7 + 5?",
         widgets: {

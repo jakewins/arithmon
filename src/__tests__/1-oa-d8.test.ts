@@ -28,7 +28,7 @@ describe("1.OA.D.8 problem generator", () => {
   });
 
   it("answer is correct for all equation forms", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getAnswer(problem);
       const content = problem.question.content;

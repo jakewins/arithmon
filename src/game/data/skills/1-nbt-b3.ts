@@ -19,13 +19,13 @@ function pick<T>(arr: T[]): T {
 
 let counter = 0;
 
-type Variant = "tens-differ" | "ones-differ" | "equal";
+type Variant = "compare_tens" | "compare_ones" | "compare_equal";
 
 function pickVariant(): Variant {
   const r = Math.random();
-  if (r < 0.4) return "tens-differ";
-  if (r < 0.8) return "ones-differ";
-  return "equal";
+  if (r < 0.4) return "compare_tens";
+  if (r < 0.8) return "compare_ones";
+  return "compare_equal";
 }
 
 function compare(a: number, b: number): ">" | "=" | "<" {
@@ -60,7 +60,7 @@ export function generate(): PerseusProblem {
     let right: number;
 
     switch (variant) {
-      case "tens-differ": {
+      case "compare_tens": {
         const tensA = randInt(1, 9);
         let tensB = randInt(1, 9);
         while (tensB === tensA) tensB = randInt(1, 9);
@@ -68,7 +68,7 @@ export function generate(): PerseusProblem {
         right = tensB * 10 + randInt(0, 9);
         break;
       }
-      case "ones-differ": {
+      case "compare_ones": {
         const tens = randInt(1, 9);
         const onesA = randInt(0, 9);
         let onesB = randInt(0, 9);
@@ -77,7 +77,7 @@ export function generate(): PerseusProblem {
         right = tens * 10 + onesB;
         break;
       }
-      case "equal": {
+      case "compare_equal": {
         left = randInt(10, 99);
         right = left;
         break;
@@ -101,6 +101,7 @@ export function generate(): PerseusProblem {
     return {
       id,
       standard: "1.NBT.B.3",
+      variant,
       question: {
         content: phrasing,
         widgets: { answer: widget },
@@ -125,6 +126,7 @@ export function generate(): PerseusProblem {
     return {
       id,
       standard: "1.NBT.B.3",
+      variant: "place_number",
       question: {
         content: `${phrasing}\n\n[[☃ number-line 1]]`,
         widgets: { "number-line 1": widget },
@@ -144,7 +146,7 @@ export function generate(): PerseusProblem {
   let right: number;
 
   switch (variant) {
-    case "tens-differ": {
+    case "compare_tens": {
       // Ensure tens digits are different
       const tensA = randInt(1, 9);
       let tensB = randInt(1, 9);
@@ -155,7 +157,7 @@ export function generate(): PerseusProblem {
       right = tensB * 10 + onesB;
       break;
     }
-    case "ones-differ": {
+    case "compare_ones": {
       // Same tens digit, different ones
       const tens = randInt(1, 9);
       const onesA = randInt(0, 9);
@@ -165,7 +167,7 @@ export function generate(): PerseusProblem {
       right = tens * 10 + onesB;
       break;
     }
-    case "equal": {
+    case "compare_equal": {
       left = randInt(10, 99);
       right = left;
       break;
@@ -183,6 +185,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.NBT.B.3",
+    variant,
     question: {
       content: `${phrasing}\n\n[[☃ comparison 1]]`,
       widgets: {

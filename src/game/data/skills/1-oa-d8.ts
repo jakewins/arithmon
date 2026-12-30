@@ -15,12 +15,12 @@ function pick<T>(arr: T[]): T {
 }
 
 type Form =
-  | "add-missing-second"
-  | "add-missing-first"
-  | "sub-missing-sub"
-  | "sub-missing-min"
-  | "add-missing-sum"
-  | "sub-missing-diff";
+  | "add_missing_second"
+  | "add_missing_first"
+  | "sub_missing_sub"
+  | "sub_missing_min"
+  | "add_missing_sum"
+  | "sub_missing_diff";
 
 interface Equation {
   display: string;
@@ -30,53 +30,53 @@ interface Equation {
 
 function generateEquation(): Equation {
   const form = pick<Form>([
-    "add-missing-second",
-    "add-missing-first",
-    "sub-missing-sub",
-    "sub-missing-min",
-    "add-missing-sum",
-    "sub-missing-diff",
+    "add_missing_second",
+    "add_missing_first",
+    "sub_missing_sub",
+    "sub_missing_min",
+    "add_missing_sum",
+    "sub_missing_diff",
   ]);
 
   const blank = pick(["?", "_"]);
 
   switch (form) {
-    case "add-missing-second": {
+    case "add_missing_second": {
       // a + ? = c
       const c = randInt(2, 20);
       const a = randInt(0, c);
       const answer = c - a;
       return { display: `$${a} + ${blank} = ${c}$`, answer, form };
     }
-    case "add-missing-first": {
+    case "add_missing_first": {
       // ? + b = c
       const c = randInt(2, 20);
       const b = randInt(0, c);
       const answer = c - b;
       return { display: `$${blank} + ${b} = ${c}$`, answer, form };
     }
-    case "sub-missing-sub": {
+    case "sub_missing_sub": {
       // a - ? = c
       const a = randInt(2, 20);
       const c = randInt(0, a);
       const answer = a - c;
       return { display: `$${a} - ${blank} = ${c}$`, answer, form };
     }
-    case "sub-missing-min": {
+    case "sub_missing_min": {
       // ? - b = c
       const b = randInt(1, 19);
       const c = randInt(0, 20 - b);
       const answer = b + c;
       return { display: `$${blank} - ${b} = ${c}$`, answer, form };
     }
-    case "add-missing-sum": {
+    case "add_missing_sum": {
       // a + b = ?
       const sum = randInt(2, 20);
       const a = randInt(0, sum);
       const b = sum - a;
       return { display: `$${a} + ${b} = ${blank}$`, answer: sum, form };
     }
-    case "sub-missing-diff": {
+    case "sub_missing_diff": {
       // a - b = ?
       const a = randInt(2, 20);
       const b = randInt(0, a);
@@ -110,6 +110,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.OA.D.8",
+    variant: eq.form,
     question: {
       content: `**Find the missing number:**\n\n${eq.display}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

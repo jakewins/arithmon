@@ -84,6 +84,7 @@ export function generate(): PerseusProblem {
   return {
     id,
     standard: "1.NBT.C.4",
+    variant: isTensVariant ? "add_tens" : "add_ones",
     question: {
       content: `${phrasing}\n\n[[☃ ${widgetKey}]]`,
       widgets: { [widgetKey]: widget },

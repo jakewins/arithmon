@@ -15,7 +15,7 @@ describe("1.NBT.B.2 problem generator", () => {
   });
 
   it("target is always between 10 and 99", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       let target: number;
@@ -36,7 +36,7 @@ describe("1.NBT.B.2 problem generator", () => {
   });
 
   it("tens-ones variant has correct dual-input answer", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("How many tens")) continue;
@@ -51,7 +51,7 @@ describe("1.NBT.B.2 problem generator", () => {
   });
 
   it("compose variant has correct numeric-input answer", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("What number has")) continue;
@@ -66,7 +66,7 @@ describe("1.NBT.B.2 problem generator", () => {
   });
 
   it("radio variant has exactly one correct choice", () => {
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       if (!content.includes("Which shows")) continue;

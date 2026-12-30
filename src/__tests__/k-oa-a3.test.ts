@@ -18,7 +18,7 @@ describe("K.OA.A.3 problem generator", () => {
   });
 
   it("always has exactly one correct choice that sums to the target", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
 
@@ -44,7 +44,7 @@ describe("K.OA.A.3 problem generator", () => {
   });
 
   it("wrong choices do not sum to the target", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const content = problem.question.content;
       const target = parseInt(content.match(/makes \$(\d+)\$/)![1], 10);
@@ -64,7 +64,7 @@ describe("K.OA.A.3 problem generator", () => {
   });
 
   it("target is always between 2 and 10", () => {
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 1000; i++) {
       const content = generate().question.content;
       const target = parseInt(content.match(/makes \$(\d+)\$/)![1], 10);
       expect(target).toBeGreaterThanOrEqual(2);

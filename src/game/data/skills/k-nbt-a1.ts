@@ -17,8 +17,8 @@ function randInt(min: number, max: number): number {
 
 let counter = 0;
 
-type Variant = "decompose" | "compose" | "tens-ones" | "radio";
-const VARIANTS: Variant[] = ["decompose", "compose", "tens-ones", "radio"];
+type Variant = "decompose" | "compose" | "tens_ones" | "which_shows";
+const VARIANTS: Variant[] = ["decompose", "compose", "tens_ones", "which_shows"];
 
 export function generate(): PerseusProblem {
   const target = randInt(11, 19);
@@ -32,6 +32,7 @@ export function generate(): PerseusProblem {
       return {
         id,
         standard: "K.NBT.A.1",
+        variant,
         question: {
           content: `**$${target} = 10 + \\ ?$**\n\n[[☃ numeric-input 1]]`,
           widgets: {
@@ -52,6 +53,7 @@ export function generate(): PerseusProblem {
       return {
         id,
         standard: "K.NBT.A.1",
+        variant,
         question: {
           content: `**$10 + ${ones} = \\ ?$**\n\n[[☃ numeric-input 1]]`,
           widgets: {
@@ -67,11 +69,12 @@ export function generate(): PerseusProblem {
         ],
       };
 
-    case "tens-ones":
+    case "tens_ones":
       // "How many tens and ones in 16?" → dual-input (1, 6)
       return {
         id,
         standard: "K.NBT.A.1",
+        variant,
         question: {
           content: `**How many tens and ones in $${target}$?**\n\n[[☃ dual-input 1]]`,
           widgets: {
@@ -90,7 +93,7 @@ export function generate(): PerseusProblem {
         ],
       };
 
-    case "radio": {
+    case "which_shows": {
       // "Which shows 13?" with choices like "10+3", "10+4", "10+2"
       const correctContent = `$10 + ${ones}$`;
       const distractors = new Set<number>();
@@ -113,6 +116,7 @@ export function generate(): PerseusProblem {
       return {
         id,
         standard: "K.NBT.A.1",
+        variant,
         question: {
           content: `**Which shows $${target}$?**\n\n[[☃ radio 1]]`,
           widgets: {

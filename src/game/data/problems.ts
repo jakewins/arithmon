@@ -75,6 +75,8 @@ export type ProblemWidget =
 export interface PerseusProblem {
   id: string;
   standard: string;
+  /** The kind of problem within the skill, such as `"add"`. Snake case, without the widget. */
+  variant: string;
   question: {
     /** Markdown with $LaTeX$ and [[☃ widget-id]] placeholders */
     content: string;

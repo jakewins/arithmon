@@ -57,7 +57,7 @@ describe("1.OA.D.7 problem generator", () => {
   });
 
   it("true equations actually balance", () => {
-    for (let i = 0; i < 300; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getCorrectAnswer(problem);
       if (answer !== "True") continue;
@@ -68,13 +68,25 @@ describe("1.OA.D.7 problem generator", () => {
   });
 
   it("false equations do not balance", () => {
-    for (let i = 0; i < 300; i++) {
+    for (let i = 0; i < 1000; i++) {
       const problem = generate();
       const answer = getCorrectAnswer(problem);
       if (answer !== "False") continue;
 
       const { left, right } = parseEquation(problem.question.content);
       expect(evalSide(left)).not.toBe(evalSide(right));
+    }
+  });
+
+  it("keeps numbers within 20 and sides within 22", () => {
+    for (let i = 0; i < 1000; i++) {
+      const { left, right } = parseEquation(generate().question.content);
+      for (const side of [left, right]) {
+        // STORY-0510 brings this down to 20.
+        expect(evalSide(side)).toBeLessThanOrEqual(22);
+        expect(evalSide(side)).toBeGreaterThanOrEqual(0);
+        for (const n of side.match(/\d+/g)!) expect(Number(n)).toBeLessThanOrEqual(20);
+      }
     }
   });
 
