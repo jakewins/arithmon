@@ -164,6 +164,11 @@ mechanics:
       status: matches,
       note: "src/game/world/walker.ts, for the player and the characters.",
     }
+  draw-order:
+    {
+      status: differs,
+      note: "src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match.",
+    }
   campaign-events:
     {
       status: missing,

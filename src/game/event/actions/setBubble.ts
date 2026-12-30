@@ -2,6 +2,7 @@ import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { onSceneEvent } from "../../sceneEvents";
 import { session } from "../../session";
+import { BUBBLE_DEPTH } from "../../world/drawOrder";
 
 const BUBBLES = [
   "angry",
@@ -20,8 +21,6 @@ const BUBBLES = [
 
 /** From the top of the tile to the bottom of the bubble. */
 const GAP = 3;
-/** In front of the whole map, but behind the tint of `set_layer`. */
-const DEPTH = 40;
 
 export function preloadBubbles(scene: Phaser.Scene): void {
   for (const name of BUBBLES) {
@@ -39,7 +38,7 @@ const TILE_SIZE = 16;
  */
 function showBubble(character: Phaser.GameObjects.Sprite, name: string): () => void {
   const { scene } = character;
-  const bubble = scene.add.image(0, 0, `bubble-${name}`).setOrigin(0.5, 1).setDepth(DEPTH);
+  const bubble = scene.add.image(0, 0, `bubble-${name}`).setOrigin(0.5, 1).setDepth(BUBBLE_DEPTH);
   const follow = () => {
     const tileX = Math.floor((character.x - TILE_SIZE / 2) / TILE_SIZE + EPSILON);
     const tileY = Math.floor(character.y / TILE_SIZE + EPSILON);

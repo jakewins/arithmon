@@ -9,6 +9,7 @@ import { debugFlags } from "./combat/techniqueExecutor";
 import { encounterDebugFlags } from "./data/encounters";
 import { getInventoryItems, addItem } from "./item/inventory";
 import { markSeen, markCaught } from "./model/monsterRegistry";
+import { TINT_DEPTH } from "./world/drawOrder";
 
 /**
  * Scenes implement this to contribute their state to `A.getState()`.
@@ -664,7 +665,7 @@ export class DebugBridge {
       const overlay = scene.add
         .rectangle(0, 0, cam.width, cam.height, color, parts[3] / 255)
         .setOrigin(0, 0)
-        .setDepth(50)
+        .setDepth(TINT_DEPTH)
         .setScrollFactor(0);
       (scene as unknown as Record<string, unknown>)[OVERLAY_KEY] = overlay;
     }

@@ -2,6 +2,7 @@ import type { EventAction, EventContext, Direction, NpcState } from "../types";
 import { registerAction } from "../registry";
 import { getNpc, npcHasFacings } from "../../data/npcs";
 import { ART_WAIT, createWalkAnims, hasCharacterArt, loadCharacterArt } from "../characterArt";
+import { sortByFeet } from "../../world/drawOrder";
 
 const TILE_SIZE = 16;
 
@@ -36,6 +37,7 @@ function showNpc(scene: Phaser.Scene, npc: NpcState): void {
   // As upstream (map/view.py, _position_surfaces): a picture starts at its tile's left edge, and
   // one taller than a tile starts half its height above the tile.
   sprite.setOrigin(TILE_SIZE / 2 / sprite.width, sprite.height > TILE_SIZE ? 0.5 : 0);
+  sortByFeet(sprite);
   sprite.setVisible(true);
 }
 
@@ -69,7 +71,7 @@ class CreateNpcAction implements EventAction {
     }
     const pixelX = this.tileX * TILE_SIZE + TILE_SIZE / 2;
     const sprite = ctx.scene.add.sprite(pixelX, this.tileY * TILE_SIZE, NO_PICTURE);
-    sprite.setDepth(5).setVisible(false);
+    sprite.setVisible(false);
 
     const npc: NpcState = {
       slug: this.slug,

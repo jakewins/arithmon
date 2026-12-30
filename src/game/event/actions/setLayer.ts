@@ -1,5 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { TINT_DEPTH } from "../../world/drawOrder";
 
 /** Key used to store the overlay rectangle on the scene for later removal. */
 const OVERLAY_KEY = "__layerOverlay";
@@ -44,7 +45,7 @@ class SetLayerAction implements EventAction {
       const overlay = ctx.scene.add
         .rectangle(0, 0, cam.width, cam.height, color, this.rgba.a / 255)
         .setOrigin(0, 0)
-        .setDepth(50)
+        .setDepth(TINT_DEPTH)
         .setScrollFactor(0);
 
       scene[OVERLAY_KEY] = overlay;

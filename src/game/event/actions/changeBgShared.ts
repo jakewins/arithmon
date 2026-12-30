@@ -4,6 +4,7 @@
  */
 
 import { SCREEN_W, SCREEN_H } from "../../screen";
+import { PICTURE_DEPTH } from "../../world/drawOrder";
 
 /** Plain colors for backgrounds that have no picture loaded. */
 const COLORS: Record<string, number> = {
@@ -17,9 +18,6 @@ const COLORS: Record<string, number> = {
 
 const BACKDROP_KEY = "__changeBgBackdrop";
 const OVERLAY_KEY = "__changeBgOverlay";
-
-/** In front of the map, the bubbles and the tint, but behind the dialog box. */
-const BACKDROP_DEPTH = 60;
 
 export interface Picture {
   texture: string;
@@ -104,14 +102,14 @@ export function showPicture(
   if (scene.textures?.exists(background)) {
     stash[BACKDROP_KEY] = scene.add
       .image(x, y, background)
-      .setDepth(BACKDROP_DEPTH)
+      .setDepth(PICTURE_DEPTH)
       .setScrollFactor(0);
   } else {
     const color = COLORS[background] ?? COLORS.black;
     scene.cameras.main.setBackgroundColor(color);
     stash[BACKDROP_KEY] = scene.add
       .rectangle(x, y, SCREEN_W, SCREEN_H, color)
-      .setDepth(BACKDROP_DEPTH)
+      .setDepth(PICTURE_DEPTH)
       .setScrollFactor(0);
   }
   const backdrop = stash[BACKDROP_KEY];
@@ -123,7 +121,7 @@ export function showPicture(
   stash[OVERLAY_KEY] = scene.add
     .image(x + picture.offsetX, y + picture.offsetY, picture.texture, picture.frame)
     .setScale(picture.scale ?? 1)
-    .setDepth(BACKDROP_DEPTH + 1)
+    .setDepth(PICTURE_DEPTH + 1)
     .setScrollFactor(0);
   return backdrop;
 }

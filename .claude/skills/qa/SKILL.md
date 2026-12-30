@@ -122,4 +122,4 @@ Cover these by hand when they apply:
 - It ignores NPCs as obstacles. An NPC that stands in the only path shows up only as an NPC difference.
 - It does not run events. A trigger that locks or moves the player is a B-numbered fact.
 - It does not check which way the player must face to use a door, or faces on arrival.
-- It does not see draw order. See step 4.
+- It does not see draw order. `npx tsx qa/draw-order.ts [map ...]` checks that. Look at the pictures of step 4 too.

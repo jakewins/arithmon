@@ -42,6 +42,7 @@ import { updateSaveLocation, saveGame } from "../save";
 import { consumeSavedLocation } from "../save";
 import { onSceneEvent } from "../sceneEvents";
 import { rescueTile } from "../world/rescue";
+import { createMapLayers, sortByFeet } from "../world/drawOrder";
 
 const TILE_SIZE = 16;
 
@@ -122,6 +123,7 @@ function drawWalker(
 ): void {
   const { x, y } = walkerPosition(walker);
   sprite.setPosition(Math.round(x * TILE_SIZE) + TILE_SIZE / 2, Math.round(y * TILE_SIZE));
+  sortByFeet(sprite);
   if (!animation) return;
   if (walker.step) {
     sprite.anims.play(`${animation}-${walker.facing}`, true);
@@ -349,21 +351,11 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     this.collision = buildCollision(this.cache.tilemap.get(mapDef.jsonKey).data as TiledMap);
 
-    // Create tile layers — pass all tilesets so any layer can use any tile.
-    // A layer named "Above Player" (any case) draws above the player; a
-    // layer named "Ground" is remembered for grass-encounter tile lookups.
-    for (const layerData of map.layers) {
-      const layer = map.createLayer(layerData.name, tilesets)!;
-      if (layerData.name.toLowerCase() === "above player") {
-        layer.setDepth(10);
-      }
-    }
+    createMapLayers(map, tilesets);
 
     // Player — use the session template to pick the spritesheet
     const playerTexture = session.player.template;
     this.player = this.add.sprite(0, 0, playerTexture, FACING_FRAMES[this.spawnFacing]);
-    this.player.setDepth(5);
-
     drawLook(this.player, playerTexture, this.spawnFacing);
     restorePlayerBubble(this.player);
 
