@@ -1,9 +1,9 @@
-# QA: Nu Phone, part 1: the phone in the pause menu and its map
+# QA: Nu Phone: the menu, the map, the bank and the radio
 
-**Verdict for part 1: PASS.** The story stays open for part 2: bank, contacts and radio.
+**Verdict: PASS.** The contacts are STORY-0415.
 
-- Baseline: baseline/ui/phone, baseline/ui/phone-map
-- Our commit: part 1 of STORY-0265 on `main` 32e9b79c, with the small fixes in the commit of this file
+- Baseline: baseline/ui/phone, phone-map, phone-banking, radio, and the radios of baseline/map/spyder_paper_rival_bedroom and spyder_leather_house1
+- Our commit: part 1 as it went to `main`, and part 2 on `main` c99ce788
 - QA by: the reviewer agent, who did not write the change
 
 Real keys in headless Chromium. "Hangs" are stops of 150 to 500 ms, about one each 0.8 s.
@@ -12,8 +12,8 @@ Real keys in headless Chromium. "Hangs" are stops of 150 to 500 ms, about one ea
 | --------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | phone B1 fourth line        | pass        | qa/menu.png. Without the phone the line is not there                                                               |
 | phone B2 heading            | pass        | Cotton Town has the network; a house there, Route 1 and Route 2 have "No Signal"                                   |
-| phone B3, B4 apps           | pass        | qa/phone.png. MAP APP only, until part 2                                                                           |
-| phone B5 description        | pass        | of MAP APP                                                                                                         |
+| phone B3, B4 apps           | pass        | qa/phone.png: BANK APP, then MAP APP                                                                               |
+| phone B5 description        | pass        | of both apps                                                                                                       |
 | phone B6 cursor             | pass        | picture, name, and round again                                                                                     |
 | phone B7, B8 texts          | pass        | "GPS tracker not updating." and "Unable to uninstall the app.", then the phone with the cursor in its place        |
 | phone B9 cancel             | pass        | back to NU PHONE                                                                                                   |
@@ -26,6 +26,14 @@ Real keys in headless Chromium. "Hangs" are stops of 150 to 500 ms, about one ea
 | phone-map B6, B7 keys       | pass        | the order of the marks, round at the ends; left, right and confirm do nothing                                      |
 | phone-map B8 no town        | pass        | see phone B7                                                                                                       |
 | phone-map B9 saved          | pass        | save, reload and load keep the towns and their order                                                               |
+| phone-banking B1 to B3 page | pass        | qa/bank.png. Only the buttons that are possible. Without a bill, no line and no button for one                     |
+| phone-banking B4 amount     | pass        | qa/bank-amount.png. From 450 at most 400, from 50 or 80 nothing                                                    |
+| phone-banking B5 move       | pass        | 450 and 0 became 50 and 400, and the phone is there again                                                          |
+| phone-banking B6 bills      | not checked | nothing in our game makes a bill, as healing is free. Unit tests pay one                                           |
+| radio B1 to B5              | pass        | qa/radio.png, keys as recorded                                                                                     |
+| radio B6 app                | not checked | nothing gives it, not built                                                                                        |
+| rival's radio B6 to B11     | pass        | the text for 5, 9, 13, 17, 22 and 2 o'clock; 94.6, 94.4, and the text by itself on the way back                    |
+| Leather Town's radio B7     | pass        | the same hours. The afternoon has its song, decided in STORY-0274                                                  |
 
 ## A save from before
 
@@ -52,6 +60,20 @@ upstream.
   full speed and 12 with a processor eight times slower.
 - `qa/pc-storage-test`, because the storage now shares `ui/views.ts`: OK.
 - The mouse does nothing here, as in the other menus.
+
+## The bank
+
+- Two random runs of 55 s from the same start, one with hangs, tapped, held and mashed: wallet and bank together stayed the same at each step, none went
+  below 0, and money moved only in hundreds.
+- A save without a bank loads with 0 there and its wallet unchanged. 300 put away is still there after save, reload and load.
+- `$999999999` fits in both lines. Outside towns, clinics and shops BANK APP says "No Signal".
+- The shops, `ShopScene` and `item/shop.ts`, never read the bank.
+- `qa/shop-purchase-test` and `qa/pc-storage-test`, which use the same number window: OK.
+
+## The radio
+
+Nothing overlaps or is cut off, with and without the longest texts, at 256x144, 400x300, 375x667, 768x432 and 1920x1080. After 25 s of mashed keys with hangs the
+player could leave and walk.
 
 ## Fixed by the reviewer
 

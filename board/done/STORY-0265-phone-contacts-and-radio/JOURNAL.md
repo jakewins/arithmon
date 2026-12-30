@@ -62,3 +62,7 @@ As upstream: money moves in hundreds, so the rest below 100 stays where it is.
 - The real save of the player. Old saves were made by taking the new fields out of a new one.
 - Sounds were not listened to.
 - On the smallest windows (256x144, 400x300) the small letters are hard to read. Nothing overlaps or is cut off.
+
+## 2026-12-30: part 2 reviewed, passed
+
+By an agent that did not write it: `QA.md`. In the merge with the shops, `NumberPicker` keeps the window that the shops share. The story is done.
