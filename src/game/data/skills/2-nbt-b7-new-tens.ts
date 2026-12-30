@@ -54,7 +54,7 @@ function pickTask(isPlus: boolean, kind: Kind): Task {
 }
 
 /** The new hundred, in the words of 2.NBT.B.8. `end` has it already. */
-function makeHundred(tens: number, more: number, end: number): string[] {
+export function makeHundred(tens: number, more: number, end: number): string[] {
   const rest = digitOf(end, 10);
   return [
     `${count(tens, 10)} and $${more}$ more\nis $${tens + more}$ tens.`,

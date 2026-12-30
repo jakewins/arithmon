@@ -12,11 +12,13 @@ From the Learning Commons Knowledge Graph v1.18.0 (CC BY 4.0). See `board/math/S
 
 ## Numbers and problem types
 
-**Numbers:** Three or four numbers, each 10-99; total at most 396.
+**Numbers:** Three or four numbers from 11 on. The total is at most 99, except in about 5% of the problems, where it is at most 190.
 
-- Three numbers.
-- Four numbers.
+- Three numbers: about 80%.
+- Four numbers: about 20%. Two new tens or more: about 5%.
 - At least half have two ones digits that make ten.
+
+**Changed on 2026-12-30, before it was built.** The story had a total of up to 396. The player is in first grade, so the coordinator asked for small numbers, often with two that make a round ten, and few problems with several new tens.
 
 ## Example problems
 
@@ -58,8 +60,8 @@ Stories 0500-0506, 0538. In the 2.NBT lane, do one story at a time, in number or
 
 ## Acceptance criteria
 
-- [ ] The question fits on 2 lines.
-- [ ] All three-number and four-number hints use a right order and right partial sums (10,000 samples).
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.NBT.B.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] The question fits on 2 lines.
+- [x] All three-number and four-number hints use a right order and right partial sums (10,000 samples).
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.NBT.B.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

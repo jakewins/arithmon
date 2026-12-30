@@ -136,7 +136,7 @@ const PLACE = "(?: (?:in|on|by) a [a-z]+)?";
 
 /** Question patterns with a rule for the answer. `n` has the numbers in the pattern's groups. */
 const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => string | number][] = [
-  [/^(?:What is|Solve:) (\d+ [+-] \d+)\??$/, (_, __, [, sum]) => valueOf(sum)],
+  [/^(?:What is|Solve:) (\d+(?: [+-] \d+)+)\??$/, (_, __, [, sum]) => valueOf(sum)],
   [/^(?:Show|Find) (\d+ [+-] \d+) on the number line\.$/, (_, __, [, sum]) => valueOf(sum)],
   [/^(?:Place|Find) (\d+) on the number line\.$/, ([n]) => n],
   [/^What number added to (\d+) makes (\d+)\?$/, ([part, whole]) => whole - part],
@@ -414,6 +414,7 @@ export function falseStatements(text: string, answer: string): string[] {
     /take away (\d+)(?: more)?:\s+first (\d+), then (\d+)/gi,
     ([n, first, rest]) => Number(n) === Number(first) + Number(rest),
   );
+  check(/(\d+) and (\d+) make (\d+)\b/g, ([a, b, sum]) => Number(a) + Number(b) === Number(sum));
   check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
   check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));
   check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
