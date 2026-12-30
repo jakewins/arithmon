@@ -48,14 +48,11 @@ class StartBattleAction implements EventAction {
     const partyDef = getNpcParty(this.npcSlug);
 
     let enemyParty: Monster[];
-    let goldReward: number;
 
     if (dynamicParty && dynamicParty.length > 0) {
       enemyParty = dynamicParty;
-      goldReward = partyDef?.goldReward ?? 0;
     } else if (partyDef) {
       enemyParty = partyDef.monsters.map((e) => Monster.spawn(e.slug, e.level));
-      goldReward = partyDef.goldReward;
     } else {
       console.warn(`start_battle: no party for NPC "${this.npcSlug}"`);
       this.done = true;
@@ -92,7 +89,6 @@ class StartBattleAction implements EventAction {
       isWild: false,
       enemyParty,
       trainerName,
-      goldReward,
       environment: session.environment,
     });
 
@@ -100,9 +96,9 @@ class StartBattleAction implements EventAction {
       const combatScene = ctx.scene.scene.get("CombatScene");
       const outcome = combatScene?.data?.get("outcome") as string | undefined;
 
-      if (outcome === "win" || outcome === "lose") {
+      if (outcome === "win" || outcome === "lose" || outcome === "draw") {
         const won = outcome === "win";
-        const result = won ? "won" : "lost";
+        const result = outcome === "draw" ? "draw" : won ? "won" : "lost";
         session.battleResults.push({
           opponent: this.npcSlug,
           outcome: result,
@@ -111,8 +107,10 @@ class StartBattleAction implements EventAction {
           timestamp: Date.now() / 1000,
         });
         ctx.variables.set("battle_last_result", result);
-        ctx.variables.set("battle_last_winner", won ? "player" : this.npcSlug);
-        ctx.variables.set("battle_last_loser", won ? this.npcSlug : "player");
+        if (result !== "draw") {
+          ctx.variables.set("battle_last_winner", won ? "player" : this.npcSlug);
+          ctx.variables.set("battle_last_loser", won ? this.npcSlug : "player");
+        }
         ctx.variables.set("battle_last_trainer", this.npcSlug);
       }
 

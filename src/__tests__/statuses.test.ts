@@ -81,13 +81,13 @@ describe("technique executor", () => {
     debugFlags.forceStatusApply = false;
   });
 
-  it("damage effect deducts HP and emits a damage event", () => {
+  it("damage effect deducts HP", () => {
     const att = Monster.spawn("rockitten", 5);
     const def = Monster.spawn("grintot", 5);
     const hp0 = def.currentHp;
 
-    const events = executeTechnique(att, def, TECHNIQUES["ram"], true);
-    expect(events.some((e) => e.type === "damage")).toBe(true);
+    const events = executeTechnique(att, def, TECHNIQUES["ram"]);
+    expect(events.some((e) => (e.damage ?? 0) > 0)).toBe(true);
     // STORY-0233: executor returns events whose `apply` closures perform
     // the model mutation. Drain to land them on the live model.
     for (const e of events) e.apply?.();
@@ -99,7 +99,7 @@ describe("technique executor", () => {
     const att = Monster.spawn("budaye", 5);
     const def = Monster.spawn("ignibus", 5);
 
-    const events = executeTechnique(att, def, TECHNIQUES["poisonSting"], true);
+    const events = executeTechnique(att, def, TECHNIQUES["poisonSting"]);
     for (const e of events) e.apply?.();
     expect(hasStatus(def, "poisoned")).toBe(true);
   });
@@ -110,7 +110,7 @@ describe("technique executor", () => {
     const def = Monster.spawn("ignibus", 5);
     const hp0 = def.currentHp;
 
-    const events = executeTechnique(att, def, TECHNIQUES["lullaby"], true);
+    const events = executeTechnique(att, def, TECHNIQUES["lullaby"]);
     for (const e of events) e.apply?.();
     expect(hasStatus(def, "sleep")).toBe(true);
     expect(def.currentHp).toBe(hp0);

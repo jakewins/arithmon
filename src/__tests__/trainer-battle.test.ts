@@ -35,15 +35,12 @@ describe("Trainer battle restrictions", () => {
     // Reset and check intro
     const m = new CombatMachine(player, enemy, party, inventory, false, enemyParty, "Silver");
     const events = m.intro();
-    expect(events[0].message).toBe("Trainer Silver wants to battle!");
+    expect(events[0].message).toBe("Silver wants to battle!");
   });
 
-  it("fleeing always fails in trainer battles", () => {
-    const events = machine.submitAction({ type: "run" });
-    expect(events.some((e) => e.message === "Can't escape from a trainer battle!")).toBe(true);
-    // Should return to DECISION, not END
+  it("running is refused", () => {
+    expect(machine.submitAction({ type: "run" })).toEqual([]);
     expect(machine.state).toBe("DECISION");
-    expect(machine.outcome).toBeNull();
   });
 
   it("capture is blocked in trainer battles", () => {
@@ -88,6 +85,7 @@ describe("Multi-monster enemy party", () => {
     enemy1 = Monster.spawn("budaye", 3);
     enemy2 = Monster.spawn("ignibus", 3);
     enemyParty = [enemy1, enemy2];
+    enemy1.speed = enemy2.speed = 1000; // They act last.
     machine = new CombatMachine(
       player,
       enemy1,

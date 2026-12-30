@@ -1,5 +1,12 @@
-import { describe, it, expect, vi } from "vitest";
-import { calculateDamage, rollAccuracy, rollFleeChance } from "../game/combat/formula";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import {
+  actionSpeed,
+  calculateDamage,
+  experienceFor,
+  prizeFor,
+  rollAccuracy,
+  rollFlee,
+} from "../game/combat/formula";
 import { Monster } from "../game/model/Monster";
 import { TECHNIQUES } from "../game/data/techniques";
 
@@ -62,6 +69,51 @@ describe("calculateDamage", () => {
   });
 });
 
+/** Numbers that upstream's running game gave: baseline/battle/battle-flow B4. */
+describe("worked examples from the baselines", () => {
+  it.each([
+    ["ram", "cataspike", 144, 13],
+    ["ram", "rockitten", 91, 41],
+    ["mudslide", "grintot", 128, 43],
+    ["mudslide", "cataspike", 141, 39],
+    ["assault", "rockitten", 75, 56],
+  ])("%s on %s with armour %i takes %i", (technique, target, armor, lost) => {
+    const attacker = Monster.spawn("rockitten", 10);
+    attacker.melee = 147;
+    const defender = Monster.spawn(target, 10);
+    defender.armor = armor;
+    const tech = TECHNIQUES[technique];
+    const power = tech.effects.flatMap((e) => (e.kind === "damage" ? [e.power] : []))[0];
+    expect(calculateDamage(attacker, tech, defender, power).damage).toBe(lost);
+  });
+
+  // baseline/mechanic/experience, battle/wild-route1 and battle/first_fight_billie.
+  it.each([
+    ["a wild Cataspike on Route 1", 3, 3, 0, 1, 27, 0],
+    ["a wild Pairagrin on Route 1", 4, 3, 0, 1, 48, 0],
+    ["Billie's first monster", 5, 5, 10, 1, 125, 50],
+    ["Graf's Cardiling", 7, 5, 10, 1, 245, 70],
+    ["Graf's Cardiling, hurt by two", 7, 5, 10, 2, 122, 70],
+    ["a level 20 Rockat with factor 3", 20, 3, 0, 1, 1200, 0],
+  ])("%s", (_name, level, exp, money, attackers, xp, prize) => {
+    const loser = Monster.spawn("cardiling", level);
+    loser.expModifier = exp;
+    loser.moneyModifier = money;
+    expect(experienceFor(loser, attackers)).toBe(xp);
+    expect(prizeFor(loser)).toBe(prize);
+  });
+
+  it("a fast technique makes a monster act later", () => {
+    const monster = Monster.spawn("rockitten", 10);
+    monster.speed = 100;
+    monster.dodge = 100;
+    // assault is fast, ram normal and mudslide extremely slow.
+    expect(["assault", "ram", "mudslide"].map((t) => actionSpeed(monster, TECHNIQUES[t]))).toEqual([
+      126, 101, 26,
+    ]);
+  });
+});
+
 describe("rollAccuracy", () => {
   it("returns true when random is below accuracy", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.5);
@@ -76,25 +128,21 @@ describe("rollAccuracy", () => {
   });
 });
 
-describe("rollFleeChance", () => {
-  it("succeeds when random is below flee chance", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.3);
-    // chance = 0.4 + 0.15 * (1 + 5 - 5) = 0.4 + 0.15 = 0.55
-    expect(rollFleeChance(1, 5, 5)).toBe(true);
+describe("rollFlee", () => {
+  afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("fails when random is above flee chance", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.8);
-    // chance = 0.4 + 0.15 * (0 + 5 - 5) = 0.4
-    expect(rollFleeChance(0, 5, 5)).toBe(false);
-    vi.restoreAllMocks();
-  });
-
-  it("caps flee chance at 0.95", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.94);
-    // chance = 0.4 + 0.15 * (10 + 20 - 1) = 0.4 + 4.35 = 4.75, capped at 0.95
-    expect(rollFleeChance(10, 20, 1)).toBe(true);
-    vi.restoreAllMocks();
+  it.each([
+    [0, 5, 5, 0.4],
+    [1, 5, 5, 0.55],
+    [0, 5, 7, 0.1],
+    [2, 5, 8, 0.25],
+  ])("after %i failures, level %i against %i: %d", (attempts, level, foe, chance) => {
+    const random = vi.spyOn(Math, "random");
+    random.mockReturnValue(chance - 0.01);
+    expect(rollFlee(attempts, level, foe)).toBe(true);
+    random.mockReturnValue(chance + 0.01);
+    expect(rollFlee(attempts, level, foe)).toBe(false);
   });
 });

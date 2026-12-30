@@ -27,7 +27,6 @@ describe("Monster swapping", () => {
 
   it("voluntary swap changes the active monster", () => {
     const events = machine.submitAction({ type: "swap", partyIndex: 1 });
-    expect(events.some((e) => e.type === "swap_out")).toBe(true);
     expect(events.some((e) => e.type === "swap_in")).toBe(true);
     // STORY-0233: the `this.player = target` flip lives in swap_in.apply.
     drainEvents(events);
@@ -71,75 +70,50 @@ describe("Monster swapping", () => {
   });
 
   describe("forced swap on faint", () => {
-    it("enters FORCE_SWAP state when active monster faints and others remain", () => {
-      // Give player low HP so enemy can knock it out
+    // The foe acts first and takes the last health.
+    beforeEach(() => {
       party[0].currentHp = 1;
-      machine.submitAction({ type: "swap", partyIndex: 1 }); // swap to budaye
-      // Now swap back and set low HP
-      party[1].currentHp = 1;
-      const events = machine.submitAction({ type: "fight", technique: "scratch" });
-      // The enemy attack should faint budaye
-      if (machine.state === "FORCE_SWAP") {
-        expect(events.some((e) => e.type === "faint")).toBe(true);
-        expect(events.some((e) => e.type === "force_swap")).toBe(true);
-      }
+      enemy.speed = 1;
+      drainEvents(machine.submitAction({ type: "fight", technique: "scratch" }));
     });
 
-    it("forced swap does not cost a turn", () => {
-      // Set up: make active monster very weak
-      machine.player.currentHp = 1;
-      // Use a fight action that will let the enemy attack and faint us
-      const turnEvents = machine.submitAction({ type: "fight", technique: "scratch" });
-      drainEvents(turnEvents);
-
-      if (machine.state === "FORCE_SWAP") {
-        const hpBefore = party[1].currentHp;
-        const events = machine.submitForceSwap(1);
-        drainEvents(events);
-        expect(machine.player).toBe(party[1]);
-        expect(machine.state).toBe("DECISION");
-        // No enemy attack during force swap
-        expect(events.some((e) => e.type === "enemy_attack")).toBe(false);
-        // HP should be unchanged (no enemy attack)
-        expect(party[1].currentHp).toBe(hpBefore);
-      }
-    });
-
-    it("submitForceSwap does nothing when not in FORCE_SWAP state", () => {
+    it("the player must choose, and it costs no turn", () => {
+      expect(machine.state).toBe("FORCE_SWAP");
       const events = machine.submitForceSwap(1);
-      expect(events).toHaveLength(0);
+      expect(events.map((e) => e.message)).toEqual(["Player sent out Budaye!"]);
+      drainEvents(events);
+      expect(machine.player).toBe(party[1]);
+      expect(machine.state).toBe("DECISION");
+      expect(party[1].currentHp).toBe(party[1].maxHp);
     });
 
-    it("submitForceSwap rejects fainted targets", () => {
-      machine.player.currentHp = 1;
-      machine.submitAction({ type: "fight", technique: "scratch" });
-      if (machine.state === "FORCE_SWAP") {
-        party[1].currentHp = 0;
-        const events = machine.submitForceSwap(1);
-        expect(events).toHaveLength(0);
-        expect(machine.state).toBe("FORCE_SWAP");
-      }
-    });
-
-    it("combat ends in loss when all party monsters faint", () => {
+    it("refuses fainted targets", () => {
       party[1].currentHp = 0;
-      party[2].currentHp = 0;
-      machine.player.currentHp = 1;
-      machine.submitAction({ type: "fight", technique: "scratch" });
-      // With no swap targets, should end in loss
-      if (machine.player.fainted) {
-        expect(machine.state).toBe("END");
-        expect(machine.outcome).toBe("lose");
-      }
+      expect(machine.submitForceSwap(1)).toHaveLength(0);
+      expect(machine.state).toBe("FORCE_SWAP");
     });
   });
 
-  it("swap events have correct messages", () => {
-    const events = machine.submitAction({ type: "swap", partyIndex: 1 });
-    const swapOut = events.find((e) => e.type === "swap_out");
-    const swapIn = events.find((e) => e.type === "swap_in");
-    expect(swapOut?.message).toBe("Rockitten, come back!");
-    expect(swapIn?.message).toBe("Go, Budaye!");
+  it("submitForceSwap does nothing when not in FORCE_SWAP state", () => {
+    expect(machine.submitForceSwap(1)).toHaveLength(0);
+  });
+
+  it("combat ends in loss when the last monster faints", () => {
+    party[1].currentHp = party[2].currentHp = 0;
+    party[0].currentHp = 1;
+    machine.submitAction({ type: "fight", technique: "scratch" });
+    expect(machine.outcome).toBe("lose");
+  });
+
+  // baseline/battle/battle-flow B14.
+  it("tells of the swap as upstream", () => {
+    const swapTexts = (partyIndex: number) => {
+      const events = machine.submitAction({ type: "swap", partyIndex });
+      drainEvents(events);
+      return events.filter((e) => e.type.startsWith("swap")).map((e) => e.message);
+    };
+    expect(swapTexts(1)).toEqual(["Go Budaye!"]);
+    expect(swapTexts(2)).toEqual(["Go Ignibus!", "Player sent out Ignibus!"]);
   });
 
   it("DP is preserved across swaps", () => {

@@ -28,13 +28,14 @@ export function previewApplyStatus(
 ): { message: string; apply: () => void } | null {
   if (hasStatus(monster, slug)) return null;
   const def = STATUSES[slug];
+  // The machine runs `apply` twice, and the ticks of the same turn hold on to this object.
+  const instance: StatusInstance = { slug, turnsRemaining: def.duration };
   return {
     message: def.applyMessage(monster),
     apply: () => {
-      // Re-check at apply time: an earlier closure in the same drain may
-      // have already added the status (unlikely in current flows, but safe).
       if (hasStatus(monster, slug)) return;
-      monster.status.push({ slug, turnsRemaining: def.duration });
+      instance.turnsRemaining = def.duration;
+      monster.status.push(instance);
     },
   };
 }

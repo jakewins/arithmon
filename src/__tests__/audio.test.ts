@@ -66,9 +66,9 @@ describe("sounds of a battle", () => {
       machine.darkPower = 5;
       const events = machine.submitAction({ type: "fight", technique: "ram" });
       for (const event of events) event.apply?.();
-      const attack = events.findIndex((e) => e.type === "player_attack");
-      const isMiss = events[attack + 1].type === "miss";
-      expect(events[attack].sounds ?? []).toEqual(isMiss ? [] : ["sfx_kick"]);
+      const attack = events.find((e) => e.type === "player_attack")!;
+      const isMiss = attack.message.includes("missed");
+      expect(attack.sounds ?? []).toEqual(isMiss ? [] : ["sfx_kick"]);
       isHit ||= !isMiss;
       if (machine.outcome === "win") {
         const faint = events.find((e) => e.type === "faint");

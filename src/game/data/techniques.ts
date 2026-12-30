@@ -20,6 +20,17 @@ export interface TechniqueDef {
   effects: TechniqueEffect[];
 }
 
+/** What a monster of the other side does when none of its techniques is ready. */
+export const STRUGGLE: TechniqueDef = {
+  slug: "struggle",
+  name: "Struggle",
+  element: "normal",
+  range: "ranged",
+  accuracy: 1,
+  dpCost: 0,
+  effects: [{ kind: "damage", power: 0.5 }],
+};
+
 export const TECHNIQUES: Record<string, TechniqueDef> = {
   ram: {
     slug: "ram",

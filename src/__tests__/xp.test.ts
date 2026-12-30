@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { Monster } from "../game/model/Monster";
-import { xpForLevel, calculateXpReward } from "../game/combat/formula";
-import { CombatMachine } from "../game/combat/machine";
+import { xpForLevel } from "../game/combat/formula";
+import { CombatMachine, type PlayerAction } from "../game/combat/machine";
 import { createInventory, addItem } from "../game/item/inventory";
 import { drainEvents } from "./_combatTestHelpers";
 
@@ -17,17 +17,6 @@ describe("xpForLevel", () => {
   it("returns level cubed", () => {
     expect(xpForLevel(5)).toBe(125);
     expect(xpForLevel(10)).toBe(1000);
-  });
-});
-
-describe("calculateXpReward", () => {
-  it("calculates XP from defeated monster level and base yield", () => {
-    // baseXpYield=50, level=5 → floor(50*5/5) = 50
-    expect(calculateXpReward(5, 50)).toBe(50);
-  });
-
-  it("scales with level", () => {
-    expect(calculateXpReward(10, 50)).toBe(100);
   });
 });
 
@@ -71,14 +60,20 @@ describe("Monster XP system", () => {
     expect(m.maxHp).toBeGreaterThan(oldMaxHp);
   });
 
-  it("heals the HP difference on level-up", () => {
+  // baseline/mechanic/experience B9 and B11.
+  it("gives no health with a level, and loses what is over", () => {
     const m = Monster.spawn("rockitten", 5);
-    m.currentHp = 50; // damaged
-    const oldMaxHp = m.maxHp;
-    const xpNeeded = xpForLevel(6) - xpForLevel(5);
-    m.addXp(xpNeeded);
-    const hpGain = m.maxHp - oldMaxHp;
-    expect(m.currentHp).toBe(50 + hpGain);
+    m.currentHp = 40;
+    m.addXp(1200);
+    expect(m).toMatchObject({ level: 10, totalXp: 1000, currentHp: 40, maxHp: 85 });
+  });
+
+  it("stops at level 100", () => {
+    const m = Monster.spawn("rockitten", 99);
+    m.addXp(10_000_000);
+    expect(m.level).toBe(100);
+    m.addXp(10_000_000);
+    expect(m.totalXp).toBe(xpForLevel(100));
   });
 
   it("learns new moves at the appropriate level", () => {
@@ -114,98 +109,141 @@ describe("Monster XP system", () => {
   });
 });
 
-describe("CombatMachine XP award", () => {
-  let player: Monster;
-  let enemy: Monster;
-  let machine: CombatMachine;
-
+describe("rewards of a battle", () => {
+  // Each attack hits, equal speeds let the player act first, and the foe picks its first technique.
   beforeEach(() => {
-    player = Monster.spawn("rockitten", 5);
-    enemy = Monster.spawn("budaye", 5);
-    machine = new CombatMachine(player, enemy);
     vi.spyOn(Math, "random").mockReturnValue(0.1);
   });
-
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("awards XP when enemy faints", () => {
-    machine.intro();
-    const startXp = player.totalXp;
-
-    while (machine.state === "DECISION") {
-      const events = machine.submitAction({ type: "fight", technique: "ram" });
-      drainEvents(events);
+  function battle(party: Monster[], enemyParty: Monster[], trainer?: string): CombatMachine {
+    for (const enemy of enemyParty) {
+      enemy.speed = 10_000; // It acts last.
+      enemy.expModifier = trainer ? 5 : 3;
+      enemy.moneyModifier = trainer ? 10 : 0;
     }
-
-    expect(machine.outcome).toBe("win");
-    expect(player.totalXp).toBeGreaterThan(startXp);
-  });
-
-  it("emits xp_gain event on win", () => {
-    machine.intro();
-
-    let events: ReturnType<typeof machine.submitAction> = [];
-    while (machine.state === "DECISION") {
-      events = machine.submitAction({ type: "fight", technique: "ram" });
-      drainEvents(events);
-    }
-
-    expect(events.some((e) => e.type === "xp_gain")).toBe(true);
-    const xpEvent = events.find((e) => e.type === "xp_gain")!;
-    expect(xpEvent.message).toContain("XP");
-  });
-
-  it("does not award XP on flee", () => {
-    machine.intro();
-    const startXp = player.totalXp;
-    const events = machine.submitAction({ type: "run" });
-    drainEvents(events);
-    expect(machine.outcome).toBe("fled");
-    expect(player.totalXp).toBe(startXp);
-  });
-});
-
-describe("XP awarded on capture", () => {
-  let player: Monster;
-  let enemy: Monster;
-  let machine: CombatMachine;
-
-  beforeEach(() => {
-    player = Monster.spawn("rockitten", 5);
-    enemy = Monster.spawn("pairagrin", 3);
+    const [player] = party;
     const inventory = createInventory();
-    addItem(inventory, "tuxeball", 5);
-    machine = new CombatMachine(player, enemy, [player], inventory);
-    vi.spyOn(Math, "random").mockReturnValue(0);
+    addItem(inventory, "tuxeball", 1);
+    const machine = new CombatMachine(
+      player,
+      enemyParty[0],
+      party,
+      inventory,
+      !trainer,
+      enemyParty,
+      trainer,
+    );
+    machine.playerName = "Red";
     machine.intro();
-  });
+    return machine;
+  }
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("awards XP when a wild monster is captured", () => {
-    const startXp = player.totalXp;
-    enemy.currentHp = 1;
-
-    const events = machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
+  function act(machine: CombatMachine, action: PlayerAction): string[] {
+    const events = machine.submitAction(action);
     drainEvents(events);
+    return events.map((e) => e.message);
+  }
 
-    expect(machine.outcome).toBe("win");
-    expect(player.totalXp).toBeGreaterThan(startXp);
-    expect(events.some((e) => e.type === "xp_gain")).toBe(true);
+  const ram: PlayerAction = { type: "fight", technique: "ram" };
+
+  it("a wild monster pays experience and no money", () => {
+    const player = Monster.spawn("rockitten", 5);
+    const foe = Monster.spawn("pairagrin", 4);
+    const machine = battle([player], [foe]);
+    foe.currentHp = 1;
+
+    expect(act(machine, ram).slice(-3)).toEqual(["Pairagrin fainted!", "Rockitten gains 48xp", ""]);
+    expect(player.totalXp).toBe(125 + 48);
+    expect(machine.prize).toBe(0);
+    expect(machine.endText()).toBe("Red has won!");
   });
 
-  it("does not award XP when capture fails", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.99);
-    const startXp = player.totalXp;
+  it("two attackers share the experience, and the trainer pays for each", () => {
+    const party = ["rockitten", "budaye", "rockat"].map((slug) => Monster.spawn(slug, 10));
+    const foe = Monster.spawn("cardiling", 7);
+    foe.maxHp = foe.currentHp = 5000;
+    const machine = battle(party, [foe], "Graf");
+    act(machine, ram);
+    act(machine, { type: "swap", partyIndex: 1 });
+    foe.currentHp = 1;
 
-    const events = machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
-    drainEvents(events);
+    const texts = act(machine, { type: "fight", technique: "stick" });
 
-    expect(machine.state).toBe("DECISION");
-    expect(player.totalXp).toBe(startXp);
+    expect(texts).toContain("Rockitten gains 122xp\nBudaye gains 122xp");
+    expect(party.map((m) => m.totalXp)).toEqual([1122, 1122, 1000]);
+    expect(machine.endText()).toBe("Red has won and received $ 140!\nGraf has been defeated!");
+  });
+
+  it("an attacker that has fainted gets nothing, and the other one gets all", () => {
+    const party = ["rockitten", "budaye"].map((slug) => Monster.spawn(slug, 10));
+    const foe = Monster.spawn("cardiling", 7);
+    foe.maxHp = foe.currentHp = 5000;
+    const machine = battle(party, [foe], "Graf");
+    party[0].currentHp = 1;
+    act(machine, ram);
+    expect(machine.state).toBe("FORCE_SWAP");
+    drainEvents(machine.submitForceSwap(1));
+    foe.currentHp = 1;
+
+    act(machine, { type: "fight", technique: "stick" });
+
+    expect(party.map((m) => m.totalXp)).toEqual([1000, 1245]);
+    expect(machine.prize).toBe(70);
+  });
+
+  it("money of all monsters adds up, and a new technique is a second line", () => {
+    const player = Monster.spawn("rockitten", 6);
+    const foes = [Monster.spawn("cardiling", 7), Monster.spawn("cataspike", 5)];
+    const machine = battle([player], foes, "Graf");
+    foes.forEach((foe) => (foe.currentHp = 1));
+
+    const texts = act(machine, ram);
+    expect(texts).toContain("Rockitten gains 245xp\nRockitten learned technique Assault!");
+    expect(texts[texts.length - 1]).toBe("Graf sent out Cataspike!");
+    act(machine, ram);
+
+    expect(machine.endText()).toBe("Red has won and received $ 120!\nGraf has been defeated!");
+  });
+
+  it("each monster that gains a level brings one summary", () => {
+    const player = Monster.spawn("rockitten", 5);
+    const foe = Monster.spawn("rockat", 20);
+    const machine = battle([player], [foe]);
+    foe.currentHp = 1;
+
+    const events = machine.submitAction(ram);
+
+    expect(player.level).toBe(5);
+    const summaries = events.flatMap((e) => (e.levelUp ? [e.levelUp.summary] : []));
+    expect(summaries).toMatchObject([{ startLevel: 5, endLevel: 10 }]);
+  });
+
+  it("a caught monster gives no experience", () => {
+    const player = Monster.spawn("rockitten", 5);
+    const machine = battle([player], [Monster.spawn("pairagrin", 3)]);
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    act(machine, { type: "capture", itemSlug: "tuxeball" });
+
+    expect(machine.caught).toBe(true);
+    expect(player.totalXp).toBe(125);
+    expect(machine.endText()).toBeNull();
+  });
+
+  it("a monster's own factor multiplies what it gains, but not the text", () => {
+    const player = Monster.spawn("cataspike", 3);
+    player.expModifier = 3;
+    const foe = Monster.spawn("rockat", 3);
+    const machine = battle([player], [foe]);
+    foe.expModifier = 1;
+    foe.currentHp = 1;
+
+    const texts = act(machine, { type: "fight", technique: player.techniques[0].slug });
+
+    expect(texts).toContain("Cataspike gains 9xp");
+    expect(player.totalXp).toBe(27 + 27);
   });
 });

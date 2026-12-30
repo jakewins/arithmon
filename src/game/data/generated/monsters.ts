@@ -25,7 +25,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rockitten",
     types: ["earth"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -54,7 +53,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rockat",
     types: ["earth"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -83,7 +81,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Jemuar",
     types: ["earth", "cosmic"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -113,7 +110,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nut",
     types: ["metal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -140,7 +136,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bolt",
     types: ["metal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -167,7 +162,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Arthrobolt",
     types: ["lightning", "metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -196,7 +190,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tweesher",
     types: ["frost"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -225,7 +218,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Heronquak",
     types: ["frost", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -254,7 +246,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Eaglace",
     types: ["frost", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -284,7 +275,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Lambert",
     types: ["wood"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -313,7 +303,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Legko",
     types: ["wood"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -342,7 +331,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Moloch",
     types: ["wood", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -372,7 +360,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Agnite",
     types: ["fire"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -400,7 +387,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Agnidon",
     types: ["fire"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -428,7 +414,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Agnigon",
     types: ["fire", "shadow"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -457,7 +442,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Grintot",
     types: ["earth"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -483,7 +467,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Grinflare",
     types: ["earth", "fire"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -509,7 +492,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Grintrock",
     types: ["lightning", "earth"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -535,7 +517,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Memnomnom",
     types: ["normal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -562,7 +543,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Miaownolith",
     types: ["earth", "normal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -589,7 +569,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pyraminx",
     types: ["cosmic", "normal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -616,7 +595,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mauai",
     types: ["metal", "shadow"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -643,7 +621,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dollfin",
     types: ["water"],
     baseStats: SHAPES.leviathan,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -670,7 +647,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Delfeco",
     types: ["water", "wood"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -700,7 +676,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bigfin",
     types: ["water"],
     baseStats: SHAPES.leviathan,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -728,7 +703,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sharpfin",
     types: ["water", "heroic"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -757,7 +731,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Budaye",
     types: ["wood"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -787,7 +760,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bamboon",
     types: ["wood", "heroic"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -815,7 +787,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Frondly",
     types: ["wood", "cosmic"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.8, 1.05],
     moveset: [
@@ -843,7 +814,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ignibus",
     types: ["fire"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -869,7 +839,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Embazook",
     types: ["metal", "fire"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -895,7 +864,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Eruptibus",
     types: ["earth", "fire"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -921,7 +889,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cataspike",
     types: ["metal", "venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -949,7 +916,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Puparmor",
     types: ["metal", "venom"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -977,7 +943,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Weavifly",
     types: ["metal", "sky"],
     baseStats: SHAPES.grub,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1006,7 +971,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vamporm",
     types: ["venom", "shadow"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1035,7 +999,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dracune",
     types: ["venom", "shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -1064,7 +1027,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Fluttaflap",
     types: ["sky", "shadow"],
     baseStats: SHAPES.grub,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -1093,7 +1055,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Elofly",
     types: ["normal", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1122,7 +1083,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Elowind",
     types: ["sky", "normal"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1151,7 +1111,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Elostorm",
     types: ["normal", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -1180,7 +1139,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Aardorn",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1208,7 +1166,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Aardart",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1236,7 +1193,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Squabbit",
     types: ["heroic"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1263,7 +1219,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rabbitosaur",
     types: ["heroic"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1291,7 +1246,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Eyenemy",
     types: ["cosmic"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -1318,7 +1272,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Eyesore",
     types: ["cosmic"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1345,7 +1298,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pipis",
     types: ["sky", "normal"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1371,7 +1323,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Strella",
     types: ["sky", "normal"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1398,7 +1349,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Noctula",
     types: ["sky", "shadow"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1424,7 +1374,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Noctalo",
     types: ["sky", "shadow"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1451,7 +1400,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nudiflot",
     types: ["water", "venom"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1477,7 +1425,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nudikill",
     types: ["water", "venom"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1503,7 +1450,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nudiflot",
     types: ["water", "cosmic"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1529,7 +1475,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nudimind",
     types: ["water", "cosmic"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1555,7 +1500,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Katapill",
     types: ["metal", "venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1579,7 +1523,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Katacoon",
     types: ["metal", "venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1619,7 +1562,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bugnin",
     types: ["metal", "venom"],
     baseStats: SHAPES.brute,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.8, 1.05],
     moveset: [
@@ -1648,7 +1590,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sumchon",
     types: ["metal", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1677,7 +1618,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Gladiatorbug",
     types: ["metal", "heroic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -1706,7 +1646,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Anu",
     types: ["cosmic"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -1737,7 +1676,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cardiling",
     types: ["fire", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1767,7 +1705,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cardiwing",
     types: ["fire", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1797,7 +1734,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cardinale",
     types: ["fire", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -1827,7 +1763,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Anoleaf",
     types: ["wood"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -1856,7 +1791,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Gectile",
     types: ["wood"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1885,7 +1819,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Velocitile",
     types: ["wood"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -1914,7 +1847,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Incandesfin",
     types: ["lightning", "water"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -1943,7 +1875,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Lightmare",
     types: ["lightning", "water"],
     baseStats: SHAPES.leviathan,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -1972,7 +1903,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cairfrey",
     types: ["normal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2002,7 +1932,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Possessun",
     types: ["shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2032,7 +1961,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dandicub",
     types: ["wood"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2058,7 +1986,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dandylion",
     types: ["wood"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2084,7 +2011,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Embra",
     types: ["fire"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2114,7 +2040,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ruption",
     types: ["fire"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2144,7 +2069,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Shybulb",
     types: ["wood"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2170,7 +2094,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Narcileaf",
     types: ["wood"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2198,7 +2121,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tikoal",
     types: ["wood", "fire"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2224,7 +2146,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tikorch",
     types: ["wood", "fire"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2251,7 +2172,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Hatchling",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2278,7 +2198,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Birdling",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2305,7 +2224,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bursa",
     types: ["fire", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2332,7 +2250,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Flambear",
     types: ["fire", "cosmic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2359,7 +2276,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Trapsnap",
     types: ["wood", "shadow"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2385,7 +2301,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sapsnap",
     types: ["wood", "shadow"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2411,7 +2326,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Forturtle",
     types: ["cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2438,7 +2352,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Prophetoise",
     types: ["fire", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2465,7 +2378,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pythwire",
     types: ["lightning", "metal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2491,7 +2403,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ouroboutlet",
     types: ["lightning", "metal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2517,7 +2428,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sockeserp",
     types: ["lightning", "metal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -2543,7 +2453,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Komodraw",
     types: ["normal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2574,7 +2483,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Grimachin",
     types: ["metal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2601,7 +2509,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tigrock",
     types: ["metal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2629,7 +2536,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tumbleworm",
     types: ["venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2655,7 +2561,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tumblebee",
     types: ["venom"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2681,7 +2586,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sampsack",
     types: ["heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2711,7 +2615,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sampsage",
     types: ["cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -2741,7 +2644,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Abesnaki",
     types: ["cosmic"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2771,7 +2673,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Araignee",
     types: ["venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2801,7 +2702,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Axolightl",
     types: ["water"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2831,7 +2731,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Capiti",
     types: ["normal"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -2864,7 +2763,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Capinyah",
     types: ["heroic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -2897,7 +2795,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cochini",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2927,7 +2824,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Coleorus",
     types: ["lightning", "wood"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2957,7 +2853,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Conifrost",
     types: ["wood", "frost"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -2987,7 +2882,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cowpignon",
     types: ["wood", "cosmic"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3017,7 +2911,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Djinnbo",
     types: ["fire", "shadow"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3048,7 +2941,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dune Pincher",
     types: ["normal"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3078,7 +2970,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Foofle",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3108,7 +2999,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ghosteeth",
     types: ["shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3139,7 +3029,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Hydrone",
     types: ["metal", "water"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3169,7 +3058,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Lapinou",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3199,7 +3087,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Manosting",
     types: ["water", "venom"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3229,7 +3116,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Masknake",
     types: ["cosmic"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3259,7 +3145,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pigabyte",
     types: ["metal", "normal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3289,7 +3174,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Polyrock",
     types: ["earth", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3319,7 +3203,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Propellercat",
     types: ["normal", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3349,7 +3232,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sclairus",
     types: ["wood"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3379,7 +3261,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sludgehog",
     types: ["earth", "wood"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3409,7 +3290,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Spighter",
     types: ["venom", "shadow"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3439,7 +3319,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Toufigel",
     types: ["normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -3469,7 +3348,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tourbidi",
     types: ["wood"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3499,7 +3377,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Volcoli",
     types: ["wood", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 5,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3529,7 +3406,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Botbot",
     types: ["metal"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3558,7 +3434,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "AV8R",
     types: ["metal", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3584,7 +3459,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Picc",
     types: ["metal", "water"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3610,7 +3484,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "mRmOswitch",
     types: ["lightning", "metal"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -3636,7 +3509,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "K9",
     types: ["metal", "heroic"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3662,7 +3534,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "B-Ver.1",
     types: ["metal", "wood"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3688,7 +3559,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Zunna",
     types: ["normal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -3718,7 +3588,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vivipere",
     types: ["normal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -3752,7 +3621,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vivicinder",
     types: ["fire"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3780,7 +3648,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Viviphyta",
     types: ["wood"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -3807,7 +3674,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Viviteel",
     types: ["metal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -3835,7 +3701,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vivitrans",
     types: ["frost"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3861,7 +3726,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vivitron",
     types: ["lightning"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -3889,7 +3753,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vividactil",
     types: ["earth"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3917,7 +3780,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vivisource",
     types: ["water"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3944,7 +3806,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sapragon",
     types: ["wood"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -3975,7 +3836,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dragarbor",
     types: ["wood", "cosmic"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -4006,7 +3866,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rhincus",
     types: ["earth", "sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4037,7 +3896,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Shammer",
     types: ["earth"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4067,7 +3925,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Drokoro",
     types: ["fire"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 60,
     catchRate: 5,
     catchResistance: [0.8, 1.05],
     moveset: [
@@ -4098,7 +3955,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Conileaf",
     types: ["wood"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4128,7 +3984,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Foxfire",
     types: ["fire"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4158,7 +4013,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vulpyre",
     types: ["fire"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4188,7 +4042,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pharfan",
     types: ["water"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4219,7 +4072,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Nostray",
     types: ["water"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4247,7 +4099,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Shnark",
     types: ["water"],
     baseStats: SHAPES.piscine,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4275,7 +4126,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Chillimp",
     types: ["frost", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -4301,7 +4151,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Snowrilla",
     types: ["frost", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4327,7 +4176,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Flacono",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4356,7 +4204,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Corvix",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -4385,7 +4232,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Gryfix",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4414,7 +4260,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Allagon",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.8, 1.05],
     moveset: [
@@ -4444,7 +4289,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ferricran",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4474,7 +4318,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Seirein",
     types: ["fire", "shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -4504,7 +4347,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Loliferno",
     types: ["fire", "shadow"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4531,7 +4373,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Spirain",
     types: ["water", "sky"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4558,7 +4399,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tornicane",
     types: ["water", "sky"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4585,7 +4425,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dinoflop",
     types: ["earth"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4615,7 +4454,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Enduros",
     types: ["heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4646,7 +4484,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Galnec",
     types: ["earth"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4676,7 +4513,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Chromeye",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4704,7 +4540,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Angrito",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4730,7 +4565,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Happito",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4756,7 +4590,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Neutrito",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4782,7 +4615,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Sadito",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4808,7 +4640,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Fancair",
     types: ["lightning", "sky"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4833,7 +4664,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Windeye",
     types: ["lightning", "metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4859,7 +4689,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pairagrin",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4886,7 +4715,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pairagrim",
     types: ["sky"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4914,7 +4742,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Skwib",
     types: ["normal"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -4941,7 +4768,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Octabode",
     types: ["earth", "normal"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4968,7 +4794,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Drashimi",
     types: ["wood"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -4997,7 +4822,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tsushimi",
     types: ["wood"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5026,7 +4850,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tobishimi",
     types: ["wood"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5055,7 +4878,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Selket",
     types: ["earth", "venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5081,7 +4903,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Selmatek",
     types: ["earth", "venom"],
     baseStats: SHAPES.grub,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5107,7 +4928,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Furnursus",
     types: ["fire"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5133,7 +4953,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Statursus",
     types: ["fire", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5159,7 +4978,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Baoby",
     types: ["wood"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5186,7 +5004,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Baobaraffe",
     types: ["wood"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5214,7 +5031,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Boltnu",
     types: ["metal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5240,7 +5056,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Exclawvate",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5267,7 +5082,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tetrchimp",
     types: ["lightning", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5294,7 +5108,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Apeoro",
     types: ["lightning", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5321,7 +5134,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Metesaur",
     types: ["earth", "fire"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5350,7 +5162,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Qetzlrokilus",
     types: ["earth", "fire"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5379,7 +5190,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rosarin",
     types: ["wood"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5409,7 +5219,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Toxiris",
     types: ["wood", "venom"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -5439,7 +5248,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ninjasmine",
     types: ["wood", "venom"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -5469,7 +5277,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Firomenis",
     types: ["metal", "cosmic"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5498,7 +5305,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Brewdin",
     types: ["water", "shadow"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5529,7 +5335,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Urcine",
     types: ["shadow", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5560,7 +5365,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tarpeur",
     types: ["wood"],
     baseStats: SHAPES.grub,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5587,7 +5391,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Vigueur",
     types: ["wood", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5614,7 +5417,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Taupypus",
     types: ["water", "normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5644,7 +5446,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tumblequill",
     types: ["earth", "normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5674,7 +5475,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Tumbledillo",
     types: ["earth", "normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5704,7 +5504,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Spycozeus",
     types: ["wood"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5734,7 +5533,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mystikapi",
     types: ["cosmic"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5764,7 +5562,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Snaki",
     types: ["normal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5791,7 +5588,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Snokari",
     types: ["normal"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5818,7 +5614,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Wolffsky",
     types: ["wood", "frost"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5848,7 +5643,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cateye",
     types: ["cosmic"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -5878,7 +5672,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Fuzzlet",
     types: ["cosmic", "normal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5908,7 +5701,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Fuzzina",
     types: ["cosmic", "normal"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5938,7 +5730,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mingdyn",
     types: ["fire", "sky"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5969,7 +5760,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ziggurat",
     types: ["earth", "normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -5999,7 +5789,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pantherafira",
     types: ["fire", "normal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6025,7 +5814,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Criniotherme",
     types: ["fire", "normal"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6051,7 +5839,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Woodoor",
     types: ["wood"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6080,7 +5867,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Blasdoor",
     types: ["metal"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6109,7 +5895,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Kernel",
     types: ["lightning", "metal"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6139,7 +5924,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Potturmeist",
     types: ["earth", "shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6168,7 +5952,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Potturney",
     types: ["earth", "shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6197,7 +5980,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Imbrickcile",
     types: ["earth", "heroic"],
     baseStats: SHAPES.sprite,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.25],
     moveset: [
@@ -6226,7 +6008,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bricgard",
     types: ["earth", "heroic"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6255,7 +6036,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Brickhemoth",
     types: ["earth", "heroic"],
     baseStats: SHAPES.brute,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -6284,7 +6064,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Angesnow",
     types: ["frost", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6312,7 +6091,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Seraphice",
     types: ["frost", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.85, 1.1],
     moveset: [
@@ -6340,7 +6118,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Squink",
     types: ["water"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6367,7 +6144,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Hectapod",
     types: ["water"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6394,7 +6170,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Caper",
     types: ["frost", "normal"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6422,7 +6197,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Crankus",
     types: ["frost", "normal"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6450,7 +6224,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Ampystoma",
     types: ["lightning", "water"],
     baseStats: SHAPES.brute,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6481,7 +6254,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Boxali",
     types: ["heroic", "sky"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6511,7 +6283,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Komoduel",
     types: ["normal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6542,7 +6313,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Volconey",
     types: ["fire", "normal"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6566,7 +6336,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Graffiki",
     types: ["normal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6596,7 +6365,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Flounce",
     types: ["fire"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6624,7 +6392,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Knindling",
     types: ["fire"],
     baseStats: SHAPES.hunter,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6652,7 +6419,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Cocrune",
     types: ["earth", "shadow"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6678,7 +6444,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Runesquito",
     types: ["earth", "shadow"],
     baseStats: SHAPES.flier,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6704,7 +6469,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Duggot",
     types: ["wood", "venom"],
     baseStats: SHAPES.varmint,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6726,7 +6490,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Breem",
     types: ["venom"],
     baseStats: SHAPES.flier,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6754,7 +6517,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Medushock",
     types: ["lightning", "venom"],
     baseStats: SHAPES.polliwog,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6784,7 +6546,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Exapode",
     types: ["normal"],
     baseStats: SHAPES.grub,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6810,7 +6571,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Hampotamos",
     types: ["earth"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -6840,7 +6600,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Coaldiak",
     types: ["fire", "normal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6866,7 +6625,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pharavion",
     types: ["water", "heroic"],
     baseStats: SHAPES.landrace,
-    baseXpYield: 100,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6897,7 +6655,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Pawsand",
     types: ["earth"],
     baseStats: SHAPES.blob,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6929,7 +6686,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bishosand",
     types: ["earth", "cosmic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6957,7 +6713,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Knightsand",
     types: ["earth", "heroic"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -6985,7 +6740,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rooksand",
     types: ["earth"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -7013,7 +6767,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Coppi",
     types: ["wood", "sky"],
     baseStats: SHAPES.blob,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -7042,7 +6795,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Parappi",
     types: ["wood", "sky"],
     baseStats: SHAPES.blob,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.9, 1.15],
     moveset: [
@@ -7072,7 +6824,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Agnsher",
     types: ["fire", "water"],
     baseStats: SHAPES.flier,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7102,7 +6853,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Bearloch",
     types: ["metal", "wood"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7132,7 +6882,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Chrome Robo",
     types: ["metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7162,7 +6911,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Dark Robo",
     types: ["metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7192,7 +6940,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Foxko",
     types: ["fire", "wood"],
     baseStats: SHAPES.serpent,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7222,7 +6969,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "MK01 Alpha",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7252,7 +6998,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mk01 Beta",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 100,
     catchRate: 70,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7282,7 +7027,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mk01 Delta",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7312,7 +7056,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mk01 Gamma",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7342,7 +7085,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Mk01 Omega",
     types: ["metal"],
     baseStats: SHAPES.dragon,
-    baseXpYield: 140,
     catchRate: 35,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7372,7 +7114,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Rocktot",
     types: ["earth"],
     baseStats: SHAPES.brute,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7402,7 +7143,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Xeon",
     types: ["metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [
@@ -7432,7 +7172,6 @@ export const MONSTERS: Record<string, MonsterDef> = {
     name: "Xeon-2",
     types: ["metal"],
     baseStats: SHAPES.humanoid,
-    baseXpYield: 60,
     catchRate: 100,
     catchResistance: [0.95, 1.05],
     moveset: [

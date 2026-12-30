@@ -84,7 +84,8 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
 
 export function applyItemResult(target: Monster, result: ItemResult): void {
   target.currentHp = result.currentHp;
-  target.status = result.status;
+  // A copy, because the machine applies one result twice.
+  target.status = [...result.status];
 }
 
 export function itemResultText(result: ItemResult): string {

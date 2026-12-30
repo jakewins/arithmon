@@ -1,5 +1,6 @@
 import { Monster } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
+import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
 import { MONSTERS } from "../data/monsters";
 import { effectivenessMultiplier } from "./elements";
 import { meleeMultiplier } from "./statusHandler";
@@ -10,9 +11,26 @@ export function xpForLevel(level: number): number {
   return Math.floor(level * level * level);
 }
 
-/** XP awarded for defeating a monster with the given level and base XP yield. */
-export function calculateXpReward(defeatedLevel: number, baseXpYield: number): number {
-  return Math.floor((baseXpYield * defeatedLevel) / 5);
+/** Upstream's levels end here. */
+export const MAX_LEVEL = 100;
+
+/** What each of the monsters that hurt the loser gains: calculate_experience in upstream's formula.py. */
+export function experienceFor(loser: Monster, attackers: number): number {
+  const base = Math.floor(loser.totalXp / loser.level);
+  return Math.floor(Math.floor(base * loser.expModifier) / attackers);
+}
+
+/** What a trainer pays for each monster that hurt the loser. */
+export function prizeFor(loser: Monster): number {
+  return Math.floor(loser.level * loser.moneyModifier);
+}
+
+/** Of two attackers, the one with the LOWER value acts first. Upstream has it so: speed_monster. */
+export function actionSpeed(monster: Monster, technique: TechniqueDef): number {
+  const { speed, dodge, statStages } = monster;
+  const factor = 1 + 0.25 * (TECHNIQUE_TIMING[technique.slug]?.speed ?? 0);
+  const base = Math.max(effectiveStat(speed, statStages.speed) * factor, 1);
+  return Math.floor(base + effectiveStat(dodge, statStages.dodge) * 0.01);
 }
 
 export interface DamageResult {
@@ -50,10 +68,10 @@ export function calculateDamage(
 }
 
 export function rollAccuracy(accuracy: number): boolean {
-  return Math.random() < accuracy;
+  return Math.random() <= accuracy;
 }
 
-export function rollFleeChance(attempts: number, userLevel: number, targetLevel: number): boolean {
-  const chance = Math.min(0.95, 0.4 + 0.15 * (attempts + userLevel - targetLevel));
-  return Math.random() < chance;
+/** `failedAttempts` does not count this one. */
+export function rollFlee(failedAttempts: number, userLevel: number, targetLevel: number): boolean {
+  return Math.random() <= 0.4 + 0.15 * (failedAttempts + userLevel - targetLevel);
 }

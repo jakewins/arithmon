@@ -1,12 +1,13 @@
 import { Scene } from "phaser";
 import { CombatMachine, CombatEvent, MAX_DARK_POWER, PlayerAction } from "../combat/machine";
-import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
+import { Monster, PARTY_LIMIT } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { ELEMENT_SLUGS } from "../data/elements";
-import { playMenuSound, playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
+import { playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
 import { ITEMS } from "../data/items";
 import { isDaytime } from "../data/encounters";
+import { battleBag } from "../item/bag";
 import { type Inventory } from "../item/inventory";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import type { BattleBagData } from "./BagScene";
@@ -14,6 +15,7 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { session } from "../session";
 import { markSeen, markCaught } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addText, SMALL, withColor, withWrap } from "../ui/textStyle";
 
 const WIDTH = SCREEN_W;
@@ -74,18 +76,6 @@ const OPTION_H = 10;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
-
-// Key codes
-const KEY_UP = 38;
-const KEY_DOWN = 40;
-const KEY_LEFT = 37;
-const KEY_RIGHT = 39;
-const KEY_SPACE = 32;
-const KEY_Z = 90;
-const KEY_ENTER = 13;
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
 
 // Available battle backgrounds. Day variants live at
 // `assets/ui/combat/<env>_background.png` and load under the key `bg-<env>`.
@@ -196,8 +186,26 @@ const MAIN_MENU_ITEMS = [
   ["FIGHT", "TUXEMON"],
   ["ITEM", "RUN"],
 ] as const;
+/** What a trainer battle shows for RUN. Always grey in this campaign. */
+const FORFEIT = "FORFEIT";
 const MAIN_ROWS = MAIN_MENU_ITEMS.length;
 const MAIN_COLS = MAIN_MENU_ITEMS[0].length;
+
+/** How long a text stays, in ms, as measured upstream: baseline/battle/wild-route1 B5 and B6. */
+function readingTime({ type, message }: CombatEvent): number {
+  switch (type) {
+    case "dp_drain": // Ours.
+      return 1000;
+    case "swap_out":
+      return 750;
+    case "faint":
+      return 2000;
+    case "xp_gain":
+      return 2000 + 20 * message.length;
+    default:
+      return 3000;
+  }
+}
 
 export class CombatScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private machine!: CombatMachine;
@@ -221,15 +229,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private environment = "grass";
   private eventQueue: CombatEvent[] = [];
   private processing = false;
-  /**
-   * The aggregated level-up summary picked off the LAST `level_up` event of
-   * the current battle, if any. Consumed by `showEndMessage()` to launch
-   * the level-up popup before tearing down the scene. TODO: when XP-share
-   * is added, switch to an array so multi-monster level-ups can queue
-   * popups one after another.
-   */
-  private pendingLevelUpSummary: LevelUpSummary | null = null;
-
   // Menu panels
   private leftBorder!: Phaser.GameObjects.NineSlice;
   private rightBorder!: Phaser.GameObjects.NineSlice;
@@ -278,7 +277,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private forceSwap = false;
 
   private inventory!: Inventory;
-  private goldReward = 0;
   private menuMode: MenuMode = "hidden";
 
   // Capture animation state
@@ -287,9 +285,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   /** Texture of the last ball thrown. */
   private thrownBall = itemTexture(ITEMS.tuxeball);
 
-  // Key state for edge detection
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
+  private stopKeys: () => void = () => {};
 
   constructor() {
     super("CombatScene");
@@ -377,11 +373,9 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     isWild?: boolean;
     enemyParty?: Monster[];
     trainerName?: string;
-    goldReward?: number;
     environment?: string;
   }) {
     this.environment = data.environment ?? "grass";
-    this.goldReward = data.goldReward ?? 0;
     this.inventory = data.inventory ?? new Map();
     this.machine = new CombatMachine(
       data.playerMonster,
@@ -398,6 +392,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     this.machine.playerName = session.player.name;
     this.machine.isDaytime = isDaytime(session.timeStage);
+    this.machine.runAttempts = Number(session.player.gameVariables.get("run_attempts") ?? 0);
     this.machine.onCapture = (monster: Monster) => {
       markCaught(session.monsterRegistry, monster.slug);
       if (session.player.monsters.length < PARTY_LIMIT) {
@@ -414,7 +409,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.techSelected = 0;
     this.partySelected = 0;
     this.forceSwap = false;
-    this.prevKeys = {};
     this.captureBall = null;
     this.captureShakeIndex = 0;
   }
@@ -639,7 +633,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       for (let c = 0; c < MAIN_COLS; c++) {
         const x = LEFT_W + PAD_X + 7 + c * colW;
         const y = BOX_Y + PAD_Y + r * (OPTION_H + 1);
-        const label = addText(this, x, y, MAIN_MENU_ITEMS[r][c], SMALL);
+        const label = addText(this, x, y, this.mainMenuItem(r, c), SMALL);
         label.setDepth(101);
         this.mainMenuLabels.push(label);
       }
@@ -660,19 +654,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.partyCursor = addText(this, 0, 0, CURSOR_CHAR, SMALL);
     this.partyCursor.setDepth(101);
 
-    // Setup keyboard
-    this.keys = {
-      up: this.input.keyboard!.addKey(KEY_UP),
-      down: this.input.keyboard!.addKey(KEY_DOWN),
-      left: this.input.keyboard!.addKey(KEY_LEFT),
-      right: this.input.keyboard!.addKey(KEY_RIGHT),
-      confirm: this.input.keyboard!.addKey(KEY_SPACE),
-      confirmZ: this.input.keyboard!.addKey(KEY_Z),
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-    };
+    this.listenForKeys();
 
     this.setMenuMode("hidden");
     this.updateHpBars();
@@ -691,26 +673,30 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       // starts where this one ended (covers win, lose, fled, and any debug
       // teardown path). The machine clamps DP into [0, maxDarkPower] already.
       session.player.darkPower = this.machine.darkPower;
+      const variables = session.player.gameVariables;
+      variables.set("run_attempts", String(this.machine.runAttempts));
+      if (this.machine.outcome === "fled") variables.set("battle_last_result", "run");
       stopMusic();
       resumePreviousMusic();
       debugBridge.emit("scene_stopped", { scene: "CombatScene" });
     });
   }
 
-  update() {
-    if (this.menuMode !== "hidden") playMenuSound(this.keys, this.prevKeys);
+  private listenForKeys() {
+    this.stopKeys = onMenuKey(this, (key) => this.handleKey(key));
+  }
 
-    if (this.menuMode === "main") {
-      this.updateMainMenu();
-    } else if (this.menuMode === "techniques") {
-      this.updateTechMenu();
-    } else if (this.menuMode === "party") {
-      this.updatePartyMenu();
-    }
-
-    // Update prev key state
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
+  /** Keys count only while a menu is open, so a quick second press cannot spend another turn. */
+  private handleKey(key: MenuKey) {
+    if (!["main", "techniques", "party"].includes(this.menuMode)) return;
+    if (key !== "back") playSound("sound_menu_select");
+    switch (this.menuMode) {
+      case "main":
+        return this.handleMainKey(key);
+      case "techniques":
+        return this.handleTechKey(key);
+      case "party":
+        return this.handlePartyKey(key);
     }
   }
 
@@ -801,28 +787,16 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     };
   }
 
-  // --- Key edge detection ---
-
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
-  }
-
-  private isConfirmPressed(): boolean {
-    return (
-      this.justPressed("confirm") ||
-      this.justPressed("confirmZ") ||
-      this.justPressed("confirmEnter")
-    );
-  }
-
-  private isBackPressed(): boolean {
-    return this.justPressed("back") || this.justPressed("backX") || this.justPressed("backspace");
-  }
-
   // --- Menu mode management ---
 
   private setMenuMode(mode: MenuMode) {
     this.menuMode = mode;
+
+    // As upstream, a text has the whole width while there is no menu.
+    const leftW = mode === "hidden" || mode === "bag" ? WIDTH : LEFT_W;
+    this.leftBorder.setSize(leftW, BOX_H).setX(leftW / 2);
+    this.messageText.setWordWrapWidth(leftW - PAD_X * 2);
+    this.rightBorder.setVisible(leftW === LEFT_W);
 
     // Hide everything first
     for (const label of this.mainMenuLabels) label.setVisible(false);
@@ -867,41 +841,65 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
   }
 
-  /**
-   * Apply normal vs disabled colors to each main-menu label. Trainer battles
-   * grey out RUN regardless of menu mode; this is the one place that lives.
-   */
-  private refreshMainMenuColors() {
-    for (const label of this.mainMenuLabels) label.setColor(TEXT_COLOR);
-    const runIdx = MAIN_ROWS * MAIN_COLS - 1; // bottom-right = RUN
-    if (!this.machine.isWild) {
-      this.mainMenuLabels[runIdx].setColor(DISABLED_COLOR);
+  private mainMenuItem(row: number, col: number): string {
+    const item = MAIN_MENU_ITEMS[row][col];
+    return item === "RUN" && !this.machine.isWild ? FORFEIT : item;
+  }
+
+  /** As upstream: what cannot be used now is grey, and the cursor does not go there. */
+  private isMainEnabled(row: number, col: number): boolean {
+    const { machine } = this;
+    switch (MAIN_MENU_ITEMS[row][col]) {
+      case "FIGHT":
+        return true;
+      case "TUXEMON":
+        return machine.hasSwapTargets();
+      case "ITEM":
+        return (
+          battleBag(machine.inventory, machine.party, machine.enemy, machine.isWild).length > 0
+        );
+      case "RUN":
+        return machine.isWild;
     }
+  }
+
+  private refreshMainMenuColors() {
+    this.mainMenuLabels.forEach((label, i) => {
+      const isEnabled = this.isMainEnabled(Math.floor(i / MAIN_COLS), i % MAIN_COLS);
+      label.setColor(isEnabled ? TEXT_COLOR : DISABLED_COLOR);
+    });
+    // The last monster to swap to, or the last item, can be gone since the last turn.
+    if (!this.isMainEnabled(this.mainRow, this.mainCol)) this.mainRow = this.mainCol = 0;
   }
 
   // --- Main menu (2x2 grid) ---
 
-  private updateMainMenu() {
-    if (this.justPressed("up")) {
-      this.mainRow = (this.mainRow - 1 + MAIN_ROWS) % MAIN_ROWS;
-      this.updateMainCursorPosition();
+  private handleMainKey(key: MenuKey) {
+    switch (key) {
+      case "up":
+      case "down":
+        this.moveMainCursor((this.mainRow + 1) % MAIN_ROWS, this.mainCol);
+        break;
+      case "left":
+      case "right":
+        this.moveMainCursor(this.mainRow, (this.mainCol + 1) % MAIN_COLS);
+        break;
+      case "confirm":
+        this.confirmMainMenu();
+        break;
     }
-    if (this.justPressed("down")) {
-      this.mainRow = (this.mainRow + 1) % MAIN_ROWS;
-      this.updateMainCursorPosition();
-    }
-    if (this.justPressed("left")) {
-      this.mainCol = (this.mainCol - 1 + MAIN_COLS) % MAIN_COLS;
-      this.updateMainCursorPosition();
-    }
-    if (this.justPressed("right")) {
-      this.mainCol = (this.mainCol + 1) % MAIN_COLS;
-      this.updateMainCursorPosition();
-    }
+  }
 
-    if (this.isConfirmPressed()) {
-      this.confirmMainMenu();
+  /** Past a grey option, the cursor goes to the one across, so RUN is in reach next to grey ones. */
+  private moveMainCursor(row: number, col: number) {
+    if (!this.isMainEnabled(row, col)) {
+      row = 1 - this.mainRow;
+      col = 1 - this.mainCol;
+      if (!this.isMainEnabled(row, col)) return;
     }
+    this.mainRow = row;
+    this.mainCol = col;
+    this.updateMainCursorPosition();
   }
 
   private updateMainCursorPosition() {
@@ -911,21 +909,13 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   }
 
   private confirmMainMenu() {
-    const item = MAIN_MENU_ITEMS[this.mainRow][this.mainCol];
-    switch (item) {
+    if (!this.isMainEnabled(this.mainRow, this.mainCol)) return;
+    switch (MAIN_MENU_ITEMS[this.mainRow][this.mainCol]) {
       case "FIGHT":
-        if (!this.machine.canFight() && this.machine.darkPower >= this.machine.maxDarkPower) {
-          this.messageText.setText("No moves available!");
-          return;
-        }
         this.techSelected = 0;
         this.setMenuMode("techniques");
         break;
       case "TUXEMON":
-        if (!this.machine.hasSwapTargets()) {
-          this.messageText.setText("No other monsters!");
-          return;
-        }
         this.partySelected = 0;
         this.forceSwap = false;
         this.setMenuMode("party");
@@ -934,10 +924,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.openBag();
         break;
       case "RUN":
-        if (!this.machine.isWild) {
-          this.messageText.setText("Can't escape from a trainer battle!");
-          return;
-        }
         this.setMenuMode("hidden");
         this.queueEvents(this.machine.submitAction({ type: "run" }));
         break;
@@ -1084,29 +1070,25 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     return techniques.length + (hasRecharge ? 1 : 0);
   }
 
-  private updateTechMenu() {
-    const optionCount = this.getTechOptionCount();
+  private handleTechKey(key: MenuKey) {
+    switch (key) {
+      case "up":
+        return this.moveTechCursor(-1);
+      case "down":
+        return this.moveTechCursor(1);
+      case "back":
+        this.techSelected = 0;
+        return this.setMenuMode("main");
+      case "confirm":
+        return this.confirmTechMenu();
+    }
+  }
 
-    if (this.justPressed("up")) {
-      this.techSelected = (this.techSelected - 1 + optionCount) % optionCount;
-      this.updateTechCursorPosition();
-      this.refreshInfoCardForTechCursor();
-    }
-    if (this.justPressed("down")) {
-      this.techSelected = (this.techSelected + 1) % optionCount;
-      this.updateTechCursorPosition();
-      this.refreshInfoCardForTechCursor();
-    }
-
-    if (this.isBackPressed()) {
-      this.techSelected = 0;
-      this.setMenuMode("main");
-      return;
-    }
-
-    if (this.isConfirmPressed()) {
-      this.confirmTechMenu();
-    }
+  private moveTechCursor(step: 1 | -1) {
+    const count = this.getTechOptionCount();
+    this.techSelected = (this.techSelected + step + count) % count;
+    this.updateTechCursorPosition();
+    this.refreshInfoCardForTechCursor();
   }
 
   private updateTechCursorPosition() {
@@ -1241,26 +1223,20 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.partyLabels = [];
   }
 
-  private updatePartyMenu() {
+  private handlePartyKey(key: MenuKey) {
     const count = this.machine.party.length;
-
-    if (this.justPressed("up")) {
-      this.partySelected = (this.partySelected - 1 + count) % count;
-      this.updatePartyCursorPosition();
-    }
-    if (this.justPressed("down")) {
-      this.partySelected = (this.partySelected + 1) % count;
-      this.updatePartyCursorPosition();
-    }
-
-    if (!this.forceSwap && this.isBackPressed()) {
-      this.partySelected = 0;
-      this.setMenuMode("main");
-      return;
-    }
-
-    if (this.isConfirmPressed()) {
-      this.confirmPartyMenu();
+    switch (key) {
+      case "up":
+      case "down":
+        this.partySelected = (this.partySelected + (key === "up" ? count - 1 : 1)) % count;
+        this.updatePartyCursorPosition();
+        break;
+      case "back":
+        if (!this.forceSwap) this.setMenuMode("main");
+        break;
+      case "confirm":
+        this.confirmPartyMenu();
+        break;
     }
   }
 
@@ -1304,8 +1280,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       isWild,
       inventory,
       onClose: (choice) => {
-        // The keys that went up while this scene slept still count as down.
-        this.input.keyboard!.resetKeys();
         if (choice) {
           this.setMenuMode("hidden");
           if (choice.type === "capture") this.thrownBall = itemTexture(ITEMS[choice.itemSlug]);
@@ -1528,46 +1502,15 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     this.processing = true;
     const event = this.eventQueue.shift()!;
+    this.showEvent(event);
 
-    // STORY-0233: events carry the visible-state mutation in `apply`.
-    // Fire it the moment the corresponding message is displayed so the
-    // HUD tween (below) animates the bar to the freshly-mutated value.
-    event.apply?.();
-    this.playEventAudio(event);
-
-    // Quiet decrement-only events (e.g. sleep mid-duration) carry an
-    // empty message; skip narration entirely and advance immediately.
+    if (event.levelUp) {
+      this.showLevelUp(event.levelUp);
+      return;
+    }
     if (event.message === "") {
       this.processNextEvent();
       return;
-    }
-
-    this.messageText.setText(event.message);
-    this.tweenHpBars();
-    this.updateDpPips();
-
-    // Update sprite and name when a new monster is swapped in. The
-    // `apply` above already flipped `this.machine.player` / `enemy`.
-    if (event.type === "swap_in") {
-      this.updatePlayerSprite();
-      this.updateEnemySprite();
-      this.updateNameLabels();
-    }
-
-    // Update name label when leveling up (shows new level). Per-level events
-    // also carry the aggregated `levelUpSummary` on the LAST one of the
-    // grant; stash it so `showEndMessage` can launch the popup after the
-    // win/lose line has displayed.
-    if (event.type === "level_up") {
-      this.updateNameLabels();
-      if (event.levelUpSummary) {
-        this.pendingLevelUpSummary = event.levelUpSummary;
-      }
-    }
-
-    // Update party tray on faint events
-    if (event.type === "faint" || event.type === "swap_in") {
-      this.updatePartyTray();
     }
 
     // --- Capture animations ---
@@ -1588,7 +1531,39 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       return;
     }
 
-    this.time.delayedCall(1000, () => this.processNextEvent());
+    this.time.delayedCall(readingTime(event), () => this.processNextEvent());
+  }
+
+  /** Run the event's change and show it, together with its text. */
+  private showEvent(event: CombatEvent) {
+    event.apply?.();
+    this.playEventAudio(event);
+    if (event.type === "level_up") this.updateNameLabels();
+    if (event.message === "") return;
+    this.messageText.setText(event.message);
+    this.tweenHpBars();
+    this.updateDpPips();
+    if (event.type === "swap_in") {
+      this.updatePlayerSprite();
+      this.updateEnemySprite();
+      this.updateNameLabels();
+    }
+    if (event.type === "faint" || event.type === "swap_in") this.updatePartyTray();
+  }
+
+  /** The battle goes on when the player closes the summary. */
+  private showLevelUp({ monster, summary }: NonNullable<CombatEvent["levelUp"]>) {
+    this.tweenHpBars();
+    // This scene goes on below the summary, and would take its keys.
+    this.stopKeys();
+    this.scene.launch("LevelUpPopupScene", {
+      monsterName: monster.name,
+      ...summary,
+      onDismiss: () => {
+        this.listenForKeys();
+        this.processNextEvent();
+      },
+    });
   }
 
   /**
@@ -1602,27 +1577,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   drainNextCombatEvent(): { type: string; message: string } | null {
     if (this.eventQueue.length === 0) return null;
     const event = this.eventQueue.shift()!;
-    event.apply?.();
-    this.playEventAudio(event);
-    if (event.message !== "") {
-      this.messageText.setText(event.message);
-      this.tweenHpBars();
-      this.updateDpPips();
-      if (event.type === "swap_in") {
-        this.updatePlayerSprite();
-        this.updateEnemySprite();
-        this.updateNameLabels();
-      }
-      if (event.type === "level_up") {
-        this.updateNameLabels();
-        if (event.levelUpSummary) {
-          this.pendingLevelUpSummary = event.levelUpSummary;
-        }
-      }
-      if (event.type === "faint" || event.type === "swap_in") {
-        this.updatePartyTray();
-      }
-    }
+    this.showEvent(event);
     return { type: event.type, message: event.message };
   }
 
@@ -1808,58 +1763,18 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   }
 
   private showEndMessage() {
-    const outcome = this.machine.outcome;
-    let msg = "";
-    if (outcome === "win") {
-      if (this.machine.trainerName && this.goldReward > 0) {
-        session.player.money += this.goldReward;
-        msg = `You defeated ${this.machine.trainerName}! Got ${this.goldReward}G!`;
-      } else if (this.machine.trainerName) {
-        msg = `You defeated ${this.machine.trainerName}!`;
-      } else {
-        msg = "You won the battle!";
-      }
-    } else if (outcome === "lose") msg = "You lost...";
-    else if (outcome === "fled") msg = "Got away safely!";
-
-    // After a catch, the last text stays.
-    if (!this.machine.caught) this.messageText.setText(msg);
+    const { outcome, prize, turns } = this.machine;
+    const text = this.machine.endText();
+    if (text) this.messageText.setText(text);
+    if (outcome === "win") session.player.money += prize;
 
     // Store outcome in scene data so start_battle action can read it
-    if (outcome) {
-      this.data.set("outcome", outcome);
-      this.data.set("turns", this.machine.turns);
-    }
+    this.data.set("outcome", outcome);
+    this.data.set("turns", turns);
 
-    // On a win with a pending level-up summary, show the popup before
-    // returning to the overworld. The popup BLOCKS the teardown; its
-    // dismissal handler then calls returnToOverworld(). Lose/flee skip the
-    // popup entirely (no level-up on a loss; flee doesn't award XP).
-    if (outcome === "win" && this.pendingLevelUpSummary) {
-      const summary = this.pendingLevelUpSummary;
-      this.pendingLevelUpSummary = null;
-      this.time.delayedCall(1000, () => {
-        this.scene.launch("LevelUpPopupScene", {
-          monsterName: this.machine.player.name,
-          startLevel: summary.startLevel,
-          endLevel: summary.endLevel,
-          oldStats: summary.oldStats,
-          newStats: summary.newStats,
-          onDismiss: () => this.returnToOverworld(),
-        });
-      });
-      return;
-    }
-
-    this.time.delayedCall(2000, () => this.returnToOverworld());
+    this.time.delayedCall(text ? 2000 : 0, () => this.returnToOverworld());
   }
 
-  /**
-   * Shared teardown — stop CombatScene and resume the OverworldScene the
-   * battle was launched from. Called from both the no-popup path
-   * (delayedCall in showEndMessage) and the popup-dismissed path
-   * (LevelUpPopupScene onDismiss callback).
-   */
   private returnToOverworld() {
     this.scene.stop("CombatScene");
     this.scene.resume("OverworldScene");

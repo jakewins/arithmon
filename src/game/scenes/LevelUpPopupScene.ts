@@ -5,24 +5,16 @@
  * monster name, `Lv.X → Lv.Y` subtitle, six stat rows of
  * `STATNAME: OLD → NEW (+DELTA)`, and an `► OK` affordance.
  *
- * Launched on top of CombatScene by `CombatScene.showEndMessage()` after
- * the win message has displayed; dismissal (ENTER / SPACE / ESC / X / B /
- * BACKSPACE) invokes `onDismiss` so the combat scene can tear down and
- * resume OverworldScene.
+ * Opens on top of CombatScene right after the experience text, once for each monster that gained a
+ * level. The battle waits for it: `onDismiss` goes on.
  */
 
 import { Scene } from "phaser";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import type { MonsterStatsSnapshot } from "../model/Monster";
+import { onMenuKey } from "../ui/keys";
 import { addText, NAME, SMALL, SMALL_HEADING } from "../ui/textStyle";
-
-const KEY_ESC = 27;
-const KEY_X = 88;
-const KEY_BACKSPACE = 8;
-const KEY_B = 66;
-const KEY_SPACE = 32;
-const KEY_ENTER = 13;
 
 const CURSOR_CHAR = "▶";
 
@@ -73,9 +65,7 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
   private oldStats!: MonsterStatsSnapshot;
   private newStats!: MonsterStatsSnapshot;
   private onDismiss: (() => void) | null = null;
-  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private prevKeys: Record<string, boolean> = {};
-  private dismissed = false;
+  private stopKeys: () => void = () => {};
   private previousScene: Phaser.Scene | null = null;
 
   constructor() {
@@ -89,12 +79,9 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
     this.oldStats = data?.oldStats ?? zeroStats();
     this.newStats = data?.newStats ?? zeroStats();
     this.onDismiss = data?.onDismiss ?? null;
-    this.dismissed = false;
   }
 
   create() {
-    this.prevKeys = {};
-
     // Dim parent — lighter than MonsterInfoScene (0.6 vs 0.85) so the live
     // combat-end frame still shows through the way upstream's panel does.
     this.add.rectangle(0, 0, SCREEN_W, SCREEN_H, 0x000000, 0.6).setOrigin(0, 0).setDepth(0);
@@ -141,14 +128,9 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
     addText(this, PANEL_X + PANEL_W / 2 - 14, okY, CURSOR_CHAR, SMALL).setDepth(5);
     addText(this, PANEL_X + PANEL_W / 2 - 4, okY, "OK", SMALL_HEADING).setDepth(5);
 
-    this.keys = {
-      confirmEnter: this.input.keyboard!.addKey(KEY_ENTER),
-      confirmSpace: this.input.keyboard!.addKey(KEY_SPACE),
-      back: this.input.keyboard!.addKey(KEY_ESC),
-      backX: this.input.keyboard!.addKey(KEY_X),
-      backB: this.input.keyboard!.addKey(KEY_B),
-      backspace: this.input.keyboard!.addKey(KEY_BACKSPACE),
-    };
+    this.stopKeys = onMenuKey(this, (key) => {
+      if (key === "confirm" || key === "back") this.dismiss();
+    });
 
     // Stash + restore the active scene the same way MonsterInfoScene does —
     // we're launched on top, so the parent won't re-register itself.
@@ -165,17 +147,6 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
       if (this.previousScene) debugBridge.setScene(this.previousScene);
       debugBridge.emit("scene_stopped", { scene: "LevelUpPopupScene" });
     });
-  }
-
-  update() {
-    if (this.dismissed) return;
-    if (this.isConfirmOrBackPressed()) {
-      this.dismiss();
-      return;
-    }
-    for (const [name, key] of Object.entries(this.keys)) {
-      this.prevKeys[name] = key.isDown;
-    }
   }
 
   getDebugState(): Record<string, unknown> {
@@ -199,25 +170,8 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
     addText(this, ROW_X_ARROW, y, `→ ${newVal} (${sign}${delta})`, SMALL).setDepth(5);
   }
 
-  private justPressed(name: string): boolean {
-    return this.keys[name].isDown && !this.prevKeys[name];
-  }
-
-  private isConfirmOrBackPressed(): boolean {
-    return (
-      this.justPressed("confirmEnter") ||
-      this.justPressed("confirmSpace") ||
-      this.justPressed("back") ||
-      this.justPressed("backX") ||
-      this.justPressed("backB") ||
-      this.justPressed("backspace")
-    );
-  }
-
   private dismiss() {
-    this.dismissed = true;
-    // Stop ourselves first so the parent scene reactivates input cleanly,
-    // then run the dismissal callback (which typically tears down CombatScene).
+    this.stopKeys();
     const cb = this.onDismiss;
     this.onDismiss = null;
     this.scene.stop("LevelUpPopupScene");

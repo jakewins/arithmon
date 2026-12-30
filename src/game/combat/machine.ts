@@ -1,12 +1,12 @@
 import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
-import { MONSTERS } from "../data/monsters";
-import { TECHNIQUES, type TechniqueDef } from "../data/techniques";
+import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
+import { STRUGGLE, TECHNIQUES, type TechniqueDef } from "../data/techniques";
 import { ITEMS } from "../data/items";
 import { type Inventory, removeItem } from "../item/inventory";
 import { applyItemResult, canUseItem, itemResult, itemResultText } from "../item/use";
 import { levelsGainedByBall, rollCapture } from "./capture";
-import { calculateXpReward, rollFleeChance } from "./formula";
-import { executeTechnique, type ExecutorEvent } from "./techniqueExecutor";
+import { actionSpeed, experienceFor, MAX_LEVEL, prizeFor, rollFlee } from "./formula";
+import { executeTechnique } from "./techniqueExecutor";
 import { gatesAction, tickStatuses } from "./statusHandler";
 import { STATUSES } from "../data/statuses";
 import { MONSTER_SOUNDS, TECHNIQUE_SOUNDS } from "../data/audio";
@@ -19,71 +19,41 @@ export type PlayerAction =
   | { type: "swap"; partyIndex: number }
   | { type: "item"; itemSlug: string; targetIndex: number }
   | { type: "capture"; itemSlug: string };
-export type CombatOutcome = "win" | "lose" | "fled";
+export type CombatOutcome = "win" | "lose" | "draw" | "fled";
 
 /**
- * One narration step in a combat turn.
- *
- * STORY-0233: each event carries an optional `apply` closure that performs
- * the *visible* model mutation tied to this step — HP drop, status push,
- * DP drain, XP credit, capture-callback fire, faint, sprite swap, etc.
- * The CombatScene runs `apply()` at the moment it shows `message`, keeping
- * the on-screen HUD (HP bar tween, DP pips, party tray, sprite swap) in
- * lockstep with narration. `submitAction` does NOT mutate visible model
- * state during turn resolution — every observable change is captured in
- * one of these closures.
- *
- * State-machine flips (`state`, `outcome`) DO happen synchronously inside
- * `submitAction` — only the player-visible effects are gated. This matches
- * upstream's pattern where the combat-state machine knows the outcome
- * before the text-anim queue finishes playing.
- *
- * Pure narration events (e.g. `intro`, `miss`, `effectiveness`, `flee_fail`,
- * `force_swap`, `dp_empty`) leave `apply` undefined.
+ * One step of a turn. The machine works out a whole turn at once, and puts the monsters back.
+ * CombatScene then runs `apply` as it shows `message`, so the screen changes with the words.
  */
 export interface CombatEvent {
   type:
     | "intro"
     | "player_attack"
     | "enemy_attack"
-    | "damage"
-    | "miss"
     | "faint"
     | "flee_success"
     | "flee_fail"
     | "dp_drain"
-    | "dp_empty"
     | "swap_out"
     | "swap_in"
-    | "force_swap"
     | "xp_gain"
     | "level_up"
-    | "move_learned"
     | "item_used"
     | "item_result"
     | "capture_shake"
     | "capture_success"
     | "capture_fail"
-    | "effectiveness"
     | "status_apply"
     | "status_tick"
     | "status_wear_off"
     | "status_gated"
     | "heal"
     | "stat_stage";
+  /** Empty: nothing to read, go on at once. */
   message: string;
-  /**
-   * On `level_up` events only, the LAST per-level event of a grant carries
-   * the aggregated `LevelUpSummary` (start→end level, before/after stats).
-   * CombatScene reads this off the dequeued event and shows the popup once
-   * the end-of-battle message has displayed.
-   */
-  levelUpSummary?: LevelUpSummary;
-  /**
-   * STORY-0233: visible-state mutation deferred until narration reveals
-   * `message`. Undefined for pure-narration events. Idempotency is the
-   * caller's responsibility — `apply` is invoked exactly once per event.
-   */
+  /** On `level_up`: what the summary screen shows. */
+  levelUp?: { monster: Monster; summary: LevelUpSummary };
+  /** Call it once. */
   apply?: () => void;
   /** Upstream's names of the sounds and the tune that start with `message`. */
   sounds?: string[];
@@ -126,7 +96,16 @@ export class CombatMachine {
   turns = 0;
   darkPower: number;
   readonly maxDarkPower: number = MAX_DARK_POWER;
-  private fleeAttempts = 0;
+  /** Failed attempts to run. As upstream, they count on in the next battle. */
+  runAttempts = 0;
+  /** Money for the monsters beaten so far. The trainer pays when all have fainted. */
+  prize = 0;
+  /** By monster: who hurt it, as those share its experience. */
+  private readonly attackers = new Map<Monster, Set<Monster>>();
+  /** Monsters whose fainting has been told. */
+  private readonly fallen = new Set<Monster>();
+  /** By monster of the other side: the turn in which each technique is ready again. */
+  private readonly readyTurns = new Map<Monster, Map<string, number>>();
 
   constructor(
     player: Monster,
@@ -169,7 +148,7 @@ export class CombatMachine {
     }
     debugBridge.emit("combat_state", { from, to: this.state });
     const message = this.trainerName
-      ? `Trainer ${this.trainerName} wants to battle!`
+      ? `${this.trainerName} wants to battle!`
       : `A wild ${this.enemy.name} appeared!`;
     const calls = [callOf(this.enemy), callOf(this.player)];
     // The wild monster calls at once and the player's when it comes out. Trainers' come out together.
@@ -193,311 +172,309 @@ export class CombatMachine {
     return this.party.some((m) => m !== this.player && !m.fainted);
   }
 
-  /**
-   * Resolve a turn into a sequence of `CombatEvent`s. Visible model state
-   * (HP, status, totalXp, darkPower, `this.player`/`this.enemy` pointers,
-   * capture callback) is NOT mutated here — each event carries an `apply`
-   * closure that CombatScene runs in lockstep with narration (STORY-0233).
-   *
-   * State-machine fields (`state`, `outcome`) DO flip synchronously here;
-   * only the player-visible effects are gated on narration.
-   *
-   * Branches that today read post-mutation model state (e.g. "did enemy
-   * faint mid-turn? → skip counter-attack") consult *projected* HP
-   * tracked in local variables. The same numbers are baked into the
-   * per-event `apply` closures so the live model lands on them when
-   * the narrator drains the queue.
-   */
+  /** The last text of the battle, or null if the events have said it all. */
+  endText(): string | null {
+    if (this.caught) return null;
+    const foe = this.trainerName ?? this.enemy.name;
+    switch (this.outcome) {
+      case "win": {
+        if (!this.trainerName) return `${this.playerName} has won!`;
+        const prize = this.prize > 0 ? ` and received $${String(this.prize).padStart(4)}` : "";
+        return `${this.playerName} has won${prize}!\n${foe} has been defeated!`;
+      }
+      case "lose":
+        return this.trainerName
+          ? `${foe} has won!\n${this.playerName} has been defeated!`
+          : `${foe} has won!`;
+      case "draw":
+        return "All parties have fainted!";
+      default:
+        return null;
+    }
+  }
+
+  /** Work out a turn. A refused action gives no events. */
   submitAction(action: PlayerAction): CombatEvent[] {
-    // A cure counts for the rest of the turn, but shows only when its event is told.
-    const shown = this.party.map((m) => m.status);
+    if (this.state !== "DECISION" || !this.isAllowed(action)) return [];
+    this.enter("ACTION");
+    const putBack = this.snapshot();
     const events = this.resolveTurn(action);
-    this.party.forEach((m, i) => (m.status = shown[i]));
+    putBack();
+    debugBridge.emit("combat_action", { action, events });
     return events;
   }
 
+  private isAllowed(action: PlayerAction): boolean {
+    switch (action.type) {
+      case "fight":
+        if (!TECHNIQUES[action.technique]) {
+          throw new Error(`Unknown technique: ${action.technique}`);
+        }
+        return this.canAfford(TECHNIQUES[action.technique]);
+      case "run":
+        return this.isWild;
+      case "swap":
+        return this.canSwapTo(action.partyIndex);
+      case "item": {
+        const target = this.party[action.targetIndex];
+        return target !== undefined && canUseItem(ITEMS[action.itemSlug], target);
+      }
+      case "capture":
+        return canUseItem(ITEMS[action.itemSlug], this.enemy, this.isWild);
+    }
+  }
+
+  private enter(state: CombatState): void {
+    debugBridge.emit("combat_state", { from: this.state, to: state });
+    this.state = state;
+  }
+
+  private snapshot(): () => void {
+    const { player, enemy, darkPower } = this;
+    const monsters = [...this.party, ...this.enemyParty].map((monster) => ({
+      monster,
+      currentHp: monster.currentHp,
+      statStages: { ...monster.statStages },
+      status: [...monster.status],
+      turnsRemaining: monster.status.map((s) => s.turnsRemaining),
+    }));
+    return () => {
+      Object.assign(this, { player, enemy, darkPower });
+      for (const { monster, turnsRemaining, ...values } of monsters) {
+        Object.assign(monster, values);
+        monster.status.forEach((s, i) => (s.turnsRemaining = turnsRemaining[i]));
+      }
+    };
+  }
+
+  /** Add an event and make its change now, for the rest of the turn. */
+  private tell(events: CombatEvent[], event: CombatEvent): void {
+    event.apply?.();
+    events.push(event);
+  }
+
+  /** Items, runs and swaps come before any attack. */
   private resolveTurn(action: PlayerAction): CombatEvent[] {
-    if (this.state !== "DECISION") return [];
-
-    const fromState = this.state;
-    this.state = "ACTION";
-    debugBridge.emit("combat_state", { from: fromState, to: this.state });
     const events: CombatEvent[] = [];
-    // Projected HP for the currently-active player monster, threaded
-    // through any heals queued before the enemy counter. Defaults to the
-    // live currentHp; an item heal targeting the active monster will
-    // bump it.
-    let projectedActivePlayerHp: number = this.player.currentHp;
-
-    if (action.type === "run") {
-      if (!this.isWild) {
-        events.push({ type: "flee_fail", message: "Can't escape from a trainer battle!" });
-        this.state = "DECISION";
-        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        debugBridge.emit("combat_action", { action, events });
-        return events;
-      }
-      this.fleeAttempts++;
-      if (rollFleeChance(this.fleeAttempts, this.player.level, this.enemy.level)) {
-        events.push({ type: "flee_success", message: "Got away safely!" });
-        this.state = "END";
-        this.outcome = "fled";
-        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        debugBridge.emit("combat_action", { action, events });
-        return events;
-      }
-      events.push({ type: "flee_fail", message: "Couldn't escape!" });
-      // Falls through into enemy turn.
-    } else if (action.type === "swap") {
-      const target = this.party[action.partyIndex];
-      if (!target || target.fainted || target === this.player) {
-        this.state = "DECISION";
-        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        return [];
-      }
-      const oldPlayer = this.player;
-      events.push({
-        type: "swap_out",
-        message: `${oldPlayer.name}, come back!`,
-        sounds: [PULSE_SOUND, callOf(oldPlayer)],
-        apply: () => {
-          oldPlayer.resetStatStages();
-        },
-      });
-      events.push({
-        type: "swap_in",
-        message: `Go, ${target.name}!`,
-        sounds: [callOf(target)],
-        apply: () => {
-          this.player = target;
-          target.resetStatStages();
-        },
-      });
-      // Falls through into enemy turn — the enemy attacks the new active.
-    } else if (action.type === "item") {
-      const item = ITEMS[action.itemSlug];
-      const target = this.party[action.targetIndex];
-      if (!target || !canUseItem(item, target)) {
-        this.state = "DECISION";
-        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        return [];
-      }
-      const result = itemResult(item, target);
-      events.push(
-        { type: "item_used", message: `${this.playerName} used ${item.name}!` },
-        {
-          type: "item_result",
-          message: itemResultText(result),
-          apply: () => {
-            applyItemResult(target, result);
-            if (item.consumable) removeItem(this.inventory, item.slug);
-          },
-        },
-      );
-      target.status = result.status;
-      // The enemy's attack below counts from the healed HP.
-      if (target === this.player) projectedActivePlayerHp = result.currentHp;
-    } else if (action.type === "capture") {
-      if (!canUseItem(ITEMS[action.itemSlug], this.enemy, this.isWild)) {
-        this.state = "DECISION";
-        debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-        return [];
-      }
-      const captureEvents = this.processCaptureAction(action.itemSlug);
-      events.push(...captureEvents);
-      if (this.outcome !== null) {
-        debugBridge.emit("combat_action", { action, events });
-        return events;
-      }
-      // Capture failed → enemy counter-attack continues below.
-    } else {
-      // type === "fight"
-      const technique = TECHNIQUES[action.technique];
-      if (!technique) throw new Error(`Unknown technique: ${action.technique}`);
-      const cost = technique.dpCost;
-      const newDp = Math.max(0, this.darkPower - cost);
-      events.push({
-        type: "dp_drain",
-        message: `${cost} Dark Power spent! (${newDp}/${this.maxDarkPower})`,
-        apply: () => {
-          this.darkPower = newDp;
-        },
-      });
-      const attackResult = this.performAttack(this.player, this.enemy, true, technique);
-      events.push(...attackResult.events);
-      if (attackResult.projectedDefenderHp <= 0) {
-        this.turns++;
-        return this.handleEnemyFaint(events, action);
+    const enemyTechnique = this.chooseEnemyTechnique();
+    switch (action.type) {
+      case "run":
+        if (this.run(events)) return events;
+        this.attack(events, this.enemy, enemyTechnique);
+        break;
+      case "swap":
+        this.swap(events, this.party[action.partyIndex]);
+        this.attack(events, this.enemy, enemyTechnique);
+        break;
+      case "item":
+        this.useItem(events, action.itemSlug, this.party[action.targetIndex]);
+        this.attack(events, this.enemy, enemyTechnique);
+        break;
+      case "capture":
+        events.push(...this.processCaptureAction(action.itemSlug));
+        if (this.outcome !== null) return events;
+        this.attack(events, this.enemy, enemyTechnique);
+        break;
+      case "fight": {
+        const technique = TECHNIQUES[action.technique];
+        const lead =
+          actionSpeed(this.player, technique) - actionSpeed(this.enemy, enemyTechnique) ||
+          Math.random() - 0.5;
+        const turns: [Monster, TechniqueDef][] = [
+          [this.player, technique],
+          [this.enemy, enemyTechnique],
+        ];
+        if (lead > 0) turns.reverse();
+        for (const [attacker, chosen] of turns) this.attack(events, attacker, chosen);
+        break;
       }
     }
     this.turns++;
-
-    // Enemy turn. The enemy targets `this.player` (the live pointer)
-    // because by the time enemy-attack narrates, any swap_in event will
-    // have already fired its apply. We can resolve the "defender at enemy
-    // turn" up front: if a swap_in is queued earlier in `events`, the
-    // defender is the new target; otherwise it's still `this.player`.
-    const defenderAtEnemyTurn = this.resolveActivePlayerAfter(events);
-    const enemyTech = !this.isWild
-      ? this.enemy.techniques[Math.floor(Math.random() * this.enemy.techniques.length)]
-      : undefined;
-    // If a pre-enemy-turn heal landed on the active monster, use that
-    // projected HP for the counter-attack so the enemy doesn't decide a
-    // KO against the stale pre-heal value.
-    const defenderHpBefore =
-      defenderAtEnemyTurn === this.player ? projectedActivePlayerHp : defenderAtEnemyTurn.currentHp;
-    const enemyAttackResult = this.performAttack(
-      this.enemy,
-      defenderAtEnemyTurn,
-      false,
-      enemyTech,
-      this.enemy.currentHp,
-      defenderHpBefore,
-    );
-    events.push(...enemyAttackResult.events);
-
-    let projectedPlayerHp = enemyAttackResult.projectedDefenderHp;
-    let projectedEnemyHp = enemyAttackResult.projectedAttackerHp;
-
-    if (projectedPlayerHp <= 0) {
-      return this.handlePlayerFaint(events, action, defenderAtEnemyTurn);
-    }
-    if (projectedEnemyHp <= 0) {
-      // Enemy could KO itself via self-targeted recoil / draining moves
-      // (future-proofing — none in data today).
-      return this.handleEnemyFaint(events, action);
-    }
-
-    // End-of-turn: tick statuses on both monsters.
-    const tickResult = this.tickEndOfTurn(
-      defenderAtEnemyTurn,
-      this.enemy,
-      projectedPlayerHp,
-      projectedEnemyHp,
-    );
-    events.push(...tickResult.events);
-    projectedPlayerHp = tickResult.projectedPlayerHp;
-    projectedEnemyHp = tickResult.projectedEnemyHp;
-
-    if (projectedEnemyHp <= 0) {
-      return this.handleEnemyFaint(events, action);
-    }
-    if (projectedPlayerHp <= 0) {
-      return this.handlePlayerFaint(events, action, defenderAtEnemyTurn);
-    }
-
-    this.state = "DECISION";
-    debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-    debugBridge.emit("combat_action", { action, events });
+    this.endTurn(events);
     return events;
   }
 
-  /**
-   * If a swap_in event already sits in `events`, return the monster being
-   * swapped in (extracted by name-match against the queue's last swap_in
-   * message). Otherwise return the current active player.
-   *
-   * Used to point the enemy's counter-attack at whichever monster the
-   * player will be looking at when narration reaches the enemy_attack
-   * step.
-   */
-  private resolveActivePlayerAfter(events: CombatEvent[]): Monster {
-    for (let i = events.length - 1; i >= 0; i--) {
-      const ev = events[i];
-      if (ev.type === "swap_in") {
-        const match = this.party.find((m) => ev.message === `Go, ${m.name}!`);
-        if (match) return match;
-      }
-    }
-    return this.player;
+  /** As upstream's AI: any technique that is ready, whether the monster is wild or a trainer's. */
+  private chooseEnemyTechnique(): TechniqueDef {
+    const readyTurns = this.readyTurns.get(this.enemy);
+    const ready = this.enemy.techniques.filter((t) => this.turns >= (readyTurns?.get(t.slug) ?? 0));
+    return ready[Math.floor(Math.random() * ready.length)] ?? STRUGGLE;
   }
 
-  private handlePlayerFaint(
-    events: CombatEvent[],
-    action: PlayerAction,
-    defender: Monster,
-  ): CombatEvent[] {
-    const isLost = !this.hasSwapTargets();
-    events.push({
-      type: "faint",
-      message: `${defender.name} fainted!`,
-      sounds: [MONSTER_SOUNDS[defender.slug].faint],
-      music: isLost ? "music_gameover" : undefined,
-      // No apply: HP is already at 0 from the preceding damage/tick
-      // closure. `fainted` is a getter on `currentHp <= 0`. The event
-      // exists purely as a narration + party-tray repaint gate.
-    });
-    if (!isLost) {
-      this.state = "FORCE_SWAP";
-      events.push({ type: "force_swap", message: "Choose a monster to send out!" });
-      debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-      debugBridge.emit("combat_action", { action, events });
-      return events;
-    }
-    this.state = "END";
-    this.outcome = "lose";
-    debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-    debugBridge.emit("combat_action", { action, events });
-    return events;
-  }
-
-  private handleEnemyFaint(events: CombatEvent[], action: PlayerAction): CombatEvent[] {
-    const fainter = this.enemy;
-    const nextEnemy = this.enemyParty.find((m) => m !== fainter && !m.fainted);
-    events.push({
-      type: "faint",
-      message: `${fainter.name} fainted!`,
-      sounds: [MONSTER_SOUNDS[fainter.slug].faint],
-      music: nextEnemy ? undefined : "music_win_battle_boss",
-    });
-    events.push(...this.awardXp());
-
-    if (nextEnemy) {
+  private run(events: CombatEvent[]): boolean {
+    const used = `${this.player.name} used Run!`;
+    if (!rollFlee(this.runAttempts, this.player.level, this.enemy.level)) {
+      this.runAttempts++;
       events.push({
-        type: "swap_in",
-        message: this.trainerName
-          ? `${this.trainerName} sent out ${nextEnemy.name}!`
-          : `A new ${nextEnemy.name} appeared!`,
-        sounds: [callOf(nextEnemy)],
-        apply: () => {
-          this.enemy = nextEnemy;
-          nextEnemy.resetStatStages();
-        },
+        type: "flee_fail",
+        message: `${used}\nYour run attempt failed this time.`,
       });
-      this.state = "DECISION";
-      debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-      debugBridge.emit("combat_action", { action, events });
-      return events;
+      return false;
     }
-
-    this.state = "END";
-    this.outcome = "win";
-    debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
-    debugBridge.emit("combat_action", { action, events });
-    return events;
+    this.runAttempts = 0;
+    events.push({ type: "flee_success", message: `${used}\nYou ran away!` });
+    this.outcome = "fled";
+    this.enter("END");
+    return true;
   }
 
-  /** Forced swap after the active monster faints. Does NOT cost a turn. */
-  submitForceSwap(partyIndex: number): CombatEvent[] {
-    if (this.state !== "FORCE_SWAP") return [];
+  private swap(events: CombatEvent[], target: Monster): void {
+    const go: CombatEvent = {
+      type: "swap_out",
+      message: `Go ${target.name}!`,
+      sounds: [PULSE_SOUND],
+    };
+    // Upstream leaves the second text out in the first turn.
+    if (this.turns === 0) {
+      const { apply, sounds } = this.sendOut(target);
+      this.tell(events, { ...go, type: "swap_in", apply, sounds: [PULSE_SOUND, ...sounds!] });
+    } else {
+      this.tell(events, go);
+      this.tell(events, this.sendOut(target));
+    }
+  }
 
-    const target = this.party[partyIndex];
-    if (!target || target.fainted) return [];
-
-    const events: CombatEvent[] = [
-      {
-        type: "swap_in",
-        message: `Go, ${target.name}!`,
-        sounds: [callOf(target)],
-        apply: () => {
+  private sendOut(target: Monster): CombatEvent {
+    const isOurs = this.party.includes(target);
+    return {
+      type: "swap_in",
+      message: `${isOurs ? this.playerName : this.trainerName} sent out ${target.name}!`,
+      sounds: [callOf(target)],
+      apply: () => {
+        if (isOurs) {
+          this.player.resetStatStages();
           this.player = target;
-          target.resetStatStages();
-        },
+        } else {
+          this.enemy = target;
+        }
+        target.resetStatStages();
       },
-    ];
+    };
+  }
 
-    this.state = "DECISION";
-    debugBridge.emit("combat_state", { from: "FORCE_SWAP", to: this.state });
+  private useItem(events: CombatEvent[], itemSlug: string, target: Monster): void {
+    const item = ITEMS[itemSlug];
+    const result = itemResult(item, target);
+    events.push({
+      type: "item_used",
+      message: `${this.playerName} used ${item.name}!`,
+      // Not part of the turn, so it happens only when it is told.
+      apply: () => {
+        if (item.consumable) removeItem(this.inventory, item.slug);
+      },
+    });
+    this.tell(events, {
+      type: "item_result",
+      message: itemResultText(result),
+      apply: () => applyItemResult(target, result),
+    });
+  }
+
+  /** Nothing happens if one of the two has fainted before it. */
+  private attack(events: CombatEvent[], attacker: Monster, technique: TechniqueDef): void {
+    const isPlayer = attacker === this.player;
+    const defender = isPlayer ? this.enemy : this.player;
+    if (attacker.fainted || defender.fainted) return;
+
+    if (isPlayer) {
+      const left = this.darkPower - technique.dpCost;
+      this.tell(events, {
+        type: "dp_drain",
+        message: `${technique.dpCost} Dark Power spent! (${left}/${this.maxDarkPower})`,
+        apply: () => (this.darkPower = left),
+      });
+    }
+
+    const gating = gatesAction(attacker);
+    if (gating) {
+      this.tell(events, {
+        type: "status_gated",
+        message: `${attacker.name} is ${STATUSES[gating.slug].displayName.toLowerCase()}!`,
+        sounds: [PULSE_SOUND],
+      });
+      return;
+    }
+
+    if (!isPlayer) {
+      const readyTurns = this.readyTurns.get(attacker) ?? new Map<string, number>();
+      const recharge = TECHNIQUE_TIMING[technique.slug]?.recharge ?? 1;
+      this.readyTurns.set(attacker, readyTurns.set(technique.slug, this.turns + recharge));
+    }
+
+    // Upstream is silent on a miss. Techniques we made up have no sound.
+    const sound = TECHNIQUE_SOUNDS[technique.slug];
+    for (const { type, message, hit, damage, apply } of executeTechnique(
+      attacker,
+      defender,
+      technique,
+    )) {
+      if (damage) {
+        const attackers = this.attackers.get(defender) ?? new Set();
+        this.attackers.set(defender, attackers.add(attacker));
+      }
+      this.tell(events, {
+        type: type === "attack" ? (isPlayer ? "player_attack" : "enemy_attack") : type,
+        message,
+        apply,
+        sounds: hit && sound ? [sound] : undefined,
+      });
+    }
+    this.checkFaints(events);
+  }
+
+  /** Tell of the monsters in battle that have fainted since the last check. */
+  private checkFaints(events: CombatEvent[]): void {
+    for (const monster of [this.player, this.enemy]) {
+      if (!monster.fainted || this.fallen.has(monster)) continue;
+      this.fallen.add(monster);
+      for (const attackers of this.attackers.values()) attackers.delete(monster);
+      const isLast = (monster === this.player ? this.party : this.enemyParty).every(
+        (m) => m.fainted,
+      );
+      const endMusic = monster === this.player ? "music_gameover" : "music_win_battle_boss";
+      this.tell(events, {
+        type: "faint",
+        message: `${monster.name} fainted!`,
+        sounds: [MONSTER_SOUNDS[monster.slug].faint],
+        music: isLast ? endMusic : undefined,
+      });
+    }
+    // After both, so that a monster that falls with its foe gains nothing.
+    if (this.enemy.fainted) this.reward(events, this.enemy);
+  }
+
+  /** Statuses act, then new monsters come in or the battle ends. */
+  private endTurn(events: CombatEvent[]): void {
+    const isOver = () => [this.party, this.enemyParty].some((side) => side.every((m) => m.fainted));
+    if (!isOver()) {
+      for (const monster of [this.player, this.enemy]) {
+        if (monster.fainted) continue;
+        for (const { type, message, apply } of tickStatuses(monster)) {
+          const sounds = type === "status_tick" && message ? [PULSE_SOUND] : [];
+          this.tell(events, { type, message, apply, sounds });
+        }
+      }
+      this.checkFaints(events);
+    }
+
+    if (isOver()) {
+      const isPlayerOut = this.party.every((m) => m.fainted);
+      const isEnemyOut = this.enemyParty.every((m) => m.fainted);
+      this.outcome = isPlayerOut && isEnemyOut ? "draw" : isEnemyOut ? "win" : "lose";
+      this.enter("END");
+      return;
+    }
+    if (this.enemy.fainted) {
+      this.tell(events, this.sendOut(this.enemyParty.find((m) => !m.fainted)!));
+    }
+    this.enter(this.player.fainted ? "FORCE_SWAP" : "DECISION");
+  }
+
+  /** The player's choice after their monster fainted. It costs no turn. */
+  submitForceSwap(partyIndex: number): CombatEvent[] {
+    if (this.state !== "FORCE_SWAP" || !this.canSwapTo(partyIndex)) return [];
+    const events = [this.sendOut(this.party[partyIndex])];
+    this.enter("DECISION");
     debugBridge.emit("combat_action", { action: { type: "swap", partyIndex }, events });
     return events;
   }
@@ -532,181 +509,51 @@ export class CombatMachine {
         this.onCapture?.(enemy);
       },
     });
-    // Upstream gives no XP for a catch. Ours does so on purpose (commit 8bf06e0).
-    events.push(...this.awardXp());
-    this.state = "END";
     this.outcome = "win";
     this.caught = true;
-    debugBridge.emit("combat_state", { from: "ACTION", to: this.state });
+    this.enter("END");
     return events;
   }
 
-  private awardXp(): CombatEvent[] {
-    const events: CombatEvent[] = [];
-    const recipient = this.player;
-    const enemyDef = MONSTERS[this.enemy.slug];
-    const xp = calculateXpReward(this.enemy.level, enemyDef.baseXpYield);
+  /** The monsters that hurt the loser and still stand share its experience. */
+  private reward(events: CombatEvent[], loser: Monster): void {
+    const winners = this.party.filter((m) => this.attackers.get(loser)?.has(m));
+    // A second check in the same turn must not pay again.
+    this.attackers.delete(loser);
+    if (winners.length === 0) return;
+    const xp = experienceFor(loser, winners.length);
+    if (!this.isWild) this.prize += prizeFor(loser) * winners.length;
 
-    // Predict the level-up plan against a sandbox clone so we know the
-    // exact `level_up` / `move_learned` narration to queue. The live
-    // monster's totalXp/stats/techniques are mutated by xp_gain.apply when
-    // the narrator drains the queue.
-    const { predictedLevelUps, predictedSummary } = predictLevelUps(recipient, xp);
-
-    events.push({
-      type: "xp_gain",
-      message: `${recipient.name} gained ${xp} XP!`,
-      apply: () => {
-        recipient.addXp(xp);
-        debugBridge.emit("xp_gained", { monster: recipient.slug, xp });
-      },
-    });
-
-    const levelUpEvents: CombatEvent[] = [];
-    for (const lu of predictedLevelUps) {
-      const ev: CombatEvent = {
+    const lines: string[] = [];
+    const summaries: CombatEvent[] = [];
+    for (const winner of winners) {
+      const { gained, levelUps, summary } = previewXp(winner, xp);
+      lines.push(`${winner.name} gains ${winner.level < MAX_LEVEL ? xp : 0}xp`);
+      const learned = levelUps.flatMap((l) => l.newMoves).map((m) => m.name);
+      if (learned.length) lines.push(`${winner.name} learned technique ${learned.join(", ")}!`);
+      summaries.push({
         type: "level_up",
-        message: `${recipient.name} grew to Lv ${lu.newLevel}!`,
+        message: "",
+        levelUp: summary ? { monster: winner, summary } : undefined,
         apply: () => {
-          debugBridge.emit("level_up", {
-            monster: recipient.slug,
-            level: lu.newLevel,
-            oldStats: lu.oldStats,
-            newStats: lu.newStats,
-          });
+          winner.addXp(gained);
+          debugBridge.emit("xp_gained", { monster: winner.slug, xp });
+          for (const { newLevel, newMoves, oldStats, newStats } of levelUps) {
+            const level = { monster: winner.slug, level: newLevel, oldStats, newStats };
+            debugBridge.emit("level_up", level);
+            for (const { slug } of newMoves) {
+              debugBridge.emit("move_learned", { monster: winner.slug, move: slug });
+            }
+          }
         },
-      };
-      levelUpEvents.push(ev);
-      events.push(ev);
-      for (const move of lu.newMoves) {
-        events.push({
-          type: "move_learned",
-          message: `${recipient.name} learned ${move.name}!`,
-          apply: () => {
-            debugBridge.emit("move_learned", { monster: recipient.slug, move: move.slug });
-          },
-        });
-      }
-    }
-
-    // Stamp the aggregated summary onto the LAST `level_up` event only — we
-    // don't want CombatScene to launch the popup once per crossed boundary.
-    if (predictedSummary && levelUpEvents.length > 0) {
-      levelUpEvents[levelUpEvents.length - 1].levelUpSummary = predictedSummary;
-    }
-
-    return events;
-  }
-
-  /**
-   * Run a technique resolution. Returns the events plus projected
-   * attacker/defender HP after all effects in the technique would have
-   * applied. Events carry their own `apply` closures via executeTechnique;
-   * branch decisions in `submitAction` consult the projected HP values
-   * rather than the live model.
-   */
-  private performAttack(
-    attacker: Monster,
-    defender: Monster,
-    isPlayer: boolean,
-    tech?: TechniqueDef,
-    attackerHpBefore?: number,
-    defenderHpBefore?: number,
-  ): { events: CombatEvent[]; projectedAttackerHp: number; projectedDefenderHp: number } {
-    const technique = tech ?? attacker.techniques[0];
-    const events: CombatEvent[] = [];
-    let projectedAttackerHp = attackerHpBefore ?? attacker.currentHp;
-    let projectedDefenderHp = defenderHpBefore ?? defender.currentHp;
-
-    // Sleep / other action-gating statuses: skip the attack entirely.
-    const gating = gatesAction(attacker);
-    if (gating) {
-      const def = STATUSES[gating.slug];
-      events.push({
-        type: "status_gated",
-        message: `${attacker.name} is ${def.displayName.toLowerCase()}!`,
-        sounds: [PULSE_SOUND],
       });
-      return { events, projectedAttackerHp, projectedDefenderHp };
     }
-
-    const label = isPlayer ? "player_attack" : "enemy_attack";
-    const executorEvents = executeTechnique(attacker, defender, technique, isPlayer);
-    // Upstream is silent on a miss. Techniques we made up have no sound.
-    const isMiss = executorEvents.some((ev) => ev.type === "miss");
-    const sound = isMiss ? undefined : TECHNIQUE_SOUNDS[technique.slug];
-    for (const ev of executorEvents) {
-      const event = mapExecutorEvent(ev, label);
-      if (ev.type === "attack_use" && sound) event.sounds = [sound];
-      events.push(event);
-      if (ev.type === "damage" && typeof ev.amount === "number") {
-        projectedDefenderHp = Math.max(0, projectedDefenderHp - ev.amount);
-      } else if (ev.type === "heal" && typeof ev.amount === "number") {
-        // Heal effects in technique data always target the attacker today
-        // (no enemy-targeted heals); when that changes ExecutorEvent will
-        // need an explicit target ref.
-        projectedAttackerHp = Math.min(attacker.maxHp, projectedAttackerHp + ev.amount);
-      }
+    // Upstream tells all in one text. Our box holds three lines.
+    for (let i = 0; i < lines.length; i += 3) {
+      events.push({ type: "xp_gain", message: lines.slice(i, i + 3).join("\n") });
     }
-    return { events, projectedAttackerHp, projectedDefenderHp };
-  }
-
-  /**
-   * End-of-turn pass: preview tick events for both monsters and return
-   * the projected post-tick HP for each. Mutations land in each event's
-   * `apply` closure (from `tickStatuses`), wrapped through here.
-   */
-  private tickEndOfTurn(
-    player: Monster,
-    enemy: Monster,
-    projectedPlayerHp: number,
-    projectedEnemyHp: number,
-  ): { events: CombatEvent[]; projectedPlayerHp: number; projectedEnemyHp: number } {
-    const events: CombatEvent[] = [];
-    for (const monster of [player, enemy]) {
-      const statusEvents = tickStatuses(monster);
-      for (const se of statusEvents) {
-        if (se.type === "status_tick" && se.message === "") {
-          // Quiet decrement (sleep mid-duration). Attach the mutation to
-          // the previous queue event so the duration ticks down without
-          // a visible narration step. If the queue is empty so far (first
-          // monster, first status, no tick yet), the mutation is harmless
-          // to fold onto the NEXT event for this monster — but to keep
-          // things simple, just attach to whatever the last queued event
-          // is, or push a tiny pre-event when there isn't one.
-          if (events.length > 0) {
-            const last = events[events.length - 1];
-            const prev = last.apply;
-            last.apply = () => {
-              prev?.();
-              se.apply();
-            };
-          } else {
-            // Edge case — no preceding event to chain on. Drop a no-op
-            // narration step with a 0 ms hold (CombatScene treats empty
-            // messages as advance-immediately) carrying just the
-            // decrement.
-            events.push({ type: "status_tick", message: "", apply: se.apply });
-          }
-          continue;
-        }
-        const event: CombatEvent = {
-          type: se.type,
-          message: se.message,
-          apply: se.apply,
-          sounds: se.type === "status_tick" ? [PULSE_SOUND] : [],
-        };
-        events.push(event);
-        if (se.type === "status_tick" && typeof se.damage === "number") {
-          if (monster === player) {
-            projectedPlayerHp = Math.max(0, projectedPlayerHp - se.damage);
-          } else {
-            projectedEnemyHp = Math.max(0, projectedEnemyHp - se.damage);
-          }
-        }
-      }
-    }
-    return { events, projectedPlayerHp, projectedEnemyHp };
+    // Not with `tell`: nothing else in this turn depends on it.
+    events.push(...summaries);
   }
 }
 
@@ -714,53 +561,11 @@ function callOf(monster: Monster): string {
   return MONSTER_SOUNDS[monster.slug].call;
 }
 
-function mapExecutorEvent(
-  ev: ExecutorEvent,
-  attackLabel: "player_attack" | "enemy_attack",
-): CombatEvent {
-  switch (ev.type) {
-    case "attack_use":
-      return { type: attackLabel, message: ev.message, apply: ev.apply };
-    case "miss":
-      return { type: "miss", message: ev.message, apply: ev.apply };
-    case "damage":
-      return { type: "damage", message: ev.message, apply: ev.apply };
-    case "effectiveness":
-      return { type: "effectiveness", message: ev.message, apply: ev.apply };
-    case "status_apply":
-      return { type: "status_apply", message: ev.message, apply: ev.apply };
-    case "status_resist":
-      return { type: "status_apply", message: ev.message, apply: ev.apply };
-    case "heal":
-      return { type: "heal", message: ev.message, apply: ev.apply };
-    case "stat_stage":
-      return { type: "stat_stage", message: ev.message, apply: ev.apply };
-  }
-}
-
-/**
- * Predict the level-up plan for adding `xp` to `monster` without mutating
- * the live monster. Mirrors Monster.addXp's bookkeeping by running it on a
- * sandbox clone so we can pre-build the per-level narration events while
- * leaving the actual stat / move mutations to xp_gain.apply.
- */
-function predictLevelUps(
-  monster: Monster,
-  xp: number,
-): {
-  predictedLevelUps: ReturnType<Monster["addXp"]>["levelUps"];
-  predictedSummary: LevelUpSummary | null;
-} {
-  const clone = Monster.spawn(monster.slug, monster.level);
-  clone.totalXp = monster.totalXp;
-  clone.maxHp = monster.maxHp;
-  clone.melee = monster.melee;
-  clone.ranged = monster.ranged;
-  clone.armor = monster.armor;
-  clone.dodge = monster.dodge;
-  clone.speed = monster.speed;
-  clone.currentHp = monster.currentHp;
-  clone.techniques = [...monster.techniques];
-  const { levelUps, summary } = clone.addXp(xp);
-  return { predictedLevelUps: levelUps, predictedSummary: summary };
+/** What a monster would gain and learn, without a change to it. */
+function previewXp(monster: Monster, xp: number) {
+  const gained = Math.floor(xp * monster.expModifier);
+  const copy = Monster.spawn(monster.slug, monster.level);
+  copy.totalXp = monster.totalXp;
+  copy.techniques = [...monster.techniques];
+  return { gained, ...copy.addXp(gained) };
 }

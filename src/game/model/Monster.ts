@@ -2,7 +2,7 @@ import { MONSTERS, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
 import { freshStatStages, type StatStages } from "../combat/statStages";
-import { xpForLevel } from "../combat/formula";
+import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 
 let nextMonsterId = 1;
 
@@ -74,7 +74,10 @@ export class Monster {
    */
   statStages: StatStages = freshStatStages();
   bond = 0;
-  /** Factors on what the winner gets when this monster loses. Not used yet, see STORY-0249. */
+  /**
+   * Factors on what the winner gets when this monster loses. As upstream, the first also counts for
+   * what this monster gains itself, until a save and load: baseline/mechanic/experience B12.
+   */
   expModifier = 1;
   moneyModifier = 0;
 
@@ -163,15 +166,17 @@ export class Monster {
    * single aggregated `summary` covering the whole grant — `null` if no
    * level was gained. The summary mirrors upstream's
    * `consume_levelup_summary()` (one popup per XP grant, even when
-   * multiple level boundaries are crossed).
+   * multiple level boundaries are crossed). XP above the new level's own is lost, as upstream.
    */
   addXp(amount: number): AddXpResult {
+    if (this.level >= MAX_LEVEL) return { levelUps: [], summary: null };
     this.totalXp += amount;
     const levelUps: LevelUpResult[] = [];
 
-    while (this.totalXp >= xpForLevel(this.level + 1)) {
+    while (this.level < MAX_LEVEL && this.totalXp >= xpForLevel(this.level + 1)) {
       levelUps.push(this.levelUp());
     }
+    if (levelUps.length > 0) this.totalXp = xpForLevel(this.level);
 
     if (levelUps.length === 0) {
       return { levelUps, summary: null };
@@ -202,10 +207,6 @@ export class Monster {
     this.armor = scale(def.baseStats.armor);
     this.dodge = scale(def.baseStats.dodge);
     this.speed = scale(def.baseStats.speed);
-
-    // Heal the HP difference
-    const hpGain = this.maxHp - oldStats.maxHp;
-    this.currentHp += hpGain;
 
     // Learn new moves at this level
     const newMoves: TechniqueDef[] = [];

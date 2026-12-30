@@ -4,38 +4,14 @@ import { calculateDamage, rollAccuracy } from "./formula";
 import { previewApplyStatus } from "./statusHandler";
 import { adjustStage } from "./statStages";
 
-/**
- * One entry of the combat narration log. The `apply` closure performs the
- * model mutation associated with this event (e.g. deducting HP for `damage`,
- * pushing a status entry for `status_apply`). The CombatScene runs `apply`
- * at the moment it displays `message`, keeping the HUD in lockstep with
- * narration. Events that are pure narration (`attack_use`, `miss`,
- * `effectiveness`) leave `apply` undefined.
- *
- * STORY-0233: Damage/HP/status are no longer applied during turn resolution.
- * The executor instead computes the post-attack numbers up front (RNG locked
- * in here so order is deterministic) and bakes them into `apply` closures.
- */
+/** One text about a technique. The first of a technique is always `attack`. */
 export interface ExecutorEvent {
-  type:
-    | "attack_use"
-    | "miss"
-    | "damage"
-    | "effectiveness"
-    | "status_apply"
-    | "status_resist"
-    | "heal"
-    | "stat_stage";
+  type: "attack" | "status_apply" | "heal" | "stat_stage";
   message: string;
-  /** Damage amount for `damage`, heal amount for `heal`. */
-  amount?: number;
-  /** Effectiveness multiplier for `effectiveness`. */
-  effectiveness?: number;
-  /**
-   * Performs the model mutation tied to this event. Invoked by the narrator
-   * (CombatScene.processNextEvent) at the moment `message` is displayed,
-   * NOT when `executeTechnique` runs.
-   */
+  /** On `attack`: whether it hit, and the health that it takes. */
+  hit?: boolean;
+  damage?: number;
+  /** Changes the monsters. See CombatEvent. */
   apply?: () => void;
 }
 
@@ -47,106 +23,61 @@ export const debugFlags = {
   forceStatusApply: false,
 };
 
-function describeEffectiveness(multiplier: number): string | null {
-  if (multiplier === 0) return "It had no effect…";
-  if (multiplier < 1) return "It's not very effective…";
-  if (multiplier > 1) return "It's super effective!";
-  return null;
+/** Upstream's words: combat_miss and what tuxemon/combat/utils.py says for each multiplier. */
+function describeResult(hit: boolean, effectiveness: number): string {
+  if (!hit) return "\nIt missed...";
+  if (effectiveness >= 4) return "\nThe attack did a lot of extra damage!";
+  if (effectiveness > 1) return "\nThe attack did extra damage!";
+  if (effectiveness <= 0.25) return "\nThe attack was strongly resisted!";
+  if (effectiveness < 1) return "\nThe attack was resisted!";
+  return "";
 }
 
-/**
- * Run a technique: roll accuracy and damage now (RNG locked in at decision
- * time so narration order is deterministic), but DEFER the model mutations
- * into per-event `apply` closures. The caller drains those closures in
- * lockstep with narration — see CombatScene.processNextEvent.
- *
- * Branching that needs to know post-effect state ("did the defender faint?
- * → skip later effects on the same turn") is decided here against a
- * `projectedHp` local; the same number is baked into the damage event's
- * closure so the live model lands on it when the narrator runs `apply`.
- */
+/** Roll and work out a technique, without a change to the monsters: each event has its own `apply`. */
 export function executeTechnique(
   attacker: Monster,
   defender: Monster,
   technique: TechniqueDef,
-  isPlayer: boolean,
 ): ExecutorEvent[] {
-  const events: ExecutorEvent[] = [];
-  events.push({
-    type: "attack_use",
-    message: `${attacker.name} uses ${technique.name}!`,
-  });
-
-  if (!rollAccuracy(technique.accuracy)) {
-    events.push({ type: "miss", message: "It missed!" });
-    return events;
-  }
-
-  // Track the defender's projected HP across effects so we can early-exit
-  // on faint without consulting `defender.currentHp` (which still holds the
-  // pre-turn value because mutations are deferred).
-  let projectedDefenderHp = defender.currentHp;
-
-  for (const effect of technique.effects) {
-    const effectEvents = applyEffect(effect, attacker, defender, technique, projectedDefenderHp);
-    for (const ev of effectEvents) {
-      events.push(ev);
-      if (ev.type === "damage" && typeof ev.amount === "number") {
-        projectedDefenderHp = Math.max(0, projectedDefenderHp - ev.amount);
-      }
+  const hit = rollAccuracy(technique.accuracy);
+  let damage = 0;
+  let effectiveness = 1;
+  if (hit) {
+    for (const effect of technique.effects) {
+      if (effect.kind !== "damage") continue;
+      const result = calculateDamage(attacker, technique, defender, effect.power);
+      damage += result.damage;
+      effectiveness = result.effectiveness;
     }
-    // Bail if the defender would faint from a damage effect — later effects
-    // (status apply, etc.) shouldn't pile on once HP is at 0.
-    if (projectedDefenderHp <= 0) break;
   }
-
-  // Silence unused param warning — kept for future per-side logging hooks.
-  void isPlayer;
-  return events;
+  const attack: ExecutorEvent = {
+    type: "attack",
+    message: `${attacker.name} used ${technique.name}!${describeResult(hit, effectiveness)}`,
+    hit,
+    damage,
+    apply: () => {
+      defender.currentHp = Math.max(0, defender.currentHp - damage);
+    },
+  };
+  // The rest would be lost on a monster that faints.
+  if (!hit || damage >= defender.currentHp) return [attack];
+  return [attack, ...technique.effects.flatMap((e) => sideEffect(e, attacker, defender))];
 }
 
-function applyEffect(
+/** What an effect does next to its damage. */
+function sideEffect(
   effect: TechniqueEffect,
   attacker: Monster,
   defender: Monster,
-  technique: TechniqueDef,
-  projectedDefenderHp: number,
 ): ExecutorEvent[] {
   switch (effect.kind) {
-    case "damage": {
-      const { damage, effectiveness } = calculateDamage(
-        attacker,
-        technique,
-        defender,
-        effect.power,
-      );
-      // Message reports raw damage; the closure clamps to >= 0 at apply
-      // time. `projectedDefenderHp` is used only for projection
-      // bookkeeping in the caller (decides faint branching).
-      const events: ExecutorEvent[] = [
-        {
-          type: "damage",
-          message: `${defender.name} took ${damage} damage!`,
-          amount: damage,
-          apply: () => {
-            defender.currentHp = Math.max(0, defender.currentHp - damage);
-          },
-        },
-      ];
-      const effMsg = describeEffectiveness(effectiveness);
-      if (effMsg) {
-        events.push({ type: "effectiveness", message: effMsg, effectiveness });
-      }
-      return events;
-    }
+    case "damage":
+      return [];
     case "applyStatus": {
       const target = effect.target === "self" ? attacker : defender;
       if (!debugFlags.forceStatusApply && Math.random() >= effect.chance) {
         return [];
       }
-      // Status apply: ask the handler what message would fire (and whether
-      // the apply itself is a no-op due to an existing status). We still
-      // defer the actual `monster.status.push` into the closure.
       const preview = previewApplyStatus(target, effect.status);
       if (!preview) {
         // Already had the status — no event.
@@ -162,13 +93,10 @@ function applyEffect(
     }
     case "heal": {
       const target = effect.target === "self" ? attacker : defender;
-      // Message reports the raw heal amount; closure clamps at maxHp.
-      void projectedDefenderHp;
       return [
         {
           type: "heal",
           message: `${target.name} recovered ${effect.amount} HP!`,
-          amount: effect.amount,
           apply: () => {
             target.currentHp = Math.min(target.maxHp, target.currentHp + effect.amount);
           },

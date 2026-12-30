@@ -1,5 +1,5 @@
 /**
- * Writes the campaign's monsters and encounter tables from upstream's records, and copies the
+ * Writes the campaign's monsters, encounter tables and the timing of techniques from upstream's records, and copies the
  * monsters' battle sheets:
  *
  *   npx tsx scripts/campaign/generate-monsters.ts          write them
@@ -21,7 +21,6 @@ type Fields = Record<string, unknown>;
 interface MonsterRecord {
   slug: string;
   species: string;
-  stage: string;
   types: string[];
   shape: string;
   catch_rate: number;
@@ -37,13 +36,16 @@ interface EncounterRecord {
   slug: string;
   monsters: Fields[];
 }
+interface TechniqueRecord {
+  slug: string;
+  speed: string;
+  /** Missing on swap, run and the like. */
+  recharge?: number;
+}
 interface ShapeRecord {
   slug: string;
   attributes: Record<"hp" | "melee" | "ranged" | "armour" | "dodge" | "speed", number>;
 }
-
-/** Ours, not upstream's: upstream works experience out from the loser's own. See STORY-0249. */
-const XP_YIELD: Record<string, number> = { basic: 60, standalone: 60, stage1: 100, stage2: 140 };
 
 /** Techniques have camelCase slugs in our code: `ice_claw` is `iceClaw`. */
 const camel = (slug: string) => slug.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
@@ -94,10 +96,9 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     name,
     types: up.types as MonsterDef["types"],
     baseStats: `SHAPES.${up.shape}` as unknown as MonsterDef["baseStats"],
-    baseXpYield: XP_YIELD[up.stage],
     catchRate: up.catch_rate,
     catchResistance: [up.lower_catch_resistance, up.upper_catch_resistance],
-    // `struggle`, the only fallback, is for STORY-0268.
+    // `struggle` is the only fallback. The machine knows it.
     moveset: up.moveset
       .filter((m) => m.learning_method !== "fallback")
       .map((m) => ({ slug: camel(m.technique), learnedAt: m.level_learned })),
@@ -129,6 +130,27 @@ function toEncounterEntry(row: Fields, where: string): EncounterEntry {
       ? held.map((h) => ({ slug: h.item_slug, weight: h.probability }))
       : undefined,
   };
+}
+
+/** Upstream's SpeedLabel in tuxemon/db.py. */
+const SPEEDS = "extremely_slow very_slow slow normal fast very_fast extremely_fast".split(" ");
+
+function timingSource(): string {
+  const entries = [...readDb<TechniqueRecord>("technique").values()]
+    .sort((a, b) => (a.slug < b.slug ? -1 : 1))
+    .map(({ slug, speed, recharge = 0 }): [string, unknown] => {
+      if (!SPEEDS.includes(speed)) throw new Error(`${slug}: unknown speed ${speed}`);
+      return [camel(slug), { speed: SPEEDS.indexOf(speed) - 3, recharge }];
+    });
+  return `${HEADER}
+    export interface TechniqueTiming {
+      /** From -3, extremely slow, to 3, extremely fast. */
+      speed: number;
+      /** Turns until a monster of the other side can choose it again. 1 is the next turn. */
+      recharge: number;
+    }
+
+    export const TECHNIQUE_TIMING: Partial<Record<string, TechniqueTiming>> = ${record(entries)};`;
 }
 
 function record(entries: [string, unknown][]): string {
@@ -191,6 +213,7 @@ async function main(): Promise<void> {
   const sources = {
     [`${data}/monsters.ts`]: monstersSource(monsters),
     [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters")),
+    [`${data}/techniqueTiming.ts`]: timingSource(),
   };
   const files = new Map<string, Buffer>();
   for (const [path, source] of Object.entries(sources)) {

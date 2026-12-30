@@ -84,7 +84,7 @@ describe("statStage technique effect", () => {
     const def = Monster.spawn("rockitten", 5);
     expect(def.statStages.melee).toBe(0);
 
-    const events = executeTechnique(att, def, TECHNIQUES["growl"], true);
+    const events = executeTechnique(att, def, TECHNIQUES["growl"]);
     // STORY-0233: stat-stage mutations are deferred into per-event closures.
     for (const e of events) e.apply?.();
     expect(def.statStages.melee).toBe(-1);
@@ -94,7 +94,7 @@ describe("statStage technique effect", () => {
   it("harden buffs self armor by one stage", () => {
     const att = Monster.spawn("rockitten", 5);
     const def = Monster.spawn("rockitten", 5);
-    const events = executeTechnique(att, def, TECHNIQUES["harden"], true);
+    const events = executeTechnique(att, def, TECHNIQUES["harden"]);
     for (const e of events) e.apply?.();
     expect(att.statStages.armor).toBe(1);
   });
@@ -103,7 +103,7 @@ describe("statStage technique effect", () => {
     const att = Monster.spawn("rockitten", 5);
     const def = Monster.spawn("rockitten", 5);
     def.statStages.melee = -6;
-    const events = executeTechnique(att, def, TECHNIQUES["growl"], true);
+    const events = executeTechnique(att, def, TECHNIQUES["growl"]);
     expect(def.statStages.melee).toBe(-6);
     expect(events.some((e) => e.type === "stat_stage" && /can't go/.test(e.message))).toBe(true);
   });

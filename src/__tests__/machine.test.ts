@@ -60,20 +60,77 @@ describe("CombatMachine", () => {
     expect(machine.outcome).not.toBeNull();
   });
 
-  it("player attacks first — so with equal stats, player wins", () => {
+  // baseline/battle/battle-flow B1.
+  it.each([
+    ["the player", 50, 200, ["player_attack", "enemy_attack"]],
+    ["the foe", 200, 50, ["enemy_attack", "player_attack"]],
+  ])("the slower one acts first: %s", (_name, playerSpeed, enemySpeed, order) => {
     machine.intro();
-    const technique = player.techniques[0];
-    while (machine.state === "DECISION") {
-      const events = machine.submitAction({ type: "fight", technique: technique.slug });
-      drainEvents(events);
+    player.speed = playerSpeed;
+    enemy.speed = enemySpeed;
+    const types = machine.submitAction({ type: "fight", technique: "ram" }).map((e) => e.type);
+    expect(types.filter((t) => t.endsWith("_attack"))).toEqual(order);
+  });
+
+  it("a monster that faints first does not attack and spends no Dark Power", () => {
+    machine.intro();
+    enemy.speed = 1;
+    player.currentHp = 1;
+    const events = machine.submitAction({ type: "fight", technique: "ram" });
+    drainEvents(events);
+    expect(events.map((e) => e.type)).toEqual(["enemy_attack", "faint"]);
+    expect(machine.darkPower).toBe(5);
+    expect(machine.endText()).toBe("Rockitten has won!");
+  });
+
+  // baseline/battle/battle-flow B7: boulder has recharge 2.
+  it("the foe picks by chance, but only among techniques that are ready", () => {
+    vi.spyOn(Math, "random").mockRestore();
+    enemy.techniques = enemy.techniques.filter((t) => t.slug !== "mudslide");
+    machine.intro();
+    const used: string[] = [];
+    for (let i = 0; i < 100; i++) {
+      player.currentHp = player.maxHp;
+      const events = machine.submitAction({ type: "swap", partyIndex: 1 });
+      expect(events).toEqual([]); // No one to swap to, so this is no turn.
+      machine.darkPower = 5;
+      enemy.currentHp = enemy.maxHp = 100_000;
+      const turn = machine.submitAction({ type: "fight", technique: "scratch" });
+      used.push(turn.find((e) => e.type === "enemy_attack")!.message.split("\n")[0]);
     }
-    expect(machine.outcome).toBe("win");
+    expect(new Set(used)).toEqual(new Set(["Rockitten used Ram!", "Rockitten used Boulder!"]));
+    expect(used.some((u, i) => u.includes("Boulder") && u === used[i + 1])).toBe(false);
+  });
+
+  it("the foe uses Struggle when nothing is ready", () => {
+    enemy.techniques = enemy.techniques.filter((t) => t.slug === "mudslide");
+    machine.intro();
+    const foeText = () =>
+      machine
+        .submitAction({ type: "fight", technique: "scratch" })
+        .find((e) => e.type === "enemy_attack")!.message;
+    expect([foeText(), foeText()]).toEqual([
+      "Rockitten used Mudslide!",
+      "Rockitten used Struggle!",
+    ]);
+  });
+
+  it("it is a draw when both last monsters fall together", () => {
+    machine.intro();
+    for (const m of [player, enemy]) {
+      m.currentHp = 1;
+      m.status = [{ slug: "poisoned", turnsRemaining: 3 }];
+    }
+    vi.spyOn(Math, "random").mockReturnValue(0.99); // Both attacks miss.
+    drainEvents(machine.submitAction({ type: "fight", technique: "ram" }));
+    expect(machine.outcome).toBe("draw");
+    expect(machine.endText()).toBe("All parties have fainted!");
   });
 
   it("flee succeeds when roll passes", () => {
     machine.intro();
     const events = machine.submitAction({ type: "run" });
-    expect(events.some((e) => e.type === "flee_success")).toBe(true);
+    expect(events.map((e) => e.message)).toEqual(["Rockitten used Run!\nYou ran away!"]);
     expect(machine.state).toBe("END");
     expect(machine.outcome).toBe("fled");
   });
@@ -82,7 +139,8 @@ describe("CombatMachine", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.99);
     machine.intro();
     const events = machine.submitAction({ type: "run" });
-    expect(events.some((e) => e.type === "flee_fail")).toBe(true);
+    expect(events[0].message).toBe("Rockitten used Run!\nYour run attempt failed this time.");
+    expect(machine.runAttempts).toBe(1);
     expect(events.some((e) => e.type === "enemy_attack")).toBe(true);
     expect(machine.state).toBe("DECISION");
   });
@@ -119,7 +177,7 @@ describe("CombatMachine", () => {
       expect(enemy.currentHp).toBe(enemyHpBefore);
 
       // Drain events up to (but not including) the damage event.
-      const damageIdx = events.findIndex((e) => e.type === "damage");
+      const damageIdx = events.findIndex((e) => e.type === "player_attack");
       expect(damageIdx).toBeGreaterThan(0);
       for (let i = 0; i < damageIdx; i++) events[i].apply?.();
       expect(enemy.currentHp).toBe(enemyHpBefore);
@@ -140,14 +198,14 @@ describe("CombatMachine", () => {
       expect(machine.darkPower).toBe(dpBefore - 1);
     });
 
-    it("xp_gain.apply credits XP only when the narrator reveals it", () => {
+    it("credits XP only when the narrator reveals it", () => {
       // Set enemy to 1 HP so any hit ends the battle and triggers XP.
       enemy.currentHp = 1;
       const xpBefore = player.totalXp;
       const events = machine.submitAction({ type: "fight", technique: "scratch" });
       expect(player.totalXp).toBe(xpBefore);
 
-      const xpIdx = events.findIndex((e) => e.type === "xp_gain");
+      const xpIdx = events.findIndex((e) => e.type === "level_up");
       expect(xpIdx).toBeGreaterThanOrEqual(0);
       for (let i = 0; i <= xpIdx; i++) events[i].apply?.();
       expect(player.totalXp).toBeGreaterThan(xpBefore);

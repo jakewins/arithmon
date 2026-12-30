@@ -43,8 +43,6 @@ export interface MonsterDef {
   types: [ElementSlug] | [ElementSlug, ElementSlug];
   /** The stats of the body shape. */
   baseStats: MonsterBaseStats;
-  /** Ours, by evolution stage. Upstream has no such value. */
-  baseXpYield: number;
   catchRate: number;
   /** Lowest and highest. Each throw picks a number between them. */
   catchResistance: [min: number, max: number];

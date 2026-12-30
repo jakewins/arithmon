@@ -18,16 +18,8 @@ export function effectivenessMultiplier(
   for (const defender of defenderTypes) {
     multiplier *= attacker.against[defender];
   }
-  return multiplier;
-}
-
-export type EffectivenessTier = "immune" | "not_very_effective" | "neutral" | "super_effective";
-
-export function effectivenessTier(multiplier: number): EffectivenessTier {
-  if (multiplier === 0) return "immune";
-  if (multiplier < 1) return "not_very_effective";
-  if (multiplier > 1) return "super_effective";
-  return "neutral";
+  // From upstream's config_combat.yaml: multiplier_range.
+  return Math.min(4, Math.max(0.25, multiplier));
 }
 
 /**

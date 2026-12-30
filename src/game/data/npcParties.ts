@@ -11,8 +11,6 @@ export interface NpcPartyDef {
   /** Display name shown in battle intro/victory messages. */
   name: string;
   monsters: NpcPartyEntry[];
-  /** Gold awarded to the player on victory. */
-  goldReward: number;
 }
 
 const NPC_PARTIES: Record<string, NpcPartyDef> = {
@@ -25,7 +23,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
   spyder_billie: {
     name: "Billie",
     monsters: [{ slug: "budaye", level: 5 }],
-    goldReward: 0,
   },
   spyder_papertown_silver: {
     name: "Silver",
@@ -33,12 +30,10 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "rockitten", level: 5 },
       { slug: "budaye", level: 4 },
     ],
-    goldReward: 200,
   },
   spyder_route1_bjorn: {
     name: "Bjorn",
     monsters: [{ slug: "aardorn", level: 3 }],
-    goldReward: 100,
   },
   // Route 2 trainers — upstream's TMX uses `add_monster ...,<npc_slug>` calls
   // to seed each trainer's party at battle start (see
@@ -49,7 +44,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
   spyder_route2_roddick: {
     name: "Roddick",
     monsters: [{ slug: "spighter", level: 8 }],
-    goldReward: 100,
   },
   spyder_route2_marion: {
     name: "Marion",
@@ -57,7 +51,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "aardorn", level: 7 },
       { slug: "aardorn", level: 7 },
     ],
-    goldReward: 200,
   },
   spyder_route2_graf: {
     name: "Graf",
@@ -66,7 +59,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "cataspike", level: 5 },
       { slug: "cataspike", level: 5 },
     ],
-    goldReward: 300,
   },
   spyder_cottoncafe_cayden: {
     name: "Cayden",
@@ -74,7 +66,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "capiti", level: 4 },
       { slug: "cataspike", level: 4 },
     ],
-    goldReward: 100,
   },
   spyder_dojo_zhao: {
     name: "Master Zhao",
@@ -83,7 +74,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "djinnbo", level: 24 },
       { slug: "dandylion", level: 23 },
     ],
-    goldReward: 1000,
   },
   spyder_leather_chad: {
     name: "Chad",
@@ -91,7 +81,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "foofle", level: 18 },
       { slug: "capiti", level: 19 },
     ],
-    goldReward: 500,
   },
   spyder_leather_brad: {
     name: "Brad",
@@ -99,7 +88,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "vamporm", level: 19 },
       { slug: "dandylion", level: 20 },
     ],
-    goldReward: 500,
   },
   spyder_route4_hiker: {
     name: "Hiker",
@@ -107,7 +95,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "aardorn", level: 12 },
       { slug: "katapill", level: 13 },
     ],
-    goldReward: 400,
   },
   spyder_route3_zoolander: {
     name: "Zoolander",
@@ -115,12 +102,10 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "elofly", level: 9 },
       { slug: "shybulb", level: 10 },
     ],
-    goldReward: 350,
   },
   spyder_omnichannel_enforcer: {
     name: "Enforcer",
     monsters: [{ slug: "rabbitosaur", level: 35 }],
-    goldReward: 350,
   },
   spyder_omnichannel_william: {
     name: "William",
@@ -128,7 +113,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "elowind", level: 36 },
       { slug: "cardiwing", level: 36 },
     ],
-    goldReward: 500,
   },
 };
 

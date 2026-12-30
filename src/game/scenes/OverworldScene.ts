@@ -731,11 +731,13 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     this.inCombat = true;
 
-    const { slug: enemySlug, level: enemyLevel } = rollEncounter(
-      table,
-      isDaytime(session.timeStage),
-    );
+    const {
+      slug: enemySlug,
+      level: enemyLevel,
+      expModifier,
+    } = rollEncounter(table, isDaytime(session.timeStage));
     const enemyMonster = Monster.spawn(enemySlug, enemyLevel);
+    enemyMonster.expModifier = expModifier;
     debugBridge.emit("encounter_started", { monster: enemySlug, level: enemyLevel });
 
     this.scene.pause();
