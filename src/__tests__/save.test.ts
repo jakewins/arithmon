@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { clearSave, hasSave, loadGame, saveGame } from "../game/save";
-import { session } from "../game/session";
+import { session, type BattleResult } from "../game/session";
 import { Monster } from "../game/model/Monster";
 import { SKILL_NODES, skillTree } from "../game/skilltree";
 
@@ -186,5 +186,35 @@ describe("save helpers", () => {
       },
     ]);
     expect(session.monsterStorage.map((m) => m.slug)).toEqual(["budaye"]);
+  });
+
+  it("keeps every battle result", () => {
+    const results: BattleResult[] = [
+      { opponent: "graf", outcome: "won" },
+      { opponent: "graf", outcome: "lost" },
+    ];
+    session.battleResults = results;
+    saveGame();
+    session.battleResults = [];
+    loadGame();
+    expect(session.battleResults).toEqual(results);
+  });
+
+  it("reads a save that has only the last outcome of each trainer, or none", () => {
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    delete save.battleResults;
+    session.battleResults = [{ opponent: "graf", outcome: "won" }];
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame();
+    expect(session.battleResults).toEqual([]);
+
+    save.battleOutcomes = { graf: "won", marion: "lost", roddick: "fled" };
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame();
+    expect(session.battleResults).toEqual([
+      { opponent: "graf", outcome: "won" },
+      { opponent: "marion", outcome: "lost" },
+    ]);
   });
 });

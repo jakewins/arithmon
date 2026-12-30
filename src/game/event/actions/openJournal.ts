@@ -14,6 +14,7 @@ import { markSeen } from "../../model/monsterRegistry";
  */
 class OpenJournalAction implements EventAction {
   type = "open_journal";
+  screen = "JournalInfoState";
   done = false;
 
   private monsterSlug: string | undefined;

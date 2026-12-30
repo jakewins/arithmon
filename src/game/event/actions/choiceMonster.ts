@@ -23,6 +23,7 @@ const KEY_DOWN = 40;
 
 class ChoiceMonsterAction implements EventAction {
   type = "choice_monster";
+  screen = "ChoiceMonster";
   done = false;
 
   private slugs: string[];
@@ -35,7 +36,6 @@ class ChoiceMonsterAction implements EventAction {
   private downKey!: Phaser.Input.Keyboard.Key;
   private prevUp = false;
   private prevDown = false;
-  private firstFrame = true;
 
   constructor(args: string[]) {
     // Syntax: choice_monster slug1:slug2:slug3,variable_name
@@ -66,12 +66,12 @@ class ChoiceMonsterAction implements EventAction {
 
     for (let i = 0; i < names.length; i++) {
       const label = addText(scene, PAD_X + 8, boxY + PAD_Y + i * OPTION_H, names[i], BODY);
-      label.setDepth(101).setScrollFactor(0);
+      label.setDepth(100).setScrollFactor(0);
       this.labels.push(label);
     }
 
     this.cursor = addText(scene, PAD_X, boxY + PAD_Y, "\u25b6", BODY);
-    this.cursor.setDepth(101).setScrollFactor(0);
+    this.cursor.setDepth(100).setScrollFactor(0);
 
     this.upKey = scene.input.keyboard!.addKey(KEY_UP);
     this.downKey = scene.input.keyboard!.addKey(KEY_DOWN);
@@ -80,6 +80,7 @@ class ChoiceMonsterAction implements EventAction {
   }
 
   update(ctx: EventContext): void {
+    if (!ctx.hasFocus) return;
     const upDown = this.upKey.isDown;
     const downDown = this.downKey.isDown;
 
@@ -108,11 +109,6 @@ class ChoiceMonsterAction implements EventAction {
         });
         this.done = true;
       }
-      return;
-    }
-
-    if (this.firstFrame) {
-      this.firstFrame = false;
       return;
     }
 

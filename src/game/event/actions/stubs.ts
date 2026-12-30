@@ -1,8 +1,9 @@
 import type { EventAction } from "../types";
 import { registerAction } from "../registry";
 
-/** Creates a stub action that logs a warning and completes immediately. */
+/** Registers an action that does nothing. It warns once, because events can repeat each frame. */
 function stubAction(name: string): void {
+  let warned = false;
   class StubAction implements EventAction {
     type = name;
     done = false;
@@ -11,7 +12,8 @@ function stubAction(name: string): void {
     constructor(_args: string[]) {}
 
     start(): void {
-      console.warn(`${name} (stub — not yet implemented)`);
+      if (!warned) console.warn(`${name} (stub — not yet implemented)`);
+      warned = true;
       this.done = true;
     }
 

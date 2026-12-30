@@ -44,6 +44,7 @@ events:
       - not variable_set dragonscavedrokoro:yes
     actions:
       - dialog The way ahead is blocked by rubble. It looks like it leads deeper underground...
+      - pathfind player,3,14
 
   Go Dryads Grove:
     x: 31

@@ -186,15 +186,15 @@ async function testStop2Fires(): Promise<void> {
     );
 
     await dismissBlockerDialog(page);
-    // Allow the post-dialog escort (pathfind player,4,12 + pathfind Dante back home + remove_npc) to finish.
-    // The escort path may stall mid-walk in headless physics; we only assert
-    // that the chain *runs to completion* — Dante despawns and controls unlock.
-    await page.waitForTimeout(12_000);
-
-    const after = (await getState(page)) as unknown as PaperTownState;
-    assert(
-      !after.npcs.some((n) => n.slug === "spyder_dante"),
-      `expected Dante to despawn after escort, npcs=${JSON.stringify(after.npcs)}`,
+    // Dante walks home. He then comes back, as upstream: no path leads out of this trigger, and none
+    // leads in, so only a test stands here (baseline/mechanic/event-order, B31).
+    await page.waitForFunction(
+      () =>
+        (window.A!.getState() as unknown as PaperTownState).npcs.some(
+          (n) => n.slug === "spyder_dante" && n.tileX >= 18,
+        ),
+      null,
+      { timeout: 20_000 },
     );
 
     console.log("[stop2 fires] OK");

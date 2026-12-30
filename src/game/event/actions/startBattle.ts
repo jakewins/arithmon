@@ -17,12 +17,12 @@ import { t } from "../../i18n";
  * party is read from `session.npcParties` (populated dynamically by
  * `add_monster <slug>,<lvl>,<npc>`) first, then from the static `npcParties.ts`
  * registry. Multi-frame action: stays `done: false` until CombatScene shuts
- * down. Stores the outcome both in `session.battleOutcomes` keyed by NPC slug
- * AND in the `battle_last_result` game variable (matching upstream's
- * `combat/utils.set_var(session, "battle_last_result", ...)`).
+ * down. Adds a win or a loss to `session.battleResults`, and sets `battle_last_result`
+ * as upstream's `combat/utils.set_var` does.
  */
 class StartBattleAction implements EventAction {
   type = "start_battle";
+  screen = "CombatState";
   done = false;
 
   private npcSlug: string;
@@ -84,7 +84,6 @@ class StartBattleAction implements EventAction {
       enemyParty: enemyParty.map((m) => ({ slug: m.slug, level: m.level })),
     });
 
-    ctx.controls.locked = true;
     ctx.scene.scene.pause();
     const mapKey = (ctx.scene as { mapKey?: string }).mapKey;
     const environment = mapKey ? getMapDef(mapKey).environment : undefined;
@@ -105,25 +104,28 @@ class StartBattleAction implements EventAction {
       const outcome = combatScene?.data?.get("outcome") as string | undefined;
 
       if (outcome === "win") {
-        session.battleOutcomes.set(this.npcSlug, "won");
+        session.battleResults.push({ opponent: this.npcSlug, outcome: "won" });
         ctx.variables.set("battle_last_result", "won");
         ctx.variables.set("battle_last_winner", "player");
         ctx.variables.set("battle_last_loser", this.npcSlug);
       } else if (outcome === "lose") {
-        session.battleOutcomes.set(this.npcSlug, "lost");
+        session.battleResults.push({ opponent: this.npcSlug, outcome: "lost" });
         ctx.variables.set("battle_last_result", "lost");
         ctx.variables.set("battle_last_loser", "player");
         ctx.variables.set("battle_last_winner", this.npcSlug);
-      } else if (outcome === "fled") {
-        session.battleOutcomes.set(this.npcSlug, "fled");
       }
 
       // Clear the dynamic slot so a re-fight doesn't reuse stale state — the
       // cutscene that triggered the fight re-runs `add_monster` each time.
       ctx.session.npcParties.delete(this.npcSlug);
 
-      ctx.controls.locked = false;
       this.done = true;
+
+      // As upstream's `spyder.yaml`: no whiteout under a lock, where the story goes on (first fight).
+      const allFainted = session.player.monsters.every((m) => m.fainted);
+      if (allFainted && !ctx.controls.locked) {
+        (ctx.scene as { triggerWhiteout?: () => void }).triggerWhiteout?.();
+      }
     });
   }
 

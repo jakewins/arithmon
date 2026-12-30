@@ -7,6 +7,7 @@ import { DialogBox } from "../ui/dialogBox";
 
 class TranslatedDialogAction implements EventAction {
   type = "translated_dialog";
+  screen = "DialogState";
   done = false;
 
   private key: string;

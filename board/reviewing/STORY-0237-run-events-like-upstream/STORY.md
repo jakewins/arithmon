@@ -46,10 +46,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Tests: two events with true conditions on one frame both start; an event whose conditions stay true starts again after it ends; a running event is not started twice.
-- [ ] Entering, leaving and re-entering `spyder_healing_center` gives the nurse and billing events both times.
-- [ ] Losing to a trainer after beating them keeps them beaten.
+- [x] Tests: two events with true conditions on one frame both start; an event whose conditions stay true starts again after it ends; a running event is not started twice.
+- [x] Entering, leaving and re-entering `spyder_healing_center` gives the nurse and billing events both times.
+- [x] Losing to a trainer after beating them keeps them beaten.
 - [ ] The intro, first monster and Paper Town scripts in `qa/` still pass.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

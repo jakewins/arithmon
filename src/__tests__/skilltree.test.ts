@@ -33,7 +33,7 @@ function makeSession(): GameSession {
     skillEncounter: 0,
     monsterStorage: [],
     monsterRegistry: { seen: new Set(), caught: new Set() },
-    battleOutcomes: new Map(),
+    battleResults: [],
     npcParties: new Map(),
     bills: {},
     environment: "grass",

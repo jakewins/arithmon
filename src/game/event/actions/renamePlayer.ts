@@ -51,6 +51,7 @@ const BORDER_SLICE = 3;
  */
 class RenamePlayerAction implements EventAction {
   type = "rename_player";
+  screen = "InputMenu";
   done = false;
 
   private useRandom: boolean;

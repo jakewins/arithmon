@@ -54,9 +54,11 @@ actions:
   info: { status: differs, note: "Sets `level`, upstream sets `info_level`." }
   load_yaml:
     {
-      status: differs,
-      note: "A file loads once per session, so its events are gone the second time you enter a map.",
+      status: matches,
+      note: "Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out.",
     }
+  lock_controls:
+    { status: matches, note: "Locks count. Ours all end when the map changes, upstream's do not." }
   modify_bill: { status: differs, note: "No amount from a variable." }
   modify_money: { status: differs, note: "No amount from a variable." }
   modify_monster_bond:
@@ -112,7 +114,7 @@ actions:
   transition_teleport:
     {
       status: differs,
-      note: "A map we lack is a silent no-op. Names match without case but dragonscave and dryadsgrove do not resolve.",
+      note: "A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve.",
     }
   translated_dialog: { status: differs, note: "Ignores the avatar, place and style arguments." }
   update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
@@ -124,10 +126,8 @@ actions:
   wait: { status: matches }
 conditions:
   battle_outcome:
-    {
-      status: differs,
-      note: "Keeps the last result only for each npc, upstream asks if it ever happened.",
-    }
+    { status: matches, note: "The player only. No campaign event asks about another fighter." }
+  battle_outcome_count: { status: matches, note: "The player only." }
   char_in: { status: differs, note: "Always false." }
   char_sprite: { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world: { status: differs, note: "Ignores the layer value it is given." }
@@ -164,13 +164,13 @@ mechanics:
     }
   event-loop:
     {
-      status: differs,
-      note: "Upstream checks every event each frame and runs them side by side. Ours stops checking while one event blocks, and an event fires again only after its conditions were false.",
+      status: matches,
+      note: "The keys are held while an event walks the player, upstream lets the player interfere. Events pause while a battle or menu is open.",
     }
   init-events:
     {
-      status: missing,
-      note: "walledgarden1 has an event of type init, which upstream runs once on entry.",
+      status: matches,
+      note: "Runs once on each entry. Upstream skips it while it still has the map in memory.",
     }
   whiteout:
     {

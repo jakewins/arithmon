@@ -1,61 +1,77 @@
-import type { EventAction, EventContext, EventDef, ActionDef } from "./types";
-import { createAction } from "./registry";
+import type { ActionDef, EventAction, EventContext, EventDef, OpenScreen } from "./types";
 
 export class RunningEvent {
   readonly def: EventDef;
-  private actions: ActionDef[];
-  private currentIndex = 0;
-  private currentAction: EventAction | null = null;
+  private nextIndex = 0;
+  private closedScreen?: string;
+  private updated = false;
+  private _currentAction?: EventAction;
   private _done = false;
 
   constructor(def: EventDef) {
     this.def = def;
-    this.actions = def.actions;
   }
 
   get done(): boolean {
     return this._done;
   }
 
-  /** Returns true while a multi-frame action is blocking (e.g. dialog). */
-  get blocking(): boolean {
-    return this.currentAction !== null && !this.currentAction.done;
+  get currentAction(): EventAction | undefined {
+    return this._currentAction;
   }
 
-  step(ctx: EventContext, dt: number): void {
-    // Process actions — single-frame actions advance immediately in the same frame
+  /** Give the key press of this frame to the open screen. The next actions wait for `step`. */
+  handleInput(ctx: EventContext, dt: number): void {
+    if (!this._currentAction) return;
+    this.updateAction(this._currentAction, ctx, dt);
+    this.updated = true;
+  }
+
+  /** Run actions until one needs more frames. */
+  step(
+    ctx: EventContext,
+    dt: number,
+    createAction: (def: ActionDef) => EventAction | undefined,
+  ): void {
+    const screens = ctx.screens ?? [];
     while (!this._done) {
-      if (this.currentAction === null) {
-        // Start next action
-        if (this.currentIndex >= this.actions.length) {
+      // Upstream waits until no screen of this kind is open, also if another event opened it.
+      if (this.closedScreen && screens.some((s) => s.state === this.closedScreen)) return;
+      this.closedScreen = undefined;
+
+      let action = this._currentAction;
+      if (!action) {
+        const def = this.def.actions[this.nextIndex++];
+        action = def && createAction(def);
+        if (!action) {
           this._done = true;
           return;
         }
-        const actionDef = this.actions[this.currentIndex];
-        this.currentAction = createAction(actionDef.type, actionDef.args);
-        this.currentAction.start(ctx, this.def);
+        action.start(ctx, this.def);
+        this._currentAction = action;
+        if (!action.done && action.screen) screens.push({ state: action.screen, action });
       }
 
-      if (this.currentAction.done) {
-        // Action completed — clean up and advance
-        this.currentAction.cleanup(ctx);
-        this.currentAction = null;
-        this.currentIndex++;
-        continue; // try next action this frame
-      }
+      if (!this.updated) this.updateAction(action, ctx, dt);
+      this.updated = false;
+      if (!action.done) return;
 
-      // Action still running — update and yield
-      this.currentAction.update(ctx, dt);
-
-      if (this.currentAction.done) {
-        this.currentAction.cleanup(ctx);
-        this.currentAction = null;
-        this.currentIndex++;
-        continue; // try next action this frame
-      }
-
-      // Multi-frame action still in progress — yield until next frame
-      return;
+      this._currentAction = undefined;
+      // Go round again: the event may have to wait for another screen of the same kind.
     }
+  }
+
+  private updateAction(action: EventAction, ctx: EventContext, dt: number): void {
+    if (!action.done) action.update(ctx, dt);
+    if (!action.done) return;
+    this.closeScreen(action, ctx.screens ?? []);
+    action.cleanup(ctx);
+  }
+
+  private closeScreen(action: EventAction, screens: OpenScreen[]): void {
+    const opened = screens.findIndex((s) => s.action === action);
+    if (opened < 0) return;
+    screens.splice(opened, 1);
+    this.closedScreen = action.screen;
   }
 }

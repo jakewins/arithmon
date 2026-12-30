@@ -22,11 +22,11 @@ interface PathfindTarget {
 class PathfindAction implements EventAction {
   type = "pathfind";
   done = false;
+  movesPlayer = false;
 
   private slug: string;
   private targetTileX: number;
   private targetTileY: number;
-  private isPlayer = false;
 
   private waypoints: [number, number][] = [];
   private waypointIndex = 0;
@@ -68,7 +68,7 @@ class PathfindAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    this.isPlayer = this.slug === "player";
+    this.movesPlayer = this.slug === "player";
     const target = this.getTarget(ctx);
     if (!target) {
       this.done = true;
@@ -92,7 +92,7 @@ class PathfindAction implements EventAction {
       { x: this.targetTileX, y: this.targetTileY },
       ctx.walkGrid,
       ctx.npcs,
-      this.isPlayer ? "__player__" : this.slug,
+      this.movesPlayer ? "__player__" : this.slug,
       ctx.directionalGrid,
     );
 

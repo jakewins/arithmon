@@ -4,6 +4,7 @@ import { DialogBox } from "../ui/dialogBox";
 
 class AccessPcAction implements EventAction {
   type = "access_pc";
+  screen = "DialogState";
   done = false;
 
   private box!: DialogBox;

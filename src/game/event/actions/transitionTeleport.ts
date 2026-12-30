@@ -14,9 +14,8 @@ import { MAP_REGISTRY } from "../../data/maps";
  * the `teleport` debug event so QA can verify the *intended* destination
  * matches upstream, but skip the actual scene restart so the game stays alive.
  *
- * The action is multi-frame: it sets `ctx.controls.pendingTeleport` and stays
- * `done: false` until the active scene consumes the flag (fade out, swap
- * maps, fade in).
+ * As upstream, the action only asks for the map change (`ctx.controls.pendingTeleport`) and ends,
+ * so the event's next actions run during the fade. During a fade another teleport does nothing.
  */
 class TransitionTeleportAction implements EventAction {
   type = "transition_teleport";
@@ -26,8 +25,6 @@ class TransitionTeleportAction implements EventAction {
   private tileX: number;
   private tileY: number;
   private duration: number;
-  private dispatched = false;
-  private skippedMissing = false;
 
   constructor(args: string[]) {
     // args[0] is the target — only "player" is supported, matching Tuxemon.
@@ -39,12 +36,15 @@ class TransitionTeleportAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
+    if (ctx.controls.pendingTeleport) {
+      this.done = true;
+      return;
+    }
     debugBridge.emit("teleport", { map: this.mapKey, x: this.tileX, y: this.tileY });
     if (!MAP_REGISTRY[this.mapKey]) {
       // Target map not yet ported — surface a warning, leave the player put.
       console.warn(`transition_teleport: target map "${this.mapKey}" not in MAP_REGISTRY`);
-      this.skippedMissing = true;
-      this.done = true;
+      // Not done: the event would start again and warn on each frame that the player stands here.
       return;
     }
     ctx.controls.pendingTeleport = {
@@ -54,16 +54,10 @@ class TransitionTeleportAction implements EventAction {
       duration: this.duration,
       facing: ctx.player.facing,
     };
-    this.dispatched = true;
+    this.done = true;
   }
 
-  update(ctx: EventContext): void {
-    if (this.skippedMissing) return;
-    // Stay running until the scene consumes pendingTeleport (fades out + swaps).
-    if (this.dispatched && !ctx.controls.pendingTeleport) {
-      this.done = true;
-    }
-  }
+  update(): void {}
 
   cleanup(): void {
     // nothing to clean up

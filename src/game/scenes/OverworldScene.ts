@@ -820,7 +820,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   update(_time: number, delta: number) {
     if (this.inCombat) return;
 
-    const blocked = this.eventEngine.blocking || this.controlsState.locked;
+    const blocked = this.eventEngine.blocking || this.controlsState.locked || this.teleporting;
 
     // If a cutscene grabs control mid-walkTo / walkStep (e.g. paper_town's
     // "Stop!" blocker locks controls the same frame the player enters the
@@ -842,7 +842,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       resolve(this.playerTile());
     }
 
-    if (!blocked && !this.teleporting) {
+    if (!blocked) {
       if (this.walkStepDir) {
         // walkStep: single-tile keyboard-style movement for debug/tests.
         this.updateWalkStep();
@@ -914,7 +914,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // Teleport request from an action (e.g. transition_teleport)?
     if (this.controlsState.pendingTeleport && !this.teleporting) {
       this.beginTeleport(this.controlsState.pendingTeleport);
-      this.controlsState.pendingTeleport = undefined;
     }
   }
 

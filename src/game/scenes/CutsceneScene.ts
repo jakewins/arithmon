@@ -111,7 +111,6 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
     // with the target map + spawn instead of resuming the caller scene.
     if (this.controlsState.pendingTeleport) {
       this.beginTeleport(this.controlsState.pendingTeleport);
-      this.controlsState.pendingTeleport = undefined;
       return;
     }
 

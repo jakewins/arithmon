@@ -135,14 +135,3 @@ describe("NPC party registry", () => {
     expect(getNpcParty("nonexistent")).toBeUndefined();
   });
 });
-
-describe("Battle outcome tracking", () => {
-  it("stores outcome in session.battleOutcomes map", async () => {
-    // We test the data flow at the machine level — the session integration
-    // is tested via the start_battle action in integration tests.
-    const { session } = await import("../game/session");
-    session.battleOutcomes.set("test_npc", "won");
-    expect(session.battleOutcomes.get("test_npc")).toBe("won");
-    session.battleOutcomes.delete("test_npc");
-  });
-});

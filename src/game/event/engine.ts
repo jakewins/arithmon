@@ -1,5 +1,12 @@
-import type { EventContext, EventDef, ConditionDef } from "./types";
-import { createCondition } from "./registry";
+import type {
+  ActionDef,
+  ConditionDef,
+  EventAction,
+  EventContext,
+  EventDef,
+  OpenScreen,
+} from "./types";
+import { createAction, createCondition } from "./registry";
 import { RunningEvent } from "./running";
 import { debugBridge } from "../debug";
 
@@ -56,6 +63,7 @@ import "./conditions/hasMonster";
 import "./conditions/charFacing";
 import "./conditions/checkCharParameter";
 import "./conditions/battleOutcome";
+import "./conditions/battleOutcomeCount";
 import "./conditions/charDefeated";
 import "./conditions/currentState";
 import "./actions/copyVariable";
@@ -110,93 +118,104 @@ import "./conditions/tilePropertyUpdated";
 import "./conditions/stepTracker";
 import "./conditions/charMoved";
 
+/**
+ * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,
+ * starts those whose conditions are true and that do not run yet, and steps those that run.
+ * Make a new engine for each map. Upstream too drops what still runs when the map changes.
+ */
 export class EventEngine {
-  private events: EventDef[];
+  private events: EventDef[] = [];
+  /** Wait for their conditions like other events, but run only once. */
+  private inits: EventDef[] = [];
   private running: RunningEvent[] = [];
-  private runningIds = new Set<number>();
-  /**
-   * Events on cooldown stay suppressed until their conditions become false.
-   * This makes spatial triggers edge-triggered: they fire when the player
-   * enters the zone, but not again until the player leaves and re-enters.
-   */
-  private cooldownIds = new Set<number>();
+  private screens: OpenScreen[] = [];
+  private reported = new Set<string>();
 
   constructor(events: EventDef[]) {
-    this.events = events;
+    this.mergeEvents(events);
   }
 
-  /** Merge additional events (e.g. from load_yaml) into the engine, assigning new IDs. */
+  /** Add events, for example from load_yaml. */
   mergeEvents(newEvents: EventDef[]): void {
-    let maxId = this.events.reduce((max, e) => Math.max(max, e.id), 0);
-    for (const ev of newEvents) {
-      ev.id = ++maxId;
-      this.events.push(ev);
-    }
+    for (const def of newEvents) (def.type === "init" ? this.inits : this.events).push(def);
   }
 
-  /** Returns true if any running event has a blocking action (e.g. dialog). */
+  /** True while an event holds the keys: a screen is open, or it walks the player. */
   get blocking(): boolean {
-    return this.running.some((r) => r.blocking);
+    return (
+      this.screens.some((s) => s.action) || this.running.some((r) => r.currentAction?.movesPlayer)
+    );
   }
 
   update(ctx: EventContext, dt: number): void {
-    // Check conditions for non-running events and start new ones.
-    // Skip if any running event is blocking (dialog/choice) to prevent
-    // visual overlaps, and skip events on cooldown (just completed last frame).
-    const anyBlocking = this.running.some((r) => r.blocking);
+    // A press goes to the top screen only, before any condition is checked. Events see it if
+    // nothing is open and nothing is locked.
+    const top: OpenScreen | undefined = this.screens[this.screens.length - 1];
+    const focused = this.running.find((event) => top?.action && event.currentAction === top.action);
+    focused?.handleInput({ ...ctx, hasFocus: true, screens: this.screens }, dt);
 
-    if (!anyBlocking) {
-      for (const def of this.events) {
-        if (this.runningIds.has(def.id)) continue;
-        const conditionsMet = this.checkConditions(ctx, def);
-        if (this.cooldownIds.has(def.id)) {
-          // Clear cooldown only once conditions become false (e.g. player
-          // leaves the trigger zone), so the event can fire again on re-entry.
-          if (!conditionsMet) {
-            this.cooldownIds.delete(def.id);
-          }
-          continue;
-        }
-        if (conditionsMet) {
-          if (def.conditions.some((c) => c.type === "button_pressed")) {
-            debugBridge.emit("npc_interact", { npc: def.name });
-          }
-          const running = new RunningEvent(def);
-          this.running.push(running);
-          this.runningIds.add(def.id);
-        }
-      }
-    }
-
-    // Step running events
-    for (const running of this.running) {
-      running.step(ctx, dt);
-    }
-
-    // Clean up completed events. Put them on one-frame cooldown so that
-    // single-frame sibling events (variable setters) that also completed
-    // this frame can update state before this event is re-evaluated.
-    this.running = this.running.filter((r) => {
-      if (r.done) {
-        this.runningIds.delete(r.def.id);
-        this.cooldownIds.add(r.def.id);
-        return false;
-      }
-      return true;
+    this.startEvents({
+      ...ctx,
+      interactPressed: ctx.interactPressed && !top,
+      screens: this.screens,
     });
-  }
 
-  private checkConditions(ctx: EventContext, def: EventDef): boolean {
-    for (const condDef of def.conditions) {
-      const result = this.evaluateCondition(ctx, def, condDef);
-      if (!result) return false;
+    const stepCtx = {
+      ...ctx,
+      screens: this.screens,
+      interactPressed: false,
+      debugChoiceOverride: undefined,
+    };
+    for (const event of this.running) {
+      event.step(stepCtx, dt, (def) => this.actionFor(ctx, event.def, def));
     }
-    return def.conditions.length > 0; // don't auto-trigger events with no conditions
+    this.running = this.running.filter((event) => !event.done);
   }
 
-  private evaluateCondition(ctx: EventContext, def: EventDef, condDef: ConditionDef): boolean {
-    const condition = createCondition(condDef.type, condDef.args);
-    const result = condition.test(ctx, def);
-    return condDef.operator === "is" ? result : !result;
+  private startEvents(ctx: EventContext): void {
+    for (const def of [...this.inits, ...this.events]) {
+      if (this.running.some((r) => r.def === def) || !this.conditionsHold(ctx, def)) continue;
+      if (def.conditions.some((c) => c.type === "button_pressed")) {
+        debugBridge.emit("npc_interact", { npc: def.name });
+      }
+      this.running.push(new RunningEvent(def));
+      if (def.type === "init") this.inits = this.inits.filter((init) => init !== def);
+    }
+  }
+
+  /** An event without conditions never starts. */
+  private conditionsHold(ctx: EventContext, def: EventDef): boolean {
+    return (
+      def.conditions.length > 0 && def.conditions.every((c) => this.conditionHolds(ctx, def, c))
+    );
+  }
+
+  /** A condition that fails to run is false, with `is` and with `not`. */
+  private conditionHolds(ctx: EventContext, def: EventDef, condDef: ConditionDef): boolean {
+    try {
+      const result = createCondition(condDef.type, condDef.args).test(ctx, def);
+      return condDef.operator === "is" ? result : !result;
+    } catch (error) {
+      this.report(ctx, def, `condition ${condDef.type}`, error);
+      return false;
+    }
+  }
+
+  /** Undefined for an action that we cannot make. The event stops there, as upstream's does. */
+  private actionFor(ctx: EventContext, def: EventDef, action: ActionDef): EventAction | undefined {
+    try {
+      return createAction(action.type, action.args);
+    } catch (error) {
+      this.report(ctx, def, `action ${action.type}`, error);
+      return undefined;
+    }
+  }
+
+  /** Log a mistake in the data once. Its event may start again on each frame. */
+  private report(ctx: EventContext, def: EventDef, what: string, error: unknown): void {
+    const message = `Event "${def.name}" on map "${ctx.session.mapKey}", ${what}: ${error}`;
+    if (this.reported.has(message)) return;
+    this.reported.add(message);
+    console.error(message);
   }
 }

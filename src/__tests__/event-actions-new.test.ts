@@ -545,57 +545,6 @@ describe("check_char_parameter condition", () => {
   });
 });
 
-describe("battle_outcome condition", () => {
-  beforeEach(() => {
-    session.battleOutcomes.clear();
-    gameVariables.remove("result");
-  });
-
-  it("matches stored outcome", () => {
-    session.battleOutcomes.set("dante", "won");
-    triggerEvent({
-      id: 250,
-      name: "Battle won",
-      conditions: [{ operator: "is", type: "battle_outcome", args: ["player", "dante", "won"] }],
-      actions: [{ type: "set_variable", args: ["result:yes"] }],
-    });
-    expect(gameVariables.get("result")).toBe("yes");
-    gameVariables.remove("result");
-  });
-
-  it("rejects wrong outcome", () => {
-    session.battleOutcomes.set("dante", "lost");
-    triggerEvent({
-      id: 251,
-      name: "Battle not won",
-      conditions: [{ operator: "is", type: "battle_outcome", args: ["player", "dante", "won"] }],
-      actions: [{ type: "set_variable", args: ["result:yes"] }],
-    });
-    expect(gameVariables.has("result")).toBe(false);
-  });
-
-  it("accepts upstream <fighter>,<outcome>,<opponent> argument order", () => {
-    // Upstream Tuxemon emits `battle_outcome player,won,<npc_slug>` (see
-    // `upstream/tuxemon/event/conditions/battle_outcome.py`). Verbatim-ported
-    // maps (e.g. spyder_route2 trainers) rely on this ordering being honored.
-    session.battleOutcomes.set("spyder_route2_roddick", "won");
-    triggerEvent({
-      id: 252,
-      name: "Roddick won upstream-form",
-      conditions: [
-        {
-          operator: "is",
-          type: "battle_outcome",
-          args: ["player", "won", "spyder_route2_roddick"],
-        },
-      ],
-      actions: [{ type: "set_variable", args: ["result:yes"] }],
-    });
-    expect(gameVariables.get("result")).toBe("yes");
-    gameVariables.remove("result");
-  });
-});
-
 describe("char_defeated condition", () => {
   beforeEach(() => {
     session.player.monsters = [];

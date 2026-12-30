@@ -24,6 +24,7 @@ import { getShop } from "../../data/shops";
  */
 class OpenShopAction implements EventAction {
   type = "open_shop";
+  screen = "ShopState";
   done = false;
 
   private firstArg: string;
@@ -47,7 +48,6 @@ class OpenShopAction implements EventAction {
       return;
     }
 
-    ctx.controls.locked = true;
     ctx.scene.scene.pause();
     ctx.scene.scene.launch("ShopScene", {
       shop,
@@ -55,7 +55,6 @@ class OpenShopAction implements EventAction {
     });
 
     ctx.scene.scene.get("ShopScene").events.once("shutdown", () => {
-      ctx.controls.locked = false;
       this.done = true;
     });
   }

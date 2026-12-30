@@ -1,37 +1,32 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { battleCount, type BattleOutcome } from "../../session";
 
-const OUTCOMES = new Set(["won", "lost", "draw", "fled"]);
+export function toBattleOutcome(text: string): BattleOutcome {
+  if (text === "won" || text === "lost" || text === "draw") return text;
+  throw new Error(`unknown battle outcome "${text}"`);
+}
 
 /**
- * Upstream:
- *   is battle_outcome <fighter>,<outcome>,<opponent>      e.g. player,won,npc_maple
+ * is battle_outcome player,<outcome>,<opponent>
  *
- * Some of our hand-written YAMLs predate the upstream port and use
- * `player,<opponent>,<outcome>` instead. Both forms are accepted: if arg[1] is
- * a known outcome we treat the args as upstream; otherwise we fall back to the
- * legacy ordering. New content should follow the upstream form.
+ * True if the player ever had this result against the opponent. Some of our own files have the last
+ * two the other way round, and we accept that too. We keep results of the player only.
  */
 class BattleOutcomeCondition implements EventCondition {
   type = "battle_outcome";
 
-  private npcSlug: string;
-  private expectedOutcome: string;
+  private outcome: BattleOutcome;
+  private opponent: string;
 
-  constructor(args: string[]) {
-    const [, second, third] = args;
-    if (second && OUTCOMES.has(second)) {
-      this.expectedOutcome = second;
-      this.npcSlug = third ?? "";
-    } else {
-      this.npcSlug = second ?? "";
-      this.expectedOutcome = third ?? "";
-    }
+  constructor([, second = "", third = ""]: string[]) {
+    const swapped = ["won", "lost", "draw"].includes(third);
+    this.outcome = toBattleOutcome(swapped ? third : second);
+    this.opponent = swapped ? second : third;
   }
 
   test(ctx: EventContext): boolean {
-    const outcome = ctx.session.battleOutcomes.get(this.npcSlug);
-    return outcome === this.expectedOutcome;
+    return battleCount(ctx.session.battleResults, this.opponent, this.outcome) > 0;
   }
 }
 

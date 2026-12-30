@@ -13,18 +13,20 @@ const SCENE_TO_STATE: Record<string, string> = {
 class CurrentStateCondition implements EventCondition {
   type = "current_state";
 
-  private expectedState: string;
+  private states: string[];
 
   constructor(args: string[]) {
-    // Syntax: current_state WorldState
-    this.expectedState = args[0];
+    // Syntax: current_state WorldState or current_state WorldState:DialogState
+    this.states = args[0].split(":");
   }
 
   test(ctx: EventContext): boolean {
+    const top = ctx.screens?.[ctx.screens.length - 1];
+    if (top) return this.states.includes(top.state);
     const sceneKey = ctx.scene.scene?.key;
     if (!sceneKey) return false;
     const state = SCENE_TO_STATE[sceneKey] ?? sceneKey;
-    return state === this.expectedState;
+    return this.states.includes(state);
   }
 }
 

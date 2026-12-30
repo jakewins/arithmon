@@ -41,7 +41,23 @@ export interface SkillState {
   passed?: boolean;
 }
 
-export type CombatOutcome = "won" | "lost" | "fled";
+export type BattleOutcome = "won" | "lost" | "draw";
+
+/** One trainer battle of the player. */
+export interface BattleResult {
+  /** Slug of the trainer. */
+  opponent: string;
+  outcome: BattleOutcome;
+}
+
+/** How many battles against this trainer ended this way. */
+export function battleCount(
+  results: BattleResult[],
+  opponent: string,
+  outcome: BattleOutcome,
+): number {
+  return results.filter((r) => r.opponent === opponent && r.outcome === outcome).length;
+}
 
 /**
  * Top-level game state — mirrors Tuxemon's SaveData.
@@ -60,8 +76,8 @@ export interface GameSession {
   monsterStorage: Monster[];
   /** Tracks which monster species have been seen/caught. */
   monsterRegistry: MonsterRegistry;
-  /** Tracks last battle outcome per NPC slug. Written by start_battle, read by battle_outcome condition. */
-  battleOutcomes: Map<string, CombatOutcome>;
+  /** Every trainer battle, oldest first. Running away leaves no entry. */
+  battleResults: BattleResult[];
   /**
    * Per-NPC dynamic parties. Populated by `add_monster <slug>,<level>,<npc>`
    * (e.g. the First Fight assigns Billie a copy of the player's scoop pick).
@@ -146,7 +162,7 @@ function createSession(): GameSession {
     skillEncounter: 0,
     monsterStorage: [],
     monsterRegistry: createMonsterRegistry(),
-    battleOutcomes: new Map(),
+    battleResults: [],
     npcParties: new Map(),
     bills: {},
     environment: "grass",

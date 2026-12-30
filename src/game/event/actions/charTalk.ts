@@ -15,6 +15,7 @@ import { getNpc, type NpcSpeech } from "../../data/npcs";
  */
 class CharTalkAction implements EventAction {
   type = "char_talk";
+  screen = "DialogState";
   done = false;
 
   private npcSlug: string;

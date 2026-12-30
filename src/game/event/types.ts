@@ -22,6 +22,8 @@ export interface EventDef {
   y?: number;
   width?: number;
   height?: number;
+  /** An `init` event runs once each time the player enters the map. */
+  type?: "event" | "init";
   conditions: ConditionDef[];
   actions: ActionDef[];
 }
@@ -57,6 +59,17 @@ export interface EventContext {
   debugChoiceOverride?: number;
   /** Merge additional events into the running engine (used by load_yaml). */
   addEvents?: (events: EventDef[]) => void;
+  /** Set by the engine. True for the action whose screen gets the key presses of this frame. */
+  hasFocus?: boolean;
+  /** Set by the engine: what is open above the map, the top one last. */
+  screens?: OpenScreen[];
+}
+
+/** One entry of upstream's state stack, such as DialogState or, for locked controls, SinkState. */
+export interface OpenScreen {
+  state: string;
+  /** The action that opened it. A lock has none, because another event may unlock it. */
+  action?: EventAction;
 }
 
 export interface PendingTeleport {
@@ -92,6 +105,10 @@ export interface EventCondition {
 export interface EventAction {
   type: string;
   done: boolean;
+  /** Upstream's name for the screen that is open while the action runs. It holds the keys. */
+  screen?: string;
+  /** True while the action walks the player, so that the arrow keys cannot. */
+  movesPlayer?: boolean;
   /** `event` is missing if the scene starts the action itself. */
   start(ctx: EventContext, event?: EventDef): void;
   update(ctx: EventContext, dt: number): void;

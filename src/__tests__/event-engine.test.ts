@@ -835,11 +835,11 @@ events:
     });
   });
 
-  it("stays not-done while pendingTeleport is set and blocks the engine", () => {
+  it("asks for the map change and runs the next actions during the fade", () => {
     const controls: EventContext["controls"] = { locked: false };
     const event: EventDef = {
       id: 51,
-      name: "Teleport blocks",
+      name: "Teleport",
       conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
       actions: [
         // Use a real registered map — unknown maps now short-circuit the
@@ -854,21 +854,8 @@ events:
     };
     const engine = new EventEngine([event]);
 
-    // Frame 1: action dispatches, pendingTeleport set
     engine.update(makeCtx({ controls, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
-    expect(controls.pendingTeleport).toBeDefined();
-    expect(engine.blocking).toBe(true);
-    expect(gameVariables.has("after_teleport")).toBe(false);
-
-    // Frame 2: flag still set, still blocking, follow-up action hasn't run
-    engine.update(makeCtx({ controls, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
-    expect(engine.blocking).toBe(true);
-    expect(gameVariables.has("after_teleport")).toBe(false);
-
-    // Simulate the scene consuming the flag (fade started)
-    controls.pendingTeleport = undefined;
-    engine.update(makeCtx({ controls, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
-    // Follow-up action runs now that teleport is done
+    expect(controls.pendingTeleport).toMatchObject({ mapKey: "player_house_bedroom" });
     expect(gameVariables.get("after_teleport")).toBe("yes");
     gameVariables.remove("after_teleport");
   });
@@ -1747,7 +1734,7 @@ events:
       tileX: 4,
       tileY: 8,
       duration: 0.3,
-      facing: "down",
+      facing: "right",
     });
   });
 
@@ -1767,7 +1754,7 @@ events:
       tileX: 4,
       tileY: 8,
       duration: 0.3,
-      facing: "down",
+      facing: "right",
     });
   });
 

@@ -6,6 +6,7 @@ import { formatText } from "../../textFormatter";
 
 class DialogAction implements EventAction {
   type = "dialog";
+  screen = "DialogState";
   done = false;
 
   private text: string;

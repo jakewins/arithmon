@@ -47,7 +47,10 @@ class CharFaceAction implements EventAction {
       dir = directionFromTo(from.tileX, from.tileY, to.tileX, to.tileY);
     }
 
-    if (this.target === "player") {
+    if (this.target === "player" && ctx.controls.pendingTeleport) {
+      // As upstream: the player turns on arrival, not during the fade.
+      ctx.controls.pendingTeleport.facing = dir;
+    } else if (this.target === "player") {
       ctx.player.facing = dir;
       // Update player sprite frame — the scene's player sprite needs to show correct facing
       const scene = ctx.scene as { player?: Phaser.GameObjects.Sprite };

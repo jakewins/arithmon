@@ -10,7 +10,7 @@ class TeleportFaintAction implements EventAction {
 
   start(ctx: EventContext): void {
     const faint = ctx.session.faintTeleport;
-    if (faint) {
+    if (faint && !ctx.controls.pendingTeleport) {
       ctx.controls.pendingTeleport = {
         mapKey: faint.mapKey,
         tileX: faint.tileX,

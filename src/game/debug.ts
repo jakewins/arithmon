@@ -263,7 +263,7 @@ export class DebugBridge {
           seen: [...session.monsterRegistry.seen],
           caught: [...session.monsterRegistry.caught],
         },
-        battleOutcomes: Object.fromEntries(session.battleOutcomes),
+        battleResults: session.battleResults.map((r) => ({ ...r })),
       },
       ...sceneState,
     };

@@ -43,7 +43,7 @@ interface FullState {
     variables?: Record<string, string>;
     monsters?: { slug: string; level: number; currentHp: number; maxHp: number }[];
     inventory?: { slug: string; count: number }[];
-    battleOutcomes?: Record<string, string>;
+    battleResults?: { opponent: string; outcome: string }[];
   };
   npcs?: { slug: string; tileX: number; tileY: number; facing: string }[];
 }

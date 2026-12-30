@@ -63,6 +63,10 @@ class CreateNpcAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
+    if (ctx.npcs.has(this.slug)) {
+      this.done = true;
+      return;
+    }
     const pixelX = this.tileX * TILE_SIZE + TILE_SIZE / 2;
     const sprite = ctx.scene.add.sprite(pixelX, this.tileY * TILE_SIZE, NO_PICTURE);
     sprite.setDepth(5).setVisible(false);

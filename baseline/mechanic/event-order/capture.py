@@ -1,6 +1,6 @@
 """Run probe events on upstream's own event engine, then the same questions on campaign maps.
 
-One Game per process: capture.py [order|input|locks|teleport|reload|init|unknown]
+One Game per process: capture.py [order|input|choice|locks|teleport|reload|init|unknown]
 """
 
 import sys
@@ -122,6 +122,19 @@ elif part == "input":
     g.step(30)
     done = {k: g.variables().get(k) for k in ("first", "second")}
     print("two presses", screens(g), repr(g.dialog()), done, dict(starts))
+
+elif part == "choice":
+    # The same shape as "Confirm Monster" in spyder_paper_scoop.yaml.
+    g = Game(**PLAIN)
+    starts = count_starts(g)
+    add(g, "ask", ["is variable_set phase:next"], ["translated_dialog_choice yes:no,sure"])
+    add(g, "answer", ["is variable_set sure:yes", "is variable_set phase:next"], ["set_variable phase:done"])
+    g.run_event("set_variable phase:next")
+    g.step(30)
+    print("open", dict(starts), screens(g))
+    g.press("a")
+    g.step(30)
+    print("chosen", dict(starts), screens(g), {k: g.variables().get(k) for k in ("sure", "phase")})
 
 elif part == "locks":
     g = Game(**PLAIN)

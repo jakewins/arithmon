@@ -1,4 +1,4 @@
-import { session, resetSession, type CombatOutcome, type SkillState } from "./session";
+import { session, resetSession, type BattleResult, type SkillState } from "./session";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { Monster } from "./model/Monster";
 import { createInventory, addItem } from "./item/inventory";
@@ -47,7 +47,9 @@ interface SaveData {
   skillEncounter: number;
   monsterStorage: SavedMonster[];
   monsterRegistry: { seen: string[]; caught: string[] };
-  battleOutcomes: Record<string, CombatOutcome>;
+  battleResults?: BattleResult[];
+  /** Only in saves from before `battleResults`: the last outcome for each trainer. */
+  battleOutcomes?: Record<string, string>;
 }
 
 function serializeMonster(m: Monster): SavedMonster {
@@ -81,6 +83,12 @@ function deserializeMonster(s: SavedMonster): Monster {
     if (techs.length > 0) m.techniques = techs;
   }
   return m;
+}
+
+function resultsFromOldSave(outcomes: Record<string, string>): BattleResult[] {
+  return Object.entries(outcomes).flatMap(([opponent, outcome]) =>
+    outcome === "won" || outcome === "lost" ? [{ opponent, outcome }] : [],
+  );
 }
 
 /** Current player location, updated by OverworldScene. */
@@ -128,7 +136,7 @@ export function saveGame(): boolean {
       seen: [...session.monsterRegistry.seen],
       caught: [...session.monsterRegistry.caught],
     },
-    battleOutcomes: Object.fromEntries(session.battleOutcomes),
+    battleResults: session.battleResults,
   };
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -231,10 +239,7 @@ export function loadGame(): SavedLocation | null {
   for (const slug of data.monsterRegistry.caught) markCaught(reg, slug);
   (session as { monsterRegistry: typeof reg }).monsterRegistry = reg;
 
-  // Battle outcomes
-  session.battleOutcomes = new Map(
-    Object.entries(data.battleOutcomes) as [string, CombatOutcome][],
-  );
+  session.battleResults = data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {});
 
   pendingSavedLocation = data.location;
   return data.location;

@@ -83,6 +83,7 @@ export class DialogBox {
       BORDER_SLICE,
       BORDER_SLICE,
     );
+    // Text has the depth of its box, so that a box opened later covers it.
     this.border.setDepth(100).setScrollFactor(0);
 
     // Text label — start empty to avoid a flash of full text, then use
@@ -92,7 +93,7 @@ export class DialogBox {
       wordWrap: { width: TEXT_WIDTH },
       lineSpacing: LINE_SPACING,
     });
-    this.label.setDepth(101).setScrollFactor(0);
+    this.label.setDepth(100).setScrollFactor(0);
 
     // Paginate from the Phaser-wrapped text (doesn't need to be in the label)
     const wrappedText = this.label.getWrappedText(this.fullText).join("\n");
@@ -107,7 +108,7 @@ export class DialogBox {
       "\u25bc",
       withColor(BODY, this.promptColor),
     );
-    this.prompt.setDepth(101).setScrollFactor(0);
+    this.prompt.setDepth(100).setScrollFactor(0);
     this.prompt.setVisible(false);
   }
 

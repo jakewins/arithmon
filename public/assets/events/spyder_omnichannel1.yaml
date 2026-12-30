@@ -103,7 +103,6 @@ events:
       - not battle_outcome player,spyder_omnichannel_william,won
     actions:
       - char_face spyder_omnichannel_william,player
-      - lock_controls
       - dialog You think you can just waltz into Omnichannel? Let me show you how we deal with intruders!
       - start_battle spyder_omnichannel_william
 

@@ -30,6 +30,7 @@ const KEY_DOWN = 40;
 
 class TranslatedDialogChoiceAction implements EventAction {
   type = "translated_dialog_choice";
+  screen = "ChoiceState";
   done = false;
 
   private options: string[];
@@ -42,7 +43,6 @@ class TranslatedDialogChoiceAction implements EventAction {
   private downKey!: Phaser.Input.Keyboard.Key;
   private prevUp = false;
   private prevDown = false;
-  private firstFrame = true;
 
   constructor(args: string[]) {
     // Syntax: translated_dialog_choice opt1:opt2:opt3,variable_name
@@ -81,12 +81,12 @@ class TranslatedDialogChoiceAction implements EventAction {
         formatText(t(this.options[i])),
         BODY,
       );
-      label.setDepth(101).setScrollFactor(0);
+      label.setDepth(100).setScrollFactor(0);
       this.labels.push(label);
     }
 
     this.cursor = addText(scene, PAD_X, boxY + PAD_Y, "\u25b6", BODY);
-    this.cursor.setDepth(101).setScrollFactor(0);
+    this.cursor.setDepth(100).setScrollFactor(0);
 
     this.upKey = scene.input.keyboard!.addKey(KEY_UP);
     this.downKey = scene.input.keyboard!.addKey(KEY_DOWN);
@@ -97,6 +97,7 @@ class TranslatedDialogChoiceAction implements EventAction {
   }
 
   update(ctx: EventContext): void {
+    if (!ctx.hasFocus) return;
     // Manual edge detection for key presses (avoids Phaser.Input.Keyboard.JustDown)
     const upDown = this.upKey.isDown;
     const downDown = this.downKey.isDown;
@@ -128,13 +129,6 @@ class TranslatedDialogChoiceAction implements EventAction {
         });
         this.done = true;
       }
-      return;
-    }
-
-    // Ignore the interact press on the first frame — it's the residual press
-    // that dismissed the previous action (e.g. a dialog) in the same step() loop.
-    if (this.firstFrame) {
-      this.firstFrame = false;
       return;
     }
 

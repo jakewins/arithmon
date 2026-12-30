@@ -74,6 +74,15 @@ Map change (output `teleport`):
 - **B22** A lock outlives the map change. The event that would unlock is gone, so the player stays locked.
   No campaign event does this.
 
+Choices (output `choice`):
+
+- **B30** An event asks a question while a variable is set, and the answer starts an event that changes the
+  variable (`Confirm Monster` in `spyder_paper_scoop.yaml`). The question opens once. Upstream gives the key
+  press to the menu before it checks conditions, and the event that asked still counts as running then.
+- **B31** `Stop 2!` in Paper Town repeats without end for a player without monsters on (1,14) to (1,17),
+  because Dante stands in the only way out. No path from the town leads to these tiles, so no player
+  sees this. Observed with `Game(map="spyder_paper_town", tile=(1, 14), party=[])`, not in capture.py.
+
 `load_yaml` and `init` (output `reload`, `init`):
 
 - **B23** `spyder_healing_center` has one nurse and one of each billing event on the first visit.
@@ -98,7 +107,7 @@ None.
 ## Reproduce
 
 ```bash
-for part in order input locks teleport reload init unknown; do
+for part in order input choice locks teleport reload init unknown; do
   baseline/tools/run baseline/mechanic/event-order/capture.py $part
 done
 ```

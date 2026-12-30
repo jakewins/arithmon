@@ -24,6 +24,7 @@ import { getMapDef } from "../../data/maps";
  */
 class RandomEncounterAction implements EventAction {
   type = "random_encounter";
+  screen = "CombatState";
   done = false;
   private encounterSlug: string;
   private chance: number | undefined;
@@ -65,7 +66,6 @@ class RandomEncounterAction implements EventAction {
     enemyMonster.expModifier = wild.expModifier;
     debugBridge.emit("encounter_started", { monster: wild.slug, level: wild.level });
 
-    ctx.controls.locked = true;
     ctx.scene.scene.pause();
     const mapKey = (ctx.scene as { mapKey?: string }).mapKey;
     const environment = mapKey ? getMapDef(mapKey).environment : undefined;
@@ -78,7 +78,6 @@ class RandomEncounterAction implements EventAction {
     });
 
     ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {
-      ctx.controls.locked = false;
       this.done = true;
 
       // Check for whiteout — all party monsters fainted

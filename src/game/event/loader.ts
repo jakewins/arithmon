@@ -1,11 +1,10 @@
 import { parse } from "yaml";
 import type { EventDef, ConditionDef, ActionDef } from "./types";
 
-interface YamlEvent {
-  conditions?: string[];
-  actions?: string[];
-  /** Behavior shorthand — either a single string or a list. Upstream uses lists. */
-  behav?: string | string[];
+/** The text lines of an event, with the keys of a YAML file or of a Tiled object. */
+type EventText = Record<string, unknown>;
+
+interface EventBox {
   x?: number;
   y?: number;
   width?: number;
@@ -13,7 +12,27 @@ interface YamlEvent {
 }
 
 interface YamlFile {
-  events: Record<string, YamlEvent>;
+  events: Record<string, EventBox & { type?: string }>;
+}
+
+/** An object of a map's object layer, as Tiled writes it to JSON. Positions are in pixels. */
+export interface TiledObject {
+  name: string;
+  type?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  properties?: { name: string; value: unknown }[];
+}
+
+/** `actions` in a YAML file, or `act1`, `act2`, ..., `act10` on a Tiled object. */
+function linesOf(text: EventText, prefix: "cond" | "act" | "behav"): string[] {
+  return Object.keys(text)
+    .filter((key) => key.startsWith(prefix))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .flatMap((key) => text[key] ?? [])
+    .map(String);
 }
 
 function parseConditionString(s: string): ConditionDef {
@@ -36,60 +55,56 @@ function parseActionString(s: string): ActionDef {
   return { type, args };
 }
 
-function expandBehavior(
-  behav: string,
-  existingActions: ActionDef[],
-): { conditions: ConditionDef[]; actions: ActionDef[] } {
-  const parts = behav.trim().split(/\s+/);
-  const behavType = parts[0];
-  const npcSlug = parts[1];
-
-  if (behavType === "talk") {
-    return {
-      conditions: [
-        { operator: "is", type: "char_facing_char", args: ["player", npcSlug] },
-        { operator: "is", type: "button_pressed", args: ["INTERACT"] },
-      ],
-      actions: [{ type: "char_face", args: [npcSlug, "player"] }, ...existingActions],
-    };
+function toEventDef(id: number, name: string, text: EventText, box: EventBox): EventDef {
+  const conditions = linesOf(text, "cond").map(parseConditionString);
+  const actions = linesOf(text, "act").map(parseActionString);
+  for (const behav of linesOf(text, "behav").reverse()) {
+    const [kind, npc] = behav.trim().split(/\s+/);
+    if (kind !== "talk") {
+      console.error(`Event "${name}": unknown behavior "${kind}"`);
+      continue;
+    }
+    conditions.unshift(
+      { operator: "is", type: "char_facing_char", args: ["player", npc] },
+      { operator: "is", type: "button_pressed", args: ["INTERACT"] },
+    );
+    actions.unshift({ type: "char_face", args: [npc, "player"] });
   }
-
-  // Unknown behavior — return as-is
-  return { conditions: [], actions: existingActions };
+  const { x, y, width, height } = box;
+  return {
+    id,
+    name,
+    x,
+    y,
+    width,
+    height,
+    type: text.type === "init" ? "init" : "event",
+    conditions,
+    actions,
+  };
 }
 
 export function loadEventsFromYaml(yamlText: string): EventDef[] {
-  const data = parse(yamlText) as YamlFile;
-  const events: EventDef[] = [];
-  let nextId = 1;
+  const { events } = parse(yamlText) as YamlFile;
+  return Object.entries(events).map(([name, entry], i) =>
+    toEventDef(i + 1, name, entry as EventText, entry),
+  );
+}
 
-  for (const [name, entry] of Object.entries(data.events)) {
-    const actions = (entry.actions ?? []).map(parseActionString);
-
-    const explicitConditions = (entry.conditions ?? []).map(parseConditionString);
-    let finalActions: ActionDef[] = actions;
-    // Upstream supports `behav` as either a string or a list of behavior
-    // entries (e.g. `[talk spyder_dante]`). Normalize and expand each entry —
-    // multiple entries simply layer their conditions/actions in sequence.
-    const behavList = entry.behav ? (Array.isArray(entry.behav) ? entry.behav : [entry.behav]) : [];
-    const expandedConditions: ConditionDef[] = [];
-    for (const b of behavList) {
-      const expanded = expandBehavior(b, finalActions);
-      expandedConditions.push(...expanded.conditions);
-      finalActions = expanded.actions;
-    }
-    const conditions: ConditionDef[] = [...expandedConditions, ...explicitConditions];
-    events.push({
-      id: nextId++,
-      name,
-      x: entry.x,
-      y: entry.y,
-      width: entry.width,
-      height: entry.height,
-      conditions,
-      actions: finalActions,
+/** The events that a map file holds itself, as objects of type `event` or `init`. */
+export function loadEventsFromTiled(objects: TiledObject[], tileSize: number): EventDef[] {
+  return objects
+    .filter((object) => object.type === "event" || object.type === "init")
+    .map((object, i) => {
+      const text = Object.fromEntries((object.properties ?? []).map((p) => [p.name, p.value]));
+      const [x, y, width, height] = [object.x, object.y, object.width, object.height].map((v) =>
+        Math.trunc(v / tileSize),
+      );
+      return toEventDef(
+        i + 1,
+        object.name,
+        { ...text, type: object.type },
+        { x, y, width, height },
+      );
     });
-  }
-
-  return events;
 }
