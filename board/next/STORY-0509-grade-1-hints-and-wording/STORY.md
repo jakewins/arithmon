@@ -72,6 +72,7 @@ Stories 0500-0506, 0507. In the 1.NBT lane, do one story at a time, in number or
 
 ## Acceptance criteria
 
+- [ ] No 1.OA.C.6 number-line problem has the answer 0. The marker starts there, so Enter alone would be right (7% of them today). Pick the numbers again when the answer is 0.
 - [ ] The make-a-ten hint appears only for sums over 10 with both numbers under 10, and every number in it is right (checked for all such pairs).
 - [ ] A test samples at least 1,000 problems from each generator. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
 - [ ] `npx tsx qa/math-variants.ts 1.OA.C.6 1.NBT.B.2 1.NBT.C.4` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.

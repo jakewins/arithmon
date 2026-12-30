@@ -66,9 +66,11 @@ export function createNumberLine(
   scene.input.on("pointermove", (pointer: Phaser.Input.Pointer) => {
     if (dragging) moveToPointer(pointer);
   });
-  scene.input.on("pointerup", () => {
+  const stopDragging = () => {
     dragging = false;
-  });
+  };
+  scene.input.on("pointerup", stopDragging);
+  scene.input.on("pointerupoutside", stopDragging);
 
   function submit() {
     const result = host.submit(value);

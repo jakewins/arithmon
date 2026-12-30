@@ -17,3 +17,14 @@
 - `qa/math-variants.ts`: 0 faults of 69, so no labels overlap on the lines that the skills make.
 - Looked at `qa/screenshots/math-*-number-line*.png` (6 variants: question, hint, wrong answer) and `0507-<range>-at<n>.png` for the four ranges.
 - `problems.test.ts` solves 1,000 problems per skill from the shown text. All tests pass.
+
+## 2026-12-30: Review: PASS, with one small fix
+
+Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+- **Every position** of 0-20, 0-100, 10-30, 40-60 and 80-100 (95) by real click, by keys and by dragging the marker, also with detours above, below and past the ends: 285 answers, none wrong. At most 10 key presses. The number above the marker stays in the panel.
+- **Fixed:** when the mouse button was released outside the game, the marker kept following the mouse. This was so before the story too. The line now also stops on `pointerupoutside`.
+- **Label "90" hidden:** the line is clear. The tick is there, the number above the marker says 90, and so does the feedback after a miss.
+- **Up and Down** are not named on the screen. Not a problem: Left, Right and the mouse reach everything, in at most 20 presses.
+- **Answer 0 in 1.OA.C.6:** Enter alone is right in about 7% of the line problems. Added to STORY-0509 as a criterion.
+- Own solver, 20,000 problems a skill: every answer is right and on a stop. Pictures of all six line variants looked at.
