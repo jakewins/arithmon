@@ -319,6 +319,41 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     (_, __, [, , difference, word, , known]) =>
       Number(known) + (word === "more" ? -1 : 1) * Number(difference),
   ],
+  // Two steps: a group grows, then gets smaller, or the other way round.
+  [
+    new RegExp(
+      String.raw`^(?:\w+ had|There were) (\d+) ${OBJECT}${PLACE}\. ` +
+        String.raw`(?:\w+ [a-z ]+ )?(\d+) more(?: [a-z ]+)?\. ` +
+        String.raw`Then (?:\w+ [a-z ]+ )?(\d+)(?: (?!more)[a-z ]+)?\. ` +
+        String.raw`How many ${OBJECT} (?:does \w+ have|are there) now\?$`,
+    ),
+    ([start, gain, loss]) => start + gain - loss,
+  ],
+  [
+    new RegExp(
+      String.raw`^(?:\w+ had|There were) (\d+) ${OBJECT}${PLACE}\. ` +
+        String.raw`(?:\w+ [a-z ]+ )?(\d+) of them(?: [a-z ]+)?\. ` +
+        String.raw`Then (?:\w+ [a-z ]+ )?(\d+) more(?: [a-z ]+)?\. ` +
+        String.raw`How many ${OBJECT} (?:does \w+ have|are there) now\?$`,
+    ),
+    ([start, loss, gain]) => start - loss + gain,
+  ],
+  [
+    new RegExp(
+      String.raw`^(?:\w+ had|There were) (\d+) [a-z]+ and (\d+) [a-z]+ ${OBJECT}${PLACE}\. ` +
+        String.raw`Then (?:\w+ [a-z ]+ )?(\d+)(?: [a-z ]+)?\. ` +
+        String.raw`How many ${OBJECT} (?:does \w+ have|are there) now\?$`,
+    ),
+    ([a, b, c]) => a + b - c,
+  ],
+  [
+    new RegExp(
+      String.raw`^(\w+) has (\d+) ${OBJECT}\. \w+ has (\d+) (more|fewer) than \1\. ` +
+        String.raw`How many ${OBJECT} do they have in all\?$`,
+    ),
+    (_, __, [, , a, difference, word]) =>
+      2 * Number(a) + (word === "more" ? 1 : -1) * Number(difference),
+  ],
   // Three numbers to add: groups, children, or a group that grows twice.
   [
     new RegExp(

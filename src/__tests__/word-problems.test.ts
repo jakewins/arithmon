@@ -3,10 +3,14 @@ import {
   allCasts,
   allCastsOfMany,
   HARD_COMPARISONS,
+  isAboutTwo,
   makeThreeNumberProblem,
+  makeTwoStepProblem,
   makeWordProblem,
   SITUATIONS,
   THREE_NUMBER_SITUATIONS,
+  TWO_STEP_SITUATIONS,
+  valueOfStep,
 } from "../game/data/word-problems";
 import { countLines, falseStatements, solveShown, textFaults } from "./_shownProblem";
 
@@ -84,6 +88,25 @@ describe("makeThreeNumberProblem", () => {
       "What is $4 + 3$?\nThen add $5$.",
       "$4 + 3 = 7$.\n$7 + 5 = 12$.\nThe answer is $12$.",
     ]);
+  });
+});
+
+describe("makeTwoStepProblem", () => {
+  it("tells stories that can be solved from the text, on five lines", () => {
+    const casts = allCastsOfMany(["Lily", "Omar"]);
+    for (const situation of TWO_STEP_SITUATIONS) {
+      for (const cast of casts) {
+        const { place, kinds } = cast.thing;
+        if (isAboutTwo(situation) ? place : situation === "two_groups_take" && !kinds.length)
+          continue;
+        const { text, steps } = makeTwoStepProblem(situation, [45, 20, 11], cast);
+        const answer = valueOfStep(steps[1]);
+        expect(steps[1].a, text).toBe(valueOfStep(steps[0]));
+        expect(solveShown({ question: text, choices: [], hints: [] }), text).toBe(String(answer));
+        expect(textFaults(text), text).toEqual([]);
+        expect(countLines(text), text).toBeLessThanOrEqual(5);
+      }
+    }
   });
 });
 

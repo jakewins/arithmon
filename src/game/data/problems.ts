@@ -85,6 +85,7 @@ export type ProblemFigure =
 
 export interface PerseusProblem {
   id: string;
+  /** The id of the skill: a standard, or a part of one. */
   standard: string;
   /** The kind of problem within the skill, such as `"add"`. Snake case, without the widget. */
   variant: string;

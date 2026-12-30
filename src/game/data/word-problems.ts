@@ -28,6 +28,26 @@ export const THREE_NUMBER_SITUATIONS = ["three_groups", "three_children", "add_t
 
 export type ThreeNumberSituation = (typeof THREE_NUMBER_SITUATIONS)[number];
 
+/** Stories in two steps. In the last two, the second child has more or fewer than the first. */
+export const TWO_STEP_SITUATIONS = [
+  "two_add_take",
+  "two_take_add",
+  "two_groups_take",
+  "two_more_total",
+  "two_fewer_total",
+] as const;
+
+export type TwoStepSituation = (typeof TWO_STEP_SITUATIONS)[number];
+
+/** Something to work out: `a + b` or `a - b`. */
+export interface Step {
+  /** What to do, in words. */
+  lead: string;
+  a: number;
+  b: number;
+  isPlus: boolean;
+}
+
 export interface WordProblem {
   text: string;
   answer: number;
@@ -147,15 +167,20 @@ export function allCastsOfMany(names: [string, string]): Cast[] {
   return allCasts(names, MANY_THINGS);
 }
 
+/** Stories to compare are about two children, never about things in a place. */
+export function isAboutTwo(situation: Situation | TwoStepSituation): boolean {
+  return /^compare|_total$/.test(situation) && situation !== "put_together_total";
+}
+
 /** Who and what a story with numbers up to 100 is about. */
-export function pickCastOfMany(situation: Situation): Cast {
+export function pickCastOfMany(situation: Situation | TwoStepSituation): Cast {
   const name = pick(MORE_NAMES);
   const other = pick(MORE_NAMES.filter((n) => n !== name));
-  const isAboutChildren = situation.startsWith("compare") || Math.random() < 0.6;
+  const isAboutChildren = isAboutTwo(situation) || Math.random() < 0.6;
   const casts = allCastsOfMany([name, other]).filter(
     ({ thing }) =>
       !thing.place === isAboutChildren &&
-      (thing.kinds.length > 0 || !situation.startsWith("put_together")),
+      (thing.kinds.length > 0 || !/^put_together|groups/.test(situation)),
   );
   const chosen = pick(casts.map((cast) => cast.thing));
   return {
@@ -398,5 +423,85 @@ export function makeThreeNumberProblem(
       `$${first} + ${second} = ${sum}$.\n$${sum} + ${last} = ${answer}$.\nThe answer is $${answer}$.`,
     ],
     mistakes: [...shuffle([a + b, b + c, a + c]), answer - 1, answer + 1],
+  };
+}
+
+/** The value of a step. */
+export function valueOfStep({ a, b, isPlus }: Step): number {
+  return isPlus ? a + b : a - b;
+}
+
+/** What happens to `start`, or for the last two situations, how many the second child has. */
+function stepsOf(situation: TwoStepSituation, numbers: number[], names: string[]): [Step, Step] {
+  const [start, b, c] = numbers;
+  switch (situation) {
+    case "two_add_take":
+    case "two_groups_take":
+      return [
+        {
+          lead: situation === "two_add_take" ? `First add ${b}:` : "First put them together:",
+          a: start,
+          b,
+          isPlus: true,
+        },
+        { lead: `Then take away ${c}:`, a: start + b, b: c, isPlus: false },
+      ];
+    case "two_take_add":
+      return [
+        { lead: `First take away ${b}:`, a: start, b, isPlus: false },
+        { lead: `Then add ${c}:`, a: start - b, b: c, isPlus: true },
+      ];
+    default: {
+      const isPlus = situation === "two_more_total";
+      return [
+        { lead: `First find what ${names[1]} has:`, a: start, b, isPlus },
+        {
+          lead: `Then add what ${names[0]} has:`,
+          a: isPlus ? start + b : start - b,
+          b: start,
+          isPlus: true,
+        },
+      ];
+    }
+  }
+}
+
+function makeTwoStepText(situation: TwoStepSituation, [start, b, c]: number[], cast: Cast): string {
+  const { thing, loss, names } = cast;
+  const [name, other] = names;
+  const { many, place, kinds } = thing;
+  const say = sentences(cast);
+  // Not "18 of them", which could be 18 of those that just came.
+  const thenLoss = place ? `Then ${c} ${loss.past}.` : `Then ${name} ${loss.past} ${c}.`;
+  switch (situation) {
+    case "two_add_take":
+      return `${say.start(start)} ${say.gain(b)} ${thenLoss} ${say.askEnd}`;
+    case "two_take_add":
+      return `${say.start(start)} ${say.loss(b)} Then ${say.gain(c)} ${say.askEnd}`;
+    case "two_groups_take": {
+      const [kind, otherKind] = shuffle([...kinds]);
+      const had = place ? "There were" : `${name} had`;
+      const groups = `${start} ${kind} and ${count(b, thing, otherKind)}`;
+      return `${had} ${groups}${place ? ` ${place}` : ""}. ${thenLoss} ${say.askEnd}`;
+    }
+    default: {
+      const word = situation === "two_more_total" ? "more" : "fewer";
+      return `${name} has ${count(start, thing)}. ${other} has ${b} ${word} than ${name}. How many ${many} do they have in all?`;
+    }
+  }
+}
+
+/**
+ * A story that needs two steps, in the order in which they happen. All numbers are 2 or more. The
+ * stories about two children have no third number.
+ */
+export function makeTwoStepProblem(
+  situation: TwoStepSituation,
+  numbers: [start: number, b: number, c: number],
+  cast: Cast,
+): { text: string; steps: [Step, Step] } {
+  return {
+    text: makeTwoStepText(situation, numbers, cast),
+    steps: stepsOf(situation, numbers, cast.names),
   };
 }

@@ -10,6 +10,12 @@ What the standards ask for, what the game has, and what is planned. The order of
 
 The source describes `buildsTowards` as "proficiency in one entity supports the likelihood of success in another ... without requiring strict prerequisite order". It is guidance, so the game's links differ in places. The reasons are below the tables.
 
+## Skills and standards
+
+The game will have 36 skills when all planned stories are done: one for each of the 35 standards that it covers, and "Stories with two steps". That one is a part of 2.OA.A.1. It is a skill of its own since STORY-0536, because it is too steep for a first grader if the very first story within 100 can have two steps.
+
+A skill in the save has the name of its standard. A skill that is only a part of a standard adds a hyphen and words in small letters: `2.OA.A.1-two-steps`. No standard has a hyphen, so the two never clash. The grade still comes first.
+
 ## Standards
 
 "Done" means that the generator covers the standard's number range and problem types. Common Core also asks children to use objects, explain and draw. The game cannot grade that, and the table does not count it against a skill.
@@ -74,7 +80,8 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 
 | Standard | Statement | Status | Prerequisites (source) | Prerequisites (game, planned) | Widget | Stories |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2.OA.A.1 | Use addition and subtraction within 100 to solve one- and two-step word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions, e.g., by using drawings and equations with a symbol for the unknown number to represent the problem. | one step done, two steps missing | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 1.OA.A.1 | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 1.OA.A.1 | numeric input, radio | 0535, 0536 |
+| 2.OA.A.1 | Use addition and subtraction within 100 to solve one- and two-step word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions, e.g., by using drawings and equations with a symbol for the unknown number to represent the problem. | done, as two skills | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 1.OA.A.1 | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 1.OA.A.1 | numeric input, radio | 0535 |
+| 2.OA.A.1-two-steps | Our own part of 2.OA.A.1: its stories with two steps. | done | none | 1.OA.A.2, 2.OA.A.1, 2.NBT.B.5 | numeric input, radio | 0536 |
 | 2.OA.B.2 | Fluently add and subtract within 20 using mental strategies. By end of Grade 2, know from memory all sums of two one-digit numbers. | done | 1.OA.C.6 | 1.OA.C.6 | numeric input, radio | 0526 |
 | 2.OA.C.3 | Determine whether a group of objects (up to 20) has an odd or even number of members, e.g., by pairing objects or counting them by 2s; write an equation to express an even number as a sum of two equal addends. | done | 1.OA.D.7 | 1.OA.D.7 | radio, numeric input, `objects` figure | 0527 |
 | 2.OA.C.4 | Use addition to find the total number of objects arranged in rectangular arrays with up to 5 rows and up to 5 columns; write an equation to express the total as a sum of equal addends. | done | 1.OA.D.7 | 1.OA.D.7 | numeric input, radio, `array` figure | 0528 |
@@ -115,6 +122,7 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 - **1.OA.D.7**: The source has none. Our equations go to 20, so we keep 1.OA.C.6.
 - **1.OA.A.1**: The source link is K.OA.A.2, which 1.OA.C.6 implies. The source relates this to 1.OA.C.6 and 1.OA.D.8; we keep both as gates.
 - **1.NBT.A.1**: K.CC.A.1 is the source link, but the kindergarten counting skills are not planned. K.NBT.A.1 is ours.
+- **2.OA.A.1-two-steps**: Not in the source. The stories in one step come first, then stories with three numbers, and plus and minus to 100 for the steps.
 - **2.NBT.A.2**: The source has none. We put tens and ones first, which comes after counting to 120.
 - **2.NBT.B.7**: 2.NBT.A.1 is the source link. 2.NBT.B.5 is ours: within 100 before within 1000.
 - **2.NBT.B.9**: The source links are 1.OA.B.3 and B.4. 2.NBT.B.5 is ours, because our problems use two-digit numbers.

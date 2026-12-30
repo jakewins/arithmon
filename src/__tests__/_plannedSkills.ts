@@ -3,6 +3,7 @@ import { SKILL_NODES } from "../game/skilltree";
 /** The skills of `board/math/SKILLTREE.md` that are planned for grade 2, with their prerequisites. */
 export const GRADE_2_SKILLS: Record<string, string[]> = {
   "2.OA.A.1": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "1.OA.A.1"],
+  "2.OA.A.1-two-steps": ["1.OA.A.2", "2.OA.A.1", "2.NBT.B.5"],
   "2.OA.B.2": ["1.OA.C.6"],
   "2.OA.C.3": ["1.OA.D.7"],
   "2.OA.C.4": ["1.OA.D.7"],

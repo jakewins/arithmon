@@ -1,7 +1,7 @@
 /**
  * Procedural problem generator for 2.OA.A.1:
- * "Use addition and subtraction within 100 to solve one- and two-step word problems". One step
- * for now.
+ * "Use addition and subtraction within 100 to solve one- and two-step word problems". The
+ * stories with two steps are a skill of their own, in `2-oa-a1-two-steps.ts`.
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
 import { makeRadioWidget, shuffle } from "../radio-helpers";
@@ -49,7 +49,7 @@ function count(n: number, unit: string): string {
 }
 
 /** The tens and the ones, then both together. */
-function plusSteps(a: number, b: number): [string, string] {
+export function plusSteps(a: number, b: number): [string, string] {
   const [tens, ones] = [tensOf(a) + tensOf(b), (a % 10) + (b % 10)];
   const add = [
     ...(a >= 10 && b >= 10 ? [`Add the tens: $${tensOf(a)} + ${tensOf(b)}$.`] : []),
@@ -64,7 +64,7 @@ function plusSteps(a: number, b: number): [string, string] {
 }
 
 /** Takes away the tens, then the ones down to a ten, then the rest. */
-function minusSteps(total: number, part: number): [string, string] {
+export function minusSteps(total: number, part: number): [string, string] {
   const answer = total - part;
   const worked = `$${total} - ${part} = ${answer}$.`;
   if (answer < 10) return [`They are close.\nCount up from $${part}$ to $${total}$.`, worked];

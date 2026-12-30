@@ -4,6 +4,8 @@ Stories 0500 to 0545, less the ones removed below. Number order is always a safe
 
 **No new kindergarten skills.** The user decided on 2026-12-30 that the level where the game starts is enough: the player is in first grade. The five kindergarten skills that the game began with stay. Stories 0512 and 0514 to 0519 were removed; git has them.
 
+**36 skills in the end.** 35 standards, and one more: the stories with two steps (0536) are a skill of their own, because they are too steep for the first story within 100.
+
 ## Rules for working in parallel
 
 - **0500 to 0506 are the foundation.** Every later story needs them. They share the scene and all the generators, so little of this part can run in parallel.
@@ -29,11 +31,11 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 11 | 0523 |
 | 12 | 0520, 0524, 0529 |
 | 13 | 0521, 0530, 0535 |
-| 14 | 0522, 0531, 0536 |
+| 14 | 0522, 0531 |
 | 15 | 0532 |
 | 16 | 0533 |
 | 17 | 0534 |
-| 18 | 0537, 0540 |
+| 18 | 0536, 0537, 0540 |
 | 19 | 0538, 0541 |
 | 20 | 0539, 0542 |
 | 21 | 0543 |
@@ -73,7 +75,7 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0533 | 10 or 100 more or less | 2.NBT.B.8 | 2.NBT | 0500-0506, 0530 |
 | 0534 | Add and subtract within 100 | 2.NBT.B.5 | 2.NBT | 0500-0506, 0524, 0526 |
 | 0535 | One-step stories within 100 | 2.OA.A.1 | 2.OA | 0500-0506, 0511, 0524 |
-| 0536 | Two-step stories within 100 | 2.OA.A.1 | 2.OA | 0500-0506, 0535 |
+| 0536 | Two-step stories within 100 | part of 2.OA.A.1, a skill of its own | 2.OA | 0500-0506, 0522, 0534, 0535 |
 | 0537 | Add within 1000 | 2.NBT.B.7 | 2.NBT | 0500-0506, 0530, 0534 |
 | 0538 | Subtract within 1000 | 2.NBT.B.7 | 2.NBT | 0500-0506, 0537 |
 | 0539 | Add up to four numbers | 2.NBT.B.6 | 2.NBT | 0500-0506, 0538 |
