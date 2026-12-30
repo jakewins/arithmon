@@ -30,15 +30,16 @@ steps right.
   from (38,29) by y=28 and ends facing left.
 - **B5** No variable is set. The scene comes again each time (outputs, "again").
 - **B6** With `visitedcottoncafe:yes` nothing happens, and the player gets to Route 2 (0,8) (output `open`).
+- **B7** It comes in the same way for a player who comes from Route 2 without having been in the café. They stand on (38,28) after one step
+  (output `back`).
 
 ## Every branch
 
-Event "Stop! Cotton": B1 to B6. There is no choice.
+Event "Stop! Cotton": B1 to B7. There is no choice.
 
 ## Notes
 
 - The two walks may cross in other ways when somebody stands in the road. Not seen.
-- Coming from Route 2 without having been in the café was not tried.
 
 ## Assets
 
@@ -47,5 +48,5 @@ Event "Stop! Cotton": B1 to B6. There is no choice.
 ## Reproduce
 
 ```bash
-for s in "37 28 r" "37 29 r" "38 27 d" "38 30 u" open; do baseline/tools/run baseline/event/road-block-at-cotton/capture.py $s; done
+for s in "37 28 r" "37 29 r" "38 27 d" "38 30 u" open back; do baseline/tools/run baseline/event/road-block-at-cotton/capture.py $s; done
 ```

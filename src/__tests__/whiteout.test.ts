@@ -131,6 +131,38 @@ describe("a lost battle", () => {
     expect(battles.mock.calls.length).toBeGreaterThan(1);
   });
 
+  it("does not come again by itself from an old answer (Confused Guy, a save from before)", () => {
+    session.player.gameVariables.set("confusedchoice", "yes");
+    const battles = vi.fn();
+    const events = readEvents("spyder_cotton_town.yaml")
+      .filter(({ name }) => ["Forget Old Answer", "Battle Confused"].includes(name))
+      .map((event) => ({
+        ...event,
+        actions: event.actions
+          .filter(({ type }) => type !== "translated_dialog")
+          .map((action) =>
+            action.type === "start_battle" ? { type: "test_battle", args: [] } : action,
+          ),
+      }));
+    registerAction("test_battle", () => ({
+      type: "test_battle",
+      done: true,
+      start: battles,
+      update() {},
+      cleanup() {},
+    }));
+    const ctx = makeContext();
+    const engine = new EventEngine(events);
+    engine.update(ctx, 1 / 60);
+    ctx.npcs.set("spyder_confusedperson", {} as never);
+    for (let frame = 0; frame < 5; frame++) engine.update(ctx, 1 / 60);
+    expect(battles).not.toHaveBeenCalled();
+
+    session.player.gameVariables.set("confusedchoice", "yes");
+    for (let frame = 0; frame < 30; frame++) engine.update(ctx, 1 / 60);
+    expect(battles).toHaveBeenCalledOnce();
+  });
+
   it("goes on where the story has a scene for the loser (Billie's first fight)", () => {
     const paperTown = readEvents("spyder_paper_town.yaml");
     const firstFight = paperTown.find((event) => event.name === "First Fight - Start")!;

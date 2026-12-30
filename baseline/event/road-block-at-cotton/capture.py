@@ -1,14 +1,14 @@
-"""capture.py <x> <y> <step>|open: the hacker stops the player before Route 2. See BASELINE.md."""
+"""capture.py <x> <y> <step>|open|back: the hacker stops the player before Route 2. See BASELINE.md."""
 
 import sys
 
 from driver import Game
 from timeline import follow
 
-free = sys.argv[1] == "open"
-start, step = ((37, 28), "r") if free else ((int(sys.argv[1]), int(sys.argv[2])), sys.argv[3])
+free, back = sys.argv[1] == "open", sys.argv[1] == "back"
+start, step = ((0, 8), "l") if back else ((37, 28), "r") if free else ((int(sys.argv[1]), int(sys.argv[2])), sys.argv[3])
 side = {"l": "left", "r": "right", "u": "up", "d": "down"}[step]
-g = Game(map="spyder_cotton_town", tile=start, facing=side,
+g = Game(map="spyder_route2" if back else "spyder_cotton_town", tile=start, facing=side,
          variables={"spokencottonhacker": "yes", "visitedcottoncafe": "yes" if free else None})
 g.key(side, True)
 if free:

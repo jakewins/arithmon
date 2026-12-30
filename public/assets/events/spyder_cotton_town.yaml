@@ -144,6 +144,7 @@ events:
       - char_face player,left
 
   # --- Map connections: doors ---
+  # Upstream also has a door at 38,19 to a map for its developers. It stays shut.
 
   Enter Cotton Scoop:
     x: 30
@@ -192,7 +193,7 @@ events:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_cotton_house1.tmx,6,6,0.3
+      - transition_teleport player,spyder_cotton_house1.tmx,6,7,0.3
       - char_face player,up
 
   Enter Cotton House 2:
@@ -202,7 +203,7 @@ events:
       - is char_at player
       - is char_facing player,up
     actions:
-      - transition_teleport player,spyder_cotton_house2.tmx,6,6,0.3
+      - transition_teleport player,spyder_cotton_house2.tmx,6,7,0.3
       - char_face player,up
 
   Enter Cotton House 2 Back:
@@ -238,6 +239,8 @@ events:
   # --- NPC spawns ---
 
   Create Monk:
+    x: 5
+    y: 7
     conditions:
       - not char_exists spyder_cottontown_monk
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -245,6 +248,8 @@ events:
       - create_npc spyder_cottontown_monk,5,7,wander
 
   Create Statue Orange:
+    x: 3
+    y: 7
     conditions:
       - not char_exists spyder_statue_orange
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -252,6 +257,8 @@ events:
       - create_npc spyder_statue_orange,3,7
 
   Create Statue Blue:
+    x: 4
+    y: 9
     conditions:
       - not char_exists spyder_statue_blue
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -259,6 +266,8 @@ events:
       - create_npc spyder_statue_blue,4,9
 
   Create Statue Red:
+    x: 6
+    y: 9
     conditions:
       - not char_exists spyder_statue_red
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -266,6 +275,8 @@ events:
       - create_npc spyder_statue_red,6,9
 
   Create Statue Grey:
+    x: 7
+    y: 7
     conditions:
       - not char_exists spyder_statue_grey
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -273,6 +284,8 @@ events:
       - create_npc spyder_statue_grey,7,7
 
   Create Statue Green:
+    x: 5
+    y: 5
     conditions:
       - not char_exists spyder_statue_green
       - not battle_outcome player,won,spyder_dragonscave_benden
@@ -280,6 +293,8 @@ events:
       - create_npc spyder_statue_green,5,5
 
   Create Brute:
+    x: 3
+    y: 36
     conditions:
       - not char_exists spyder_dragonscave_lazybrute
       - not variable_set dragonscavedrokoro:yes
@@ -287,7 +302,18 @@ events:
       - create_npc spyder_dragonscave_lazybrute,3,36
       - char_face spyder_dragonscave_lazybrute,right
 
+  # For a save from a version that kept the answer after a lost battle. The battle waits until
+  # Confused Guy is there, so this comes first.
+  Forget Old Answer:
+    conditions:
+      - is variable_set confusedchoice:yes
+      - not char_exists spyder_confusedperson
+    actions:
+      - clear_variable confusedchoice
+
   Create Confused:
+    x: 6
+    y: 33
     conditions:
       - not char_exists spyder_confusedperson
       - not variable_set dragonscavedrokoro:yes
@@ -298,16 +324,22 @@ events:
   # --- NPC dialogs ---
 
   Talk Monk:
+    x: 6
+    y: 8
     behav: talk spyder_cottontown_monk
     actions:
       - translated_dialog spyder_cottontown_monk
 
   Talk Brute:
+    x: 2
+    y: 36
     behav: talk spyder_dragonscave_lazybrute
     actions:
       - translated_dialog spyder_cotton_lazybrute
 
   Talk Confused Pre Battle:
+    x: 7
+    y: 34
     conditions:
       - not battle_outcome player,won,spyder_confusedperson
     behav: talk spyder_confusedperson
@@ -316,19 +348,24 @@ events:
       - translated_dialog_choice yes:no,confusedchoice
 
   Talk Confused Post Battle:
+    x: 5
+    y: 32
     conditions:
       - is battle_outcome player,won,spyder_confusedperson
     behav: talk spyder_confusedperson
     actions:
       - translated_dialog spyder_confused2
 
+  # Upstream keeps the answer, so after a loss the battle starts again by itself.
   Battle Confused:
     x: 8
     y: 36
     conditions:
       - not battle_outcome player,won,spyder_confusedperson
       - is variable_set confusedchoice:yes
+      - is char_exists spyder_confusedperson
     actions:
+      - clear_variable confusedchoice
       - add_monster pairagrin,2,spyder_confusedperson,5,10
       - add_monster capiti,2,spyder_confusedperson,5,10
       - start_battle player,spyder_confusedperson

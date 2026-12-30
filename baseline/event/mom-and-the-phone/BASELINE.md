@@ -36,15 +36,17 @@ Mom meets the player before the café and gives the phone with two apps. "Output
 - **B6** No choice, no sound, no other music.
 - **B7** On the tile again: nothing.
 - **B8** With any one of the three items in the bag the scene never comes, and `spokenmomcotton` stays unset (output `have`, with the phone).
+- **B9** After the last page the player is free while Mom walks away: the menu opens, and the café's door works. Whoever goes in has the three items, but
+  `spokenmomcotton` stays unset. The scene does not come again (output `leave`).
 
 ## Every branch
 
-Event "Nu Phone Mom": B1 to B8.
+Event "Nu Phone Mom": B1 to B9.
 
 ## Looks like a fault upstream
 
-- The controls are given back when Mom has arrived (`unlock_controls` before the talk). While she walks away at the end the player is not locked. Whether a player
-  can disturb the end by walking off was not tried.
+- The controls are given back when Mom has arrived (`unlock_controls` before the talk). While she walks away at the end the player is not locked, so
+  `spokenmomcotton` can stay unset for good (B9). No other event reads it.
 
 ## Notes
 
@@ -57,5 +59,5 @@ Event "Nu Phone Mom": B1 to B8.
 ## Reproduce
 
 ```bash
-for s in door street have; do baseline/tools/run baseline/event/mom-and-the-phone/capture.py $s; done
+for s in door street have leave; do baseline/tools/run baseline/event/mom-and-the-phone/capture.py $s; done
 ```
