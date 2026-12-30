@@ -41,6 +41,15 @@ describe("1.OA.A.1 problem generator", () => {
     }
   });
 
+  it("says 'some' and 'the rest' only for 2 or more things", () => {
+    for (let i = 0; i < 1000; i++) {
+      const problem = generate();
+      if (/\b[Ss]ome\b|The rest/.test(problem.question.content)) {
+        expect(getAnswer(problem), problem.question.content).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
   it("tells all 11 situations, the ones with an unknown result a little more often", () => {
     const counts = new Map<string, number>();
     for (let i = 0; i < 10_000; i++) {

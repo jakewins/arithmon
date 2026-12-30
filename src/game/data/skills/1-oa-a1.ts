@@ -19,7 +19,9 @@ let counter = 0;
 export function generate(): PerseusProblem {
   const situation = DECK[randInt(0, DECK.length - 1)];
   const whole = randInt(3, 20);
-  const b = randInt(situation === "put_together_part" ? 2 : 1, whole - 1);
+  // "Some" and "the rest" are 2 or more things.
+  const isSecondHidden = /_(change|part)$/.test(situation);
+  const b = randInt(isSecondHidden ? 2 : 1, whole - (situation === "add_to_start" ? 2 : 1));
   const { text, answer, hints, mistakes } = makeWordProblem(situation, whole - b, b);
 
   const useRadio = Math.random() < 0.3;

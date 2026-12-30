@@ -233,7 +233,7 @@ function solve(situation: Situation, a: number, b: number): [number, string, str
 
 /**
  * A story in which `a` and `b` make the whole. `b` is what comes, goes or makes the difference.
- * Both are 1 or more. For `put_together_part`, `b` is 2 or more: "The rest are blue."
+ * Both are 1 or more. Pick 2 or more for a number that the story calls "some" or "the rest".
  */
 export function makeWordProblem(
   situation: Situation,

@@ -35,3 +35,12 @@
 - Sam has 13 apples. Leo has 11 apples. How many fewer apples does Leo have than Sam? (2)
 - Ivy has 1 more shell than Max. Max has 4 shells. How many shells does Ivy have? (5)
 - Max has 1 fewer gem than Ana. Ana has 3 gems. How many gems does Max have? (2)
+
+## 2026-12-30: Review passed
+
+- Read 163 generated stories: every situation with every thing and verb. No odd, unkind or unclear story, no wrong plural, and one answer to each question.
+- Own solver that reads only the shown text: 20,000 problems, all answers right, one choice right, all numbers 1-20, all hints lead to the answer. Best simple size rule: 29-33% for four choices.
+- `qa/math-variants.ts`: 0 faults of 103. `qa/math-keys.ts`: PASS. Looked at the pictures of all 11 situations with hint and wrong answer. Old saves load as on `main`.
+- Fixed in review: "Some more came" and "had some shells" could mean 1 thing (3% of the problems). Now "some" is 2 or more, with a test.
+- **Is 1.OA.A.1 complete?** Yes for "unknowns in all positions". Table 1 also has a second wording for the bigger and the smaller unknown, and says that it is more difficult. STORY-0535 (grade 2, the same table) now has a criterion for it, and `SKILLTREE.md` says so.
+- **Module:** STORY-0512 can use it as it is, with its own hints. STORY-0522 needs a new function for three numbers next to `makeWordProblem`; the things, names and `count()` can be shared.
