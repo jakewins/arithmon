@@ -1,4 +1,5 @@
 import type { ConditionDef } from "../event/types";
+import { WALK_SPEED } from "../world/walker";
 import { ENCOUNTER_TABLES } from "./generated/encounters";
 
 /** A row of generated/encounters.ts, which scripts/campaign/generate-monsters.ts writes. */
@@ -25,8 +26,8 @@ export interface WildMonster {
 /** Upstream's chance when an event gives none. */
 const DEFAULT_CHANCE = 1;
 
-/** Upstream updates 60 times a second and walks 3.75 tiles a second. */
-const UPDATES_PER_WALKED_STEP = 60 / 3.75;
+/** Upstream updates 60 times a second, whatever the frame rate of the screen is. */
+const UPDATES_PER_SECOND = 60;
 
 /** Get an encounter table by upstream's slug, or undefined if there is none. */
 export function getEncounterTable(slug: string): EncounterEntry[] | undefined {
@@ -64,16 +65,20 @@ export function rollStep(
 
 /**
  * The chance out of 100 for one step, in a zone with these conditions. Upstream rolls once a step if
- * the zone has `char_moved`, and on every update if it only asks that the player is moving.
+ * the zone has `char_moved`, and on every update if it only asks that the player is moving. `speed` is in tiles a second.
  */
-export function chancePerStep(chance: number | undefined, conditions: ConditionDef[]): number {
+export function chancePerStep(
+  chance: number | undefined,
+  conditions: ConditionDef[],
+  speed = WALK_SPEED,
+): number {
   const perRoll = chance || DEFAULT_CHANCE;
   const rollsOnce = conditions.some((c) => c.type === "char_moved");
   const rollsWhileMoving = conditions.some(
     (c) => c.operator === "is" && c.type === "check_char_parameter" && c.args[1] === "moving",
   );
   if (rollsOnce || !rollsWhileMoving) return perRoll;
-  return 100 * (1 - (1 - perRoll / 100) ** UPDATES_PER_WALKED_STEP);
+  return 100 * (1 - (1 - perRoll / 100) ** Math.ceil(UPDATES_PER_SECOND / speed));
 }
 
 /** Pick a monster without rolling for the chance first. */

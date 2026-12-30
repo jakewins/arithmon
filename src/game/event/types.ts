@@ -37,6 +37,8 @@ export interface EventContext {
   interactPressed: boolean;
   /** True on the frame that a step of the player ends. */
   playerMoved: boolean;
+  /** Tiles a second of the step that ended. */
+  stepSpeed?: number;
   /** True on the frame that the player stops pushing against something solid. */
   playerPushed?: boolean;
   npcs: Map<string, NpcState>;

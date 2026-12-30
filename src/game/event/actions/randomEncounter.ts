@@ -56,7 +56,7 @@ class RandomEncounterAction implements EventAction {
 
     const chance = encounterDebugFlags.forceRoll
       ? 100
-      : chancePerStep(this.chance, event?.conditions ?? []);
+      : chancePerStep(this.chance, event?.conditions ?? [], ctx.stepSpeed);
     const wild = rollStep(table, chance, isDaytime(session.timeStage));
     if (!wild) {
       this.done = true;

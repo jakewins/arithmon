@@ -80,7 +80,6 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] Talk to the captain, walk past his friends, and `captainreturns:yes` is set.
 - [ ] The thin walls in the cellar hold from both sides.
-- [ ] A run step in a dungeon zone has the chance of 9 rolls (5.3% at 0.6 a roll), a walked step that of 16 (9.2%), as in `baseline/mechanic/random-encounters` B10 to B13. `chancePerStep` in `src/game/data/encounters.ts` always assumes a walk, and STORY-0400 brings running. It holds for all six zones: this mansion's two, cotton_tunnel, dragons_cave, datacenter and omnichannel1.
 - [ ] Josephine heals once.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.

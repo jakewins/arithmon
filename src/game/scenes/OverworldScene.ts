@@ -581,6 +581,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // So an event that takes control holds the player on its tile.
     const seconds = delta / 1000;
     const held = DIRECTIONS.filter((dir) => this.cursors[dir].isDown);
+    const stepSpeed = this.playerWalker.step?.speed;
     const hasArrived = this.advancePlayer(seconds, held);
     for (const npc of this.npcs.values()) advanceStep(this.surroundings(), npc, seconds);
     const hasPushed = this.pushDir !== undefined && this.pushDir !== held[held.length - 1];
@@ -603,6 +604,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       variables: session.player.gameVariables,
       interactPressed: this.interactPressed,
       playerMoved: hasArrived,
+      stepSpeed,
       playerPushed: hasPushed,
       npcs: this.npcs,
       controls: this.controlsState,

@@ -10,6 +10,7 @@ import {
 import type { ConditionDef } from "../game/event/types";
 import { ENCOUNTER_TABLES } from "../game/data/generated/encounters";
 import { MONSTERS } from "../game/data/monsters";
+import { RUN_SPEED } from "../game/world/walker";
 
 /** mulberry32: the same numbers on each run. */
 function seeded(seed: number): () => number {
@@ -77,12 +78,17 @@ describe("chancePerStep", () => {
     const grass = [is("char_at", "player"), is("char_moved", "player")];
     expect(chancePerStep(11, grass)).toBe(11);
     expect(chancePerStep(undefined, grass)).toBe(1);
+    expect(chancePerStep(11, grass, RUN_SPEED)).toBe(11);
   });
 
   it("is upstream's 9% a step in zones that roll while the player moves", () => {
     expect(chancePerStep(0.6, [moving])).toBeCloseTo(9.18, 2);
     // Upstream met a monster in 1,489 of 16,000 steps: baseline/mechanic/random-encounters, B10.
     expectShare(1489, 16_000, chancePerStep(0.6, [moving]) / 100);
+  });
+
+  it("is lower for a run step there, which has 9 of upstream's updates and not 16", () => {
+    expect(chancePerStep(0.6, [moving], RUN_SPEED)).toBeCloseTo(5.27, 2);
   });
 });
 

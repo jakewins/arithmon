@@ -17,7 +17,7 @@ All 22 maps that are real copies have 0 walking differences, traps and unreachab
 60 and 30 fps and by about 45 to 80 live key presses each: bedroom, downstairs, brideswood, citypark,
 cotton_town, artshop, cafe, house1, house2, cotton_scoop, cotton_tunnel, healing_center, omnichannel1,
 paper_daycare, paper_manor, rival_bedroom, rival_downstairs, rival_office, paper_scoop, paper_town, route1, route2.
-The check still exits with 1 on 12 of them, for characters and doors that other stories cover.
+The check still exits with 1 on 11 of them, for characters and doors that other stories cover.
 
 - Collision boxes win: with the opposite order, seven maps get 184 to 1772 differences.
 - Thin walls: 0 differences on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. Our own maps
@@ -53,11 +53,23 @@ to a solid or missing tile, mostly on stand-in maps. The old physics pushed the 
 - Speed: both games drop what is left of a frame at each tile, so 3.49 and 6.67 tiles a second were measured here.
 - Paper Town screenshots match in 7 of 7 places, at most 0.4% of pixels differ.
 
+### Running and encounters
+
+A run step in a dungeon has the chance of 9 rolls, a walked step that of 16 (`chancePerStep`). Counted in the
+running game with real keys: 83 battles in 1,458 run steps (5.7%, expected 5.3%) and 42 in 446 walked steps
+(9.4%, expected 9.2%) in cotton_tunnel; 60 in 603 run steps (10.0%, expected 11%) in the grass of Route 1.
+The criterion about this in STORY-0289 is removed.
+
+### Teleport of the debug bridge
+
+`teleport()` returned at once when the old map was also an OverworldScene, so a script could read the state
+before the new map was there. indoor-camera-follow failed once because of it. It now waits for the new scene.
+
 ### Other scripts
 
-All scripts in `qa/` pass, except those that also fail on the old code or on main: route2-billie and
-route2-trainers (the battle takes over 30 s), math-keys (fails on main too), indoor-camera-follow (sometimes, as
-on main). campaign-intro-playthrough and paper-town-bins failed before and pass now.
+35 of the 38 scripts of `qa/` pass on the final code. route2-billie and route2-trainers fail with the same error on
+the old code: a battle does not end within 30 s. math-variants only runs with skills as arguments.
+campaign-intro-playthrough and paper-town-bins failed before and pass now.
 
 ### Left as it is
 
