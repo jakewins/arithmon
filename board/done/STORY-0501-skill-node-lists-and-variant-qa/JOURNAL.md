@@ -65,3 +65,24 @@ Seen in the images, not reported by the tool: raw `$` and `\ ?`, the missing gap
 
 - Left open: "The text fits and reads well". Images of all 69 pairs exist and I looked at them, but the faults above remain.
 - Ticked with a difference: the 1.OA.C.6 run saves its images, but finds no layout fault to list.
+
+## 2026-12-30: Review: PASS
+
+Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+- **Same output as `main`:** own script, 10,000 problems per skill over four seeds, compared by hash, including the number of random draws. Only `variant` differs. Ids and prerequisites are the same.
+- **Saves:** three saves made on `main` (after 7, 67 and 467 problems) loaded through Continue on the title screen. Skill states, problem count and open skills are the same, and all open skills are asked.
+- **One list to edit:** a new skill added only to `nodes-2-oa.ts` passes `tsc` and all tests, and the bulk test covers it. A planted double id, cycle, unknown prerequisite and wrong marked answer each fail.
+- **Answers:** own solver that reads only the shown text, 5,000 problems per skill: every marked answer and `variant` is right. The per-skill tests also work out answers from the text, not from the generator. Bulk test: 0.1 s.
+- **`qa/math-variants.ts`:** 14 of 69 pairs have faults, as listed above. Looked at 90 of its images: the verdicts are right for what it checks. The same detector on 513 other problems (longest hint, longest choice, random) finds no new pair.
+
+### What the tool does not see
+
+Seen in planted faults or in images. The story does not ask for these, but later stories use the tool as proof.
+
+- **Hint and feedback together.** After one hint and a wrong answer, they overlap in 23 of the 33 pairs that show hints. STORY-0504 closes the hint panel on any key or click, but no criterion checks it.
+- **Text wider than its box.** "greater than", which STORY-0503 brings in, is wider than the 88 px dropdown box, and the tool passes it.
+- **Choices cut off by the button,** when longer than about 26 characters.
+- Text behind or over a rectangle, text in the color of the panel, and labels that touch with no gap ("90100" on the 0-100 line, STORY-0507).
+
+"The text fits and reads well" stays open for STORY-0503 to 0507.
