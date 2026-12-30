@@ -110,7 +110,9 @@ async function testMyFirstMonNotMet(): Promise<void> {
     await waitForIdle(page);
     await page.evaluate(() => window.A!.clearEvents?.());
 
-    // Walk south to the trigger strip (23..31, y=13). Approach from the west.
+    // Walk south to the trigger strip (23..31, y=13). Approach from the west, in two legs:
+    // walkTo finds no path when the shortest one crosses the fence around the bins.
+    await walkTo(page, 15, 13);
     // The walkTo promise won't resolve once the cutscene grabs controls.
     walkTo(page, 23, 13, "down").catch(() => undefined);
     await waitForEvent(page, "dialog_opened");

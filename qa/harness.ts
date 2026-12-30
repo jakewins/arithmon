@@ -472,12 +472,11 @@ export async function writeSideBySide(
       };
       // A camera offset would hide each other difference, so find the shift that fits best.
       const reach = 16;
-      const every = (3 * width) / 256;
-      const misfit = (dx: number, dy: number): number => {
+      /** Stops counting at `limit`, because most shifts are far off. */
+      const misfit = (dx: number, dy: number, limit = Infinity): number => {
         let count = 0;
-        for (let y = reach; y < height - reach; y += every) {
-          for (let x = reach; x < width - reach; x += every)
-            if (deltaAt(x, y, dx, dy) > 24) count++;
+        for (let y = reach; y < height - reach && count < limit; y += 3) {
+          for (let x = reach; x < width - reach; x += 3) if (deltaAt(x, y, dx, dy) > 24) count++;
         }
         return count;
       };
@@ -485,7 +484,7 @@ export async function writeSideBySide(
       let best = misfit(0, 0);
       for (let dy = -reach; dy <= reach && best > 0; dy++) {
         for (let dx = -reach; dx <= reach; dx++) {
-          const count = misfit(dx, dy);
+          const count = misfit(dx, dy, best);
           if (count >= best) continue;
           best = count;
           [shift.x, shift.y] = [dx, dy];

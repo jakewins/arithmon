@@ -1,8 +1,9 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { DialogBox, toPages, wrapLines, type DialogLayout } from "../game/event/ui/dialogBox";
 import { EventEngine } from "../game/event/engine";
 import type { EventContext } from "../game/event/types";
-import { loadPO } from "../game/i18n";
+import { loadPO, t } from "../game/i18n";
 import { session } from "../game/session";
 import { windowStub } from "./_windowStub";
 
@@ -12,14 +13,14 @@ const SHADOW = "#c0c0c0";
 
 /** Run one action of an event in a scene of 1280x720 screen pixels, as in baseline/ui. */
 function run(type: string, args: string[]) {
-  const { drawn, dom, scale, textures } = windowStub();
+  const { drawn, dom, game, scale, textures } = windowStub();
   const keys = new Map<number, { isDown: boolean }>();
   const addKey = (code: number) => {
     const key = keys.get(code) ?? { isDown: false };
     keys.set(code, key);
     return key;
   };
-  const scene = { add: { dom }, scale, textures, input: { keyboard: { addKey } } };
+  const scene = { add: { dom }, game, scale, textures, input: { keyboard: { addKey } } };
   const engine = new EventEngine([
     {
       id: 1,
@@ -120,9 +121,9 @@ describe("dialog box", () => {
     [{ place: "center", across: "center", down: "center" }, 158 + 407, 300 + 47],
     [{ place: "left", across: "right", down: "bottom" }, 30 + 814, 300 + 95],
   ])("puts text of %j at %i,%i", (layout, x, y) => {
-    const { drawn, dom, scale, textures } = windowStub();
+    const { drawn, dom, game, scale, textures } = windowStub();
     const box = new DialogBox(
-      { add: { dom }, scale, textures } as unknown as Phaser.Scene,
+      { add: { dom }, game, scale, textures } as unknown as Phaser.Scene,
       ["Potion"],
       layout,
     );
@@ -131,11 +132,11 @@ describe("dialog box", () => {
     expect(drawn.find((d) => d.text === "P" && d.color !== SHADOW)).toMatchObject({ x, y });
   });
 
-  it("draws a letter each 0.05 seconds, and spaces take no time", () => {
+  it("draws a letter each 0.025 seconds, and spaces take no time", () => {
     const game = run("dialog", ["a b c d"]);
     game.step(OPEN);
     expect(game.text()).toBe("");
-    game.step(10);
+    game.step(5);
     expect(game.text()).toBe("abc");
   });
 
@@ -144,7 +145,7 @@ describe("dialog box", () => {
     const game = run("translated_dialog", ["two_pages", "", "top"]);
     game.confirm(); // Still opening, so this does nothing.
     game.step(OPEN + 4);
-    expect(game.text().length).toBeLessThan(3);
+    expect(game.text()).toBe("Fir");
     game.confirm();
     expect(game.text()).toBe("Firstpage");
     game.confirm();
@@ -154,6 +155,63 @@ describe("dialog box", () => {
     expect(game.done()).toBe(false);
     game.confirm();
     expect(game.done()).toBe(true);
+  });
+});
+
+describe("text that upstream cuts off", () => {
+  /** Read all pages of a dialog. Fails if a letter is outside the text area. */
+  function read(pages: string[], layout: DialogLayout, zoom: number): string[] {
+    const { drawn, dom, game, scale, textures } = windowStub(zoom);
+    const scene = { add: { dom }, game, scale, textures } as unknown as Phaser.Scene;
+    const box = new DialogBox(scene, pages, layout);
+    box.start();
+    box.update(0.2, false);
+    const shown: string[] = [];
+    while (!box.isDone) {
+      box.update(FRAME, true); // completes the page
+      const letters = drawn.filter((d) => d.color !== SHADOW);
+      const letter = 5 * zoom;
+      const cut = letters.filter(
+        ({ x, y, clip }) =>
+          x < clip.x || y < clip.y || x + letter > clip.x + clip.w || y + letter > clip.y + clip.h,
+      );
+      expect(cut, `in ${pages.join("\n")}`).toEqual([]);
+      shown.push(letters.map((d) => d.text).join(""));
+      box.update(FRAME, true);
+    }
+    return shown;
+  }
+  const words = (n: number) => Array.from({ length: n }, (_, i) => `${i}`.padStart(38, "x"));
+
+  it.each<[string, number[], DialogLayout]>([
+    ["four lines are one page", [4], {}],
+    ["five lines are two", [4, 1], {}],
+    ["nine lines are three", [4, 4, 1], {}],
+    ["the wide lines of thin-border leave room for three", [3, 1], { style: "thin-border" }],
+  ])("%s", (_name, sizes, layout) => {
+    const lines = words(sizes.reduce((a, b) => a + b));
+    const pages = sizes.map((size) => lines.splice(0, size).join(""));
+    expect(read([words(sizes.reduce((a, b) => a + b)).join(" ")], layout, 5)).toEqual(pages);
+  });
+
+  it("does not show a page without text", () => {
+    expect(read(["1\n2\n3\n4\n\n\n5\n\n"], {}, 5)).toEqual(["1234", "5"]);
+  });
+
+  it("shows each letter of each message, with the longest names", () => {
+    const po = readFileSync("public/assets/l10n/en_US.po", "utf8");
+    loadPO(po);
+    const keys = [...po.matchAll(/^msgid "(.+)"$/gm)]
+      .map((match) => match[1])
+      .filter((key) => key !== "menu_alphabet"); // a keyboard, not a dialog
+    expect(keys.length).toBeGreaterThan(4000);
+    const longest = "W".repeat(15); // PLAYER_NAME_LIMIT upstream. Our own limit is 12.
+    for (const key of keys) {
+      const text = t(key).replace(/\$\{\{[^}]+\}\}/g, longest);
+      const letters = text.replace(/\s/g, "");
+      expect(read(toPages(text), {}, 5).join(""), key).toBe(letters);
+      expect(read([text], { style: "thin-border" }, 5).join(""), key).toBe(letters);
+    }
   });
 });
 

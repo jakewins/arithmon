@@ -6,7 +6,8 @@ const BOX_W = SCREEN_W * 0.8;
 const BOX_H = SCREEN_H * 0.25;
 const BORDER = 6;
 const LETTERS_PER_LINE = Math.floor((BOX_W - 2 * BORDER) / LETTER);
-const SECONDS_PER_LETTER = 0.05;
+/** Upstream's setting is 0.05, but it updates the text twice in each frame. */
+const SECONDS_PER_LETTER = 0.025;
 /** The box starts at this share of its size. */
 const OPENING_SIZE = 0.1;
 
@@ -99,6 +100,18 @@ export function wrapLines(page: string): string[] {
   return lines;
 }
 
+/** Divide lines into pages. A blank line does not start a page that continues another. */
+function splitLines(lines: string[], linesPerPage: number): string[][] {
+  const pages = [lines.slice(0, linesPerPage)];
+  let rest = lines.slice(linesPerPage);
+  for (;;) {
+    const next = rest.findIndex((line) => line !== "");
+    if (next === -1) return pages;
+    pages.push(rest.slice(next, next + linesPerPage));
+    rest = rest.slice(next + linesPerPage);
+  }
+}
+
 /** How far to move content of `size` into `room`. Content that is too big stays at the start. */
 function offset(align: Align, room: number, size: number): number {
   const free = Math.max(0, room - size);
@@ -110,17 +123,23 @@ export class DialogBox {
 
   private canvas!: WindowCanvas;
   private pages: string[][];
+  private style: DialogStyle;
   private pageIndex = 0;
   private openFor = 0;
   private pageFor = 0;
 
-  /** Text that does not fit on its page is cut off, as upstream. */
+  /** Text that does not fit on its page goes on to another. Upstream cuts it off. */
   constructor(
     private scene: Phaser.Scene,
     pages: string[],
     private layout: DialogLayout = {},
   ) {
-    this.pages = pages.filter((page) => page !== "").map(wrapLines);
+    this.style = STYLES[layout.style || "default"] ?? STYLES.default;
+    const spacing = this.style.lineSpacing ?? 0;
+    const linesPerPage = Math.floor((BOX_H - 2 * BORDER + spacing) / (LETTER + spacing));
+    this.pages = pages
+      .filter((page) => page !== "")
+      .flatMap((page) => splitLines(wrapLines(page), linesPerPage));
   }
 
   start(): void {
@@ -171,19 +190,18 @@ export class DialogBox {
   }
 
   private draw(zoom: number): void {
-    const style = STYLES[this.layout.style || "default"] ?? STYLES.default;
     const outer = this.boxRect(zoom);
     const { x, y, w, h } = outer;
     const edge = BORDER * zoom;
-    this.canvas.fill(style.background, {
+    this.canvas.fill(this.style.background, {
       x: x + edge,
       y: y + edge,
       w: Math.max(0, w - 2 * edge),
       h: Math.max(0, h - 2 * edge),
     });
-    const inner = this.canvas.border(style.border, outer, zoom);
+    const inner = this.canvas.border(this.style.border, outer, zoom);
     if (this.openFor >= OPENING_TIME) {
-      this.canvas.clipped(inner, () => this.drawText(style, inner, zoom));
+      this.canvas.clipped(inner, () => this.drawText(inner, zoom));
     }
   }
 
@@ -201,7 +219,8 @@ export class DialogBox {
     return { x: x + ((w - now.w) >> 1), y: y + ((h - now.h) >> 1), ...now };
   }
 
-  private drawText(style: DialogStyle, inner: Rect, zoom: number): void {
+  private drawText(inner: Rect, zoom: number): void {
+    const { style } = this;
     const lines = this.lines();
     const letter = LETTER * zoom;
     const lineHeight = letter + (style.lineSpacing ?? 0) * zoom;

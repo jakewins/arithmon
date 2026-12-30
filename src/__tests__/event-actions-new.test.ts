@@ -15,7 +15,7 @@ function stubScene(): Phaser.Scene {
 }
 
 function stubSceneWithUI(): Phaser.Scene {
-  const { dom, scale, textures } = windowStub();
+  const { dom, game, scale, textures } = windowStub();
   const makeObj = (overrides: Record<string, unknown> = {}) => ({
     setDepth: vi.fn().mockReturnThis(),
     setScrollFactor: vi.fn().mockReturnThis(),
@@ -35,6 +35,7 @@ function stubSceneWithUI(): Phaser.Scene {
       nineslice: vi.fn(() => makeObj()),
       dom,
     },
+    game,
     scale,
     textures,
     input: {

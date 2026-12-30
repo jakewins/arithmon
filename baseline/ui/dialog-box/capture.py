@@ -101,7 +101,7 @@ for slug, field in (("spyder_dojo_kataro", "pre_battle"), ("spyder_walled_midas"
     print("char_talk", slug, field, pages(f"char_talk {slug},{field}", f"talk-{slug}"))
     g.action("remove_npc", slug)
 
-# Timing: the box grows for 0.2 s, then a letter comes each 0.05 s and spaces take no time.
+# Timing: the box grows for 0.2 s, then a letter comes each 0.025 s and spaces take no time.
 start = g.frame
 g.run_event(f"translated_dialog {LINE}")
 sizes = []

@@ -45,11 +45,16 @@ export class WindowCanvas {
     this.element.setOrigin(0).setScrollFactor(0).setDepth(100);
     this.canvas = this.element.node as HTMLCanvasElement;
     this.g = this.canvas.getContext("2d")!;
+
+    const layer = () => this.layer();
+    scene.game.events.on("prerender", layer);
+    this.element.once("destroy", () => scene.game.events.off("prerender", layer));
   }
 
   /** Clear and draw again, but only if `state` or the zoom changed. All drawing is in screen pixels. */
   paint(state: string, draw: (zoom: number) => void): void {
-    const zoom = this.scene.scale.zoom;
+    // Phones have more than one screen pixel for each CSS pixel.
+    const zoom = Math.max(1, Math.round(this.scene.scale.zoom * devicePixelRatio));
     const next = `${zoom} ${state}`;
     if (next === this.painted) return;
     this.painted = next;
@@ -109,6 +114,22 @@ export class WindowCanvas {
 
   destroy(): void {
     this.element.destroy();
+  }
+
+  /**
+   * The browser puts this canvas above all that Phaser draws. So hide it below the scenes that
+   * are above ours, such as a battle, and darken it when our camera fades to black.
+   */
+  private layer(): void {
+    const scenes = this.scene.game.scene.getScenes(false);
+    const above = scenes.slice(scenes.indexOf(this.scene) + 1);
+    const covered = above.some(({ sys }) => sys.isVisible() && (sys.isActive() || sys.isPaused()));
+    this.element.setVisible(!covered);
+
+    const fade = this.scene.cameras.main.fadeEffect;
+    const fading = fade.isRunning || fade.isComplete;
+    const brightness = fade.direction ? 1 - fade.progress : fade.progress;
+    this.canvas.style.filter = fading && brightness < 1 ? `brightness(${brightness})` : "";
   }
 
   private image(key: string): HTMLImageElement {

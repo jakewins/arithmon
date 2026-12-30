@@ -15,7 +15,7 @@ function stubScene(): Phaser.Scene {
 
 /** Scene stub with enough Phaser surface for dialog/choice actions. */
 function stubSceneWithUI(): Phaser.Scene {
-  const { dom, scale, textures } = windowStub();
+  const { dom, game, scale, textures } = windowStub();
   const destroyed: { destroy: () => void }[] = [];
   const makeObj = (overrides: Record<string, unknown> = {}) => {
     const obj = {
@@ -45,6 +45,7 @@ function stubSceneWithUI(): Phaser.Scene {
       nineslice: vi.fn(() => makeObj()),
       dom,
     },
+    game,
     scale,
     textures,
     input: {

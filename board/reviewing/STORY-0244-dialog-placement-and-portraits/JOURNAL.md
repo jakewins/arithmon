@@ -15,7 +15,7 @@ flowers and the edges of some letters. The pictures are in `qa/screenshots/dialo
 - Choice menus without a scroll bar: at most 0.62%. With 20 options: up to 1.69%, see below.
 - Real keys: Space advances and closes, held Space or Z does not repeat, Escape and X do nothing in a
   dialog. Escape closes a choice menu, leaves the variable unset and does not open the pause menu.
-- Time: 106 letters took 5.27 seconds. The first came 0.26 seconds after the event started.
+- Time: 106 letters took 5.27 seconds. **This was wrong**, see the next entry.
 - An open dialog follows a resize (3x and 6x), and a map change removes it.
 - `inventory.ts`: 0 campaign lines missing, 0 different.
 
@@ -24,7 +24,7 @@ Where the story and upstream disagree, we follow upstream:
 - **No portrait is drawn.** Upstream loads it and never draws it (B10 in dialog-box). No
   campaign line names one.
 - `char_talk` and choice menus have no place argument. The third argument of `char_talk` is a map.
-- Text that does not fit is cut off, also in lines that matter: Midas shows 5 of 16 lines.
+- Text that does not fit is cut off. **Changed**, see the next entry.
 
 Known differences from upstream:
 
@@ -45,3 +45,35 @@ Checked-in QA scripts: 15 of the 17 that were run pass at the end. `paper-town-b
 `cotton-scoop-align`, the sign, manor, rival, scoop, title, character creation, font and viewport
 scripts are among those that pass. `route2-signs-test` failed once on a busy machine and passed when
 run again. `bedroom-intro-test` needed a higher limit on key presses, because each line is now a page.
+
+## 2026-12-30: no text lost, layers, speed
+
+**Speed was half of upstream's.** B16 said both "0.05 seconds a letter" and "106 letters in 2.65 seconds".
+The second is what was measured. `base_client.py` and `dialog_state.py` both update the text in each
+frame, so a letter takes 0.025 seconds. B16 and the code are corrected. Ours now takes 2.63 seconds.
+
+**No text is lost.** Upstream's B14 stays in the baseline. For the QA report, under "Deliberate
+differences": a page of more than four lines goes on to another page. A blank line does not start such a
+page. So `five-lines-1`, `six-lines-2` to `six-lines-4` and `talk-*` show four lines, not four and a part
+of the fifth.
+
+- A script drew all 1172 uses of dialog and speech text in the campaign, with upstream's own arguments,
+  at zoom 1 to 8 and with names of 15 letters (upstream's limit, ours is 12). Each letter was inside the
+  text area. 22 texts need more pages than upstream has.
+- `dialog-window.test.ts` does the same for each message in `en_US.po`, also in `thin-border`, where only
+  three lines fit.
+- Midas was played with real keys: 4 pages, all 16 lines.
+
+**Layers.** The browser puts our canvas above all that Phaser draws. The canvas now hides while a scene
+above its own is on screen, and gets darker with a fade. In the game, over an open dialog: battle, math,
+pause menu, monster info, shop, bag, party, journal, level-up popup. Each covered it, and it came back.
+The tint of `set_layer` stays below the dialog, as before. A teleport, the title screen and a stopped scene
+remove the canvas and its listener.
+
+**Sizes.** The window lies on the game canvas at 390x844, 844x390, 1000x700, 1920x1080, 2560x1440 and in full
+screen. It uses all pixels of a phone screen (tested at 1x, 2.625x and 3x). At 2.625x edges are a little soft.
+
+**`paper-town-bins-test` was wrong, not the scene.** It passes now. Its `walkTo` found no path and hid the
+error. The real cause is in `findPath` and is not fixed here: it looks for the shortest path without
+one-way tiles, and gives up if that path breaks one. The same makes `campaign-intro-playthrough` fail in
+phase 9. With the arrow keys all of the strip can be reached.

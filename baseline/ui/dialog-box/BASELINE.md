@@ -77,8 +77,9 @@ size. "Output" is what `capture.py` prints.
 
 - **B15** The box grows from its middle for 0.2 seconds, from 10% of its size, quickly at first
   (output "opening rects"; opening.png). There is no text until it is open. It closes at once.
-- **B16** A letter appears each 0.05 seconds. Spaces take no time: 106 letters take 2.65 seconds (output
-  "letters"; drawing.png).
+- **B16** A letter appears each 0.025 seconds. Spaces take no time: 106 letters take 2.65 seconds (output
+  "letters"; drawing.png). The setting says 0.05, but `base_client.py` and `dialog_state.py` both
+  update the text in each frame.
 - **B17** The confirm key while text is being drawn shows the rest of the page (output "a while drawing").
 - **B18** The confirm key on a finished page goes to the next page, which is again drawn letter by letter,
   or closes the box after the last (output "a on a finished page").
