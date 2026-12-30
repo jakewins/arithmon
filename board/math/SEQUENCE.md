@@ -4,7 +4,7 @@ Stories 0500 to 0545, less the ones removed below. Number order is always a safe
 
 **No new kindergarten skills.** The user decided on 2026-12-30 that the level where the game starts is enough: the player is in first grade. The five kindergarten skills that the game began with stay. Stories 0512 and 0514 to 0519 were removed; git has them.
 
-**36 skills in the end.** 35 standards, and one more: the stories with two steps (0536) are a skill of their own, because they are too steep for the first story within 100.
+**37 skills in the end.** 35 standards, and two more: the stories with two steps (0536) are a skill of their own, because they are too steep for the first story within 100. Plus and minus to 1000 is two skills, an easier one (0537) and a harder one (0538).
 
 ## Rules for working in parallel
 
@@ -76,8 +76,8 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0534 | Add and subtract within 100 | 2.NBT.B.5 | 2.NBT | 0500-0506, 0524, 0526 |
 | 0535 | One-step stories within 100 | 2.OA.A.1 | 2.OA | 0500-0506, 0511, 0524 |
 | 0536 | Two-step stories within 100 | part of 2.OA.A.1, a skill of its own | 2.OA | 0500-0506, 0522, 0534, 0535 |
-| 0537 | Add within 1000 | 2.NBT.B.7 | 2.NBT | 0500-0506, 0530, 0534 |
-| 0538 | Subtract within 1000 | 2.NBT.B.7 | 2.NBT | 0500-0506, 0537 |
+| 0537 | Plus and minus to 1000, without a new ten | 2.NBT.B.7 | 2.NBT | 0500-0506, 0530, 0534 |
+| 0538 | Plus and minus to 1000, with new tens and hundreds | part of 2.NBT.B.7, a skill of its own | 2.NBT | 0500-0506, 0537 |
 | 0539 | Add up to four numbers | 2.NBT.B.6 | 2.NBT | 0500-0506, 0538 |
 | 0540 | Jumps on the number line | 2.MD.B.6 | 2.MD | 0500-0506, 0507, 0513, 0534 |
 | 0541 | Stories about length | 2.MD.B.5 | 2.MD | 0500-0506, 0535, 0540 |

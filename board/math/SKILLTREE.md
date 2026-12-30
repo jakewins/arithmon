@@ -12,9 +12,13 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 
 ## Skills and standards
 
-The game will have 36 skills when all planned stories are done: one for each of the 35 standards that it covers, and "Stories with two steps". That one is a part of 2.OA.A.1. It is a skill of its own since STORY-0536, because it is too steep for a first grader if the very first story within 100 can have two steps.
+The game will have 37 skills when all planned stories are done: one for each of the 35 standards that it covers, and two that are a part of a standard.
 
-A skill in the save has the name of its standard. A skill that is only a part of a standard adds a hyphen and words in small letters: `2.OA.A.1-two-steps`. No standard has a hyphen, so the two never clash. The grade still comes first.
+- "Stories with two steps" is a part of 2.OA.A.1. It is a skill of its own since STORY-0536, because it is too steep for a first grader if the very first story within 100 can have two steps.
+
+- "New tens and hundreds" is the harder part of 2.NBT.B.7 (STORY-0538). In one skill, the first problem could be 403 - 126, and two right answers with whole hundreds would pass it.
+
+A skill in the save has the name of its standard. A skill that is only a part of a standard adds a hyphen and words in small letters: `2.OA.A.1-two-steps`, `2.NBT.B.7-new-tens`. No standard has a hyphen, so the two never clash. The grade still comes first.
 
 ## Standards
 
@@ -91,7 +95,8 @@ A skill in the save has the name of its standard. A skill that is only a part of
 | 2.NBT.A.4 | Compare two three-digit numbers based on meanings of the hundreds, tens, and ones digits, using >, =, and < symbols to record the results of comparisons. | done | 2.NBT.A.1 | 2.NBT.A.1 | comparison, radio | 0532 |
 | 2.NBT.B.5 | Fluently add and subtract within 100 using strategies based on place value, properties of operations, and/or the relationship between addition and subtraction. | done | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 2.OA.B.2 | 1.NBT.C.4, 1.NBT.C.5, 1.NBT.C.6, 2.OA.B.2 | numeric input, radio | 0534 |
 | 2.NBT.B.6 | Add up to four two-digit numbers using strategies based on place value and properties of operations. | missing | 2.NBT.A.1, 2.NBT.B.7 | 2.NBT.A.1, 2.NBT.B.7 | numeric input, radio | 0539 |
-| 2.NBT.B.7 | Add and subtract within 1000, using concrete models or drawings and strategies based on place value, properties of operations, and/or the relationship between addition and subtraction; relate the strategy to a written method. Understand that in adding or subtracting three-digit numbers, one adds or subtracts hundreds and hundreds, tens and tens, ones and ones; and sometimes it is necessary to compose or decompose tens or hundreds. | missing | 2.NBT.A.1 | 2.NBT.A.1, 2.NBT.B.5 | numeric input, radio | 0537, 0538 |
+| 2.NBT.B.7 | Add and subtract within 1000, using concrete models or drawings and strategies based on place value, properties of operations, and/or the relationship between addition and subtraction; relate the strategy to a written method. Understand that in adding or subtracting three-digit numbers, one adds or subtracts hundreds and hundreds, tens and tens, ones and ones; and sometimes it is necessary to compose or decompose tens or hundreds. | the easier part done, the harder one missing | 2.NBT.A.1 | 2.NBT.A.1, 2.NBT.B.5 | numeric input, radio | 0537 |
+| 2.NBT.B.7-new-tens | Our own part of 2.NBT.B.7: the problems with a new ten or hundred, or one to take apart. | missing | none | 2.NBT.B.7 | numeric input, radio | 0538 |
 | 2.NBT.B.8 | Mentally add 10 or 100 to a given number 100–900, and mentally subtract 10 or 100 from a given number 100–900. | done | 2.NBT.A.1 | 2.NBT.A.1 | numeric input, radio | 0533 |
 | 2.NBT.B.9 | Explain why addition and subtraction strategies work, using place value and the properties of operations. | missing. Will be partial: the game cannot grade an explanation | 1.OA.B.3, 1.OA.B.4 | 1.OA.B.3, 1.OA.B.4, 2.NBT.B.5 | radio, numeric input | 0543 |
 | 2.MD.A.1 | Measure the length of an object by selecting and using appropriate tools such as rulers, yardsticks, meter sticks, and measuring tapes. | out of scope. Uses real measuring tools | 1.MD.A.2 | - | - | - |
@@ -124,6 +129,7 @@ A skill in the save has the name of its standard. A skill that is only a part of
 - **1.NBT.A.1**: K.CC.A.1 is the source link, but the kindergarten counting skills are not planned. K.NBT.A.1 is ours.
 - **2.OA.A.1-two-steps**: Not in the source. The stories in one step come first, then stories with three numbers, and plus and minus to 100 for the steps.
 - **2.NBT.A.2**: The source has none. We put tens and ones first, which comes after counting to 120.
+- **2.NBT.B.7-new-tens**: Not in the source. The problems without a new ten come first.
 - **2.NBT.B.7**: 2.NBT.A.1 is the source link. 2.NBT.B.5 is ours: within 100 before within 1000.
 - **2.NBT.B.9**: The source links are 1.OA.B.3 and B.4. 2.NBT.B.5 is ours, because our problems use two-digit numbers.
 - **2.MD.B.6**: The source has none. The sums go to 100, so we put 2.NBT.B.5 first.

@@ -7,7 +7,7 @@ const COLUMN_STEP = 28;
 /** Clear space between two boxes in a column, and beside a line that goes past them. */
 const BOX_GAP = 4;
 const LINE_GAP = 3;
-/** Enough for the order and the places to settle with 36 skills. */
+/** Enough for the order and the places to settle with 37 skills. */
 const ORDER_SWEEPS = 24;
 const PLACE_SWEEPS = 200;
 

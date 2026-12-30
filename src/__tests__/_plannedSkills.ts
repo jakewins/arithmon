@@ -14,6 +14,7 @@ export const GRADE_2_SKILLS: Record<string, string[]> = {
   "2.NBT.B.5": ["1.NBT.C.4", "1.NBT.C.5", "1.NBT.C.6", "2.OA.B.2"],
   "2.NBT.B.6": ["2.NBT.A.1", "2.NBT.B.7"],
   "2.NBT.B.7": ["2.NBT.A.1", "2.NBT.B.5"],
+  "2.NBT.B.7-new-tens": ["2.NBT.B.7"],
   "2.NBT.B.8": ["2.NBT.A.1"],
   "2.NBT.B.9": ["1.OA.B.3", "1.OA.B.4", "2.NBT.B.5"],
   "2.MD.B.5": ["2.OA.A.1", "2.MD.B.6"],
