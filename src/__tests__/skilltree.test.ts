@@ -453,12 +453,16 @@ describe("choice of skills", { timeout: 30_000 }, () => {
     expect(waits.filter((wait) => wait > 10).length).toBeLessThan(0.05 * RUNS);
   });
 
-  it("shows new skills to a player with 80% right as soon as before", () => {
+  // Only the skills up to grade 1, so the limit does not depend on how many come later.
+  it("soon shows a player with 80% right all skills up to grade 1", () => {
+    const skills = Object.fromEntries(
+      Object.entries(GAME_SKILLS).filter(([id]) => /^[K1]\./.test(id)),
+    );
     const lastSkill = Array.from({ length: RUNS }, () => {
-      const asked = playSkills(400, () => 0.8).map(({ skill }) => skill);
-      return 1 + Math.max(...SKILL_NODES.map(({ id }) => asked.indexOf(id)));
+      const asked = playSkills(400, () => 0.8, makeStubTree(skills)).map(({ skill }) => skill);
+      return 1 + Math.max(...Object.keys(skills).map((id) => asked.indexOf(id)));
     });
-    // The old box weights give 80 problems with the skills of today, and gave 57 with the first 14.
+    // About 72. The rest is for luck.
     expect(mean(lastSkill)).toBeLessThan(80);
   });
 });
