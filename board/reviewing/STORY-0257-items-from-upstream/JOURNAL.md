@@ -84,3 +84,23 @@ and the sell list leaves out what upstream marks as not for resale. The rest of 
 
 One todo: in a slow moment, fast presses use up several items or pick the wrong row. The rest passes, see QA.md.
 The faults of the shop screen that `main` has too are now a criterion of STORY-0264.
+
+## 2026-12-30: each key press counts once
+
+`src/game/ui/keys.ts` has the guard of STORY-0544, now one for all scenes. `onKeyPress` counts each press once,
+`onMenuKey` also names the menu keys and ignores a held key. Both return a function that stops them, for a screen
+that closes. The bag (list, choice, target, battle) and the shop use `onMenuKey`, the math screen `onKeyPress`.
+
+`qa/local/hang-all.ts` sends real keys while the page hangs, then looks at items, health, money and turns:
+
+| Cases that go wrong, by hang | none   | 150 ms | 300 ms | 500 ms | Now     |
+| ---------------------------- | ------ | ------ | ------ | ------ | ------- |
+| Bag in the world             | 0 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 0 of 32 |
+| Bag in a battle              | 0 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 0 of 24 |
+| Buying and selling           | 0 of 7 | 7 of 7 | 7 of 7 | 7 of 7 | 0 of 28 |
+
+- SPACE twice on a potion used four and now uses one. In a battle it also took four turns, now one.
+- SPACE twice on a ball threw four and now throws one. DOWN, SPACE chose the wrong monster or ball.
+- The shop had another fault, also on `main`: it looked once per frame and lost every press of a hang.
+  Now two presses buy two.
+- `keys.test.ts` replays events as Phaser does. Without the guard, 6 of its 8 tests fail.

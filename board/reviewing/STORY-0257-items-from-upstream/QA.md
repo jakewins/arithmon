@@ -1,0 +1,75 @@
+# QA: Items, the bag, shops and catching
+
+**Verdict: NEEDS FIX**
+
+- Baselines: baseline/item/{potion,revive,tuxeball}, baseline/ui/bag (upstream c6b44db1)
+- Our commit: ba51639, on main 0ad9a5c
+- QA by: the reviewer agent, who did not write the change
+
+Blocking: todo 01, fast presses in a slow moment use up several items. Everything else passes.
+
+| Fact              | Result             | Evidence                                                                                                                                                    |
+| ----------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| potion B1-B8, B11 | pass               | own script over the seven healing items: at 1 HP, near full, full, fainted, with and without poison. B7 (festering) not checked, we do not have that status |
+| potion B9, B10    | pass               | real keys in battle; bench 1 to 51 HP                                                                                                                       |
+| revive B1-B6      | pass               | real keys, 0 to 20 HP, only the fainted one can be chosen                                                                                                   |
+| revive B7, B8     | pass               | upstream run again: buy 100, sell 20 to that shop, 750 to the other. Ours the same                                                                          |
+| tuxeball B1-B3    | pass               | real keys: broke out at each of the shakes 1 to 4, right text, one ball used, the enemy attacks                                                             |
+| tuxeball B4       | pass               | joins the team; XP is given on purpose                                                                                                                      |
+| tuxeball B5-B8    | pass               | joins last with its HP; full party to the kennel; no balls listed against a trainer or a threat                                                             |
+| tuxeball B9, B10  | pass               | tests, and the table below                                                                                                                                  |
+| tuxeball B11      | differs on purpose | the Candy Tuxeball gives its level, upstream stops                                                                                                          |
+| bag B1-B7, B9-B16 | pass               | qa/against-upstream.png, own run and the builder's scripts again                                                                                            |
+| bag B8            | differs            | BAG is also there without items. STORY-0250 has the menu                                                                                                    |
+
+## Share caught
+
+Upstream's own functions, 10,000 throws, against ours, 40,000. Tuxeball, level 4, by day.
+
+| Monster (rate, resistance) | Full HP      | Half         | 1 HP         |
+| -------------------------- | ------------ | ------------ | ------------ |
+| Cataspike (100, 0.95-1.25) | 50.3 / 50.7% | 87.5 / 87.5% | 98.5 / 98.3% |
+| Agnite (100, 0.95-1.25)    | 49.7 / 50.2% | 87.7 / 87.4% | 98.3 / 98.4% |
+| Allagon (70, 0.8-1.05)     | 18.2 / 17.7% | 35.7 / 34.9% | 51.6 / 52.8% |
+| Eaglace (35, 0.85-1.1)     | 10.1 / 11.1% | 22.5 / 21.8% | 32.6 / 32.3% |
+| Volcoli (5, 0.9-1.15)      | 1.7 / 1.9%   | 3.7 / 3.6%   | 5.6 / 5.7%   |
+| Drokoro (5, 0.8-1.05)      | 1.3 / 1.3%   | 2.4 / 2.6%   | 3.8 / 3.7%   |
+
+The shake at which it breaks out agrees too. The largest gap, Eaglace at full HP, is 2.8 standard errors; by the
+formula the share is 10.9%. The hotfix is gone and there is one copy of the formula.
+
+## Shops
+
+Too little money is refused and takes nothing. Selling the last one empties the row. Items not for resale are not
+listed. There is no quantity picker (STORY-0264). A full bag cannot happen: upstream's limit is 99 kinds, the
+campaign has 73. As on main, long messages run into "ESC: Close" and the sell list runs off the screen after ten
+kinds (qa/shop.png). Now in STORY-0264.
+
+## The bag
+
+- All 67 items that show, 99 of each, on seven pages: no row or description leaves its panel. The tails of y and p
+  meet the row below at one or two pixels in places. The rows are as close upstream.
+- The longest monster names fit. 360x640 and 667x375 looked at: the same picture, smaller.
+- Every item chosen in the world with a healthy party: none used up. 39 say "X has no effect yet.", and in
+  a battle Boost Ranged says it too. The berries, for battles only, say "cannot be used here!" in the world.
+- Aardant and Ancient Egg can be used on a monster, say "It failed!" and stay. The same upstream.
+
+The 42 unbuilt effects each have a story: evolving 0258, technique machines 0259, fishing rod and sledgehammer
+0279, the rest 0282.
+
+## Old saves
+
+Written by the running code of c874b0f and of main, with all 14 items of the time and one unknown: items, money and
+party load unchanged. Revive then works. The unknown item is still there after saving again.
+
+## Scripts
+
+Pass: combat-recharge-math, shop-purchase-test, cotton-scoop-align, combat-layout-vs-upstream, levelup-popup, smoke,
+pixel-font-readability, math-keys, text-fidelity. Format, lint, tsc and 651 tests pass. Both generators change nothing.
+Inventory: 31 items match, 42 differ only by an effect not ported.
+
+## Not checked
+
+- Sounds by ear. Real phones and touch.
+- Dusk and night catching in the browser. The tests cover the time of day.
+- The merged code with the other branches. Only the conflicts were looked at.
