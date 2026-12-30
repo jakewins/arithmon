@@ -81,6 +81,7 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [/^What number added to (\d+) makes (\d+)\?$/, ([part, whole]) => whole - part],
   [/^What number has (\d+) tens? and (\d+) ones?\?$/, ([tens, ones]) => tens * 10 + ones],
   [/^How many tens and ones in (\d+)\?$/, ([n]) => `${Math.floor(n / 10)},${n % 10}`],
+  [/^(\d+) tens? - (\d+) tens? = \? tens$/, ([a, b]) => a - b],
   [/^Which shows (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
   [
     /^Which is the same as (\d+(?: \+ \d+)+)\?$/,
@@ -248,6 +249,9 @@ export function falseStatements(text: string, answer: string): string[] {
   check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
   const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
   check(/(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds);
+  check(/(\d+) tens? take away (\d+) tens?\s+is (\d+) tens?/g, ([a, b, left]) => {
+    return Number(a) - Number(b) === Number(left);
+  });
   check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
   check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
   check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {

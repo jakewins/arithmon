@@ -59,8 +59,8 @@ Stories 0500-0506. In the 1.NBT lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] Both numbers and the answer are multiples of 10 (or a count of tens in the tens form).
-- [ ] Answers of 0 appear, in at most 10% of problems.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 1.NBT.C.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Both numbers and the answer are multiples of 10 (or a count of tens in the tens form).
+- [x] Answers of 0 appear, in at most 10% of problems.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 1.NBT.C.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

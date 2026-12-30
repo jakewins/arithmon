@@ -343,8 +343,8 @@ describe("choice of skills", () => {
     const games = Array.from({ length: RUNS }, () =>
       playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4)),
     );
-    // The old rules give 19.5% with the skills of today, and gave 22.5% with the first 14.
-    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.195);
+    // The old rules give 18.5% with the skills of today, and gave 22.5% with the first 14.
+    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.185);
 
     const hardRuns = games.map((asked) => {
       const runs = asked.map((id) => (isEasy(id) ? " " : "x")).join("");
@@ -364,7 +364,7 @@ describe("choice of skills", () => {
   it("seldom asks the easy skills once the skills above them are known", () => {
     const games = Array.from({ length: RUNS }, () => playSkills(150, () => 0.85, makeGoodPlayer()));
     const shares = games.map((asked) => asked.slice(0, 60).filter(isEasy).length / 60);
-    expect(mean(shares)).toBeLessThan(0.15); // 29% without fading
+    expect(mean(shares)).toBeLessThan(0.12); // 26% without fading
     const easyCount = SKILL_NODES.filter(({ id }) => isEasy(id)).length;
     const complete = games.filter((asked) => new Set(asked.filter(isEasy)).size === easyCount);
     expect(complete.length).toBeGreaterThan(0.95 * RUNS);
