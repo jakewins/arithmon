@@ -2,7 +2,7 @@
 
 ## Description
 
-The sledgehammer breaks the boulder on Route 3 and another tool removes the log on Route 6. Screens and monsters that block a tile are taken away with `remove_collision`. Wanda's fishing rod catches monsters in water.
+The sledgehammer breaks the boulder on Route 3 and another tool, the hatchet, removes the log on Route 6. Upstream never gives the player a hatchet (`baseline/item/sledgehammer`, faults). Screens and monsters that block a tile are taken away with `remove_collision`. Wanda's fishing rod catches monsters in water.
 
 Covers: action:remove_collision, action:play_tile_animation
 Depends on: STORY-0257, STORY-0273, STORY-0400
@@ -28,6 +28,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## What to build
 
 - `remove_entity` sets the variable the map checks (`spyder_boulder:remove_entity`), so the obstacle stays gone.
+- The two monsters go away for good after any end of the battle, the two screens open by a variable or an item (`baseline/mechanic/obstacles`).
 - `remove_collision label` opens tiles whose region has that `key`.
 - Fishing by upstream's table and conditions.
 

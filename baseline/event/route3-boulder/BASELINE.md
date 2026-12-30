@@ -42,7 +42,7 @@ for good.
 
 ## Notes
 
-- The hammer in general: `baseline/item/sledgehammer`, for STORY-0279, not recorded yet.
+- The hammer on other things, and the hatchet: `baseline/item/sledgehammer`.
 
 ## Reproduce
 
