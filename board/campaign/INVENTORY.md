@@ -36,9 +36,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 14 | 31 | 25 | 17 |
-| Conditions | 39 | 3 | 8 | 4 | 24 |
-| Mechanics | 19 | 6 | 5 | 7 | 1 |
+| Actions | 87 | 24 | 30 | 22 | 11 |
+| Conditions | 39 | 8 | 10 | 4 | 17 |
+| Mechanics | 19 | 6 | 6 | 6 | 1 |
 | Screens | 22 | 3 | 8 | 7 | 4 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -278,19 +278,19 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | change_bg_char | differs | 3 | bedroom, omnichannel4 | 153 of 431 characters have no battle picture here and show their map picture at twice its size. The campaign shows only the CEO, who has one. |
 | change_bg_monster | matches | 5 | bedroom |  |
 | change_taste | missing | 2 | dojo1 | Registered, but only logs a warning. |
-| char_face | unverified | 1372 | bedroom, paper_scoop, downstairs and 96 more |  |
-| char_move | missing | 1 | greenwash | Not registered. An event that names it breaks. |
+| char_face | matches | 1372 | bedroom, paper_scoop, downstairs and 96 more | Turns to a direction or a character. During a map change the player turns on arrival. |
+| char_move | matches | 1 | greenwash | Takes fixed steps and waits if something is in the way. The campaign has one, in Greenwash. |
 | char_plague | missing | 13 | wayfarer_inn1, wayfarer_inn2, candy_hospital3 and 1 more | Registered, but only logs a warning. |
-| char_position | unverified | 1 | paper_rival_downstairs |  |
-| char_run | missing | 1 | route1 | Not registered. An event that names it breaks. |
-| char_stop | unverified | 44 | bedroom, paper_town, cotton_town and 24 more |  |
+| char_position | matches | 1 | paper_rival_downstairs | Does not check that the tile is on the map. |
+| char_run | matches | 1 | route1 | As upstream, a character that stands still does not start to run, so Bjorn never runs. |
+| char_stop | matches | 44 | bedroom, paper_town, cotton_town and 24 more | Ends the walk after the step. A key that stays down walks the player on. |
 | char_talk | matches | 656 | route2, citypark, route3 and 36 more | Lines come from npcs.json. The place argument is ignored: no campaign event gives one. |
-| char_wander | missing | 9 | downstairs, cotton_cafe, leather_museum and 1 more | Registered, but only logs a warning. |
+| char_wander | matches | 9 | downstairs, cotton_cafe, leather_museum and 1 more | src/game/world/wander.ts. See npc-wander. |
 | choice_monster | matches | 1 | paper_scoop | Checked with one list of five names. The map shows around the window, and keys only, no mouse. |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
 | copy_variable | differs | 2 | clinics | Skips the first argument, upstream no longer passes a character. |
 | create_kennel | unverified | 1 | every map |  |
-| create_npc | differs | 534 | paper_scoop, downstairs, paper_town and 89 more | Ignores the wander argument. |
+| create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
 | evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
@@ -306,8 +306,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | differs | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three shops, items only. No monster shop and no stock limits. |
-| pathfind | unverified | 179 | paper_scoop, paper_town, paper_daycare and 38 more |  |
-| pathfind_to_char | unverified | 177 | paper_town, cotton_town, cotton_scoop and 40 more |  |
+| pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. |
+| pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. |
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
@@ -347,7 +347,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
 | tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
-| unlock_controls | unverified | 236 | bedroom, paper_scoop, paper_town and 60 more |  |
+| unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
 | update_time | unverified | 1 | every map |  |
 | variable_math | differs | 5 | leather_gym, clinics | Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result. |
@@ -362,16 +362,16 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | battle_outcome_count | matches | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | The player only. |
 | bill_exists | unverified | 1 | every map |  |
 | bill_is | unverified | 2 | clinics |  |
-| button_pressed | unverified | 769 | bedroom, paper_scoop, downstairs and 91 more |  |
-| char_at | unverified | 815 | bedroom, paper_scoop, downstairs and 95 more |  |
+| button_pressed | matches | 769 | bedroom, paper_scoop, downstairs and 91 more | INTERACT only. The campaign asks for no other. |
+| char_at | matches | 815 | bedroom, paper_scoop, downstairs and 95 more | The player only. No campaign event asks about another. |
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
-| char_exists | unverified | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
-| char_facing | unverified | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
-| char_facing_char | unverified | 579 | paper_scoop, downstairs, paper_town and 77 more |  |
-| char_facing_tile | unverified | 187 | bedroom, paper_scoop, downstairs and 57 more |  |
+| char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
+| char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
+| char_facing_char | differs | 579 | paper_scoop, downstairs, paper_town and 77 more | Also true two tiles away from a character that does not wander, for our nurse behind her counter (0262). The first character is always the player, as in the campaign. |
+| char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
 | char_healed | missing | 2 | dryadsgrove | Not registered. An event that names it breaks. |
 | char_in | differs | 3 | every map | Always false. |
-| char_moved | unverified | 223 | route1, route2, citypark and 7 more |  |
+| char_moved | matches | 223 | route1, route2, citypark and 7 more | The player only, once for each step. No campaign event asks about another. |
 | char_sprite | differs | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more | Always looks at the player. The campaign asks about no one else. |
 | check_char_parameter | unverified | 15 | wayfarer_inn1, mansion_basement, mansion_top and 9 more |  |
 | check_evolution | unverified | 1 | every map |  |
@@ -415,7 +415,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Three of upstream's 35 statuses exist. |
 | item-effects | differs | Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet. |
-| npc-wander | missing | Characters stand still. Affects create_npc with wander and char_wander. |
+| npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
 | taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
 | animated-tiles | missing | Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play. |

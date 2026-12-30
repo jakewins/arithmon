@@ -104,3 +104,8 @@ See `QA.md`. Rebased on `main` 2d0c317.
 
 **Changed in the review:** a walker forgets its route at the last step. Before, an empty route stayed on it. That did
 no harm here, but it broke a test of STORY-0245 in a trial merge.
+
+## 2026-12-30: B8 closed by STORY-0245
+
+Dante starts on (11,6) and wanders over the shop, a step a second. `qa/walkability.ts --live 24` has no differences and exits 0. See
+`QA.md` of STORY-0245.

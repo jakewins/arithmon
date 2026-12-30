@@ -58,3 +58,13 @@ Once he wanders, he can take a one-way ledge and not come back up, as upstream.
 ### Not checked
 
 - The maps of the other wandering characters in play (STORY-0256 and later stories). Only the 20 minute test ran them.
+
+## 2026-12-30: reviewed, passed
+
+`QA.md` has the evidence and the findings, none of which block. Rebased over STORY-0235, 0252, 0405, 0249 and 0407. The conflicts:
+
+- `OverworldScene.ts`: the import of `collision`.
+- `walker.ts`: `Walker` keeps `route`, `walk` and `speed`. `followRoute` calls `takeStep`, so that running still works.
+- `engine.ts`: both `isWorldOnTop` and `showsText` stay.
+
+Dante now wanders in the scoop, which closes map fact B8 of STORY-0252. The review changed one line of `qa/indoor-camera-follow.ts`.
