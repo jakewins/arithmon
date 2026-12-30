@@ -4,6 +4,10 @@
 
 A maniac in a house by the park gives a mission: revive both fossils and make a trade. Upstream has one campaign mission and a screen for it.
 
+In upstream a player never gets the mission or sees MISSIONS in the pause menu: `set_mission` only looks at missions
+that are already in the player's list, and nothing puts one there (`baseline/ui/pause-menu`, B14 and B15). So the
+screen can be recorded only with a mission put in by hand, and what our game does here is our choice.
+
 Covers: screen:missions, action:set_mission, map:spyder_citypark_house1
 Depends on: STORY-0238, STORY-0241, STORY-0250, STORY-0257, STORY-0400
 Touches: src/game/scenes/PauseMenuScene.ts, src/game/scenes/MissionScene.ts, src/game/session.ts

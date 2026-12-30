@@ -13,10 +13,13 @@ Touches: src/game/scenes/TitleScene.ts, src/game/scenes/PartyScreen.ts, src/game
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
 
 - tuxemon/states/start.py
-- tuxemon/states/party.py
+- tuxemon/states/monster_menu.py (the party from TUXEMON)
+- tuxemon/states/monster_moves.py
+- tuxemon/states/character.py and tuxemon/states/party.py (the player's card and the page beside it)
 - tuxemon/states/monster_info.py
-- tuxemon/states/journal_state.py
-- tuxemon/states/world_menus.py
+- tuxemon/states/journal_choice.py, tuxemon/states/journal_state.py and tuxemon/states/journal_info.py
+- tuxemon/states/world_menus.py and tuxemon/world/manager.py
+- tuxemon/states/control_state.py
 - tuxemon/states/save_and_load.py
 
 ## Our files
@@ -37,9 +40,12 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - `baseline/ui/title`
 - `baseline/ui/party`
 - `baseline/ui/monster-info`
+- `baseline/ui/monster-moves`
+- `baseline/ui/player-card`
+- `baseline/ui/options`
 - `baseline/ui/journal`
 - `baseline/ui/pause-menu`
-- `baseline/ui/save`
+- `baseline/ui/save-and-load`, from STORY-0405
 
 ## Out of scope
 
@@ -48,6 +54,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] The title "Tuxemon: Spyder and the Cathedral" fits on the title screen. Today it runs off the right edge.
+      Upstream's title screen has no name on it; the name is the first of three campaigns after New Game.
 - [ ] Each screen matches its baseline or the difference is written down as our choice, with the reason.
 - [ ] The party order can be changed and survives a save.
 - [ ] Every screen can be used with the keyboard alone, and closing it returns to the same place.
