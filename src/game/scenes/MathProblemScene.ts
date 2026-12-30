@@ -116,7 +116,11 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     this.widget = createWidget(host, widget);
     this.addButtons();
 
+    // For each key event, Phaser sends all events since the last frame again. Use each one once.
+    const handledKeys = new WeakSet<KeyboardEvent>();
     this.input.keyboard!.on("keydown", (event: KeyboardEvent) => {
+      if (handledKeys.has(event)) return;
+      handledKeys.add(event);
       if (!this.resolved) this.widget.handleKey(event);
     });
 

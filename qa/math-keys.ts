@@ -1,0 +1,215 @@
+/**
+ * QA: the math screen counts each key press once, even if many arrive in one frame.
+ *
+ * Usage: npx tsx qa/math-keys.ts
+ *
+ * Every widget gets the same keys in three ways: all in one frame, one event per frame, and
+ * real keys while each frame takes 150 ms. The submitted answer must be the same each time.
+ */
+import type { Browser, Page } from "@playwright/test";
+import { launchBrowser, openGame, setupGame, showProblem } from "./harness";
+
+interface KeyCase {
+  name: string;
+  widget: { type: string; options: Record<string, unknown> };
+  /** `"ArrowRight*4"` holds the key: one press and three repeats. */
+  keys: string[];
+  answer: unknown;
+}
+
+const KEY_CODES: Record<string, number> = {
+  Backspace: 8,
+  Tab: 9,
+  Enter: 13,
+  ArrowLeft: 37,
+  ArrowUp: 38,
+  ArrowRight: 39,
+  ArrowDown: 40,
+};
+
+const NUMERIC = {
+  type: "numeric-input",
+  options: { answers: [{ value: 29, status: "correct" }] },
+};
+const NUMBER_LINE = {
+  type: "number-line",
+  options: { range: [0, 20], step: 1, labelStep: 5, answer: 3 },
+};
+const CHOICES = ["one", "two", "three", "four"].map((content, i) => ({
+  content,
+  correct: i === 2,
+}));
+
+const CASES: KeyCase[] = [
+  { name: "numeric input", widget: NUMERIC, keys: ["2", "9", "Enter"], answer: "29" },
+  { name: "same digit", widget: NUMERIC, keys: ["1", "1", "Enter"], answer: "11" },
+  {
+    name: "backspace",
+    widget: NUMERIC,
+    keys: ["2", "9", "Backspace", "5", "Enter"],
+    answer: "25",
+  },
+  {
+    name: "dual input",
+    widget: {
+      type: "dual-input",
+      options: { labels: ["tens", "ones"], answers: [{ value: 1 }, { value: 7 }] },
+    },
+    keys: ["1", "Tab", "7", "Enter"],
+    answer: "1,7",
+  },
+  {
+    name: "radio",
+    widget: { type: "radio", options: { choices: CHOICES } },
+    keys: ["ArrowDown", "ArrowDown", "Enter"],
+    answer: "three",
+  },
+  {
+    name: "comparison",
+    widget: { type: "comparison", options: { left: "12", right: "45", answer: "<" } },
+    keys: ["ArrowRight", "ArrowRight", "ArrowLeft", "Enter"],
+    answer: "=",
+  },
+  {
+    name: "dropdown",
+    widget: { type: "dropdown", options: { placeholder: "choose", choices: CHOICES } },
+    keys: ["ArrowDown", "ArrowDown", "Enter"],
+    answer: "two",
+  },
+  {
+    name: "number line",
+    widget: NUMBER_LINE,
+    keys: ["ArrowRight", "ArrowRight", "ArrowRight", "Enter"],
+    answer: 3,
+  },
+  { name: "held key", widget: NUMBER_LINE, keys: ["ArrowRight*4", "Enter"], answer: 4 },
+];
+
+interface KeyStep {
+  type: "keydown" | "keyup";
+  key: string;
+  keyCode: number;
+  repeat: boolean;
+}
+
+function toSteps(keys: string[]): KeyStep[] {
+  return keys.flatMap((entry) => {
+    const [key, count = "1"] = entry.split("*");
+    const keyCode = KEY_CODES[key] ?? key.charCodeAt(0);
+    const downs = Array.from({ length: Number(count) }, (_, i) => ({
+      type: "keydown" as const,
+      key,
+      keyCode,
+      repeat: i > 0,
+    }));
+    return [...downs, { type: "keyup" as const, key, keyCode, repeat: false }];
+  });
+}
+
+/**
+ * Sends the events from inside the page, so no frame can run between them. The gap gives each
+ * its own timestamp: Phaser drops a repeat with the timestamp of the one before.
+ */
+async function sendInOneFrame(page: Page, steps: KeyStep[]): Promise<void> {
+  await page.evaluate((all) => {
+    for (const { type, ...init } of all) {
+      window.dispatchEvent(new KeyboardEvent(type, init));
+      const end = performance.now() + 1;
+      while (performance.now() < end);
+    }
+  }, steps);
+}
+
+async function sendOnePerFrame(page: Page, steps: KeyStep[]): Promise<void> {
+  await page.evaluate(async (all) => {
+    for (const { type, ...init } of all) {
+      window.dispatchEvent(new KeyboardEvent(type, init));
+      for (let i = 0; i < 2; i++) await new Promise((done) => requestAnimationFrame(done));
+    }
+  }, steps);
+}
+
+async function sendRealKeys(page: Page, steps: KeyStep[]): Promise<void> {
+  // Playwright marks a second `down` without an `up` as a repeat.
+  await Promise.all(
+    steps.map(async ({ type, key }, i) => {
+      await new Promise((done) => setTimeout(done, i * 10));
+      await (type === "keydown" ? page.keyboard.down(key) : page.keyboard.up(key));
+    }),
+  );
+}
+
+async function slowDownFrames(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const stall = () => {
+      const end = performance.now() + 150;
+      while (performance.now() < end);
+      requestAnimationFrame(stall);
+    };
+    requestAnimationFrame(stall);
+  });
+}
+
+async function answerTo(
+  page: Page,
+  keyCase: KeyCase,
+  send: (page: Page, steps: KeyStep[]) => Promise<void>,
+): Promise<unknown> {
+  await page.evaluate(() => window.A!.clearEvents());
+  await showProblem(page, {
+    id: "qa-keys",
+    standard: "QA",
+    question: { content: "What is the answer?", widgets: { answer: keyCase.widget } },
+    hints: [],
+  });
+  await send(page, toSteps(keyCase.keys));
+  const eventOf = (type: string) =>
+    page
+      .waitForFunction((t) => window.A!.events.find((e) => e.type === t), type, { timeout: 8000 })
+      .then((handle) => handle.jsonValue());
+  const answered = await eventOf("math_problem_answered");
+  await eventOf("scene_stopped");
+  return answered?.data.answer;
+}
+
+async function countFailures(
+  browser: Browser,
+  way: string,
+  send: (page: Page, steps: KeyStep[]) => Promise<void>,
+  prepare?: (page: Page) => Promise<void>,
+): Promise<number> {
+  const { page, assertNoErrors } = await openGame(browser);
+  await setupGame(page);
+  await prepare?.(page);
+  let failures = 0;
+  for (const keyCase of CASES) {
+    const got = await answerTo(page, keyCase, send);
+    const ok = JSON.stringify(got) === JSON.stringify(keyCase.answer);
+    if (!ok) failures++;
+    const result = `answered ${JSON.stringify(got)}, expected ${JSON.stringify(keyCase.answer)}`;
+    console.log(`${ok ? "ok  " : "FAIL"} ${way}: ${keyCase.name} ${result}`);
+  }
+  assertNoErrors();
+  return failures;
+}
+
+async function main() {
+  const browser = await launchBrowser();
+  try {
+    const failures = await Promise.all([
+      countFailures(browser, "one frame", sendInOneFrame),
+      countFailures(browser, "one per frame", sendOnePerFrame),
+      countFailures(browser, "slow frames", sendRealKeys, slowDownFrames),
+    ]);
+    const total = failures.reduce((sum, n) => sum + n, 0);
+    console.log(total === 0 ? "PASS" : `FAIL: ${total} wrong answers`);
+    process.exitCode = total === 0 ? 0 : 1;
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
