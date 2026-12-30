@@ -65,6 +65,10 @@ Check each fact of a baseline in our running game, record the evidence, and give
 
    Anything on the wrong side is a `fail`. Spots you did not try are `not checked`.
 
+   **Always try every interactive object on a map.** Same data as upstream does not mean that it works. For each sign, object, item and NPC, walk up with real arrow keys from every side upstream allows, also from slightly off-centre, and press the button. The player must stop next to it, not on it, and the right text or result must appear. `board/campaign/INVENTORY.md` lists the objects of each map. One that does nothing is a `fail`.
+
+   **Always check a screen with its worst real data**: the longest name and text, two types, the fullest list. Text that overlaps other text, crosses a border or leaves the screen is a `fail`.
+
 5. **Check every B-numbered fact** in a throwaway script in `qa/local/`. See the `puppeteer` skill.
    - Set the same state as the `setup` line of the baseline. `setupGame` skips the intro and sets story variables. Always give it `map`, `tileX` and `tileY`: its default tile, (20,11) in paper town, is inside a building and the player cannot move there. Unset with `null` those that the baseline does not have.
    - Compare dialog word for word, in order, and check every branch of a choice.
