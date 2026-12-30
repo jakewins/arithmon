@@ -97,7 +97,10 @@ function minusHints(total: number, part: number): string[] {
     const rest = ones - toTen;
     const down = `$${start} - ${toTen} = ${start - toTen}$.\n`;
     const end = `$${start - toTen} - ${rest} = ${answer}$,\n${last}`;
-    if (tens > 0) return [...takeTens, down + end];
+    if (tens > 0) {
+      const split = `$${total} - ${tens} = ${start}$.\nNow take away $${ones}$ more:\nfirst $${toTen}$, then $${rest}$.`;
+      return [takeTens[0], split, down + end];
+    }
     const first = `$${total}$ is $${toTen}$ more than $${total - toTen}$.\nTake away $${toTen}$ first.`;
     return [first, `${down}Now take away $${rest}$ more.`, end];
   }
