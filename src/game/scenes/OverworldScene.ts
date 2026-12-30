@@ -87,7 +87,7 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_routec: LEATHER_TOWN_GATE,
 };
 
-/** In Paper Town a sign shuts the pier. Before it did, a player could walk past and save there. */
+/** In Paper Town a sign shuts the pier, so a player there cannot walk away. */
 function leavePier(saved: SavedLocation): SavedLocation {
   const { mapKey, tileX, tileY } = saved;
   const isOnPier = mapKey === "spyder_paper_town" && tileX === 4 && tileY === 16;

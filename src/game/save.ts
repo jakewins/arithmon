@@ -244,8 +244,9 @@ function correctCafeBarmaid(variables: GameSession["player"]["gameVariables"]) {
 }
 
 /**
- * Older versions also saved in the middle of the first fight with Billie, or had no such fight. A fight that
- * is over does not come again, and one that still comes gives its scroll then. Route 1 opens after it.
+ * Versions before the bins had no first fight with Billie, so a player with a monster is past it: Route 1 is open.
+ * A fight that is over does not come again. The versions we tried cannot save in the middle of it. If a save
+ * says so, it ends as Billie ends it, or the fight comes and gives its scroll then.
  */
 function correctFirstFight(player: GameSession["player"], results: BattleResult[]) {
   const { gameVariables: variables, monsters, inventory } = player;
