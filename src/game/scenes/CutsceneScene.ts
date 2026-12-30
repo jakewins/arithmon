@@ -6,6 +6,8 @@ import { session } from "../session";
 import type { OverworldInitData } from "./OverworldScene";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { loadPO } from "../i18n";
+import { shownPicture } from "../event/actions/changeBgShared";
+import { onInteractKey } from "../ui/keys";
 import { loadAhead } from "../world/mapFiles";
 
 export class CutsceneScene extends Scene implements DebugStateProvider, DebugCommandHandler {
@@ -50,12 +52,7 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
     const poText = this.cache.text.get("i18n-en") as string | undefined;
     if (poText) loadPO(poText);
 
-    // A held key is one press, as upstream. The browser repeats it.
-    const press = (event: KeyboardEvent) => {
-      if (!event.repeat) this.interactPressed = true;
-    };
-    this.input.keyboard!.on("keydown-SPACE", press);
-    this.input.keyboard!.on("keydown-Z", press);
+    onInteractKey(this, () => (this.interactPressed = true));
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "CutsceneScene" });
@@ -135,6 +132,8 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
 
   private beginTeleport(teleport: PendingTeleport) {
     this.teleporting = true;
+    const picture = shownPicture(this);
+    if (picture) this.scene.launch("PictureScene", picture);
     const durationMs = Math.max(1, Math.round(teleport.duration * 1000));
     this.cameras.main.fadeOut(durationMs, 0, 0, 0);
     // Use the scene's timer rather than the camera's FADE_OUT_COMPLETE event.
@@ -149,6 +148,7 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
         isNewGame: !this.callerScene,
+        picture,
       } satisfies OverworldInitData);
     });
   }

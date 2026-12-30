@@ -1,8 +1,9 @@
 events:
+  # Upstream asks for the campaign here. We have only this one.
   Scenario:
     actions:
       - change_bg gradient_blue
-      - translated_dialog_choice spyder_campaign:xero_campaign:water_campaign,scenario_choice
+      - set_variable scenario_choice:spyder_campaign
     conditions:
       - not variable_set scenario_choice
       - not variable_set gender_choice
@@ -95,24 +96,6 @@ events:
       - transition_teleport player,spyder_bedroom.tmx,4,4,0.3
     conditions:
       - is variable_set scenario_choice:spyder_campaign
-      - is variable_set gender_choice
-      - is variable_set race_choice
-    type: event
-  Xero:
-    actions:
-      - change_bg gradient_blue
-      - transition_teleport player,player_house_bedroom.tmx,4,4,0.3
-    conditions:
-      - is variable_set scenario_choice:xero_campaign
-      - is variable_set gender_choice
-      - is variable_set race_choice
-    type: event
-  Water:
-    actions:
-      - change_bg gradient_blue
-      - transition_teleport player,water_end_of_desert.tmx,11,32,0.5
-    conditions:
-      - is variable_set scenario_choice:water_campaign
       - is variable_set gender_choice
       - is variable_set race_choice
     type: event

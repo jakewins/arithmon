@@ -1,4 +1,5 @@
 import { Scene } from "phaser";
+import { playMusic } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { preloadWindowArt } from "../event/ui/window";
 import { AUTOSAVE_SLOT, loadGame, readSlot, resetGame, SAVE_SLOTS } from "../save";
@@ -13,7 +14,7 @@ import type { SaveSlotsData } from "./SaveSlotsScene";
 // Upstream lives at upstream/tuxemon/states/start.py.
 //
 // "New Game" hands off to CutsceneScene running start_tuxemon.yaml, which
-// asks the player for campaign/gender/race and then transition_teleports
+// asks the player for gender/race and then transition_teleports
 // into spyder_bedroom — matching upstream's flow byte-for-byte.
 
 const WIDTH = SCREEN_W;
@@ -78,6 +79,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
   }
 
   create() {
+    playMusic("music_main_theme");
     this.selected = 0;
     this.labels = [];
     this.prevKeys = {};
@@ -200,8 +202,8 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     // Start from a clean slate. The saves stay, as upstream.
     resetGame();
 
-    // Hand off to start_tuxemon.yaml. It runs the three dialog choices
-    // (campaign → gender → race), applies set_template + set_char_attribute,
+    // Hand off to start_tuxemon.yaml. It runs the two dialog choices
+    // (gender → race), applies set_template + set_char_attribute,
     // then transition_teleports into spyder_bedroom — at which point
     // CutsceneScene starts OverworldScene for us.
     this.scene.start("CutsceneScene", { yamlKey: "start-tuxemon" });

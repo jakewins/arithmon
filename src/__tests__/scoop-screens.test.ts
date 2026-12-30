@@ -108,6 +108,7 @@ describe("name entry", () => {
     ["up on the first letter, which does nothing", ["ArrowUp", " "], "RedA", "11"],
     ["up from B, to the end of the column before", ["ArrowRight", "ArrowUp", " "], "Re", "13"],
     ["typed letters, digits and spaces", ["Z", "x", " ", "7"], "RedZx 7", "8"],
+    ["no space at the start", [...times(3, "Backspace"), "J", "Backspace", " ", "o"], "o", "14"],
     ["no signs that are not on the screen", ["?", "é", "Escape", "Shift"], "Red", "12"],
     ["SPACE as the confirm key after a move", ["q", "ArrowRight", " "], "RedqB", "10"],
     ["the longest name", times(12, "W"), "RedWWWWWWWWWWWW", "0"],

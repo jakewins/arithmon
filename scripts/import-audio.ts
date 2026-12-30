@@ -15,6 +15,7 @@ import { MOD, ROOT, readDb } from "./campaign/upstream";
 
 const OUT = join(ROOT, "public/assets/audio");
 const BATTLE_MUSIC = ["music_battle_loop", "music_win_battle_boss", "music_gameover"];
+const TITLE_MUSIC = "music_main_theme";
 /** Sounds that our code names itself. sfx_pulse is for statuses and swaps. */
 const CODE_SOUNDS = ["coinecho", "sound_menu_select", "sfx_pulse"];
 /** Different on purpose: nothing shows that upstream's menu sound, "sf3-sfx-menu-select", is free. */
@@ -88,7 +89,7 @@ const CREDITS: Credit[] = [
     ...YUBATAKE,
     work: "JRPG Collection",
     link: "https://yubatake.bandcamp.com/album/jrpg-collection",
-    files: ["JRPG_battle_loop", "JRPG_gameOver", "JRPG_royalCourt_loop", "JRPG_town_loop"],
+    files: words("JRPG_battle_loop JRPG_gameOver JRPG_mainTheme JRPG_royalCourt_loop JRPG_town_loop"),
   },
   {
     ...YUBATAKE,
@@ -321,7 +322,7 @@ execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "music"), { recursive: true });
 mkdirSync(join(OUT, "sounds"), { recursive: true });
-const music = shipAll("music", [...campaign("music"), ...BATTLE_MUSIC]);
+const music = shipAll("music", [...campaign("music"), ...BATTLE_MUSIC, TITLE_MUSIC]);
 const sounds = shipAll("sounds", wanted);
 // The pack's own terms ask that this file goes with it, unchanged.
 copyFileSync(join(MOD, "sounds/readme.txt"), join(OUT, "sounds/kelvin-shadewing-readme.txt"));

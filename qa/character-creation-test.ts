@@ -1,7 +1,7 @@
 /**
  * End-to-end test for STORY-0199's character-creation flow. Walks the
- * full start_tuxemon.yaml path from the title screen through campaign,
- * gender, and race choices, and verifies the chosen template + gender are
+ * full start_tuxemon.yaml path from the title screen through the gender
+ * and race choices, and verifies the chosen template + gender are
  * applied before the spyder_bedroom map loads.
  */
 import { launchGame, getState, screenshot } from "./harness";
@@ -39,13 +39,11 @@ function assert(cond: boolean, msg: string): void {
 interface PathSpec {
   /** Display name for log messages. */
   name: string;
-  /** Indices for the three start_tuxemon choices (campaign, gender, race). */
-  choices: [number, number, number];
-  /** Expected scenario_choice variable after step 1. */
-  scenario: string;
-  /** Expected gender_choice variable after step 2. */
+  /** Indices for the two start_tuxemon choices (gender, race). */
+  choices: [number, number];
+  /** Expected gender_choice variable after step 1. */
   genderChoice: string;
-  /** Expected race_choice variable after step 3. */
+  /** Expected race_choice variable after step 2. */
   raceChoice: string;
   /** Expected player.gender attribute (set_char_attribute). */
   gender: string;
@@ -64,7 +62,7 @@ async function runPath(spec: PathSpec): Promise<void> {
   await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
 
   // Title screen → press Enter on "New Game" → CutsceneScene runs
-  // start_tuxemon.yaml. The first event (Scenario) fires immediately.
+  // start_tuxemon.yaml. The question about the gender comes first.
   let state = (await getState(page)) as unknown as FullState;
   assert(state.scene === "TitleScene", `expected TitleScene, got ${state.scene}`);
   await pressKey(page, KEY_ENTER);
@@ -72,12 +70,12 @@ async function runPath(spec: PathSpec): Promise<void> {
     timeout: 10_000,
   });
 
-  // Walk the three choices. We assert the variable is set after each
+  // Walk the two choices. We assert the variable is set after each
   // selection so a regression in any single step is easy to localize.
-  const expectedVars = [spec.scenario, spec.genderChoice, spec.raceChoice];
-  const varNames = ["scenario_choice", "gender_choice", "race_choice"];
+  const expectedVars = [spec.genderChoice, spec.raceChoice];
+  const varNames = ["gender_choice", "race_choice"];
   let seenChoices = 0;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < expectedVars.length; i++) {
     seenChoices += 1;
     await page.waitForFunction(
       (need) => window.A!.events.filter((e) => e.type === "choice_presented").length >= need,
@@ -136,13 +134,9 @@ async function runPath(spec: PathSpec): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  // Two paths from upstream's start_tuxemon.yaml. spyder_campaign is the
-  // only campaign with a working destination map in our content (xero +
-  // water teleport to maps we haven't ported yet), so both paths use it.
   await runPath({
     name: "male-white",
-    choices: [0, 0, 1], // spyder_campaign, gender_male, white_male
-    scenario: "spyder_campaign",
+    choices: [0, 1], // gender_male, white_male
     genderChoice: "gender_male",
     raceChoice: "white_male",
     gender: "male",
@@ -150,8 +144,7 @@ async function main(): Promise<void> {
   });
   await runPath({
     name: "female-black",
-    choices: [0, 1, 0], // spyder_campaign, gender_female, black_female
-    scenario: "spyder_campaign",
+    choices: [1, 0], // gender_female, black_female
     genderChoice: "gender_female",
     raceChoice: "black_female",
     gender: "female",

@@ -167,6 +167,8 @@ export class NameEntry {
   }
 
   private add(letter: string): void {
+    // Upstream takes it. But nobody can see a name of spaces.
+    if (letter === " " && this.name === "") return;
     if (this.name.length < NAME_LIMIT) this.setName(this.name + letter);
     else this.isTooLong = true;
   }

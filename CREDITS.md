@@ -73,6 +73,7 @@ Licences: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0]
 | `music/JRPG_battle_loop.opus` | `music/JRPGCollection/ogg/JRPG_battle_loop.ogg` | [JRPG Collection](https://yubatake.bandcamp.com/album/jrpg-collection) | Yubatake | CC BY 4.0 | re-encoded as Opus |
 | `music/JRPG_docks_loop.opus` | `music/JRPG_docks_loop.ogg` | [JRPG Collection 2](https://yubatake.bandcamp.com/album/jrpg-collection-2) | Yubatake | CC BY 4.0 | re-encoded as Opus |
 | `music/JRPG_gameOver.opus` | `music/JRPGCollection/ogg/JRPG_gameOver.ogg` | [JRPG Collection](https://yubatake.bandcamp.com/album/jrpg-collection) | Yubatake | CC BY 4.0 | re-encoded as Opus |
+| `music/JRPG_mainTheme.opus` | `music/JRPGCollection/ogg/JRPG_mainTheme.ogg` | [JRPG Collection](https://yubatake.bandcamp.com/album/jrpg-collection) | Yubatake | CC BY 4.0 | re-encoded as Opus |
 | `music/JRPG_mysticIsle.ogg` | `music/JRPG_mysticIsle.ogg` | [JRPG Collection 2](https://yubatake.bandcamp.com/album/jrpg-collection-2) | Yubatake | CC BY 4.0 | none |
 | `music/JRPG_royalCourt_loop.opus` | `music/JRPG_royalCourt_loop.ogg` | [JRPG Collection](https://yubatake.bandcamp.com/album/jrpg-collection) | Yubatake | CC BY 4.0 | re-encoded as Opus |
 | `music/JRPG_town_loop.opus` | `music/JRPG_town_loop.ogg` | [JRPG Collection](https://yubatake.bandcamp.com/album/jrpg-collection) | Yubatake | CC BY 4.0 | re-encoded as Opus |

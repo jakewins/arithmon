@@ -20,7 +20,12 @@ import { preloadMap } from "./MapWaitScene";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
 import { FACING_FRAMES } from "../event/actions/charFace";
-import { createGradientBlue, shownPicture } from "../event/actions/changeBgShared";
+import {
+  createGradientBlue,
+  showPicture,
+  shownPicture,
+  type FullScreenPicture,
+} from "../event/actions/changeBgShared";
 import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble";
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
@@ -45,6 +50,7 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame } from "../save";
 import { onSceneEvent } from "../sceneEvents";
+import { onInteractKey } from "../ui/keys";
 import { exitTiles, rescueTile } from "../world/rescue";
 import { updateWander } from "../world/wander";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
@@ -72,6 +78,8 @@ export interface OverworldInitData {
   goBack?: OverworldInitData;
   /** Nothing is lost yet if the player goes to the title screen. */
   isNewGame?: boolean;
+  /** Covers the map until an event takes it away, as in the bedroom of a new game. */
+  picture?: FullScreenPicture;
 }
 
 /** A walk that a debug command asked for. It takes the place of the arrow keys. */
@@ -257,17 +265,14 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     // Reset background colour (change_bg* sets it during cutscenes) and fade in
     this.cameras.main.setBackgroundColor(0x000000);
-    this.cameras.main.fadeIn(300, 0, 0, 0);
+    const { picture } = this.scene.settings.data as OverworldInitData;
+    if (picture) showPicture(this, picture.background, picture.picture);
+    else this.cameras.main.fadeIn(300, 0, 0, 0);
 
     // Input
     this.cursors = this.input.keyboard!.createCursorKeys();
 
-    // A held key is one press, as upstream. The browser repeats it.
-    const press = (event: KeyboardEvent) => {
-      if (!event.repeat) this.interactPressed = true;
-    };
-    this.input.keyboard!.on("keydown-SPACE", press);
-    this.input.keyboard!.on("keydown-Z", press);
+    onInteractKey(this, () => (this.interactPressed = true));
 
     // Shortcuts for development. Players must not reach them by a stray key press.
     if (import.meta.env.DEV) {

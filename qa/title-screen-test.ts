@@ -104,7 +104,7 @@ async function main() {
   await screenshot(page, "title-screen-no-save");
 
   // Press Enter on "New Game" — STORY-0199: hands off to start_tuxemon.yaml
-  // running in CutsceneScene (campaign/gender/race chooser). The full
+  // running in CutsceneScene (gender/race chooser). The full
   // walkthrough is covered by character-creation-test.ts; here we just verify
   // the title screen routes into the cutscene rather than the overworld.
   await pressKey(page, KEY_ENTER);
@@ -118,8 +118,8 @@ async function main() {
     `expected CutsceneScene after New Game, got ${state.scene}`,
   );
   await expect(
-    state.session?.variables.scenario_choice === undefined,
-    `expected scenario_choice unset before any choice, got ${state.session?.variables.scenario_choice}`,
+    state.session?.variables.gender_choice === undefined,
+    `expected gender_choice unset before any choice, got ${state.session?.variables.gender_choice}`,
   );
   await page.waitForTimeout(400);
   await screenshot(page, "title-screen-new-game-cutscene");

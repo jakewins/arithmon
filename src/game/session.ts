@@ -1,6 +1,6 @@
 import { MAX_DARK_POWER } from "./combat/machine";
 import type { GameVariables } from "./event/types";
-import { type Inventory, createInventory, addItem } from "./item/inventory";
+import { type Inventory, createInventory } from "./item/inventory";
 import { Monster } from "./model/Monster";
 import { type MonsterRegistry, createMonsterRegistry } from "./model/monsterRegistry";
 
@@ -150,17 +150,13 @@ class GameVariablesImpl implements GameVariables {
 }
 
 function createSession(): GameSession {
-  const inventory = createInventory();
-  addItem(inventory, "potion", 3);
-  addItem(inventory, "tuxeball", 5);
-
   return {
     player: {
       name: "Red",
       gender: null,
       template: "adventurer",
       monsters: [],
-      inventory,
+      inventory: createInventory(),
       money: 500,
       gameVariables: new GameVariablesImpl(),
       darkPower: MAX_DARK_POWER,

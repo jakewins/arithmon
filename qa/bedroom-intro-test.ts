@@ -29,7 +29,7 @@ function assert(cond: boolean, msg: string): void {
 /**
  * Drive a fresh boot from the title screen → start_tuxemon cutscene →
  * spyder_bedroom intro state. Returns the page with the "Intro Question"
- * dialog open. Uses A.selectChoice to walk through the three character-
+ * dialog open. Uses A.selectChoice to walk through the two character-
  * creation choices (covered standalone by character-creation-test.ts).
  */
 async function bootIntoBedroom(): Promise<{ page: Page; close: () => Promise<void> }> {
@@ -46,11 +46,11 @@ async function bootIntoBedroom(): Promise<{ page: Page; close: () => Promise<voi
     timeout: 10_000,
   });
 
-  // Walk the three start_tuxemon choices: campaign → gender → race. The
+  // Walk the two start_tuxemon choices: gender → race. The
   // cutscene transitions to OverworldScene on the final choice via
   // transition_teleport, landing the player at spyder_bedroom (4,4).
   let seenChoices = 0;
-  for (const choice of [0 /* spyder_campaign */, 0 /* gender_male */, 1 /* white_male */]) {
+  for (const choice of [0 /* gender_male */, 1 /* white_male */]) {
     seenChoices += 1;
     await page.waitForFunction(
       (need) => window.A!.events.filter((e) => e.type === "choice_presented").length >= need,
@@ -80,7 +80,7 @@ async function bootIntoBedroom(): Promise<{ page: Page; close: () => Promise<voi
  * the page render — keep pressing until the choice opens.
  */
 async function advanceToChoice(page: Page): Promise<void> {
-  // The rolling event buffer already contains the three choice_presented
+  // The rolling event buffer already contains the two choice_presented
   // events from the preceding start_tuxemon character-creation flow, so we
   // wait for a new one to appear by counting against the baseline.
   const baseline: number = await page.evaluate(

@@ -23,6 +23,14 @@ export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void)
   return () => keyboard.off("keydown", listener);
 }
 
+/** Calls `handle` for the keys that talk to people and turn pages. A held key is one press, as upstream. */
+export function onInteractKey(scene: Scene, handle: () => void): void {
+  const press = (event: KeyboardEvent) => {
+    if (!event.repeat) handle();
+  };
+  for (const key of ["SPACE", "Z", "ENTER"]) scene.input.keyboard!.on(`keydown-${key}`, press);
+}
+
 /** Measures how long a key stays down. */
 export class KeyHold {
   private key?: Phaser.Input.Keyboard.Key;

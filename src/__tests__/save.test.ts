@@ -119,8 +119,10 @@ describe("saves", () => {
       saveGame(slot, here);
     }
     deleteSave(2);
+    session.player.inventory.set("potion", 1);
     resetGame();
     expect(session.player.name).toBe("Red");
+    expect(session.player.inventory.size).toBe(0);
     const names = SAVE_SLOTS.map(readSlot).map((slot) => slot.state === "used" && slot.name);
     expect(names).toEqual(["Player 1", false, "Player 3", "Player 4", "Player 5", "Player 6"]);
   });

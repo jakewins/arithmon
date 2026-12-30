@@ -206,9 +206,7 @@ async function phase1_characterCreation(page: Page): Promise<void> {
   });
   await waitForNthEvent(page, "choice_presented", 1);
 
-  // 3. Pick spyder_campaign (index 0). Scenario_choice set, gender menu shows.
-  await selectChoice(page, 0);
-  await waitForNthEvent(page, "choice_presented", 2);
+  // 3. The campaign is set without a question.
   let s = await state(page);
   assert(
     s.session?.variables?.scenario_choice === "spyder_campaign",
@@ -217,7 +215,7 @@ async function phase1_characterCreation(page: Page): Promise<void> {
 
   // 4. Pick gender_male (index 0). Race menu opens.
   await selectChoice(page, 0);
-  await waitForNthEvent(page, "choice_presented", 3);
+  await waitForNthEvent(page, "choice_presented", 2);
   s = await state(page);
   assert(
     s.session?.variables?.gender_choice === "gender_male",

@@ -12,6 +12,7 @@ export const MUSIC_FILES: Record<string, string | null> = {
   music_gameover: "music/JRPG_gameOver.opus",
   music_home: "music/All_of_Us.opus",
   music_jester_theme: "music/Jester_Theme.opus",
+  music_main_theme: "music/JRPG_mainTheme.opus",
   music_mystic_island: "music/JRPG_mysticIsle.ogg",
   music_omnichannel: "music/JRPG_docks_loop.opus",
   music_the_wild_places: "music/peasant_kingdom.opus",

@@ -121,7 +121,7 @@ actions:
   rename_player:
     {
       status: differs,
-      note: "SPACE is our confirm key, so it types a space only after a typed letter. The first press always counts, upstream can lose it. Keys only, no mouse.",
+      note: "SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse.",
     }
   screen_transition: { status: matches }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
@@ -129,6 +129,11 @@ actions:
     {
       status: differs,
       note: "The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this.",
+    }
+  set_char_attribute:
+    {
+      status: differs,
+      note: "Stores the player's gender. Upstream means to, but skips an attribute that has no value yet.",
     }
   set_economy: { status: differs, note: "Knows three of the campaign's nine shops." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
@@ -300,8 +305,8 @@ mechanics:
       note: "scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in.",
     }
 screens:
-  title: { status: unverified, note: "TitleScene. Load and Autosave as upstream." }
-  character-creation: { status: unverified, note: "CutsceneScene with start_tuxemon.yaml" }
+  title: { status: unverified, note: "TitleScene. Load, Autosave and the tune as upstream." }
+  character-creation: { status: differs, note: "baseline/event/new-game. No question about the campaign, because there is only spyder." }
   dialog: { status: matches, note: "baseline/ui/dialog-box" }
   choice-menu: { status: matches, note: "baseline/ui/choice-menu" }
   name-entry: { status: differs, note: "baseline/ui/name-entry. See rename_player." }
