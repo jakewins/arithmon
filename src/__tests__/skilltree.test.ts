@@ -172,20 +172,15 @@ describe("SkillTree Leitner progression", () => {
     expect(tree.isUnlocked("C")).toBe(false);
   });
 
-  it("prioritizes nodes not seen recently over well-known nodes", () => {
-    const nodeB: SkillNode<TestId> = {
-      id: "B",
-      prerequisites: [],
-      generate: makeGenerator("B"),
-    };
-    tree.register(nodeB);
-
-    const p1 = tree.getNextProblem();
-    tree.gradeAnswer(p1.id, 2);
-    const firstStandard = p1.standard;
-
-    const p2 = tree.getNextProblem();
-    expect(p2.standard).not.toBe(firstStandard);
+  it("asks a new skill as soon as the last one is passed, and not before", () => {
+    tree.register({ id: "B", prerequisites: [], generate: makeGenerator("B") });
+    const asked = Array.from({ length: 3 }, () => {
+      const { id, standard } = tree.getNextProblem();
+      tree.gradeAnswer(id, 2);
+      return standard;
+    });
+    expect(asked[1]).toBe(asked[0]);
+    expect(asked[2]).not.toBe(asked[0]);
   });
 
   it("throws when no unlocked nodes exist", () => {
@@ -356,6 +351,12 @@ describe("choice of skills", { timeout: 30_000 }, () => {
   const isEasy = (id: string) => id.startsWith("K.");
   const EASY = Object.keys(GAME_SKILLS).filter(isEasy);
 
+  const OLD_SAVE = Object.fromEntries(
+    Object.keys(GAME_SKILLS)
+      .filter((id) => /^[K1]\./.test(id))
+      .map((id, i) => [id, { box: 3, lastSeen: 100 - i, passed: true }]),
+  );
+
   describe.each([
     ["of the game", GAME_SKILLS],
     ["of the game and all planned ones", ALL_SKILLS],
@@ -377,6 +378,24 @@ describe("choice of skills", { timeout: 30_000 }, () => {
         playSkills(500, (id) => (id.includes("OA") ? 0.9 : 0.35), makeStubTree(skills)),
       );
       expect(shareOfRight(games)).toBeGreaterThan(0.55);
+    });
+
+    it.each([
+      ["a new game", {}, 0],
+      ["a save with all skills up to grade 1 passed", OLD_SAVE, 100],
+    ])("never asks two new skills in a row in %s", (_, saved, encounter) => {
+      for (let game = 0; game < 20; game++) {
+        const tree = makeStubTree(skills);
+        tree.restore(saved, encounter);
+        const seen = new Set(Object.keys(saved));
+        const isNew = playSkills(200, () => 0.8, tree).map(({ skill }) => {
+          if (seen.has(skill)) return false;
+          seen.add(skill);
+          return true;
+        });
+        expect(isNew.some((value, i) => value && isNew[i + 1])).toBe(false);
+        expect(isNew.filter(Boolean).length).toBeGreaterThan(0);
+      }
     });
 
     it("asks a very good player each skill now and then", () => {

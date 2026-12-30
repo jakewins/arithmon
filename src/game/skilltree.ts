@@ -214,12 +214,18 @@ export class SkillTree<Id extends string = SkillNodeId> {
     const weakSkills = [...this.nodes.keys()].filter(
       (id) => skillStates[id].lastSeen > 0 && skillStates[id].box < PASS_BOX,
     );
+    // A new skill comes only after a passed one, so that new ones never follow each other.
+    const isAfterUnpassed = weakSkills.some(
+      (id) =>
+        !skillStates[id].passed && skillStates[id].lastSeen === this.session.skillEncounter - 1,
+    );
     const candidates: { nodeId: Id; priority: number }[] = [];
     for (const [nodeId] of this.nodes) {
       if (!this.isUnlocked(nodeId)) continue;
       const s = skillStates[nodeId];
       const encountersSinceLastSeen = this.session.skillEncounter - s.lastSeen;
       const isNew = s.lastSeen === 0;
+      if (isNew && isAfterUnpassed) continue;
       const priority = encountersSinceLastSeen / (isNew ? 1 : this.waitOf(nodeId, weakSkills));
       candidates.push({ nodeId, priority });
     }
