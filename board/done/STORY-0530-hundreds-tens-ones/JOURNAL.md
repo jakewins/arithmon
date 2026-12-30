@@ -39,3 +39,16 @@ It opens when 1.NBT.B.2 and 2.NBT.A.2 (count to 1000) are passed. Median problem
 - The limits of `skilltree.test.ts` (STORY-0547 and 0549) hold with 25 skills.
 
 **Small:** if the hundreds are 9 and the other digits are low, few real mistakes are bigger than the answer. Then some choices are only near it (950 with 952 and 954).
+
+## 2026-12-30: Review passed
+
+- Own solver, 60,000 problems: each has one right answer, all hints are true, and the right choice is each of the four sizes in 24 to 26%. "7 hundreds, 0 tens and 6 ones" always names the left-out part.
+- Three boxes, own keys on 345, 706, 950 and 300: tapped, held, mashed, mouse, hint in between, 0 in the middle and at the end. 52 cases without a hang and 156 with hangs of 100, 250 and 500 ms, 0 faults. No box is skipped, and nothing is sent with an empty box.
+- Every kind and widget at 256 by 144 with all hints, a wrong and a right answer: 53 pictures, 0 faults. The skill screen fits.
+- A whole battle with only problems of this skill, and one with only three boxes.
+- 12 old saves through the real Load screen: "of 26 complete", nothing lost.
+- With 26 skills he first meets it at problem 58 (39-80) at 85% right, and never right after another new skill.
+
+**Changed in the review:** the hundreds written out as heard (7006 for 706, 9050 for 950) are now a wrong choice. It is a real mistake, and always bigger than the answer, so 950 no longer has only near numbers on that side. In a sample of 60,000, one choice near the answer is left in 1.1% of all problems, two in 0.04%. `problems.test.ts` allows 9099 for this skill; `2-nbt-a1.test.ts` checks that only a wrong choice is over 999.
+
+**Known:** with only this story (25 skills) the check "95% get every Kindergarten skill again within 150 problems" in `skilltree.test.ts` fails now and then by chance, as it did once in this review (142 of 150). Measured on 3,000 players: 96.7% do, so the limit holds, but 150 players miss it in 13% of runs. With STORY-0535 too (26 skills) it is 98.6%, and a run fails in 0.2%. So land the two together.
