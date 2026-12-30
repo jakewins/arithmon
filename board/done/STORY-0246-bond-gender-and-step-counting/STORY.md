@@ -78,6 +78,6 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [x] Tests compare a monster's stats with and without a taste to upstream's numbers.
 - [x] Every new monster has a random part from 0 to 15 in each value and two tastes, and keeps them through a save and an evolution.
 - [x] A monster of an old save gets the same ones on each load, no value lower than before, and the same share of health.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

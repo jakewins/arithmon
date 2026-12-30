@@ -151,8 +151,8 @@ function deserializeMonsters(saved: SavedMonster[], seedOf: SeedOf): Monster[] {
 type SeedOf = (monster: SavedMonster) => string;
 
 /**
- * A save has no ids for monsters. The seed for a monster's traits is the player, its kind, and how many of the kind
- * came before it in the save. So each load gives the same traits, also after the party was put in another order.
+ * Saves have no monster ids, so the seed is the player, the kind, and how many of the kind came before. Each load
+ * gives the same, also when other kinds change places.
  */
 function countingSeeds(player: string): SeedOf {
   const counts = new Map<string, number>();

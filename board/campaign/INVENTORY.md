@@ -36,9 +36,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 2302 | 54 | 93 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 41 | 22 | 14 | 10 |
+| Actions | 87 | 43 | 20 | 12 | 12 |
 | Conditions | 39 | 13 | 8 | 3 | 15 |
-| Mechanics | 19 | 8 | 8 | 3 | 0 |
+| Mechanics | 19 | 8 | 9 | 2 | 0 |
 | Screens | 23 | 4 | 15 | 4 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
@@ -236,8 +236,8 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | access_pc | matches | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more |  |
 | add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
-| add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246). |
-| add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
+| add_monster | matches | 641 | paper_town, cotton_town, cotton_cafe and 47 more | No training points yet (0409). |
+| add_step_tracker | unverified | 2 | every map |  |
 | add_tech | matches | 12 | dojo2 | Techniques that our data lacks (demiurge, panjandrum) give a warning, and the battle goes on. |
 | add_tracker | unverified | 7 | cotton_town, leather_town, flower_city and 2 more |  |
 | camera_position | matches | 6 | flower_scoop, nimrod_bottom, greenwash_level3 |  |
@@ -270,7 +270,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
 | modify_bill | missing | 3 | clinics | Not registered. An event that names it breaks. |
 | modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable, which only the cathedral has (0262). Stops at 0. Upstream ends the game with an error, as the campaign asks for money that is not there (0260). |
-| modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
+| modify_monster_bond | differs | 1 | every map | No random amount and no share of the bond. The campaign uses neither. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
 | pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
@@ -286,7 +286,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | remove_monster | matches | 4 | nimrod_middle, dryadsgrove, every map and 1 more | Takes the variable that holds the monster's id. |
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
 | remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
-| remove_step_tracker | missing | 1 | every map | Registered, but only logs a warning. |
+| remove_step_tracker | unverified | 1 | every map |  |
 | remove_tech | unverified | 1 | every map |  |
 | rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse. |
 | screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
@@ -298,7 +298,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_kennel_visible | matches | 2 | every map |  |
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
 | set_mission | differs | 4 | citypark_house1, candy_house3, greenwash_level2 | It gives the mission, and again after the player deleted it. Upstream never gives one (0275). |
-| set_monster_attribute | differs | 33 | paper_town, route2, wayfarer_inn1 and 6 more | Writes to the log only. |
+| set_monster_attribute | matches | 33 | paper_town, route2, wayfarer_inn1 and 6 more | The attributes of the campaign: name, gender and acquisition. |
 | set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a part or a number of health). The campaign has none. |
 | set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a status to give). The campaign has none. |
 | set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |
@@ -359,7 +359,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | music_playing | unverified | 75 | bedroom, paper_scoop, downstairs and 71 more |  |
 | party_infected | missing | 3 | candy_town | Not registered. An event that names it breaks. |
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |
-| step_tracker | differs | 1 | every map | Always false. |
+| step_tracker | differs | 1 | every map | Real steps in every direction, saved. Upstream counts left and up backwards, adds other people's steps, and stops after a load. |
 | tile_property_updated | differs | 2 | every map | Reads a flag, not a tile. |
 | time_is | matches | 43 | paper_town, route1, cotton_town and 17 more | Every fact of the clock, with equals only: the campaign uses nothing else. Another operator is an error. |
 | tracker | unverified | 5 | leather_town, flower_city, timber_town and 1 more |  |
@@ -374,7 +374,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
 | character-paths | differs | findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around. |
 | draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
-| campaign-events | differs | maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back eight of its 25 events until their stories: 0240, 0246, 0258, 0259. |
+| campaign-events | differs | maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back two of its 25 events until their stories: 0258, 0259. |
 | event-loop | matches | Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
@@ -384,7 +384,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
-| taste-and-gender | missing | Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them. |
+| taste-and-gender | differs | src/game/model/traits.ts and bond.ts. A monster keeps its random part and its size when it evolves; upstream draws them again. The dojo cannot change a taste yet (0291), and no monster evolves by gender or bond (0258). |
 | animated-tiles | matches | Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus. |
 | placeholder-maps | matches | scripts/import-maps.ts converts 76 maps from upstream. scripts/campaign/left-out-events.yaml lists the events that it leaves out until the game can run them. |
 | data-by-hand | matches | scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in. |
@@ -400,8 +400,8 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
 | pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). |
-| party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet. |
-| monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412). |
+| party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No held items yet. |
+| monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks its origin (0412). |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |

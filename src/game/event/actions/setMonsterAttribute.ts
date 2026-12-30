@@ -5,8 +5,8 @@ import { isGender } from "../../model/traits";
 import { monsterInVariable, partyMonsterInVariable } from "../monsterVariable";
 
 /**
- * `set_monster_attribute <variable>,<attribute>,<value>` for the monster whose id is in the variable, also one of a
- * trainer. As upstream, an unknown gender or variable changes nothing, and the way it came does not set the bond.
+ * `set_monster_attribute <variable>,<attribute>,<value>`: the variable holds a monster's id. As upstream, unknown
+ * values change nothing, and an acquisition does not set the bond.
  */
 class SetMonsterAttributeAction implements EventAction {
   type = "set_monster_attribute";

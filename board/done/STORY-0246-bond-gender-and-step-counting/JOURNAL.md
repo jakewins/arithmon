@@ -64,3 +64,8 @@ health, and the save did not change.
 A trial merge has conflicts in `Monster.ts`, `save.ts`, `save.test.ts` and `formula.test.ts`. Both sides are wanted, except the old
 status fields and the old `calculateDamage` tests. `techniques.test.ts` needs `PLAIN_TRAITS` for its fixed stats. After that
 all 1368 tests passed four times.
+
+## 2026-12-30: review passed
+
+`QA.md` has the evidence. Rebased on `main` 28a543b3: `save.ts` keeps both the corrections of `main` and the steps. The review
+generated the monsters again for the 14 kinds of Route 3 and shortened three comments.

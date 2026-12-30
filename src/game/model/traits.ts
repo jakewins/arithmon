@@ -128,8 +128,8 @@ export function statsAt(slug: string, level: number, traits: Traits): MonsterSta
 }
 
 /**
- * For a monster of a save from before monsters had traits. The same seed always gives the same traits, and no stat
- * is below the one it had: the random part makes up for the cold taste, or the monster has no cold taste.
+ * For a monster saved before there were traits. The same seed gives the same traits. No stat gets lower: the random
+ * part makes up for the cold taste, or there is no cold taste.
  */
 export function traitsForOldMonster(slug: string, level: number, seed: string): Traits {
   const traits = drawTraits(slug, seededRandom(seed));
