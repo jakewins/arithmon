@@ -6,7 +6,7 @@ import { session } from "../session";
 import type { OverworldInitData } from "./OverworldScene";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { loadPO } from "../i18n";
-import { loadNeighbors } from "../world/mapFiles";
+import { loadAhead } from "../world/mapFiles";
 
 export class CutsceneScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private eventEngine!: EventEngine;
@@ -36,7 +36,7 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
     const events = loadEventsFromYaml(yamlText);
     this.eventEngine = new EventEngine(events);
     // The player's choices leave time to load the first map.
-    void loadNeighbors(this.game, events);
+    void loadAhead(this.game, events);
     this.controlsState = { locked: false, cutsceneDone: false };
     this.interactPressed = false;
     this.teleporting = false;
@@ -148,6 +148,7 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
         spawnTileX: teleport.tileX,
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
+        isNewGame: !this.callerScene,
       } satisfies OverworldInitData);
     });
   }

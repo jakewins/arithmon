@@ -1,5 +1,5 @@
 import type { Scene } from "phaser";
-import { getNpc, npcHasFacings, npcsInEvents, npcsInPictures } from "../data/npcs";
+import { allNpcs, getNpc, npcHasFacings, npcsInEvents, npcsInPictures } from "../data/npcs";
 import type { Direction, EventDef } from "./types";
 import { WALK_SPEED } from "../world/walker";
 
@@ -57,6 +57,15 @@ function battleArt(slug: string): ArtFile | undefined {
   if (!texture) return undefined;
   const path = `assets/sprites/trainers/${getNpc(slug)!.combatSheet}.png`;
   return { texture, path, frame: { frameWidth: 64, frameHeight: 64 } };
+}
+
+/** Every character picture of the game, once. */
+export function allCharacterArt(): ArtFile[] {
+  const slugs = allNpcs();
+  const files = [...slugs.map(mapArt), ...slugs.map(battleArt)].filter(
+    (file) => file !== undefined,
+  );
+  return [...new Map(files.map((file) => [file.texture, file])).values()];
 }
 
 /** The pictures of the characters that these events show. */

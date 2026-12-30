@@ -14,13 +14,7 @@ import { createAction } from "../event/registry";
 import { loadCharacterArt } from "../event/characterArt";
 import { PLAYER_SPRITE_TEMPLATES, getNpc, npcHasFacings, setNpcSprite } from "../data/npcs";
 import { getMapEntry, isKnownMap, readMapProperties } from "../data/maps";
-import {
-  getLoadedMap,
-  loadMap,
-  loadNeighbors,
-  tilemapKey,
-  tilesetTexture,
-} from "../world/mapFiles";
+import { getLoadedMap, loadMap, loadAhead, tilemapKey, tilesetTexture } from "../world/mapFiles";
 import { preloadMap } from "./MapWaitScene";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
@@ -73,6 +67,8 @@ export interface OverworldInitData {
   isArrival?: boolean;
   /** Offered to the player if the map does not load. */
   goBack?: OverworldInitData;
+  /** Nothing is lost yet if the player goes to the title screen. */
+  isNewGame?: boolean;
 }
 
 /** A walk that a debug command asked for. It takes the place of the arrow keys. */
@@ -176,8 +172,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   preload() {
-    const { goBack } = this.scene.settings.data as OverworldInitData;
-    preloadMap(this, this.mapKey, goBack);
+    const { goBack, isNewGame } = this.scene.settings.data as OverworldInitData;
+    preloadMap(this, this.mapKey, goBack ?? (this.isLoaded || isNewGame ? "title" : undefined));
 
     // Player sprite templates — all share the same 16×32 frame layout
     for (const template of PLAYER_SPRITE_TEMPLATES) {
@@ -300,7 +296,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     this.eventEngine = new EventEngine(events);
     if (this.isArrival) this.leaveClosedTile(events);
-    void loadNeighbors(this.game, events);
+    void loadAhead(this.game, events);
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });

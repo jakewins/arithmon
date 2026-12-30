@@ -56,6 +56,10 @@ export function getNpc(slug: string): NpcDef | undefined {
   return NPC_REGISTRY[slug];
 }
 
+export function allNpcs(): string[] {
+  return Object.keys(NPC_REGISTRY);
+}
+
 /** False for objects with one picture, and for characters we do not know. */
 export function npcHasFacings(slug: string): boolean {
   const npc = getNpc(slug);

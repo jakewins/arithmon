@@ -11,6 +11,9 @@ export function registerAction(type: string, factory: ActionFactory): void {
   actionRegistry.set(type, factory);
 }
 
+export const isKnownCondition = (type: string) => conditionRegistry.has(type);
+export const isKnownAction = (type: string) => actionRegistry.has(type);
+
 export function createCondition(type: string, args: string[]) {
   const factory = conditionRegistry.get(type);
   if (!factory) throw new Error(`Unknown condition type: ${type}`);

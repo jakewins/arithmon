@@ -7,7 +7,13 @@ import {
   readMapProperties,
   toMapKey,
 } from "../game/data/maps";
-import { isMapLoaded, getLoadedMap, loadMap, mapsInEvents } from "../game/world/mapFiles";
+import {
+  isMapLoaded,
+  getLoadedMap,
+  loadAhead,
+  loadMap,
+  mapsInEvents,
+} from "../game/world/mapFiles";
 import "../game/event/conditions/locationType";
 import { createCondition } from "../game/event/registry";
 import type { EventContext, EventDef } from "../game/event/types";
@@ -149,6 +155,38 @@ describe("loading a map", () => {
     expect(isMapLoaded("spyder_bedroom")).toBe(false);
     await loadMap(game, "spyder_bedroom");
     expect(isMapLoaded("spyder_bedroom")).toBe(true);
+  });
+
+  it("tries a file that never answers twice", async () => {
+    globalThis.fetch = (input, init) => {
+      asked.push(String(input));
+      return new Promise((_, reject) =>
+        init!.signal!.addEventListener("abort", () => reject(init!.signal!.reason)),
+      );
+    };
+    const failed = expect(loadMap(game, "qa_npc_stage")).rejects.toThrow("nothing arrived");
+    await vi.runAllTimersAsync();
+    await failed;
+    expect(asked).toEqual(["assets/maps/qa_npc_stage.json", "assets/maps/qa_npc_stage.json"]);
+  });
+
+  it("gets the files of all maps ahead of time, one by one, and uses those later", async () => {
+    failures["assets/events/spyder_route3.yaml"] = 2;
+    let open = 0;
+    let mostOpen = 0;
+    const answer = globalThis.fetch;
+    globalThis.fetch = async (input, init) => {
+      mostOpen = Math.max(mostOpen, ++open);
+      return answer(input, init).finally(() => open--);
+    };
+    let isDone = false;
+    void loadAhead(game, []).then(() => (isDone = true));
+    while (!isDone) await vi.advanceTimersByTimeAsync(1000);
+    expect(mostOpen).toBe(1);
+
+    globalThis.fetch = () => Promise.reject(new Error("a newer version is out"));
+    for (const mapKey of Object.keys(MAP_REGISTRY)) await loadMap(game, mapKey);
+    expect(Object.keys(MAP_REGISTRY).every(isMapLoaded)).toBe(true);
   });
 
   it("fails with the name of a map that does not exist", async () => {
