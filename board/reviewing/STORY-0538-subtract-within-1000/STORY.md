@@ -69,9 +69,9 @@ Stories 0500-0506, 0537. In the 2.NBT lane, do one story at a time, in number or
 
 ## Acceptance criteria
 
-- [ ] 45-55% of the problems are minus.
-- [ ] A new ten, a new hundred, a ten to take apart and a hundred to take apart are each 18-27%. The hardest kinds are 7-13% together. The story asked for more of them before, but the coordinator wants them rare for a child in first grade.
-- [ ] Hint steps are right for 10,000 random problems, including numbers with a 0 in the tens place.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.NBT.B.7-new-tens` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] 45-55% of the problems are minus.
+- [x] A new ten, a new hundred, a ten to take apart and a hundred to take apart are each 18-27%. The hardest kinds are 7-13% together. The story asked for more of them before, but the coordinator wants them rare for a child in first grade.
+- [x] Hint steps are right for 10,000 random problems, including numbers with a 0 in the tens place.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.NBT.B.7-new-tens` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

@@ -431,8 +431,8 @@ export function falseStatements(text: string, answer: string): string[] {
   });
   check(/(\d+) and (\d+) more is (\d+)/g, adds);
   check(
-    /(\d+) (?:hundred|ten)s? (and|take away) 1(?: more)?\s+is (\d+) (?:hundred|ten)/g,
-    ([a, word, b]) => Number(a) + (word === "and" ? 1 : -1) === Number(b),
+    /(\d+) (?:hundred|ten)s? (and|take away) (\d+)(?: more)?\s+is (\d+) (?:hundred|ten)/g,
+    ([a, word, n, b]) => Number(a) + (word === "and" ? 1 : -1) * Number(n) === Number(b),
   );
   check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
   check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
