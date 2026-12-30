@@ -166,12 +166,15 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     ([start, , steps], _, [, , way]) => (way === "on" ? start + steps : start - steps),
   ],
   [
-    /^(Count by ones:|Which number is missing\?|Count back by ones:|Count by tens:)\n(.+)$/,
-    (_, __, [, title, row]) => {
-      const step = title.includes("back") ? -1 : title.includes("tens") ? 10 : 1;
-      const fits = Array.from({ length: 121 }, (_, n) => n).filter((n) => {
-        const numbers = row.split(", ").map((part) => (part === "?" ? n : Number(part)));
-        return numbers.every((number, i) => i === 0 || number - numbers[i - 1] === step);
+    /^(?:Which number is missing\?|Count (by|back by) (ones|fives|tens|hundreds):)\n(.+)$/,
+    (_, __, [, way, name, row]) => {
+      const size = { ones: 1, fives: 5, tens: 10, hundreds: 100 }[name];
+      const known = row.split(", ").map(Number);
+      const fits = Array.from({ length: 1001 }, (_, n) => n).filter((n) => {
+        const numbers = known.map((number) => (isNaN(number) ? n : number));
+        const step = numbers[1] - numbers[0];
+        const isNamed = size === undefined || step === (way === "by" ? size : -size);
+        return isNamed && numbers.every((number, i) => i === 0 || number - numbers[i - 1] === step);
       });
       if (fits.length !== 1) throw new Error(`${fits.length} answers`);
       return fits[0];
@@ -314,6 +317,7 @@ export function falseStatements(text: string, answer: string): string[] {
   check(/(\d+) tens? take away (\d+) tens?\s+is (\d+) tens?/g, ([a, b, left]) => {
     return Number(a) - Number(b) === Number(left);
   });
+  check(/(\d+) and (\d+) more is (\d+)/g, adds);
   check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
   check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
   check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {
