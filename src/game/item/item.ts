@@ -21,16 +21,22 @@ export type ItemEffect =
   /** Removes every status. */
   | { type: "restore" }
   | { type: "capture" }
+  /** Takes away the obstacle in front of the player. `doneText` is the message for it. */
+  | { type: "remove_entity"; doneText: string }
+  | { type: "fishing" }
   /** An effect that we do not have yet, in upstream's words. */
   | { type: "unbuilt"; upstream: string };
 
-/** What must be true of a monster before the item can be used on it. */
+/** What must be true before the item can be used: of a monster, or for a tool of the tile in front. */
 export type ItemCondition =
   | { type: "hp"; operator: "<" | ">" | "=="; ratio: number }
   | { type: "fainted" }
   | { type: "has_status" }
   | { type: "wild" }
   | { type: "not_threat" }
+  /** The character there has this picture. */
+  | { type: "facing_sprite"; sprite: string }
+  | { type: "facing_water" }
   /** Only on items whose effect we do not have yet. */
   | { type: "unbuilt"; upstream: string };
 

@@ -30,7 +30,14 @@ import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble"
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
 import { followPlayer } from "../event/actions/cameraPosition";
-import { DIRECTIONS, buildCollision, type Collision, type Tile } from "../world/collision";
+import {
+  DIRECTIONS,
+  buildCollision,
+  neighbor,
+  openObstacle,
+  type Collision,
+  type Tile,
+} from "../world/collision";
 import {
   RUN_SPEED,
   WALK_SPEED,
@@ -45,6 +52,8 @@ import {
   type Surroundings,
   type Walker,
 } from "../world/walker";
+import type { ItemDef } from "../item/item";
+import { toolActions, type FacingTile } from "../item/tool";
 import { preloadWindowArt } from "../event/ui/window";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
@@ -668,7 +677,12 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const { tileX, tileY } = this.playerWalker;
     const isMap = (mapKey: string) =>
       isKnownMap(mapKey) && !(this.isLoaded && mapKey in CUT_OFF_MAPS);
-    const tile = rescueTile(this.collision, events, { x: tileX, y: tileY }, isMap);
+    // No event has run yet, so an obstacle that the player opened before is still closed.
+    const opened = buildCollision(getLoadedMap(this.mapKey).tiled);
+    for (const { type, args } of events.flatMap((event) => event.actions)) {
+      if (type === "remove_collision") openObstacle(opened, args[0]);
+    }
+    const tile = rescueTile(opened, events, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(
       `${this.mapKey}: no way out from ${tileX},${tileY}, so moved to ${tile.x},${tile.y}`,
@@ -690,6 +704,20 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private playerTile() {
     const { tileX, tileY } = this.playerWalker;
     return { tileX, tileY };
+  }
+
+  facingTile(): FacingTile {
+    const { x, y } = neighbor(restTile(this.playerWalker), this.playerWalker.facing);
+    const npc = [...this.npcs.values()].find(({ tileX, tileY }) => tileX === x && tileY === y);
+    return {
+      character: npc && { slug: npc.slug, spritesheet: getNpc(npc.slug)?.spritesheet },
+      isWater: this.collision.water.has(`${x},${y}`),
+    };
+  }
+
+  /** Use a sledgehammer, a rod and the like on the tile in front, when the map goes on. */
+  useTool(item: ItemDef): void {
+    this.eventEngine.runActions(item.slug, toolActions(item, this.facingTile()));
   }
 
   /** Save where the player stands, as the pause menu's Save does upstream. */

@@ -1,4 +1,5 @@
 /** Compares monsters, techniques, items and other records the campaign uses. */
+import { fishingTable } from "./fishing";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { MUSIC_FILES, SOUND_FILES } from "../../src/game/data/audio";
@@ -234,6 +235,10 @@ function ourConditionText(c: ItemCondition): string {
       return "wild_monster";
     case "not_threat":
       return "base species !threat";
+    case "facing_sprite":
+      return `facing_sprite ${c.sprite}`;
+    case "facing_water":
+      return "facing_tile surfable";
     case "unbuilt":
       return c.upstream;
     default:
@@ -425,6 +430,9 @@ export function buildCatalog(events: Placed) {
       addMonster(m.monster, maps[0]);
       m.held_items?.forEach((i) => uses.item.add(i.item_slug, maps[0]));
     }
+  }
+  for (const [slug, maps] of uses.item.slugs()) {
+    for (const { slug: fish } of fishingTable(slug) ?? []) addMonster(fish, maps[0]);
   }
   // slugs() is a snapshot, so follow evolutions with a queue of our own.
   const queue = uses.monster.slugs().map(([slug, maps]) => ({ slug, map: maps[0] }));

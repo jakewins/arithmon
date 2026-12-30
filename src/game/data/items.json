@@ -309,14 +309,12 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "fishing"
+        "type": "fishing"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "facing_tile surfable"
+        "type": "facing_water"
       }
     ],
     "buyPrice": 0,
@@ -1068,14 +1066,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "remove_entity"
+        "type": "remove_entity",
+        "doneText": "spyder_successful_boulder"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "facing_sprite boulder"
+        "type": "facing_sprite",
+        "sprite": "boulder"
       }
     ],
     "buyPrice": 0,

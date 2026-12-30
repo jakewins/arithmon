@@ -121,3 +121,10 @@ events:
       - not has_item player,aardant
     actions:
       - create_npc spyder_screen,5,14
+  Remove Screen:
+    x: 0
+    y: 13
+    conditions:
+      - is has_item player,aardant
+    actions:
+      - remove_collision screen

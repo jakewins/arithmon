@@ -27,6 +27,7 @@ interface ItemRecord {
   usable_in: string[];
   effects: Rule[];
   conditions?: Rule[];
+  use_success: string;
   behaviors: Partial<Record<"consumable" | "visible" | "throwable" | "resellable", boolean>>;
 }
 interface BallRecord {
@@ -47,13 +48,14 @@ function ruleText(rule: Rule): string {
   );
 }
 
-function toItemEffect(rule: Rule): ItemEffect {
+function toItemEffect(rule: Rule, doneText: string): ItemEffect {
   const text = ruleText(rule);
   const [amount, unit] = rule.parameters ?? [];
   if (rule.type === "heal" && (unit === "fixed" || unit === "percentage")) {
     return { type: "heal", amount: Number(amount), unit };
   }
-  if (text === "restore" || text === "capture") return { type: text };
+  if (text === "restore" || text === "capture" || text === "fishing") return { type: text };
+  if (text === "remove_entity") return { type: text, doneText };
   return { type: "unbuilt", upstream: text };
 }
 
@@ -67,6 +69,8 @@ function toItemCondition(rule: Rule): ItemCondition {
   if (text === "has_status") return { type: "has_status" };
   if (text === "wild_monster") return { type: "wild" };
   if (text === "base species !threat") return { type: "not_threat" };
+  if (rule.type === "facing_sprite") return { type: "facing_sprite", sprite: operator };
+  if (text === "facing_tile surfable") return { type: "facing_water" };
   return { type: "unbuilt", upstream: text };
 }
 
@@ -84,7 +88,7 @@ function textOf(key: string): string {
 }
 
 function toItemDef(record: ItemRecord): ItemDef {
-  const effects = record.effects.map(toItemEffect);
+  const effects = record.effects.map((rule) => toItemEffect(rule, record.use_success));
   const conditions = (record.conditions ?? []).map(toItemCondition);
   const isBuilt = effects.every((e) => e.type !== "unbuilt");
   if (isBuilt && conditions.some((c) => c.type === "unbuilt")) {

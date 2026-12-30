@@ -44,15 +44,17 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
-- [ ] Break a boulder, leave, come back, reload: it is still gone.
-- [ ] Tools are refused where upstream refuses them.
-- [ ] Fishing works facing water and nowhere else.
-- [ ] While fishing a short line of text shows for the 4.5 seconds, and no key does anything.
-- [ ] Drokoro and Volcoli are gone for good after a win, a loss, a catch and running away.
+- [x] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
+- [x] Break a boulder, leave, come back, reload: it is still gone.
+- [x] Tools are refused where upstream refuses them.
+- [x] Fishing works facing water and nowhere else.
+- [x] While fishing a short line of text shows for the 4.5 seconds, and no key does anything.
+- [x] Drokoro and Volcoli are gone for good after a win, a loss, a catch and running away.
+- [x] In Dragon's Cave and Dryad's Grove the tiles of Drokoro and Volcoli open once they are gone, and the way behind Drokoro too. This holds after save and
+      load, and `qa/walkability.ts` finds no differences, open and closed.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator
 

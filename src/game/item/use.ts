@@ -36,6 +36,8 @@ export function canUseItem(item: ItemDef, target: Monster, isWildEnemy = false):
         return isWildEnemy;
       case "not_threat":
         return !isThreat(target);
+      case "facing_sprite":
+      case "facing_water":
       case "unbuilt":
         return false;
     }
@@ -75,6 +77,8 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
         result.success = true;
         break;
       case "capture":
+      case "remove_entity":
+      case "fishing":
       case "unbuilt":
         throw new Error(`${item.slug} is not for a monster of the party`);
     }

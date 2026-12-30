@@ -5,6 +5,7 @@ import { DialogBox } from "../event/ui/dialogBox";
 import { bagPages, battleBag, worldBag, type BagEntry } from "../item/bag";
 import { removeItem, type Inventory } from "../item/inventory";
 import type { ItemDef } from "../item/item";
+import { isTool, toolProblem } from "../item/tool";
 import { applyItemResult, canUseItem, itemProblem, itemResult, itemResultText } from "../item/use";
 import type { Monster } from "../model/Monster";
 import { session } from "../session";
@@ -13,6 +14,7 @@ import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
 import { onMenuKey, type MenuKey } from "../ui/keys";
 import { NumberPicker } from "../ui/pcScreens";
 import { addText, SMALL, withWrap } from "../ui/textStyle";
+import type { OverworldScene } from "./OverworldScene";
 
 /** Upstream plays it when the cursor moves or you choose. Turning a page or going back is silent. */
 const MENU_SOUND = "sound_menu_select";
@@ -199,7 +201,9 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
         break;
       case "confirm":
         this.closeConfirm();
-        if (view.selected === 0) this.openTargets(view.item);
+        if (view.selected !== 0) break;
+        if (isTool(view.item)) this.useTool(view.item);
+        else this.openTargets(view.item);
         break;
       case "target":
         playSound(MENU_SOUND);
@@ -253,7 +257,9 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
       this.closeBattle({ type: "capture", itemSlug: item.slug });
       return;
     }
-    const problem = itemProblem(item, this.party, this.battle ? "combat" : "overworld");
+    const problem = isTool(item)
+      ? toolProblem(item, this.map.facingTile())
+      : itemProblem(item, this.party, this.battle ? "combat" : "overworld");
     if (problem) {
       const box = new DialogBox(this, [problem]);
       box.start();
@@ -291,10 +297,23 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     applyItemResult(target, result);
     if (item.consumable) removeItem(session.player.inventory, item.slug);
     debugBridge.emit("bag_use_item", { item: item.slug, target: target.slug, targetIndex });
+    this.returnToMap(itemResultText(result));
+  }
 
+  private useTool(item: ItemDef) {
+    debugBridge.emit("bag_use_item", { item: item.slug });
+    this.map.useTool(item);
+    this.returnToMap();
+  }
+
+  private get map(): OverworldScene {
+    return this.scene.get("OverworldScene") as OverworldScene;
+  }
+
+  private returnToMap(message?: string) {
     debugBridge.emit("pause_menu_closed", {});
     this.scene.stop("PauseMenuScene");
-    this.scene.resume("OverworldScene", { message: itemResultText(result) });
+    this.scene.resume("OverworldScene", { message });
     this.stop();
   }
 

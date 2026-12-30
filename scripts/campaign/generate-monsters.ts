@@ -14,6 +14,7 @@ import { parse } from "yaml";
 import type { MonsterEvolution, MonsterDef } from "../../src/game/data/monsters";
 import type { EncounterEntry } from "../../src/game/data/encounters";
 import { techniqueKey } from "../../src/game/data/techniques";
+import { fishingTable } from "./fishing";
 import { readMessages } from "./ours";
 import { MOD, ROOT, readDb } from "./upstream";
 
@@ -187,13 +188,17 @@ function monstersSource(slugs: string[]): string {
     )};`;
 }
 
-function encountersSource(slugs: string[]): string {
+function encountersSource(slugs: string[], items: string[]): string {
   const db = readDb<EncounterRecord>("encounter");
   const tables = [...slugs].sort().map((slug): [string, unknown] => {
     const { monsters, ...rest } = find(db, slug);
     rejectUnknown(rest, ["slug"], slug);
     return [slug, monsters.map((row) => toEncounterEntry(row, slug))];
   });
+  for (const item of items) {
+    const caught = fishingTable(item);
+    if (caught) tables.push([item, caught]);
+  }
   return `${HEADER}
     import type { EncounterEntry } from "../encounters";
 
@@ -203,14 +208,15 @@ function encountersSource(slugs: string[]): string {
 async function main(): Promise<void> {
   const inventory = JSON.parse(
     readFileSync(join(ROOT, "board/campaign/inventory.json"), "utf8"),
-  ) as { catalog: Record<"monsters" | "encounters", { slug: string }[]> };
-  const slugsOf = (kind: "monsters" | "encounters") => inventory.catalog[kind].map((e) => e.slug);
+  ) as { catalog: Record<"monsters" | "encounters" | "items", { slug: string }[]> };
+  const slugsOf = (kind: "monsters" | "encounters" | "items") =>
+    inventory.catalog[kind].map((e) => e.slug);
 
   const monsters = slugsOf("monsters");
   const data = "src/game/data/generated";
   const sources = {
     [`${data}/monsters.ts`]: monstersSource(monsters),
-    [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters")),
+    [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters"), slugsOf("items")),
     [`${data}/techniqueTiming.ts`]: timingSource(),
   };
   const files = new Map<string, Buffer>();

@@ -99,7 +99,10 @@ actions:
     { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
   open_journal: { status: matches, note: "Does not mark the monster as seen, as upstream." }
   open_shop:
-    { status: matches, note: "The menus of the campaign: both_item and buy_monster, and buy_item and sell_item." }
+    {
+      status: matches,
+      note: "The menus of the campaign: both_item and buy_monster, and buy_item and sell_item.",
+    }
   pathfind:
     {
       status: matches,
@@ -115,6 +118,9 @@ actions:
       status: matches,
       note: "The player's volume also applies in battle, where upstream ignores it.",
     }
+  remove_collision: { status: matches }
+  play_tile_animation:
+    { status: matches, note: "If the picture does not load, the event goes on without it." }
   play_sound: { status: matches, note: "The campaign's one sound here is coinecho." }
   random_integer: { status: matches }
   set_random_variable: { status: matches }
@@ -140,7 +146,11 @@ actions:
       note: "SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse.",
     }
   screen_transition: { status: matches }
-  set_bill: { status: differs, note: "Keeps the amount only. No bill is ever above 0: healing is free on purpose (0262). The bank app would show one." }
+  set_bill:
+    {
+      status: differs,
+      note: "Keeps the amount only. No bill is ever above 0: healing is free on purpose (0262). The bank app would show one.",
+    }
   set_bubble:
     {
       status: differs,
@@ -153,8 +163,13 @@ actions:
     }
   set_economy: { status: matches, note: "All shops of the campaign, from upstream's data." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
-  set_monster_health: { status: differs, note: "No second argument (a part or a number of health). The campaign has none." }
-  set_monster_status: { status: differs, note: "No second argument (a status to give). The campaign has none." }
+  set_monster_health:
+    {
+      status: differs,
+      note: "No second argument (a part or a number of health). The campaign has none.",
+    }
+  set_monster_status:
+    { status: differs, note: "No second argument (a status to give). The campaign has none." }
   set_party_status:
     {
       status: matches,
@@ -196,7 +211,8 @@ conditions:
   char_at: { status: matches, note: "The player only. No campaign event asks about another." }
   char_exists: { status: matches }
   char_facing: { status: matches }
-  char_facing_char: { status: matches, note: "The first character is always the player, as in the campaign." }
+  char_facing_char:
+    { status: matches, note: "The first character is always the player, as in the campaign." }
   char_facing_tile:
     { status: differs, note: "Ignores a tile kind such as surfable. One campaign event uses it." }
   char_moved:
@@ -280,7 +296,7 @@ mechanics:
   item-effects:
     {
       status: differs,
-      note: "Healing, reviving, curing and catching match. An item with another effect (morphs, technique machines, boosts, experience, fishing, tools) says that it has no effect yet.",
+      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet.",
     }
   npc-wander:
     {
@@ -378,10 +394,13 @@ screens:
       note: "SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen.",
     }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
-  monster-storage:
-    { status: differs, note: "Deliberate differences: 0248." }
+  monster-storage: { status: differs, note: "Deliberate differences: 0248." }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
-  phone: { status: differs, note: "The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415)." }
+  phone:
+    {
+      status: differs,
+      note: "The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415).",
+    }
   missions: { status: missing, note: "states/mission.py" }
   trading: { status: missing, note: "states/transition_trading.py" }
   daycare: { status: missing, note: "states/daycare.py" }

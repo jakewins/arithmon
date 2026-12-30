@@ -43,9 +43,7 @@ events:
 
   # The screen NPC is a static prop sitting on top of an existing collision
   # rect (key=screen) at tiles (7,17)-(8,18). The prop is visual; the
-  # collision rect is what actually blocks the doorway. Upstream's
-  # `Remove Screen` event drops the rect via `remove_collision screen` once
-  # `omnichannel1wall:yes` is set — see TODO on that event below.
+  # collision rect is what actually blocks the doorway. `Remove Screen` opens it.
   Create Screen:
     conditions:
       - not char_exists spyder_screen
@@ -178,13 +176,12 @@ events:
     actions:
       - random_encounter spyder_omnichannel,0.6
 
-  # TODO(STORY-0215 follow-up): port upstream `Remove Screen` (object id 51)
-  # — needs a `remove_collision <key>` action handler. Today our engine
-  # doesn't track collision-rect keys, so we cannot remove the static screen
-  # blocker once the omnichannel2 puzzle is solved. Without it, the puzzle is
-  # unwinnable — but the `omnichannel1wall:yes` flag is also unset anywhere
-  # in our codebase yet, so this is dormant content. Revisit when omnichannel2
-  # is ported.
+  # Upstream object id 51.
+  Remove Screen:
+    conditions:
+      - is variable_set omnichannel1wall:yes
+    actions:
+      - remove_collision screen
 
   # --- Map connections ---
 

@@ -857,6 +857,13 @@ events:
       - not variable_set dryadsgrovevolcoli:yes
     actions:
       - create_npc spyder_volcoli,6,19
+  Remove Volcoli:
+    x: 1
+    y: 19
+    conditions:
+      - is variable_set dryadsgrovevolcoli:yes
+    actions:
+      - remove_collision volcoli
   Teleport to Cotton Tunnel:
     x: 36
     y: 35

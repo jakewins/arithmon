@@ -394,6 +394,13 @@ events:
       - not variable_set dragonscavedrokoro:yes
     actions:
       - create_npc spyder_drokoro,12,4
+  Remove Drokoro:
+    x: 10
+    y: 1
+    conditions:
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - remove_collision drokoro
   Encounters:
     x: 1
     y: 13

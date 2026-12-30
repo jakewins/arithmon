@@ -120,6 +120,9 @@ import "./actions/removeTech";
 import "./actions/setPartyStatus";
 import "./actions/updateTileProperties";
 import "./actions/stubs";
+import "./actions/fish";
+import "./actions/removeCollision";
+import "./actions/playTileAnimation";
 import "./conditions/hasTuxepedia";
 import "./conditions/checkMaxTech";
 import "./conditions/tilePropertyUpdated";
@@ -153,8 +156,12 @@ export class EventEngine {
 
   /** Show a text to the player as an event of its own. */
   showText(text: string): void {
-    const actions = [{ type: "dialog", args: [text] }];
-    this.running.push(new RunningEvent({ id: -1, name: "text", conditions: [], actions }));
+    this.runActions("text", [{ type: "dialog", args: [text] }]);
+  }
+
+  /** Run these once, as an event of its own. */
+  runActions(name: string, actions: ActionDef[]): void {
+    this.running.push(new RunningEvent({ id: -1, name, conditions: [], actions }));
   }
 
   /** True while a screen of an event holds the keys. */

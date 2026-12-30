@@ -51,6 +51,8 @@ interface Region {
   exitFrom: Direction[];
   /** The tile carries a character on: in this direction, or straight on if there are more. */
   endure: Direction[];
+  /** The name of an obstacle that an event can open. */
+  key?: string;
 }
 
 export interface Collision {
@@ -60,6 +62,8 @@ export interface Collision {
   regions: Map<string, Region>;
   /** Thin walls, as "x,y,dir" for each step that they block. */
   walls: Set<string>;
+  /** The water tiles, by "x,y". */
+  water: Set<string>;
 }
 
 /** When more than one arrow key is held, the last of these wins, as upstream. */
@@ -97,6 +101,7 @@ export function buildCollision(map: TiledMap): Collision {
   const regions = new Map<string, Region>();
   const closedSurfaces: string[] = [];
   const walls = new Set<string>();
+  const water = new Set<string>();
 
   for (const layer of map.layers) {
     if (layer.type !== "tilelayer" || layer.visible === false) continue;
@@ -106,6 +111,7 @@ export function buildCollision(map: TiledMap): Collision {
       const key = keyOf({ x: i % map.width, y: Math.floor(i / map.width) });
       const region = toRegion(props);
       if (region) regions.set(key, region);
+      if (props.surfable !== undefined) water.add(key);
       if (props.surfable !== undefined && Number(props.surfable) === 0) closedSurfaces.push(key);
     });
   }
@@ -127,7 +133,7 @@ export function buildCollision(map: TiledMap): Collision {
   }
 
   for (const key of closedSurfaces) if (!regions.has(key)) regions.set(key, SOLID);
-  return { width: map.width, height: map.height, regions, walls };
+  return { width: map.width, height: map.height, regions, walls, water };
 }
 
 function movementOf(map: TiledMap, id: number): MovementProperties | undefined {
@@ -150,7 +156,17 @@ function toRegion(props: MovementProperties): Region | undefined {
         : enterFrom,
     exitFrom,
     endure: toDirections(endure),
+    ...(key ? { key } : {}),
   };
+}
+
+/** Open the closed tiles that have this name. */
+export function openObstacle(collision: Collision, name: string): void {
+  for (const region of collision.regions.values()) {
+    if (region.key !== name) continue;
+    region.enterFrom = region.exitFrom = DIRECTIONS;
+    region.endure = [];
+  }
 }
 
 function toDirections(text = ""): Direction[] {

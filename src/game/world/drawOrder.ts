@@ -6,6 +6,8 @@
 /** From back to front. Text boxes and menus are at 100 and up. */
 const GROUND_DEPTH = 0;
 const STANDING_DEPTH = 1;
+/** An animation on a tile covers all who stand on the map. */
+export const ANIMATION_DEPTH = 3;
 export const BUBBLE_DEPTH = 40;
 export const TINT_DEPTH = 50;
 export const FADE_DEPTH = 55;
