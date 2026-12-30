@@ -32,7 +32,7 @@ import {
   screenshot,
   teleport,
 } from "./harness";
-import { playBattle } from "./battle";
+import { money, playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface NpcSnap {
@@ -100,10 +100,14 @@ async function waitForTrainerBattle(page: Page, npc: string, timeoutMs = 30_000)
 const MONSTERS = [{ slug: "rockitten", level: 16 }];
 
 /** Win the open battle and check the prize. */
-async function winTrainerBattle(page: Page, prize: string): Promise<void> {
+async function winTrainerBattle(page: Page, prize: number): Promise<void> {
+  const moneyBefore = await money(page);
   const { texts, recharges } = await playBattle(page);
   const end = texts[texts.length - 1];
-  assert(end.includes(`has won and received ${prize}!`), `unexpected last text: ${end}`);
+  const text = `has won and received $${String(prize).padStart(4)}`;
+  assert(end.includes(`${text}!`), `unexpected last text: ${end}`);
+  const paid = (await money(page)) - moneyBefore;
+  assert(paid === prize, `expected a prize of ${prize}, got ${paid}`);
   console.log(`  won with ${recharges} problems`);
 }
 
@@ -168,7 +172,7 @@ async function testRoddickInteract(): Promise<void> {
       `expected Roddick party = [spighter L8], got ${JSON.stringify(party)}`,
     );
 
-    await winTrainerBattle(page, "$  80");
+    await winTrainerBattle(page, 80);
     await flushDialogs(page);
     await waitForIdle(page);
 
@@ -229,7 +233,7 @@ async function testMarionSightLine(): Promise<void> {
 
     await screenshot(page, "route2-marion-sightline");
 
-    await winTrainerBattle(page, "$ 140");
+    await winTrainerBattle(page, 140);
     await flushDialogs(page);
     await waitForIdle(page);
 
@@ -287,7 +291,7 @@ async function testGrafSightLineAndPostTalk(): Promise<void> {
       `expected Graf party = [cardiling L7, cataspike L5, cataspike L5], got ${JSON.stringify(party)}`,
     );
 
-    await winTrainerBattle(page, "$ 170");
+    await winTrainerBattle(page, 170);
     await flushDialogs(page);
     await waitForIdle(page);
 

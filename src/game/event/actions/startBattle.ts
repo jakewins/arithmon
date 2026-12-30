@@ -119,12 +119,6 @@ class StartBattleAction implements EventAction {
       ctx.session.npcParties.delete(this.npcSlug);
 
       this.done = true;
-
-      // As upstream's `spyder.yaml`: no whiteout under a lock, where the story goes on (first fight).
-      const allFainted = session.player.monsters.every((m) => m.fainted);
-      if (allFainted && !ctx.controls.locked) {
-        (ctx.scene as { triggerWhiteout?: () => void }).triggerWhiteout?.();
-      }
     });
   }
 

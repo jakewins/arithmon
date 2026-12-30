@@ -76,12 +76,6 @@ class RandomEncounterAction implements EventAction {
 
     ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {
       this.done = true;
-
-      // Check for whiteout — all party monsters fainted
-      const allFainted = session.player.monsters.every((m) => m.fainted);
-      if (allFainted) {
-        (ctx.scene as { triggerWhiteout?: () => void }).triggerWhiteout?.();
-      }
     });
   }
 

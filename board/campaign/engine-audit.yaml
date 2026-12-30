@@ -209,7 +209,7 @@ mechanics:
   whiteout:
     {
       status: unverified,
-      note: "teleport_faint exists, but the campaign event that calls it is not loaded.",
+      note: "src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in every case and has no fade; not compared with upstream yet (0239).",
     }
   day-night:
     {

@@ -34,6 +34,21 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - After a lost trainer battle nothing of the victory happens: no reward, no story mark, no scene. Upstream's events run on during the fade and give them (`baseline/event/whiteout`). That is plainly a fault, so we don't copy it. The trainer can be fought again.
 
+## Already there
+
+STORY-0249 built the rule of the file's event "Teleport Faint" in `src/game/event/whiteout.ts`, with
+`src/__tests__/whiteout.test.ts` and `qa/lost-battles-test.ts`. When the file is loaded, let its event take over and remove
+the rule, or the whiteout comes twice. Keep these points:
+
+- `OverworldScene.update` tests the rule before the events run. If the file's event starts beside the others, a lost event
+  without a lock runs its next action first: Roddick talks, and Billie on Route 2 counts as beaten.
+- That order also keeps rewards from a lost battle. It cannot under a lock, where the event goes on: Beaverbrook in the radio
+  tower. No event ported so far gives anything there, and a test in `whiteout.test.ts` fails if a new one does. This story
+  decides how such an event stops. Billie's first fight must still go on after a loss.
+- The party is healed at once, health and statuses, also in a clinic. Upstream leaves that to the nurse in a clinic.
+- Without a stored place the player wakes in `spyder_bedroom` at (3,4), the place that the first fight stores.
+- There is no whiteout in a clinic, as in the file.
+
 ## Baselines to capture
 
 - `baseline/event/whiteout`
@@ -46,7 +61,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] Deferred from STORY-0241: fact B8 of `baseline/npc/spyder_route2_roddick` passes. After losing to him the player is moved away and he says nothing.
-- [ ] A lost battle never leaves the player hidden, locked, or in the middle of a scene, also when no faint point is set. Today `triggerWhiteout()` then only heals.
+- [ ] A lost battle never leaves the player hidden, locked, or in the middle of a scene, also when no faint point is set.
 - [ ] Lose to Billie in Paper Town and to a wild monster on Route 1. Both times the player wakes where upstream puts them and can walk on.
 - [ ] The campaign file's events run after a map change and after loading a save.
 - [ ] No event from the file logs an unknown name except those owned by later stories. The story journal lists them with their story.

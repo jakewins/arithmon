@@ -154,6 +154,11 @@ export class EventEngine {
     );
   }
 
+  /** Upstream's WorldState: no dialog, battle, menu or lock is open. One that just ended is closed. */
+  get isWorldOnTop(): boolean {
+    return this.screens.every((s) => s.action?.done);
+  }
+
   update(ctx: EventContext, dt: number): void {
     // A press goes to the top screen only, before any condition is checked. Events see it if
     // nothing is open and nothing is locked.

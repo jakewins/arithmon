@@ -1,6 +1,7 @@
 import { Scene } from "phaser";
 import { Monster, getLeadMonster } from "../model/Monster";
 import { EventEngine } from "../event/engine";
+import { mustWhiteOut, whiteOut } from "../event/whiteout";
 import { session } from "../session";
 import type {
   Direction,
@@ -445,6 +446,15 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   update(_time: number, delta: number) {
     if (this.inCombat) return;
+    if (!this.teleporting && mustWhiteOut(session, this.eventEngine)) {
+      const { mapKey, tileX, tileY } = whiteOut(session);
+      this.scene.restart({
+        mapKey,
+        spawnTileX: tileX,
+        spawnTileY: tileY,
+      } satisfies OverworldInitData);
+      return;
+    }
 
     // Same order as upstream: a step ends, the events of the tile see it, then the next step starts.
     // So an event that takes control holds the player on its tile.
@@ -755,29 +765,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // Listen for combat scene to stop, then handle post-combat
     this.scene.get("CombatScene").events.once("shutdown", () => {
       this.inCombat = false;
-
-      // Check for whiteout — all party monsters fainted
-      const allFainted = session.player.monsters.every((m) => m.fainted);
-      if (allFainted) {
-        this.triggerWhiteout();
-      }
     });
-  }
-
-  triggerWhiteout() {
-    // Heal all party monsters to full
-    for (const m of session.player.monsters) {
-      m.currentHp = m.maxHp;
-    }
-
-    // Teleport to faint location if set
-    const ft = session.faintTeleport;
-    if (ft) {
-      this.scene.restart({
-        mapKey: ft.mapKey,
-        spawnTileX: ft.tileX,
-        spawnTileY: ft.tileY,
-      } satisfies OverworldInitData);
-    }
   }
 }

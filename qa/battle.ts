@@ -138,3 +138,8 @@ export async function playBattle(
   }
   throw new Error(`The battle did not end. Its texts: ${JSON.stringify(played.texts)}`);
 }
+
+/** The player's money, read from the session. */
+export async function money(page: Page): Promise<number> {
+  return page.evaluate(() => (window.A!.getState() as any).session.money);
+}

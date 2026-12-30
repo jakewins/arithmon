@@ -73,7 +73,9 @@ Evidence is the output of `capture.py` with the part in brackets.
 ### Swapping
 
 - **B13** TUXEMON is grey when no other monster can fight [run, faint], and else opens the party, where the monster in
-  battle is grey (swap_party.png).
+  battle is grey (swap_party.png). It is grey too with exactly two monsters that can both fight, and open with three
+  [seen by the reviewer of STORY-0249]: `can_swap_any` counts the monsters of both sides in battle
+  (tuxemon/states/combat_menus.py).
 - **B14** The text is "Go Budaye!", then "Red sent out Budaye!". The foe's attack hits the new monster (`mechanic/experience`
   [share]). In the first turn the second text is left out [swap].
 
@@ -103,6 +105,7 @@ Evidence is the output of `capture.py` with the part in brackets.
 
 Do not report these: techniques cost Dark Power and have no recharge for the player; RECHARGE in the menu and
 the math problems. The foe has no Dark Power, and picks as in B7.
+A party of two may swap: upstream's grey menu there is a slip (B13).
 
 ## Assets
 

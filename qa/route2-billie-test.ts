@@ -39,7 +39,7 @@ import {
   teleport,
   setVariable,
 } from "./harness";
-import { playBattle } from "./battle";
+import { money, playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface NpcSnap {
@@ -54,11 +54,25 @@ interface PlayerState {
   controls?: { locked?: boolean };
   player?: { tileX: number; tileY: number; facing: string };
   npcs?: NpcSnap[];
-  session?: { variables?: Record<string, string> };
+  session?: {
+    variables?: Record<string, string>;
+    monsters?: { currentHp: number; maxHp: number }[];
+  };
 }
+
+/** Not where an old save without a place wakes, so that this checks the stored one. */
+const WHITEOUT_PLACE = { mapKey: "spyder_healing_center", tileX: 6, tileY: 7 };
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(`Assertion failed: ${msg}`);
+}
+
+/** As the nurse does, which setupGame skips. */
+async function setWhiteoutPlace(page: Page): Promise<void> {
+  await page.evaluate(async (place) => {
+    const { session } = await import("/src/game/session.ts" as string);
+    session.faintTeleport = place;
+  }, WHITEOUT_PLACE);
 }
 
 /** Press interact while a dialog is open until it closes or `maxPresses` exhausted. */
@@ -231,6 +245,7 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
 
     await screenshot(page, "route2-billie-prebattle");
 
+    const moneyBefore = await money(page);
     const { texts, recharges } = await playBattle(page);
     assert(recharges > 0, "expected the Dark Power to run out against three monsters");
     // Levels 6, 6 and 3, times 10.
@@ -239,6 +254,8 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
       end.endsWith("has won and received $ 150!\nBillie has been defeated!"),
       `unexpected last text: ${end}`,
     );
+    const paid = (await money(page)) - moneyBefore;
+    assert(paid === 150, `expected a prize of 150, got ${paid}`);
 
     // Post-battle dialog (spyder_route2_billie2), then Billie walks back to
     // (3,15) and despawns; `route2billie:yes` is set last.
@@ -339,6 +356,7 @@ async function testBattleLossKeepsGateOpen(): Promise<void> {
       monsters: [{ slug: "budaye", level: 2 }],
     });
     await disableWildEncounters(page);
+    await setWhiteoutPlace(page);
     await waitForIdle(page);
 
     await teleport(page, "spyder_route2", 1, 8);
@@ -354,17 +372,25 @@ async function testBattleLossKeepsGateOpen(): Promise<void> {
       null,
       { timeout: 15_000 },
     );
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(1500);
 
-    // After a wipe the engine triggers whiteout (heal + faint-teleport).
-    // We don't enforce a specific respawn here — the campaign hasn't set
-    // `faintTeleport` by this point so the player typically stays put
-    // healed; what we DO assert is the variable gate is still open so the
-    // cutscene retains a chance to re-run after the player recovers.
+    // The whiteout heals the party and takes the player to the last healing place. Billie's event stops.
     const s = (await getState(page)) as PlayerState;
+    const { mapKey, player, session } = s;
     assert(
-      s.session?.variables?.route2billie !== "yes",
-      `expected route2billie NOT set on loss, got ${s.session?.variables?.route2billie}`,
+      mapKey === WHITEOUT_PLACE.mapKey &&
+        player?.tileX === WHITEOUT_PLACE.tileX &&
+        player.tileY === WHITEOUT_PLACE.tileY,
+      `expected to wake at the healing center, got ${mapKey} ${JSON.stringify(player)}`,
+    );
+    const monsters = session?.monsters ?? [];
+    assert(
+      monsters.length === 1 && monsters.every((m) => m.currentHp === m.maxHp),
+      `expected a healed party, got ${JSON.stringify(monsters)}`,
+    );
+    assert(
+      session?.variables?.route2billie !== "yes",
+      `expected route2billie NOT set on loss, got ${session?.variables?.route2billie}`,
     );
     await screenshot(page, "route2-billie-loss");
     console.log("[route2 billie loss whiteout] OK");

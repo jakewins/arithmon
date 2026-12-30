@@ -92,3 +92,46 @@ With the levels that the new experience gives (starter / second monster), 3000 f
 | 25 + 15 | 11.3 / 7.9 | 97% | 98% | 99% | 84% |
 
 Individual values on both sides, as upstream, change this by 3 points at most. On the foes only, Graf would be at 33%.
+
+## 2026-12-30: fixes after the review
+
+Rebased on `main` 1d9f4fd.
+
+### Todo 01, a lost fight under a lock
+
+Reproduced first, with real keys (`qa/lost-battles-test.ts` on the old code): Bjorn, Zoolander, the hiker, Zhao, Chad and Brad
+left the party at 0 where it stood. The fights without a lock were right.
+
+Now `src/game/event/whiteout.ts` holds the rule of upstream's "Teleport Faint": the whole party has fainted, no dialog, battle or
+lock is open, and the map is not a clinic. The map scene tests it on each frame, before the events run. The three calls at the
+end of a battle are gone. The healing did not change. A save without a stored place now wakes the player in the bedroom,
+where every new game's first fight puts it. Before, it healed on the spot, and Billie on Route 2 then counted as beaten.
+
+"No event is running" means upstream's test: nothing is open above the map. An event that only waits does not hold it back.
+
+| Lost with real keys | Before | Now: wakes in the bedroom, healed, walks, fight comes again |
+|---|---|---|
+| Wild, Route 1 | not run | yes |
+| Bjorn | stranded at 0 | yes |
+| Billie, Route 2 | whiteout | yes |
+| Roddick, Marion, Graf | whiteout | yes |
+| Zoolander, hiker, Zhao, Chad, Brad | stranded at 0 | yes |
+| Billie's first fight, in the whole intro | story goes on | the same: no new map start, healed, walks, 500 kept |
+
+The party was two monsters of level 2 at 1 health, so the losses are quick. The player was put next to the trainer. In Billie's first
+fight the player's attack was made harmless.
+
+- A save that the old code left stranded on Route 1 opens healed, in the bedroom without a stored place and in the healing
+  center with one.
+- Nothing hurts a monster outside battle in our game. Health set to 0 while the player walked brought the whiteout.
+
+### Todo 02, checks that see the faults
+
+- Prize not paid: `route2-billie-test` ("expected a prize of 150, got 0") and `route2-trainers-test` (80, got 0) fail.
+- No whiteout: `route2-billie-test` ("expected to wake at the healing center, got spyder_route2") and
+  `lost-battles-test bjorn` ("the party is not healed: 0/45,0/72") fail.
+
+### Todo 03, swapping with two monsters
+
+Kept, as decided by the coordinator. Upstream greys TUXEMON with two monsters and opens it with three, which is a slip. B13 and
+"Ours by design" in `battle/battle-flow` say so.
