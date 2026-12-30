@@ -87,6 +87,13 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_routec: LEATHER_TOWN_GATE,
 };
 
+/** In Paper Town a sign shuts the pier. Before it did, a player could walk past and save there. */
+function leavePier(saved: SavedLocation): SavedLocation {
+  const { mapKey, tileX, tileY } = saved;
+  const isOnPier = mapKey === "spyder_paper_town" && tileX === 4 && tileY === 16;
+  return isOnPier ? { ...saved, tileY: 13 } : saved;
+}
+
 export interface OverworldInitData {
   mapKey?: string;
   spawnTileX?: number;
@@ -187,7 +194,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isLoaded = data.mapKey === undefined;
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
-    const saved = location && (CUT_OFF_MAPS[location.mapKey] ?? location);
+    const saved = location && (CUT_OFF_MAPS[location.mapKey] ?? leavePier(location));
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;

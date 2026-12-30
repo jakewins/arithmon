@@ -243,6 +243,27 @@ function correctCafeBarmaid(variables: GameSession["player"]["gameVariables"]) {
   variables.remove("healchoice");
 }
 
+/**
+ * Older versions also saved in the middle of the first fight with Billie, or had no such fight. A fight that
+ * is over does not come again, and one that still comes gives its scroll then. Route 1 opens after it.
+ */
+function correctFirstFight(player: GameSession["player"], results: BattleResult[]) {
+  const { gameVariables: variables, monsters, inventory } = player;
+  if (monsters.length === 0) return;
+  // What Billie does at the end.
+  if (variables.get("firstfightend") === "yes") {
+    for (const monster of monsters) {
+      monster.currentHp = monster.maxHp;
+      monster.status = [];
+    }
+    variables.set("firstfightend", "no");
+    variables.set("firstfightdue", "no");
+  }
+  const isFought = results.some(({ opponent }) => opponent === "spyder_billie");
+  if (isFought || !variables.has("firstfightdue")) variables.set("firstfightdue", "no");
+  if (variables.get("firstfightdue") === "yes") inventory.delete("friendship_scroll");
+}
+
 /** Where the next OverworldScene.init puts the player after a load. */
 let pendingSavedLocation: SavedLocation | null = null;
 
@@ -454,6 +475,7 @@ export function loadGame(slot: number): boolean {
   p.stepTrackers = data.player.stepTrackers ?? {};
   // A tab with an older version saves the variable but not the tracker. Without this, no event would add it again.
   if (!p.stepTrackers.steps_bonding) p.gameVariables.remove("start_bonding");
+  correctFirstFight(p, parts.battleResults);
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);

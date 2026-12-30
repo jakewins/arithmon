@@ -186,15 +186,15 @@ async function testStop2Fires(): Promise<void> {
     );
 
     await dismissBlockerDialog(page);
-    // Dante walks home. He then comes back, as upstream: no path leads out of this trigger, and none
-    // leads in, so only a test stands here (baseline/mechanic/event-order, B31).
+    // Upstream's starts again without end, because Dante stands in the only way out. Ours goes home first.
     await page.waitForFunction(
-      () =>
-        (window.A!.getState() as unknown as PaperTownState).npcs.some(
-          (n) => n.slug === "spyder_dante" && n.tileX >= 18,
-        ),
+      () => {
+        const s = window.A!.getState() as unknown as PaperTownState & { blocking: boolean };
+        const isGone = !s.npcs.some((n) => n.slug === "spyder_dante");
+        return isGone && !s.blocking && s.player.tileX === 4 && s.player.tileY === 12;
+      },
       null,
-      { timeout: 20_000 },
+      { timeout: 25_000 },
     );
 
     console.log("[stop2 fires] OK");

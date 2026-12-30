@@ -13,7 +13,7 @@
  *      Package re-talk after the gate is set fires Package (not Flashback)
  *   3. Bedroom stairwell round-trip (downstairs (3,3) right ↔ bedroom (0,3) left)
  *   4. Bedroom interactables: Bed, Bookshelf, Use Computer (access_pc),
- *      Radio (tune_radio stub no-op), Weights
+ *      Radio, Weights
  *   5. Office stairwell round-trip (downstairs (0,3) left ↔ office (6,3) right)
  *   6. Office interactable: Haiku
  *   7. Front-door exit downstairs (1,11) down → paper_town (32,6) down
@@ -24,7 +24,6 @@
  *  10. Collision sanity: sample a blocked tile in each map.
  *
  * Notes:
- *   - `tune_radio` and `music_home` are no-op/console-log stubs (out of scope).
  *   - The TV-Yes cutscene uses set_template invisible + set_layer + char_position
  *     to puppeteer the player; visual fidelity is out of scope — only that the
  *     cutscene completes end-to-end without crashing.
@@ -90,6 +89,16 @@ async function dismissDialogs(page: Page, maxSteps = 12): Promise<void> {
     if (closed) break;
   }
   await waitForIdle(page).catch(() => undefined);
+}
+
+async function waitForScene(page: Page, scene: string): Promise<void> {
+  await page.waitForFunction((key) => window.A!.getState().scene === key, scene);
+}
+
+/** For a screen with its own keys, which starts to take them a moment after it shows. */
+async function press(page: Page, key: string): Promise<void> {
+  await page.waitForTimeout(400);
+  await page.keyboard.press(key, { delay: 50 });
 }
 
 /** Poll until the active map matches `mapKey`. */
@@ -411,33 +420,28 @@ async function testBedroomInteractables(): Promise<void> {
     await waitForIdle(page);
     await page.evaluate(() => window.A!.clearEvents?.());
     await interact(page);
-    await page.waitForTimeout(300);
-    // access_pc is a registered action; assert no crash. We don't check
-    // the PC UI state (out of scope per story). Recover by dismissing.
-    await dismissDialogs(page).catch(() => undefined);
-    const stillAlive = (await getState(page)) as RivalState;
+    await waitForScene(page, "StorageScene");
+    // The last line is LOG OFF. Escape does not close this menu.
+    await press(page, "ArrowUp");
+    await press(page, "Space");
+    await waitForScene(page, "OverworldScene");
+    await waitForIdle(page);
+    const afterPc = (await getState(page)) as RivalState;
     assert(
-      stillAlive.mapKey === "spyder_paper_rival_bedroom",
-      "expected to remain on bedroom map after access_pc",
+      afterPc.mapKey === "spyder_paper_rival_bedroom",
+      "expected to be in the bedroom after the PC",
     );
 
-    // Radio (0,5) — face left from (1,5). tune_radio is a no-op stub; no
-    // dialog should fire, no crash.
+    // Radio (0,5) — face left from (1,5). It does nothing yet (STORY-0265), and then opens its own screen.
     await page.evaluate(() => window.A!.teleport!("spyder_paper_rival_bedroom", 1, 5));
     await waitForIdle(page);
     await page.evaluate(() => window.A!.face?.("left"));
     await waitForIdle(page);
-    await page.evaluate(() => window.A!.clearEvents?.());
     await interact(page);
-    await page.waitForTimeout(300);
-    const radioEvents = await page.evaluate(() => [...window.A!.events]);
-    const radioDialog = radioEvents.find((e) => e.type === "dialog_opened");
-    assert(
-      !radioDialog,
-      `expected no dialog on Radio (tune_radio is no-op stub), got: ${
-        radioDialog ? String((radioDialog.data as { text?: string }).text) : ""
-      }`,
-    );
+    await page.waitForTimeout(500);
+    if ((await getState(page)).scene !== "OverworldScene") await press(page, "Escape");
+    await waitForScene(page, "OverworldScene");
+    await waitForIdle(page);
 
     // Weights (1,6) — face down from (1,5).
     await page.evaluate(() => window.A!.face?.("down"));

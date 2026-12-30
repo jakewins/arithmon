@@ -482,9 +482,10 @@ events:
       - "create_npc spyder_dante,19,13"
       - "pathfind spyder_dante,2,14"
       - "translated_dialog spyder_papertown_stopthere"
-      - "pathfind player,4,12"
+      # Upstream sends the player first. Dante is in the only way out, so there it starts again without end.
       - "pathfind spyder_dante,19,13"
       - "remove_npc spyder_dante"
+      - "pathfind player,4,12"
       - "unlock_controls"
 
   "Teleport to Daycare Back":

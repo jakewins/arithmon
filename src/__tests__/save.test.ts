@@ -73,7 +73,7 @@ describe("saves", () => {
     player.name = "Frodo";
     player.money = 9999;
     player.darkPower = 2;
-    player.gameVariables.set("scenario_choice", "spyder_campaign");
+    player.gameVariables.set("firstfightdue", "no");
     const monster = Monster.spawn("budaye", 5);
     monster.currentHp = 7;
     monster.status = [{ slug: "poisoned", turnsRemaining: 3 }];
@@ -90,7 +90,7 @@ describe("saves", () => {
     expect(loadGame(3)).toBe(true);
 
     expect(session.player).toMatchObject({ name: "Frodo", money: 9999, darkPower: 2 });
-    expect(session.player.gameVariables.toRecord()).toEqual({ scenario_choice: "spyder_campaign" });
+    expect(session.player.gameVariables.toRecord()).toEqual({ firstfightdue: "no" });
     expect(session.player.monsters).toMatchObject([
       { slug: "budaye", currentHp: 7, status: [{ slug: "poisoned" }] },
     ]);
@@ -485,6 +485,49 @@ describe("saves", () => {
       };
       expect(old(inLeather)).toEqual(["cotton_town", "paper_town", "leather_town", "flower_city"]);
     });
+  });
+
+  const firstFight = (due?: string, end?: string) => ({
+    ...(due && { firstfightdue: due }),
+    ...(end && { firstfightend: end }),
+  });
+  it.each([
+    ["it still comes", firstFight("yes"), [], "yes", 0, false],
+    [
+      "the battle is over",
+      firstFight("yes"),
+      [billie("lost", "spyder_paper_town")],
+      "no",
+      1,
+      false,
+    ],
+    ["Billie still talks", firstFight("no", "yes"), [billie("lost")], "no", 1, true],
+    ["the same, without results", firstFight("no", "yes"), [], "no", 1, true],
+    ["from before there was such a fight", {}, [], "no", 1, false],
+    ["long ago", firstFight("no", "no"), [billie("won", "spyder_paper_town")], "no", 1, false],
+  ])("knows the first fight: %s", (_name, variables, battleResults, due, scrolls, isHealed) => {
+    const nut = Monster.spawn("nut", 5);
+    nut.currentHp = 0;
+    session.player.monsters = [nut];
+    session.player.inventory = new Map([["friendship_scroll", 1]]);
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    Object.assign(save, { battleResults });
+    save.player.variables = variables;
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+    loadGame(1);
+    const { gameVariables, inventory, monsters } = session.player;
+    expect(gameVariables.get("firstfightdue")).toBe(due);
+    expect(gameVariables.get("firstfightend")).not.toBe("yes");
+    expect(inventory.get("friendship_scroll") ?? 0).toBe(scrolls);
+    expect(monsters[0].currentHp > 0).toBe(isHealed);
+  });
+
+  it("starts no first fight without a monster", () => {
+    session.player.monsters = [];
+    saveGame(1, here);
+    loadGame(1);
+    expect(session.player.gameVariables.has("firstfightdue")).toBe(false);
   });
 
   it("loads an old save with an item that the game no longer has", () => {
