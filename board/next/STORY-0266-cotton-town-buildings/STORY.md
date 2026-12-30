@@ -68,7 +68,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- Replace our events with upstream's. Upstream's art shop calls `remove_noc` by mistake. Find out what the player sees there and keep that.
+- Replace our events with upstream's. Upstream's art shop calls `remove_noc` by mistake. The player sees the sold painting stay on the wall until the next visit (`baseline/event/buy-a-painting` B3, B4). Keep that.
+- Upstream crashes when the player says YES without enough money, for the $50 fee and for the paintings, as its `money_is` misreads written numbers. Do what its events mean instead: see "Looks like a fault upstream" in `baseline/event/buy-a-painting` and `baseline/event/gallery-fee`.
 
 ## Variable states to check for walkability
 
@@ -87,6 +88,10 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/battle/spyder_cottoncafe_cayden`
 - `baseline/event/capture-lesson`
 - `baseline/event/buy-a-painting`
+- `baseline/event/gallery-fee`
+- `baseline/event/billie-at-the-gallery`
+- `baseline/event/cafe-talk`
+- `baseline/event/heal-at-the-cafe`
 
 ## Out of scope
 
@@ -100,7 +105,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] The cafe heals, plays its sound and gives the Tuxepedia app once.
 - [ ] The Scoop gives five tuxeballs once, and both shop counters sell upstream's goods.
-- [ ] Each painting can be bought once and disappears from the wall.
+- [ ] Each painting can be bought once. Bought alone it is gone from the wall on the next visit; bought as the set, at once.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
