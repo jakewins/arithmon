@@ -16,7 +16,7 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 - Our map is a placeholder: 1505 tiles differ from upstream's 20x40 map, and 0 of 58 events match. STORY-0238 replaces it.
 - Doors to: flower_city, mansion, mansion_top.
-- Trainers: `spyder_billie` (billie_choice:20 cardiwing:17 eyesore:17 viviphyta:17); `spyder_routea_vince` (sapsnap:18); `spyder_routea_doris` (shybulb:12 trapsnap:14 shybulb:12 trapsnap:14); `spyder_routea_dagger` (cardiwing:16); `spyder_routea_koan` (shybulb:12 budaye:12); `spyder_routea_lexi` (vamporm:14 katapill:14); `spyder_routea_lotu` (narcileaf:14 tarpeur:14); `spyder_routea_connie` (sharpfin:14 bigfin:14); `spyder_routea_joe` (katapill:16); `spyder_routea_rosy` (shammer:16).
+- Trainers: `spyder_billie` (billie_choice:20 cardiwing:17 eyesore:17 viviphyta:17); `spyder_routea_vince` (sapsnap:18); `spyder_routea_doris` (shybulb:12 trapsnap:14; there are two places that start the fight, so the inventory counts the team twice); `spyder_routea_dagger` (cardiwing:16); `spyder_routea_koan` (shybulb:12 budaye:12); `spyder_routea_lexi` (vamporm:14 katapill:14); `spyder_routea_lotu` (narcileaf:14 tarpeur:14); `spyder_routea_connie` (sharpfin:14 bigfin:14); `spyder_routea_joe` (katapill:16); `spyder_routea_rosy` (shammer:16).
 - Wild monsters from: `db/encounter/spyder_routea.yaml`.
 - Sets: `routea_cureall`, `routea_super`, `routea_tea`, `routeabillie`, `vincefirst`, `vincesecond`.
 
@@ -42,6 +42,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/map/spyder_routea`
 - `baseline/battle/spyder_billie-routea`
 - `baseline/npc/spyder_routea_vince`
+- `baseline/battle/spyder_routea_doris` (all eight who fight by sight)
 
 ## Out of scope
 
@@ -54,7 +55,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [ ] Vince talks twice and fights the third time.
-- [ ] Both holes in the roof and both front doors lead to the right floor of the mansion.
+- [ ] Both holes in the roof and both tiles of the front door lead to the right floor of the mansion. The roof can be reached only from the top floor, as upstream.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
