@@ -59,3 +59,12 @@ They hold with the 30 skills of the game. With all 36 planned ones, a skill that
 - `qa/math-variants.ts 2.OA.A.1-two-steps`: 0 of 10 have faults. `qa/math-keys.ts` in three parts: PASS.
 - Looked at the five kinds, typed and picked, at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.OA.A.1-two-steps-two_` and the kind.
 - Saves from before keep all their skills. With all others passed the new one is "Working on", else "Ahead".
+
+## 2026-12-30: Review passed
+
+- Read 160 stories, 32 of each kind. All make sense: the steps are in the order in which they happen, no number is too many, and it is clear who has what.
+- Own reader, which keeps count sentence by sentence, 60,000 stories: always the marked answer. The first hint is always the first step and no more, and the value after it is always a choice.
+- At 256 by 144: 512 pictures of every kind of hint in both steps, both widgets, 0 faults. 0.7% of the stories have five lines ("Omar had 38 marbles. Omar gave away 10 of them. ..."). 96 more pictures of only those: with four lines of hint they just fit.
+- Own keys on this skill and 2.NBT.B.8: typed, early and mashed Enter, held Enter, hints in between, hangs of 0, 100, 250 and 500 ms: 288 runs, 0 faults.
+- 12 old saves through the real Load screen: "of 30 complete", nothing lost. A whole battle with only this skill. `math-variants` with 2.OA.A.1: 0 of 44 faults. `math-keys`: PASS in three parts.
+- **The name with a hyphen:** a new save keeps the skill when loaded. An old version of the game (26 skills) loads that save without a fault and leaves out the skills it does not know. If the old version then saves, those skills start from the beginning in the new one; all others are kept.
