@@ -120,7 +120,23 @@ events:
   Talk Donald:
     x: 10
     y: 10
-    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_scoop_donald
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_scoop_donald,right
+      - char_talk spyder_scoop_donald,pre_battle
+      - unlock_controls
+      - add_monster birdling,35,spyder_scoop_donald,5,10
+      - add_monster pigabyte,35,spyder_scoop_donald,5,10
+      - add_monster zunna,35,spyder_scoop_donald,5,10
+      - start_battle player,spyder_scoop_donald
+      - translated_dialog spyder_scoop_donald2
+  Talk Donald (2):
+    x: 11
+    y: 10
     conditions:
       - not battle_outcome player,won,spyder_scoop_donald
       - is char_at player

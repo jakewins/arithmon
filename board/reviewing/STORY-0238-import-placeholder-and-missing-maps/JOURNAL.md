@@ -82,3 +82,11 @@ Real keys, on port 8115, each part in a new game with two monsters of level 90:
 - `qa/clinic-whiteout-test.ts` in five clinics (in four the nurse stands at x=5), and `qa/lost-battles-test.ts zoolander`.
 
 The parts were not played in one game. Variables and won battles of earlier parts were set by script.
+
+## Deliberate difference: Donald on floor 3 of the Scoop
+
+Added by the reviewer, on the coordinator's decision. When the player comes onto (10,10) of `spyder_scoop3`, upstream sends Donald to (10,9). That is a one-way stair, so he slides up to (10,6) and stays there. After the battle the player goes up the stairs, stops on (10,7) in front of him, and cannot leave. The running upstream game does the same.
+
+Ours sends him to the right side of the player, (11,10). For a player on (11,10) he is there already. `left-out-events.yaml` holds both events for good.
+
+Played with real keys, from (10,10) and (11,10). Won: up the stairs and on to floor 4. Lost: the player wakes up and can walk. A script over all maps, for each trainer who walks up to the player, finds no second case. It takes the other characters at their first place.
