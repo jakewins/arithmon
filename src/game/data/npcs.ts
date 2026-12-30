@@ -67,6 +67,12 @@ export function setNpcSprite(slug: string, spritesheet: string): void {
   NPC_REGISTRY[slug] = { ...NPC_REGISTRY[slug], spritesheet };
 }
 
+/** The characters that these events show in a full-screen picture. */
+export function npcsInPictures(events: EventDef[]): string[] {
+  const actions = events.flatMap((e) => e.actions).filter(({ type }) => type === "change_bg_char");
+  return [...new Set(actions.flatMap(({ args }) => args[1] ?? []))];
+}
+
 /** The characters that these events can put on the screen. */
 export function npcsInEvents(events: EventDef[]): string[] {
   const slugs = events.flatMap((e) =>
@@ -89,5 +95,6 @@ export const PLAYER_SPRITE_TEMPLATES = [
   "brownheroine_brown",
   "enbyasian",
   "heroine",
+  "invisible",
   "penguin",
 ];

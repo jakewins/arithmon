@@ -1,41 +1,42 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+const DEFAULT_SECONDS = 0.3;
+
+/**
+ * Syntax: screen_transition [<seconds>[,<red:green:blue>]]
+ *
+ * The screen fades out for this time, then in again for the same time.
+ */
 class ScreenTransitionAction implements EventAction {
   type = "screen_transition";
   done = false;
 
-  private duration: number;
+  private seconds: number;
+  private color: [number, number, number];
   private elapsed = 0;
-  private fadedIn = false;
+  private isFadingIn = false;
 
   constructor(args: string[]) {
-    this.duration = parseFloat(args[0]) || 1;
+    this.seconds = args[0] ? Number(args[0]) : DEFAULT_SECONDS;
+    const [red = 0, green = 0, blue = 0] = args[1]?.split(":").map(Number) ?? [];
+    this.color = [red, green, blue];
   }
 
   start(ctx: EventContext): void {
-    const halfMs = (this.duration / 2) * 1000;
-    ctx.scene.cameras.main.fadeOut(halfMs, 0, 0, 0);
+    ctx.scene.cameras.main.fadeOut(this.seconds * 1000, ...this.color);
   }
 
   update(ctx: EventContext, dt: number): void {
     this.elapsed += dt;
-    const half = this.duration / 2;
-
-    if (!this.fadedIn && this.elapsed >= half) {
-      this.fadedIn = true;
-      const halfMs = half * 1000;
-      ctx.scene.cameras.main.fadeIn(halfMs, 0, 0, 0);
+    if (!this.isFadingIn && this.elapsed >= this.seconds) {
+      this.isFadingIn = true;
+      ctx.scene.cameras.main.fadeIn(this.seconds * 1000, ...this.color);
     }
-
-    if (this.elapsed >= this.duration) {
-      this.done = true;
-    }
+    if (this.elapsed >= 2 * this.seconds) this.done = true;
   }
 
-  cleanup(): void {
-    // nothing
-  }
+  cleanup(): void {}
 }
 
 registerAction("screen_transition", (args) => new ScreenTransitionAction(args));

@@ -42,12 +42,14 @@ class SetLayerAction implements EventAction {
       // `window` and crashes in node).
       const color = (this.rgba.r << 16) | (this.rgba.g << 8) | this.rgba.b;
       const overlay = ctx.scene.add
-        .rectangle(cam.scrollX, cam.scrollY, cam.width, cam.height, color, this.rgba.a / 255)
+        .rectangle(0, 0, cam.width, cam.height, color, this.rgba.a / 255)
         .setOrigin(0, 0)
         .setDepth(50)
         .setScrollFactor(0);
 
       scene[OVERLAY_KEY] = overlay;
+      // The scene object lives on when the map changes, so check_world must not see an old tint.
+      overlay.once("destroy", () => delete scene[OVERLAY_KEY]);
     }
 
     this.done = true;

@@ -64,7 +64,11 @@ actions:
     }
   remove_monster: { status: differs, note: "No monster from a variable." }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
-  set_bubble: { status: differs, note: "Draws text instead of upstream's bubble pictures." }
+  set_bubble:
+    {
+      status: differs,
+      note: "The bubble goes away on a map change and with a removed npc. No campaign scene shows this.",
+    }
   set_economy: { status: differs, note: "Knows three of the campaign's nine shops." }
   set_monster_attribute: { status: differs, note: "Writes to the log only." }
   set_monster_health:
@@ -85,7 +89,7 @@ actions:
   set_template:
     {
       status: differs,
-      note: "Changes the session but not the sprite on screen. No default and no invisible.",
+      note: "Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player.",
     }
   start_battle:
     {

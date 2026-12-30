@@ -1,5 +1,5 @@
 import type { Scene } from "phaser";
-import { getNpc, npcHasFacings, npcsInEvents } from "../data/npcs";
+import { getNpc, npcHasFacings, npcsInEvents, npcsInPictures } from "../data/npcs";
 import { loadEventsFromYaml } from "./loader";
 import type { Direction } from "./types";
 
@@ -41,10 +41,27 @@ function queueCharacterArt(scene: Scene, slugs: string[]): void {
   }
 }
 
+/** The key of a character's battle picture: the back, then the front. Undefined if we have none. */
+export function battleTexture(slug: string): string | undefined {
+  const sheet = getNpc(slug)?.combatSheet;
+  return sheet && `trainer-${sheet}`;
+}
+
+function queueBattleArt(scene: Scene, slug: string): void {
+  const texture = battleTexture(slug);
+  if (!texture || scene.textures.exists(texture)) return;
+  const path = `assets/sprites/trainers/${getNpc(slug)!.combatSheet}.png`;
+  scene.load.spritesheet(texture, path, { frameWidth: 64, frameHeight: 64 });
+}
+
 /** Call in preload(), after the events files are queued: loads art for this map's characters only. */
 export function preloadMapCharacters(scene: Scene, mapKey: string): void {
   const eventsKey = `events-${mapKey}`;
-  const queue = (yaml: string) => queueCharacterArt(scene, npcsInEvents(loadEventsFromYaml(yaml)));
+  const queue = (yaml: string) => {
+    const events = loadEventsFromYaml(yaml);
+    queueCharacterArt(scene, npcsInEvents(events));
+    for (const slug of npcsInPictures(events)) queueBattleArt(scene, slug);
+  };
   const loaded = scene.cache.text.get(eventsKey) as string | undefined;
   if (loaded) queue(loaded);
   else {
@@ -70,6 +87,17 @@ export function loadCharacterArt(scene: Scene, slug: string): Promise<boolean> {
     scene.load.once(`filecomplete-${type}-${sheet}`, finish);
     // A file that fails has no event of its own that covers each cause.
     scene.load.once("complete", finish);
+    scene.load.start();
+  });
+}
+
+/** Loads one character's battle picture while the scene runs. */
+export function loadBattleArt(scene: Scene, slug: string): Promise<void> {
+  queueBattleArt(scene, slug);
+  return new Promise((resolve) => {
+    scene.load.once(`filecomplete-spritesheet-${battleTexture(slug)}`, () => resolve());
+    // As in loadCharacterArt, for a file that fails.
+    scene.load.once("complete", () => resolve());
     scene.load.start();
   });
 }

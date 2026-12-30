@@ -39,6 +39,7 @@ function stubSceneWithUI(): Phaser.Scene {
     add: {
       rectangle: vi.fn(() => makeObj()),
       sprite: vi.fn(() => makeObj()),
+      image: vi.fn(() => makeObj()),
       text: vi.fn(() => makeObj()),
       nineslice: vi.fn(() => makeObj()),
     },
@@ -1585,7 +1586,7 @@ describe("change_bg_char action", () => {
       main: { setBackgroundColor: mockSetBg },
     };
     (scene as unknown as Record<string, unknown>).textures = {
-      exists: vi.fn((key: string) => key === "ceo"),
+      exists: vi.fn((key: string) => key === "trainer-ceo"),
     };
 
     const event: EventDef = {
@@ -1696,7 +1697,7 @@ events:
       main: { setBackgroundColor: vi.fn() },
     };
     (scene as unknown as Record<string, unknown>).textures = {
-      exists: vi.fn((key: string) => key === "ceo"),
+      exists: vi.fn((key: string) => key === "trainer-ceo"),
     };
 
     const tick = (interact = false) => {

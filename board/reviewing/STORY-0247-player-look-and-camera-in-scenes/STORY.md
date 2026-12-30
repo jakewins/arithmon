@@ -41,8 +41,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] The first flashback in the rival's house matches upstream from start to end, and the player is visible after it.
-- [ ] Saving is not possible, or is safe, while the player is hidden.
-- [ ] The bedroom advert's pictures match upstream's order and size.
+- [x] Saving is not possible, or is safe, while the player is hidden.
+- [x] The bedroom advert's pictures match upstream's order and size.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

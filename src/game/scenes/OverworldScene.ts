@@ -11,12 +11,14 @@ import type {
   PendingTeleport,
 } from "../event/types";
 import { createAction } from "../event/registry";
-import { createWalkAnims, loadCharacterArt, preloadMapCharacters } from "../event/characterArt";
+import { loadCharacterArt, preloadMapCharacters } from "../event/characterArt";
 import { PLAYER_SPRITE_TEMPLATES, setNpcSprite } from "../data/npcs";
 import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../data/maps";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
 import { FACING_FRAMES } from "../event/actions/charFace";
+import { preloadBubbles } from "../event/actions/setBubble";
+import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
 import { buildGrid, findPath, type CollisionRect } from "../event/pathfinding";
 import type PF from "pathfinding";
@@ -125,6 +127,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
     this.spawnFacing = data.spawnFacing ?? (saved?.facing as Direction) ?? DEFAULT_SPAWN.facing;
+    restoreLook(session.player);
     updateSaveLocation(this.mapKey, this.spawnTileX, this.spawnTileY, this.spawnFacing);
     saveGame();
     this.teleporting = false;
@@ -258,6 +261,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.load.image("spyder_tumble", "assets/ui/background/spyder_tumble.png");
     this.load.image("spyder_monsters", "assets/ui/background/spyder_monsters.png");
     this.load.image("spyder_morph", "assets/ui/background/spyder_morph.png");
+    this.load.image("gradient_blue", "assets/ui/background/gradient_blue.png");
+    preloadBubbles(this);
 
     // Monster battle sprites (64×44 frames)
     this.load.spritesheet("rockitten-battle", "assets/sprites/rockitten-sheet.png", {
@@ -334,8 +339,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.player.setOffset(2, 18);
     this.player.setDepth(5);
 
-    // Walk animations — keyed to the current texture
-    createWalkAnims(this, "walk", playerTexture);
+    drawLook(this.player, playerTexture, this.spawnFacing);
 
     this.collisionBodies = this.physics.add.staticGroup();
 

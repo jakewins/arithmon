@@ -60,6 +60,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     // first start; Phaser dedupes by key so the second load is a no-op.
     this.load.image(BORDER_TEXTURE, "assets/ui/dialog-border.png");
     this.load.image("choice_gender", "assets/ui/background/choice_gender.png");
+    this.load.image("gradient_blue", "assets/ui/background/gradient_blue.png");
     this.load.text("start-tuxemon", "assets/events/start_tuxemon.yaml");
     this.load.text("i18n-en", "assets/l10n/en_US.po");
     // Player sprites — set_template applied during character creation needs
