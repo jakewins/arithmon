@@ -1,33 +1,23 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+/** `get_party_monster [character]`: writes the ids of a party into `iid_slot_0`, `iid_slot_1` and so on. */
 class GetPartyMonsterAction implements EventAction {
   type = "get_party_monster";
   done = false;
-  private varName: string;
-  private filterKey: string;
-  private filterValue: string;
+
+  private character: string;
 
   constructor(args: string[]) {
-    // Format: player,variable_name[,filter_key,filter_value]
-    this.varName = args[1] ?? "monster_var";
-    this.filterKey = args[2] ?? "";
-    this.filterValue = args[3] ?? "";
+    this.character = args[0] || "player";
   }
 
-  start(ctx: EventContext): void {
-    const party = ctx.session.player.monsters;
-    for (let i = 0; i < party.length; i++) {
-      if (
-        this.filterKey &&
-        String((party[i] as unknown as Record<string, unknown>)[this.filterKey]) !==
-          this.filterValue
-      ) {
-        continue;
-      }
-      ctx.variables.set(this.varName, String(i));
-      break;
-    }
+  start({ session, variables }: EventContext): void {
+    const party =
+      this.character === "player"
+        ? session.player.monsters
+        : (session.npcParties.get(this.character) ?? []);
+    party.forEach((monster, slot) => variables.set(`iid_slot_${slot}`, monster.id));
     this.done = true;
   }
 

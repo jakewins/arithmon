@@ -18,7 +18,6 @@ import {
   setupGame,
   walkTo,
   waitForIdle,
-  waitForEvent,
   getEvents,
   interact,
   screenshot,
@@ -80,7 +79,11 @@ async function testHomemakerDialog(): Promise<void> {
     // Wait for the dialog to open, then take the screenshot BEFORE driving
     // any interacts that would close it. The DialogBox uses a typewriter,
     // so give it a beat to fully render the first page.
-    const opened = (await waitForEvent(page, "dialog_opened")) as DialogEvent;
+    // It can open before `interact` returns, so look for it in the log.
+    await page.waitForFunction(() => window.A!.events.some((e) => e.type === "dialog_opened"));
+    const opened = ((await getEvents(page)) as DialogEvent[]).find(
+      (e) => e.type === "dialog_opened",
+    )!;
     const rendered = String(opened.data?.text ?? "");
     await page.waitForTimeout(2000);
     await screenshot(page, "text-substitution-homemaker");

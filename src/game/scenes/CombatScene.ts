@@ -16,6 +16,7 @@ import { session } from "../session";
 import { markSeen, markCaught } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { onMenuKey, type MenuKey } from "../ui/keys";
+import type { OverworldScene } from "./OverworldScene";
 import { addText, SMALL, withColor, withWrap } from "../ui/textStyle";
 
 const WIDTH = SCREEN_W;
@@ -820,6 +821,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       this.mainCursor.setVisible(true);
       this.updateMainCursorPosition();
       debugBridge.emit("combat_menu", { mode: "main" });
+      (this.scene.get("OverworldScene") as OverworldScene).onStateOnTop("MainCombatMenuState");
     } else if (mode === "techniques") {
       // Keep the 2x2 main menu visible but dimmed underneath the popup,
       // matching upstream's layout where FIGHT row stays drawn while the

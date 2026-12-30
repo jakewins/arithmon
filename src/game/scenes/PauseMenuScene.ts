@@ -2,6 +2,8 @@ import { Scene } from "phaser";
 import { audioSettings, changeAudioSettings, playMenuMoveSound } from "../audio";
 import { debugBridge } from "../debug";
 import { session } from "../session";
+import { onSceneEvent } from "../sceneEvents";
+import type { OverworldScene } from "./OverworldScene";
 import { takeScreenshot, type SaveSlotsData } from "./SaveSlotsScene";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addText, BODY } from "../ui/textStyle";
@@ -74,6 +76,10 @@ export class PauseMenuScene extends Scene {
     this.overlay.setDepth(200);
 
     this.showMainMenu();
+    const tellEvents = () =>
+      (this.scene.get("OverworldScene") as OverworldScene).onStateOnTop("WorldMenuState");
+    tellEvents();
+    onSceneEvent(this, "resume", tellEvents);
 
     // Keys
     this.keys = {

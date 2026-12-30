@@ -159,7 +159,7 @@ export async function money(page: Page): Promise<number> {
 }
 
 /** Not where an old save without a place wakes, so a check sees whether the stored place is used. */
-export const WHITEOUT_PLACE = { mapKey: "spyder_healing_center", tileX: 6, tileY: 7 };
+export const WHITEOUT_PLACE = { mapKey: "spyder_cotton_cafe", tileX: 1, tileY: 10 };
 
 /** Store the place as the nurse does. Needs the map. An `import` in the page can give a second session. */
 export async function setWhiteoutPlace(page: Page): Promise<void> {

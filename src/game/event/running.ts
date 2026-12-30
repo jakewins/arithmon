@@ -7,6 +7,7 @@ export class RunningEvent {
   private updated = false;
   private _currentAction?: EventAction;
   private _done = false;
+  private _isStopped = false;
 
   constructor(def: EventDef) {
     this.def = def;
@@ -18,6 +19,22 @@ export class RunningEvent {
 
   get currentAction(): EventAction | undefined {
     return this._currentAction;
+  }
+
+  get isStopped(): boolean {
+    return this._isStopped;
+  }
+
+  /** The actions after the current one. */
+  get rest(): ActionDef[] {
+    return this.def.actions.slice(this.nextIndex);
+  }
+
+  /** Do nothing more. The event does not count as done, so it cannot start again before the party is healed. */
+  stop(ctx: EventContext): void {
+    this._currentAction?.cleanup(ctx);
+    this._currentAction = undefined;
+    this._isStopped = true;
   }
 
   /** Give the key press of this frame to the open screen. The next actions wait for `step`. */
@@ -34,7 +51,7 @@ export class RunningEvent {
     createAction: (def: ActionDef) => EventAction | undefined,
   ): void {
     const screens = ctx.screens ?? [];
-    while (!this._done) {
+    while (!this._done && !this._isStopped) {
       // Upstream waits until no screen of this kind is open, also if another event opened it.
       if (this.closedScreen && screens.some((s) => s.state === this.closedScreen)) return;
       this.closedScreen = undefined;

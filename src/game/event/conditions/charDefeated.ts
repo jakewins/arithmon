@@ -1,5 +1,6 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { isPartyDefeated } from "../lostBattle";
 
 class CharDefeatedCondition implements EventCondition {
   type = "char_defeated";
@@ -13,8 +14,7 @@ class CharDefeatedCondition implements EventCondition {
 
   test(ctx: EventContext): boolean {
     if (this.target === "player") {
-      const party = ctx.session.player.monsters;
-      return party.length > 0 && party.every((m) => m.fainted);
+      return isPartyDefeated(ctx.session);
     }
     return false;
   }

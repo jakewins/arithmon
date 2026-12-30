@@ -1,4 +1,4 @@
-import type { EventCondition, EventContext } from "../types";
+import type { ConditionDef, EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
 
 const SCENE_TO_STATE: Record<string, string> = {
@@ -6,9 +6,14 @@ const SCENE_TO_STATE: Record<string, string> = {
   CombatScene: "CombatState",
   JournalScene: "JournalState",
   MonsterInfoScene: "JournalInfoState",
-  PauseMenuScene: "PauseState",
+  PauseMenuScene: "WorldMenuState",
   PartyScreenScene: "PartyState",
 };
+
+/** The states that a `current_state` condition names, as in `WorldState:DialogState`. None for others. */
+export function statesOf({ type, args }: ConditionDef): string[] {
+  return type === "current_state" ? (args[0] ?? "").split(":") : [];
+}
 
 class CurrentStateCondition implements EventCondition {
   type = "current_state";
@@ -21,7 +26,9 @@ class CurrentStateCondition implements EventCondition {
   }
 
   test(ctx: EventContext): boolean {
-    const top = ctx.screens?.[ctx.screens.length - 1];
+    // A battle ends between two frames. Then its screen is closed, though its event has not gone on yet.
+    const open = ctx.screens?.filter((s) => !s.action?.done) ?? [];
+    const top = open[open.length - 1];
     if (top) return this.states.includes(top.state);
     const sceneKey = ctx.scene.scene?.key;
     if (!sceneKey) return false;

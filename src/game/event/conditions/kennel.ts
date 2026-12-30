@@ -7,7 +7,7 @@ class KennelCondition implements EventCondition {
   private check: string;
 
   constructor(args: string[]) {
-    // Format: player,kennel_name,exist|visible
+    // Format: player,kennel_name,exist|visible|hidden
     this.kennelName = args[1] ?? "Kennel";
     this.check = args[2] ?? "exist";
   }
@@ -16,6 +16,7 @@ class KennelCondition implements EventCondition {
     const kennel = ctx.session.kennels[this.kennelName];
     if (this.check === "exist") return kennel != null;
     if (this.check === "visible") return kennel?.visible ?? false;
+    if (this.check === "hidden") return kennel !== undefined && !kennel.visible;
     return false;
   }
 }

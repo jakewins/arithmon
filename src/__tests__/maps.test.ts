@@ -131,12 +131,28 @@ describe("loading a map", () => {
     await Promise.all([loadMap(game, "spyder_route1"), loadMap(game, "spyder_route1")]);
     await loadMap(game, "spyder_route1");
     expect(asked.sort()).toEqual([
+      "assets/events/spyder.yaml",
       "assets/events/spyder_route1.yaml",
       "assets/maps/spyder_route1.json",
     ]);
     const { events, tiled } = getLoadedMap("spyder_route1");
     expect(tiled.width).toBe(40);
     expect(mapsInEvents(events)).toContain("spyder_paper_town");
+    expect(events.map((event) => event.name)).toContain("Teleport Faint");
+  });
+
+  it("asks for the campaign's events only once, and gives them to each map of the campaign", async () => {
+    await loadMap(game, "spyder_paper_town");
+    expect(asked).not.toContain("assets/events/spyder.yaml");
+    const names = getLoadedMap("spyder_paper_town").events.map((event) => event.name);
+    expect(names.filter((name) => name === "Teleport Faint")).toHaveLength(1);
+  });
+
+  it("knows each campaign map in the assets by its scenario", () => {
+    const others = Object.keys(MAP_REGISTRY)
+      .filter((key) => key.startsWith("spyder_"))
+      .filter((key) => !readMap(key).properties?.some((p) => p.value === "spyder"));
+    expect(others).toEqual([]);
   });
 
   it("tries a file again", async () => {

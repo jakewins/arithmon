@@ -1,7 +1,6 @@
 import { Scene } from "phaser";
 import { Monster, getLeadMonster } from "../model/Monster";
 import { EventEngine } from "../event/engine";
-import { mustWhiteOut, whiteOut } from "../event/whiteout";
 import { session } from "../session";
 import type {
   Direction,
@@ -54,6 +53,7 @@ import { onInteractKey } from "../ui/keys";
 import { exitTiles, rescueTile } from "../world/rescue";
 import { updateWander } from "../world/wander";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
+import { fadeIn, fadeOut, type Arrival } from "../world/mapFade";
 
 const TILE_SIZE = 16;
 
@@ -74,6 +74,8 @@ export interface OverworldInitData {
   spawnFacing?: Direction;
   /** Move the player if there is no way out from the spawn tile. */
   isArrival?: boolean;
+  /** For a journey through a door or by an event. */
+  arrival?: Arrival;
   /** Offered to the player if the map does not load. */
   goBack?: OverworldInitData;
   /** Nothing is lost yet if the player goes to the title screen. */
@@ -132,6 +134,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   /** The player comes from a save or a door, not from a debug command. */
   private isArrival = false;
   private isLoaded = false;
+  /** The screen is still black, or getting brighter, after a change of map. */
+  private isArriving = false;
   private lastTileX = -1;
   private lastTileY = -1;
   private inCombat = false;
@@ -265,8 +269,11 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     // Reset background colour (change_bg* sets it during cutscenes) and fade in
     this.cameras.main.setBackgroundColor(0x000000);
-    const { picture } = this.scene.settings.data as OverworldInitData;
+    const { arrival, picture } = this.scene.settings.data as OverworldInitData;
+    // The picture is above the black of the fade.
     if (picture) showPicture(this, picture.background, picture.picture);
+    this.isArriving = arrival !== undefined;
+    if (arrival) fadeIn(this, arrival, () => (this.isArriving = false));
     else this.cameras.main.fadeIn(300, 0, 0, 0);
 
     // Input
@@ -298,6 +305,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         !this.inCombat &&
         !this.eventEngine.blocking &&
         !this.controlsState.locked &&
+        !this.isArriving &&
         !this.teleporting
       ) {
         this.playerWalker.walk = undefined; // As upstream, the menu ends an event's walk.
@@ -310,6 +318,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.doors = new Set(exitTiles(events, () => true).map(({ x, y }) => `${x},${y}`));
     if (this.isArrival) this.leaveClosedTile(events);
     void loadAhead(this.game, events);
+    this.onStateOnTop("TeleporterState");
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });
@@ -380,7 +389,10 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   /** True while the arrow keys do not move the player, or an event does. */
   debugIsBlocking(): boolean {
     return (
-      this.eventEngine.blocking || this.controlsState.locked || this.playerWalker.walk !== undefined
+      this.eventEngine.blocking ||
+      this.controlsState.locked ||
+      this.isArriving ||
+      this.playerWalker.walk !== undefined
     );
   }
 
@@ -464,15 +476,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   update(_time: number, delta: number) {
     if (this.inCombat) return;
-    if (!this.teleporting && mustWhiteOut(session, this.eventEngine)) {
-      const { mapKey, tileX, tileY } = whiteOut(session);
-      this.scene.restart({
-        mapKey,
-        spawnTileX: tileX,
-        spawnTileY: tileY,
-      } satisfies OverworldInitData);
-      return;
-    }
 
     // Same order as upstream: a step ends, the events of the tile see it, then the next step starts.
     // So an event that takes control holds the player on its tile.
@@ -532,7 +535,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     const isBlocked = !this.canUseKeys() || this.playerWalker.walk !== undefined;
     this.pushDir = undefined;
-    if (isBlocked) this.finishDebugWalk();
+    if (this.isArriving) {
+      // A debug walk waits for the picture, as a held key does.
+    } else if (isBlocked) this.finishDebugWalk();
     else if (this.debugWalk) this.updateDebugWalk(this.debugWalk);
     else this.moveByKeys(held, this.cursors.shift.isDown, hasArrived);
     this.drawWalkers();
@@ -566,7 +571,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     if (picture) this.scene.launch("PictureScene", picture);
 
     const durationMs = Math.max(1, Math.round(teleport.duration * 1000));
-    this.cameras.main.fadeOut(durationMs, 0, 0, 0);
+    fadeOut(this, durationMs);
     // Use the scene timer rather than the camera event — see CutsceneScene.beginTeleport.
     this.time.delayedCall(durationMs, () => {
       this.scene.restart({
@@ -575,6 +580,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
         isArrival: true,
+        arrival: { at: performance.now(), fadeMs: durationMs },
         goBack: teleport.goBack && {
           mapKey: this.mapKey,
           spawnTileX: teleport.goBack.tileX,
@@ -762,6 +768,11 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   debugSetPlayerVisible(visible: boolean): void {
     this.player.setVisible(visible);
+  }
+
+  /** Runs the events that wait for upstream's state `state`, which is now on top of the map. */
+  onStateOnTop(state: string): void {
+    this.eventEngine.runUnder(this.buildDebugContext(), state);
   }
 
   private buildDebugContext(): EventContext {

@@ -229,13 +229,16 @@ describe("remove_monster action", () => {
     session.player.monsters = [];
   });
 
-  it("removes a monster by slot index", () => {
+  it("removes the monster whose id is in the variable", () => {
     session.player.monsters = [Monster.spawn("rockitten", 5), Monster.spawn("rockitten", 3)];
     triggerEvent({
       id: 130,
       name: "Remove by slot",
       conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
-      actions: [{ type: "remove_monster", args: ["0"] }],
+      actions: [
+        { type: "get_party_monster", args: [] },
+        { type: "remove_monster", args: ["iid_slot_0"] },
+      ],
       ...inZone(),
     });
     expect(session.player.monsters).toHaveLength(1);

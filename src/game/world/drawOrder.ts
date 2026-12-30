@@ -8,6 +8,7 @@ const GROUND_DEPTH = 0;
 const STANDING_DEPTH = 1;
 export const BUBBLE_DEPTH = 40;
 export const TINT_DEPTH = 50;
+export const FADE_DEPTH = 55;
 export const PICTURE_DEPTH = 60;
 
 /** As upstream, by position and not by name (map/tuxemon.py, SPRITE_LAYER_INDEX). */

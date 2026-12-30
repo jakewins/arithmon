@@ -380,7 +380,10 @@ events:
       ...event.actions.flatMap((a) => unknownName(file, event.name, createAction, a)),
     ]);
     // To add a file from upstream with a name that a later story brings, list the name here.
-    expect(unknown).toEqual([]);
+    expect(unknown).toEqual([
+      // STORY-0259 brings it. Until then the event is one of WAITING_EVENTS.
+      "spyder.yaml, Check Max Moves: Error: Unknown action type: get_pending_moves",
+    ]);
   });
 });
 

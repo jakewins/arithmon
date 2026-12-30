@@ -8,6 +8,8 @@ import type {
 } from "./types";
 import { createAction, createCondition } from "./registry";
 import { RunningEvent } from "./running";
+import { hasLoseScene, isPartyDefeated } from "./lostBattle";
+import { statesOf } from "./conditions/currentState";
 import { debugBridge } from "../debug";
 
 // Import conditions and actions to trigger their self-registration
@@ -155,9 +157,21 @@ export class EventEngine {
     return this.screens.some((s) => s.action);
   }
 
-  /** Upstream's WorldState: no dialog, battle, menu or lock is open. One that just ended is closed. */
-  get isWorldOnTop(): boolean {
-    return this.screens.every((s) => s.action?.done);
+  /**
+   * Run the events that wait for this state, while the map stands still below it. Upstream's loop goes on
+   * below menus and battles, but only such events have something to do there.
+   */
+  runUnder(ctx: EventContext, state: string): void {
+    const under = { ...ctx, screens: [{ state }] };
+    for (const def of this.events) {
+      const isWaiting = def.conditions.some(
+        (c) => c.operator === "is" && statesOf(c).includes(state),
+      );
+      if (!isWaiting || this.isRunning(def) || !this.conditionsHold(under, def)) continue;
+      const event = new RunningEvent(def);
+      event.step(under, 0, (action) => this.actionFor(ctx, def, action));
+      if (!event.done) this.running.push(event);
+    }
   }
 
   /** True while a dialog or a choice is open. Characters do not wander then. */
@@ -166,6 +180,8 @@ export class EventEngine {
   }
 
   update(ctx: EventContext, dt: number): void {
+    this.stopLostBattles(ctx);
+
     // A press goes to the top screen only, before any condition is checked. Events see it if
     // nothing is open and nothing is locked.
     const top: OpenScreen | undefined = this.screens[this.screens.length - 1];
@@ -190,9 +206,29 @@ export class EventEngine {
     this.running = this.running.filter((event) => !event.done);
   }
 
+  /** The event of a battle that the player just lost ends there, and frees the controls. */
+  private stopLostBattles(ctx: EventContext): void {
+    // No journey follows if the player stands on the stored tile. Then the trainer can be fought again.
+    if (!isPartyDefeated(ctx.session) && !ctx.controls.pendingTeleport) {
+      this.running = this.running.filter((event) => !event.isStopped);
+    }
+    for (const event of this.running) {
+      const { currentAction } = event;
+      if (currentAction?.screen !== "CombatState" || !currentAction.done) continue;
+      if (!isPartyDefeated(ctx.session) || hasLoseScene(event.rest, this.events)) continue;
+      event.stop(ctx);
+      this.screens = this.screens.filter((s) => s.action && s.action !== currentAction);
+      ctx.controls.locked = false;
+    }
+  }
+
+  private isRunning(def: EventDef): boolean {
+    return this.running.some((event) => event.def === def);
+  }
+
   private startEvents(ctx: EventContext): void {
     for (const def of [...this.inits, ...this.events]) {
-      if (this.running.some((r) => r.def === def) || !this.conditionsHold(ctx, def)) continue;
+      if (this.isRunning(def) || !this.conditionsHold(ctx, def)) continue;
       if (def.conditions.some((c) => c.type === "button_pressed")) {
         debugBridge.emit("npc_interact", { npc: def.name });
       }

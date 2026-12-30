@@ -370,7 +370,7 @@ async function testBattleLossKeepsGateOpen(): Promise<void> {
       mapKey === WHITEOUT_PLACE.mapKey &&
         player?.tileX === WHITEOUT_PLACE.tileX &&
         player.tileY === WHITEOUT_PLACE.tileY,
-      `expected to wake at the healing center, got ${mapKey} ${JSON.stringify(player)}`,
+      `expected to wake in the café, got ${mapKey} ${JSON.stringify(player)}`,
     );
     const monsters = session?.monsters ?? [];
     assert(

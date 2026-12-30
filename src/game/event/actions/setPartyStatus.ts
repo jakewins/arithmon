@@ -1,15 +1,14 @@
-import type { EventAction } from "../types";
+import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+/** `set_party_status player`: writes the health that the whole party lacks, for the nurse's bill. */
 class SetPartyStatusAction implements EventAction {
   type = "set_party_status";
   done = false;
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
-
-  start(): void {
-    // Party status display is managed by the UI — this is a no-op trigger
+  start({ session, variables }: EventContext): void {
+    const lost = session.player.monsters.reduce((sum, m) => sum + m.maxHp - m.currentHp, 0);
+    variables.set("party_lost_hp", String(lost));
     this.done = true;
   }
 
@@ -17,4 +16,4 @@ class SetPartyStatusAction implements EventAction {
   cleanup(): void {}
 }
 
-registerAction("set_party_status", (args) => new SetPartyStatusAction(args));
+registerAction("set_party_status", () => new SetPartyStatusAction());

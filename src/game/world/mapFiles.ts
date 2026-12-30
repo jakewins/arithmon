@@ -3,6 +3,7 @@ import { MAP_REGISTRY, getMapEntry, isKnownMap, toMapKey } from "../data/maps";
 import { allCharacterArt, characterArtOf, type ArtFile } from "../event/characterArt";
 import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../event/loader";
 import type { EventDef } from "../event/types";
+import { CAMPAIGN, readyCampaignEvents } from "../event/campaignEvents";
 import { tilesetImage, type TiledMap } from "./collision";
 import { dropFile, isFileKept, loadFile, tryFile, wait } from "./files";
 
@@ -56,7 +57,10 @@ function loadMapFiles(game: Game, mapKey: string): Promise<void> {
       hasEventsFile ? loadFile(eventsPath(mapKey), toEvents) : undefined,
     ]);
     const objects = tiled.layers.flatMap((layer) => layer.objects ?? []) as TiledObject[];
-    const events = fileEvents ?? loadEventsFromTiled(objects, tiled.tilewidth);
+    const ownEvents = fileEvents ?? loadEventsFromTiled(objects, tiled.tilewidth);
+    const scenario = tiled.properties?.find((p) => p.name === "scenario")?.value;
+    const events =
+      scenario === CAMPAIGN ? [...ownEvents, ...(await loadCampaignEvents())] : ownEvents;
 
     await Promise.all([
       ...tilesetArt(tiled).map((file) => loadTexture(game, file)),
@@ -69,6 +73,19 @@ function loadMapFiles(game: Game, mapKey: string): Promise<void> {
     dropFile(tiledPath(mapKey));
     dropFile(eventsPath(mapKey));
   });
+}
+
+let campaignEvents: Promise<EventDef[]> | undefined;
+
+/** Loads the file once. After a failure the next map tries again. */
+function loadCampaignEvents(): Promise<EventDef[]> {
+  campaignEvents ??= loadFile(eventsPath(CAMPAIGN), toEvents)
+    .then(readyCampaignEvents)
+    .catch((error) => {
+      campaignEvents = undefined;
+      throw error;
+    });
+  return campaignEvents;
 }
 
 function tilesetArt(tiled: TiledMap): ArtFile[] {
