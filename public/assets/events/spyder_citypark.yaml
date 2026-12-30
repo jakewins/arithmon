@@ -81,9 +81,6 @@ events:
       - char_face player,left
 
   # --- Maniac House door (upstream id 289) ---
-  # Target map spyder_citypark_house1 isn't ported yet — teleport is wired
-  # one-way verbatim; the engine logs and stays put on missing-map (verified
-  # in QA). Follow-up STORY-0230 ports the house.
 
   Teleport to Maniac House:
     x: 36

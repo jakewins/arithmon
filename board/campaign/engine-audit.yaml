@@ -111,7 +111,7 @@ actions:
   random_encounter:
     {
       status: differs,
-      note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400).",
+      note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). `interior` has no picture here, so it shows grass.",
     }
   remove_monster: { status: matches, note: "Takes the variable that holds the monster's id." }
   remove_npc:
@@ -168,7 +168,7 @@ actions:
   transition_teleport:
     {
       status: differs,
-      note: "A map we lack shows a message and the player steps back; upstream has every map. Names match without case but dragonscave and dryadsgrove do not resolve.",
+      note: "A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238.",
     }
   translated_dialog: { status: matches }
   translated_dialog_choice: { status: matches }
@@ -300,8 +300,8 @@ mechanics:
     }
   placeholder-maps:
     {
-      status: differs,
-      note: "51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist.",
+      status: matches,
+      note: "scripts/import-maps.ts converts 76 maps from upstream. scripts/campaign/left-out-events.yaml lists the events that it leaves out until the game can run them.",
     }
   data-by-hand:
     {

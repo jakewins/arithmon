@@ -14,11 +14,8 @@
  *   2. route2 (10, 1) -> citypark (10, 39) — entry. Screenshot.
  *   3. South round-trip: citypark (10, 39) facing down -> route2 (10, 0).
  *   4. West to leather_town: citypark (1, 12) walking left fires the
- *      teleport (debug event proves the YAML wiring). Leather_town is still
- *      a 35x25 stub so the actual landing is out-of-bounds — documented.
- *   5. Maniac House (best-effort): citypark (36, 4) walking up. Target
- *      spyder_citypark_house1 isn't ported, so the player gets a message
- *      and stays on citypark. No crash.
+ *      teleport.
+ *   5. Maniac House: citypark (36, 4) walking up opens it.
  *   6. No NPCs spawn on the freshly-ported map (no `create_npc` events yet).
  *   7. No wild encounters: walk a small loop in the centre, no BattleScene.
  */
@@ -188,11 +185,7 @@ async function testSouthRoundTrip(): Promise<void> {
   }
 }
 
-/** Walk west off citypark (1, 12) towards leather_town. Our leather_town is
- *  still a fabricated 35x25 stub, so the destination tile (39, 32) is
- *  out-of-bounds. We assert the teleport debug event fires with the upstream
- *  destination — proves the YAML wiring is correct — and don't pin behaviour
- *  after the teleport (handled by the follow-up leather_town port story). */
+/** Walk west off citypark (1, 12) to leather_town (39, 32). */
 async function testWestToLeatherTown(): Promise<void> {
   console.log("[citypark west -> leather_town] launching...");
   const { page, close } = await launchGame();
@@ -201,8 +194,6 @@ async function testWestToLeatherTown(): Promise<void> {
     await waitForIdle(page);
     await page.evaluate(() => window.A!.clearEvents());
     walkTo(page, 0, 12, "left").catch(() => undefined);
-    // Give the engine a beat to fire the teleport event, then check the
-    // debug log instead of waiting for a (clamped, potentially-bad) map state.
     await page.waitForTimeout(800);
 
     const evs = await getEvents(page);
@@ -222,9 +213,7 @@ async function testWestToLeatherTown(): Promise<void> {
   }
 }
 
-/** Walk north off citypark (36, 4) onto the Maniac House door at (36, 3).
- *  We do not have spyder_citypark_house1 yet, so the player gets a message and stays. Acceptance:
- *  no crash, player still on citypark, scene still OverworldScene. */
+/** Walk north off citypark (36, 4) into the Maniac House. */
 async function testManiacHouseDoor(): Promise<void> {
   console.log("[citypark maniac house door] launching...");
   const { page, close } = await launchGame();
@@ -232,18 +221,16 @@ async function testManiacHouseDoor(): Promise<void> {
     await setupGame(page, { map: "spyder_citypark", tileX: 36, tileY: 4 });
     await waitForIdle(page);
     walkTo(page, 36, 3, "up").catch(() => undefined);
-    // No map change expected — just give the event engine time to evaluate
-    // the teleport and emit its log line.
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(2000);
 
     const s = (await getState(page)) as PlayerState;
     assert(
-      s.mapKey === "spyder_citypark",
-      `expected to stay on citypark (target map unported), got mapKey=${s.mapKey}`,
+      s.mapKey === "spyder_citypark_house1",
+      `expected the Maniac House, got mapKey=${s.mapKey}`,
     );
     assert(s.scene === "OverworldScene", `expected OverworldScene, got scene=${s.scene}`);
 
-    console.log("[citypark maniac house door] OK (target unported, engine stayed put)");
+    console.log("[citypark maniac house door] OK");
   } finally {
     await close();
   }

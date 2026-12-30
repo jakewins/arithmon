@@ -9,12 +9,28 @@ project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-s
 - `core_city_and_country.png` — city and country tileset
 - `core_buildings.png` — buildings tileset
 - `core_set pieces.png` — set pieces tileset
+- `core_indoor_floors.png`, `core_indoor_walls.png`, `core_indoor_stairs.png`, `core_outdoor_nature.png`,
+  `core_outdoor_water.png` — indoor, plant and water tilesets. Upstream lists the artists under
+  "Tilesets" and "CORES" in its [ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md),
+  by drawing and not by file
 - `cotton_town.json` — Cotton Town map (exported from TMX via Tiled CLI)
 - `adventurer.png` — player character spritesheet
 - `ui/borders/*.png`, `ui/arrow.png` — borders and cursor of dialogs and choice menus
 - `public/assets/items/` — item pictures, copied by `scripts/generate-items.ts`
 - `public/assets/ui/item/`, `public/assets/ui/monster/` — bag and monster screens
 - `ui/borders/*.png`, `ui/arrow.png` — borders and cursor of dialogs and choice menus
+
+### Tilesets by other artists
+
+Copied unchanged from `mods/tuxemon/gfx/tilesets/`. Upstream names the sets and not the files, so the match is by name.
+
+| File | Set | Artist | Licence |
+|---|---|---|---|
+| `Interiors_16x16.png` | [Modern Interiors](https://limezu.itch.io/moderninteriors) | LimeZu (bought by Sanglorian) | "CC BY", no version given |
+| `Office_interiors_shadowless_16x16.png` | [Modern Office](https://limezu.itch.io/modernoffice) | LimeZu (bought by Sanglorian) | "CC BY", no version given |
+| `Superpowers_Tilesheet.png` | [Superpowers Assets Ninja Tilesheet](https://wiki.tuxemon.org/index.php?title=File:Superpowers_Tilesheet.png) | Superpowers Asset Packs | [public domain (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Upstream gives no source for `Tilesets_16x16.png`.
 
 ### Monster battle sheets
 
