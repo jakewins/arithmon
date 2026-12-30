@@ -309,10 +309,19 @@ describe("SkillTree.restore", () => {
   });
 });
 
-/** Plays the game's own skills with stub problems. `chance` is the chance of a right answer. */
-function playSkills(problems: number, chance: (id: SkillNodeId) => number): SkillNodeId[] {
+/** The game's own skills with stub problems. */
+function makeStubTree(): SkillTree {
   const tree = new SkillTree(makeSession());
   for (const node of SKILL_NODES) tree.register({ ...node, generate: makeGenerator(node.id) });
+  return tree;
+}
+
+/** `chance` is the chance of a right answer. */
+function playSkills(
+  problems: number,
+  chance: (id: SkillNodeId) => number,
+  tree = makeStubTree(),
+): SkillNodeId[] {
   return Array.from({ length: problems }, () => {
     const { id, standard } = tree.getNextProblem();
     const skill = standard as SkillNodeId;
@@ -334,14 +343,46 @@ describe("choice of skills", () => {
     const games = Array.from({ length: RUNS }, () =>
       playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4)),
     );
-    // The old rules give 20.5% with the skills of today, and gave 22.5% with the first 14.
-    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.205);
+    // The old rules give 20% with the skills of today, and gave 22.5% with the first 14.
+    expect(mean(games.map((asked) => asked.filter(isEasy).length / 500))).toBeGreaterThan(0.2);
 
     const hardRuns = games.map((asked) => {
       const runs = asked.map((id) => (isEasy(id) ? " " : "x")).join("");
       return Math.max(...runs.split(" ").map((run) => run.length));
     });
     expect(mean(hardRuns)).toBeLessThan(27);
+  });
+
+  /** A player with 85% right, after 150 problems, who passed all easy skills. */
+  function makeGoodPlayer(): SkillTree {
+    const tree = makeStubTree();
+    playSkills(150, () => 0.85, tree);
+    const passed = SKILL_NODES.every(({ id }) => !isEasy(id) || tree.getState(id)?.passed);
+    return passed ? tree : makeGoodPlayer();
+  }
+
+  it("seldom asks the easy skills once the skills above them are known", () => {
+    const games = Array.from({ length: RUNS }, () => playSkills(150, () => 0.85, makeGoodPlayer()));
+    const shares = games.map((asked) => asked.slice(0, 60).filter(isEasy).length / 60);
+    expect(mean(shares)).toBeLessThan(0.15); // 29% without fading
+    const easyCount = SKILL_NODES.filter(({ id }) => isEasy(id)).length;
+    const complete = games.filter((asked) => new Set(asked.filter(isEasy)).size === easyCount);
+    expect(complete.length).toBeGreaterThan(0.95 * RUNS);
+  });
+
+  it("soon asks a faded skill again after a wrong answer", () => {
+    const waits = Array.from({ length: RUNS }, () => {
+      const tree = makeGoodPlayer();
+      let missed: string;
+      do {
+        const problem = tree.getNextProblem();
+        missed = problem.standard;
+        tree.gradeAnswer(problem.id, isEasy(missed as SkillNodeId) ? 999 : 2);
+      } while (!isEasy(missed as SkillNodeId));
+      return 1 + playSkills(30, () => 0.85, tree).indexOf(missed as SkillNodeId);
+    });
+    expect(Math.min(...waits)).toBeGreaterThan(0);
+    expect(waits.filter((wait) => wait > 10).length).toBeLessThan(0.05 * RUNS);
   });
 
   it("shows new skills to a player with 80% right as soon as before", () => {

@@ -36,6 +36,10 @@ export const SKILL_NODES: SkillNode[] = [
  */
 const BOX_WEIGHT = [2, 1, 6, 7, 7] as const;
 const PASS_BOX = 2;
+/** How many times longer a known skill waits, at most, when the skills above it are known too. */
+const FADE = 30;
+/** So high that one hard skill in three above it stops nearly all of the fading. */
+const FADE_POWER = 9;
 
 function isCount(value: unknown): value is number {
   return Number.isSafeInteger(value) && (value as number) >= 0;
@@ -57,6 +61,8 @@ function parseSkillState(saved: unknown): SkillState | null {
  */
 export class SkillTree<Id extends string = SkillNodeId> {
   private nodes: Map<Id, SkillNode<Id>> = new Map();
+  /** All skills that need a skill, directly or not. Made when needed. */
+  private above: Map<Id, Id[]> = new Map();
   private session: GameSession;
   private activeProblem: PerseusProblem | null = null;
   private activeProblemNodeId: Id | null = null;
@@ -67,6 +73,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   register(node: SkillNode<Id>): void {
     this.nodes.set(node.id, node);
+    this.above.clear();
     if (!(node.id in this.session.skillStates)) {
       this.session.skillStates[node.id] = { box: 0, lastSeen: 0 };
     }
@@ -149,6 +156,27 @@ export class SkillTree<Id extends string = SkillNodeId> {
     return this.session.skillEncounter;
   }
 
+  private skillsAbove(nodeId: Id): Id[] {
+    const known = this.above.get(nodeId);
+    if (known) return known;
+    const direct = [...this.nodes.values()].filter((node) => node.prerequisites.includes(nodeId));
+    const found = [...new Set(direct.flatMap(({ id }) => [id, ...this.skillsAbove(id)]))];
+    this.above.set(nodeId, found);
+    return found;
+  }
+
+  /** How long a skill waits. A known one waits longer the more of the skills above it are known. */
+  private waitOf(nodeId: Id): number {
+    const { skillStates } = this.session;
+    const { box } = skillStates[nodeId];
+    if (box < PASS_BOX) return BOX_WEIGHT[box];
+    const asked = this.skillsAbove(nodeId).filter((id) => skillStates[id].lastSeen > 0);
+    const known = asked.filter((id) => skillStates[id].box >= PASS_BOX);
+    // The extra 1 keeps the share low while only a few skills were asked.
+    const share = known.length / (asked.length + 1);
+    return BOX_WEIGHT[box] * (1 + FADE * share ** FADE_POWER);
+  }
+
   getNextProblem(): PerseusProblem {
     this.session.skillEncounter++;
 
@@ -158,7 +186,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
       const s = this.session.skillStates[nodeId];
       const encountersSinceLastSeen = this.session.skillEncounter - s.lastSeen;
       const isNew = s.lastSeen === 0;
-      const priority = encountersSinceLastSeen / (isNew ? 1 : BOX_WEIGHT[s.box]);
+      const priority = encountersSinceLastSeen / (isNew ? 1 : this.waitOf(nodeId));
       candidates.push({ nodeId, priority });
     }
 

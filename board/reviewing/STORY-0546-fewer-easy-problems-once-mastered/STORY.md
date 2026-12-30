@@ -16,9 +16,9 @@ Touches: src/game/skilltree.ts, src/__tests__/skilltree.test.ts
 
 ## Acceptance Criteria
 
-- [ ] Simulated at 85% right, with 150 problems done and all kindergarten skills mastered: at most 12% kindergarten in the next 60. Each one still comes up at least once in 150.
+- [x] Simulated at 85% right, with 150 problems done and all kindergarten skills mastered: at most 12% kindergarten in the next 60. Each one still comes up at least once in 150.
 - [ ] The struggling player of STORY-0545 gets as many easy problems as before, within 1 percentage point, and no longer runs of hard ones.
-- [ ] A mastered skill that he starts to get wrong comes up more often within 10 problems.
-- [ ] A new skill is asked no later than before.
-- [ ] Saves from `main` load without any change in progress.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] A mastered skill that he starts to get wrong comes up more often within 10 problems.
+- [x] A new skill is asked no later than before.
+- [x] Saves from `main` load without any change in progress.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

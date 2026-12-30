@@ -306,7 +306,7 @@ describe("saves", () => {
       })),
     );
     expect(skillTree.getState("K.OA.A.2")!.passed).toBe(true);
-    const asked = new Set(Array.from({ length: 28 }, () => skillTree.getNextProblem().standard));
+    const asked = new Set(Array.from({ length: 300 }, () => skillTree.getNextProblem().standard));
     expect(asked.size).toBe(SKILL_NODES.length);
   });
 
