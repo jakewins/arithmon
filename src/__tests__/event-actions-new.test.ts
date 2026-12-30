@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
+import { monsterInVariable } from "../game/event/monsterVariable";
 import { createAction, createCondition } from "../game/event/registry";
 import { storeMonster } from "../game/model/kennels";
 import { bagOf, session } from "../game/session";
@@ -298,6 +299,24 @@ describe("remove_monster action", () => {
     });
     expect(session.player.monsters).toHaveLength(1);
     expect(session.player.monsters[0].level).toBe(3);
+  });
+});
+
+describe("monsterInVariable", () => {
+  it("finds a monster in the party, the shelter and a hidden box", () => {
+    const [inParty, stored, hidden, gone] = ["nut", "agnite", "nut", "nut"].map((slug) =>
+      Monster.spawn(slug, 5),
+    );
+    session.player.monsters = [inParty];
+    session.kennels = {
+      Kennel: { monsters: [stored], visible: true },
+      quarantine: { monsters: [hidden], visible: false },
+    };
+    const found = [inParty, stored, hidden, gone].map(({ id }) => {
+      gameVariables.set("my_monster", id);
+      return monsterInVariable(makeCtx(), "my_monster");
+    });
+    expect(found).toEqual([inParty, stored, hidden, undefined]);
   });
 });
 
