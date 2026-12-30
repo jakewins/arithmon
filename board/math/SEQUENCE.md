@@ -1,13 +1,15 @@
 # Order of the math stories
 
-44 stories, 0500 to 0543. Number order is always a safe order. The standards and the audit are in [SKILLTREE.md](SKILLTREE.md).
+Stories 0500 to 0545, less the ones removed below. Number order is always a safe order. The standards and the audit are in [SKILLTREE.md](SKILLTREE.md).
+
+**No new kindergarten skills.** The user decided on 2026-12-30 that the level where the game starts is enough: the player is in first grade. The five kindergarten skills that the game began with stay. Stories 0512 and 0514 to 0519 were removed; git has them.
 
 ## Rules for working in parallel
 
 - **0500 to 0506 are the foundation.** Every later story needs them. They share the scene and all the generators, so little of this part can run in parallel.
 - After that, work in **lanes**. Stories in one lane add to the same node list (`nodes-k.ts`, `nodes-1-oa.ts` and so on), so do one at a time, in number order. Different lanes can run at the same time once their dependencies are done.
 - **Shared** stories change the problem format or the scene. Do not run two of them together, unless a step below pairs them.
-- Three lane stories also touch a file outside their lane: 0518 (`nodes-1-nbt.ts`), 0532 (`comparison.ts`) and 0540 (`number-line.ts`, `problems.ts`).
+- Two lane stories also touch a file outside their lane: 0532 (`comparison.ts`) and 0540 (`number-line.ts`, `problems.ts`).
 
 ## Steps
 
@@ -22,13 +24,12 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 5 | 0505, 0507 |
 | 6 | 0508, 0509, 0510, 0513 |
 | 7 | 0511, 0525, 0526 |
-| 8 | 0512, 0527 |
-| 9 | 0514, 0528 |
-| 10 | 0515 |
-| 11 | 0516, 0523 |
-| 12 | 0517, 0520, 0524, 0529 |
-| 13 | 0518, 0521, 0530, 0535 |
-| 14 | 0519, 0522, 0531, 0536 |
+| 8 | 0527 |
+| 9 | 0528 |
+| 11 | 0523 |
+| 12 | 0520, 0524, 0529 |
+| 13 | 0521, 0530, 0535 |
+| 14 | 0522, 0531, 0536 |
 | 15 | 0532 |
 | 16 | 0533 |
 | 17 | 0534 |
@@ -55,18 +56,11 @@ With up to four agents. The stories in a step share no likely files, by the list
 | 0509 | Grade 1 hints and small wording faults | 1.OA.C.6, 1.NBT.B.2, 1.NBT.C.4 | 1.NBT | 0500-0506, 0507 |
 | 0510 | Minus in true-or-false, and unknowns on both sides | 1.OA.D.7, 1.OA.D.8 | 1.OA | 0500-0506 |
 | 0511 | Word problem builder, and all unknowns within 20 | 1.OA.A.1 | 1.OA | 0500-0506 |
-| 0512 | Word problems within 10 | K.OA.A.2 | K | 0500-0506, 0508, 0511 |
 | 0513 | Pictures above the answer | - | Shared | 0500-0506 |
-| 0514 | Count up to 20 objects | K.CC.B.5 | K | 0500-0506, 0513 |
-| 0515 | Count to 100 | K.CC.A.1, K.CC.A.2 | K | 0500-0506 |
-| 0516 | One more | K.CC.B.4.c | K | 0500-0506, 0513, 0515 |
-| 0517 | Which group has more? | K.CC.C.6 | K | 0500-0506, 0513, 0514 |
-| 0518 | Compare numbers to 10 | K.CC.C.7 | K | 0500-0506, 0517 |
-| 0519 | Match a picture to plus or minus | K.OA.A.1 | K | 0500-0506, 0513, 0514 |
-| 0520 | Count on and count back | 1.OA.C.5 | 1.OA | 0500-0506, 0507, 0516 |
+| 0520 | Count on and count back | 1.OA.C.5 | 1.OA | 0500-0506, 0507 |
 | 0521 | Add in any order | 1.OA.B.3 | 1.OA | 0500-0506 |
 | 0522 | Stories with three numbers | 1.OA.A.2 | 1.OA | 0500-0506, 0511 |
-| 0523 | Count to 120 | 1.NBT.A.1 | 1.NBT | 0500-0506, 0515 |
+| 0523 | Count to 120 | 1.NBT.A.1 | 1.NBT | 0500-0506 |
 | 0524 | Take away tens | 1.NBT.C.6 | 1.NBT | 0500-0506 |
 | 0525 | Three answer boxes | - | Shared | 0500-0506, 0513 |
 | 0526 | Know the facts to 20 | 2.OA.B.2 | 2.OA | 0500-0506 |

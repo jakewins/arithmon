@@ -44,7 +44,7 @@ Wrong step over a hundred (109 then 200, or 1010); going back to the same ten; c
 
 ## Prerequisites
 
-- **1.NBT.A.1** in the game: K.CC.A.1, K.CC.A.2. Source: K.CC.A.1. K.CC.A.1 is the source link. K.CC.A.2 is ours.
+- **1.NBT.A.1** in the game: K.NBT.A.1, which is ours. Source: K.CC.A.1, which the game leaves out: the user wants no new kindergarten skills.
 
 ## Widget
 
@@ -52,7 +52,7 @@ Numeric input, radio.
 
 ## Depends on
 
-Stories 0500-0506, 0515. In the 1.NBT lane, do one story at a time, in number order.
+Stories 0500-0506. In the 1.NBT lane, do one story at a time, in number order.
 
 ## Files likely touched
 

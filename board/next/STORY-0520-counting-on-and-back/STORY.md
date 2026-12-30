@@ -40,7 +40,7 @@ Counting the start number as the first step (8 count on 3 gives 10); counting th
 
 ## Prerequisites
 
-- **1.OA.C.5** in the game: K.CC.B.4.c, K.OA.A.2. Source: K.CC.B.4.c. K.CC.B.4.c is the source link. K.OA.A.2 is ours.
+- **1.OA.C.5** in the game: K.OA.A.2, which is ours. Source: K.CC.B.4.c, which the game leaves out: the user wants no new kindergarten skills.
 
 ## Widget
 
@@ -48,7 +48,7 @@ Numeric input, radio, number line 0-20.
 
 ## Depends on
 
-Stories 0500-0506, 0507, 0516. In the 1.OA lane, do one story at a time, in number order.
+Stories 0500-0506, 0507. In the 1.OA lane, do one story at a time, in number order.
 
 ## Files likely touched
 

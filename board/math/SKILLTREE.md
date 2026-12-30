@@ -18,17 +18,17 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 
 | Standard | Statement | Status | Prerequisites (source) | Prerequisites (game, planned) | Widget | Stories |
 | --- | --- | --- | --- | --- | --- | --- |
-| K.CC.A.1 | Count to 100 by ones and by tens. | missing | none | none | numeric input, radio | 0515 |
-| K.CC.A.2 | Count forward beginning from a given number within the known sequence (instead of having to begin at 1). | missing | none | K.CC.A.1 | numeric input, radio | 0515 |
+| K.CC.A.1 | Count to 100 by ones and by tens. | missing | none | none | numeric input, radio | not planned |
+| K.CC.A.2 | Count forward beginning from a given number within the known sequence (instead of having to begin at 1). | missing | none | K.CC.A.1 | numeric input, radio | not planned |
 | K.CC.A.3 | Write numbers from 0 to 20. Represent a number of objects with a written numeral 0-20 (with 0 representing a count of no objects). | covered by K.CC.B.5. Typing the numeral stands in for writing it | none | - | - | - |
 | K.CC.B.4 | Understand the relationship between numbers and quantities; connect counting to cardinality. | covered by its parts | none | - | - | - |
 | K.CC.B.4.a | When counting objects, say the number names in the standard order, pairing each object with one and only one number name and each number name with one and only one object. | covered by K.CC.B.5. Counting aloud cannot be graded | none | - | - | - |
 | K.CC.B.4.b | Understand that the last number name said tells the number of objects counted. The number of objects is the same regardless of their arrangement or the order in which they were counted. | covered by K.CC.B.5 | K.CC.B.4.a | - | - | - |
-| K.CC.B.4.c | Understand that each successive number name refers to a quantity that is one larger. | missing | none | K.CC.A.1 | numeric input, radio, `objects` figure in one variant | 0516 |
-| K.CC.B.5 | Count to answer "how many?" questions about as many as 20 things arranged in a line, a rectangular array, or a circle, or as many as 10 things in a scattered configuration; given a number from 1–20, count out that many objects. | missing | K.CC.B.4.b | none | numeric input, radio, with `objects` figure | 0514 |
-| K.CC.C.6 | Identify whether the number of objects in one group is greater than, less than, or equal to the number of objects in another group, e.g., by using matching and counting strategies. | missing | none | K.CC.B.5 | radio with `objects` figure | 0517 |
-| K.CC.C.7 | Compare two numbers between 1 and 10 presented as written numerals. | missing | K.CC.C.6 | K.CC.C.6 | radio | 0518 |
-| K.OA.A.1 | Represent addition and subtraction with objects, fingers, mental images, drawings, sounds (e.g., claps), acting out situations, verbal explanations, expressions, or equations. | missing | none | K.CC.B.5 | radio with `objects` figure | 0519 |
+| K.CC.B.4.c | Understand that each successive number name refers to a quantity that is one larger. | missing | none | K.CC.A.1 | numeric input, radio, `objects` figure in one variant | not planned |
+| K.CC.B.5 | Count to answer "how many?" questions about as many as 20 things arranged in a line, a rectangular array, or a circle, or as many as 10 things in a scattered configuration; given a number from 1–20, count out that many objects. | missing | K.CC.B.4.b | none | numeric input, radio, with `objects` figure | not planned |
+| K.CC.C.6 | Identify whether the number of objects in one group is greater than, less than, or equal to the number of objects in another group, e.g., by using matching and counting strategies. | missing | none | K.CC.B.5 | radio with `objects` figure | not planned |
+| K.CC.C.7 | Compare two numbers between 1 and 10 presented as written numerals. | missing | K.CC.C.6 | K.CC.C.6 | radio | not planned |
+| K.OA.A.1 | Represent addition and subtraction with objects, fingers, mental images, drawings, sounds (e.g., claps), acting out situations, verbal explanations, expressions, or equations. | missing | none | K.CC.B.5 | radio with `objects` figure | not planned |
 | K.OA.A.2 | Solve addition and subtraction word problems, and add and subtract within 10, e.g., by using objects or drawings to represent the problem. | partial. No word problems. | K.OA.A.1 | K.OA.A.5, K.OA.A.1 | numeric input, radio | 0508, 0512 |
 | K.OA.A.3 | Decompose numbers less than or equal to 10 into pairs in more than one way, e.g., by using objects or drawings, and record each decomposition by a drawing or equation (e.g., 5 = 2 + 3 and 5 = 4 + 1). | done | K.OA.A.2 | K.OA.A.2 | radio | - |
 | K.OA.A.4 | For any number from 1 to 9, find the number that makes 10 when added to the given number, e.g., by using objects or drawings, and record the answer with a drawing or equation. | done | K.OA.A.3 | K.OA.A.3 | numeric input, radio | 0508 |
