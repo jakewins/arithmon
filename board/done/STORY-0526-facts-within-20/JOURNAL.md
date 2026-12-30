@@ -43,3 +43,13 @@ Share of the next 60 problems, 19 skills on `main` → now with STORY-0547 (new 
 ### For the next skill
 
 The test "shows new skills to a player with 80% right as soon as before" allows 80 problems until all skills were seen. It is 73 with 20 skills, and each new skill adds a few. That number grows with the tree and is not one of the fixed limits.
+
+## 2026-12-30: Review passed
+
+- Own solver on 60,000 problems, from the shown text alone: every answer right, one right choice, all 100 pairs, 70.2% over 10. Every number in every hint is true, and no line is longer than 27 characters. Nothing speaks of speed or time.
+- It is not a copy of 1.OA.C.6: there, 14% of the problems are one-digit facts over 10, here 70%. The missing number is not in 1.OA.C.6.
+- 12 saves from `main` load with nothing changed or closed. The skill opens in the seven that passed 1.OA.C.6. The save slots do not mix.
+- `qa/math-variants.ts` for all 20 skills: no faults. `qa/math-keys.ts` and `qa/combat-recharge-math.ts`: PASS. Looked at all 18 pictures.
+- The test in "For the next skill" no longer grows: see STORY-0547.
+
+Small, not done: "11 - 2" gets the plus fact and "2 needs 8 more to make 10". Counting back 2 is easier, as the hint does up to 10.
