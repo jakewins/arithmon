@@ -31,3 +31,12 @@ One standard error is 0.5 points at 4,000 steps and 0.7 at 2,000. The four brows
 
 For STORY-0400, in the scene and not changed here: arriving on a grass tile by teleport rolls once in our
 game and not upstream; pressing against something solid while on grass rolls once upstream and not in ours.
+
+## 2026-12-30: reviewed, changes requested
+
+Data, old saves, evolutions, Routes 1 and 2 pass. Two faults block it, see QA.md and `todos/open/`:
+
+- 01: "The other placeholder maps now use upstream's tables and chances" is wrong for five dungeon maps.
+  Upstream rolls their 0.6 on each frame of a step, about 9% per step; ours is 0.6%.
+- 02: the new descriptions cover the evolution heading for 71 more monsters, Ignibus in the scoop among them.
+- 03, small: CREDITS.md gives one licence for art that has several.
