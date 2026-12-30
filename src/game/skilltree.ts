@@ -54,7 +54,11 @@ const PASS_BOX = 2;
 const FADE = 60;
 /** So high that one hard skill in three above it stops nearly all of the fading. */
 const FADE_POWER = 10;
-const MAX_WAIT = 40;
+/**
+ * The longest wait is this divided by the number of skills. With more skills, every skill comes
+ * later than its wait says, so the longest wait gets shorter and the easy ones still come back.
+ */
+const MAX_WAIT_FACTOR = 1400;
 /** With more weak skills than this, each waits longer. So they never push out the easy ones. */
 const WEAK_LIMIT = 4;
 
@@ -204,7 +208,8 @@ export class SkillTree<Id extends string = SkillNodeId> {
     const known = asked.filter((id) => skillStates[id].box >= PASS_BOX);
     // The extra 1 keeps the share low while only a few skills were asked.
     const share = known.length / (asked.length + 1);
-    return Math.min(MAX_WAIT, BOX_WEIGHT[box] * (1 + FADE * share ** FADE_POWER));
+    const maxWait = MAX_WAIT_FACTOR / this.nodes.size;
+    return Math.min(maxWait, BOX_WEIGHT[box] * (1 + FADE * share ** FADE_POWER));
   }
 
   getNextProblem(): PerseusProblem {

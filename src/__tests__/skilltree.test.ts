@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gradeProblem } from "../game/data/problems";
 import {
   createSkillTree,
@@ -12,6 +12,25 @@ import type { GameSession } from "../game/session";
 import { GRADE_2_SKILLS } from "./_plannedSkills";
 
 type TestId = "A" | "B" | "C";
+
+/** Random numbers from 0 to 1 that are the same for the same seed (mulberry32). */
+function makeRandom(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
+
+// The same luck in each run, so a test never fails only now and then.
+beforeEach(() => {
+  vi.spyOn(Math, "random").mockImplementation(makeRandom(1));
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function makeSession(): GameSession {
   return {
@@ -351,6 +370,8 @@ function median(values: number[]): number {
 // The limits are fixed. If a new skill breaks one, change the rule and not the limit.
 describe("choice of skills", { timeout: 30_000 }, () => {
   const RUNS = 150;
+  /** Enough that a rule within the limits also passes with the luck of another seed. */
+  const GOOD_PLAYERS = 500;
   const isEasy = (id: string) => id.startsWith("K.");
   const EASY = Object.keys(GAME_SKILLS).filter(isEasy);
 
@@ -429,7 +450,8 @@ describe("choice of skills", { timeout: 30_000 }, () => {
 
   /** The same players in each test, because they take long to make. The trees are new. */
   function getGoodPlayers(): SkillTree<string>[] {
-    if (goodPlayers.length === 0) goodPlayers = Array.from({ length: RUNS }, playToGoodPlayer);
+    if (goodPlayers.length === 0)
+      goodPlayers = Array.from({ length: GOOD_PLAYERS }, playToGoodPlayer);
     return goodPlayers.map((states) => {
       const tree = makeStubTree();
       tree.restore(states, GOOD_PLAYER_AGE);
@@ -445,7 +467,7 @@ describe("choice of skills", { timeout: 30_000 }, () => {
     // About 11.5%, and 26% without fading. The goal is 12%; the rest is for luck.
     expect(mean(shares)).toBeLessThan(0.13);
     const complete = games.filter((asked) => EASY.every((id) => asked.includes(id)));
-    expect(complete.length).toBeGreaterThan(0.95 * RUNS);
+    expect(complete.length).toBeGreaterThan(0.95 * GOOD_PLAYERS);
   });
 
   it("soon asks a faded skill again after a wrong answer", () => {
@@ -459,7 +481,7 @@ describe("choice of skills", { timeout: 30_000 }, () => {
       return 1 + playSkills(30, () => 0.85, tree).findIndex(({ skill }) => skill === missed);
     });
     expect(Math.min(...waits)).toBeGreaterThan(0);
-    expect(waits.filter((wait) => wait > 10).length).toBeLessThan(0.05 * RUNS);
+    expect(waits.filter((wait) => wait > 10).length).toBeLessThan(0.05 * GOOD_PLAYERS);
   });
 
   // Only the skills up to grade 1, so the limit does not depend on how many come later.
