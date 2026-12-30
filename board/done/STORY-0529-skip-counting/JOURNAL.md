@@ -22,3 +22,22 @@
 Median problem, at 85% right (250 players): new game 30, 1.NBT.B.2 just open 1, middle of grade 1 9, all 19 older skills passed 5.
 
 **To decide:** in a new game it comes at the same time as "Tens and ones" (1.NBT.B.2), because it only needs counting to 120. The plan says so. If counting by hundreds is too early there, 1.NBT.B.2 can become a prerequisite.
+
+## 2026-12-30: Review passed, now after "Tens and ones"
+
+**Changed in review:** the prerequisite is 1.NBT.B.2 instead of 1.NBT.A.1, as decided. 1.NBT.B.2 needs 1.NBT.A.1 itself, so naming both would change nothing.
+
+Median problem where he first sees it, 250 players:
+
+| Start | Right | Before | Now |
+| --- | --- | --- | --- |
+| New game | 85% | 31 | 45 |
+| New game | 65% | 54 | 73 |
+| 1.NBT.B.2 just open | 85% | 7 | 17 |
+| All 19 older skills passed | 85% | 5 | 5 |
+
+- Own solver on 60,000 problems, from the shown text alone: every answer right, one right choice each, every number in the hints true. The right choice is the smallest to the largest in 23, 24, 26 and 27%.
+- All 8 variants with both widgets at 256 by 144, longest text and 1000 as the answer, each hint, wrong and right: 24 problems, 144 screenshots, no fault. Looked at 84. 1000 fits the box, typed with the keys, and is marked right.
+- **Words:** clear. The hints ask for the step, name it, and give the answer last. Only from 90 to 100 does the second hint already say 100.
+- Skill screen: one line from "Tens and ones", none crosses. "Waits for: Tens and ones".
+- 12 saves with 19 skills through the real Load screen: nothing closed or changed. `qa/math-variants.ts` for this skill and `qa/math-keys.ts` pass.
