@@ -87,7 +87,7 @@ the fishing rod. The rookie leaves after losing.
 
 - **Losing gives the prize too.** After a loss against Zoolander the hammer is in the bag, after a loss against Wanda the rod
   (outputs `zoolander loss`, `wanda loss`). The events go on after the battle without asking who won. The fight can be had again, and each one gives
-  another: a player who lost without a place to wake up had two hammers after the second fight.
+  another: two losses gave two hammers, and two rods ("after a second loss").
 - **Weaver and Twig don't look at the player** when they are next to them and see them: they turn down (weaver-sight-17.png,
   twig-sight-25.png). The same fault as Bobette's in `baseline/battle/spyder_citypark_frances`.
 

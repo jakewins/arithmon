@@ -143,4 +143,10 @@ if mode == "loss":
     if trainer():
         start()
         print("again:", g.read_dialogs(), "foe", [(m[0], m[1]) for m in foe()])
+        if name in ("zoolander", "wanda"):
+            for m in g.player.monsters:
+                m.current_hp = 1
+            g.play_battle()
+            g.wait_until(lambda: g.is_free() and g.map == "spyder_cotton_cafe", "the café", 60)
+            print("after a second loss: bag", bag())
 print("errors", g.errors)
