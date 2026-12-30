@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { allCasts, makeWordProblem, SITUATIONS } from "../game/data/word-problems";
-import { falseStatements, solveShown, textFaults } from "./_shownProblem";
+import { countLines, falseStatements, solveShown, textFaults } from "./_shownProblem";
 
-const LINE_CHARS = 28;
 /** `a` and `b`, with 1 in each place and totals up to 100 for grade 2. */
 const NUMBERS = [
   [1, 1],
@@ -13,15 +12,6 @@ const NUMBERS = [
   [99, 1],
   [45, 55],
 ];
-
-function countLines(text: string): number {
-  let [lines, length] = [1, 0];
-  for (const word of text.split(" ")) {
-    length += word.length + (length > 0 ? 1 : 0);
-    if (length > LINE_CHARS) [lines, length] = [lines + 1, word.length];
-  }
-  return lines;
-}
 
 /** Every story there is, but for the names and the words picked at random. */
 const STORIES = SITUATIONS.flatMap((situation) =>

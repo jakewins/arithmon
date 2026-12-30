@@ -90,7 +90,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   /**
    * Takes over the skill progress from a save, which may be damaged. A node with no good record
-   * that comes before a node the player was asked starts passed: its skill is probably new.
+   * that comes before a node that was open starts passed: its skill is probably new.
    */
   restore(savedStates: unknown, savedEncounter: unknown): void {
     this.reseed();
@@ -120,9 +120,12 @@ export class SkillTree<Id extends string = SkillNodeId> {
         passMissingPrerequisites(prerequisite);
       }
     };
-    for (const id of loaded) {
-      if (session.skillStates[id].lastSeen > 0) passMissingPrerequisites(id);
-    }
+    const wasOpen = (id: Id) => {
+      const known = this.nodes.get(id)!.prerequisites.filter((other) => loaded.has(other));
+      const isReady = known.length > 0 && known.every((other) => session.skillStates[other].passed);
+      return session.skillStates[id].lastSeen > 0 || isReady;
+    };
+    for (const id of [...loaded].filter(wasOpen)) passMissingPrerequisites(id);
   }
 
   /** True if the player passed all prerequisites, or was asked this node before. */

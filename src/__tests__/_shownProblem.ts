@@ -19,6 +19,20 @@ export function toShownProblem({ question, hints }: PerseusProblem): ShownProble
   };
 }
 
+/** Letters on one line of the math screen. */
+const LINE_CHARS = 28;
+
+/** Lines that a text without line ends takes on the math screen. */
+export function countLines(text: string): number {
+  let [lines, length] = [1, 0];
+  // Each word but the last needs room for the space after it.
+  for (const word of text.match(/\S+ ?/g) ?? []) {
+    length += word.length;
+    if (length > LINE_CHARS) [lines, length] = [lines + 1, word.length];
+  }
+  return lines;
+}
+
 /** The value of `7`, `10 - 3` or `3 tens 5 ones`. */
 export function valueOf(text: string): number {
   const places = text.match(/^(\d+) tens? (?:and )?(\d+) ones?$/);
@@ -74,6 +88,12 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [/^What is 10 less than (\d+)\?$/, ([n]) => n - 10],
   [/^Start at (\d+)\. Find 10 more\.$/, ([n]) => n + 10],
   [/^Start at (\d+)\. Find 10 less\.$/, ([n]) => n - 10],
+  [
+    /^Start at (\d+)\. Count (on|back) (\d+)\. Where are you\?$/,
+    ([start, , steps], _, [, , way]) => (way === "on" ? start + steps : start - steps),
+  ],
+  [/^Count on to find (\d+ \+ \d+)\.$/, (_, __, [, sum]) => valueOf(sum)],
+  [/^Count back to find (\d+ - \d+)\.$/, (_, __, [, sum]) => valueOf(sum)],
   [/^Show 10 more than (\d+) on the number line\.$/, ([n]) => n + 10],
   [/^Show 10 less than (\d+) on the number line\.$/, ([n]) => n - 10],
   [/^(\d+) is ___ (\d+)\.$/, ([left, right]) => orderWords(left, right)],

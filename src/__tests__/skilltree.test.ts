@@ -276,6 +276,7 @@ describe("SkillTree.restore", () => {
     newerTree.restore(
       {
         ...SAVED,
+        "1.OA.B.4": { box: 1, lastSeen: 3 },
         "1.OA.C.6": unseen,
         "1.OA.D.7": unseen,
         "1.OA.D.8": unseen,
@@ -287,6 +288,13 @@ describe("SkillTree.restore", () => {
     expect(newerTree.getState(EXTRA)).toEqual(unseen);
     expect(newerTree.isUnlocked(EXTRA)).toBe(true);
     expect(newerTree.isUnlocked("1.OA.C.6")).toBe(false);
+  });
+
+  it("keeps a skill open that the player was not asked yet", () => {
+    const newerTree = makeNewerTree(makeSession());
+    newerTree.restore({ ...SAVED, "1.OA.C.6": { box: 0, lastSeen: 0 } }, 100);
+    expect(newerTree.isUnlocked("1.OA.C.6")).toBe(true);
+    expect(newerTree.getState(EXTRA)).toEqual({ box: 2, lastSeen: 100, passed: true });
   });
 
   it("removes the progress of the game played before", () => {
@@ -339,7 +347,8 @@ describe("choice of skills", () => {
       const asked = playSkills(400, () => 0.8);
       return 1 + Math.max(...SKILL_NODES.map(({ id }) => asked.indexOf(id)));
     });
-    expect(mean(lastSkill)).toBeLessThan(57);
+    // 57 problems for the 14 skills that the game had then.
+    expect(mean(lastSkill) / SKILL_NODES.length).toBeLessThan(57 / 14);
   });
 });
 
