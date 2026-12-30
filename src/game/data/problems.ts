@@ -114,7 +114,7 @@ export function toDisplayText(markup: string): string {
 export function keepSumsTogether(text: string): string {
   return text
     .replace(/(?<=[\d?_]) ([+\-=<>]) (?=[\d?_])/g, "\u00a0$1\u00a0")
-    .replace(/(?<=\d) (?=(?:tens?|ones?)\b)/g, "\u00a0");
+    .replace(/(?<=\d) (?=(?:hundreds?|tens?|ones?)\b)/g, "\u00a0");
 }
 
 /** Radio and dropdown answers are the choice text; multi-input answers are all numbers. */

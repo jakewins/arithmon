@@ -64,9 +64,9 @@ Stories 0500-0506, 0525, 0529. In the 2.NBT lane, do one story at a time, in num
 
 ## Acceptance criteria
 
-- [ ] At least 20% of numbers have a 0 in the tens or ones place.
-- [ ] "1 hundred", "1 ten" and "1 one" are singular.
-- [ ] The variant that asks how many tens make 100 is at most 5% of problems.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.NBT.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] At least 20% of numbers have a 0 in the tens or ones place.
+- [x] "1 hundred", "1 ten" and "1 one" are singular.
+- [x] The variant that asks how many tens make 100 is at most 5% of problems.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.NBT.A.1` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

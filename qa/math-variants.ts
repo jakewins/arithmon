@@ -2,7 +2,6 @@
  * QA: shows every kind of problem that a skill makes, and checks that the text fits.
  *
  * Usage: npx tsx qa/math-variants.ts <standard> [...]     for example 1.OA.C.6 K.OA.A.5
- * `three-boxes` is a stand-in for a widget that no skill uses yet.
  *
  * For each variant and widget it shows the longest of 2,000 sampled questions (with a picture,
  * the one with the most rows, then objects) and saves
@@ -24,7 +23,7 @@ import {
   type PerseusProblem,
   type ProblemWidget,
 } from "../src/game/data/problems";
-import { SKILL_NODES } from "../src/game/skilltree";
+import { SKILL_NODES, type SkillNode } from "../src/game/skilltree";
 import { SCREEN_H, SCREEN_W } from "../src/game/screen";
 import { getState, launchBrowser, openGame, screenshot, setupGame, showProblem } from "./harness";
 
@@ -55,41 +54,6 @@ interface TextOnScreen {
   cutOff: boolean;
 }
 
-interface Checked {
-  id: string;
-  generate: () => PerseusProblem;
-}
-
-const THREE_BOXES: Checked = {
-  id: "three-boxes",
-  generate: () => ({
-    id: "qa-three-boxes",
-    standard: "QA",
-    variant: "qa",
-    question: {
-      content: "**How many hundreds, tens and ones in $706$?**\n\n[[☃ multi-input 1]]",
-      widgets: {
-        "multi-input 1": {
-          type: "multi-input",
-          options: {
-            fields: [
-              { label: "hundreds", answer: 7 },
-              { label: "tens", answer: 0 },
-              { label: "ones", answer: 6 },
-            ],
-          },
-        },
-      },
-    },
-    hints: [
-      { content: "The first digit is hundreds." },
-      { content: "$706$ is $7$ hundreds, $0$ tens and $6$ ones." },
-    ],
-  }),
-};
-
-const CHECKED: Checked[] = [...SKILL_NODES, THREE_BOXES];
-
 interface VariantReport {
   name: string;
   question: string;
@@ -112,7 +76,7 @@ function widgetOf(problem: PerseusProblem): ProblemWidget {
 }
 
 /** The problem with the largest picture, longest question, then answer, for each variant and widget. */
-function longestProblems(node: Checked): PerseusProblem[] {
+function longestProblems(node: SkillNode): PerseusProblem[] {
   seedRandom(1);
   const lengthOf = (problem: PerseusProblem) => {
     const answer = [gradeProblem(problem, NaN).expected].flat().join(", ");
@@ -527,9 +491,9 @@ async function checkAll(
 }
 
 async function main() {
-  const known = CHECKED.map((node) => node.id).join(" ");
+  const known = SKILL_NODES.map((node) => node.id).join(" ");
   const nodes = process.argv.slice(2).map((standard) => {
-    const node = CHECKED.find(({ id }) => id === standard);
+    const node = SKILL_NODES.find(({ id }) => id === standard);
     if (!node) throw new Error(`No skill "${standard}". Skills: ${known}`);
     return node;
   });

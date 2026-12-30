@@ -58,6 +58,15 @@ function readValue(text: string): number {
   return terms.reduce((sum, term) => sum + Number(term), 0);
 }
 
+/** `7 hundreds, 0 tens and 6 ones`, or without some of the parts. */
+const PLACES = String.raw`\d+ hundreds?(?:(?:, | and |,\n)\d+ (?:tens?|ones?))*`;
+
+function placesValue(text: string): number {
+  const units = { hundred: 100, ten: 10, one: 1 };
+  const parts = [...text.matchAll(/(\d+) (hundred|ten|one)/g)];
+  return parts.reduce((sum, [, n, unit]) => sum + Number(n) * units[unit as keyof typeof units], 0);
+}
+
 const TERM = String.raw`(?:\d+|\?)`;
 const SIDE = String.raw`${TERM}(?: [+-] ${TERM})*`;
 const EQUATION = new RegExp(`(${SIDE}) = (${SIDE})`, "g");
@@ -106,6 +115,16 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [/^(?:Place|Find) (\d+) on the number line\.$/, ([n]) => n],
   [/^What number added to (\d+) makes (\d+)\?$/, ([part, whole]) => whole - part],
   [/^What number has (\d+) tens? and (\d+) ones?\?$/, ([tens, ones]) => tens * 10 + ones],
+  [
+    /^How many hundreds, tens and ones in (\d)(\d)(\d)\?$/,
+    ([hundreds, tens, ones]) => `${hundreds},${tens},${ones}`,
+  ],
+  [
+    new RegExp(`^What number (?:has|is) (${PLACES})\\?$`),
+    (_, __, [, places]) => placesValue(places),
+  ],
+  [/^(\d+)00 is how many hundreds\?$/, ([n]) => n],
+  [/^How many tens make (\d+)\?$/, ([n]) => n / 10],
   [/^How many tens and ones in (\d+)\?$/, ([n]) => `${Math.floor(n / 10)},${n % 10}`],
   [/^(\d+) tens? - (\d+) tens? = \? tens$/, ([a, b]) => a - b],
   [/^Which shows (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
@@ -311,6 +330,10 @@ export function falseStatements(text: string, answer: string): string[] {
   check(new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b));
   check(new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
   check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
+  check(new RegExp(`${n} is (${PLACES})`, "g"), ([a, b]) => Number(a) === placesValue(b));
+  check(new RegExp(`(${PLACES}) is ${n}`, "g"), ([a, b]) => placesValue(a) === Number(b));
+  check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
+  check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));
   check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
   const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
   check(/(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds);
