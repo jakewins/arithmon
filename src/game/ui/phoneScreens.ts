@@ -4,7 +4,7 @@ import { TOWNS, type Town } from "../data/towns";
 import { wrapLines } from "../event/ui/dialogBox";
 import { t } from "../i18n";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import type { ArrowKey } from "./keys";
+import type { ArrowKey, MenuKey } from "./keys";
 import { BLACK, HEADING_LETTER, MOVE_SOUND, PcScreen, SCREEN, SMALL_LETTER } from "./pcScreens";
 
 // The screens of the Nu Phone. Sizes are for the 256x144 screen, from baseline/ui/phone and phone-map.
@@ -37,6 +37,11 @@ export class PhoneHome extends PcScreen {
     private apps: AppEntry[],
   ) {
     super(scene);
+  }
+
+  /** Without an app there is nothing to choose. */
+  press(key: MenuKey): void {
+    if (key === "back" || this.apps.length > 0) super.press(key);
   }
 
   protected finish(key: "confirm" | "back"): void {
@@ -94,9 +99,8 @@ const nameMiddle = ({ x }: Town) => 131 + x * SCREEN_W;
 const nameTop = ({ y }: Town) => 12 + y * SCREEN_H;
 const ARROW_GAP = 10;
 
-// Our own drawing, as nobody is named as the artist of upstream's picture. The roads are those between
-// the maps: Paper, Route 1, Cotton, Route 2, Leather, Routes 3 and 4, Flower, Route 5, Timber, the tunnel,
-// Route 6, Candy, Route C, Paper.
+// Our own drawing, as nobody is named as the artist of upstream's picture. The roads join the towns as
+// the maps do: Paper, Cotton, Leather, Flower, Timber, Candy, Paper.
 const LAND = { x: 40, y: 36, w: 176, h: 102 };
 const LAND_COLOR = "#9ccc78";
 const SAND_COLOR = "#ecd9a0";

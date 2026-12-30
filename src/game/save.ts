@@ -184,8 +184,8 @@ function toTime(date: Date): string {
 }
 
 /**
- * The towns that a save from before the phone worked must have been in. Mom gives the phone in Cotton Town,
- * and marks Paper Town too. The others show if the player was in one of their maps at a time that we know.
+ * The towns for a save from before the phone worked. Mom gives the phone in Cotton Town and marks Paper Town
+ * too. The others count if the save names one of their maps.
  */
 function townsFromOldSave({ player, location, faintTeleport, battleResults = [] }: SaveData) {
   const maps = [

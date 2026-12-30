@@ -22,3 +22,7 @@ Baselines: `baseline/ui/phone` and `baseline/ui/phone-map`, both new.
 - Mom marks the towns before she walks away. Upstream does it after that, and the map stays empty for whoever leaves before.
 - An app shows only when its screen exists. BANK APP comes with part 2.
 - The small letters are 4 pixels, not 3, so that they can be read.
+
+## 2026-12-30: part 1 reviewed, passed
+
+By an agent that did not write it: `QA.md`. One small fault is fixed: with the phone and no app, confirm stopped the game. Part 2 is open.
