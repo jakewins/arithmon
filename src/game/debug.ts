@@ -1,5 +1,6 @@
 import type { Direction } from "./event/types";
 import type { PerseusProblem } from "./data/problems";
+import type { ProbedMoves } from "./moveProbe";
 import { session } from "./session";
 import { Monster, PARTY_LIMIT } from "./model/Monster";
 import { xpForLevel } from "./combat/formula";
@@ -28,6 +29,8 @@ export interface DebugCommandHandler {
   debugIsBlocking?(): boolean;
   debugWalkTo?(tileX: number, tileY: number, facing?: Direction): Promise<void>;
   debugWalkStep?(dir: Direction): Promise<{ tileX: number; tileY: number }>;
+  debugPlacePlayer?(tileX: number, tileY: number): void;
+  debugProbeMoves?(stepsPerFrame: number): ProbedMoves;
   debugStartCombat?(): void;
   debugSetEnemyHp?(hp: number): void;
   debugSubmitCombatAction?(action: unknown): { type: string; message: string }[];
@@ -325,6 +328,23 @@ export class DebugBridge {
       return handler.debugWalkStep(dir);
     }
     throw new Error("walkStep not supported by current scene");
+  }
+
+  /** Put the player on a tile of the current map. Does not check collision. */
+  placePlayer(tileX: number, tileY: number): void {
+    const handler = this.getCommandHandler();
+    if (!handler?.debugPlacePlayer) throw new Error("placePlayer needs the overworld");
+    handler.debugPlacePlayer(tileX, tileY);
+  }
+
+  /**
+   * Try each direction from each tile of the current map with the real input and
+   * physics code. `stepsPerFrame` 2 acts like a device that draws at 30 fps.
+   */
+  probeMoves(stepsPerFrame = 1): ProbedMoves {
+    const handler = this.getCommandHandler();
+    if (!handler?.debugProbeMoves) throw new Error("probeMoves needs the overworld");
+    return handler.debugProbeMoves(stepsPerFrame);
   }
 
   /**

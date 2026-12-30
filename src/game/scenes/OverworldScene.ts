@@ -25,6 +25,7 @@ import { loadPO } from "../i18n";
 import { buildGrid, findPath, type CollisionRect } from "../event/pathfinding";
 import type PF from "pathfinding";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
+import { DIRECTIONS, probeMoves, type ProbedMoves } from "../moveProbe";
 import { updateSaveLocation, saveGame } from "../save";
 import { consumeSavedLocation } from "../save";
 import blockedTileSets, { directionalTileSets, type AllowedDirs } from "../data/blockedTiles";
@@ -735,6 +736,47 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     }
   }
 
+  /** Put the player on a tile without a scene restart, so that events keep their state. */
+  debugPlacePlayer(tileX: number, tileY: number): void {
+    this.player.setPosition(tileX * TILE_SIZE + TILE_SIZE / 2, tileY * TILE_SIZE);
+    this.player.setVelocity(0);
+  }
+
+  /** Runs in one call, so no event or NPC can act while the player is on a probe tile. */
+  debugProbeMoves(stepsPerFrame: number): ProbedMoves {
+    const { x, y } = this.player;
+    const facing = this.playerFacing;
+    const npcBodies = [...this.npcs.values()].flatMap((npc) => {
+      const body = npc.collisionBody?.body as Phaser.Physics.Arcade.StaticBody | undefined;
+      return body?.enable ? [body] : [];
+    });
+    for (const body of npcBodies) body.enable = false;
+    const probed = probeMoves({
+      width: this.physics.world.bounds.width / TILE_SIZE,
+      height: this.physics.world.bounds.height / TILE_SIZE,
+      place: (tileX, tileY) => this.debugPlacePlayer(tileX, tileY),
+      tile: () => this.playerTile(),
+      position: () => ({ x: this.player.x, y: this.player.y }),
+      // Same order as a live frame: physics, then input, then sprite sync.
+      runFrame: (held) => {
+        this.physics.world.update(0, (1000 / this.physics.world.fps) * stepsPerFrame);
+        this.moveByKeys(held);
+        this.physics.world.postUpdate();
+      },
+      isInsideSolid: () =>
+        this.physics.overlap(this.player, this.collisionBodies) ||
+        this.tileLayers.some((layer) => {
+          const { tileX, tileY } = this.playerTile();
+          return layer.getTileAt(tileX, tileY)?.canCollide ?? false;
+        }),
+    });
+    for (const body of npcBodies) body.enable = true;
+    this.player.setPosition(x, y);
+    this.player.setVelocity(0);
+    this.debugFace(facing);
+    return probed;
+  }
+
   // --- walkStep: move exactly 1 tile via the normal input code path ---
 
   debugWalkStep(dir: Direction): Promise<{ tileX: number; tileY: number }> {
@@ -839,35 +881,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         // walkTo drives movement — suppress keyboard input
         this.updateWalkTo(delta / 1000);
       } else {
-        this.player.setVelocity(0);
-
-        if (this.cursors.left.isDown && !this.isDirectionBlocked("left")) {
-          this.player.setVelocityX(-PLAYER_SPEED);
-          this.player.anims.play("walk-left", true);
-          this.playerFacing = "left";
-        } else if (this.cursors.right.isDown && !this.isDirectionBlocked("right")) {
-          this.player.setVelocityX(PLAYER_SPEED);
-          this.player.anims.play("walk-right", true);
-          this.playerFacing = "right";
-        } else if (this.cursors.up.isDown && !this.isDirectionBlocked("up")) {
-          this.player.setVelocityY(-PLAYER_SPEED);
-          this.player.anims.play("walk-up", true);
-          this.playerFacing = "up";
-        } else if (this.cursors.down.isDown && !this.isDirectionBlocked("down")) {
-          this.player.setVelocityY(PLAYER_SPEED);
-          this.player.anims.play("walk-down", true);
-          this.playerFacing = "down";
-        } else {
-          // Still update facing even when directionally blocked
-          if (this.cursors.left.isDown) this.playerFacing = "left";
-          else if (this.cursors.right.isDown) this.playerFacing = "right";
-          else if (this.cursors.up.isDown) this.playerFacing = "up";
-          else if (this.cursors.down.isDown) this.playerFacing = "down";
-          this.player.anims.stop();
-          // Snap to nearest tile center so a 1–2 px physics overshoot
-          // doesn't put the direction check on the wrong tile next frame.
-          this.snapToTileCenter();
-        }
+        this.moveByKeys(DIRECTIONS.filter((dir) => this.cursors[dir].isDown));
       }
     } else {
       this.player.setVelocity(0);
@@ -950,6 +964,27 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         spawnFacing: teleport.facing,
       } satisfies OverworldInitData);
     });
+  }
+
+  /** One frame of arrow-key movement. The first held direction that is open wins. */
+  private moveByKeys(held: Direction[]): void {
+    this.player.setVelocity(0);
+    const open = held.find((dir) => !this.isDirectionBlocked(dir));
+    if (open) {
+      if (open === "left") this.player.setVelocityX(-PLAYER_SPEED);
+      else if (open === "right") this.player.setVelocityX(PLAYER_SPEED);
+      else if (open === "up") this.player.setVelocityY(-PLAYER_SPEED);
+      else this.player.setVelocityY(PLAYER_SPEED);
+      this.player.anims.play(`walk-${open}`, true);
+      this.playerFacing = open;
+      return;
+    }
+    // Still update facing even when directionally blocked
+    if (held.length > 0) this.playerFacing = held[0];
+    this.player.anims.stop();
+    // Snap to nearest tile center so a 1–2 px physics overshoot
+    // doesn't put the direction check on the wrong tile next frame.
+    this.snapToTileCenter();
   }
 
   /**

@@ -1,8 +1,9 @@
-import { chromium, type Page } from "@playwright/test";
+import { chromium, type Browser, type Page } from "@playwright/test";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import type { ProbedMoves } from "../src/game/moveProbe";
 
 export interface DebugEvent {
   type: string;
@@ -58,6 +59,8 @@ interface DebugBridgeAPI {
   selectChoice(index: number): Promise<void>;
   typeAnswer(text: string): Promise<void>;
   submitAnswer(): Promise<void>;
+  placePlayer(tileX: number, tileY: number): void;
+  probeMoves(stepsPerFrame?: number): ProbedMoves;
   startCombat(): Promise<void>;
   setForceStatusApply(on: boolean): void;
   setForceEncounterRoll(on: boolean): void;
@@ -134,11 +137,32 @@ export async function launchGame(): Promise<{
   page: Page;
   close: () => Promise<void>;
 }> {
-  const browser = await chromium.launch({
-    headless: process.env.HEADLESS === "1" ? true : false,
+  const browser = await launchBrowser();
+  const { page, assertNoErrors } = await openGame(browser);
+  return {
+    page,
+    close: async () => {
+      await browser.close();
+      assertNoErrors();
+    },
+  };
+}
+
+export function launchBrowser(): Promise<Browser> {
+  return chromium.launch({
+    headless: process.env.HEADLESS === "1",
     executablePath: findChromium(),
   });
-  const page = await browser.newPage({ viewport: VIEWPORT });
+}
+
+/** Open one more game in a running browser. Each game has its own save data. */
+export async function openGame(
+  browser: Browser,
+  viewport = VIEWPORT,
+): Promise<{ page: Page; assertNoErrors: () => void }> {
+  const page = await browser.newPage({ viewport });
+  // tsx wraps named functions in a __name helper that the page does not have.
+  await page.addInitScript("globalThis.__name = (fn) => fn");
 
   // Capture browser errors and console errors. Any of these crash the harness
   // as soon as they fire — we want game-runtime errors to blow up the test
@@ -177,8 +201,7 @@ export async function launchGame(): Promise<{
 
   return {
     page,
-    close: async () => {
-      await browser.close();
+    assertNoErrors: () => {
       if (browserErrors.length > 0) {
         throw new Error(
           `${browserErrors.length} browser error(s) during session:\n${browserErrors.join("\n")}`,
@@ -391,4 +414,119 @@ export async function setupNpcStage(
     await setPlayerVisible(page, false);
   }
   return { tileX, tileY };
+}
+
+const NATIVE = { width: 256, height: 144 };
+
+/** Screenshot the game at its native 256x144, the size of the upstream baseline images. */
+export async function nativeScreenshot(page: Page, file: string): Promise<void> {
+  const viewport = page.viewportSize() ?? VIEWPORT;
+  await page.setViewportSize(NATIVE);
+  await page.waitForFunction(() => document.querySelector("canvas")?.clientWidth === 256);
+  await page.waitForTimeout(100);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  await page.screenshot({ path: file });
+  await page.setViewportSize(viewport);
+}
+
+/**
+ * Write one image with upstream, ours and the difference next to each other, at 3x.
+ * `shift` is how far our picture is from upstream, in pixels. `differing` is the share of
+ * pixels that still differ after that shift, from 0 to 1.
+ */
+export async function writeSideBySide(
+  page: Page,
+  upstreamPng: string,
+  oursPng: string,
+  outFile: string,
+): Promise<{ differing: number; shift: { x: number; y: number } }> {
+  const [upstream, ours] = [upstreamPng, oursPng].map(
+    (file) => `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`,
+  );
+  const { dataUrl, differing, shift } = await page.evaluate(
+    async ({ upstream, ours, width, height }) => {
+      const scale = 3;
+      const top = 20;
+      const pixels = await Promise.all(
+        [upstream, ours].map(async (src) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          if (image.width !== width || image.height !== height) {
+            throw new Error(`image is ${image.width}x${image.height}, not ${width}x${height}`);
+          }
+          const g = new OffscreenCanvas(width, height).getContext("2d")!;
+          g.drawImage(image, 0, 0);
+          return g.getImageData(0, 0, width, height);
+        }),
+      );
+      const [a, b] = pixels;
+      /** Largest channel difference between a pixel and its shifted twin, or 0 off the edge. */
+      const deltaAt = (x: number, y: number, dx: number, dy: number): number => {
+        if (x + dx < 0 || x + dx >= width || y + dy < 0 || y + dy >= height) return 0;
+        const i = (y * width + x) * 4;
+        const j = ((y + dy) * width + x + dx) * 4;
+        return Math.max(...[0, 1, 2].map((c) => Math.abs(a.data[i + c] - b.data[j + c])));
+      };
+      // A camera offset would hide each other difference, so find the shift that fits best.
+      const reach = 16;
+      const misfit = (dx: number, dy: number): number => {
+        let count = 0;
+        for (let y = reach; y < height - reach; y += 3) {
+          for (let x = reach; x < width - reach; x += 3) if (deltaAt(x, y, dx, dy) > 24) count++;
+        }
+        return count;
+      };
+      const shift = { x: 0, y: 0 };
+      let best = misfit(0, 0);
+      for (let dy = -reach; dy <= reach && best > 0; dy++) {
+        for (let dx = -reach; dx <= reach; dx++) {
+          const count = misfit(dx, dy);
+          if (count >= best) continue;
+          best = count;
+          [shift.x, shift.y] = [dx, dy];
+        }
+      }
+      const difference = new ImageData(width, height);
+      let count = 0;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4;
+          const delta = deltaAt(x, y, shift.x, shift.y);
+          const differs = delta > 24;
+          if (differs) count++;
+          // Matching pixels stay as a dim copy of upstream, to show where the difference is.
+          const dim = (a.data[i] + a.data[i + 1] + a.data[i + 2]) / 9;
+          difference.data.set(differs ? [255, 255 - delta, 0, 255] : [dim, dim, dim, 255], i);
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = (width * scale + 8) * 3;
+      canvas.height = height * scale + top;
+      const g = canvas.getContext("2d")!;
+      g.imageSmoothingEnabled = false;
+      g.fillStyle = "#222";
+      g.fillRect(0, 0, canvas.width, canvas.height);
+      g.font = "14px sans-serif";
+      for (const [i, [label, data]] of (
+        [
+          ["Upstream", a],
+          ["Ours", b],
+          [`Difference, with ours moved back by ${shift.x},${shift.y} px`, difference],
+        ] as [string, ImageData][]
+      ).entries()) {
+        const x = i * (width * scale + 8);
+        const panel = new OffscreenCanvas(width, height);
+        panel.getContext("2d")!.putImageData(data, 0, 0);
+        g.drawImage(panel, x, top, width * scale, height * scale);
+        g.fillStyle = "#fff";
+        g.fillText(label, x + 4, 15);
+      }
+      return { dataUrl: canvas.toDataURL("image/png"), differing: count / (width * height), shift };
+    },
+    { upstream, ours, ...NATIVE },
+  );
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, Buffer.from(dataUrl.split(",")[1], "base64"));
+  return { differing, shift };
 }
