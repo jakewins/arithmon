@@ -65,7 +65,7 @@ function additionHints(a: number, b: number): string[] {
     ];
   }
   return [
-    `Start at the bigger number: $${bigger}$.`,
+    a === b ? `Start at $${a}$.` : `Start at the bigger number: $${bigger}$.`,
     `Count up $${smaller}$ more from $${bigger}$.`,
     `$${a} + ${b} = ${sum}$.\nThe answer is $${sum}$.`,
   ];

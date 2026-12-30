@@ -18,3 +18,10 @@
 - `qa/math-variants.ts` now reports a line that ends inside a sum. It does so with `keepSumsTogether()` planted out. With it: 0 faults of 69. `qa/math-keys.ts`: PASS.
 - Looked at every shape of hint of 1.OA.C.6, 1.NBT.C.4, 1.NBT.B.2 and K.OA.A.4 in the running game (`qa/local/hint-sheet.ts`).
 - Looked at these pictures in `qa/screenshots/`, each also with `-hint` and `-wrong`: `math-1.OA.C.6-` `add-number-line`, `add-numeric-input`, `add-radio`, `subtract-number-line`, `subtract-numeric-input`, `subtract-radio`; `math-1.NBT.B.2-` `compose-numeric-input`, `tens_ones-dual-input`, `which_shows-radio`; `math-1.NBT.C.4-` `add_ones-numeric-input`, `add_ones-radio`, `add_tens-number-line`, `add_tens-numeric-input`, `add_tens-radio`; `math-K.OA.A.4-` `make_ten-numeric-input`, `make_ten-radio`.
+
+## 2026-12-30: Review passed
+
+- Own solver on the shown text, 20,000 problems for each changed skill: every answer is right, and each hint of 1.OA.C.6 and 1.NBT.C.4, done step by step, gives the answer.
+- All 14 skills wrapped at 28 characters: no line is too long. Sums stay whole. Some last lines have one short word, such as "line.", as before.
+- `qa/math-variants.ts`: 0 faults of 103, on the last of the three stories. `qa/math-keys.ts`: PASS. Looked at the pictures of the four skills with changed hints.
+- Fixed in review: 5 + 5 said "Start at the bigger number: 5." Now it says "Start at 5."
