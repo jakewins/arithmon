@@ -30,3 +30,12 @@ Median of 400 players. "First" is the number of problems until each of the two n
 | 1.NBT.B.2 just open    | 13               | 29               | 4 → 4                             | 7 → 7                        |
 | Middle of grade 1      | 21               | 33               | 5 → 5                             | 5 → 5                        |
 | All 19 skills passed   | 2                | 2                | 1 → 3                             | 1 → 3                        |
+
+## 2026-12-30: Review passed
+
+- Own solver on 40,000 problems, from the shown text and picture alone: every answer right, one sum with the right total, no line over 27 characters. All 25 sizes appear in the pictures, and all 16 from 2 by 2 in words and sums.
+- Pictures, saves, checker, limits and skill screen: see the review of STORY-0527, which covers both.
+- **Words:** clear. "Draw one row" is a good first hint for the rows in words, and "4, 8, 12" shows how to add up.
+- The right sum is the smallest to the largest in 20, 26, 26 and 28%. A child who only counts one row and picks a sum with that number is right in 57%, who only counts the rows in 44%. Both are real first steps, so that is fine.
+
+**Three new skills at once,** in a save where all 19 are passed: fine. It happens once, to a player who knows all the rest. If he gets 60% of the new ones right and 85% of the others, he has 7.0 right in the first 10 problems, not 7.8 as with one new skill. If all planned skills came at once it would be five in a row, so then a limit is worth a story.
