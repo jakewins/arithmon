@@ -54,7 +54,7 @@ The review found it with real keys. Iroh, Yangchen, Kataro and Wan in `spyder_do
 Of the 52 maps that `main` reaches, 50 can be reached. The other two are closed as in upstream:
 
 - `spyder_routec`: over water only, from Candy Town and Candy Port (surfing, STORY-0307).
-- `spyder_routeb`: from Route E after Calliope, who lets nobody pass before the end of the Omnichannel story.
+- `spyder_routeb`: from Route E (surfing) past Calliope, who lets nobody by before `kernelquestbegin:yes`.
 
 ### Still cut off
 
@@ -63,9 +63,10 @@ Of the 52 maps that `main` reaches, 50 can be reached. The other two are closed 
 | `routec`, `routed`, `routee`, `dryadsgrove`, `cotton_tunnel` | surfing (STORY-0307) |
 | `omnichannel2`, `3`, `4` | the way down waits for STORY-0311 |
 | `radiotower` | after the top of the Omnichannel (STORY-0312) |
-| `routeb`, `datacenter` | Calliope, until `kernelquestbegin:yes` (Cotton Town, after the Omnichannel) |
+| `routeb`, `datacenter` | surfing, then Calliope on Route E until `kernelquestbegin:yes`. Mom's scene in Cotton Town sets that, but it needs `bumpintomom:yes`, which only upstream's healing center sets. Ours is an older copy (STORY-0262) |
 | `timber_walledgarden1`, `2` | the gold pass, which is in the datacenter |
-| `dragonscave`, `brideswood` | through Route B, or later in the story |
+| `dragonscave` | from Route C (surfing). Nigel stands in front of the door until `hospitalcure:yes` |
+| `brideswood` | its doors in Paper Town, Route 1 and Route 2 have no open way to the rest of the map, even with surfing (STORY-0256) |
 
 `Billie encounter` in `spyder_dojo4` still waits for `set_tuxepedia`. It does not block the road.
 
