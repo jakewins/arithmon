@@ -74,6 +74,15 @@ export type ProblemWidget =
   | NumberLineWidget
   | DropdownWidget;
 
+export type ObjectShape = "star" | "gem" | "ball";
+
+/** A picture that the player needs for the answer. The question must say what it shows. */
+export type ProblemFigure =
+  /** 1 to 20 objects in lines of 10, with a gap after 5. */
+  | { type: "objects"; shape: ObjectShape; count: number }
+  /** 1 to 5 rows and columns. */
+  | { type: "array"; shape: ObjectShape; rows: number; columns: number };
+
 export interface PerseusProblem {
   id: string;
   standard: string;
@@ -82,6 +91,8 @@ export interface PerseusProblem {
   question: {
     /** Markdown with $LaTeX$ and [[☃ widget-id]] placeholders */
     content: string;
+    /** Drawn between the question and the widget. */
+    figure?: ProblemFigure;
     widgets: Record<string, ProblemWidget>;
   };
   hints: { content: string }[];

@@ -1,37 +1,39 @@
 import { toDisplayText, type RadioWidget } from "../../data/problems";
+import { SCREEN_W } from "../../screen";
 import { BODY_LIGHT } from "../../ui/textStyle";
 import {
-  CENTER_X,
   highlightButton,
   markButton,
   type MathWidget,
-  PANEL_W,
+  WIDGET_LEFT,
   type WidgetHost,
 } from "./widget";
 
 const ROW_H = 14;
-const GRID_W = PANEL_W - 32;
 const COLUMN_GAP = 4;
-/** The longest choice that fits in half the width. */
-const SHORT_CHOICE = 11;
+const PADDING_X = 6;
+const CHAR_W = 8;
 
 export function createRadio(host: WidgetHost, { choices }: RadioWidget["options"]): MathWidget {
   let highlighted = 0;
   let typed = "";
 
   const labels = choices.map(({ content }) => toDisplayText(content));
-  const columns = labels.every((label) => label.length <= SHORT_CHOICE) ? 2 : 1;
+  const gridW = SCREEN_W - WIDGET_LEFT - host.left;
+  const halfW = (gridW - COLUMN_GAP) / 2;
+  const fitsHalf = (label: string) => label.length * CHAR_W + 2 * PADDING_X <= halfW;
+  const columns = labels.every(fitsHalf) ? 2 : 1;
   const rows = Math.ceil(choices.length / columns);
-  const buttonW = (GRID_W - (columns - 1) * COLUMN_GAP) / columns;
+  const buttonW = columns === 2 ? halfW : gridW;
 
   // In reading order: left to right, then down.
   const buttons = labels.map((label, i) => {
-    const x = CENTER_X - GRID_W / 2 + (i % columns) * (buttonW + COLUMN_GAP);
+    const x = host.left + (i % columns) * (buttonW + COLUMN_GAP);
     return host.scene.add
       .text(x, host.top + Math.floor(i / columns) * ROW_H, label, {
         ...BODY_LIGHT,
         backgroundColor: "#333355",
-        padding: { x: 6, y: 2 },
+        padding: { x: PADDING_X, y: 2 },
         fixedWidth: buttonW,
         align: "center",
       })

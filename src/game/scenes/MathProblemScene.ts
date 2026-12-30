@@ -16,6 +16,7 @@ import { BODY_LIGHT, withColor } from "../ui/textStyle";
 import { createComparison } from "./math/comparison";
 import { createDropdown } from "./math/dropdown";
 import { createDualInput } from "./math/dual-input";
+import { drawFigure, type ProblemLayout } from "./math/figure";
 import { createNumberLine } from "./math/number-line";
 import { createNumericInput } from "./math/numeric-input";
 import { createRadio } from "./math/radio";
@@ -26,10 +27,12 @@ import {
   C_WRONG,
   type MathWidget,
   PANEL_W,
+  WIDGET_LEFT,
   type WidgetHost,
 } from "./math/widget";
 
 const C_ACCENT = "#4488cc";
+const C_PANEL = 0x111111;
 
 // Clear space in px between the question text and the widget. With less, long questions
 // touch the input boxes, labels or buttons.
@@ -86,7 +89,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
 
     // Panel background
     this.add
-      .rectangle(WIDTH / 2, HEIGHT / 2, PANEL_W, panelH, 0x111111, 0.92)
+      .rectangle(WIDTH / 2, HEIGHT / 2, PANEL_W, panelH, C_PANEL, 0.92)
       .setStrokeStyle(2, 0x4488cc);
 
     // Title
@@ -112,16 +115,28 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       })
       .setOrigin(0.5, 0);
 
+    const { figure } = this.problem.question;
     const questionBottom = questionObj.y + questionObj.height;
+    // An open hint covers all below this, but not the picture.
+    // Rows of a picture and rows of buttons are too high together.
+    const isBeside = figure?.type === "array" && widget.type === "radio";
+    const layout: ProblemLayout = figure
+      ? drawFigure(this, figure, questionBottom, isBeside)
+      : {
+          bottom: questionBottom,
+          widgetTop: questionBottom + QUESTION_GAP,
+          widgetLeft: WIDGET_LEFT,
+        };
     const host: WidgetHost = {
       scene: this,
-      top: questionBottom + QUESTION_GAP,
+      top: layout.widgetTop,
+      left: layout.widgetLeft,
       isResolved: () => this.resolved,
       submit: (answer, reported) => this.submit(answer, reported),
     };
     this.widget = createWidget(host, widget);
     this.addSubmitButton();
-    this.addHints(questionBottom + 3);
+    this.addHints(layout);
 
     onKeyPress(this, (event) => {
       // The browser would move the focus out of the game.
@@ -188,8 +203,9 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       .on("pointerdown", () => this.widget.submit());
   }
 
-  /** Adds the HINT button and the hidden panel, which covers all below `top` when open. */
-  private addHints(top: number) {
+  /** Adds the HINT button and the hidden panel, which hides the widget when open. */
+  private addHints({ bottom, widgetTop, widgetLeft }: ProblemLayout) {
+    const top = bottom + 3;
     const { hints } = this.problem;
     this.openHint = null;
     this.nextHint = 0;
@@ -200,6 +216,16 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       .rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0)
       .setInteractive()
       .on("pointerdown", () => this.closeHint());
+    // Hides buttons beside a picture, which start above the panel.
+    const cover = this.add
+      .rectangle(
+        widgetLeft,
+        widgetTop,
+        WIDTH - WIDGET_LEFT - widgetLeft,
+        Math.max(top - widgetTop, 0),
+        C_PANEL,
+      )
+      .setOrigin(0);
     const height = HEIGHT - PANEL_Y - top;
     const background = this.add
       .rectangle(WIDTH / 2, top + height / 2, PANEL_W, height, 0x222244)
@@ -220,7 +246,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
         lineSpacing: 2,
       })
       .setOrigin(0.5);
-    this.hintPanel = [clickArea, background, keys, this.hintText];
+    this.hintPanel = [clickArea, cover, background, keys, this.hintText];
     this.hintPanel.forEach((object) => object.setDepth(HINT_DEPTH).setVisible(false));
 
     if (hints.length === 0) return;

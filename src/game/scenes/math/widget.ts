@@ -4,6 +4,8 @@ import { SCREEN_W } from "../../screen";
 
 export const PANEL_W = SCREEN_W - 16;
 export const CENTER_X = SCREEN_W / 2;
+/** Wide widgets go from here to `SCREEN_W - WIDGET_LEFT`. */
+export const WIDGET_LEFT = 24;
 
 export const C_HINT = "#88aacc";
 export const C_INPUT = "#ffcc00";
@@ -15,6 +17,8 @@ export interface WidgetHost {
   scene: Scene;
   /** The widget draws nothing above this y. */
   top: number;
+  /** Buttons start here. More than `WIDGET_LEFT` if a picture is to the left of them. */
+  left: number;
   isResolved(): boolean;
   /**
    * Grades the answer and starts to close the scene. Returns null if the problem is resolved.

@@ -3,14 +3,16 @@
  *
  * Usage: npx tsx qa/math-variants.ts <standard> [...]     for example 1.OA.C.6 K.OA.A.5
  *
- * For each variant and widget it shows the longest of 2,000 sampled questions and saves
+ * For each variant and widget it shows the longest of 2,000 sampled questions (with a picture,
+ * the one with the most rows, then objects) and saves
  * `qa/screenshots/math-<standard>-<variant>-<widget>.png`, then the same name with `-list` (open
  * dropdown), `-hint` (longest hint open) and `-wrong` (after one hint and a wrong answer). It
  * exits with 1 if visible text goes outside the panel, overlaps other text, is wider than the
  * box or button it is in, or takes the place of the feedback line. It also fails if two buttons
  * overlap, a line ends inside a sum, the mouse or the H key does not open every hint, a click
  * does not close it, an open hint covers the question, or the feedback does not say the right
- * answer. Sampling is seeded, so two runs show the same problems.
+ * answer. A picture must be clear of all text, boxes and buttons, and its objects of each other,
+ * also with a hint open. Sampling is seeded, so two runs show the same problems.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { GameObjects } from "phaser";
@@ -72,12 +74,18 @@ function widgetOf(problem: PerseusProblem): ProblemWidget {
   return Object.values(problem.question.widgets)[0];
 }
 
-/** The problem with the longest question, then answer, for each variant and widget pair. */
+/** The problem with the largest picture, longest question, then answer, for each variant and widget. */
 function longestProblems(node: SkillNode): PerseusProblem[] {
   seedRandom(1);
   const lengthOf = (problem: PerseusProblem) => {
     const answer = [gradeProblem(problem, NaN).expected].flat().join(", ");
-    return toDisplayText(problem.question.content).length * 100 + toDisplayText(answer).length;
+    const { figure, content } = problem.question;
+    const [rows, objects] =
+      figure?.type === "array"
+        ? [figure.rows, figure.rows * figure.columns]
+        : [0, figure?.count ?? 0];
+    const parts = [rows, objects, toDisplayText(content).length, toDisplayText(answer).length];
+    return parts.reduce((sum, part) => sum * 1000 + part, 0);
   };
   const longest = new Map<string, PerseusProblem>();
   for (let i = 0; i < SAMPLES; i++) {
@@ -201,6 +209,41 @@ async function buttonFaults(page: Page): Promise<string[]> {
   });
 }
 
+/** Objects of a picture that are hidden, outside the panel, or touch something else. */
+async function figureFaults(page: Page, problem: PerseusProblem): Promise<string[]> {
+  const { figure } = problem.question;
+  if (!figure) return [];
+  const { objects, others } = await page.evaluate(() => {
+    const drawn = window.A!.getActiveScene()!.children.list as GameObjects.Text[];
+    const visible = drawn.filter((object) => object.visible);
+    const boxOf = (object: GameObjects.Text) => {
+      const { left, right, top, bottom } = object.getBounds();
+      return { left, right, top, bottom, name: object.text ? `"${object.text}"` : "a box" };
+    };
+    const isFigure = (object: GameObjects.Text) => object.type === "Image";
+    const isSolid = (object: GameObjects.Text & { fillAlpha?: number }) =>
+      object.type === "Text" ? object.text !== "" : object.fillAlpha !== 0;
+    // The panel of the scene is behind all.
+    const isPanel = (object: GameObjects.Text) => object === visible[0];
+    return {
+      objects: visible.filter(isFigure).map(boxOf),
+      others: visible
+        .filter((object) => !isFigure(object) && !isPanel(object) && isSolid(object))
+        .map(boxOf),
+    };
+  });
+  const count = figure.type === "array" ? figure.rows * figure.columns : figure.count;
+  const faults = objects.length === count ? [] : [`picture has ${objects.length}, not ${count}`];
+  const isOutside = ({ left, right, top, bottom }: Box) =>
+    left < PANEL.left || right > PANEL.right || top < PANEL.top || bottom > PANEL.bottom;
+  if (objects.some(isOutside)) faults.push("picture goes outside the panel");
+  if (objects.some((a, i) => objects.slice(i + 1).some((b) => overlaps(a, b)))) {
+    faults.push("objects of the picture overlap");
+  }
+  const covered = others.filter((other) => objects.some((object) => overlaps(object, other)));
+  return [...faults, ...covered.map(({ name }) => `picture overlaps ${name}`)];
+}
+
 function overlaps(a: Box, b: Box): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 }
@@ -321,7 +364,11 @@ async function checkProblem(
   const question = toDisplayText(problem.question.content).replace(/\s+/g, " ");
   const check = async (state: string) => {
     const texts = await textsOnScreen(page);
-    const found = [...layoutFaults(texts), ...(await buttonFaults(page))];
+    const found = [
+      ...layoutFaults(texts),
+      ...(await buttonFaults(page)),
+      ...(await figureFaults(page, problem)),
+    ];
     faults.push(...found.map((fault) => `${state}: ${fault}`));
     return texts;
   };
