@@ -1,3 +1,4 @@
+import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { DialogBox, toPages, wrapLines, type DialogLayout } from "../game/event/ui/dialogBox";
@@ -9,14 +10,19 @@ import { windowStub } from "./_windowStub";
 
 const FRAME = 1 / 60;
 const OPEN = 13; // frames until the window has its size
+const SPACE = 32;
 const SHADOW = "#c0c0c0";
+
+class StubKey extends EventEmitter {
+  isDown = false;
+}
 
 /** Run one action of an event in a scene of 1280x720 screen pixels, as in baseline/ui. */
 function run(type: string, args: string[]) {
   const { drawn, dom, game, scale, textures } = windowStub();
-  const keys = new Map<number, { isDown: boolean }>();
+  const keys = new Map<number, StubKey>();
   const addKey = (code: number) => {
-    const key = keys.get(code) ?? { isDown: false };
+    const key = keys.get(code) ?? new StubKey();
     keys.set(code, key);
     return key;
   };
@@ -51,10 +57,18 @@ function run(type: string, args: string[]) {
     step,
     confirm: () => step(1, true),
     hold: (code: number, frames: number) => {
-      keys.get(code)!.isDown = true;
+      const key = keys.get(code)!;
+      key.isDown = true;
+      key.emit("down", key, { repeat: false });
       step(frames);
-      keys.get(code)!.isDown = false;
+      key.isDown = false;
       step();
+    },
+    /** All in one frame: a tap, which Phaser then sends again `times - 1` times. */
+    tapInSlowFrame: (code: number, times: number) => {
+      const key = keys.get(code)!;
+      const event = { repeat: false };
+      for (let i = 0; i < times; i++) key.emit("down", key, event);
     },
     letters: () => drawn.filter((d) => d.color !== SHADOW),
     text: () =>
@@ -255,6 +269,21 @@ describe("choice menu", () => {
     game.hold(DOWN, 34); // once, and then on frames 32, 33 and 34
     game.confirm();
     expect(answer()).toBe("row0");
+  });
+
+  it("counts a tap in a slow frame once, also if Phaser sends it again", () => {
+    const game = open(5);
+    game.tapInSlowFrame(DOWN, 3);
+    game.tapInSlowFrame(DOWN, 1);
+    game.confirm();
+    expect(answer()).toBe("row2");
+  });
+
+  it("takes the keys of a slow frame in their order", () => {
+    const game = open(5);
+    for (const key of [DOWN, SPACE, DOWN]) game.tapInSlowFrame(key, 1);
+    game.confirm();
+    expect(answer()).toBe("row1");
   });
 
   it("closes on cancel with no answer, and the event goes on", () => {

@@ -1,3 +1,4 @@
+import { playSound } from "../../audio";
 import { SCREEN_W, SCREEN_H } from "../../screen";
 import { LETTER, OPENING_TIME, WindowCanvas } from "./window";
 
@@ -15,7 +16,7 @@ const MAX_WITHOUT_SCROLL = 13;
 const REPEAT_DELAY = 0.5;
 
 // Key codes, because the Phaser global is not there when the module loads.
-const KEYS = { up: 38, down: 40, escape: 27, x: 88, backspace: 8 };
+const KEYS = { up: 38, down: 40, space: 32, z: 90, escape: 27, x: 88, backspace: 8 };
 type KeyName = keyof typeof KEYS;
 
 /** The list that a choice action shows. The player picks an option or cancels. */
@@ -25,8 +26,10 @@ export class ChoiceMenu {
   result?: "chosen" | "cancelled";
 
   private canvas: WindowCanvas;
-  private keys: Record<KeyName, Phaser.Input.Keyboard.Key>;
-  private wasDown = new Set<KeyName>();
+  private keys = {} as Record<KeyName, Phaser.Input.Keyboard.Key>;
+  /** The keys that went down since the last frame, also if they are up again. */
+  private presses: KeyName[] = [];
+  private removeListeners: (() => void)[] = [];
   private heldFor = 0;
   private openFor = 0;
   private scrollRows = 0;
@@ -39,50 +42,62 @@ export class ChoiceMenu {
     this.maxLetters = Math.max(...labels.map((label) => label.length));
     this.canvas = new WindowCanvas(scene);
     const keyboard = scene.input.keyboard!;
-    this.keys = {
-      up: keyboard.addKey(KEYS.up),
-      down: keyboard.addKey(KEYS.down),
-      escape: keyboard.addKey(KEYS.escape),
-      x: keyboard.addKey(KEYS.x),
-      backspace: keyboard.addKey(KEYS.backspace),
-    };
+    for (const name of Object.keys(KEYS) as KeyName[]) {
+      this.keys[name] = keyboard.addKey(KEYS[name]);
+      this.listen(name);
+    }
   }
 
-  update(dt: number, confirmPressed: boolean): void {
-    const pressed = this.readKeys();
+  /** Without focus, another screen is on top and gets the keys. */
+  update(dt: number, hasFocus: boolean, confirmPressed: boolean): void {
+    const presses = this.presses.splice(0);
     if (this.openFor < OPENING_TIME) {
       this.openFor += dt;
-    } else if (confirmPressed) {
-      this.result = "chosen";
-    } else if (pressed.has("escape") || pressed.has("x") || pressed.has("backspace")) {
-      this.result = "cancelled";
-    } else {
-      this.moveCursor(pressed, dt);
+    } else if (hasFocus) {
+      this.repeatHeldArrow(presses.length > 0, dt);
+      for (const name of presses) this.press(name);
+      // Presses that do not come from the keyboard, such as those of the debug bridge.
+      if (confirmPressed) this.result ??= "chosen";
     }
     const state = `${Math.min(this.openFor, OPENING_TIME)} ${this.selected} ${this.scrollRows}`;
     this.canvas.paint(state, (zoom) => this.draw(zoom));
   }
 
   destroy(): void {
+    for (const remove of this.removeListeners) remove();
     this.canvas.destroy();
   }
 
-  /** The keys that went down since the last frame. */
-  private readKeys(): Set<KeyName> {
-    const down = new Set((Object.keys(KEYS) as KeyName[]).filter((name) => this.keys[name].isDown));
-    const pressed = new Set([...down].filter((name) => !this.wasDown.has(name)));
-    this.wasDown = down;
-    return pressed;
+  private listen(name: KeyName): void {
+    // In a slow frame Phaser can send the same event more than once (STORY-0544).
+    const handled = new WeakSet<KeyboardEvent>();
+    const onDown = (_key: Phaser.Input.Keyboard.Key, event: KeyboardEvent) => {
+      if (event.repeat || handled.has(event)) return;
+      handled.add(event);
+      this.presses.push(name);
+    };
+    this.keys[name].on("down", onDown);
+    this.removeListeners.push(() => this.keys[name].off("down", onDown));
   }
 
-  private moveCursor(pressed: Set<KeyName>, dt: number): void {
-    const step = this.wasDown.has("down") ? 1 : this.wasDown.has("up") ? -1 : 0;
-    const isNew = pressed.has("down") || pressed.has("up");
-    this.heldFor = step === 0 || isNew ? 0 : this.heldFor + dt;
-    if (step === 0 || (!isNew && this.heldFor < REPEAT_DELAY)) return;
+  /** In the order of the presses: a slow frame can hold several. */
+  private press(name: KeyName): void {
+    if (this.result) return;
+    if (name === "up") this.moveBy(-1);
+    else if (name === "down") this.moveBy(1);
+    else this.result = name === "space" || name === "z" ? "chosen" : "cancelled";
+  }
 
+  private repeatHeldArrow(isNew: boolean, dt: number): void {
+    const step = this.keys.down.isDown ? 1 : this.keys.up.isDown ? -1 : 0;
+    this.heldFor = step === 0 || isNew ? 0 : this.heldFor + dt;
+    if (this.heldFor >= REPEAT_DELAY) this.moveBy(step);
+  }
+
+  private moveBy(step: number): void {
     const count = this.labels.length;
     this.selected = (this.selected + step + count) % count;
+    playSound("sound_menu_select");
     if (count <= MAX_WITHOUT_SCROLL) return;
     const firstToShowSelected = this.selected + 1 - MAX_H / ROW_H;
     this.scrollRows = Math.min(this.selected, Math.max(this.scrollRows, firstToShowSelected));

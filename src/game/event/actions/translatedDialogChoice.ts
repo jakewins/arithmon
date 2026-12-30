@@ -2,7 +2,6 @@ import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { t } from "../../i18n";
 import { formatText } from "../../textFormatter";
-import { playSound } from "../../audio";
 import { debugBridge } from "../../debug";
 import { ChoiceMenu } from "../ui/choiceMenu";
 
@@ -33,7 +32,7 @@ class TranslatedDialogChoiceAction implements EventAction {
       return;
     }
 
-    this.menu.update(dt, ctx.interactPressed);
+    this.menu.update(dt, ctx.hasFocus ?? false, ctx.interactPressed);
     switch (this.menu.result) {
       case "chosen":
         this.choose(ctx);

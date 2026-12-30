@@ -77,3 +77,31 @@ screen. It uses all pixels of a phone screen (tested at 1x, 2.625x and 3x). At 2
 error. The real cause is in `findPath` and is not fixed here: it looks for the shortest path without
 one-way tiles, and gives up if that path breaks one. The same makes `campaign-intro-playthrough` fail in
 phase 9. With the arrow keys all of the strip can be reached.
+
+## 2026-12-30: rebased onto the new event engine
+
+**Dropped, because STORY-0237 does it:** our own handling of a held Space or Z in the two scenes.
+
+**Changed:**
+
+- A choice menu acts on keys only while it is the top screen (`hasFocus`).
+- A choice menu listens to key events and does not poll. So a tap inside one slow frame is not lost, an event
+  that Phaser sends again counts once (STORY-0544), and keys in one frame work in the order of the presses.
+- Moving its cursor plays `sound_menu_select`, and confirming is silent (B12 in `baseline/mechanic/sound-effects`).
+
+**Known limit:** two presses of Space inside one slow frame count as one in a dialog, because the scenes keep a flag
+and not a count. No press counts twice.
+
+**Checked in the game with real keys, by throwaway scripts:**
+
+- The page hung for 150, 300 and 500 ms with one or three key presses in one frame, with Space and with Z. Each
+  press turned one page, moved one row or picked one option. A second question behind the first one stayed open.
+- Two dialogs of two events, and a choice over a dialog: the later one is in front and gets the keys, the other
+  does not change.
+- Over an open dialog: `PictureScene`, a math problem with its hint (opened by a click), a battle and the bag
+  opened in it cover it, as do the nine screens from before.
+- The advert: 18 pages. Outside the text area no pixel differs from upstream's 18 screenshots by more than 24 of 255,
+  at 256x144. The first dialog in the Scoop shows after `PictureScene` stops.
+- The daycare flashback (17 pages) and the TV scene (9 pages): the box is at upstream's place on each page, and
+  the characters are clear of it. Our map is 16 to 24 pixels further left, because maps narrower than the screen
+  are not centered (left to STORY-0400 by STORY-0247).

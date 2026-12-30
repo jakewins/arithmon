@@ -47,11 +47,11 @@ function stubSceneWithUI(): Phaser.Scene {
     },
     game,
     scale,
-    textures,
+    textures: { ...textures, exists: () => false },
     input: {
       keyboard: {
         addKey: vi.fn((keyCode: number) => {
-          const key = { isDown: false, _justDown: false, keyCode };
+          const key = { isDown: false, _justDown: false, on: vi.fn(), off: vi.fn(), keyCode };
           keyStubs.set(keyCode, key);
           return key;
         }),

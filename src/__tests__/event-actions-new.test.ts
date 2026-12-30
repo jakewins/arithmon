@@ -40,7 +40,7 @@ function stubSceneWithUI(): Phaser.Scene {
     textures,
     input: {
       keyboard: {
-        addKey: vi.fn(() => ({ isDown: false, _justDown: false })),
+        addKey: vi.fn(() => ({ isDown: false, _justDown: false, on: vi.fn(), off: vi.fn() })),
         removeKey: vi.fn(),
       },
     },
