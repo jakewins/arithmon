@@ -70,3 +70,11 @@ Copied although odd: NO after RELEASE leads to the world, MOVE does not ask, DIS
 - B16 of `ui/monster-storage` says that the last able monster is grey. In `last.png` it looks like the others, and so
   does ours. The cursor skips it.
 - The bag and the party list keep the font of our bag screen.
+
+## 2026-12-30: review passed
+
+By a reviewer who did not write the change. No monster and no item was lost in any save, catch or key plan. Results, three
+small changes by the reviewer and the gaps are in QA.md. full-party B9 works now, with the events that STORY-0239 loads.
+
+For wip/maps: `import-maps.test.ts` fails after a merge, also without this story: two entries of
+`scripts/campaign/left-out-events.yaml` wait for STORY-0239, which is done.

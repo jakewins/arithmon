@@ -36,10 +36,10 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 271 | 231 | 1947 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 28 | 27 | 22 | 10 |
-| Conditions | 39 | 9 | 9 | 4 | 17 |
+| Actions | 87 | 31 | 26 | 22 | 8 |
+| Conditions | 39 | 10 | 9 | 4 | 16 |
 | Mechanics | 19 | 7 | 8 | 4 | 0 |
-| Screens | 23 | 3 | 11 | 7 | 2 |
+| Screens | 23 | 3 | 12 | 6 | 2 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -265,7 +265,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | Uses | First maps | What we found |
 | --- | --- | --- | --- | --- |
-| access_pc | differs | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more | Shows one line of text. No kennel, locker or withdraw and deposit. |
+| access_pc | matches | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more |  |
 | add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
 | add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246). |
@@ -288,7 +288,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | choice_monster | matches | 1 | paper_scoop | Checked with one list of five names. The map shows around the window, and keys only, no mouse. |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
 | copy_variable | differs | 2 | clinics | Skips the first argument, upstream no longer passes a character. |
-| create_kennel | unverified | 1 | every map |  |
+| create_kennel | matches | 1 | every map | Ours also keeps to the limit of a box. |
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
@@ -327,7 +327,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_char_attribute | differs | 3 | new game | Stores the player's gender. Upstream means to, but skips an attribute that has no value yet. |
 | set_economy | differs | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three of the campaign's nine shops. |
 | set_environment | unverified | 72 | paper_town, route1, cotton_town and 49 more |  |
-| set_kennel_visible | unverified | 2 | every map |  |
+| set_kennel_visible | matches | 2 | every map |  |
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
 | set_mission | missing | 4 | citypark_house1, candy_house3, greenwash_level2 | Not registered. An event that names it breaks. |
 | set_monster_attribute | differs | 33 | paper_town, route2, wayfarer_inn1 and 6 more | Writes to the log only. |
@@ -381,7 +381,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | current_state | unverified | 13 | dojo1, every map |  |
 | environment_is | unverified | 74 | paper_town, route1, cotton_town and 49 more |  |
 | has_item | matches | 88 | cotton_town, cotton_artshop, flower_city and 7 more | For the player and for characters, with the optional comparison. |
-| has_kennel | unverified | 2 | candy_cafe |  |
+| has_kennel | matches | 2 | candy_cafe |  |
 | has_monster | unverified | 34 | flower_city, flower_petshop, dryadsgrove and 3 more |  |
 | has_tuxepedia | unverified | 2 | cotton_tunnel |  |
 | kennel | matches | 3 | every map |  |
@@ -442,7 +442,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
-| monster-storage | missing | states/pc.py, pc_kennel.py, pc_locker.py |
+| monster-storage | differs | TECH waits for its page (0250). Deliberate differences: 0248. |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
 | phone | missing | states/phone*.py: map, contacts, banking, radio |
 | missions | missing | states/mission.py |
