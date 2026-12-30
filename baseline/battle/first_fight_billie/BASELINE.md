@@ -59,10 +59,19 @@ battle. The story goes on whether the player wins or loses.
 - **B14** Afterwards `firstfightdue` and `firstfightend` are `no` and `battle_last_result` is `won` or `lost`
   (output and lose output "variables").
 - **B15** `billie_choice` is the monster that the player picked in the mart (`myintrochoice`): budaye,
-  dollfin, grintot, ignibus or memnomnom. From source, not observed: spyder_paper_scoop.yaml:2-36.
+  dollfin, grintot, ignibus or memnomnom. Each one was seen in battle: `baseline/event/first-monster` B10.
+- **B16** The talk after a loss depends on "not won" (spyder_paper_town.tmx:340). By that rule a draw would
+  lead there too, but see below.
 
 The red disc beside the dialog box is upstream's sign that the controls are locked. At this scale it looks
 five times larger than players see it.
+
+## Looks like a fault upstream
+
+- A draw stops the game. With the HP of both monsters set to 0 by the driver, so that both faint in one turn, upstream
+  ends with `ValueError: list.remove(x): x not in list` in `_handle_draw` (tuxemon/combat/utils.py:246), and
+  `battle_last_result` is not set (`capture.py draw`). `track_battles` has taken the player out of the list just before
+  (utils.py:145), so each draw against a trainer ends so. Nothing shows what a draw should do.
 
 ## Assets
 
@@ -77,4 +86,5 @@ Under upstream/mods/tuxemon/:
 ```bash
 baseline/tools/run baseline/battle/first_fight_billie/capture.py
 baseline/tools/run baseline/battle/first_fight_billie/capture.py lose
+baseline/tools/run baseline/battle/first_fight_billie/capture.py draw
 ```

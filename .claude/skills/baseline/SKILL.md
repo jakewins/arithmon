@@ -67,6 +67,14 @@ print(g.state())
   `wait_turn()`, `use_technique(name)`, `combat()`, `play_battle()`.
 - Look: `state()`, `variables()`, `party()`, `items()`, `npcs()`, `dialog_log`, `event_log`, `sound_log`,
   `errors`, `shot(name)`.
+- From the title: `Game(title=True)` starts at the title screen, without a player. `new_game()` presses a key and
+  chooses New Game. Only `scale` and `seed` count with it.
+- A whole map, in `baseline/tools/room.py`: `map_picture(g, name)` saves it as one picture (use `scale=1`),
+  `report_presses(g)` presses A from each walkable tile in four directions, `report_doors(g)` steps onto each open door,
+  and `report_events(g)` says which events of the map did not run. Take away characters that wander with
+  `send_away(g, slug, event)` before `report_presses`.
+- A scene, in `baseline/tools/timeline.py`: `follow(g, shot_name)` reads all pages and prints each character's route
+  between them.
 - Anything else: `action(name, ...)` runs one upstream event action, `run_event("...", ...)` a list of them,
   `step(frames)` and `wait_until(...)` run the clock.
 
