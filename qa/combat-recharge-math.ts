@@ -5,15 +5,7 @@
 // Repros the original bug path (TitleScene -> New Game -> clearSave ->
 // resetSession replaces session.skillStates) before draining DP, opening the
 // recharge submenu, and answering one problem correctly and one incorrectly.
-import {
-  launchGame,
-  setupGame,
-  typeAnswer,
-  submitAnswer,
-  waitForEvent,
-  screenshot,
-  getState,
-} from "./harness";
+import { launchGame, setupGame, typeAnswer, submitAnswer, screenshot, getState } from "./harness";
 import type { Page } from "@playwright/test";
 
 interface CombatState {
@@ -118,6 +110,22 @@ async function pickRecharge(page: Page) {
   });
 }
 
+/**
+ * Wait until a problem is on screen. The bridge keeps pointing at MathProblemScene
+ * after it closes, so check that the scene runs.
+ */
+async function waitForProblem(page: Page) {
+  await page.waitForFunction(
+    () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const scene: any = (window.A as any).getActiveScene();
+      return scene?.scene?.key === "MathProblemScene" && scene.scene.isActive();
+    },
+    null,
+    { timeout: 5_000 },
+  );
+}
+
 interface ProblemAnswer {
   widgetType: string;
   /** String to feed into typeAnswer for the correct answer. */
@@ -196,16 +204,7 @@ async function main() {
 
     // --- 1. Correct answer: DP must recharge ---
     await pickRecharge(page);
-    await waitForEvent(page, "scene_started"); // MathProblemScene
-    await page.waitForFunction(
-      () => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const scene: any = (window.A as any).getActiveScene();
-        return scene?.scene?.key === "MathProblemScene" && scene.problem;
-      },
-      null,
-      { timeout: 5_000 },
-    );
+    await waitForProblem(page);
 
     // Sanity: debug bridge exposes the active problem.
     const debugState = (await getState(page)) as {
@@ -248,16 +247,7 @@ async function main() {
     // above. No additional wait needed.
 
     await pickRecharge(page);
-    await waitForEvent(page, "scene_started");
-    await page.waitForFunction(
-      () => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const scene: any = (window.A as any).getActiveScene();
-        return scene?.scene?.key === "MathProblemScene" && scene.problem;
-      },
-      null,
-      { timeout: 5_000 },
-    );
+    await waitForProblem(page);
 
     const a2 = await probeProblemAnswers(page);
     console.log("Q2 widget:", a2.widgetType, "wrong:", a2.wrongText);

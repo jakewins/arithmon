@@ -1,4 +1,4 @@
-import { type PerseusProblem, type GradeResult } from "./data/problems";
+import { gradeProblem, type Answer, type GradeResult, type PerseusProblem } from "./data/problems";
 import { generate as generateKOAA5 } from "./data/skills/k-oa-a5";
 import { generate as generateKOAA2 } from "./data/skills/k-oa-a2";
 import { generate as generateKOAA4 } from "./data/skills/k-oa-a4";
@@ -135,45 +135,19 @@ export class SkillTree<Id extends string = SkillNodeId> {
     return this.activeProblem;
   }
 
-  gradeAnswer(problemId: string, answer: number | string | [number, number]): GradeResult {
+  gradeAnswer(problemId: string, answer: Answer): GradeResult {
     const problem = this.activeProblem?.id === problemId ? this.activeProblem : null;
     if (!problem) {
       return { correct: false, expected: 0 };
     }
 
-    const widget = Object.values(problem.question.widgets)[0];
-    let correct: boolean;
-    let expected: number | string | [number, number];
-
-    if (widget.type === "number-line") {
-      expected = widget.options.answer;
-      correct = answer === expected;
-    } else if (widget.type === "comparison") {
-      expected = widget.options.answer;
-      correct = answer === expected;
-    } else if (widget.type === "radio") {
-      const correctChoice = widget.options.choices.find((c) => c.correct);
-      expected = correctChoice?.content ?? "";
-      correct = answer === expected;
-    } else if (widget.type === "dropdown") {
-      const correctChoice = widget.options.choices.find((c) => c.correct);
-      expected = correctChoice?.content ?? "";
-      correct = answer === expected;
-    } else if (widget.type === "dual-input") {
-      const [exp0, exp1] = widget.options.answers;
-      expected = [exp0.value, exp1.value];
-      correct = Array.isArray(answer) && answer[0] === exp0.value && answer[1] === exp1.value;
-    } else {
-      const correctAnswer = widget.options.answers.find((a) => a.status === "correct");
-      expected = correctAnswer?.value ?? 0;
-      correct = answer === expected;
-    }
+    const result = gradeProblem(problem, answer);
 
     // Update Leitner state
     if (this.activeProblemNodeId) {
       const s = this.session.skillStates[this.activeProblemNodeId];
       if (s) {
-        if (correct) {
+        if (result.correct) {
           s.box = Math.min(s.box + 1, 4);
         } else {
           s.box = 0;
@@ -181,7 +155,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
       }
     }
 
-    return { correct, expected };
+    return result;
   }
 }
 

@@ -32,10 +32,10 @@ Any change in looks, wording or skills.
 
 ## Acceptance criteria
 
-- [ ] Every existing generator test passes. A one-off script in `qa/local/` samples 1,000 problems from each of the 14 skills, works out each answer from the question text, and checks that `gradeProblem` accepts it.
-- [ ] The screen looks and behaves as before for all six widgets. Compare `qa/quiz-widget-spacing.ts` screenshots from before and after.
-- [ ] `qa/combat-recharge-math.ts` passes.
-- [ ] One function grades answers. A table test covers a right and a wrong answer for each widget type.
-- [ ] No module in `src/game/scenes/math/` or the scene is over 800 lines.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Every existing generator test passes. A one-off script in `qa/local/` samples 1,000 problems from each of the 14 skills, works out each answer from the question text, and checks that `gradeProblem` accepts it. (The 1.OA.B.4 dropdown sentence is false, so its intended answer was used. See the journal.)
+- [x] The screen looks and behaves as before for all six widgets. Compare `qa/quiz-widget-spacing.ts` screenshots from before and after.
+- [x] `qa/combat-recharge-math.ts` passes.
+- [x] One function grades answers. A table test covers a right and a wrong answer for each widget type.
+- [x] No module in `src/game/scenes/math/` or the scene is over 800 lines.
+- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well. (Every widget is shown, but long questions still overlap the feedback and hint, as before. STORY-0504 fixes that.)
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

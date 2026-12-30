@@ -83,7 +83,36 @@ export interface PerseusProblem {
   hints: { content: string }[];
 }
 
+/** Radio and dropdown answers are the choice text; dual-input answers are both numbers. */
+export type Answer = number | string | [number, number];
+
 export interface GradeResult {
   correct: boolean;
-  expected: number | string | [number, number];
+  expected: Answer;
+}
+
+export function gradeProblem(problem: PerseusProblem, answer: Answer): GradeResult {
+  const widget = Object.values(problem.question.widgets)[0];
+  switch (widget.type) {
+    case "numeric-input": {
+      const expected = widget.options.answers.find((a) => a.status === "correct")?.value ?? 0;
+      return { correct: answer === expected, expected };
+    }
+    case "dual-input": {
+      const [first, second] = widget.options.answers;
+      const correct =
+        Array.isArray(answer) && answer[0] === first.value && answer[1] === second.value;
+      return { correct, expected: [first.value, second.value] };
+    }
+    case "radio":
+    case "dropdown": {
+      const expected = widget.options.choices.find((c) => c.correct)?.content ?? "";
+      return { correct: answer === expected, expected };
+    }
+    case "comparison":
+    case "number-line": {
+      const expected = widget.options.answer;
+      return { correct: answer === expected, expected };
+    }
+  }
 }
