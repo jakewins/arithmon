@@ -72,7 +72,7 @@ Output `chad` is what `capture.py fight chad 3 1` prints, `brad` that of `fight 
 - **The paper shows "2.0" and "1.0"** (B10). The event asks for whole numbers with `format_variable chad_points,int`, but the game does not
   store a value that equals the old one, and 2 equals 2.0. It does not help to read it twice (output `chad`, "board"). A
   port should show whole numbers.
-- After a draw no new winner is stored, so the point would go to the winner of the fight before (read; no draw was seen).
+- A draw stops the whole game (`baseline/battle/character-versus-character`, faults). None was seen in the gym.
 
 ## Reproduce
 

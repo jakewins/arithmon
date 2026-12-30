@@ -40,7 +40,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] A battle between two characters ends by itself, and the winner's name is in `battle_last_winner`.
-- [ ] A draw is recorded as upstream does.
+- [ ] A draw ends the battle and sets `battle_last_result` to `draw`, and the event goes on. Upstream means this, but stops the whole
+      game (`baseline/battle/character-versus-character`, faults).
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
