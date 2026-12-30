@@ -2,7 +2,7 @@
 
 ## Description
 
-Upstream loads `maps/spyder.yaml` next to every campaign map. We never load it. It checks for evolution, counts steps, sends a beaten player to the last clinic, sets day and night, and runs surfing and quarantine. This story loads the file and makes losing a battle work. Later stories fill in the rest.
+Upstream loads `maps/spyder.yaml` next to every campaign map. We never load it. It checks for evolution, counts steps, sends a beaten player to the last stored place, sets day and night, and runs surfing and quarantine. This story loads the file and makes losing a battle work. Later stories fill in the rest.
 
 Covers: mechanic:campaign-events, mechanic:whiteout, shared:maps/spyder.yaml, action:set_party_status, action:teleport_faint, action:set_teleport_faint, condition:current_state, condition:check_char_parameter, action:info
 Depends on: STORY-0237, STORY-0400
@@ -27,9 +27,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## What to build
 
 - Copy `spyder.yaml` as it is and load it on each map whose `scenario` property is `spyder`.
-- `set_party_status` records whether the party is healthy and what was lost, in the variables upstream uses.
-- Losing every monster takes the player to the place `set_teleport_faint` stored, with the party healed the way upstream does it.
-- `info` sets `info_level` and the other names upstream sets.
+- `set_party_status` records the party's missing HP in `party_lost_hp`, and nothing else. It counts while the battle menu or the main menu is on top.
+- Losing every monster takes the player to the place `set_teleport_faint` stored, with the party healed the way upstream does it: at once, or in a clinic only by the nurse.
+- `info` sets `info_level` and the other names upstream sets. The campaign uses only `info_level`.
 - `current_state` knows WorldState, MainCombatMenuState, WorldMenuState and TeleporterState, also joined with a colon.
 
 ## Baselines to capture
