@@ -37,7 +37,9 @@ describe("2.OA.B.2 problem generator", () => {
   });
 
   it("has short and right hints for every pair", () => {
-    for (const { question, hints, answer } of PROBLEMS) {
+    // Each different problem once, or this is too slow on a busy machine.
+    const different = new Map(PROBLEMS.map((problem) => [JSON.stringify(problem), problem]));
+    for (const { question, hints, answer } of different.values()) {
       const faults = hints.flatMap((hint) => [
         ...falseStatements(hint, String(answer)),
         ...textFaults(hint),
