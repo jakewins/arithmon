@@ -2,7 +2,12 @@
 
 ## Description
 
-The museum charges 50, or 100 after a refusal, and has plaques on every wall. Shaft's two offices are for reading and talking.
+The museum asks for a donation of $50. A first NO lets the player in free, but from then on a ticket costs $100 at every
+visit, and NO leads out (`baseline/event/museum-ticket`, B4 to B6). There are twelve plaques. Shaft's two offices are for reading
+and talking.
+
+In upstream, YES with too little money stops the whole game (`baseline/event/museum-ticket`, faults), as in
+`baseline/event/gallery-fee`. What is meant is to lead the player out.
 
 Covers: map:spyder_leather_museum, map:spyder_leather_shaft1, map:spyder_leather_shaft2
 Depends on: STORY-0238, STORY-0241, STORY-0244, STORY-0245, STORY-0260, STORY-0400
@@ -45,9 +50,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Variable states to check for walkability
 
-These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
-
-- `spyder_leather_museum`: `notpaidmuseum:yes`
+No variable opens or closes a tile here: `spyder_leather_museum` was exported with `notpaidmuseum:yes` and without, and the
+tiles are the same. The default state is enough.
 
 ## Baselines to capture
 
@@ -66,7 +70,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Pay at once, refuse then pay, and try with too little money. Each matches upstream.
+- [ ] Pay at once, and refuse then pay. Each matches upstream. With too little money the game goes on (upstream stops).
 - [ ] All plaques can be read, with upstream's words.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
