@@ -14,6 +14,7 @@ import { PartyScreen } from "./scenes/PartyScreen";
 import { JournalScene } from "./scenes/JournalScene";
 import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
 import { PartyMonsterScene } from "./scenes/PartyMonsterScene";
+import { MissionScene } from "./scenes/MissionScene";
 import { PhoneScene } from "./scenes/PhoneScene";
 import { RadioScene } from "./scenes/RadioScene";
 import { PlayerCardScene } from "./scenes/PlayerCardScene";
@@ -63,6 +64,7 @@ const config: Phaser.Types.Core.GameConfig = {
     TechniquesScene,
     PlayerCardScene,
     PhoneScene,
+    MissionScene,
     RadioScene,
     LevelUpPopupScene,
     ShopScene,

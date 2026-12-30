@@ -121,6 +121,11 @@ actions:
   remove_collision: { status: matches }
   play_tile_animation:
     { status: matches, note: "If the picture does not load, the event goes on without it." }
+  set_mission:
+    {
+      status: differs,
+      note: "It gives the mission, and again after the player deleted it. Upstream never gives one (0275).",
+    }
   play_sound: { status: matches, note: "The campaign's one sound here is coinecho." }
   random_integer: { status: matches }
   set_random_variable: { status: matches }
@@ -346,7 +351,7 @@ screens:
   pause-menu:
     {
       status: differs,
-      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). Missions (0275) are missing.",
+      note: "As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548).",
     }
   party:
     {
@@ -401,6 +406,10 @@ screens:
       status: differs,
       note: "The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415).",
     }
-  missions: { status: missing, note: "states/mission.py" }
+  missions:
+    {
+      status: differs,
+      note: "MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303.",
+    }
   trading: { status: missing, note: "states/transition_trading.py" }
   daycare: { status: missing, note: "states/daycare.py" }

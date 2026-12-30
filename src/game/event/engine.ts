@@ -131,6 +131,7 @@ import "./conditions/charMoved";
 import "./actions/wildEncounter";
 import "./actions/randomVariable";
 import "./conditions/cooldownDays";
+import "./actions/setMission";
 
 /**
  * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,

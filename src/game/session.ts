@@ -97,6 +97,8 @@ export interface GameSession {
   seenTowns: string[];
   /** Money in the bank, which the phone moves to and from the wallet. */
   bank: number;
+  /** Slugs of the missions that the player was given, also when they are done. */
+  missions: string[];
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
   /** The battle background that `set_environment` chose. It stays on maps that choose none. */
@@ -173,6 +175,7 @@ function createSession(): GameSession {
     shopStock: {},
     seenTowns: [],
     bank: 0,
+    missions: [],
     bills: {},
     environment: "grass",
     inside: false,

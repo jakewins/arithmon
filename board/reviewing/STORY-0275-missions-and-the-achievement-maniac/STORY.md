@@ -66,18 +66,22 @@ Where upstream has a fault or leaves a choice, we do this:
 - **At 100% MISSIONS leaves the menu**, as upstream. No reward and no message is added. (`baseline/ui/missions` B10;
   `baseline/event/achievement-maniac` B4)
 
+- **He does not ask yet.** The mission can't be finished before trading (0261), Candy Town with its boat (0303) and the laboratory (0306) are there.
+  `Talk Maniac1` and `Transfer Missions` stay in `left-out-events.yaml` until STORY-0303, the last of them. Until then he says nothing.
+- **A deleted mission comes back** when the player talks to him again. Upstream's is gone for good.
+
 ## Out of scope
 
 - Fossils (0306) and the trade (0303), which come much later.
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] With the debug bridge, set each step's variables and watch the mission move on as upstream's does.
-- [ ] The book (`book_wishes`) is given once, when the player says YES.
+- [x] With the debug bridge, set each step's variables and watch the mission move on as upstream's does.
+- [x] The book (`book_wishes`) is given once, when the player says YES.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

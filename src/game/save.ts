@@ -96,6 +96,8 @@ interface SaveData {
   shopStock?: Record<string, number>;
   /** Not in saves from before the phone worked. */
   bank?: number;
+  /** Not in saves from before the missions. */
+  missions?: string[];
   /** Not in saves from before the phone worked. */
   seenTowns?: string[];
   kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
@@ -255,6 +257,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     battleResults: session.battleResults,
     seenTowns: session.seenTowns,
     bank: session.bank,
+    missions: session.missions,
     bills: session.bills,
     shopStock: session.shopStock,
     kennels: Object.fromEntries(
@@ -393,6 +396,7 @@ export function loadGame(slot: number): boolean {
   session.npcBags = parts.npcBags;
   session.seenTowns = data.seenTowns ?? townsFromOldSave(data);
   session.bank = data.bank ?? 0;
+  session.missions = data.missions ?? [];
   session.bills = data.bills ?? {};
   session.shopStock = data.shopStock ?? {};
   session.kennels = parts.kennels;

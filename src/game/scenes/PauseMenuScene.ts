@@ -2,6 +2,7 @@ import { Scene } from "phaser";
 import { playSound } from "../audio";
 import { debugBridge } from "../debug";
 import { getItemCount } from "../item/inventory";
+import { openMissions } from "../mission";
 import { onSceneEvent } from "../sceneEvents";
 import { SCREEN_H, SCREEN_W } from "../screen";
 import { session } from "../session";
@@ -69,7 +70,7 @@ export class PauseMenuScene extends Scene {
     debugBridge.emit("pause_menu_opened", { options: this.entries.map(({ label }) => label) });
   }
 
-  /** Upstream's order. MISSIONS (STORY-0275) will stand above SAVE. */
+  /** Upstream's order. */
   private listEntries(): Entry[] {
     const { inventory, monsters } = session.player;
     const entries: (Entry | false)[] = [
@@ -80,6 +81,10 @@ export class PauseMenuScene extends Scene {
       monsters.length > 0 && { label: "TUXEMON", open: () => this.openScreen("PartyScreen") },
       inventory.size > 0 && { label: "BAG", open: () => this.openScreen("BagScene") },
       { label: "PLAYER", open: () => this.openScreen("PlayerCardScene") },
+      openMissions(session).length > 0 && {
+        label: "MISSIONS",
+        open: () => this.openScreen("MissionScene"),
+      },
       { label: "SAVE", open: () => this.openSlots("save") },
       { label: "LOAD", open: () => this.openSlots("load") },
       // Ours. So far down that upstream's lines keep their places at the top.

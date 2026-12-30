@@ -472,6 +472,14 @@ describe("saves", () => {
       expect(session.bank).toBe(0);
     });
 
+    it("come back with the missions", () => {
+      session.missions = ["spyder_maniac_achievement1"];
+      load(() => (session.missions = []));
+      expect(session.missions).toEqual(["spyder_maniac_achievement1"]);
+      load((save) => delete save.missions);
+      expect(session.missions).toEqual([]);
+    });
+
     it("stay in a save, in their order", () => {
       session.seenTowns = ["leather_town", "cotton_town"];
       expect(load(() => {})).toEqual(["leather_town", "cotton_town"]);

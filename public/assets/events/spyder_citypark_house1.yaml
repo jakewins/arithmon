@@ -24,4 +24,5 @@ events:
     conditions:
       - is variable_set maniac_help:yes
     actions:
+      - set_mission player
       - translated_dialog spyder_citypark_house_maniac3

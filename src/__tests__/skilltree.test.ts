@@ -59,6 +59,7 @@ function makeSession(): GameSession {
     shopStock: {},
     seenTowns: [],
     bank: 0,
+    missions: [],
     bills: {},
     environment: "grass",
     inside: false,
