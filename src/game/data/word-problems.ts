@@ -68,7 +68,7 @@ export interface Cast {
 }
 
 const NAMES = ["Sam", "Ana", "Ben", "Mia", "Leo", "Zoe", "Max", "Ivy"];
-const MORE_NAMES = [...NAMES, "Kim", "Tom", "Eva", "Kai", "Nia", "Raj", "Lily", "Omar"];
+const MORE_NAMES = [...NAMES, "Kim", "Tom", "Eva", "Kai", "Joy", "Raj", "Lily", "Omar"];
 
 const FOUND = { past: "found", base: "find" };
 const GOT = { past: "got", base: "get" };
