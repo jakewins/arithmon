@@ -57,10 +57,16 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Zoolander gives the sledgehammer and Wanda the fishing rod, once each. Upstream also gives them after a loss, and again after each further fight: to be decided, see `baseline/battle/spyder_route3_zoolander`.
+- [ ] Zoolander gives the sledgehammer and Wanda the fishing rod, once each. They come after the first fight, won or lost, and never again (see below).
 - [ ] The desert has the monsters of `spyder_route3_desert`.
 - [ ] The rookie leaves after he was beaten, and Route 4 opens.
 - [ ] Mom's line about Zoolander changes at home.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+- **The sledgehammer and the fishing rod come after the first fight, also after a loss**, as upstream, **but only once**. A child who can't beat
+  Zoolander must not get stuck: only this hammer opens the way to the inn. Upstream gives another one after each further fight.
+  (`baseline/battle/spyder_route3_zoolander`, faults)

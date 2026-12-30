@@ -68,3 +68,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Decided by the coordinator
+
+- **Open: does the Botbot infect the whole party, or only itself?** This waits for the plague: `baseline/mechanic/plague`, STORY-0281. Upstream
+  infects all, see `baseline/event/botbot-gift` B3.
