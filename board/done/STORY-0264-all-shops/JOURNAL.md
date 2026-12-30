@@ -40,3 +40,9 @@ What the shops pay is as before.
 - A save from the game on `main`, with a TM bought there: money 3000 and the bag are the same, and the shop is full. After a purchase, a save and a reload it is still sold out. The game on `main` reads the new save too.
 - Each shop was opened from each side of its counter, on this branch and after a trial merge with `wip/citypark`, `wip/cotton` and `wip/leather`. The shops open by the tile and not by the character, so how far talking reaches does not matter.
 - That merge has conflicts with `wip/leather` in `shops.ts` and `engine-audit.yaml`. Take this branch's side of both.
+
+## 2026-12-30: review, pass
+
+- Rebased on `main`. `QA.md` has the facts and how each was checked.
+- The line about the stock in `STORY.md` now says what upstream does: a stock never fills up by itself.
+- A bought monster still counts as caught, other than upstream. `giveMonster` is right for its other callers, catching and `add_monster`.

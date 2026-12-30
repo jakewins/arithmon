@@ -36,16 +36,16 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 2176 | 97 | 176 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 33 | 26 | 20 | 8 |
+| Actions | 87 | 35 | 24 | 20 | 8 |
 | Conditions | 39 | 12 | 8 | 4 | 15 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
-| Screens | 23 | 3 | 14 | 6 | 0 |
+| Screens | 23 | 4 | 13 | 6 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 207 | 0 | 8 | 0 |
 | Signs and objects | 182 | 166 | 10 | 6 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
-| Shops | 8 | 2 | 0 | 6 | 0 |
+| Shops | 8 | 8 | 0 | 0 | 0 |
 | Items | 73 | 31 | 42 | 0 | 0 |
 | Monsters | 261 | 261 | 0 | 0 | 0 |
 | Techniques | 235 | 37 | 190 | 8 | 0 |
@@ -269,7 +269,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable. |
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
-| open_shop | differs | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three shops, items only. No monster shop and no stock limits. |
+| open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
 | pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
 | pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272). |
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
@@ -290,7 +290,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_bill | differs | 2 | every map | Ignores the interest and limit arguments. |
 | set_bubble | differs | 8 | candy_inn2, greenwash_level3 | The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this. |
 | set_char_attribute | differs | 3 | new game | Stores the player's gender. Upstream means to, but skips an attribute that has no value yet. |
-| set_economy | differs | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three of the campaign's nine shops. |
+| set_economy | matches | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | All shops of the campaign, from upstream's data. |
 | set_environment | unverified | 72 | paper_town, route1, cotton_town and 49 more |  |
 | set_kennel_visible | matches | 2 | every map |  |
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
@@ -401,7 +401,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412). |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
-| shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
+| shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |
 | combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
@@ -1112,12 +1112,12 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | --- | --- | --- | --- | --- |
 | spyder_cotton_scoop | matches | cotton_scoop | db/economy/ |  |
 | spyder_cotton_tech | matches | cotton_scoop | db/economy/ |  |
-| spyder_leather_scoop | missing | leather_scoop | db/economy/ |  |
-| spyder_flower_scoop | missing | flower_scoop | db/economy/ |  |
-| spyder_flower_petshop | missing | flower_petshop | db/economy/ |  |
-| spyder_timber_scoop | missing | timber_scoop | db/economy/ |  |
-| spyder_candy_scoop | missing | candy_scoop | db/economy/ |  |
-| spyder_candy_tech | missing | candy_scoop | db/economy/ |  |
+| spyder_leather_scoop | matches | leather_scoop | db/economy/ |  |
+| spyder_flower_scoop | matches | flower_scoop | db/economy/ |  |
+| spyder_flower_petshop | matches | flower_petshop | db/economy/ |  |
+| spyder_timber_scoop | matches | timber_scoop | db/economy/ |  |
+| spyder_candy_scoop | matches | candy_scoop | db/economy/ |  |
+| spyder_candy_tech | matches | candy_scoop | db/economy/ |  |
 
 ## Items
 

@@ -40,10 +40,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The inventory shows all shops as `matches`.
-- [x] Stock runs down, is kept in the save and comes back as upstream does.
+- [x] The inventory shows all shops as `matches`.
+- [x] Stock runs down and is kept in the save. As upstream, it never fills up by itself: the shop has one more only when the player sells the item back.
 - [x] No text overlaps or leaves the panel. Today "Sold Revive for 750G!" runs into "ESC: Close", and the sell list runs off the screen after ten kinds of items.
 - [x] Items upstream marks as not for resale cannot be sold.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
