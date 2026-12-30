@@ -63,9 +63,9 @@ Stories 0500-0506. In the 1.OA lane, do one story at a time, in number order.
 
 ## Acceptance criteria
 
-- [ ] In "which is the same" only one choice has the right total.
-- [ ] Never use the words commutative or associative (see the standard's footnote).
-- [ ] 1.OA.C.6 now also needs 1.OA.B.3.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 1.OA.B.3` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] In "which is the same" only one choice has the right total.
+- [x] Never use the words commutative or associative (see the standard's footnote).
+- [x] 1.OA.C.6 now also needs 1.OA.B.3.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 1.OA.B.3` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

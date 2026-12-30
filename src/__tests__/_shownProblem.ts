@@ -33,18 +33,17 @@ export function countLines(text: string): number {
   return lines;
 }
 
-/** The value of `7`, `10 - 3` or `3 tens 5 ones`. */
+/** The value of `7`, `10 - 3`, `2 + 6 + 4` or `3 tens 5 ones`. */
 export function valueOf(text: string): number {
   const places = text.match(/^(\d+) tens? (?:and )?(\d+) ones?$/);
   if (places) return Number(places[1]) * 10 + Number(places[2]);
-  const sum = text.match(/^(\d+)(?: ([+-]) (\d+))?$/);
-  if (!sum) throw new Error(`Not a number, sum or difference: "${text}"`);
-  const [, first, sign, second = "0"] = sum;
-  return sign === "-" ? Number(first) - Number(second) : Number(first) + Number(second);
+  if (!/^\d+(?: [+-] \d+)*$/.test(text)) throw new Error(`Not a number or sum: "${text}"`);
+  const terms = text.replace(/ ([+-]) /g, " $1").split(" ");
+  return terms.reduce((sum, term) => sum + Number(term), 0);
 }
 
 const TERM = String.raw`(?:\d+|\?)`;
-const SIDE = String.raw`${TERM}(?: [+-] ${TERM})?`;
+const SIDE = String.raw`${TERM}(?: [+-] ${TERM})*`;
 const EQUATION = new RegExp(`(${SIDE}) = (${SIDE})`, "g");
 
 /** The one number from 0 to 100 that makes every equation in the text true. */
@@ -83,6 +82,17 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [/^What number has (\d+) tens? and (\d+) ones?\?$/, ([tens, ones]) => tens * 10 + ones],
   [/^How many tens and ones in (\d+)\?$/, ([n]) => `${Math.floor(n / 10)},${n % 10}`],
   [/^Which shows (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
+  [
+    /^Which is the same as (\d+(?: \+ \d+)+)\?$/,
+    (_, { choices }, [, sum]) => choiceWorth(valueOf(sum), choices),
+  ],
+  [
+    /^(\d+) \+ (\d+) = (\d+)\.\nSo (.+)$/,
+    ([a, b, sum], _, [, , , , turned]) => {
+      if (a + b !== sum) throw new Error("the known fact is false");
+      return unknownIn(turned);
+    },
+  ],
   [/^Which pair of numbers makes (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
   [/^What is 10 more than (\d+)\?$/, ([n]) => n + 10],
   [/^What is 10 less than (\d+)\?$/, ([n]) => n - 10],
@@ -196,7 +206,7 @@ export function falseStatements(text: string, answer: string): string[] {
     for (const [part, ...parts] of hint.matchAll(pattern)) if (!isTrue(parts)) found.push(part);
   };
   const [n, places] = [String.raw`(\d+)`, String.raw`(\d+ tens? and \d+ ones?)`];
-  const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)?)(?! tens?)`;
+  const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)*)(?! tens?)`;
   check(new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b));
   check(new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
   check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
