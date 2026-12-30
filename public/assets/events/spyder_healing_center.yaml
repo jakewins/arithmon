@@ -25,11 +25,13 @@ events:
       - char_face spyder_healing_center_nurse,player
       - dialog Welcome to the healing center!
       - dialog Let me take care of your monsters...
-      - screen_transition 1
-      - wait 0.5
       - set_monster_health
       - set_monster_status
       - set_teleport_faint player,spyder_healing_center.tmx,6,7
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
       - dialog All healed up! Take care out there.
 
   # --- Map connections ---

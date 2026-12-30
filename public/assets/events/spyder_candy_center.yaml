@@ -13,12 +13,14 @@ events:
     actions:
       - char_face spyder_candy_nurse,player
       - dialog Welcome to Candy Healing Center!
-      - screen_transition 1
-      - wait 0.5
       - set_monster_health
       - set_monster_status
-      - dialog Your monsters are fully healed!
       - set_teleport_faint player,spyder_candy_center.tmx,6,7
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+      - dialog Your monsters are fully healed!
 
   Go Outside:
     x: 6

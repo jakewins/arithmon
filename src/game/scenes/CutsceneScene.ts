@@ -47,12 +47,12 @@ export class CutsceneScene extends Scene implements DebugStateProvider, DebugCom
     const poText = this.cache.text.get("i18n-en") as string | undefined;
     if (poText) loadPO(poText);
 
-    this.input.keyboard!.on("keydown-SPACE", () => {
-      this.interactPressed = true;
-    });
-    this.input.keyboard!.on("keydown-Z", () => {
-      this.interactPressed = true;
-    });
+    // A held key is one press, as upstream. The browser repeats it.
+    const press = (event: KeyboardEvent) => {
+      if (!event.repeat) this.interactPressed = true;
+    };
+    this.input.keyboard!.on("keydown-SPACE", press);
+    this.input.keyboard!.on("keydown-Z", press);
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "CutsceneScene" });

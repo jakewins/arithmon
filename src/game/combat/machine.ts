@@ -108,6 +108,8 @@ export class CombatMachine {
   onCapture: ((monster: Monster) => void) | null = null;
   state: CombatState = "INTRO";
   outcome: CombatOutcome | null = null;
+  /** Turns fought. A refused action or a forced swap is not a turn. */
+  turns = 0;
   darkPower: number;
   readonly maxDarkPower: number = MAX_DARK_POWER;
   private fleeAttempts = 0;
@@ -290,9 +292,11 @@ export class CombatMachine {
       const attackResult = this.performAttack(this.player, this.enemy, true, technique);
       events.push(...attackResult.events);
       if (attackResult.projectedDefenderHp <= 0) {
+        this.turns++;
         return this.handleEnemyFaint(events, action);
       }
     }
+    this.turns++;
 
     // Enemy turn. The enemy targets `this.player` (the live pointer)
     // because by the time enemy-attack narrates, any swap_in event will

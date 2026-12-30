@@ -13,12 +13,14 @@ events:
     actions:
       - char_face spyder_timber_nurse,player
       - dialog Welcome to Timber Healing Center. Let me restore your monsters.
-      - screen_transition 1
-      - wait 0.5
       - set_monster_health
       - set_monster_status
-      - dialog Your monsters are all healed up!
       - set_teleport_faint player,spyder_timber_center.tmx,6,7
+      - lock_controls
+      - screen_transition 1
+      - wait 0.5
+      - unlock_controls
+      - dialog Your monsters are all healed up!
 
   Go Outside:
     x: 6

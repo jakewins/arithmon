@@ -190,7 +190,7 @@ describe("save helpers", () => {
 
   it("keeps every battle result", () => {
     const results: BattleResult[] = [
-      { opponent: "graf", outcome: "won" },
+      { opponent: "graf", outcome: "won", location: "spyder_route2", turns: 3, timestamp: 1.5 },
       { opponent: "graf", outcome: "lost" },
     ];
     session.battleResults = results;

@@ -13,11 +13,13 @@ events:
     actions:
       - char_face spyder_candy_barista,player
       - dialog Welcome to the cafe! Would you like some healing tea?
+      - set_monster_health
+      - set_monster_status
+      - lock_controls
       - screen_transition 1
       - wait 0.5
       - play_sound coinecho
-      - set_monster_health
-      - set_monster_status
+      - unlock_controls
       - dialog Your monsters feel refreshed!
 
   Go Outside:

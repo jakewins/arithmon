@@ -165,7 +165,7 @@ mechanics:
   event-loop:
     {
       status: matches,
-      note: "The keys are held while an event walks the player, upstream lets the player interfere. Events pause while a battle or menu is open.",
+      note: "The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open.",
     }
   init-events:
     {

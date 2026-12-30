@@ -21,6 +21,7 @@ describe("Trainer battle restrictions", () => {
     party = [player];
     inventory = createInventory();
     addItem(inventory, "tuxeball", 3);
+    addItem(inventory, "potion", 1);
     machine = new CombatMachine(player, enemy, party, inventory, false, enemyParty, "Silver");
     vi.spyOn(Math, "random").mockReturnValue(0.1);
     machine.intro();
@@ -50,6 +51,17 @@ describe("Trainer battle restrictions", () => {
     expect(events.some((e) => e.message === "Can't use that in a trainer battle!")).toBe(true);
     expect(machine.state).toBe("DECISION");
     expect(machine.outcome).toBeNull();
+  });
+
+  it("counts turns fought, not refused actions", () => {
+    machine.submitAction({ type: "run" });
+    machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
+    expect(machine.turns).toBe(0);
+    drainEvents(machine.submitAction({ type: "item", itemSlug: "potion", targetIndex: 0 }));
+    expect(machine.turns).toBe(1);
+    enemy.currentHp = 1;
+    machine.submitAction({ type: "fight", technique: player.techniques[0].slug });
+    expect(machine.turns).toBe(2);
   });
 
   it("wild battles still allow fleeing", () => {

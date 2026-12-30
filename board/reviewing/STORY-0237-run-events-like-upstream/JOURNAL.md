@@ -50,3 +50,26 @@ an event holds the keys. Upstream creates characters at once and never holds the
 checks that the next action has not run.
 
 `loadEventsFromTiled` on all 99 `spyder_*.tmx` files: 2045 events, none different from a separate reading of the XML.
+
+## 2026-12-30, builder, after the review
+
+- Todo 01: the seven nurse events heal, set the faint place, then lock around the fade and the wait, as upstream's
+  `Heal Afford`. Checked in the browser with real keys at 1 HP, twice for each: Down held, and Space and Z mashed.
+  Healed, no step and no extra dialog during the wait, controls free after it. A test guards the order.
+- The same search over all 638 events, against upstream (events that wait or walk somebody without a lock):
+  - Changed: `Afford Pay` (cotton_artshop) took the money before the walk. With 50 to 99 gold `Cannot Afford` could then
+    start next to it. Now in upstream's order. 60 gold leaves 10, 150 leaves 100, 40 is refused, one dialog each.
+  - Same as upstream, unlocked there too: `No Pay` (cotton_artshop), `Devices, no explain` and `Devices, explain`
+    (cotton_scoop), `Nu Phone Mom` (cotton_town), `Spot Enforcer` and `Battle Enforcer` (omnichannel1), `Billie encounter`
+    (route2), `Reject Dragons Cave` (cotton_tunnel). `First Fight - Win` and `- Lose` hold the lock of `- Start`.
+  - `Cannot Afford` (cotton_artshop): our own dialog before upstream's walk. Nothing is lost.
+  - Overlaps, where one event makes another's conditions true while it still runs: only `Afford Pay`.
+- Todo 02: a repeated key is ignored for Space and Z in `OverworldScene` and `CutsceneScene`. Held for 3 s in front of a nurse
+  (about 80 repeats sent): one dialog opened, none closed, for both keys. Other screens are STORY-0404.
+- Todo 03: `battle_last_trainer` is set. A battle also stores location, turns and time. They are optional, so old saves load.
+  `fighter` is not stored: it is always the player. The location is our map key, without upstream's `.tmx`.
+- Todo 04: B7 is deferred to STORY-0406 by the coordinator, because STORY-0400 is rewriting movement.
+- Scripts at the top of `qa/`: `campaign-intro-playthrough` (phase 4), `cotton-omnichannel-kickout`, `indoor-camera-follow` and
+  `spyder-downstairs-test` fail with the same errors on a clean copy of main 0ad9a5c, without this story. They read the player
+  after the map key changes and before the new scene has one. `paper-town-bins-test`, `route2-billie-test` and
+  `route2-trainers-test` fail as noted above. `math-variants` needs arguments and was not run.

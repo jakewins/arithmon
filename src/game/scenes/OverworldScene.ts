@@ -511,13 +511,12 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // Input
     this.cursors = this.input.keyboard!.createCursorKeys();
 
-    this.input.keyboard!.on("keydown-SPACE", () => {
-      this.interactPressed = true;
-    });
-
-    this.input.keyboard!.on("keydown-Z", () => {
-      this.interactPressed = true;
-    });
+    // A held key is one press, as upstream. The browser repeats it.
+    const press = (event: KeyboardEvent) => {
+      if (!event.repeat) this.interactPressed = true;
+    };
+    this.input.keyboard!.on("keydown-SPACE", press);
+    this.input.keyboard!.on("keydown-Z", press);
 
     // Shortcuts for development. Players must not reach them by a stray key press.
     if (import.meta.env.DEV) {

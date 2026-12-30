@@ -321,9 +321,9 @@ events:
       - is variable_set paygallery:yes
       - is money_is player,greater_or_equal,50
     actions:
-      - modify_money player,-50
       - pathfind player,2,8
       - set_variable paygallery:null
+      - modify_money player,-50
 
   Cannot Afford:
     conditions:

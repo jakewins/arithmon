@@ -48,6 +48,11 @@ export interface BattleResult {
   /** Slug of the trainer. */
   opponent: string;
   outcome: BattleOutcome;
+  /** Map key. This and the next two are missing for battles from old saves. */
+  location?: string;
+  turns?: number;
+  /** When it ended, in seconds since 1970 as upstream. */
+  timestamp?: number;
 }
 
 /** How many battles against this trainer ended this way. */

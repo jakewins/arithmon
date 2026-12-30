@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../game/event/loader";
 import { createAction, createCondition, registerAction } from "../game/event/registry";
-import type { Direction, EventAction, EventContext, NpcState } from "../game/event/types";
+import type { Direction, EventAction, EventContext, EventDef, NpcState } from "../game/event/types";
 import { session } from "../game/session";
 
 // The rules here were observed upstream: baseline/mechanic/event-order and battle-results.
@@ -354,16 +354,32 @@ events:
   });
 
   it("are not in any of our events files", () => {
-    const dir = join(__dirname, "../../public/assets/events");
-    const unknown = readdirSync(dir).flatMap((file) =>
-      loadEventsFromYaml(readFileSync(join(dir, file), "utf-8")).flatMap((event) => [
-        ...event.conditions.flatMap((c) => unknownName(file, event.name, createCondition, c)),
-        ...event.actions.flatMap((a) => unknownName(file, event.name, createAction, a)),
-      ]),
-    );
+    const unknown = ourEvents().flatMap(({ file, event }) => [
+      ...event.conditions.flatMap((c) => unknownName(file, event.name, createCondition, c)),
+      ...event.actions.flatMap((a) => unknownName(file, event.name, createAction, a)),
+    ]);
     // To add a file from upstream with a name that a later story brings, list the name here.
     expect(unknown).toEqual([]);
   });
+});
+
+function ourEvents(): { file: string; event: EventDef }[] {
+  const dir = join(__dirname, "../../public/assets/events");
+  return readdirSync(dir).flatMap((file) =>
+    loadEventsFromYaml(readFileSync(join(dir, file), "utf-8")).map((event) => ({ file, event })),
+  );
+}
+
+// A player who walks out during a wait drops the rest of the event. Upstream's nurse heals first.
+it("heals before anything the player can walk away from", () => {
+  const late = ourEvents().filter(({ event }) => {
+    const actions = event.actions.map((a) => a.type);
+    const wait = actions.findIndex((type) => type === "wait" || type === "screen_transition");
+    const isLocked = actions.slice(0, wait).includes("lock_controls");
+    return wait >= 0 && !isLocked && actions.indexOf("set_monster_health", wait) >= 0;
+  });
+  // The lock is still on from "First Fight - Start".
+  expect(late.map(({ event }) => event.name)).toEqual(["First Fight - Win", "First Fight - Lose"]);
 });
 
 function unknownName(

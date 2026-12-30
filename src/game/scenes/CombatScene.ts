@@ -2047,6 +2047,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // Store outcome in scene data so start_battle action can read it
     if (outcome) {
       this.data.set("outcome", outcome);
+      this.data.set("turns", this.machine.turns);
     }
 
     // On a win with a pending level-up summary, show the popup before

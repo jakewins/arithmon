@@ -103,16 +103,20 @@ class StartBattleAction implements EventAction {
       const combatScene = ctx.scene.scene.get("CombatScene");
       const outcome = combatScene?.data?.get("outcome") as string | undefined;
 
-      if (outcome === "win") {
-        session.battleResults.push({ opponent: this.npcSlug, outcome: "won" });
-        ctx.variables.set("battle_last_result", "won");
-        ctx.variables.set("battle_last_winner", "player");
-        ctx.variables.set("battle_last_loser", this.npcSlug);
-      } else if (outcome === "lose") {
-        session.battleResults.push({ opponent: this.npcSlug, outcome: "lost" });
-        ctx.variables.set("battle_last_result", "lost");
-        ctx.variables.set("battle_last_loser", "player");
-        ctx.variables.set("battle_last_winner", this.npcSlug);
+      if (outcome === "win" || outcome === "lose") {
+        const won = outcome === "win";
+        const result = won ? "won" : "lost";
+        session.battleResults.push({
+          opponent: this.npcSlug,
+          outcome: result,
+          location: session.mapKey,
+          turns: combatScene.data.get("turns") as number,
+          timestamp: Date.now() / 1000,
+        });
+        ctx.variables.set("battle_last_result", result);
+        ctx.variables.set("battle_last_winner", won ? "player" : this.npcSlug);
+        ctx.variables.set("battle_last_loser", won ? this.npcSlug : "player");
+        ctx.variables.set("battle_last_trainer", this.npcSlug);
       }
 
       // Clear the dynamic slot so a re-fight doesn't reuse stale state — the
