@@ -66,4 +66,41 @@ describe("save helpers", () => {
     clearSave();
     expect(loadGame()).toBeNull();
   });
+
+  it("loads monsters saved before their data came from upstream", () => {
+    const old = (slug: string, techniques: string[]) => ({
+      slug,
+      level: 9,
+      totalXp: 729,
+      currentHp: 30,
+      techniques,
+    });
+    saveGame();
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.player.monsters = [
+      old("squabbit", ["scratch", "pounce", "bodySlam"]), // we made these techniques up
+      old("squabbit", ["noSuchTechnique"]),
+      old("snarlon", ["ram"]), // not a monster of this campaign
+    ];
+    save.monsterStorage = [old("snarlon", ["ram"]), old("budaye", ["stick"])];
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+
+    expect(loadGame()).not.toBeNull();
+    const facts = session.player.monsters.map((m) => ({
+      slug: m.slug,
+      level: m.level,
+      hp: m.currentHp,
+      techniques: m.techniques.map((t) => t.slug),
+    }));
+    expect(facts).toEqual([
+      { slug: "squabbit", level: 9, hp: 30, techniques: ["scratch", "pounce", "bodySlam"] },
+      {
+        slug: "squabbit",
+        level: 9,
+        hp: 30,
+        techniques: ["thunderball", "shadowBoxing", "quicksand", "fledgling"],
+      },
+    ]);
+    expect(session.monsterStorage.map((m) => m.slug)).toEqual(["budaye"]);
+  });
 });

@@ -27,13 +27,15 @@ class AddMonsterAction implements EventAction {
   private rawSlug: string;
   private level: number;
   private npcSlug: string;
+  private expModifier: number;
+  private moneyModifier: number;
 
   constructor(args: string[]) {
     this.rawSlug = args[0];
     this.level = parseInt(args[1] ?? "5", 10) || 5;
     this.npcSlug = args[2] ?? "player";
-    // args[3] (exp_mod) and args[4] (money_mod) are accepted but unused —
-    // they only affect upstream's per-monster reward math.
+    this.expModifier = Number(args[3] || 1);
+    this.moneyModifier = Number(args[4] || 0);
   }
 
   start(ctx: EventContext): void {
@@ -55,6 +57,8 @@ class AddMonsterAction implements EventAction {
     }
 
     const monster = Monster.spawn(monsterSlug, this.level);
+    monster.expModifier = this.expModifier;
+    monster.moneyModifier = this.moneyModifier;
 
     if (this.npcSlug === "player") {
       if (ctx.session.player.monsters.length < PARTY_LIMIT) {

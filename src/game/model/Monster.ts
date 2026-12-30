@@ -1,4 +1,4 @@
-import { MONSTERS } from "../data/monsters";
+import { MONSTERS, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
 import { freshStatStages, type StatStages } from "../combat/statStages";
@@ -45,6 +45,14 @@ export interface AddXpResult {
   summary: LevelUpSummary | null;
 }
 
+/** The techniques that a new monster knows: as in upstream, the last four it can have learned. */
+function techniquesAt(def: MonsterDef, level: number): TechniqueDef[] {
+  return def.moveset
+    .filter((m) => m.learnedAt <= level && TECHNIQUES[m.slug])
+    .map((m) => TECHNIQUES[m.slug])
+    .slice(-MAX_TECHNIQUES);
+}
+
 export class Monster {
   readonly id: string;
   readonly slug: string;
@@ -66,6 +74,9 @@ export class Monster {
    */
   statStages: StatStages = freshStatStages();
   bond = 0;
+  /** Factors on what the winner gets when this monster loses. Not used yet, see STORY-0249. */
+  expModifier = 1;
+  moneyModifier = 0;
 
   resetStatStages(): void {
     this.statStages = freshStatStages();
@@ -108,15 +119,14 @@ export class Monster {
       speed: scale(def.baseStats.speed),
     };
 
-    const techniques = def.moveset
-      .filter((m) => m.learnedAt <= level)
-      .map((m) => {
-        const tech = TECHNIQUES[m.slug];
-        if (!tech) throw new Error(`Unknown technique: ${m.slug}`);
-        return tech;
-      });
-
-    return new Monster(def.slug, def.name, level, stats, techniques, xpForLevel(level));
+    return new Monster(
+      def.slug,
+      def.name,
+      level,
+      stats,
+      techniquesAt(def, level),
+      xpForLevel(level),
+    );
   }
 
   get fainted(): boolean {

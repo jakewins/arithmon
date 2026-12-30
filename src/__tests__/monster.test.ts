@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { Monster } from "../game/model/Monster";
 import { xpForLevel } from "../game/combat/formula";
+import { MONSTERS, evolutionAtLevel } from "../game/data/monsters";
+import { TECHNIQUES } from "../game/data/techniques";
 
 describe("Monster.spawn", () => {
   it("creates a rockitten at level 5 with correct stats", () => {
@@ -28,6 +30,44 @@ describe("Monster.spawn", () => {
   it("includes additional techniques unlocked by level 5", () => {
     const m = Monster.spawn("rockitten", 5);
     expect(m.techniques.map((t) => t.slug)).toEqual(["ram", "boulder", "mudslide"]);
+  });
+
+  // From baseline/monster/{rockitten,budaye,squabbit}.
+  it.each([
+    ["rockitten", 13, ["boulder", "mudslide", "assault", "thunderball"]],
+    ["rockitten", 34, ["thunderball", "glower", "iceClaw", "surge"]],
+    ["budaye", 30, ["mobbing", "stabilo", "overgrowth", "allIn"]],
+    ["squabbit", 8, ["thunderball", "shadowBoxing", "quicksand", "fledgling"]],
+    ["squabbit", 40, ["stampede", "electricalStorm", "snowstorm", "energyBeam"]],
+  ])("gives %s at level %i its last four techniques", (slug, level, techniques) => {
+    expect(Monster.spawn(slug, level).techniques.map((t) => t.slug)).toEqual(techniques);
+  });
+
+  it("spawns each monster at any level, also if we lack a technique of it", () => {
+    for (const slug of Object.keys(MONSTERS)) {
+      for (const level of [1, 25, 100]) {
+        const known = Monster.spawn(slug, level).techniques.length;
+        expect(known, `${slug} at ${level}`).toBeGreaterThan(0);
+        expect(known).toBeLessThanOrEqual(4);
+      }
+      Monster.spawn(slug, 1).addXp(xpForLevel(60));
+    }
+  });
+
+  it("lacks only the techniques that STORY-0267 will add", () => {
+    const lacking = Object.values(MONSTERS).flatMap((def) =>
+      def.moveset
+        .filter((m) => !TECHNIQUES[m.slug])
+        .map((m) => `${def.slug} ${m.slug}@${m.learnedAt}`),
+    );
+    expect(lacking.sort()).toEqual([
+      "caper lockHorns@7",
+      "caper snowball@1",
+      "crankus lockHorns@7",
+      "crankus snowball@1",
+      "toufigel snowball@4",
+      "tourbidi ring@25",
+    ]);
   });
 
   it("starts with full HP", () => {
@@ -87,5 +127,21 @@ describe("Monster.addXp", () => {
     // intermediate L6 stats.
     expect(result.summary!.oldStats).toEqual(oldStats);
     expect(result.summary!.newStats.maxHp).toBe(m.maxHp);
+  });
+});
+
+describe("evolutionAtLevel", () => {
+  it.each([
+    ["rockitten", 23, undefined],
+    ["rockitten", 24, "rockat"],
+    ["squabbit", 18, "rabbitosaur"],
+    ["budaye", 60, undefined], // needs an item
+  ])("%s at level %i becomes %s", (slug, level, species) => {
+    expect(evolutionAtLevel(MONSTERS[slug], level)).toBe(species);
+  });
+
+  it("leads only to monsters that we have", () => {
+    const targets = Object.values(MONSTERS).flatMap((def) => def.evolutions.map((e) => e.species));
+    expect(targets.filter((slug) => !MONSTERS[slug])).toEqual([]);
   });
 });

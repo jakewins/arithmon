@@ -1,11 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import {
-  encounterDebugFlags,
-  getEncounterTable,
-  isDaytime,
-  rollEncounter,
-} from "../../data/encounters";
+import { encounterDebugFlags, getEncounterTable, isDaytime, rollStep } from "../../data/encounters";
 import { Monster, getLeadMonster } from "../../model/Monster";
 import { session } from "../../session";
 import { debugBridge } from "../../debug";
@@ -13,11 +8,10 @@ import { getMapDef } from "../../data/maps";
 
 /**
  * Tuxemon syntax:
- *   random_encounter <encounter_slug>,<total_probability>
+ *   random_encounter <encounter_slug>[,<chance out of 100>]
  *
- * Rolls a random number 0-100. If the roll is under the probability,
- * picks a monster from the encounter table using weighted selection
- * and starts a wild combat.
+ * Runs once for each completed step, because its event has `is char_moved player`.
+ * If `rollStep` gives a monster, starts a wild combat with it.
  *
  * Single-frame when no encounter triggers. Multi-frame when combat starts
  * (stays done=false until CombatScene shuts down).
@@ -26,30 +20,17 @@ class RandomEncounterAction implements EventAction {
   type = "random_encounter";
   done = false;
   private encounterSlug: string;
-  private probability: number;
+  private chance: number | undefined;
 
   constructor(args: string[]) {
-    // Format: encounter_table_slug,probability
     this.encounterSlug = args[0] ?? "";
-    this.probability = Number(args[1] ?? "10");
+    this.chance = args[1] ? Number(args[1]) : undefined;
   }
 
   start(ctx: EventContext): void {
-    // Roll against probability — QA can short-circuit via the debug flag so
-    // tests don't need to monkey-patch Math.random (which would also break
-    // crypto/UUID code paths inside CombatScene init). `suppress` is the
-    // mirror image: cutscene QA can pin encounters off when both an event
-    // trigger and a grass rect share a tile.
     if (encounterDebugFlags.suppress) {
       this.done = true;
       return;
-    }
-    if (!encounterDebugFlags.forceRoll) {
-      const roll = Math.random() * 100;
-      if (roll >= this.probability) {
-        this.done = true;
-        return;
-      }
     }
 
     const table = getEncounterTable(this.encounterSlug);
@@ -66,12 +47,15 @@ class RandomEncounterAction implements EventAction {
       return;
     }
 
-    const { slug: enemySlug, level: enemyLevel } = rollEncounter(
-      table,
-      isDaytime(session.timeStage),
-    );
-    const enemyMonster = Monster.spawn(enemySlug, enemyLevel);
-    debugBridge.emit("encounter_started", { monster: enemySlug, level: enemyLevel });
+    const chance = encounterDebugFlags.forceRoll ? 100 : this.chance;
+    const wild = rollStep(table, chance, isDaytime(session.timeStage));
+    if (!wild) {
+      this.done = true;
+      return;
+    }
+    const enemyMonster = Monster.spawn(wild.slug, wild.level);
+    enemyMonster.expModifier = wild.expModifier;
+    debugBridge.emit("encounter_started", { monster: wild.slug, level: wild.level });
 
     ctx.controls.locked = true;
     ctx.scene.scene.pause();

@@ -10,7 +10,7 @@ events:
       - is char_moved player
       - is char_at player
     actions:
-      - random_encounter spyder_datacenter,8
+      - random_encounter spyder_datacenter,0.6
 
   Go Nimrod Room:
     x: 10

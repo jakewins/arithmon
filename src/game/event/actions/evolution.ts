@@ -1,6 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { MONSTERS } from "../../data/monsters";
+import { MONSTERS, evolutionAtLevel } from "../../data/monsters";
 import { Monster } from "../../model/Monster";
 
 class EvolutionAction implements EventAction {
@@ -14,19 +14,14 @@ class EvolutionAction implements EventAction {
     const party = ctx.session.player.monsters;
     for (let i = 0; i < party.length; i++) {
       const mon = party[i];
-      const def = MONSTERS[mon.slug];
-      if (!def?.evolutions) continue;
-      for (const evo of def.evolutions) {
-        if (mon.level >= evo.level) {
-          const evolved = Monster.spawn(evo.species, mon.level);
-          evolved.currentHp = Math.min(mon.currentHp, evolved.maxHp);
-          evolved.totalXp = mon.totalXp;
-          evolved.bond = mon.bond;
-          party[i] = evolved;
-          console.log(`${mon.name} evolved into ${evolved.name}!`);
-          break;
-        }
-      }
+      const species = evolutionAtLevel(MONSTERS[mon.slug], mon.level);
+      if (!species) continue;
+      const evolved = Monster.spawn(species, mon.level);
+      evolved.currentHp = Math.min(mon.currentHp, evolved.maxHp);
+      evolved.totalXp = mon.totalXp;
+      evolved.bond = mon.bond;
+      party[i] = evolved;
+      console.log(`${mon.name} evolved into ${evolved.name}!`);
     }
     this.done = true;
   }

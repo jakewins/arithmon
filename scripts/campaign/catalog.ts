@@ -1,5 +1,5 @@
 /** Compares monsters, techniques, items and other records the campaign uses. */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MUSIC_FILES, SOUND_FILES } from "../../src/game/data/audio";
 import { getEncounterTable } from "../../src/game/data/encounters";
@@ -12,7 +12,7 @@ import { TECHNIQUES } from "../../src/game/data/techniques";
 import type { ItemEffect } from "../../src/game/item/item";
 import type { Status } from "./compare";
 import { hasAsset } from "./ours";
-import { MOD, argsOf, nameOf, readDb, type GameEvent } from "./upstream";
+import { MOD, ROOT, argsOf, nameOf, readDb, type GameEvent } from "./upstream";
 
 export interface Entry {
   slug: string;
@@ -38,7 +38,11 @@ interface MonsterRecord {
   height: number;
   weight: number;
   moveset?: { technique: string; level_learned: number; learning_method?: string }[];
-  evolutions?: { monster_slug: string; at_level?: number; item?: Record<string, number> }[];
+  evolutions?: ({
+    monster_slug: string;
+    at_level?: number;
+    item?: Record<string, number>;
+  } & Record<string, unknown>)[];
 }
 interface TechniqueRecord {
   slug: string;
@@ -70,7 +74,8 @@ interface EncounterRecord {
     monster: string;
     level_range: [number, number];
     encounter_rate: number;
-    held_items?: string[];
+    held_items?: { item_slug: string; probability: number }[];
+    exp_req_mod: number;
     variables?: { key: string; value: string }[];
   }[];
 }
@@ -112,13 +117,26 @@ function differ(notes: string[], name: string, up: unknown, ours: unknown): void
   if (String(up) !== String(ours)) notes.push(`${name}: upstream ${up}, ours ${ours ?? "none"}`);
 }
 
+/** An evolution's species, level, items and the names of its causes, to compare both sides. */
+function causesText(
+  species: string,
+  causes: { level?: number },
+  items: Record<string, number> = {},
+): string {
+  const names = Object.entries(causes).flatMap(([k, v]) => (v === undefined ? [] : [k]));
+  const uses = Object.entries(items).map(([slug, weight]) => `${slug}:${weight}`);
+  return [species, causes.level ?? "", ...names.sort(), ...uses].join("/");
+}
+
 function judgeMonster(up: MonsterRecord | undefined, slug: string): [Status, string[]] {
   const ours = MONSTERS[slug];
   if (!up) return ["unverified", ["not in upstream's monster folder"]];
   if (!ours) return ["missing", []];
   const notes: string[] = [];
   differ(notes, "types", up.types, ours.types);
-  if (ours.shape !== undefined) differ(notes, "shape", up.shape, ours.shape);
+  differ(notes, "shape", up.shape, ours.shape);
+  differ(notes, "number", up.txmn_id, ours.txmnId);
+  differ(notes, "height and weight", [up.height, up.weight], [ours.heightCm, ours.weightKg]);
   differ(notes, "catch rate", up.catch_rate, ours.catchRate);
   const moves = (up.moveset ?? [])
     .filter((m) => m.learning_method !== "fallback")
@@ -128,17 +146,26 @@ function judgeMonster(up: MonsterRecord | undefined, slug: string): [Status, str
   const adds = ourMoves.filter((m) => !moves.includes(m));
   if (lacks.length) notes.push(`moves missing: ${lacks.join(" ")}`);
   if (adds.length) notes.push(`moves not upstream: ${adds.join(" ")}`);
-  const evolve = (up.evolutions ?? []).map((e) =>
-    e.at_level ? `${e.monster_slug}@${e.at_level}` : `${e.monster_slug} by other means`,
+  const evolve = (up.evolutions ?? []).map((e) => {
+    const { monster_slug, at_level, item, tech, party_conditions, ...others } = e;
+    const renamed = { level: at_level, items: item, technique: tech, party: party_conditions };
+    return causesText(monster_slug, { ...others, ...renamed }, item);
+  });
+  const ourEvolve = ours.evolutions.map(({ species, ...causes }) =>
+    causesText(species, causes, causes.items),
   );
-  const ourEvolve = (ours.evolutions ?? []).map((e) => `${e.species}@${e.level}`);
   differ(
     notes,
     "evolutions",
     evolve.sort().join(" ") || "none",
     ourEvolve.sort().join(" ") || "none",
   );
-  if (!hasAsset(`sprites/battle/${slug}-sheet.png`)) notes.push("no battle sprite");
+  const sheet = `sprites/battle/${slug}-sheet.png`;
+  if (!hasAsset(sheet)) notes.push("no battle sprite");
+  else if (
+    !readFileSync(join(ROOT, "public/assets", sheet)).equals(readFileSync(join(MOD, "gfx", sheet)))
+  )
+    notes.push("battle sprite is not upstream's");
   return verdict(notes);
 }
 
@@ -224,10 +251,12 @@ function judgeTable(up: EncounterRecord | undefined, slug: string): [Status, str
   if (!ours) return ["missing", []];
   const wanted = up.monsters.map((m) => {
     const day = m.variables?.find((v) => v.key === "daytime")?.value;
-    return `${m.monster} ${m.level_range.join("-")} x${m.encounter_rate} ${day ?? "any"}`;
+    const held = m.held_items?.map((i) => i.item_slug).join("+");
+    return `${m.monster} ${m.level_range.join("-")} x${m.encounter_rate} ${day ?? "any"} exp${m.exp_req_mod} ${held}`;
   });
   const own = ours.map(
-    (m) => `${m.slug} ${m.minLevel}-${m.maxLevel} x${m.weight} ${m.daytime ?? "any"}`,
+    (m) =>
+      `${m.slug} ${m.minLevel}-${m.maxLevel} x${m.weight} ${m.daytime ?? "any"} exp${m.expModifier} ${m.heldItems?.map((i) => i.slug).join("+") ?? ""}`,
   );
   const lacks = wanted.filter((w) => !own.includes(w)).length;
   const adds = own.filter((w) => !wanted.includes(w)).length;
@@ -322,7 +351,7 @@ export function buildCatalog(events: Placed) {
   for (const [slug, maps] of uses.encounter.slugs()) {
     for (const m of db.encounter.get(slug)?.monsters ?? []) {
       addMonster(m.monster, maps[0]);
-      m.held_items?.forEach((i) => uses.item.add(i, maps[0]));
+      m.held_items?.forEach((i) => uses.item.add(i.item_slug, maps[0]));
     }
   }
   // slugs() is a snapshot, so follow evolutions with a queue of our own.

@@ -10,7 +10,7 @@ events:
       - is char_moved player
       - is char_at player
     actions:
-      - random_encounter spyder_dragons_cave,8
+      - random_encounter spyder_dragonscave,0.6
 
   Go Cotton Tunnel:
     x: 5

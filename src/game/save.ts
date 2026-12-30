@@ -3,6 +3,7 @@ import { MAX_DARK_POWER } from "./combat/machine";
 import { Monster } from "./model/Monster";
 import { createInventory, addItem } from "./item/inventory";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
+import { MONSTERS } from "./data/monsters";
 import { TECHNIQUES } from "./data/techniques";
 import { skillTree } from "./skilltree";
 
@@ -57,6 +58,15 @@ function serializeMonster(m: Monster): SavedMonster {
     currentHp: m.currentHp,
     techniques: m.techniques.map((t) => t.slug),
   };
+}
+
+/** Rebuild saved monsters. One whose species is gone is left out, so that the rest still loads. */
+function deserializeMonsters(saved: SavedMonster[]): Monster[] {
+  const known = saved.filter((s) => MONSTERS[s.slug]);
+  for (const s of saved) {
+    if (!MONSTERS[s.slug]) console.warn(`save: no monster "${s.slug}", it is left out`);
+  }
+  return known.map(deserializeMonster);
 }
 
 function deserializeMonster(s: SavedMonster): Monster {
@@ -191,7 +201,7 @@ export function loadGame(): SavedLocation | null {
   p.darkPower = data.player.darkPower ?? MAX_DARK_POWER;
 
   // Monsters
-  p.monsters = data.player.monsters.map(deserializeMonster);
+  p.monsters = deserializeMonsters(data.player.monsters);
 
   // Inventory
   p.inventory = createInventory();
@@ -218,7 +228,7 @@ export function loadGame(): SavedLocation | null {
   session.skillEncounter = data.skillEncounter;
 
   // Monster storage
-  session.monsterStorage = data.monsterStorage.map(deserializeMonster);
+  session.monsterStorage = deserializeMonsters(data.monsterStorage);
 
   // Monster registry
   const reg = createMonsterRegistry();

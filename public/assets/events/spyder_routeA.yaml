@@ -10,7 +10,7 @@ events:
       - is char_moved player
       - is char_at player
     actions:
-      - random_encounter spyder_routeA,11
+      - random_encounter spyder_routea,11
 
   Go Route 4 10:
     x: 22

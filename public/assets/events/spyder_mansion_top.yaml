@@ -10,7 +10,7 @@ events:
       - is char_moved player
       - is char_at player
     actions:
-      - random_encounter spyder_mansion_top,8
+      - random_encounter spyder_mansion,0.6
 
   # --- Map connections ---
 

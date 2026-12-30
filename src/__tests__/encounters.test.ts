@@ -1,104 +1,93 @@
-import { describe, expect, it, vi } from "vitest";
-import {
-  getEncounterTable,
-  isDaytime,
-  rollEncounter,
-  type EncounterEntry,
-} from "../game/data/encounters";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { getEncounterTable, isDaytime, rollEncounter, rollStep } from "../game/data/encounters";
+import { ENCOUNTER_TABLES } from "../game/data/generated/encounters";
+import { MONSTERS } from "../game/data/monsters";
 
-/**
- * Encounter-table sanity tests. The spyder_route2 table is the only one we
- * port verbatim with day/night gating today (STORY-0219); the rest of the
- * registry just needs to remain wired up. Lean on table-style assertions so
- * adding new maps doesn't bloat the test count.
- */
+/** mulberry32: the same numbers on each run. */
+function seeded(seed: number): () => number {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
 
-describe("getEncounterTable", () => {
-  it("returns undefined for an unknown map key", () => {
-    expect(getEncounterTable("does_not_exist")).toBeUndefined();
+function countBy(values: (string | number)[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const v of values) counts[v] = (counts[v] ?? 0) + 1;
+  return counts;
+}
+
+/** Off by at most four standard errors. */
+function expectShare(hits: number, of: number, share: number): void {
+  expect(Math.abs(hits / of - share)).toBeLessThan(4 * Math.sqrt((share * (1 - share)) / of));
+}
+
+describe("rollStep", () => {
+  // The numbers are those of baseline/mechanic/random-encounters.
+  it.each([
+    { time: "day", daytime: true, levels: [2, 3, 4], seed: 1 },
+    { time: "night", daytime: false, levels: [3, 4, 5], seed: 2 },
+  ])("gives upstream's monsters on Route 1 by $time", ({ daytime, levels, seed }) => {
+    const table = getEncounterTable("spyder_route1")!;
+    const random = seeded(seed);
+    const steps = 50_000;
+    const met = Array.from({ length: steps }, () => rollStep(table, 11, daytime, random)).filter(
+      (m) => m !== null,
+    );
+    expectShare(met.length, steps, 0.11);
+
+    const species = countBy(met.map((m) => m.slug));
+    expect(Object.keys(species).sort()).toEqual(["aardorn", "cataspike", "pairagrin"]);
+    for (const count of Object.values(species)) expectShare(count, met.length, 1 / 3);
+
+    const byLevel = countBy(met.map((m) => m.level));
+    expect(Object.keys(byLevel).map(Number)).toEqual(levels);
+    for (const count of Object.values(byLevel)) expectShare(count, met.length, 1 / 3);
   });
 
-  it("returns the verbatim spyder_route2 port from upstream YAML", () => {
-    const table = getEncounterTable("spyder_route2");
-    expect(table).toBeDefined();
-    // 5 species × 2 daytimes = 10 entries, matching upstream
-    // db/encounter/spyder_route2.yaml.
-    expect(table).toHaveLength(10);
+  it("weighs the rows by their rate", () => {
+    const table = getEncounterTable("spyder_route3")!;
+    const random = seeded(3);
+    const met = Array.from({ length: 20_000 }, () => rollStep(table, 100, true, random)!.slug);
+    expectShare(countBy(met).squabbit, met.length, 1 / 10);
+  });
 
-    // Day rows.
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "cardiling",
-      minLevel: 3,
-      maxLevel: 6,
-      weight: 2.5,
-      daytime: true,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "aardorn",
-      minLevel: 3,
-      maxLevel: 6,
-      weight: 2.5,
-      daytime: true,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "eyenemy",
-      minLevel: 3,
-      maxLevel: 6,
-      weight: 2.5,
-      daytime: true,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "axolightl",
-      minLevel: 4,
-      maxLevel: 7,
-      weight: 1.0,
-      daytime: true,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "cataspike",
-      minLevel: 3,
-      maxLevel: 6,
-      weight: 2.5,
-      daytime: true,
-    });
+  it("uses a chance of 1 in 100 if the event gives none", () => {
+    const table = getEncounterTable("spyder_route4")!;
+    expect(rollStep(table, undefined, true, () => 0.0099)).not.toBeNull();
+    expect(rollStep(table, undefined, true, () => 0.0101)).toBeNull();
+  });
 
-    // Night rows — aardorn/eyenemy/axolightl/cataspike all bump to higher
-    // level ranges; cardiling alone stays at the day range.
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "cardiling",
-      minLevel: 3,
-      maxLevel: 6,
-      weight: 2.5,
-      daytime: false,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "aardorn",
-      minLevel: 4,
-      maxLevel: 8,
-      weight: 2.5,
-      daytime: false,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "eyenemy",
-      minLevel: 4,
-      maxLevel: 8,
-      weight: 2.5,
-      daytime: false,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "axolightl",
-      minLevel: 5,
-      maxLevel: 8,
-      weight: 1.0,
-      daytime: false,
-    });
-    expect(table).toContainEqual<EncounterEntry>({
-      slug: "cataspike",
-      minLevel: 4,
-      maxLevel: 8,
-      weight: 2.5,
-      daytime: false,
-    });
+  it("never attacks if no row applies at this time", () => {
+    const nightOnly = getEncounterTable("spyder_route1")!.filter((e) => !e.daytime);
+    expect(rollStep(nightOnly, 100, true)).toBeNull();
+    expect(() => rollEncounter(nightOnly, true)).toThrow("time of day");
+  });
+});
+
+describe("encounter tables", () => {
+  it("name only monsters that we have, by day and by night", () => {
+    for (const [slug, table] of Object.entries(ENCOUNTER_TABLES)) {
+      expect(table.filter((e) => !MONSTERS[e.slug]).map((e) => e.slug)).toEqual([]);
+      for (const daytime of [true, false]) {
+        expect(rollStep(table, 100, daytime), `${slug} daytime=${daytime}`).not.toBeNull();
+      }
+    }
+  });
+
+  it("exist for each random_encounter in our maps", () => {
+    const dir = "public/assets/events";
+    const used = readdirSync(dir)
+      .filter((f) => f.endsWith(".yaml"))
+      .flatMap((f) => [
+        ...readFileSync(`${dir}/${f}`, "utf8").matchAll(/- random_encounter (\w+)/g),
+      ])
+      .map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(0);
+    expect(used.filter((slug) => !getEncounterTable(slug))).toEqual([]);
   });
 });
 
@@ -114,50 +103,11 @@ describe("isDaytime", () => {
   });
 });
 
-describe("rollEncounter", () => {
-  const table = getEncounterTable("spyder_route2")!;
-
-  it("only picks daytime entries when daytime=true", () => {
-    // Force Math.random to deterministic sweeps so every row gets visited.
-    const spy = vi.spyOn(Math, "random");
-    try {
-      for (let i = 0; i < 100; i++) {
-        spy.mockReturnValue(i / 100);
-        const { slug, level } = rollEncounter(table, true);
-        const matches = table.filter((e) => e.slug === slug && e.daytime === true);
-        expect(matches.length).toBeGreaterThan(0);
-        // Level must fall inside at least one day-row's range for this slug.
-        const inRange = matches.some((e) => level >= e.minLevel && level <= e.maxLevel);
-        expect(inRange).toBe(true);
-      }
-    } finally {
-      spy.mockRestore();
-    }
-  });
-
-  it("only picks nighttime entries when daytime=false", () => {
-    const spy = vi.spyOn(Math, "random");
-    try {
-      for (let i = 0; i < 100; i++) {
-        spy.mockReturnValue(i / 100);
-        const { slug, level } = rollEncounter(table, false);
-        const matches = table.filter((e) => e.slug === slug && e.daytime === false);
-        expect(matches.length).toBeGreaterThan(0);
-        const inRange = matches.some((e) => level >= e.minLevel && level <= e.maxLevel);
-        expect(inRange).toBe(true);
-      }
-    } finally {
-      spy.mockRestore();
-    }
-  });
-
-  it("falls back to the full table if the daytime filter zeros out the pool", () => {
-    const allDay: EncounterEntry[] = [
-      { slug: "axolightl", minLevel: 1, maxLevel: 2, weight: 1, daytime: true },
-    ];
-    // daytime=false should filter everything out — verify we still get a
-    // valid pick instead of crashing on an empty pool.
-    const { slug } = rollEncounter(allDay, false);
-    expect(slug).toBe("axolightl");
+describe("monster art", () => {
+  it("has a battle sheet for each monster", () => {
+    const missing = Object.keys(MONSTERS).filter(
+      (slug) => !existsSync(`public/assets/sprites/battle/${slug}-sheet.png`),
+    );
+    expect(missing).toEqual([]);
   });
 });

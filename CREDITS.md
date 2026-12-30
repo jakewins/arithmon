@@ -11,6 +11,12 @@ project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-s
 - `core_set pieces.png` — set pieces tileset
 - `cotton_town.json` — Cotton Town map (exported from TMX via Tiled CLI)
 - `adventurer.png` — player character spritesheet
+- `public/assets/sprites/battle/*-sheet.png` — monster battle spritesheets, copied unchanged from
+  `mods/tuxemon/gfx/sprites/battle/`
+
+Monster and encounter data in `src/game/data/generated/` is converted from upstream's
+`mods/tuxemon/db/{monster,shape,encounter}`, which its README puts under the
+[GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
 
 Contributors: See https://github.com/Tuxemon/Tuxemon/blob/development/CONTRIBUTORS.md
 

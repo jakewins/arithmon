@@ -9,7 +9,7 @@ actions:
   add_monster:
     {
       status: differs,
-      note: "Takes a variable name for the monster. Money and exp arguments are ignored.",
+      note: "Keeps the exp and money factors on the monster, but rewards do not use them yet (0249).",
     }
   char_talk:
     {
@@ -26,7 +26,7 @@ actions:
   evolution:
     {
       status: differs,
-      note: "Changes the monster at once, no screen and no refusal. Item morphs are guessed from level.",
+      note: "Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258).",
     }
   format_variable: { status: differs, note: "Knows int and float, not -int." }
   get_party_monster:
@@ -60,7 +60,7 @@ actions:
   random_encounter:
     {
       status: differs,
-      note: "Tables are partly made up. Battle background comes from the map entry, not set_environment.",
+      note: "Tables, chance and day or night follow upstream. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
     }
   remove_monster: { status: differs, note: "No monster from a variable." }
   set_bill: { status: differs, note: "Ignores the interest and limit arguments." }

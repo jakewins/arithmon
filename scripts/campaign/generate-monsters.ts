@@ -1,0 +1,216 @@
+/**
+ * Writes the campaign's monsters and encounter tables from upstream's records, and copies the
+ * monsters' battle sheets:
+ *
+ *   npx tsx scripts/campaign/generate-monsters.ts          write them
+ *   npx tsx scripts/campaign/generate-monsters.ts --check  fail if a file is out of date
+ *
+ * The slugs come from board/campaign/inventory.json, which follows the campaign's events.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { format, resolveConfig } from "prettier";
+import { parse } from "yaml";
+import type { MonsterEvolution, MonsterDef } from "../../src/game/data/monsters";
+import type { EncounterEntry } from "../../src/game/data/encounters";
+import { readMessages } from "./ours";
+import { MOD, ROOT, readDb } from "./upstream";
+
+type Fields = Record<string, unknown>;
+
+interface MonsterRecord {
+  slug: string;
+  species: string;
+  stage: string;
+  types: string[];
+  shape: string;
+  catch_rate: number;
+  txmn_id: number;
+  height: number;
+  weight: number;
+  moveset: { technique: string; level_learned: number; learning_method?: string }[];
+  evolutions: Fields[];
+}
+interface EncounterRecord {
+  slug: string;
+  monsters: Fields[];
+}
+interface ShapeRecord {
+  slug: string;
+  attributes: Record<"hp" | "melee" | "ranged" | "armour" | "dodge" | "speed", number>;
+}
+
+/** Ours, not upstream's: upstream works experience out from the loser's own. See STORY-0249. */
+const XP_YIELD: Record<string, number> = { basic: 60, standalone: 60, stage1: 100, stage2: 140 };
+
+/** Techniques have camelCase slugs in our code: `ice_claw` is `iceClaw`. */
+const camel = (slug: string) => slug.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+
+/** Stops on a field we do not port, so that a new pin cannot lose data in silence. */
+function rejectUnknown(record: Fields, known: string[], where: string): void {
+  const unknown = Object.keys(record).filter((k) => !known.includes(k));
+  if (unknown.length) throw new Error(`${where}: fields not ported: ${unknown.join(", ")}`);
+}
+
+function toEvolution(e: Fields, where: string): MonsterEvolution {
+  const { monster_slug, at_level, item, gender, element, inside, tech, bond, ...rest } = e;
+  const { stats, variables, party_conditions, ...unknown } = rest;
+  rejectUnknown(unknown, [], where);
+  const party = party_conditions as Fields | undefined;
+  if (party) rejectUnknown(party, ["monster_slugs"], `${where} party`);
+  const compared = stats as Record<string, string> | undefined;
+  if (compared) {
+    rejectUnknown(compared, ["stat_type", "comparison", "target_stat"], `${where} stats`);
+  }
+  return {
+    species: monster_slug,
+    level: at_level,
+    items: item,
+    gender,
+    element,
+    inside,
+    technique: tech && camel(tech as string),
+    bond,
+    stats: compared && {
+      stat: compared.stat_type,
+      comparison: compared.comparison,
+      than: compared.target_stat,
+    },
+    variables,
+    party: party?.monster_slugs,
+  } as MonsterEvolution;
+}
+
+function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
+  const name = names.get(up.slug);
+  if (!name) throw new Error(`${up.slug}: no name in base.po`);
+  if (up.moveset.some((m) => m.learning_method && m.learning_method !== "fallback")) {
+    throw new Error(`${up.slug}: a way of learning techniques that is not ported`);
+  }
+  return {
+    slug: up.slug,
+    name,
+    types: up.types as MonsterDef["types"],
+    baseStats: `SHAPES.${up.shape}` as unknown as MonsterDef["baseStats"],
+    baseXpYield: XP_YIELD[up.stage],
+    catchRate: up.catch_rate,
+    // `struggle`, the only fallback, is for STORY-0268.
+    moveset: up.moveset
+      .filter((m) => m.learning_method !== "fallback")
+      .map((m) => ({ slug: camel(m.technique), learnedAt: m.level_learned })),
+    evolutions: up.evolutions.map((e) => toEvolution(e, up.slug)),
+    txmnId: up.txmn_id,
+    species: up.species,
+    shape: up.shape as MonsterDef["shape"],
+    heightCm: up.height,
+    weightKg: up.weight,
+    descriptionKey: `${up.slug}_description`,
+  };
+}
+
+function toEncounterEntry(row: Fields, where: string): EncounterEntry {
+  const known = ["monster", "encounter_rate", "level_range", "variables", "exp_req_mod"];
+  rejectUnknown(row, [...known, "held_items"], where);
+  const variables = row.variables as { key: string; value: string }[];
+  if (variables.some((v) => v.key !== "daytime")) throw new Error(`${where}: unknown condition`);
+  const held = row.held_items as { item_slug: string; probability: number }[];
+  const [minLevel, maxLevel] = row.level_range as [number, number];
+  return {
+    slug: row.monster as string,
+    minLevel,
+    maxLevel,
+    weight: row.encounter_rate as number,
+    daytime: variables.length ? variables[0].value === "true" : undefined,
+    expModifier: row.exp_req_mod as number,
+    heldItems: held.length
+      ? held.map((h) => ({ slug: h.item_slug, weight: h.probability }))
+      : undefined,
+  };
+}
+
+function record(entries: [string, unknown][]): string {
+  const text = JSON.stringify(Object.fromEntries(entries));
+  return text.replace(/"(SHAPES\.\w+)"/g, "$1");
+}
+
+function find<T>(records: Map<string, T>, slug: string): T {
+  const found = records.get(slug);
+  if (!found) throw new Error(`${slug}: upstream has no such record`);
+  return found;
+}
+
+const HEADER = "// Written by scripts/campaign/generate-monsters.ts from upstream. Do not edit.\n";
+
+function monstersSource(slugs: string[]): string {
+  const db = readDb<MonsterRecord>("monster");
+  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const shapes = parse(readFileSync(join(MOD, "db/shape/shapes.yaml"), "utf8")) as ShapeRecord[];
+  // Upstream gives 0 to monsters without a number. They come last in the journal.
+  const order = (m: MonsterRecord) => m.txmn_id || Infinity;
+  const ups = slugs
+    .map((s) => find(db, s))
+    .sort((a, b) => order(a) - order(b) || (a.slug < b.slug ? -1 : 1));
+  const stats = shapes.map(({ slug, attributes: { armour, ...a } }): [string, unknown] => [
+    slug,
+    { hp: a.hp, melee: a.melee, ranged: a.ranged, armor: armour, dodge: a.dodge, speed: a.speed },
+  ]);
+  return `${HEADER}
+    import type { MonsterBaseStats, MonsterDef } from "../monsters";
+
+    export const SHAPES = ${record(stats)} as const satisfies Record<string, MonsterBaseStats>;
+
+    export const MONSTERS: Record<string, MonsterDef> = ${record(
+      ups.map((up) => [up.slug, toMonster(up, names)]),
+    )};`;
+}
+
+function encountersSource(slugs: string[]): string {
+  const db = readDb<EncounterRecord>("encounter");
+  const tables = [...slugs].sort().map((slug): [string, unknown] => {
+    const { monsters, ...rest } = find(db, slug);
+    rejectUnknown(rest, ["slug"], slug);
+    return [slug, monsters.map((row) => toEncounterEntry(row, slug))];
+  });
+  return `${HEADER}
+    import type { EncounterEntry } from "../encounters";
+
+    export const ENCOUNTER_TABLES: Record<string, EncounterEntry[]> = ${record(tables)};`;
+}
+
+async function main(): Promise<void> {
+  const inventory = JSON.parse(
+    readFileSync(join(ROOT, "board/campaign/inventory.json"), "utf8"),
+  ) as { catalog: Record<"monsters" | "encounters", { slug: string }[]> };
+  const slugsOf = (kind: "monsters" | "encounters") => inventory.catalog[kind].map((e) => e.slug);
+
+  const monsters = slugsOf("monsters");
+  const data = "src/game/data/generated";
+  const sources = {
+    [`${data}/monsters.ts`]: monstersSource(monsters),
+    [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters")),
+  };
+  const files = new Map<string, Buffer>();
+  for (const [path, source] of Object.entries(sources)) {
+    const options = await resolveConfig(join(ROOT, path));
+    files.set(path, Buffer.from(await format(source, { ...options, parser: "typescript" })));
+  }
+  for (const slug of monsters) {
+    const sheet = `sprites/battle/${slug}-sheet.png`;
+    files.set(`public/assets/${sheet}`, readFileSync(join(MOD, "gfx", sheet)));
+  }
+
+  mkdirSync(join(ROOT, data), { recursive: true });
+  for (const [path, content] of files) {
+    const to = join(ROOT, path);
+    if (existsSync(to) && readFileSync(to).equals(content)) continue;
+    if (process.argv.includes("--check")) {
+      console.error(`${path} is out of date`);
+      process.exitCode = 1;
+    } else {
+      writeFileSync(to, content);
+      console.log(`wrote ${path}`);
+    }
+  }
+}
+
+void main();

@@ -16,7 +16,7 @@ events:
       - is char_moved player
       - is char_at player
     actions:
-      - random_encounter spyder_dryads_grove,8
+      - random_encounter spyder_dryadsgrove,11
 
   Go Cotton Tunnel:
     x: 7
