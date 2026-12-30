@@ -41,6 +41,12 @@ No variable opens or closes a path here. The default state is enough.
 - `baseline/map/spyder_leather_gym`
 - `baseline/event/chad-versus-brad`
 
+## Decided by the coordinator
+
+- **The board shows whole numbers**: "Chad 2 vs Brad 1". (`baseline/event/chad-versus-brad` B10 and its fault)
+- **After a draw nobody gets a point.** (the same baseline, faults)
+- **The fight stays as upstream, without a way out**, however long it takes. (the same baseline, B4 and B5)
+
 ## Out of scope
 
 - Fights the player takes part in. Upstream has none here.

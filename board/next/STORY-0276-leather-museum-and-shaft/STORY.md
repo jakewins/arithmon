@@ -60,6 +60,17 @@ tiles are the same. The default state is enough.
 - `baseline/map/spyder_leather_shaft2`
 - `baseline/event/museum-ticket`
 
+## Decided by the coordinator
+
+Where the baselines list a fault of upstream, we do this instead:
+
+- **With too little money the game goes on and does what upstream's data means**: YES leads the player out of the door. With less
+  than $50 it also sets `notpaidmuseum:yes`, so the price is $100 from then on. (`baseline/event/museum-ticket`, faults)
+- **The first NO still lets the player in free**, as upstream. (`baseline/event/museum-ticket` B4)
+- **The wall below the machine in Shaft 1 is closed.** The walkability check gets an exception for these 16 tiles, by name, and no
+  others: (0,9), (1,9), (2,9), (3,9), (4,9), (5,9), (6,9), (7,9), (0,10), (1,10), (2,10), (3,10), (4,10), (5,10), (6,10), (7,10). (`baseline/map/spyder_leather_shaft1`, its fault)
+- **Davie wanders**, as upstream means it (0.6). (`baseline/map/spyder_leather_museum`, faults)
+
 ## Out of scope
 
 - The gym.
