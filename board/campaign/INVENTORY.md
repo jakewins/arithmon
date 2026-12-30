@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 61 | 37 | 0 | 0 |
-| Events | 2449 | 2114 | 97 | 238 | 0 |
+| Maps | 98 | 62 | 36 | 0 | 0 |
+| Events | 2449 | 2176 | 97 | 176 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 33 | 26 | 20 | 8 |
@@ -41,8 +41,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 3 | 14 | 6 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 216 | 141 | 64 | 11 | 0 |
-| Signs and objects | 182 | 164 | 10 | 8 | 0 |
+| Trainer parties | 215 | 207 | 0 | 8 | 0 |
+| Signs and objects | 182 | 166 | 10 | 6 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 2 | 0 | 6 | 0 |
@@ -84,7 +84,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
 | cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
-| citypark | differs |  | 70 | 8 / 0 / 62 | matches |  |
+| citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
 | citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
 | leather_town | differs |  | 56 | 55 / 0 / 1 | matches |  |
 | leather_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
@@ -271,7 +271,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | differs | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three shops, items only. No monster shop and no stock limits. |
 | pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
-| pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. |
+| pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272). |
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
@@ -331,7 +331,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
 | char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
 | char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
-| char_facing_char | differs | 579 | paper_scoop, downstairs, paper_town and 77 more | Also true two tiles away from a character that does not wander, for our nurse behind her counter (0262). The first character is always the player, as in the campaign. |
+| char_facing_char | differs | 579 | paper_scoop, downstairs, paper_town and 77 more | Also true two tiles away from our nurse in the healing center, behind her counter (0262). The first character is always the player, as in the campaign. |
 | char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
 | char_healed | missing | 2 | dryadsgrove | Not registered. An event that names it breaks. |
 | char_in | differs | 3 | every map | Always false. |
@@ -871,43 +871,43 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_confusedperson | cotton_town | pairagrin:2 capiti:2 | matches |
 | spyder_cottoncafe_cayden | cotton_cafe | capiti:4 tweesher:4 | missing |
 | spyder_billie | route2 | billie_choice:6 eyenemy:6 cardiling:3 | matches |
-| spyder_route2_roddick | route2 | spighter:8 spighter:8 | differs |
-| spyder_route2_marion | route2 | aardorn:7 aardorn:7 aardorn:7 aardorn:7 | differs |
-| spyder_route2_graf | route2 | cardiling:7 cataspike:5 cataspike:5 cardiling:7 cataspike:5 cataspike:5 | differs |
-| spyder_citypark_frances | citypark | shybulb:8 shybulb:8 | missing |
-| spyder_citypark_bobette | citypark | aardorn:10 aardorn:10 | missing |
-| spyder_citypark_edith | citypark | squabbit:8 squabbit:8 | missing |
+| spyder_route2_roddick | route2 | spighter:8 | matches |
+| spyder_route2_marion | route2 | aardorn:7 aardorn:7 | matches |
+| spyder_route2_graf | route2 | cardiling:7 cataspike:5 cataspike:5 | matches |
+| spyder_citypark_frances | citypark | shybulb:8 shybulb:8 | matches |
+| spyder_citypark_bobette | citypark | aardorn:10 | matches |
+| spyder_citypark_edith | citypark | squabbit:8 squabbit:8 | matches |
 | spyder_leathergym_brad | leather_gym | sumchon:24 | matches |
 | spyder_leathergym_chad | leather_gym | boxali:24 | matches |
 | spyder_route3_zoolander | route3 | eruptibus:14 rockat:14 forturtle:16 grinflare:16 | matches |
-| spyder_route3_qqq | route3 | cardiling:16 cardiling:16 | differs |
-| spyder_route3_weaver | route3 | pythwire:12 squabbit:12 pythwire:12 squabbit:12 | differs |
-| spyder_route3_novak | route3 | elofly:13 elofly:13 | differs |
+| spyder_route3_qqq | route3 | cardiling:16 | matches |
+| spyder_route3_weaver | route3 | pythwire:12 squabbit:12 | matches |
+| spyder_route3_novak | route3 | elofly:13 | matches |
 | spyder_route3_curie | route3 | propellercat:13 | matches |
 | spyder_route3_connor | route3 | weavifly:12 cataspike:8 cataspike:8 cataspike:8 cataspike:8 cataspike:8 | matches |
-| spyder_route3_wanda | route3 | nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 | differs |
-| spyder_route3_twig | route3 | aardorn:11 foofle:11 aardorn:11 foofle:11 | differs |
+| spyder_route3_wanda | route3 | nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 nudiflot_male:8 nudiflot_female:8 | matches |
+| spyder_route3_twig | route3 | aardorn:11 foofle:11 | matches |
 | spyder_route3_surat | route3 | rockat:12 foofle:12 | matches |
 | spyder_route3_roxby | route3 | rockitten:13 ignibus:13 | matches |
 | spyder_wayfarer1_morton | wayfarer_inn1 | mrmoswitch:14 | matches |
 | spyder_wayfarer1_jessie | wayfarer_inn1 | lapinou:12 cairfrey:12 | matches |
 | spyder_wayfarer1_nightshade | wayfarer_inn1 | lapinou:12 elofly:12 | matches |
-| spyder_wayfarer1_victor | wayfarer_inn1 | squabbit:14 squabbit:14 | differs |
-| spyder_wayfarer1_morningstar | wayfarer_inn1 | cairfrey:12 cairfrey:12 cairfrey:12 cairfrey:12 | differs |
+| spyder_wayfarer1_victor | wayfarer_inn1 | squabbit:14 | matches |
+| spyder_wayfarer1_morningstar | wayfarer_inn1 | cairfrey:12 cairfrey:12 | matches |
 | spyder_wayfarer1_ratcher | wayfarer_inn1 | lapinou:14 | matches |
 | spyder_wayfarer1_bismuth | wayfarer_inn1 | hydrone:14 | matches |
-| spyder_wayfarer1_bravo | wayfarer_inn2 | elofly:12 flacono:12 elofly:12 flacono:12 | differs |
+| spyder_wayfarer1_bravo | wayfarer_inn2 | elofly:12 flacono:12 | matches |
 | spyder_wayfarer1_james | wayfarer_inn2 | botbot:12 picc:12 b_ver_1:12 | matches |
-| spyder_route4_marshall | route4 | puparmor:16 puparmor:16 puparmor:16 puparmor:16 | differs |
+| spyder_route4_marshall | route4 | puparmor:16 puparmor:16 | matches |
 | spyder_route4_roger | route4 | rabbitosaur:16 | matches |
-| spyder_route4_wulf | route4 | cowpignon:14 cowpignon:14 shybulb:14 cowpignon:14 cowpignon:14 shybulb:14 | differs |
+| spyder_route4_wulf | route4 | cowpignon:14 cowpignon:14 shybulb:14 | matches |
 | spyder_route4_rincewind | route4 | k9:16 k9:16 | matches |
-| spyder_route4_rosamund | route4 | foofle:18 foofle:18 | differs |
-| spyder_route4_beck | route4 | katapill:14 tumbleworm:12 spighter:12 katapill:14 tumbleworm:12 spighter:12 | differs |
+| spyder_route4_rosamund | route4 | foofle:18 | matches |
+| spyder_route4_beck | route4 | katapill:14 tumbleworm:12 spighter:12 | matches |
 | spyder_billie | route4 | billie_choice:18 cardiwing:16 eyesore:16 | matches |
 | spyder_billie | routea | billie_choice:20 cardiwing:17 eyesore:17 viviphyta:17 | matches |
 | spyder_routea_vince | routea | sapsnap:18 | matches |
-| spyder_routea_doris | routea | shybulb:12 trapsnap:14 shybulb:12 trapsnap:14 | differs |
+| spyder_routea_doris | routea | shybulb:12 trapsnap:14 | matches |
 | spyder_routea_dagger | routea | cardiwing:16 | matches |
 | spyder_routea_koan | routea | shybulb:12 budaye:12 | matches |
 | spyder_routea_lexi | routea | vamporm:14 katapill:14 | matches |
@@ -940,38 +940,37 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_dojo_tu | dojo3 | urcine:30 skwib:30 mystikapi:30 graffiki:30 sludgehog:30 | matches |
 | spyder_dojo_thri | dojo4 | sampsage:35 sampsack:35 | matches |
 | spyder_billie | dojo4 | billie_choice:34 eyesore:30 cardiwing:30 viviphyta:30 | missing |
-| spyder_nimrod_rebel | nimrod_bottom | grimachin:25 grimachin:25 | differs |
-| spyder_nimrod_bowie | nimrod_bottom | tigrock:35 embazook:35 tigrock:35 embazook:35 | differs |
-| spyder_nimrod_tru | nimrod_bottom | grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 | differs |
+| spyder_nimrod_rebel | nimrod_bottom | grimachin:25 | matches |
+| spyder_nimrod_bowie | nimrod_bottom | tigrock:35 embazook:35 | matches |
+| spyder_nimrod_tru | nimrod_bottom | grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 | matches |
 | spyder_nimrod_thatcher | nimrod_middle | squabbit:20 viviteel:25 | matches |
-| spyder_nimrod_honour | nimrod_middle | embazook:20 sharpfin:20 embazook:20 sharpfin:20 | differs |
-| spyder_nimrod_antimony | nimrod_middle | komodraw:30 komodraw:30 | differs |
-| spyder_nimrod_chromerobo | nimrod_middle | chrome_robo:20 chrome_robo:20 | differs |
-| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 chrome_robo:25 | differs |
-| spyder_nimrod_archer | nimrod_middle | sharpfin:20 av8r:20 grimachin:20 sharpfin:20 av8r:20 grimachin:20 | differs |
+| spyder_nimrod_honour | nimrod_middle | embazook:20 sharpfin:20 | matches |
+| spyder_nimrod_antimony | nimrod_middle | komodraw:30 | matches |
+| spyder_nimrod_chromerobo | nimrod_middle | chrome_robo:20 | matches |
+| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 | matches |
+| spyder_nimrod_archer | nimrod_middle | sharpfin:20 av8r:20 grimachin:20 | matches |
 | spyder_nimrod_xeon | nimrod_middle | xeon:20 | matches |
 | spyder_nimrod_zircon | nimrod_middle | dark_robo:25 | missing |
-| spyder_nimrod_argon | nimrod_middle | chrome_robo:25 | matches |
-| spyder_nimrod_maverick | nimrod_top | av8r:25 av8r:25 | differs |
-| spyder_nimrod_justice | nimrod_top | ghosteeth:16 ghosteeth:16 ghosteeth:16 ghosteeth:16 | differs |
-| spyder_nimrod_zircon | nimrod_top | dark_robo:25 dark_robo:25 | differs |
-| spyder_nimrod_mace | nimrod_top | embazook:20 av8r:20 komodraw:25 embazook:20 av8r:20 komodraw:25 | differs |
-| spyder_dryadsgrove_aquemini | dryadsgrove | vivitrans:50 nudimind:50 noctalo:50 vivitrans:50 nudimind:50 noctalo:50 | differs |
-| spyder_dryadsgrove_ignatia | dryadsgrove | vivicinder:50 masknake:50 criniotherme:50 vivicinder:50 masknake:50 criniotherme:50 | differs |
-| spyder_dryadsgrove_petra | dryadsgrove | vivitron:50 sumchon:50 exapode:50 vivitron:50 sumchon:50 exapode:50 | differs |
+| spyder_nimrod_maverick | nimrod_top | av8r:25 | matches |
+| spyder_nimrod_justice | nimrod_top | ghosteeth:16 ghosteeth:16 | matches |
+| spyder_nimrod_zircon | nimrod_top | dark_robo:25 | matches |
+| spyder_nimrod_mace | nimrod_top | embazook:20 av8r:20 komodraw:25 | matches |
+| spyder_dryadsgrove_aquemini | dryadsgrove | vivitrans:50 nudimind:50 noctalo:50 | matches |
+| spyder_dryadsgrove_ignatia | dryadsgrove | vivicinder:50 masknake:50 criniotherme:50 | matches |
+| spyder_dryadsgrove_petra | dryadsgrove | vivitron:50 sumchon:50 exapode:50 | matches |
 | spyder_dryadsgrove_sylvia | dryadsgrove | viviphyta:50 dandylion:50 narcileaf:50 | matches |
-| spyder_dryadsgrove_ferris | dryadsgrove | viviteel:50 allagon:50 araignee:50 viviteel:50 allagon:50 araignee:50 | differs |
-| spyder_route5_sara | route5 | capiti:20 capiti:20 | differs |
+| spyder_dryadsgrove_ferris | dryadsgrove | viviteel:50 allagon:50 araignee:50 | matches |
+| spyder_route5_sara | route5 | capiti:20 | matches |
 | spyder_route5_goliath | route5 | spighter:35 | matches |
-| spyder_route5_edith | route5 | aardart:20 aardart:20 | differs |
+| spyder_route5_edith | route5 | aardart:20 | matches |
 | spyder_route5_hunter | route5 | elowind:18 elofly:16 elofly:16 | matches |
-| spyder_route5_cleo | route5 | memnomnom:20 memnomnom:20 memnomnom:20 memnomnom:20 | differs |
-| spyder_route5_tryphaena | route5 | miaownolith:24 criniotherme:22 miaownolith:24 criniotherme:22 | differs |
-| spyder_scoop_lanth | scoop1 | mrmoswitch:35 picc:35 mrmoswitch:35 picc:35 | differs |
-| spyder_scoop_paine | scoop1 | possessun:35 cairfrey:30 possessun:35 cairfrey:30 | differs |
-| spyder_scoop_rubid | scoop1 | birdling:35 hatchling:30 birdling:35 hatchling:30 | differs |
-| spyder_scoop_berys | scoop1 | propellercat:40 embazook:35 propellercat:40 embazook:35 | differs |
-| spyder_scoop_turner | scoop1 | flacono:30 squabbit:30 flacono:30 squabbit:30 | differs |
+| spyder_route5_cleo | route5 | memnomnom:20 memnomnom:20 | matches |
+| spyder_route5_tryphaena | route5 | miaownolith:24 criniotherme:22 | matches |
+| spyder_scoop_lanth | scoop1 | mrmoswitch:35 picc:35 | matches |
+| spyder_scoop_paine | scoop1 | possessun:35 cairfrey:30 | matches |
+| spyder_scoop_rubid | scoop1 | birdling:35 hatchling:30 | matches |
+| spyder_scoop_berys | scoop1 | propellercat:40 embazook:35 | matches |
+| spyder_scoop_turner | scoop1 | flacono:30 squabbit:30 | matches |
 | spyder_scoop_alyssa | scoop3 | possessun:40 | matches |
 | spyder_scoop_taggart | scoop3 | elofly:30 elowind:35 lapinou:30 | matches |
 | spyder_scoop_donald | scoop3 | birdling:35 pigabyte:35 zunna:35 | matches |
@@ -981,27 +980,27 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_scoop_arachne | scoop4 | cardiwing:35 spighter:35 abesnaki:35 | matches |
 | spyder_scoop_weaver | scoop4 | cardiling:30 spighter:30 | matches |
 | spyder_tunnelb_iris | tunnel | tourbidi:18 tourbidi:18 tourbidi:18 | matches |
-| spyder_tunnelb_greta | tunnel | foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 | differs |
+| spyder_tunnelb_greta | tunnel | foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 foofle:16 | matches |
 | spyder_tunnelb_tommy | tunnel | zunna:22 | matches |
 | spyder_tunnelb_meitner | tunnel_below | masknake:22 | matches |
 | spyder_tunnelb_lute | tunnel_below | noctula:16 noctalo:18 pipis:16 strella:20 | matches |
 | spyder_tunnelb_beryll | tunnel_below | rockat:20 ignibus:20 grintot:20 | matches |
 | spyder_route6_frances | route6 | narcileaf:30 shybulb:30 shybulb:30 | matches |
 | spyder_route6_ping | route6 | foofle:30 foofle:30 | matches |
-| spyder_route6_richard | route6 | hydrone:30 pigabyte:30 hydrone:30 pigabyte:30 | differs |
-| spyder_route6_blair | route6 | grintrock:30 grinflare:30 grintrock:30 grinflare:30 | differs |
-| spyder_route6_maxwell | route6 | propellercat:30 birdling:30 propellercat:30 birdling:30 | differs |
-| spyder_route6_orion | route6 | spighter:20 zunna:30 spighter:20 zunna:30 | differs |
-| spyder_route6_mungo | route6 | noctula:20 noctula:20 | differs |
+| spyder_route6_richard | route6 | hydrone:30 pigabyte:30 | matches |
+| spyder_route6_blair | route6 | grintrock:30 grinflare:30 | matches |
+| spyder_route6_maxwell | route6 | propellercat:30 birdling:30 | matches |
+| spyder_route6_orion | route6 | spighter:20 zunna:30 | matches |
+| spyder_route6_mungo | route6 | noctula:20 | matches |
 | spyder_route6_rigel | route6 | ignibus:30 | matches |
 | spyder_route6_gunner | route6 | enduros:20 viviteel:20 | matches |
 | spyder_billie | route6 | billie_choice:35 eyesore:35 cardiwing:35 viviphyta:35 | matches |
 | spyder_greenwash_gregor | greenwash_greenhouse | sclairus:22 cateye:22 | matches |
 | spyder_greenwash_alex | greenwash_greenhouse | shybulb:25 | matches |
-| spyder_greenwash_hunt | greenwash_greenhouse | cateye:25 propellercat:25 cateye:25 propellercat:25 | differs |
-| spyder_greenwash_lewis | greenwash_greenhouse | pharfan:24 pharfan:24 | differs |
+| spyder_greenwash_hunt | greenwash_greenhouse | cateye:25 propellercat:25 | matches |
+| spyder_greenwash_lewis | greenwash_greenhouse | pharfan:24 | matches |
 | spyder_greenwash_louis | greenwash_greenhouse | cateye:24 | matches |
-| spyder_greenwash_gluck | greenwash_greenhouse | narcileaf:25 narcileaf:25 | differs |
+| spyder_greenwash_gluck | greenwash_greenhouse | narcileaf:25 | matches |
 | spyder_greenwash_looten | greenwash | bearloch:30 rocktot:30 foxko:30 agnsher:30 | matches |
 | spyder_greenwash_chip | greenwash | av8r:22 criniotherme:22 tikorch:22 | matches |
 | spyder_greenwash_clarence | greenwash | pigabyte:25 cochini:23 | matches |
@@ -1016,8 +1015,8 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_hospital1_aurora | candy_hospital1 | exclawvate:40 | matches |
 | spyder_hospital1_eleni | candy_hospital1 | boltnu:30 taupypus:30 snaki:30 galnec:30 | matches |
 | spyder_hospital1_felu | candy_hospital1 | anu:30 galnec:30 | matches |
-| spyder_hospital1_fring | candy_hospital1 | anu:30 selket:30 anu:30 selket:30 | differs |
-| spyder_hospital1_walt | candy_hospital1 | anu:34 taupypus:27 anu:34 taupypus:27 | differs |
+| spyder_hospital1_fring | candy_hospital1 | anu:30 selket:30 | matches |
+| spyder_hospital1_walt | candy_hospital1 | anu:34 taupypus:27 | matches |
 | spyder_hospital1_liane | candy_hospital1 | boltnu:36 snaki:36 | matches |
 | spyder_hospital1_luzia | candy_hospital2 | galnec:36 exclawvate:36 | matches |
 | spyder_hospital1_zekar | candy_hospital2 | selket:32 taupypus:32 | matches |
@@ -1026,22 +1025,22 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_billie | candy_hospital3 | billie_choice:40 cardinale:40 eyesore:40 viviphyta:40 | matches |
 | spyder_searoutec_river | routec | manosting:24 | matches |
 | spyder_searoutec_wade | routec | picc:20 picc:20 picc:20 picc:20 picc:20 picc:20 | matches |
-| spyder_searoutec_gil | routec | nudiflot_female:22 nudiflot_female:22 nudimind:24 nudiflot_female:22 nudiflot_female:22 nudimind:24 | differs |
+| spyder_searoutec_gil | routec | nudiflot_female:22 nudiflot_female:22 nudimind:24 | matches |
 | spyder_searoutec_leek | routec | nudikill:27 | matches |
 | spyder_searoutec_beech | routec | nostray:26 | matches |
-| spyder_searoutec_rutherford | routec | incandesfin:26 incandesfin:26 | differs |
+| spyder_searoutec_rutherford | routec | incandesfin:26 | matches |
 | spyder_searoutec_carstair | routec | axolightl:24 | matches |
-| spyder_searoutec_sandy | routec | sharpfin:22 sharpfin:22 bigfin:22 sharpfin:22 sharpfin:22 bigfin:22 | differs |
-| spyder_searoutec_more | routec | picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 | differs |
+| spyder_searoutec_sandy | routec | sharpfin:22 sharpfin:22 bigfin:22 | matches |
+| spyder_searoutec_more | routec | picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 | matches |
 | spyder_searoutec_nigel | routec | agnigon:36 | matches |
 | spyder_searoutec_stafford | routec | medushock:22 | matches |
 | spyder_searoutec_maurice | routec | brewdin:22 fancair:22 | matches |
-| spyder_dragonscave_tomas | dragonscave | allagon:35 allagon:35 | differs |
-| spyder_dragonscave_lessa | dragonscave | allagon:37 allagon:37 | differs |
-| spyder_dragonscave_cailin | dragonscave | dragarbor:36 dragarbor:36 | differs |
-| spyder_dragonscave_griffin | dragonscave | bigfin:35 bigfin:35 | differs |
-| spyder_dragonscave_daenny | dragonscave | eaglace:37 eaglace:37 | differs |
-| spyder_dragonscave_benden | dragonscave | dragarbor:36 sapragon:38 dragarbor:36 sapragon:38 | differs |
+| spyder_dragonscave_tomas | dragonscave | allagon:35 | matches |
+| spyder_dragonscave_lessa | dragonscave | allagon:37 | matches |
+| spyder_dragonscave_cailin | dragonscave | dragarbor:36 | matches |
+| spyder_dragonscave_griffin | dragonscave | bigfin:35 | matches |
+| spyder_dragonscave_daenny | dragonscave | eaglace:37 | matches |
+| spyder_dragonscave_benden | dragonscave | dragarbor:36 sapragon:38 | matches |
 | spyder_dragonscave_ray | dragonscave | ghosteeth:40 | matches |
 | spyder_nimrod_tru | dragonscave | embazook:40 arthrobolt:40 hydrone:40 | matches |
 | spyder_dragonscave_lucille | dragonscave | coleorus:40 | matches |
@@ -1072,9 +1071,9 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_datacenter_lagrange | datacenter | windeye:45 neutrito:45 | matches |
 | spyder_walled_fugger | timber_walledgarden1 | polyrock:50 sampsage:50 sampsack:50 | matches |
 | spyder_walled_carnegie | timber_walledgarden1 | tetrchimp:45 apeoro:55 | matches |
-| spyder_walled_ford | timber_walledgarden1 | drashimi:50 mingdyn:50 firomenis:50 drashimi:50 mingdyn:50 firomenis:50 | differs |
+| spyder_walled_ford | timber_walledgarden1 | drashimi:50 mingdyn:50 firomenis:50 | matches |
 | spyder_walled_girard | timber_walledgarden1 | tigrock:50 anu:50 komoduel:50 | matches |
-| spyder_walled_vanderbilt | timber_walledgarden1 | angesnow:50 cowpignon:50 narcileaf:50 angesnow:50 cowpignon:50 narcileaf:50 | differs |
+| spyder_walled_vanderbilt | timber_walledgarden1 | angesnow:50 cowpignon:50 narcileaf:50 | matches |
 | spyder_walled_astor | timber_walledgarden1 | araignee:50 spighter:50 selket:50 | matches |
 | spyder_walled_osman | timber_walledgarden2 | miaownolith:50 pyraminx:50 | matches |
 | spyder_walled_alexander | timber_walledgarden2 | embazook:50 eruptibus:50 | matches |
@@ -1828,8 +1827,8 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | route2 | Sign: Column 1 | 11,7 | matches |
 | route2 | Sign: Column 2 | 15,5 | matches |
 | route2 | Sign: Route 2 | 1,7 | matches |
-| citypark | Sign: Achievement Maniac's House | 32,3 | missing |
-| citypark | Sign: Leather Town | 1,12 | missing |
+| citypark | Sign: Achievement Maniac's House | 32,3 | matches |
+| citypark | Sign: Leather Town | 1,12 | matches |
 | leather_town | Sign: Route 3 | 5,1 | matches |
 | leather_town | Sign: Open Air | 9,24 | matches |
 | leather_town | Sign: Leather Town | 36,30 | matches |

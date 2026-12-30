@@ -37,3 +37,8 @@ Old saves, made with the version before this story on each tile that now has a p
 - The shares of B16 by many rolls. The table comes from upstream's file.
 - The house of the maniac inside (STORY-0275), and the pond (STORY-0307).
 - One game played from the start to the park. Each part began in a new game.
+
+## 2026-12-30: review, PASS
+
+Reviewed by an agent who did not write the change. Rebased on `main` 086ad14a, no conflicts. See QA.md for the facts, the numbers
+of the three trainers and two findings that are not from this story. No code changed in the review; the inventory was generated again.
