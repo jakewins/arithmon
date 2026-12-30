@@ -1,7 +1,9 @@
 /**
  * QA: the math screen counts each key press once, even if many arrive in one frame.
  *
- * Usage: npx tsx qa/math-keys.ts
+ * Usage: npx tsx qa/math-keys.ts [part/parts]
+ *
+ * All cases take about 2 minutes. With 1/3, 2/3 and 3/3 side by side, each run takes a third of them.
  *
  * Every widget gets the same keys in three ways: all in one frame, one event per frame, and
  * real keys while each frame takes 150 ms. The submitted answer must be the same each time,
@@ -63,6 +65,9 @@ const BOX_KEYS: [ProblemWidget, string, string][] = [
   // Not sent with a box empty: goes to that box.
   [THREE_BOXES, "7 Tab Tab 6 Enter 0 Enter Enter", "7,0,6"],
   [THREE_BOXES, "7 Tab 5 Backspace 0 Backspace Backspace 0 Tab 6 Enter", "7,0,6"],
+  // Enter in an empty box stays there, except in the last one.
+  [TWO_BOXES, "Enter 1 Enter Enter 7 Enter", "1,7"],
+  [THREE_BOXES, "7 Enter Enter 0 Enter 6 Enter", "7,0,6"],
   // A held Enter goes on by one box only.
   [THREE_BOXES, "7 Enter*5 0 Enter*5 6 Enter*5", "7,0,6"],
   [THREE_BOXES, "7 h Tab*3 Tab 0 h Enter*3 Enter 6 Enter", "7,0,6"],
@@ -189,6 +194,14 @@ const CASES: KeyCase[] = [
   { name: "held key", widget: NUMBER_LINE, keys: ["ArrowRight*4", "Enter"], answer: 4 },
 ];
 
+/** The cases of one part, such as "2/3". Each case is in exactly one part. */
+function casesOf(part: string): KeyCase[] {
+  const [index, count] = part.split("/").map(Number);
+  const isGood = /^\d+\/\d+$/.test(part) && index >= 1 && index <= count && count <= CASES.length;
+  if (!isGood) throw new Error(`"${part}" is not a part, such as 1/3`);
+  return CASES.filter((_, i) => i % count === index - 1);
+}
+
 interface KeyStep {
   type: "keydown" | "keyup";
   key: string;
@@ -279,6 +292,7 @@ async function answerTo(
 
 async function countFailures(
   browser: Browser,
+  cases: KeyCase[],
   way: string,
   send: (page: Page, steps: KeyStep[]) => Promise<void>,
   prepare?: (page: Page) => Promise<void>,
@@ -293,7 +307,7 @@ async function countFailures(
     });
   });
   let failures = 0;
-  for (const keyCase of CASES) {
+  for (const keyCase of cases) {
     const got = await answerTo(page, keyCase, send);
     const ok = JSON.stringify(got) === JSON.stringify(keyCase.answer);
     if (!ok) failures++;
@@ -309,15 +323,18 @@ async function countFailures(
 }
 
 async function main() {
+  const part = process.argv[2] ?? "1/1";
+  const cases = casesOf(part);
   const browser = await launchBrowser();
   try {
     const failures = await Promise.all([
-      countFailures(browser, "one frame", sendInOneFrame),
-      countFailures(browser, "one per frame", sendOnePerFrame),
-      countFailures(browser, "slow frames", sendRealKeys, slowDownFrames),
+      countFailures(browser, cases, "one frame", sendInOneFrame),
+      countFailures(browser, cases, "one per frame", sendOnePerFrame),
+      countFailures(browser, cases, "slow frames", sendRealKeys, slowDownFrames),
     ]);
     const total = failures.reduce((sum, n) => sum + n, 0);
-    console.log(total === 0 ? "PASS" : `FAIL: ${total} faults`);
+    const checked = `part ${part}, ${cases.length} of ${CASES.length} cases`;
+    console.log(total === 0 ? `PASS: ${checked}` : `FAIL: ${total} faults in ${checked}`);
     process.exitCode = total === 0 ? 0 : 1;
   } finally {
     await browser.close();

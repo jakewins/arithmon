@@ -72,8 +72,9 @@ export function createMultiInput(
         setTyped(active, typed[active].slice(0, -1));
       } else if (event.key === "Enter" && !event.repeat) {
         // A held key must not run through the boxes and submit.
-        if (active < last) moveBy(1);
-        else submit();
+        if (active === last) submit();
+        // An early Enter must not put the tens in the box for the ones.
+        else if (typed[active] !== "") moveBy(1);
       }
     },
     /** `text` is the numbers with commas between them, such as "7,0,6". */

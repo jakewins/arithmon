@@ -13,7 +13,7 @@ None directly. This is shared work that the skill stories need.
 1. Turn `dual-input` into `multi-input` with two or three boxes: `fields: { label: string; answer: number }[]`. Move both current users over and remove the old type.
 2. Answers become `number[]`. Update `GradeResult` and `gradeProblem`.
 3. The labels "hundreds", "tens", "ones" must fit: at 8 px a letter, "hundreds" is 64 px wide.
-4. Tab, Left and Right move between boxes. Enter in a box that is not the last moves on; Enter in the last submits.
+4. Tab, Left and Right move between boxes. Enter in a filled box that is not the last moves on; Enter in the last submits.
 
 ## Example problems
 
