@@ -11,6 +11,7 @@ import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
 import { onMenuKey, type MenuKey } from "../ui/keys";
+import { NumberPicker } from "../ui/pcScreens";
 import { addText, SMALL, withWrap } from "../ui/textStyle";
 
 /** Upstream plays it when the cursor moves or you choose. Turning a page or going back is silent. */
@@ -38,14 +39,22 @@ export interface BattleBagData {
   onClose: (choice: BagChoice | null) => void;
 }
 
+export interface BagSceneData {
+  battle?: BattleBagData;
+  /** Given if the PC opens the bag. Called with what the player puts away. */
+  store?: (itemSlug: string, count: number) => void;
+}
+
 type View =
   | { mode: "browse" }
   | { mode: "confirm"; item: ItemDef; selected: number; content: Phaser.GameObjects.Container }
   | { mode: "target"; item: ItemDef; monsters: ItemTargetView }
-  | { mode: "message"; box: DialogBox };
+  | { mode: "message"; box: DialogBox }
+  | { mode: "number"; item: ItemDef; picker: NumberPicker };
 
 export class BagScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private battle: BattleBagData | null = null;
+  private store: BagSceneData["store"];
   private previousScene: Scene | null = null;
   private view: View = { mode: "browse" };
   private pages: BagEntry[][] = [[]];
@@ -61,8 +70,9 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     super("BagScene");
   }
 
-  init(data: { battle?: BattleBagData }) {
+  init(data: BagSceneData) {
     this.battle = data.battle ?? null;
+    this.store = data.store;
     // Phaser gives the old data again if the next launch has none.
     this.sys.settings.data = {};
     const entries = this.battle
@@ -111,11 +121,16 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
 
   update(_time: number, delta: number) {
     if (this.view.mode === "message") this.view.box.update(delta / 1000, false);
+    if (this.view.mode === "number") this.updateNumber(this.view, delta / 1000);
   }
 
   // --- Input ---
 
   private handleKey(key: MenuKey) {
+    if (this.view.mode === "number") {
+      this.view.picker.press(key);
+      return;
+    }
     switch (key) {
       case "up":
         this.move(-1);
@@ -229,6 +244,11 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     const item = this.pages[this.page][this.selected]?.item;
     if (!item) return;
     playSound(MENU_SOUND);
+    if (this.store) {
+      const { count } = this.pages[this.page][this.selected];
+      this.view = { mode: "number", item, picker: new NumberPicker(this, count) };
+      return;
+    }
     if (this.battle && item.throwable) {
       this.closeBattle({ type: "capture", itemSlug: item.slug });
       return;
@@ -244,6 +264,16 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     } else {
       this.openConfirm(item, 0);
     }
+  }
+
+  private updateNumber({ item, picker }: View & { mode: "number" }, dt: number) {
+    picker.update(dt, true);
+    if (picker.result === undefined) return;
+    picker.destroy();
+    this.view = { mode: "browse" };
+    if (picker.result === "back") return;
+    this.store!(item.slug, picker.result);
+    this.close();
   }
 
   private openTargets(item: ItemDef) {
@@ -274,7 +304,7 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
       return;
     }
     if (this.previousScene) debugBridge.setScene(this.previousScene);
-    this.scene.resume("PauseMenuScene");
+    if (!this.store) this.scene.resume("PauseMenuScene");
     this.stop();
   }
 

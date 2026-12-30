@@ -16,7 +16,8 @@ class HasKennelCondition implements EventCondition {
 
   test(ctx: EventContext): boolean {
     const kennel = ctx.session.kennels[this.kennelName];
-    const count = kennel ? kennel.monsters.length : 0;
+    if (!kennel) throw new Error(`no box "${this.kennelName}"`);
+    const count = kennel.monsters.length;
     switch (this.operator) {
       case "greater_than":
         return count > this.threshold;
@@ -24,6 +25,8 @@ class HasKennelCondition implements EventCondition {
         return count < this.threshold;
       case "equals":
         return count === this.threshold;
+      case "not_equals":
+        return count !== this.threshold;
       case "greater_or_equal":
         return count >= this.threshold;
       case "less_or_equal":

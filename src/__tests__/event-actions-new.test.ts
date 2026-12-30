@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
+import { createAction, createCondition } from "../game/event/registry";
+import { storeMonster } from "../game/model/kennels";
 import { bagOf, session } from "../game/session";
 import { windowStub } from "./_windowStub";
 import { Monster } from "../game/model/Monster";
@@ -190,7 +192,7 @@ describe("add_item action", () => {
 describe("add_monster action", () => {
   beforeEach(() => {
     session.player.monsters = [];
-    session.monsterStorage = [];
+    session.kennels.Kennel.monsters = [];
   });
 
   it("adds a monster to the party", () => {
@@ -219,8 +221,61 @@ describe("add_monster action", () => {
       ...inZone(),
     });
     expect(session.player.monsters).toHaveLength(6);
-    expect(session.monsterStorage).toHaveLength(1);
-    expect(session.monsterStorage[0].level).toBe(10);
+    expect(session.kennels.Kennel.monsters).toMatchObject([{ slug: "rockitten", level: 10 }]);
+  });
+});
+
+describe("boxes for monsters", () => {
+  const run = (type: string, ...args: string[]) =>
+    createAction(type, ["player", ...args]).start(makeCtx());
+  const is = (type: string, ...args: string[]) =>
+    createCondition(type, ["player", ...args]).test(makeCtx(), {} as EventDef);
+
+  beforeEach(() => {
+    session.kennels = { Kennel: { monsters: [], visible: true } };
+  });
+
+  it("makes, shows and hides a box", () => {
+    const facts = () => ["exist", "visible", "hidden"].map((fact) => is("kennel", "ward", fact));
+    expect(facts()).toEqual([false, false, false]);
+    run("set_kennel_visible", "ward", "true"); // ignored
+    expect(facts()).toEqual([false, false, false]);
+    run("create_kennel", "ward", "true");
+    expect(facts()).toEqual([true, false, true]);
+    run("create_kennel", "ward"); // It is there already, so it stays hidden.
+    expect(facts()).toEqual([true, false, true]);
+    run("set_kennel_visible", "ward", "true");
+    expect(facts()).toEqual([true, true, false]);
+    run("set_kennel_visible", "ward");
+    expect(facts()).toEqual([true, false, true]);
+  });
+
+  it("cannot hide the shelter", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    run("set_kennel_visible", "Kennel", "false");
+    expect(is("kennel", "Kennel", "visible")).toBe(true);
+    expect(error).toHaveBeenCalledOnce();
+    error.mockRestore();
+  });
+
+  it("counts the monsters in a box", () => {
+    expect(is("has_kennel", "Kennel", "less_than", "1")).toBe(true);
+    storeMonster(session.kennels, Monster.spawn("nut", 2));
+    expect(is("has_kennel", "Kennel", "less_than", "1")).toBe(false);
+    expect(is("has_kennel", "Kennel", "greater_or_equal", "1")).toBe(true);
+    expect(() => is("has_kennel", "ward", "less_than", "1")).toThrow("ward");
+  });
+
+  it("always has room, and no box holds more than 30", () => {
+    const given = Array.from({ length: 65 }, () => Monster.spawn("nut", 2));
+    for (const monster of given) storeMonster(session.kennels, monster);
+    const counts = Object.entries(session.kennels).map(([name, k]) => [name, k.monsters.length]);
+    expect(counts).toEqual([
+      ["Kennel_1", 30],
+      ["Kennel_2", 30],
+      ["Kennel", 5],
+    ]);
+    expect(Object.values(session.kennels).flatMap((k) => k.monsters)).toEqual(given);
   });
 });
 

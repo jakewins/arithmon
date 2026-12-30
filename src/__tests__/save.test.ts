@@ -16,7 +16,9 @@ import {
 import { worldBag } from "../game/item/bag";
 import { SKILL_NODES, skillTree } from "../game/skilltree";
 import { Monster } from "../game/model/Monster";
-import { bagOf, session, type BattleResult } from "../game/session";
+import { MONSTERS } from "../game/data/monsters";
+import { addItem } from "../game/item/inventory";
+import { bagOf, LOCKER, session, type BattleResult } from "../game/session";
 
 // In-memory localStorage shim for vitest's node environment. save.ts wraps
 // every storage call in try/catch, but we want the actual round-trip
@@ -50,6 +52,12 @@ beforeEach(() => {
 afterEach(() => {
   delete (globalThis as unknown as { localStorage?: MemoryStorage }).localStorage;
 });
+
+/** The boxes at the PC, in order: the name and the monsters in it. */
+const boxes = () =>
+  Object.entries(session.kennels).map(
+    ([name, { monsters }]) => [name, monsters.map((m) => m.slug)] as const,
+  );
 
 const here = { mapKey: "spyder_paper_town", tileX: 14, tileY: 8, facing: "left" };
 
@@ -236,7 +244,7 @@ describe("saves", () => {
         techniques: ["thunderball", "shadowBoxing", "quicksand", "fledgling"],
       },
     ]);
-    expect(session.monsterStorage.map((m) => m.slug)).toEqual(["budaye"]);
+    expect(session.kennels.Kennel.monsters.map((m) => m.slug)).toEqual(["budaye"]);
   });
 
   it("loads skill progress from a save without `passed`", () => {
@@ -284,7 +292,7 @@ describe("saves", () => {
     resetGame();
     session.player.name = "Frodo";
     session.player.money = 777;
-    session.monsterStorage = [Monster.spawn("budaye", 7)];
+    session.kennels.Kennel.monsters = [Monster.spawn("budaye", 7)];
     SKILL_NODES.forEach(({ id }, i) => {
       session.skillStates[id] = { box: 3, lastSeen: 480 + i, passed: true };
     });
@@ -298,7 +306,7 @@ describe("saves", () => {
     loadGame(1);
 
     expect(session.player).toMatchObject({ name: "Frodo", money: 777 });
-    expect(session.monsterStorage.map(({ slug, level }) => [slug, level])).toEqual([["budaye", 7]]);
+    expect(session.kennels.Kennel.monsters).toMatchObject([{ slug: "budaye", level: 7 }]);
     const good = SKILL_NODES.filter(({ id }) => id !== "K.OA.A.2");
     expect(good.map(({ id }) => session.skillStates[id])).toEqual(
       good.map(({ id }) => ({
@@ -366,6 +374,55 @@ describe("saves", () => {
     // It is still there, in case the game gets the item back.
     expect(inventory.get("old_item")).toBe(1);
     expect(session.npcBags.size).toBe(0);
+  });
+
+  it("keeps the boxes at the PC, their order and the locker", () => {
+    session.kennels = {
+      Kennel_1: { monsters: [Monster.spawn("nut", 4)], visible: true },
+      quarantine: { monsters: [Monster.spawn("budaye", 5)], visible: false, limit: 3 },
+      Kennel: { monsters: [], visible: true },
+    };
+    addItem(bagOf(session, LOCKER), "potion", 4);
+    const before = JSON.stringify(boxes());
+    saveGame(1, here);
+    resetGame();
+    loadGame(1);
+    expect(JSON.stringify(boxes())).toBe(before);
+    expect(session.kennels.quarantine).toMatchObject({ visible: false, limit: 3 });
+    expect(bagOf(session, LOCKER).get("potion")).toBe(4);
+  });
+
+  it.each([
+    ["one", 1, 0, [["Kennel", 1]]],
+    ["a full box", 30, 0, [["Kennel", 30]]],
+    ["one too many", 31, 0, [["Kennel_1", 30], ["Kennel", 1]]], // prettier-ignore
+    ["many, with some in the box", 75, 4, [["Kennel_1", 30], ["Kennel_2", 30], ["Kennel", 19]]], // prettier-ignore
+  ])("puts monsters from before the PC in boxes: %s", (_, stored, inBox, expected) => {
+    // From the version that kept the seventh monster in `monsterStorage`.
+    const names = Object.keys(MONSTERS);
+    const old = (i: number) => ({
+      slug: names[i],
+      level: 1 + (i % 50),
+      totalXp: (1 + (i % 50)) ** 3,
+      currentHp: i % 3,
+      techniques: [],
+    });
+    const all = Array.from({ length: inBox + stored }, (_, i) => old(i));
+    saveGame(1, here);
+    const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+    save.monsterStorage = all.slice(inBox);
+    if (inBox === 0) delete save.kennels;
+    else save.kennels = { Kennel: { monsters: all.slice(0, inBox), visible: true } };
+    localStorage.setItem("arithmon_save", JSON.stringify(save));
+
+    // Twice: a second save and load must not add or lose any.
+    for (let i = 0; i < 2; i++) {
+      expect(loadGame(1)).toBe(true);
+      expect(boxes().map(([name, slugs]) => [name, slugs.length])).toEqual(expected);
+      expect(boxes().flatMap(([, slugs]) => slugs)).toEqual(all.map((m) => m.slug));
+      expect(Object.values(session.kennels).every((kennel) => kennel.visible)).toBe(true);
+      saveGame(1, here);
+    }
   });
 
   it("keeps the items of other characters", () => {

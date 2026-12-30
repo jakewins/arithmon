@@ -8,7 +8,5 @@ export function monsterInVariable(
 ): Monster | undefined {
   const id = variables.get(name);
   const kennels = Object.values(session.kennels).flatMap(({ monsters }) => monsters);
-  return [...session.player.monsters, ...session.monsterStorage, ...kennels].find(
-    (monster) => monster.id === id,
-  );
+  return [...session.player.monsters, ...kennels].find((monster) => monster.id === id);
 }

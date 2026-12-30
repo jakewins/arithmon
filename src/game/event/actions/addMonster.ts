@@ -1,7 +1,7 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { Monster, PARTY_LIMIT } from "../../model/Monster";
-import { markCaught } from "../../model/monsterRegistry";
+import { Monster } from "../../model/Monster";
+import { giveMonster } from "../../session";
 import { MONSTERS } from "../../data/monsters";
 
 /**
@@ -61,12 +61,7 @@ class AddMonsterAction implements EventAction {
     monster.moneyModifier = this.moneyModifier;
 
     if (this.npcSlug === "player") {
-      if (ctx.session.player.monsters.length < PARTY_LIMIT) {
-        ctx.session.player.monsters.push(monster);
-      } else {
-        ctx.session.monsterStorage.push(monster);
-      }
-      markCaught(ctx.session.monsterRegistry, monsterSlug);
+      giveMonster(ctx.session, monster);
     } else {
       const party = ctx.session.npcParties.get(this.npcSlug) ?? [];
       party.push(monster);

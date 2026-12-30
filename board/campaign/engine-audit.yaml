@@ -4,8 +4,9 @@
 # script. Anything not listed here is reported as "unverified".
 # status: matches | differs | missing
 actions:
-  access_pc:
-    { status: differs, note: "Shows one line of text. No kennel, locker or withdraw and deposit." }
+  access_pc: { status: matches }
+  create_kennel: { status: matches, note: "Ours also keeps to the limit of a box." }
+  set_kennel_visible: { status: matches }
   add_monster:
     {
       status: differs,
@@ -204,6 +205,7 @@ conditions:
   has_item:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
+  has_kennel: { status: matches }
   money_is: { status: differs, note: "No amount from a variable." }
   step_tracker: { status: differs, note: "Always false." }
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
@@ -356,7 +358,8 @@ screens:
       note: "SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen.",
     }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
-  monster-storage: { status: missing, note: "states/pc.py, pc_kennel.py, pc_locker.py" }
+  monster-storage:
+    { status: differs, note: "TECH waits for its page (0250). Deliberate differences: 0248." }
   monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
   phone: { status: missing, note: "states/phone*.py: map, contacts, banking, radio" }
   missions: { status: missing, note: "states/mission.py" }

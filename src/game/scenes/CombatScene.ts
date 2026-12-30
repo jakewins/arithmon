@@ -1,6 +1,6 @@
 import { Scene } from "phaser";
 import { CombatMachine, CombatEvent, MAX_DARK_POWER, PlayerAction } from "../combat/machine";
-import { Monster, PARTY_LIMIT } from "../model/Monster";
+import { Monster } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { ELEMENT_SLUGS } from "../data/elements";
@@ -12,8 +12,8 @@ import { type Inventory } from "../item/inventory";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import type { BattleBagData } from "./BagScene";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
-import { session } from "../session";
-import { markSeen, markCaught } from "../model/monsterRegistry";
+import { giveMonster, session } from "../session";
+import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { onMenuKey, type MenuKey } from "../ui/keys";
 import type { OverworldScene } from "./OverworldScene";
@@ -394,14 +394,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.machine.playerName = session.player.name;
     this.machine.isDaytime = isDaytime(session.timeStage);
     this.machine.runAttempts = Number(session.player.gameVariables.get("run_attempts") ?? 0);
-    this.machine.onCapture = (monster: Monster) => {
-      markCaught(session.monsterRegistry, monster.slug);
-      if (session.player.monsters.length < PARTY_LIMIT) {
-        session.player.monsters.push(monster);
-      } else {
-        session.monsterStorage.push(monster);
-      }
-    };
+    this.machine.onCapture = (monster: Monster) => giveMonster(session, monster);
     this.eventQueue = [];
     this.processing = false;
     this.menuMode = "hidden";

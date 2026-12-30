@@ -59,7 +59,9 @@ export class KeyHold {
   }
 }
 
-export type MenuKey = "up" | "down" | "left" | "right" | "confirm" | "back";
+export type MenuKey = ArrowKey | "confirm" | "back";
+
+export type ArrowKey = "up" | "down" | "left" | "right";
 
 export const ARROW_KEYS = { up: 38, down: 40, left: 37, right: 39 };
 
@@ -88,4 +90,24 @@ export function onMenuKey(scene: Scene, handle: (key: MenuKey) => void): () => v
     const key = MENU_KEYS[event.keyCode];
     if (key && !event.repeat) handle(key);
   });
+}
+
+const REPEAT_DELAY = 0.5;
+
+/** Repeats an arrow key on each frame while it is held longer than half a second, as upstream. */
+export class ArrowRepeat {
+  private hold = new KeyHold();
+  private arrow: ArrowKey = "up";
+
+  constructor(private scene: Scene) {}
+
+  start(arrow: ArrowKey): void {
+    this.arrow = arrow;
+    this.hold.start(this.scene.input.keyboard!.addKey(ARROW_KEYS[arrow]));
+  }
+
+  /** Call once in each frame. Returns the arrow if it counts as one more press. */
+  update(dt: number): ArrowKey | undefined {
+    return this.hold.update(dt) >= REPEAT_DELAY ? this.arrow : undefined;
+  }
 }

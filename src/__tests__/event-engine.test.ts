@@ -1334,36 +1334,37 @@ describe("music_playing condition", () => {
 });
 
 describe("access_pc action", () => {
-  it("shows placeholder dialog and blocks until dismissed", () => {
-    const scene = stubSceneWithUI();
-    const event: EventDef = {
-      id: 72,
-      name: "PC test",
-      conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
-      actions: [
-        { type: "access_pc", args: ["player"] },
-        { type: "set_variable", args: ["pc_done:yes"] },
-      ],
-      x: 19,
-      y: 18,
-      width: 3,
-      height: 3,
-    };
-    const engine = new EventEngine([event]);
-
-    // Trigger
-    engine.update(makeCtx({ scene, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
+  it("opens the PC and holds the event until it closes", () => {
+    let closePc = () => {};
+    const launched: string[] = [];
+    const events = { once: (_: string, listener: () => void) => (closePc = listener) };
+    const scene = {
+      scene: { launch: (key: string) => launched.push(key), get: () => ({ events }) },
+    } as unknown as Phaser.Scene;
+    const engine = new EventEngine([
+      {
+        id: 72,
+        name: "PC test",
+        conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
+        actions: [
+          { type: "access_pc", args: ["player"] },
+          { type: "set_variable", args: ["pc_done:yes"] },
+        ],
+        x: 19,
+        y: 18,
+        width: 3,
+        height: 3,
+      },
+    ]);
+    const ctx = makeCtx({ scene, player: { tileX: 20, tileY: 19, facing: "down" } });
+    engine.update(ctx, 0.016);
+    engine.update({ ...ctx, interactPressed: true }, 0.016);
+    expect(launched).toEqual(["StorageScene"]);
     expect(engine.blocking).toBe(true);
     expect(gameVariables.has("pc_done")).toBe(false);
 
-    // Dismiss the dialog
-    for (let i = 0; i < 100; i++) {
-      engine.update(makeCtx({ scene }), 0.05);
-      if (!engine.blocking) break;
-      engine.update(makeCtx({ scene, interactPressed: true }), 0.05);
-      if (!engine.blocking) break;
-    }
-    expect(engine.blocking).toBe(false);
+    closePc();
+    engine.update(ctx, 0.016);
     expect(gameVariables.get("pc_done")).toBe("yes");
     gameVariables.remove("pc_done");
   });

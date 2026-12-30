@@ -3,7 +3,7 @@ import type { Direction } from "./event/types";
 import type { PerseusProblem } from "./data/problems";
 import type { ProbedMoves } from "./moveProbe";
 import { getAudioState } from "./audio";
-import { session } from "./session";
+import { LOCKER, session } from "./session";
 import { Monster, PARTY_LIMIT } from "./model/Monster";
 import { xpForLevel } from "./combat/formula";
 import { debugFlags } from "./combat/techniqueExecutor";
@@ -262,13 +262,17 @@ export class DebugBridge {
           name: e.item.name,
           count: e.count,
         })),
-        monsterStorage: session.monsterStorage.map((m) => ({
-          id: m.id,
-          slug: m.slug,
-          level: m.level,
-          currentHp: m.currentHp,
-          maxHp: m.maxHp,
+        kennels: Object.entries(session.kennels).map(([name, { monsters, visible }]) => ({
+          name,
+          visible,
+          monsters: monsters.map(({ id, slug, level, currentHp }) => ({
+            id,
+            slug,
+            level,
+            currentHp,
+          })),
         })),
+        locker: Object.fromEntries(session.npcBags.get(LOCKER) ?? []),
         monsterRegistry: {
           seen: [...session.monsterRegistry.seen],
           caught: [...session.monsterRegistry.caught],

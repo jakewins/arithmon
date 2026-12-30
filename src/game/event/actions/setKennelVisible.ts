@@ -1,5 +1,7 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { SHELTER } from "../../model/kennels";
+import { isFlagSet } from "./flag";
 
 class SetKennelVisibleAction implements EventAction {
   type = "set_kennel_visible";
@@ -9,16 +11,18 @@ class SetKennelVisibleAction implements EventAction {
 
   constructor(args: string[]) {
     // Format: player,kennel_name,true|false
-    this.kennelName = args[1] ?? "Kennel";
-    this.visible = args[2] !== "false";
+    this.kennelName = args[1];
+    this.visible = isFlagSet(args[2]);
   }
 
   start(ctx: EventContext): void {
-    const kennel = ctx.session.kennels[this.kennelName];
-    if (kennel) {
-      kennel.visible = this.visible;
-    }
     this.done = true;
+    if (this.kennelName === SHELTER) {
+      console.error(`set_kennel_visible: the box "${SHELTER}" is always visible`);
+      return;
+    }
+    const kennel = ctx.session.kennels[this.kennelName];
+    if (kennel) kennel.visible = this.visible;
   }
 
   update(): void {}

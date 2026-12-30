@@ -172,6 +172,11 @@ export class DialogBox {
     this.canvas.paint(state, (zoom) => this.draw(zoom));
   }
 
+  /** Show the rest of the page at once. Does nothing while the box opens. */
+  finishPage(): void {
+    if (this.openFor >= OPENING_TIME) this.pageFor = Infinity;
+  }
+
   destroy(): void {
     this.canvas.destroy();
   }

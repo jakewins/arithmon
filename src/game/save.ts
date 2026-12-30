@@ -1,12 +1,7 @@
-import {
-  session,
-  resetSession,
-  type BattleResult,
-  type GameSession,
-  type SkillState,
-} from "./session";
+import { session, resetSession, type BattleResult, type SkillState } from "./session";
 import { cutMusic } from "./audio";
 import { MAX_DARK_POWER } from "./combat/machine";
+import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
 import { Monster } from "./model/Monster";
 import type { StatusInstance } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
@@ -69,12 +64,13 @@ interface SaveData {
      */
     darkPower?: number;
   };
-  /** Items of other characters, by NPC slug. Not in older saves. */
+  /** Items of other characters, by NPC slug, and those in the `LOCKER`. Not in older saves. */
   npcBags?: Record<string, Record<string, number>>;
   location: SavedLocation;
   faintTeleport?: { mapKey: string; tileX: number; tileY: number };
   skillStates: Record<string, SkillState>;
   skillEncounter: number;
+  /** Where the version without boxes at the PC puts monsters. We leave it empty for that version. */
   monsterStorage: SavedMonster[];
   monsterRegistry: { seen: string[]; caught: string[] };
   battleResults?: BattleResult[];
@@ -82,7 +78,7 @@ interface SaveData {
   battleOutcomes?: Record<string, string>;
   /** Not in saves from before the slots. */
   bills?: Record<string, number>;
-  kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean }>;
+  kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
 }
 
 /** What the save and load screens show of a slot. */
@@ -175,7 +171,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     faintTeleport: session.faintTeleport,
     skillStates: session.skillStates,
     skillEncounter: session.skillEncounter,
-    monsterStorage: session.monsterStorage.map(serializeMonster),
+    monsterStorage: [],
     monsterRegistry: {
       seen: [...session.monsterRegistry.seen],
       caught: [...session.monsterRegistry.caught],
@@ -183,9 +179,9 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     battleResults: session.battleResults,
     bills: session.bills,
     kennels: Object.fromEntries(
-      Object.entries(session.kennels).map(([name, { monsters, visible }]) => [
+      Object.entries(session.kennels).map(([name, { monsters, visible, limit }]) => [
         name,
-        { monsters: monsters.map(serializeMonster), visible },
+        { monsters: monsters.map(serializeMonster), visible, limit },
       ]),
     ),
   };
@@ -257,10 +253,12 @@ function restoreParts(data: SaveData) {
   for (const slug of data.monsterRegistry.seen) markSeen(monsterRegistry, slug);
   for (const slug of data.monsterRegistry.caught) markCaught(monsterRegistry, slug);
 
-  const kennels: GameSession["kennels"] = {};
-  for (const [name, { monsters, visible }] of Object.entries(data.kennels ?? {})) {
-    kennels[name] = { monsters: deserializeMonsters(monsters), visible };
+  const kennels: Kennels = {};
+  for (const [name, { monsters, visible, limit }] of Object.entries(data.kennels ?? {})) {
+    kennels[name] = { monsters: deserializeMonsters(monsters), visible, limit };
   }
+  createKennel(kennels, SHELTER);
+  for (const monster of deserializeMonsters(data.monsterStorage)) storeMonster(kennels, monster);
 
   return {
     location: restoreLocation(data.location),
@@ -272,7 +270,6 @@ function restoreParts(data: SaveData) {
     monsterRegistry,
     kennels,
     monsters: deserializeMonsters(data.player.monsters),
-    monsterStorage: deserializeMonsters(data.monsterStorage),
     variables: Object.entries(data.player.variables),
     battleResults: data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {}),
   };
@@ -309,12 +306,11 @@ export function loadGame(slot: number): boolean {
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);
-  session.monsterStorage = parts.monsterStorage;
   session.monsterRegistry = parts.monsterRegistry;
   session.battleResults = parts.battleResults;
   session.npcBags = parts.npcBags;
   session.bills = data.bills ?? {};
-  Object.assign(session.kennels, parts.kennels);
+  session.kennels = parts.kennels;
 
   pendingSavedLocation = parts.location;
   return true;

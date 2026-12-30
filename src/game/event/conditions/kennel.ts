@@ -14,10 +14,10 @@ class KennelCondition implements EventCondition {
 
   test(ctx: EventContext): boolean {
     const kennel = ctx.session.kennels[this.kennelName];
-    if (this.check === "exist") return kennel != null;
-    if (this.check === "visible") return kennel?.visible ?? false;
-    if (this.check === "hidden") return kennel !== undefined && !kennel.visible;
-    return false;
+    if (!kennel) return false;
+    if (this.check === "visible") return kennel.visible;
+    if (this.check === "hidden") return !kennel.visible;
+    return this.check === "exist";
   }
 }
 

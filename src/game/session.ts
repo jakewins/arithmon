@@ -1,8 +1,9 @@
 import { MAX_DARK_POWER } from "./combat/machine";
 import type { GameVariables } from "./event/types";
 import { type Inventory, createInventory } from "./item/inventory";
-import { Monster } from "./model/Monster";
-import { type MonsterRegistry, createMonsterRegistry } from "./model/monsterRegistry";
+import { type Kennels, SHELTER, storeMonster } from "./model/kennels";
+import { Monster, PARTY_LIMIT } from "./model/Monster";
+import { type MonsterRegistry, createMonsterRegistry, markCaught } from "./model/monsterRegistry";
 
 /**
  * Typed player state — mirrors Tuxemon's NPCState for the player character.
@@ -77,8 +78,6 @@ export interface GameSession {
   skillStates: Record<string, SkillState>;
   /** Global encounter counter for skill practice. */
   skillEncounter: number;
-  /** Overflow storage for captured monsters when party is full. */
-  monsterStorage: Monster[];
   /** Tracks which monster species have been seen/caught. */
   monsterRegistry: MonsterRegistry;
   /** Every trainer battle, oldest first. Running away leaves no entry. */
@@ -119,8 +118,8 @@ export interface GameSession {
   } | null;
   /** Current time-of-day stage. */
   timeStage: "dawn" | "morning" | "day" | "dusk" | "night";
-  /** Named kennels for monster storage. */
-  kennels: Record<string, { monsters: Monster[]; visible: boolean }>;
+  /** The boxes at the PC for monsters. The player's items there are in the bag of `LOCKER`. */
+  kennels: Kennels;
   /** Slug of the currently playing music track (or null). Written by `play_music`. */
   musicPlaying: string | null;
 }
@@ -163,7 +162,6 @@ function createSession(): GameSession {
     },
     skillStates: {},
     skillEncounter: 0,
-    monsterStorage: [],
     monsterRegistry: createMonsterRegistry(),
     battleResults: [],
     npcParties: new Map(),
@@ -175,7 +173,7 @@ function createSession(): GameSession {
     mapKey: "",
     mapMeta: null,
     timeStage: "day",
-    kennels: { Kennel: { monsters: [], visible: true } },
+    kennels: { [SHELTER]: { monsters: [], visible: true } },
     musicPlaying: null,
     playerBubble: undefined,
   };
@@ -183,12 +181,22 @@ function createSession(): GameSession {
 
 export const session: GameSession = createSession();
 
-/** The items of the player, or of the NPC with this slug. */
+/** The player's items at the PC, as a name for `bagOf`. So the version before this one keeps them. */
+export const LOCKER = "Locker";
+
+/** The items of the player, of the NPC with this slug, or in the `LOCKER`. */
 export function bagOf(from: GameSession, character: string): Inventory {
   if (character === "player") return from.player.inventory;
   const bag = from.npcBags.get(character) ?? createInventory();
   from.npcBags.set(character, bag);
   return bag;
+}
+
+/** Give the player a monster. It goes to the shelter if the party is full. */
+export function giveMonster(to: GameSession, monster: Monster): void {
+  if (to.player.monsters.length < PARTY_LIMIT) to.player.monsters.push(monster);
+  else storeMonster(to.kennels, monster);
+  markCaught(to.monsterRegistry, monster.slug);
 }
 
 /**

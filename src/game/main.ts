@@ -14,6 +14,7 @@ import { PartyScreen } from "./scenes/PartyScreen";
 import { JournalScene } from "./scenes/JournalScene";
 import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
 import { LevelUpPopupScene } from "./scenes/LevelUpPopupScene";
+import { StorageScene } from "./scenes/StorageScene";
 import { ShopScene } from "./scenes/ShopScene";
 import { BagScene } from "./scenes/BagScene";
 import { unlockAudioOnInput } from "./audio";
@@ -51,6 +52,7 @@ const config: Phaser.Types.Core.GameConfig = {
     PauseMenuScene,
     PartyScreen,
     JournalScene,
+    StorageScene,
     MonsterInfoScene,
     LevelUpPopupScene,
     ShopScene,
