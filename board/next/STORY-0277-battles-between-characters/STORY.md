@@ -25,7 +25,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## What to build
 
 - Two characters, both played by the computer, no math problems and no menu.
-- `battle_last_winner` and `battle_last_result` are set after every battle.
+- `battle_last_winner` is set after a battle between two characters. Upstream does not set `battle_last_result` then
+  (`baseline/event/chad-versus-brad`, B8).
 - `get_party_monster` stores the party's ids as `iid_slot_0` and up (done), and `add_tech` takes them (done in STORY-0238). `set_monster_health iid_slot_0` in the gym still ignores the name and heals the player's party.
 
 ## Baselines to capture

@@ -2,7 +2,8 @@
 
 ## Description
 
-Chad and Brad train by fighting each other, and a board keeps the score.
+Chad and Brad train by fighting each other when the player talks to one of them, and a board keeps the score. The player looks on
+and cannot fight either of them, so their level 24 is no hurdle (`baseline/event/chad-versus-brad`, B12).
 
 Covers: map:spyder_leather_gym
 Depends on: STORY-0238, STORY-0241, STORY-0244, STORY-0260, STORY-0262, STORY-0277, STORY-0400
@@ -50,7 +51,7 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Start three fights. The board adds up, both fighters are healed after each, and the text shows whole numbers.
+- [ ] Start three fights. The board adds up, both fighters are healed after each, and the text shows whole numbers (upstream shows "2.0": `baseline/event/chad-versus-brad`, B10).
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
