@@ -25,10 +25,10 @@ export interface WidgetHost {
 
 /** The answer area of a problem. It gets no keys or debug input after the problem is resolved. */
 export interface MathWidget {
-  /** Center of the SUBMIT button. The HINT button goes below it. Without this, there are no buttons. */
+  /** Center of the SUBMIT button. Without this, there is no button. */
   submitY?: number;
-  /** Top of the hint text. Without this, hints do not show. */
-  hintTextY?: number;
+  /** After a wrong answer, the widget shows which choice is right. */
+  marksRightAnswer?: boolean;
   handleKey(event: KeyboardEvent): void;
   /** Sets the answer from the debug bridge. */
   typeAnswer(text: string): void;

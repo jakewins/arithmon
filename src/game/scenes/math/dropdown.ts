@@ -82,10 +82,8 @@ export function createDropdown(
     boxText.setColor(result.correct ? C_RIGHT : C_WRONG);
   }
 
-  const submitY = boxY + 22;
   return {
-    submitY,
-    hintTextY: submitY + 26,
+    submitY: boxY + 22,
     handleKey(event) {
       const n = choices.length;
       if (event.key === "ArrowDown") {

@@ -49,10 +49,8 @@ export function createDualInput(
     host.submit([first, second], `${first},${second}`);
   }
 
-  const submitY = inputY + 18;
   return {
-    submitY,
-    hintTextY: submitY + 28,
+    submitY: inputY + 18,
     handleKey(event) {
       if (event.key === "Tab") {
         event.preventDefault();

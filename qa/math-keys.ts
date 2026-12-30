@@ -83,6 +83,13 @@ const CASES: KeyCase[] = [
     keys: ["ArrowRight", "ArrowRight", "ArrowRight", "Enter"],
     answer: 3,
   },
+  {
+    name: "keys that close a hint",
+    widget: NUMERIC,
+    keys: ["2", "h", "Enter*4", "9", "Enter"],
+    answer: "29",
+  },
+  { name: "digit on an open hint", widget: NUMERIC, keys: ["2", "h", "9", "Enter"], answer: "29" },
   { name: "held key", widget: NUMBER_LINE, keys: ["ArrowRight*4", "Enter"], answer: 4 },
 ];
 
@@ -162,7 +169,7 @@ async function answerTo(
     standard: "QA",
     variant: "qa",
     question: { content: "What is the answer?", widgets: { answer: keyCase.widget } },
-    hints: [],
+    hints: [{ content: "Count on." }],
   });
   await send(page, toSteps(keyCase.keys));
   const eventOf = (type: string) =>

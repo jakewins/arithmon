@@ -46,6 +46,7 @@ export function createRadio(host: WidgetHost, { choices }: RadioWidget["options"
   }
 
   return {
+    marksRightAnswer: true,
     handleKey(event) {
       const n = buttons.length;
       if (event.key === "ArrowDown") highlight((highlighted + 1) % n);

@@ -32,11 +32,11 @@ Showing the worked answer after a miss.
 
 ## Acceptance criteria
 
-- [ ] `qa/math-variants.ts` reports no text outside the panel and no overlap with a hint open, for all 14 skills, except four-line radio questions (STORY-0505).
-- [ ] The hint and the feedback never overlap. `qa/math-variants.ts` takes a picture of each problem after one hint and a wrong answer, and checks it. Today they overlap in 23 of the 33 variant and widget pairs that show hints.
-- [ ] Every widget type can open every hint by mouse and by `H`.
-- [ ] Typing an answer still works after the hint panel closes, and the digits typed before it opened are kept.
-- [ ] `qa/combat-recharge-math.ts` passes.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] `qa/math-variants.ts` reports no text outside the panel and no overlap with a hint open, for all 14 skills, except four-line radio questions (STORY-0505).
+- [x] The hint and the feedback never overlap. `qa/math-variants.ts` takes a picture of each problem after one hint and a wrong answer, and checks it. Today they overlap in 23 of the 33 variant and widget pairs that show hints.
+- [x] Every widget type can open every hint by mouse and by `H`.
+- [x] Typing an answer still works after the hint panel closes, and the digits typed before it opened are kept.
+- [x] `qa/combat-recharge-math.ts` passes.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

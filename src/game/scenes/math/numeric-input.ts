@@ -21,10 +21,8 @@ export function createNumericInput(host: WidgetHost): MathWidget {
     host.submit(parseInt(typed, 10), typed);
   }
 
-  const submitY = inputY + 18;
   return {
-    submitY,
-    hintTextY: submitY + 28,
+    submitY: inputY + 18,
     handleKey(event) {
       if (event.key >= "0" && event.key <= "9") {
         if (typed.length < 5) setTyped(typed + event.key);

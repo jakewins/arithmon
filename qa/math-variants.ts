@@ -5,10 +5,11 @@
  *
  * For each variant and widget it shows the longest of 2,000 sampled questions and saves
  * `qa/screenshots/math-<standard>-<variant>-<widget>.png`, then the same name with `-list` (open
- * dropdown), `-hint` (last hint open) and `-wrong` (after a wrong answer). It exits with 1 if
- * visible text goes outside the panel, overlaps other text, or is wider than the box or button
- * it is in; it checks every hint and dropdown choice. Sampling is seeded, so two runs show the
- * same problems.
+ * dropdown), `-hint` (longest hint open) and `-wrong` (after one hint and a wrong answer). It
+ * exits with 1 if visible text goes outside the panel, overlaps other text, is wider than the
+ * box or button it is in, or takes the place of the feedback line. It also fails if the mouse or
+ * the H key does not open every hint, or a click does not close it. Sampling is seeded, so two
+ * runs show the same problems.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { GameObjects } from "phaser";
@@ -19,11 +20,14 @@ import {
   type ProblemWidget,
 } from "../src/game/data/problems";
 import { SKILL_NODES, type SkillNode } from "../src/game/skilltree";
-import { launchBrowser, openGame, screenshot, setupGame, showProblem } from "./harness";
+import { SCREEN_H, SCREEN_W } from "../src/game/screen";
+import { getState, launchBrowser, openGame, screenshot, setupGame, showProblem } from "./harness";
 
 const SAMPLES = 2000;
 const MAX_PAGES = 4;
 const PANEL: Box = { left: 8, right: 248, top: 6, bottom: 138 };
+/** The question and the widget end here. Below is the feedback line. */
+const WIDGET_BOTTOM = 120;
 
 interface Box {
   left: number;
@@ -38,7 +42,7 @@ interface TextOnScreen {
   letters: Box;
   /** Around the letters, or around the background color if the text has one. */
   painted: Box;
-  /** The filled rectangle that the text is on. */
+  /** The filled rectangle directly behind the text. */
   container: Box | null;
   /** The text is wider than its own fixed width, so its ends are cut off. */
   cutOff: boolean;
@@ -48,7 +52,6 @@ interface VariantReport {
   name: string;
   question: string;
   faults: string[];
-  notes: string[];
 }
 
 /** Makes `Math.random` repeatable (mulberry32). */
@@ -153,7 +156,7 @@ async function textsOnScreen(page: Page): Promise<TextOnScreen[]> {
       };
       const { left, right, top, bottom } = bounds;
       const painted = object.style.backgroundColor ? { left, right, top, bottom } : letters;
-      const [box] = boxesAround(object, drawn.slice(0, index)).sort((a, b) => a.width - b.width);
+      const box = boxesAround(object, drawn.slice(0, index)).at(-1);
       const container = box
         ? { left: box.left, right: box.right, top: box.top, bottom: box.bottom }
         : null;
@@ -222,14 +225,35 @@ async function openDropdown(page: Page): Promise<void> {
   });
 }
 
-/** Presses HINT once. Returns false if that changes no text. */
-async function pressHint(page: Page): Promise<boolean> {
-  const before = await textsOnScreen(page);
-  await page.evaluate(() => {
+/** Clicks with the mouse at a point of the 256x144 screen. */
+async function clickAt(page: Page, x: number, y: number): Promise<void> {
+  const canvas = (await page.locator("canvas").boundingBox())!;
+  await page.mouse.click(
+    canvas.x + (x / SCREEN_W) * canvas.width,
+    canvas.y + (y / SCREEN_H) * canvas.height,
+  );
+}
+
+async function clickHint(page: Page): Promise<void> {
+  const { x, y } = await page.evaluate(() => {
     const { list } = window.A!.getActiveScene()!.children;
-    list.find((object) => (object as GameObjects.Text).text === "? HINT")?.emit("pointerdown");
+    const button = list.find((object) => (object as GameObjects.Text).text === "? HINT");
+    const { centerX, centerY } = (button as GameObjects.Text).getBounds();
+    return { x: centerX, y: centerY };
   });
-  return JSON.stringify(before) !== JSON.stringify(await textsOnScreen(page));
+  await clickAt(page, x, y);
+}
+
+/** Waits until the game shows the hint with this index, or no hint for null. */
+async function waitForHint(page: Page, index: number | null): Promise<void> {
+  await page.waitForFunction(
+    (expected) => {
+      const { mathProblem } = window.A!.getState() as { mathProblem: { openHint: number | null } };
+      return mathProblem.openHint === expected;
+    },
+    index,
+    { timeout: 30_000 },
+  );
 }
 
 async function checkProblem(
@@ -240,9 +264,16 @@ async function checkProblem(
   const widget = widgetOf(problem);
   const name = `math-${standard}-${problem.variant}-${widget.type}`;
   const faults: string[] = [];
-  const notes: string[] = [];
+  const question = toDisplayText(problem.question.content).replace(/\s+/g, " ");
   const check = async (state: string) => {
-    faults.push(...layoutFaults(await textsOnScreen(page)).map((fault) => `${state}: ${fault}`));
+    const texts = await textsOnScreen(page);
+    faults.push(...layoutFaults(texts).map((fault) => `${state}: ${fault}`));
+    return texts;
+  };
+  const checkQuestion = async (state: string) => {
+    const texts = await check(state);
+    if (!texts.some(({ text }) => text === question)) faults.push(`${state}: question is hidden`);
+    return texts;
   };
   const capture = async (suffix: string) => {
     // The canvas shows a change one frame later.
@@ -253,7 +284,10 @@ async function checkProblem(
   };
 
   await showProblem(page, problem);
-  await check("question");
+  for (const { text, painted } of await checkQuestion("question")) {
+    if (painted.bottom <= WIDGET_BOTTOM) continue;
+    faults.push(`question: "${text}" ends at y ${painted.bottom}, on the feedback line`);
+  }
   await capture("");
   if (widget.type === "dropdown") {
     await openDropdown(page);
@@ -264,27 +298,43 @@ async function checkProblem(
       await check(`choice "${content}"`);
     }
   }
-  let hintsShown = 0;
-  while (hintsShown < problem.hints.length && (await pressHint(page))) {
-    hintsShown++;
-    await check(`hint ${hintsShown}`);
+  const hints = problem.hints.map(({ content }) => toDisplayText(content).replace(/\s+/g, " "));
+  const longestHint = hints.reduce((a, b) => (b.length > a.length ? b : a));
+  for (const press of [clickHint, () => page.keyboard.press("h")]) {
+    for (const [i, hint] of hints.entries()) {
+      await press(page);
+      await waitForHint(page, i);
+      const texts = (await check(`hint ${i + 1}`)).map(({ text }) => text);
+      const expected = ["MATH CHALLENGE", "? HINT", hint];
+      if (texts.length !== expected.length || !expected.every((text) => texts.includes(text))) {
+        faults.push(`hint ${i + 1}: the screen shows ${JSON.stringify(texts)}`);
+      }
+      if (hint === longestHint) await capture("-hint");
+    }
   }
-  if (hintsShown > 0) await capture("-hint");
-  if (hintsShown < problem.hints.length) {
-    notes.push(`${hintsShown} of ${problem.hints.length} hints show`);
-  }
+  // Must close the hint only, not press what is below it.
+  await clickAt(page, SCREEN_W / 2, SCREEN_H / 2);
+  await waitForHint(page, null);
+  await checkQuestion("closed hint");
+  const { mathProblem } = (await getState(page)) as { mathProblem: { resolved: boolean } };
+  if (mathProblem.resolved) faults.push("closed hint: the click answered the problem");
   await closeProblem(page);
 
   await showProblem(page, problem);
+  await clickHint(page);
+  await waitForHint(page, 0);
   await page.evaluate((text) => {
     window.A!.typeAnswer(text);
     window.A!.submitAnswer();
   }, wrongAnswer(widget));
-  await check("wrong answer");
+  const texts = await checkQuestion("wrong answer");
+  if (!texts.some(({ text }) => text.startsWith("Not quite."))) {
+    faults.push("wrong answer: no feedback");
+  }
   await capture("-wrong");
   await closeProblem(page);
 
-  return { name, question: problem.question.content, faults, notes };
+  return { name, question: problem.question.content, faults };
 }
 
 /** Checks the problems on a few pages of one browser. Keeps the order. */
@@ -322,9 +372,9 @@ async function main() {
   const browser = await launchBrowser();
   try {
     const reports = await checkAll(browser, jobs);
-    for (const { name, question, faults, notes } of reports) {
+    for (const { name, question, faults } of reports) {
       console.log(`${faults.length === 0 ? "ok  " : "FAIL"} ${name}  ${JSON.stringify(question)}`);
-      for (const line of [...faults, ...notes.map((note) => `note: ${note}`)]) {
+      for (const line of faults) {
         console.log(`       ${line}`);
       }
     }
