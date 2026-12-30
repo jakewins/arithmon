@@ -111,7 +111,7 @@ actions:
   random_encounter:
     {
       status: differs,
-      note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment.",
+      note: "Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400).",
     }
   remove_monster: { status: matches, note: "Takes the variable that holds the monster's id." }
   remove_npc:
@@ -203,7 +203,11 @@ conditions:
   char_in: { status: differs, note: "Always false." }
   char_sprite:
     { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
-  check_world: { status: differs, note: "Ignores the layer value it is given." }
+  check_world:
+    {
+      status: differs,
+      note: "Without a colour it is true when there is no tint. Upstream's is then always true, so the night takes away the colour of a flashback.",
+    }
   has_tuxepedia:
     { status: matches, note: "The player only. A caught monster is not `seen`, as upstream." }
   has_item:
@@ -215,8 +219,8 @@ conditions:
   tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
   time_is:
     {
-      status: differs,
-      note: "Knows stage_of_day with equals only. The campaign also asks for daytime.",
+      status: matches,
+      note: "Every fact of the clock, with equals only: the campaign uses nothing else. Another operator is an error.",
     }
 # Engine behaviour that no single action owns.
 mechanics:
@@ -260,8 +264,8 @@ mechanics:
     }
   day-night:
     {
-      status: missing,
-      note: "The tint, night environments and daytime variable come from campaign events that are not loaded.",
+      status: differs,
+      note: "Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet.",
     }
   surfing:
     {

@@ -4,9 +4,9 @@ import {
   chancePerStep,
   encounterDebugFlags,
   getEncounterTable,
-  isDaytime,
   rollStep,
 } from "../../data/encounters";
+import { isDaytime } from "../../clock";
 import { Monster, getLeadMonster } from "../../model/Monster";
 import { session } from "../../session";
 import { debugBridge } from "../../debug";
@@ -56,7 +56,7 @@ class RandomEncounterAction implements EventAction {
     const chance = encounterDebugFlags.forceRoll
       ? 100
       : chancePerStep(this.chance, event?.conditions ?? [], ctx.stepSpeed);
-    const wild = rollStep(table, chance, isDaytime(session.timeStage));
+    const wild = rollStep(table, chance, isDaytime());
     if (!wild) {
       this.done = true;
       return;

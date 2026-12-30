@@ -14,13 +14,12 @@
  * cooldown system makes them edge-triggered.
  *
  * Coverage:
- *   1. Morning: enter route2, env settles to `grass` (overriding the static
- *      `forest` default in `src/game/data/maps.ts`). Screenshot.
+ *   1. Morning: enter route2, env settles to `grass`. Screenshot.
  *   2. Flip stage to `night` — env swaps to `night_grass`. Screenshot.
  *   3. Idempotence — stay on route2 with night stage for a few frames; env
  *      stays `night_grass`, no second `set_environment` re-fire each frame.
- *   4. Map switch resets — teleport off route2 to cotton_town and the
- *      static env applies; teleport back and the route2 events re-engage.
+ *   4. A map without such events keeps the last background; back on route2 the events
+ *      re-engage.
  *   5. Combat backdrop wiring — trigger a wild encounter at night, confirm
  *      `combatScene.environment` reads `night_grass` (so day/night actually
  *      drives the visual backdrop, not just a session field).
@@ -28,7 +27,7 @@
 import {
   launchGame,
   setupGame,
-  setTimeStage,
+  setHour,
   teleport,
   waitForIdle,
   getState,
@@ -43,7 +42,6 @@ function assert(cond: boolean, msg: string): void {
 
 interface SessionSnapshot {
   environment?: string;
-  timeStage?: string;
 }
 
 async function getSession(page: Page): Promise<SessionSnapshot> {
@@ -77,7 +75,7 @@ async function testRoute2DayNightCycle(): Promise<void> {
       tileY: 6,
       variables: { route2billie: "yes" },
     });
-    await setTimeStage(page, "morning");
+    await setHour(page, 9);
     await waitForIdle(page);
     await tickFrames(page, 5);
 
@@ -88,10 +86,9 @@ async function testRoute2DayNightCycle(): Promise<void> {
     console.log("[route2-env] morning -> grass OK");
 
     // --- 2. Flip to night: env should swap to `night_grass`.
-    await setTimeStage(page, "night");
+    await setHour(page, 23);
     await tickFrames(page, 5);
     snap = await getSession(page);
-    assert(snap.timeStage === "night", `night: expected timeStage=night, got ${snap.timeStage}`);
     assert(
       snap.environment === "night_grass",
       `night: expected env=night_grass, got ${snap.environment}`,
@@ -107,7 +104,7 @@ async function testRoute2DayNightCycle(): Promise<void> {
     console.log("[route2-env] idempotence OK");
 
     // --- 4. Flip back to morning: env must swap back to `grass`.
-    await setTimeStage(page, "morning");
+    await setHour(page, 9);
     await tickFrames(page, 5);
     snap = await getSession(page);
     assert(
@@ -116,30 +113,18 @@ async function testRoute2DayNightCycle(): Promise<void> {
     );
     console.log("[route2-env] night -> morning -> grass OK");
 
-    // --- 5. Map switch: teleport to cotton_town (static env = grass per
-    // maps.ts — its own default kicks in). Teleport back; the route2 events
-    // should re-fire and lock env to `grass` (morning) again.
-    await teleport(page, "spyder_cotton_town", 39, 28);
+    // --- 5. A map that chooses nothing keeps the last choice, as upstream.
+    await setHour(page, 23);
+    await tickFrames(page, 5);
+    await teleport(page, "spyder_cotton_cafe", 5, 8);
     await waitForIdle(page);
     await tickFrames(page, 3);
     snap = await getSession(page);
-    // cotton_town's static env is `grass` — confirm OverworldScene reset to
-    // the map's own value on enter (no leftover `night_grass` from route2).
     assert(
-      snap.environment === "grass",
-      `cotton_town: expected static env=grass, got ${snap.environment}`,
+      snap.environment === "night_grass",
+      `cafe: expected night_grass, got ${snap.environment}`,
     );
-    console.log("[route2-env] cotton_town reset OK");
-
-    // Flip to night while OFF route2 — cotton_town has no env events, so
-    // env should stay as cotton_town's static value (`grass`).
-    await setTimeStage(page, "night");
-    await tickFrames(page, 5);
-    snap = await getSession(page);
-    assert(
-      snap.environment === "grass",
-      `cotton_town night: cotton has no env events, expected grass, got ${snap.environment}`,
-    );
+    console.log("[route2-env] cafe keeps the last choice OK");
 
     // Walk back east into route2 at night — the night event should re-engage.
     // Teleport to (10, 6) (same safe tile as initial spawn) so no trainer
@@ -179,7 +164,7 @@ async function testCombatBackdropAtNight(): Promise<void> {
       tileY: 6,
       variables: { route2billie: "yes" },
     });
-    await setTimeStage(page, "night");
+    await setHour(page, 23);
     await waitForIdle(page);
     await tickFrames(page, 5);
 

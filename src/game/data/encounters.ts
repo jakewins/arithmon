@@ -98,12 +98,3 @@ export function rollEncounter(table: EncounterEntry[], daytime?: boolean): WildM
  * Reset both to `false` after the test to avoid leaking into adjacent runs.
  */
 export const encounterDebugFlags = { forceRoll: false, suppress: false };
-
-/**
- * Map a `GameSession.timeStage` value to upstream's `daytime` boolean.
- * Upstream has day from 06:00 to 17:59. Our dusk starts at 17:00 and dawn at 05:00, so
- * two hours of the day are off by this map. STORY-0240 brings upstream's clock.
- */
-export function isDaytime(timeStage: string): boolean {
-  return timeStage === "dawn" || timeStage === "morning" || timeStage === "day";
-}

@@ -17,7 +17,8 @@ import { getMapEntry, isKnownMap, readMapProperties } from "../data/maps";
 import { getLoadedMap, loadMap, loadAhead, tilemapKey, tilesetTexture } from "../world/mapFiles";
 import { preloadMap } from "./MapWaitScene";
 import { MONSTERS } from "../data/monsters";
-import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
+import { isDaytime } from "../clock";
+import { getEncounterTable, rollEncounter } from "../data/encounters";
 import { FACING_FRAMES } from "../event/actions/charFace";
 import {
   createGradientBlue,
@@ -240,7 +241,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const { tiled, events } = getLoadedMap(this.mapKey);
     const mapProperties = readMapProperties(tiled);
     session.mapKey = this.mapKey;
-    session.environment = getMapEntry(this.mapKey).environment;
+    // As upstream, the last choice of a map stays. After loading a game there is none yet.
+    if (this.isLoaded) session.environment = getMapEntry(this.mapKey).environment;
     session.inside = mapProperties.inside;
     session.locationType = mapProperties.type;
     session.mapMeta = mapProperties;
@@ -815,11 +817,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     this.inCombat = true;
 
-    const {
-      slug: enemySlug,
-      level: enemyLevel,
-      expModifier,
-    } = rollEncounter(table, isDaytime(session.timeStage));
+    const { slug: enemySlug, level: enemyLevel, expModifier } = rollEncounter(table, isDaytime());
     const enemyMonster = Monster.spawn(enemySlug, enemyLevel);
     enemyMonster.expModifier = expModifier;
     debugBridge.emit("encounter_started", { monster: enemySlug, level: enemyLevel });

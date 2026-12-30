@@ -9,7 +9,7 @@
  *      forced to always fire produces a `random_encounter` action that
  *      launches CombatScene with one of the 5 route2 species at a level
  *      inside the daytime range.
- *   2. With `timeStage=night`, the species/level still falls inside the
+ *   2. At 23:00, the species/level still falls inside the
  *      nighttime range (aardorn / eyenemy / axolightl / cataspike all bump
  *      levels; cardiling keeps the same range).
  *   3. Walking a non-grass dirt-road tile does NOT fire an encounter even
@@ -24,7 +24,7 @@
 import {
   launchGame,
   setupGame,
-  setTimeStage,
+  setHour,
   waitForIdle,
   getState,
   getEvents,
@@ -94,7 +94,7 @@ async function testGrassEncounterDay(): Promise<void> {
     // first walkStep east lands the player inside the grass rect and fires
     // the encounter.
     await setupGame(page, { map: "spyder_route2", tileX: 32, tileY: 16 });
-    await setTimeStage(page, "day");
+    await setHour(page, 12);
     await waitForIdle(page);
 
     await setForceEncounterRoll(page, true);
@@ -131,7 +131,7 @@ async function testGrassEncounterNight(): Promise<void> {
   const { page, close } = await launchGame();
   try {
     await setupGame(page, { map: "spyder_route2", tileX: 32, tileY: 16 });
-    await setTimeStage(page, "night");
+    await setHour(page, 23);
     await waitForIdle(page);
 
     await setForceEncounterRoll(page, true);

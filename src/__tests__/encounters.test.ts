@@ -1,12 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  chancePerStep,
-  getEncounterTable,
-  isDaytime,
-  rollEncounter,
-  rollStep,
-} from "../game/data/encounters";
+import { chancePerStep, getEncounterTable, rollEncounter, rollStep } from "../game/data/encounters";
 import type { ConditionDef } from "../game/event/types";
 import { ENCOUNTER_TABLES } from "../game/data/generated/encounters";
 import { MONSTERS } from "../game/data/monsters";
@@ -112,18 +106,6 @@ describe("encounter tables", () => {
       .map((m) => m[1]);
     expect(used.length).toBeGreaterThan(0);
     expect(used.filter((slug) => !getEncounterTable(slug))).toEqual([]);
-  });
-});
-
-describe("isDaytime", () => {
-  it.each([
-    ["dawn", true],
-    ["morning", true],
-    ["day", true],
-    ["dusk", false],
-    ["night", false],
-  ])("maps timeStage %s -> daytime %s", (stage, expected) => {
-    expect(isDaytime(stage)).toBe(expected);
   });
 });
 

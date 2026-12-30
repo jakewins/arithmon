@@ -1,25 +1,26 @@
-import type { EventCondition, EventContext } from "../types";
+import type { EventCondition } from "../types";
 import { registerCondition } from "../registry";
+import { timeFacts } from "../../clock";
 
+/** `time_is <field>,equals,<value>`: asks the clock, not the variables. The campaign only uses `equals`. */
 class TimeIsCondition implements EventCondition {
   type = "time_is";
-  private field: string;
-  private operator: string;
-  private value: string;
 
-  constructor(args: string[]) {
-    // Format: stage_of_day,equals,night
-    this.field = args[0] ?? "stage_of_day";
-    this.operator = args[1] ?? "equals";
-    this.value = args[2] ?? "day";
+  constructor(
+    private field: string,
+    operator: string,
+    private value: string,
+  ) {
+    if (operator !== "equals") throw new Error(`time_is does not know "${operator}"`);
+    if (!(field in timeFacts())) throw new Error(`time_is does not know "${field}"`);
   }
 
-  test(ctx: EventContext): boolean {
-    if (this.field === "stage_of_day" && this.operator === "equals") {
-      return ctx.session.timeStage === this.value;
-    }
-    return false;
+  test(): boolean {
+    return timeFacts()[this.field] === this.value;
   }
 }
 
-registerCondition("time_is", (args) => new TimeIsCondition(args));
+registerCondition(
+  "time_is",
+  ([field, operator, value]) => new TimeIsCondition(field, operator, value),
+);

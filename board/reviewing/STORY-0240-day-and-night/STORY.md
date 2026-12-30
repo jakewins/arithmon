@@ -41,9 +41,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] With the clock set to noon, dusk and midnight, Route 1 has upstream's tint, and a battle there has upstream's background.
-- [ ] Indoor maps and clinics are not tinted. Walking out at night tints at once.
-- [ ] A flashback's own colour wins while it runs and the night tint returns after it. Upstream does so for the package in the rival's house, but loses the colour in others (B9 to B11 of `baseline/mechanic/day-and-night`).
+- [x] With the clock set to noon, dusk and midnight, Route 1 has upstream's tint, and a battle there has upstream's background.
+- [x] Indoor maps and clinics are not tinted. Walking out at night tints at once.
+- [x] A flashback's own colour wins while it runs and the night tint returns after it. Upstream does so for the package in the rival's house, but loses the colour in others (B9 to B11 of `baseline/mechanic/day-and-night`).
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -93,7 +93,7 @@ export interface GameSession {
   npcBags: Map<string, Inventory>;
   /** Cathedral billing accounts, keyed by bill name (e.g. "bill_cathedral"). */
   bills: Record<string, number>;
-  /** Current map environment (can be overridden by set_environment action). */
+  /** The battle background that `set_environment` chose. It stays on maps that choose none. */
   environment: string;
   /** Whether the current map is indoors. */
   inside: boolean;
@@ -116,8 +116,6 @@ export interface GameSession {
     east: string;
     west: string;
   } | null;
-  /** Current time-of-day stage. */
-  timeStage: "dawn" | "morning" | "day" | "dusk" | "night";
   /** The boxes at the PC for monsters. The player's items there are in the bag of `LOCKER`. */
   kennels: Kennels;
   /** Slug of the currently playing music track (or null). Written by `play_music`. */
@@ -172,7 +170,6 @@ function createSession(): GameSession {
     locationType: "",
     mapKey: "",
     mapMeta: null,
-    timeStage: "day",
     kennels: { [SHELTER]: { monsters: [], visible: true } },
     musicPlaying: null,
     playerBubble: undefined,

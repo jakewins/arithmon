@@ -1,25 +1,14 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import type { GameSession } from "../../session";
+import { timeFacts } from "../../clock";
 
-function getTimeStage(): GameSession["timeStage"] {
-  const hour = new Date().getHours();
-  if (hour >= 5 && hour < 7) return "dawn";
-  if (hour >= 7 && hour < 10) return "morning";
-  if (hour >= 10 && hour < 17) return "day";
-  if (hour >= 17 && hour < 19) return "dusk";
-  return "night";
-}
-
+/** `update_time player`: write the time to the game variables. They stay as they are until the next call. */
 class UpdateTimeAction implements EventAction {
   type = "update_time";
   done = false;
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
-
   start(ctx: EventContext): void {
-    ctx.session.timeStage = getTimeStage();
+    for (const [name, value] of Object.entries(timeFacts())) ctx.variables.set(name, value);
     this.done = true;
   }
 
@@ -27,4 +16,4 @@ class UpdateTimeAction implements EventAction {
   cleanup(): void {}
 }
 
-registerAction("update_time", (args) => new UpdateTimeAction(args));
+registerAction("update_time", () => new UpdateTimeAction());

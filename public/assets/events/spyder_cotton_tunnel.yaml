@@ -1,4 +1,12 @@
 events:
+  # --- Battle background ---
+
+  Environment:
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+
   # --- Encounter zones ---
 
   Encounters:

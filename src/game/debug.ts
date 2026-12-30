@@ -1,3 +1,4 @@
+import { setClock } from "./clock";
 import { wanderDebugFlags } from "./world/wander";
 import type { Direction } from "./event/types";
 import type { PerseusProblem } from "./data/problems";
@@ -11,7 +12,6 @@ import { encounterDebugFlags } from "./data/encounters";
 import { getMapEntry } from "./data/maps";
 import { getInventoryItems, addItem } from "./item/inventory";
 import { markSeen, markCaught } from "./model/monsterRegistry";
-import { TINT_DEPTH } from "./world/drawOrder";
 
 /**
  * Scenes implement this to contribute their state to `A.getState()`.
@@ -133,6 +133,8 @@ export interface SetupGameOptions {
   // model the post-fight "free to roam" state. Set to `null` to unset for
   // cutscene QA (or override with a specific value).
 
+  /** Where the clock stands still, so that pictures stay the same (default: 12). */
+  hour?: number;
   /** Whether the player has talked to Dante in the scoop (default: "yes"). */
   dantefirst?: string | null;
   /** Whether the My First Mon bin tutorial has fired (default: "yes"). */
@@ -235,11 +237,9 @@ export class DebugBridge {
         darkPower: session.player.darkPower,
         // Exposed for QA scripts (e.g. STORY-0222 route2 env test) that need
         // to read the live runtime `environment` after passive map events
-        // (`set_environment`) override the static `mapDef` default, plus the
-        // current `timeStage` (controlled via `A.setTimeStage`).
+        // (`set_environment`) override the static `mapDef` default.
         environment: session.environment,
         musicPlaying: session.musicPlaying,
-        timeStage: session.timeStage,
         monsters: p.monsters.map((m) => ({
           id: m.id,
           slug: m.slug,
@@ -659,38 +659,9 @@ export class DebugBridge {
     session.player.name = name;
   }
 
-  /**
-   * Override the session's time-of-day stage. Drives day/night branches in
-   * the event engine (random_encounter daytime filter, time_is condition,
-   * etc.) without waiting for the wall clock to roll over. QA only.
-   */
-  setTimeStage(stage: "dawn" | "morning" | "day" | "dusk" | "night"): void {
-    session.timeStage = stage;
-  }
-
-  /** Apply a screen overlay (set_layer action). Pass empty string to clear. */
-  setLayer(rgba?: string): void {
-    if (!this.activeScene) return;
-    const scene = this.activeScene;
-    const OVERLAY_KEY = "__layerOverlay";
-    const existing = (scene as unknown as Record<string, Phaser.GameObjects.Rectangle>)[
-      OVERLAY_KEY
-    ];
-    if (existing) {
-      existing.destroy();
-      delete (scene as unknown as Record<string, unknown>)[OVERLAY_KEY];
-    }
-    if (rgba) {
-      const parts = rgba.split(":").map(Number);
-      const cam = scene.cameras.main;
-      const color = (parts[0] << 16) | (parts[1] << 8) | parts[2];
-      const overlay = scene.add
-        .rectangle(0, 0, cam.width, cam.height, color, parts[3] / 255)
-        .setOrigin(0, 0)
-        .setDepth(TINT_DEPTH)
-        .setScrollFactor(0);
-      (scene as unknown as Record<string, unknown>)[OVERLAY_KEY] = overlay;
-    }
+  /** Stop the clock at this hour. Without one it follows the computer again. */
+  setHour(hour?: number, minute = 0): void {
+    setClock(hour === undefined ? undefined : new Date(2024, 3, 15, hour, minute));
   }
 
   /**
@@ -715,6 +686,7 @@ export class DebugBridge {
     const tileX = opts.tileX ?? 20;
     const tileY = opts.tileY ?? 13;
     const monsters = opts.monsters ?? [{ slug: "budaye", level: 5 }];
+    this.setHour(opts.hour ?? 12);
 
     // If the title screen is up (the default boot state on launchGame),
     // teleport() below transitions out of it via scene.start("OverworldScene").

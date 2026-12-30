@@ -6,7 +6,8 @@ import { MONSTERS } from "../data/monsters";
 import { ELEMENT_SLUGS } from "../data/elements";
 import { playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
 import { ITEMS } from "../data/items";
-import { isDaytime } from "../data/encounters";
+import { isDaytime } from "../clock";
+import { getEnvironment } from "../data/environments";
 import { battleBag } from "../item/bag";
 import { type Inventory } from "../item/inventory";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
@@ -77,94 +78,6 @@ const OPTION_H = 10;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
-
-// Available battle backgrounds. Day variants live at
-// `assets/ui/combat/<env>_background.png` and load under the key `bg-<env>`.
-// Night variants (e.g. `night_grass`) live under matching `night_<env>_*`
-// filenames and load as `bg-night_<env>` so `set_environment night_grass`
-// picks them up automatically. Upstream uses the same naming convention.
-const BATTLE_ENVIRONMENTS = [
-  "grass",
-  "forest",
-  "cave",
-  "sand",
-  "snow",
-  "ocean",
-  "desert",
-  "beach",
-  "bridge",
-  "canyon",
-  "cavern",
-  "cliff",
-  "clouds",
-  "plain",
-  "sea",
-  "snowplain",
-  "stadium",
-  "sunset",
-  "underwater",
-  "valley",
-  "arid",
-  "night_arid",
-  "night_beach",
-  "night_bridge",
-  "night_canyon",
-  "night_cliff",
-  "night_desert",
-  "night_forest",
-  "night_grass",
-  "night_ocean",
-  "night_plain",
-  "night_sand",
-  "night_sea",
-  "night_snow",
-  "night_snowplain",
-  "night_valley",
-] as const;
-
-// Island sheets available
-const ISLAND_SHEETS = ["grass", "cave", "sand", "snow", "cobble", "water", "woodland"] as const;
-
-// Map environment to island sheet. Night variants share the day variant's
-// island sheet — upstream doesn't ship night-specific island art.
-const ENV_TO_ISLAND: Record<string, string> = {
-  grass: "grass",
-  forest: "woodland",
-  cave: "cave",
-  cavern: "cave",
-  sand: "sand",
-  beach: "sand",
-  desert: "sand",
-  snow: "snow",
-  snowplain: "snow",
-  ocean: "water",
-  sea: "water",
-  underwater: "water",
-  stadium: "cobble",
-  plain: "grass",
-  valley: "grass",
-  sunset: "grass",
-  clouds: "grass",
-  cliff: "cobble",
-  canyon: "cobble",
-  bridge: "cobble",
-  arid: "sand",
-  night_grass: "grass",
-  night_forest: "woodland",
-  night_sand: "sand",
-  night_beach: "sand",
-  night_desert: "sand",
-  night_snow: "snow",
-  night_snowplain: "snow",
-  night_ocean: "water",
-  night_sea: "water",
-  night_plain: "grass",
-  night_valley: "grass",
-  night_cliff: "cobble",
-  night_canyon: "cobble",
-  night_bridge: "cobble",
-  night_arid: "sand",
-};
 
 // Party icon assets
 const PARTY_ICON_ASSETS: Record<string, string> = {
@@ -317,23 +230,16 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       Object.values(ITEMS).filter((i) => i.throwable),
     );
 
-    // Battle backgrounds
-    for (const env of BATTLE_ENVIRONMENTS) {
-      const key = `bg-${env}`;
-      if (!this.textures.exists(key)) {
-        this.load.image(key, `assets/ui/combat/${env}_background.png`);
-      }
+    // Two islands of 96x57 in each sheet
+    const { background, islands } = getEnvironment(this.environment);
+    if (!this.textures.exists(background)) {
+      this.load.image(background, `assets/ui/combat/${background}.png`);
     }
-
-    // Island platform sheets (96x57 per frame, 2 frames)
-    for (const island of ISLAND_SHEETS) {
-      const key = `island-${island}`;
-      if (!this.textures.exists(key)) {
-        this.load.spritesheet(key, `assets/ui/combat/${island}_island_sheet.png`, {
-          frameWidth: 96,
-          frameHeight: 57,
-        });
-      }
+    if (!this.textures.exists(islands)) {
+      this.load.spritesheet(islands, `assets/ui/combat/${islands}.png`, {
+        frameWidth: 96,
+        frameHeight: 57,
+      });
     }
 
     // HUD panels
@@ -391,7 +297,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     markSeen(session.monsterRegistry, data.enemyMonster.slug);
 
     this.machine.playerName = session.player.name;
-    this.machine.isDaytime = isDaytime(session.timeStage);
+    this.machine.isDaytime = isDaytime();
     this.machine.runAttempts = Number(session.player.gameVariables.get("run_attempts") ?? 0);
     this.machine.onCapture = (monster: Monster) => giveMonster(session, monster);
     this.eventQueue = [];
@@ -410,25 +316,20 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.cameras.main.setBackgroundColor("#1a1a2e");
 
     // --- Battle background ---
-    const bgKey = this.textures.exists(`bg-${this.environment}`)
-      ? `bg-${this.environment}`
-      : "bg-grass";
-    this.background = this.add.image(WIDTH / 2, BOX_Y / 2, bgKey);
+    const { background, islands } = getEnvironment(this.environment);
+    this.background = this.add.image(WIDTH / 2, BOX_Y / 2, background);
     this.background.setDisplaySize(WIDTH, BOX_Y);
     this.background.setDepth(0);
 
     // --- Island platforms ---
-    const islandType = ENV_TO_ISLAND[this.environment] ?? "grass";
-    const islandKey = `island-${islandType}`;
-
     // Enemy island (back island = frame 1) — upper right, smaller for perspective
-    this.enemyIsland = this.add.image(ENEMY_ISLAND_X, ENEMY_ISLAND_BOTTOM, islandKey, 1);
+    this.enemyIsland = this.add.image(ENEMY_ISLAND_X, ENEMY_ISLAND_BOTTOM, islands, 1);
     this.enemyIsland.setOrigin(0.5, 1.0);
     this.enemyIsland.setScale(ENEMY_ISLAND_SCALE);
     this.enemyIsland.setDepth(1);
 
     // Player island (front island = frame 0) — lower left, larger (foreground)
-    this.playerIsland = this.add.image(PLAYER_ISLAND_X, PLAYER_ISLAND_BOTTOM, islandKey, 0);
+    this.playerIsland = this.add.image(PLAYER_ISLAND_X, PLAYER_ISLAND_BOTTOM, islands, 0);
     this.playerIsland.setOrigin(0.5, 1.0);
     this.playerIsland.setScale(PLAYER_ISLAND_SCALE);
     this.playerIsland.setDepth(1);

@@ -25,6 +25,8 @@ export interface SetupGameOptions {
   monsters?: { slug: string; level: number }[];
   items?: { slug: string; count: number }[];
   money?: number;
+  /** Where the clock stands still (default 12). At night the map has a tint. */
+  hour?: number;
   /** Intro-phase: scoop dante-talk gate (default "yes"; null to clear). */
   dantefirst?: string | null;
   /** Intro-phase: paper_town bin tutorial gate (default "yes"; null to clear). */
@@ -79,8 +81,7 @@ interface DebugBridgeAPI {
   teleport(mapKey: string, tileX: number, tileY: number): Promise<void>;
   setVariable(key: string, value: string): void;
   setPlayerName(name: string): void;
-  setTimeStage(stage: "dawn" | "morning" | "day" | "dusk" | "night"): void;
-  setLayer(rgba?: string): void;
+  setHour(hour?: number, minute?: number): void;
   openJournal(): void;
   openMonsterInfo(slug: string): void;
   setupGame(opts?: SetupGameOptions): Promise<void>;
@@ -209,6 +210,7 @@ export async function openGame(
 /** The game starts with a picture that waits for any key. Go on to the title. */
 async function passIntro(page: Page): Promise<void> {
   await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
+  await setHour(page, 12); // Pictures must not depend on the time of day.
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => window.A!.getState().scene === "TitleScene", null, {
     timeout: 30_000,
@@ -344,12 +346,9 @@ export async function setVariable(page: Page, key: string, value: string): Promi
   await page.evaluate(({ key, value }) => window.A!.setVariable(key, value), { key, value });
 }
 
-/** Override the session time-of-day stage (drives day/night event branches). */
-export async function setTimeStage(
-  page: Page,
-  stage: "dawn" | "morning" | "day" | "dusk" | "night",
-): Promise<void> {
-  await page.evaluate((s) => window.A!.setTimeStage(s), stage);
+/** Stop the clock at this time. Night is from 20:00 to 3:59. */
+export async function setHour(page: Page, hour: number, minute = 0): Promise<void> {
+  await page.evaluate(([h, m]) => window.A!.setHour(h, m), [hour, minute]);
 }
 
 /** Take a screenshot, saved to qa/screenshots/<name>.png. Returns the file path. */
