@@ -3,28 +3,25 @@ import { MONSTERS } from "../data/monsters";
 import { TECHNIQUES } from "../data/techniques";
 
 /**
- * Returns the cumulative effectiveness multiplier when an attack of
- * `attackElement` hits a defender with `defenderTypes`. For dual-typed
- * defenders, the per-type multipliers stack (multiply).
+ * The product over all pairs of a type of the attack and a type of the defender.
  *
  * Mirrors upstream `tuxemon/combat/ElementTypesHandler`.
  */
 export function effectivenessMultiplier(
-  attackElement: ElementSlug,
+  attackTypes: readonly ElementSlug[],
   defenderTypes: readonly ElementSlug[],
 ): number {
-  const attacker = ELEMENTS[attackElement];
   let multiplier = 1;
-  for (const defender of defenderTypes) {
-    multiplier *= attacker.against[defender];
+  for (const attack of attackTypes) {
+    for (const defender of defenderTypes) multiplier *= ELEMENTS[attack].against[defender];
   }
   // From upstream's config_combat.yaml: multiplier_range.
   return Math.min(4, Math.max(0.25, multiplier));
 }
 
 /**
- * Fail-fast validation: every monster's `types` and every technique's `element`
- * must reference a known element. Run at module load.
+ * Fail-fast validation: every monster's `types` and every technique's
+ * types must reference a known element. Run at module load.
  */
 function validateElementReferences(): void {
   for (const monster of Object.values(MONSTERS)) {
@@ -35,10 +32,10 @@ function validateElementReferences(): void {
     }
   }
   for (const technique of Object.values(TECHNIQUES)) {
-    if (!(technique.element in ELEMENTS)) {
-      throw new Error(
-        `Technique ${technique.slug} references unknown element: ${technique.element}`,
-      );
+    for (const type of technique.types) {
+      if (!(type in ELEMENTS)) {
+        throw new Error(`Technique ${technique.slug} references unknown element: ${type}`);
+      }
     }
   }
 }

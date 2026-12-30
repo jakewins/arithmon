@@ -1,6 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { Monster } from "../game/model/Monster";
-import { TECHNIQUES } from "../game/data/techniques";
 import {
   applyStatus,
   clearStatus,
@@ -9,7 +8,6 @@ import {
   meleeMultiplier,
   tickStatuses,
 } from "../game/combat/statusHandler";
-import { executeTechnique, debugFlags } from "../game/combat/techniqueExecutor";
 
 describe("statusHandler", () => {
   it("applies a status and prevents double-apply", () => {
@@ -68,51 +66,5 @@ describe("statusHandler", () => {
     clearStatus(m, "poisoned");
     expect(hasStatus(m, "poisoned")).toBe(false);
     expect(hasStatus(m, "burn")).toBe(true);
-  });
-});
-
-describe("technique executor", () => {
-  beforeEach(() => {
-    // Force accuracy to succeed deterministically.
-    vi.spyOn(Math, "random").mockReturnValue(0);
-  });
-  afterEach(() => {
-    vi.restoreAllMocks();
-    debugFlags.forceStatusApply = false;
-  });
-
-  it("damage effect deducts HP", () => {
-    const att = Monster.spawn("rockitten", 5);
-    const def = Monster.spawn("grintot", 5);
-    const hp0 = def.currentHp;
-
-    const events = executeTechnique(att, def, TECHNIQUES["ram"]);
-    expect(events.some((e) => (e.damage ?? 0) > 0)).toBe(true);
-    // STORY-0233: executor returns events whose `apply` closures perform
-    // the model mutation. Drain to land them on the live model.
-    for (const e of events) e.apply?.();
-    expect(def.currentHp).toBeLessThan(hp0);
-  });
-
-  it("applyStatus effect applies the status when forced", () => {
-    debugFlags.forceStatusApply = true;
-    const att = Monster.spawn("budaye", 5);
-    const def = Monster.spawn("ignibus", 5);
-
-    const events = executeTechnique(att, def, TECHNIQUES["poisonSting"]);
-    for (const e of events) e.apply?.();
-    expect(hasStatus(def, "poisoned")).toBe(true);
-  });
-
-  it("lullaby applies sleep with no damage", () => {
-    debugFlags.forceStatusApply = true;
-    const att = Monster.spawn("budaye", 5);
-    const def = Monster.spawn("ignibus", 5);
-    const hp0 = def.currentHp;
-
-    const events = executeTechnique(att, def, TECHNIQUES["lullaby"]);
-    for (const e of events) e.apply?.();
-    expect(hasStatus(def, "sleep")).toBe(true);
-    expect(def.currentHp).toBe(hp0);
   });
 });

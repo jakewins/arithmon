@@ -42,9 +42,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The inventory shows element, power, accuracy and range as equal for all 235.
-- [ ] Tests compare damage for each range with upstream's formula.
-- [ ] Saves that name old techniques load.
+- [x] The inventory shows element, power, accuracy and range as equal for all 235.
+- [x] Tests compare damage for each range with upstream's formula.
+- [x] Saves that name old techniques load.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -74,7 +74,7 @@ describe("Monster swapping", () => {
     beforeEach(() => {
       party[0].currentHp = 1;
       enemy.speed = 1;
-      drainEvents(machine.submitAction({ type: "fight", technique: "scratch" }));
+      drainEvents(machine.submitAction({ type: "fight", technique: "gnaw" }));
     });
 
     it("the player must choose, and it costs no turn", () => {
@@ -101,7 +101,7 @@ describe("Monster swapping", () => {
   it("combat ends in loss when the last monster faints", () => {
     party[1].currentHp = party[2].currentHp = 0;
     party[0].currentHp = 1;
-    machine.submitAction({ type: "fight", technique: "scratch" });
+    machine.submitAction({ type: "fight", technique: "gnaw" });
     expect(machine.outcome).toBe("lose");
   });
 

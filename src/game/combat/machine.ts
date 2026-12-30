@@ -1,5 +1,4 @@
 import { Monster, PARTY_LIMIT, type LevelUpSummary } from "../model/Monster";
-import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
 import { STRUGGLE, TECHNIQUES, type TechniqueDef } from "../data/techniques";
 import { ITEMS } from "../data/items";
 import { getItemCount, type Inventory, removeItem } from "../item/inventory";
@@ -48,9 +47,7 @@ export interface CombatEvent {
     | "status_apply"
     | "status_tick"
     | "status_wear_off"
-    | "status_gated"
-    | "heal"
-    | "stat_stage";
+    | "status_gated";
   /** Empty: nothing to read, go on at once. */
   message: string;
   /** On `level_up`: what the summary screen shows. */
@@ -144,10 +141,6 @@ export class CombatMachine {
   intro(): CombatEvent[] {
     const from = this.state;
     this.state = "DECISION";
-    // Stat stages are battle-local — start each combat fresh.
-    for (const m of [...this.party, ...this.enemyParty]) {
-      m.resetStatStages();
-    }
     debugBridge.emit("combat_state", { from, to: this.state });
     const message = this.trainerName
       ? `${this.trainerName} wants to battle!`
@@ -236,7 +229,6 @@ export class CombatMachine {
     const monsters = [...this.party, ...this.enemyParty].map((monster) => ({
       monster,
       currentHp: monster.currentHp,
-      statStages: { ...monster.statStages },
       status: [...monster.status],
       turnsRemaining: monster.status.map((s) => s.turnsRemaining),
     }));
@@ -344,12 +336,10 @@ export class CombatMachine {
       sounds: [callOf(target)],
       apply: () => {
         if (isOurs) {
-          this.player.resetStatStages();
           this.player = target;
         } else {
           this.enemy = target;
         }
-        target.resetStatStages();
       },
     };
   }
@@ -399,11 +389,13 @@ export class CombatMachine {
 
     if (!isPlayer) {
       const readyTurns = this.readyTurns.get(attacker) ?? new Map<string, number>();
-      const recharge = TECHNIQUE_TIMING[technique.slug]?.recharge ?? 1;
-      this.readyTurns.set(attacker, readyTurns.set(technique.slug, this.turns + recharge));
+      this.readyTurns.set(
+        attacker,
+        readyTurns.set(technique.slug, this.turns + technique.recharge),
+      );
     }
 
-    // Upstream is silent on a miss. Techniques we made up have no sound.
+    // Upstream is silent on a miss.
     const sound = TECHNIQUE_SOUNDS[technique.slug];
     for (const { type, message, hit, damage, apply } of executeTechnique(
       attacker,

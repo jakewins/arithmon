@@ -50,8 +50,8 @@ interface TechniqueRecord {
   types: string[];
   power: number;
   accuracy: number;
+  potency: number;
   range: string;
-  effects?: Effect[];
 }
 interface ItemRecord {
   slug: string;
@@ -198,19 +198,12 @@ function judgeTechnique(up: TechniqueRecord | undefined, slug: string): [Status,
   if (!up) return ["unverified", ["not in upstream's technique folder"]];
   if (!ours) return ["missing", []];
   const notes: string[] = [];
-  differ(notes, "element", up.types.join(","), ours.element);
+  differ(notes, "element", up.types, ours.types);
   differ(notes, "accuracy", up.accuracy, ours.accuracy);
   differ(notes, "range", up.range, ours.range);
-  const damage = ours.effects.find((e) => e.kind === "damage");
-  if (up.power || damage) differ(notes, "power", up.power, damage?.power ?? 0);
-  const statuses = ours.effects.flatMap((e) =>
-    e.kind === "applyStatus" ? [e.status === "poisoned" ? "poison" : e.status] : [],
-  );
-  for (const e of up.effects ?? []) {
-    if (e.type === "damage" && damage) continue;
-    if (e.type === "give" && statuses.includes((e.parameters?.[0] ?? "") as "burn")) continue;
-    notes.push(`effect not ported: ${effectText(e)}`);
-  }
+  differ(notes, "power", up.power, ours.power);
+  differ(notes, "potency", up.potency, ours.potency);
+  notes.push(...ours.unbuilt.map((text) => `effect not ported: ${text}`));
   return verdict(notes);
 }
 

@@ -48,7 +48,6 @@ export interface MonsterDef {
   catchRate: number;
   /** Lowest and highest. Each throw picks a number between them. */
   catchResistance: [min: number, max: number];
-  /** Can name a technique that TECHNIQUES does not have yet. */
   moveset: { slug: string; learnedAt: number }[];
   evolutions: MonsterEvolution[];
   /** Upstream's number of the monster. */

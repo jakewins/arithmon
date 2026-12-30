@@ -1,12 +1,10 @@
 import { Monster } from "../model/Monster";
-import { TechniqueDef } from "../data/techniques";
-import { TECHNIQUE_TIMING } from "../data/generated/techniqueTiming";
+import type { TechniqueDef, TechniqueRange } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
 import { experienceFactor } from "../model/bond";
 import { roundHalfToEven } from "../units";
 import { effectivenessMultiplier } from "./elements";
 import { meleeMultiplier } from "./statusHandler";
-import { effectiveStat } from "./statStages";
 
 /** Cumulative XP required to reach a given level. Uses medium-fast cubic curve. */
 export function xpForLevel(level: number): number {
@@ -28,45 +26,50 @@ export function prizeFor(loser: Monster): number {
 }
 
 /** Of two attackers, the one with the LOWER value acts first. Upstream has it so: speed_monster. */
-export function actionSpeed(monster: Monster, technique: TechniqueDef): number {
-  const { speed, dodge, statStages } = monster;
-  const factor = 1 + 0.25 * (TECHNIQUE_TIMING[technique.slug]?.speed ?? 0);
-  const base = Math.max(effectiveStat(speed, statStages.speed) * factor, 1);
-  return Math.floor(base + effectiveStat(dodge, statStages.dodge) * 0.01);
+export function actionSpeed({ speed, dodge }: Monster, technique: TechniqueDef): number {
+  return Math.floor(Math.max(speed * (1 + 0.25 * technique.speed), 1) + dodge * 0.01);
 }
+
+/** The stats of the user and of the target: upstream's mods/range_map.yaml. */
+const RANGE_STATS: Record<
+  Exclude<TechniqueRange, "reliable" | "special">,
+  ["melee" | "ranged", "armor" | "dodge"]
+> = {
+  melee: ["melee", "armor"],
+  touch: ["melee", "dodge"],
+  ranged: ["ranged", "dodge"],
+  reach: ["ranged", "armor"],
+};
 
 export interface DamageResult {
   damage: number;
   effectiveness: number;
 }
 
-/**
- * Compute the damage done by an attack of `power` (from the technique's
- * `damage` effect) using `technique.range` to pick attacker/defender stats.
- * Burn halves melee output (modeled as a status multiplier).
- */
+/** What a technique takes if it hits: baseline/mechanic/damage-ranges. Our burn halves what `melee` gives. */
 export function calculateDamage(
   attacker: Monster,
-  technique: TechniqueDef,
+  { range, types, power }: TechniqueDef,
   defender: Monster,
-  power: number,
 ): DamageResult {
-  const defenderDef = MONSTERS[defender.slug];
-  const effectiveness = effectivenessMultiplier(technique.element, defenderDef.types);
-  const rawOffense = technique.range === "melee" ? attacker.melee : attacker.ranged;
-  const rawDefense = technique.range === "melee" ? defender.armor : defender.dodge;
-  const offenseStage =
-    technique.range === "melee" ? attacker.statStages.melee : attacker.statStages.ranged;
-  const defenseStage =
-    technique.range === "melee" ? defender.statStages.armor : defender.statStages.dodge;
-  const offenseStat = effectiveStat(rawOffense, offenseStage);
-  const defenseStat = effectiveStat(rawDefense, defenseStage);
-  const offenseMultiplier = technique.range === "melee" ? meleeMultiplier(attacker) : 1;
-  const base = ((7 + attacker.level) * offenseStat * power) / defenseStat;
+  const effectiveness = effectivenessMultiplier(types, MONSTERS[defender.slug].types);
+  if (range === "special") return { damage: 0, effectiveness };
+  let strength = 7 + attacker.level;
+  let resistance = 1;
+  if (range !== "reliable") {
+    const [own, other] = RANGE_STATS[range];
+    strength *= attacker[own] * (own === "melee" ? meleeMultiplier(attacker) : 1);
+    resistance = Math.max(1, defender[other]);
+  }
   return {
-    damage: Math.floor(base * effectiveness * offenseMultiplier),
+    damage: Math.floor((strength * power * effectiveness) / resistance),
     effectiveness,
   };
+}
+
+/** Upstream's simple_heal. */
+export function healingOf(monster: Monster, { healingPower }: TechniqueDef): number {
+  return Math.floor(7 + monster.level * healingPower);
 }
 
 export function rollAccuracy(accuracy: number): boolean {

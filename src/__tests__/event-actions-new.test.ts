@@ -355,9 +355,8 @@ describe("add_tech action", () => {
   it("changes power, potency and accuracy for that monster only", () => {
     run(["get_party_monster"], ["add_tech", "iid_slot_0", "peregrine", "2.5", "", "0.4"]);
     const [taught] = session.player.monsters[0].techniques.slice(-1);
-    expect(taught).toMatchObject({ slug: "peregrine", accuracy: 0.4 });
-    expect(taught.effects).toContainEqual({ kind: "damage", power: 2.5 });
-    expect(TECHNIQUES.peregrine.effects).not.toContainEqual({ kind: "damage", power: 2.5 });
+    expect(taught).toMatchObject({ slug: "peregrine", power: 2.5, accuracy: 0.4 });
+    expect(TECHNIQUES.peregrine).toMatchObject({ power: 1.75, accuracy: 0.8 });
   });
 
   it.each([

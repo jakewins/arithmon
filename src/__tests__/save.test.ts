@@ -213,7 +213,7 @@ describe("saves", () => {
     saveGame(1, here);
     const save = JSON.parse(localStorage.getItem("arithmon_save")!);
     save.player.monsters = [
-      old("squabbit", ["scratch", "pounce", "bodySlam"]), // we made these techniques up
+      old("squabbit", ["scratch", "bite", "pounce", "bodySlam"]), // we made these techniques up
       old("squabbit", ["noSuchTechnique"]),
       old("snarlon", ["ram"]), // not a monster of this campaign
     ];
@@ -227,7 +227,7 @@ describe("saves", () => {
       techniques: m.techniques.map((t) => t.slug),
     }));
     expect(facts).toEqual([
-      { slug: "squabbit", level: 9, techniques: ["scratch", "pounce", "bodySlam"] },
+      { slug: "squabbit", level: 9, techniques: ["gnaw", "crushingBite", "assault"] },
       {
         slug: "squabbit",
         level: 9,

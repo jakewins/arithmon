@@ -1,4 +1,4 @@
-import { TECHNIQUES, techniqueKey, type TechniqueDef } from "../../data/techniques";
+import { TECHNIQUES, techniqueKey } from "../../data/techniques";
 import { partyMonsterInVariable } from "../monsterVariable";
 import { registerAction } from "../registry";
 import type { EventAction, EventContext } from "../types";
@@ -27,34 +27,22 @@ class AddTechAction implements EventAction {
     if (monster.techniques.some((known) => known.slug === technique.slug)) return;
 
     const [power, potency, accuracy] = numbers.map((text) => (text ? Number(text) : undefined));
-    const changes = { power, potency, accuracy };
+    const changes = {
+      power: power ?? technique.power,
+      potency: potency ?? technique.potency,
+      accuracy: accuracy ?? technique.accuracy,
+    };
     for (const [name, max] of Object.entries(LIMITS)) {
       const value = changes[name as keyof typeof LIMITS];
-      if (value !== undefined && !(value >= 0 && value <= max)) {
+      if (!(value >= 0 && value <= max)) {
         return console.warn(`add_tech: ${name} ${value} is not from 0 to ${max}`);
       }
     }
-    monster.techniques.push(changed(technique, changes));
+    monster.techniques.push({ ...technique, ...changes });
   }
 
   update(): void {}
   cleanup(): void {}
-}
-
-/** Our techniques hold upstream's power in their damage, and its potency as the chance of a status. */
-function changed(
-  technique: TechniqueDef,
-  { power, potency, accuracy }: { power?: number; potency?: number; accuracy?: number },
-): TechniqueDef {
-  return {
-    ...technique,
-    accuracy: accuracy ?? technique.accuracy,
-    effects: technique.effects.map((effect) => {
-      if (effect.kind === "damage") return { ...effect, power: power ?? effect.power };
-      if (effect.kind === "applyStatus") return { ...effect, chance: potency ?? effect.chance };
-      return effect;
-    }),
-  };
 }
 
 registerAction("add_tech", (args) => new AddTechAction(args));

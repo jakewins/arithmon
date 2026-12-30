@@ -1,7 +1,6 @@
 import { MONSTERS, type Gender, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
-import { freshStatStages, type StatStages } from "../combat/statStages";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 import { MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
 import { drawTraits, statsAt, type MonsterStatsSnapshot, type Traits } from "./traits";
@@ -47,7 +46,7 @@ export interface AddXpResult {
 /** The techniques that a new monster knows: as in upstream, the last four it can have learned. */
 function techniquesAt(def: MonsterDef, level: number): TechniqueDef[] {
   return def.moveset
-    .filter((m) => m.learnedAt <= level && TECHNIQUES[m.slug])
+    .filter((m) => m.learnedAt <= level)
     .map((m) => TECHNIQUES[m.slug])
     .slice(-MAX_TECHNIQUES);
 }
@@ -69,11 +68,6 @@ export class Monster {
   totalXp: number;
   currentHp: number;
   status: StatusInstance[] = [];
-  /**
-   * Temporary in-battle stat stages in [-6, +6]. Reset by the combat machine
-   * at battle start and end (see `resetStatStages`).
-   */
-  statStages: StatStages = freshStatStages();
   /** From 0 to MAX_BOND. */
   bond = START_BOND;
   acquisition: Acquisition = "unknown";
@@ -85,10 +79,6 @@ export class Monster {
    */
   expModifier = 1;
   moneyModifier = 0;
-
-  resetStatStages(): void {
-    this.statStages = freshStatStages();
-  }
 
   private constructor(
     slug: string,

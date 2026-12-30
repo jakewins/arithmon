@@ -3,7 +3,6 @@ import { CombatMachine, CombatEvent, MAX_DARK_POWER, PlayerAction } from "../com
 import { Monster } from "../model/Monster";
 import { TechniqueDef } from "../data/techniques";
 import { MONSTERS } from "../data/monsters";
-import { ELEMENT_SLUGS } from "../data/elements";
 import { playMusic, playSound, resumePreviousMusic, stopMusic } from "../audio";
 import { ITEMS } from "../data/items";
 import { isDaytime } from "../clock";
@@ -16,7 +15,9 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { onMenuKey, type MenuKey } from "../ui/keys";
+import { addRangeLabel, shownPower } from "../ui/techniqueIcons";
 import type { OverworldScene } from "./OverworldScene";
 import { addText, SMALL, withColor, withWrap } from "../ui/textStyle";
 
@@ -85,13 +86,6 @@ const PARTY_ICON_ASSETS: Record<string, string> = {
   "party-faint": "assets/ui/icons/party/party_icon03.png",
   "party-empty": "assets/ui/icons/party/party_empty.png",
 };
-
-// Texture keys for the attack info card icons (STORY-0203). Mirrors upstream
-// combat_menus.py's `show()` closure which loads element/{slug}_type_small.png
-// and range/{melee|ranged}.png from gfx/ui/icons/.
-const ELEMENT_ICON_KEY = (slug: string) => `combat-element-${slug}`;
-const RANGE_ICON_KEY = (range: string) => `combat-range-${range}`;
-const RANGE_SLUGS = ["melee", "ranged"] as const;
 
 type MenuMode = "hidden" | "main" | "techniques" | "party" | "bag";
 
@@ -181,8 +175,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private infoCardPips: Phaser.GameObjects.Rectangle[] = [];
   // Range pill (melee/ranged) and small element badge — STORY-0203 swapped in
   // the upstream pixel-art for what were plain text labels in STORY-0202.
-  private infoCardRangeIcon!: Phaser.GameObjects.Image;
-  private infoCardElementIcon!: Phaser.GameObjects.Image;
+  /** The range, and one or two elements. */
+  private infoCardIcons: Phaser.GameObjects.GameObject[] = [];
 
   // Party submenu
   private partyLabels: Phaser.GameObjects.Text[] = [];
@@ -257,19 +251,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       }
     }
 
-    // Info-card icons: small element badges + melee/ranged pills.
-    for (const slug of ELEMENT_SLUGS) {
-      const key = ELEMENT_ICON_KEY(slug);
-      if (!this.textures.exists(key)) {
-        this.load.image(key, `assets/ui/icons/element/${slug}_type_small.png`);
-      }
-    }
-    for (const range of RANGE_SLUGS) {
-      const key = RANGE_ICON_KEY(range);
-      if (!this.textures.exists(key)) {
-        this.load.image(key, `assets/ui/icons/range/${range}.png`);
-      }
-    }
+    preloadElementIcons(this);
   }
 
   init(data: {
@@ -496,27 +478,15 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.infoCardName.setDepth(101);
     this.infoCardAccuracy = addText(this, infoX, infoY + infoRowH, "", SMALL);
     this.infoCardAccuracy.setDepth(101);
-    // Range pill: 34x9 upstream art. Sits where the plain "RANGED" text used
-    // to live (left column, third row), origin top-left to align with text.
-    this.infoCardRangeIcon = this.add.image(infoX, infoY + infoRowH * 2, "");
-    this.infoCardRangeIcon.setOrigin(0, 0);
-    this.infoCardRangeIcon.setDepth(101);
     // Power line is to the right of the range pill (matches upstream
     // screenshot: "RANGED  Power 15").
     this.infoCardPower = addText(this, infoX + 38, infoY + infoRowH * 2, "", SMALL);
     this.infoCardPower.setDepth(101);
     // DP-cost is rendered as filled pips in the top-right corner (see
     // renderInfoCard), so no Text object is reserved for the cost row.
-    // Element badge: 12x12 leaf/flame/etc. Right edge of the info-card panel,
-    // vertically aligned with the Cost/Recharge line per upstream screenshot.
-    this.infoCardElementIcon = this.add.image(LEFT_W - PAD_X - 12, infoY + infoRowH * 2, "");
-    this.infoCardElementIcon.setOrigin(0, 0);
-    this.infoCardElementIcon.setDepth(101);
     for (const t of [this.infoCardName, this.infoCardAccuracy, this.infoCardPower]) {
       t.setVisible(false);
     }
-    this.infoCardRangeIcon.setVisible(false);
-    this.infoCardElementIcon.setVisible(false);
 
     // --- Main menu labels (2x2 grid in right panel) ---
     // Panel is 102 px wide; SMALL "TUXEMON" (7 chars × ~6 px) is ~42 px so
@@ -655,7 +625,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       xpProgress: mon.xpProgress,
       techniqueCount: mon.techniques.length,
       status: mon.status.map((s) => ({ slug: s.slug, turnsRemaining: s.turnsRemaining })),
-      statStages: { ...mon.statStages },
     });
     return {
       combat: {
@@ -1017,15 +986,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private renderInfoCard(tech: TechniqueDef | null) {
     // Tear down any pre-existing DP pips first — both branches need a clean
     // slate (the populated branch will draw a fresh `tech.dpCost` count).
-    for (const p of this.infoCardPips) p.destroy();
+    for (const p of [...this.infoCardPips, ...this.infoCardIcons]) p.destroy();
     this.infoCardPips = [];
+    this.infoCardIcons = [];
 
     if (tech === null) {
       this.infoCardName.setVisible(false);
       this.infoCardAccuracy.setVisible(false);
       this.infoCardPower.setVisible(false);
-      this.infoCardRangeIcon.setVisible(false);
-      this.infoCardElementIcon.setVisible(false);
       this.messageText.setVisible(true);
       return;
     }
@@ -1037,15 +1005,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.infoCardAccuracy.setText(`Accuracy ${Math.round(tech.accuracy * 100)}%`);
     this.infoCardAccuracy.setVisible(true);
 
-    // Power line is derived from the first damage effect; non-damage moves
-    // (Growl, Harden, etc.) hide the line entirely rather than showing "Power 0".
-    const damageEffect = tech.effects.find((e) => e.kind === "damage");
-    if (damageEffect && damageEffect.kind === "damage") {
-      this.infoCardPower.setText(`Power ${damageEffect.power}`);
-      this.infoCardPower.setVisible(true);
-    } else {
-      this.infoCardPower.setVisible(false);
-    }
+    const power = shownPower(tech);
+    this.infoCardPower.setText(`Power ${power}`).setVisible(power > 0);
 
     // DP-cost pips in the top-right corner of the left bottom panel. The
     // info-card name sits at (infoX = PAD_X, infoY) with no explicit width
@@ -1059,12 +1020,18 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const pipOriginY = BOX_Y + PAD_Y;
     this.infoCardPips = this.drawFilledDpPips(pipOriginX, pipOriginY, tech.dpCost);
 
-    // Range pill and element badge: upstream pixel-art, same path scheme as
-    // combat_menus.py's show() closure (gfx/ui/icons/{range,element}/...).
-    this.infoCardRangeIcon.setTexture(RANGE_ICON_KEY(tech.range));
-    this.infoCardRangeIcon.setVisible(true);
-    this.infoCardElementIcon.setTexture(ELEMENT_ICON_KEY(tech.element));
-    this.infoCardElementIcon.setVisible(true);
+    const iconY = BOX_Y + PAD_Y + 20;
+    this.infoCardIcons = [
+      addRangeLabel(this, PAD_X, iconY, tech.range).setDepth(101),
+      ...tech.types.map((type, i) =>
+        addElementIcon(
+          this,
+          LEFT_W - PAD_X - 14 * (tech.types.length - i) + 2,
+          iconY,
+          type,
+        ).setDepth(101),
+      ),
+    ];
   }
 
   private confirmTechMenu() {

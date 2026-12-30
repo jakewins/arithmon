@@ -7,66 +7,39 @@ import {
   rollAccuracy,
   rollFlee,
 } from "../game/combat/formula";
+import { effectivenessMultiplier } from "../game/combat/elements";
+import type { ElementSlug } from "../game/data/elements";
 import { Monster } from "../game/model/Monster";
-import { PLAIN_TRAITS } from "../game/model/traits";
 import { TECHNIQUES } from "../game/data/techniques";
 
-describe("calculateDamage", () => {
-  it("computes damage using the formula", () => {
-    // rockitten (hunter): melee 8, ranged 4, armor 4, dodge 8 — scaled by lvl+7 = 12
-    // ram is melee, power 1.5, normal element. normal vs earth = 1x.
-    // floor((7 + 5) * (8*12) * 1.5 / (4*12)) = floor(12 * 96 * 1.5 / 48) = floor(36) = 36
-    const attacker = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
-    const defender = Monster.spawn("rockitten", 5, PLAIN_TRAITS);
-    const technique = TECHNIQUES["ram"];
-
-    expect(calculateDamage(attacker, technique, defender, 1.5)).toEqual({
-      damage: 36,
-      effectiveness: 1,
+/** Numbers that upstream's running game gave: baseline/mechanic/damage-ranges B1 to B3. */
+describe("the stats of each range", () => {
+  it.each([
+    ["ram", "melee", 1, 56],
+    ["gnaw", "touch", 1, 20],
+    ["whirlwind", "ranged", 2, 33],
+    ["muddle", "reach", 1, 23],
+    ["perfectCut", "reliable", 2, 68],
+    ["boulder", "special", 1, 0],
+  ])("%s (%s, times %d) takes %i", (slug, range, effectiveness, damage) => {
+    const numbers = { melee: 110, ranged: 70, armor: 50, dodge: 90 };
+    const attacker = Object.assign(Monster.spawn("rockitten", 10), numbers);
+    const defender = Object.assign(Monster.spawn("rockitten", 7), numbers);
+    expect(TECHNIQUES[slug].range).toBe(range);
+    expect(calculateDamage(attacker, TECHNIQUES[slug], defender)).toEqual({
+      damage,
+      effectiveness,
     });
   });
 
-  it("returns higher damage at higher levels", () => {
-    const low = Monster.spawn("rockitten", 2);
-    const high = Monster.spawn("rockitten", 10);
-    const tech = TECHNIQUES["ram"];
-
-    const lowDmg = calculateDamage(low, tech, low, 1.5).damage;
-    const highDmg = calculateDamage(high, tech, high, 1.5).damage;
-    expect(highDmg).toBeGreaterThan(lowDmg);
-  });
-
-  it("applies element effectiveness multipliers", () => {
-    const ignibus = Monster.spawn("ignibus", 5, PLAIN_TRAITS);
-    const budaye = Monster.spawn("budaye", 5, PLAIN_TRAITS); // wood
-    const grintot = Monster.spawn("grintot", 5, PLAIN_TRAITS); // earth
-    const ember = TECHNIQUES["ember"]; // fire, ranged
-
-    const vsWood = calculateDamage(ignibus, ember, budaye, 1.4);
-    const vsEarth = calculateDamage(ignibus, ember, grintot, 1.4);
-
-    expect(vsWood.effectiveness).toBe(2);
-    expect(vsEarth.effectiveness).toBe(0.5);
-    // 2x vs 0.5x = ~4x ratio (within flooring noise)
-    expect(vsWood.damage).toBeGreaterThan(vsEarth.damage * 3);
-  });
-
-  it("melee techniques use attacker.melee vs defender.armor", () => {
-    const att = Monster.spawn("rockitten", 5, PLAIN_TRAITS); // hunter: melee 96, ranged 48
-    const def = Monster.spawn("grintot", 5, PLAIN_TRAITS); // brute: armor 84, dodge 60
-    const ram = TECHNIQUES["ram"]; // melee, power 1.5, normal element vs earth = 1x
-
-    // floor((7+5) * 96 * 1.5 / 84) = floor(20.57) = 20
-    expect(calculateDamage(att, ram, def, 1.5).damage).toBe(20);
-  });
-
-  it("ranged techniques use attacker.ranged vs defender.dodge", () => {
-    const att = Monster.spawn("ignibus", 5, PLAIN_TRAITS); // polliwog: melee 48, ranged 96
-    const def = Monster.spawn("grintot", 5, PLAIN_TRAITS); // brute: armor 84, dodge 60
-    const psybeam = TECHNIQUES["psybeam"]; // ranged, power 1.8, cosmic vs earth = 1x
-
-    // floor((7+5) * 96 * 1.8 / 60) = floor(34.56) = 34
-    expect(calculateDamage(att, psybeam, def, 1.8).damage).toBe(34);
+  it("multiplies the types of a technique with two", () => {
+    // Laser Beam is lightning and heroic, and Budaye is wood.
+    const [lightning, heroic] = TECHNIQUES.laserBeam.types;
+    const against = (type: ElementSlug) => effectivenessMultiplier([type], ["wood"]);
+    const budaye = Monster.spawn("budaye", 5);
+    expect(calculateDamage(budaye, TECHNIQUES.laserBeam, budaye).effectiveness).toBe(
+      Math.min(4, Math.max(0.25, against(lightning) * against(heroic))),
+    );
   });
 });
 
@@ -83,9 +56,7 @@ describe("worked examples from the baselines", () => {
     attacker.melee = 147;
     const defender = Monster.spawn(target, 10);
     defender.armor = armor;
-    const tech = TECHNIQUES[technique];
-    const power = tech.effects.flatMap((e) => (e.kind === "damage" ? [e.power] : []))[0];
-    expect(calculateDamage(attacker, tech, defender, power).damage).toBe(lost);
+    expect(calculateDamage(attacker, TECHNIQUES[technique], defender).damage).toBe(lost);
   });
 
   // baseline/mechanic/experience, battle/wild-route1 and battle/first_fight_billie.

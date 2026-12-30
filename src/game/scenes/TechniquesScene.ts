@@ -10,6 +10,7 @@ import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addArrow, addLine, preloadPopupArt } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
+import { addRangeLabel, addSpeedIcon, shownPower } from "../ui/techniqueIcons";
 import { addText, BODY_LIGHT, SMALL, withWrap } from "../ui/textStyle";
 import type { MonsterPagesData } from "./PartyMonsterScene";
 
@@ -51,9 +52,6 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
   preload() {
     preloadPopupArt(this);
     preloadElementIcons(this);
-    for (const range of ["melee", "ranged"]) {
-      this.load.image(`range-${range}`, `assets/ui/icons/range/${range}.png`);
-    }
   }
 
   create() {
@@ -116,16 +114,14 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
     page.add([
       addLine(this, FACTS_X, 79, t("technique_accuracy")),
       ...this.addBar(FACTS_X + 44, 77, technique.accuracy),
-      addElementIcon(this, 176, 75, technique.element),
-      addLine(this, 192, 79, t(technique.element)),
-      this.add.image(FACTS_X, 88, `range-${technique.range}`).setOrigin(0),
+      addSpeedIcon(this, 146, 77, technique.speed),
+      ...technique.types.map((type, i) => addElementIcon(this, 176 + 16 * i, 75, type)),
+      addRangeLabel(this, FACTS_X, 88, technique.range),
     ]);
-    let power = 0;
-    let potency = 0;
-    for (const effect of technique.effects) {
-      if (effect.kind === "damage") power += effect.power;
-      if (effect.kind === "applyStatus") potency = Math.max(potency, effect.chance);
-    }
+    // Two names do not fit.
+    if (technique.types.length === 1) page.add(addLine(this, 192, 79, t(technique.types[0])));
+    const power = shownPower(technique);
+    const { potency } = technique;
     if (power) page.add(addLine(this, FACTS_X + 40, 91, `Power ${Math.round(power * 100)}%`));
     if (potency) {
       page.add([addLine(this, 132, 91, t("technique_potency")), ...this.addBar(172, 89, potency)]);

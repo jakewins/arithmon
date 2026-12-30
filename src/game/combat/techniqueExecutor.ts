@@ -1,31 +1,26 @@
 import type { Monster } from "../model/Monster";
 import type { TechniqueDef, TechniqueEffect } from "../data/techniques";
-import { calculateDamage, rollAccuracy } from "./formula";
+import { calculateDamage, healingOf, rollAccuracy } from "./formula";
 import { previewApplyStatus } from "./statusHandler";
-import { adjustStage } from "./statStages";
 
 /** One text about a technique. The first of a technique is always `attack`. */
 export interface ExecutorEvent {
-  type: "attack" | "status_apply" | "heal" | "stat_stage";
+  type: "attack" | "status_apply";
   message: string;
-  /** On `attack`: whether it hit, and the health that it takes. */
+  /** On `attack`: whether it did what it is for, and the health that it takes. */
   hit?: boolean;
   damage?: number;
   /** Changes the monsters. See CombatEvent. */
   apply?: () => void;
 }
 
-/**
- * Force status-apply rolls to succeed regardless of `chance`. Used by QA
- * puppeteer scripts to deterministically demonstrate status mechanics.
- */
+/** Makes each status take hold, for QA scripts. */
 export const debugFlags = {
   forceStatusApply: false,
 };
 
-/** Upstream's words: combat_miss and what tuxemon/combat/utils.py says for each multiplier. */
-function describeResult(hit: boolean, effectiveness: number): string {
-  if (!hit) return "\nIt missed...";
+/** Upstream's words for each multiplier, from tuxemon/combat/utils.py. */
+function describeEffectiveness(effectiveness: number): string {
   if (effectiveness >= 4) return "\nThe attack did a lot of extra damage!";
   if (effectiveness > 1) return "\nThe attack did extra damage!";
   if (effectiveness <= 0.25) return "\nThe attack was strongly resisted!";
@@ -33,103 +28,57 @@ function describeResult(hit: boolean, effectiveness: number): string {
   return "";
 }
 
-/** Roll and work out a technique, without a change to the monsters: each event has its own `apply`. */
+/**
+ * Roll and work out a technique, without a change to the monsters: each event has its own `apply`.
+ * The rules are in baseline/mechanic/damage-ranges. What is in `unbuilt` does nothing, and no text speaks of it.
+ */
 export function executeTechnique(
   attacker: Monster,
   defender: Monster,
   technique: TechniqueDef,
 ): ExecutorEvent[] {
   const hit = rollAccuracy(technique.accuracy);
+  const { damage: full, effectiveness } = calculateDamage(attacker, technique, defender);
   let damage = 0;
-  let effectiveness = 1;
-  if (hit) {
-    for (const effect of technique.effects) {
-      if (effect.kind !== "damage") continue;
-      const result = calculateDamage(attacker, technique, defender, effect.power);
-      damage += result.damage;
-      effectiveness = result.effectiveness;
-    }
+  let healing = 0;
+  const statuses: Extract<TechniqueEffect, { kind: "status" }>[] = [];
+  for (const effect of technique.effects) {
+    if (effect.kind === "splash") damage += hit ? full : Math.floor(full / effect.divisor);
+    if (!hit) continue;
+    if (effect.kind === "damage") damage += full;
+    if (effect.kind === "heal") healing += healingOf(attacker, technique);
+    if (effect.kind === "healShare") healing += Math.floor(attacker.maxHp * effect.share);
+    if (effect.kind === "status" && takesHold(technique)) statuses.push(effect);
   }
+
+  const isHealthy = attacker.currentHp >= attacker.maxHp;
+  const worked =
+    damage > 0 || healing > 0 || statuses.length > 0 || (hit && technique.unbuilt.length > 0);
+  let result = worked ? "" : "\nIt missed...";
+  if (damage > 0) result = describeEffectiveness(effectiveness);
+  else if (healing > 0 && isHealthy) result = "\nBut it's already at full health.";
+
   const attack: ExecutorEvent = {
     type: "attack",
-    message: `${attacker.name} used ${technique.name}!${describeResult(hit, effectiveness)}`,
-    hit,
+    message: `${attacker.name} used ${technique.name}!${result}`,
+    hit: worked,
     damage,
     apply: () => {
       defender.currentHp = Math.max(0, defender.currentHp - damage);
+      attacker.currentHp = Math.min(attacker.maxHp, attacker.currentHp + healing);
     },
   };
-  // The rest would be lost on a monster that faints.
-  if (!hit || damage >= defender.currentHp) return [attack];
-  return [attack, ...technique.effects.flatMap((e) => sideEffect(e, attacker, defender))];
+  const isFatal = damage >= defender.currentHp;
+  const applied = statuses.flatMap(({ status, targets }) =>
+    targets.flatMap((target): ExecutorEvent[] => {
+      if (target === "foe" && isFatal) return [];
+      const preview = previewApplyStatus(target === "user" ? attacker : defender, status);
+      return preview ? [{ type: "status_apply", ...preview }] : [];
+    }),
+  );
+  return [attack, ...applied];
 }
 
-/** What an effect does next to its damage. */
-function sideEffect(
-  effect: TechniqueEffect,
-  attacker: Monster,
-  defender: Monster,
-): ExecutorEvent[] {
-  switch (effect.kind) {
-    case "damage":
-      return [];
-    case "applyStatus": {
-      const target = effect.target === "self" ? attacker : defender;
-      if (!debugFlags.forceStatusApply && Math.random() >= effect.chance) {
-        return [];
-      }
-      const preview = previewApplyStatus(target, effect.status);
-      if (!preview) {
-        // Already had the status — no event.
-        return [];
-      }
-      return [
-        {
-          type: "status_apply",
-          message: preview.message,
-          apply: preview.apply,
-        },
-      ];
-    }
-    case "heal": {
-      const target = effect.target === "self" ? attacker : defender;
-      return [
-        {
-          type: "heal",
-          message: `${target.name} recovered ${effect.amount} HP!`,
-          apply: () => {
-            target.currentHp = Math.min(target.maxHp, target.currentHp + effect.amount);
-          },
-        },
-      ];
-    }
-    case "statStage": {
-      const target = effect.target === "self" ? attacker : defender;
-      const current = target.statStages[effect.stat];
-      const { newStage, clamped } = adjustStage(current, effect.delta);
-      if (clamped && newStage === current) {
-        return [
-          {
-            type: "stat_stage",
-            message: `${target.name}'s ${effect.stat} can't go ${effect.delta > 0 ? "higher" : "lower"}!`,
-          },
-        ];
-      }
-      return [
-        {
-          type: "stat_stage",
-          message: describeStageChange(target.name, effect.stat, effect.delta),
-          apply: () => {
-            target.statStages[effect.stat] = newStage;
-          },
-        },
-      ];
-    }
-  }
-}
-
-function describeStageChange(name: string, stat: string, delta: number): string {
-  const direction = delta > 0 ? "rose" : "fell";
-  const intensity = Math.abs(delta) >= 2 ? " sharply" : "";
-  return `${name}'s ${stat} ${direction}${intensity}!`;
+function takesHold({ potency }: TechniqueDef): boolean {
+  return debugFlags.forceStatusApply || Math.random() <= potency;
 }

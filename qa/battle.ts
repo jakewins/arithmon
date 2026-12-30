@@ -68,7 +68,8 @@ async function viewBattle(page: Page, speed: number): Promise<BattleView> {
       const { techniques } = machine.player;
       const row = techniques.findIndex(
         (t: any) =>
-          t.dpCost <= machine.darkPower && t.effects.some((e: any) => e.kind === "damage"),
+          t.dpCost <= machine.darkPower &&
+          t.effects.some((e: any) => ["damage", "splash"].includes(e.kind)),
       );
       return {
         ...view,

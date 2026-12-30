@@ -44,7 +44,7 @@ describe("Monster.spawn", () => {
     expect(Monster.spawn(slug, level).techniques.map((t) => t.slug)).toEqual(techniques);
   });
 
-  it("spawns each monster at any level, also if we lack a technique of it", () => {
+  it("spawns each monster at any level", () => {
     for (const slug of Object.keys(MONSTERS)) {
       for (const level of [1, 25, 100]) {
         const known = Monster.spawn(slug, level).techniques.length;
@@ -55,20 +55,9 @@ describe("Monster.spawn", () => {
     }
   });
 
-  it("lacks only the techniques that STORY-0267 will add", () => {
-    const lacking = Object.values(MONSTERS).flatMap((def) =>
-      def.moveset
-        .filter((m) => !TECHNIQUES[m.slug])
-        .map((m) => `${def.slug} ${m.slug}@${m.learnedAt}`),
-    );
-    expect(lacking.sort()).toEqual([
-      "caper lockHorns@7",
-      "caper snowball@1",
-      "crankus lockHorns@7",
-      "crankus snowball@1",
-      "toufigel snowball@4",
-      "tourbidi ring@25",
-    ]);
+  it("knows a technique for each name in a moveset", () => {
+    const names = Object.values(MONSTERS).flatMap((def) => def.moveset.map((m) => m.slug));
+    expect(names.filter((slug) => !TECHNIQUES[slug])).toEqual([]);
   });
 
   it("starts with full HP", () => {

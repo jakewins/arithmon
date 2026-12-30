@@ -1,6 +1,6 @@
 /**
- * Writes the campaign's monsters, encounter tables and the timing of techniques from upstream's records, and copies the
- * monsters' battle sheets:
+ * Writes the campaign's monsters, encounter tables and techniques from upstream's records, and copies the monsters'
+ * battle sheets:
  *
  *   npx tsx scripts/campaign/generate-monsters.ts          write them
  *   npx tsx scripts/campaign/generate-monsters.ts --check  fail if a file is out of date
@@ -13,7 +13,12 @@ import { format, resolveConfig } from "prettier";
 import { parse } from "yaml";
 import type { MonsterEvolution, MonsterDef } from "../../src/game/data/monsters";
 import type { EncounterEntry } from "../../src/game/data/encounters";
-import { techniqueKey } from "../../src/game/data/techniques";
+import type { StatusSlug } from "../../src/game/data/statuses";
+import {
+  techniqueKey,
+  type TechniqueEffect,
+  type TechniqueRecord,
+} from "../../src/game/data/techniques";
 import { fishingTable } from "./fishing";
 import { readMessages } from "./ours";
 import { MOD, ROOT, readDb } from "./upstream";
@@ -39,11 +44,23 @@ interface EncounterRecord {
   slug: string;
   monsters: Fields[];
 }
-interface TechniqueRecord {
+interface Part {
+  type: string;
+  parameters?: string[];
+  operator?: string;
+}
+interface UpstreamTechnique {
   slug: string;
+  types: string[];
+  range: string;
+  power: number;
+  accuracy: number;
+  potency: number;
+  healing_power?: number;
   speed: string;
-  /** Missing on swap, run and the like. */
-  recharge?: number;
+  recharge: number;
+  effects: Part[];
+  conditions?: Part[];
 }
 interface ShapeRecord {
   slug: string;
@@ -140,22 +157,81 @@ function toEncounterEntry(row: Fields, where: string): EncounterEntry {
 /** Upstream's SpeedLabel in tuxemon/db.py. */
 const SPEEDS = "extremely_slow very_slow slow normal fast very_fast extremely_fast".split(" ");
 
-function timingSource(): string {
-  const entries = [...readDb<TechniqueRecord>("technique").values()]
-    .sort((a, b) => (a.slug < b.slug ? -1 : 1))
-    .map(({ slug, speed, recharge = 0 }): [string, unknown] => {
-      if (!SPEEDS.includes(speed)) throw new Error(`${slug}: unknown speed ${speed}`);
-      return [techniqueKey(slug), { speed: SPEEDS.indexOf(speed) - 3, recharge }];
-    });
-  return `${HEADER}
-    export interface TechniqueTiming {
-      /** From -3, extremely slow, to 3, extremely fast. */
-      speed: number;
-      /** Turns until a monster of the other side can choose it again. 1 is the next turn. */
-      recharge: number;
-    }
+const RANGES = ["melee", "touch", "ranged", "reach", "reliable", "special"];
 
-    export const TECHNIQUE_TIMING: Partial<Record<string, TechniqueTiming>> = ${record(entries)};`;
+/** Upstream's names of the statuses that we have. */
+const STATUSES: Record<string, StatusSlug> = {
+  poison: "poisoned",
+  burn: "burn",
+  noddingoff: "sleep",
+};
+
+/** Upstream's targets. Each side has one monster in battle, so a team is that monster. */
+const TARGETS: Record<string, "user" | "foe"> = {
+  own_monster: "user",
+  own_team: "user",
+  enemy_monster: "foe",
+  enemy_team: "foe",
+};
+
+function partText({ type, parameters = [], operator }: Part): string {
+  return [operator, type, ...parameters].filter(Boolean).join(" ");
+}
+
+/** null: we do not have it yet. */
+function toEffect({ type, parameters = [] }: Part): TechniqueEffect | null {
+  const [first, second] = parameters;
+  switch (type) {
+    case "damage":
+      return { kind: "damage" };
+    case "splash":
+      return { kind: "splash", divisor: Number(first) };
+    case "healing":
+      return { kind: "heal" };
+    case "prop_healing":
+      return first === "own_monster" ? { kind: "healShare", share: Number(second) } : null;
+    case "give":
+      return STATUSES[first]
+        ? {
+            kind: "status",
+            status: STATUSES[first],
+            targets: second.split(":").map((t) => find(new Map(Object.entries(TARGETS)), t)),
+          }
+        : null;
+    default:
+      return null;
+  }
+}
+
+function toTechnique(up: UpstreamTechnique, names: Map<string, string>): TechniqueRecord {
+  const name = names.get(up.slug);
+  if (!name) throw new Error(`${up.slug}: no name in base.po`);
+  if (!SPEEDS.includes(up.speed)) throw new Error(`${up.slug}: unknown speed ${up.speed}`);
+  if (!RANGES.includes(up.range)) throw new Error(`${up.slug}: unknown range ${up.range}`);
+  return {
+    slug: techniqueKey(up.slug),
+    name,
+    types: up.types as TechniqueRecord["types"],
+    range: up.range as TechniqueRecord["range"],
+    power: up.power,
+    accuracy: up.accuracy,
+    potency: up.potency,
+    healingPower: up.healing_power ?? 0,
+    speed: SPEEDS.indexOf(up.speed) - 3,
+    recharge: up.recharge,
+    effects: up.effects.flatMap((e) => toEffect(e) ?? []),
+    unbuilt: [...up.effects.filter((e) => !toEffect(e)), ...(up.conditions ?? [])].map(partText),
+  };
+}
+
+function techniquesSource(slugs: string[]): string {
+  const db = readDb<UpstreamTechnique>("technique");
+  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const records = [...slugs].sort().map((slug) => toTechnique(find(db, slug), names));
+  return `${HEADER}
+    import type { TechniqueRecord } from "../techniques";
+
+    export const TECHNIQUE_RECORDS: TechniqueRecord[] = ${JSON.stringify(records)};`;
 }
 
 function record(entries: [string, unknown][]): string {
@@ -214,8 +290,8 @@ function encountersSource(slugs: string[], items: string[]): string {
 async function main(): Promise<void> {
   const inventory = JSON.parse(
     readFileSync(join(ROOT, "board/campaign/inventory.json"), "utf8"),
-  ) as { catalog: Record<"monsters" | "encounters" | "items", { slug: string }[]> };
-  const slugsOf = (kind: "monsters" | "encounters" | "items") =>
+  ) as { catalog: Record<"monsters" | "encounters" | "items" | "techniques", { slug: string }[]> };
+  const slugsOf = (kind: keyof typeof inventory.catalog) =>
     inventory.catalog[kind].map((e) => e.slug);
 
   const monsters = slugsOf("monsters");
@@ -223,7 +299,7 @@ async function main(): Promise<void> {
   const sources = {
     [`${data}/monsters.ts`]: monstersSource(monsters),
     [`${data}/encounters.ts`]: encountersSource(slugsOf("encounters"), slugsOf("items")),
-    [`${data}/techniqueTiming.ts`]: timingSource(),
+    [`${data}/techniques.ts`]: techniquesSource(slugsOf("techniques")),
   };
   const files = new Map<string, Buffer>();
   for (const [path, source] of Object.entries(sources)) {

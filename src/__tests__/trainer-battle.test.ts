@@ -106,7 +106,7 @@ describe("Multi-monster enemy party", () => {
   it("sends out next enemy when first faints", () => {
     // Reduce first enemy to near death
     enemy1.currentHp = 1;
-    const events = machine.submitAction({ type: "fight", technique: "scratch" });
+    const events = machine.submitAction({ type: "fight", technique: "gnaw" });
 
     // First enemy should faint
     expect(events.some((e) => e.type === "faint" && e.message.includes(enemy1.name))).toBe(true);
@@ -122,12 +122,12 @@ describe("Multi-monster enemy party", () => {
   it("battle ends when all enemies faint", () => {
     // Kill both enemies
     enemy1.currentHp = 1;
-    drainEvents(machine.submitAction({ type: "fight", technique: "scratch" }));
+    drainEvents(machine.submitAction({ type: "fight", technique: "gnaw" }));
     expect(machine.enemy).toBe(enemy2);
 
     // Now kill second enemy
     enemy2.currentHp = 1;
-    const events2 = machine.submitAction({ type: "fight", technique: "scratch" });
+    const events2 = machine.submitAction({ type: "fight", technique: "gnaw" });
     expect(events2.some((e) => e.type === "faint" && e.message.includes(enemy2.name))).toBe(true);
     expect(machine.state).toBe("END");
     expect(machine.outcome).toBe("win");

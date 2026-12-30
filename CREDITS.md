@@ -55,8 +55,8 @@ about these. Each monster has a page on [wiki.tuxemon.org](https://wiki.tuxemon.
 
 ### Monster data
 
-Monster and encounter data in `src/game/data/generated/` is converted from upstream's
-`mods/tuxemon/db/{monster,shape,encounter}`, which its README puts under the
+Monster, technique and encounter data in `src/game/data/generated/` is converted from upstream's
+`mods/tuxemon/db/{monster,shape,encounter,technique}`, which its README puts under the
 [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
 
 Contributors: See https://github.com/Tuxemon/Tuxemon/blob/development/CONTRIBUTORS.md

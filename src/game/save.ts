@@ -17,7 +17,7 @@ import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
 import { MAP_REGISTRY } from "./data/maps";
 import { MONSTERS } from "./data/monsters";
-import { TECHNIQUES } from "./data/techniques";
+import { savedTechniques } from "./data/techniques";
 import { skillTree } from "./skilltree";
 
 /** Players choose from slots 1 to 6, as upstream. */
@@ -188,10 +188,8 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   if (xpDiff > 0) m.addXp(xpDiff);
   m.currentHp = Math.min(s.currentHp, m.maxHp);
   // Restore specific technique loadout
-  if (s.techniques.length > 0) {
-    const techs = s.techniques.map((slug) => TECHNIQUES[slug]).filter((t) => t != null);
-    if (techs.length > 0) m.techniques = techs;
-  }
+  const techniques = savedTechniques(s.techniques);
+  if (techniques.length > 0) m.techniques = techniques;
   m.status = s.status ?? [];
   m.name = s.name ?? m.name;
   m.bond = s.bond ?? START_BOND;

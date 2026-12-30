@@ -16,7 +16,7 @@ actions:
   add_tech:
     {
       status: matches,
-      note: "Techniques that our data lacks (demiurge, panjandrum) give a warning, and the battle goes on.",
+      note: "The changed power, potency and accuracy are lost in a save.",
     }
   camera_position: { status: matches }
   change_bg:
@@ -386,7 +386,7 @@ screens:
   combat:
     {
       status: differs,
-      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268).",
+      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267), apart from the effects in the `unbuilt` lists (0268 to 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268).",
     }
   level-up:
     {

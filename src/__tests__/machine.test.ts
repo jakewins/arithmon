@@ -95,7 +95,7 @@ describe("CombatMachine", () => {
       expect(events).toEqual([]); // No one to swap to, so this is no turn.
       machine.darkPower = 5;
       enemy.currentHp = enemy.maxHp = 100_000;
-      const turn = machine.submitAction({ type: "fight", technique: "scratch" });
+      const turn = machine.submitAction({ type: "fight", technique: "gnaw" });
       used.push(turn.find((e) => e.type === "enemy_attack")!.message.split("\n")[0]);
     }
     expect(new Set(used)).toEqual(new Set(["Rockitten used Ram!", "Rockitten used Boulder!"]));
@@ -107,7 +107,7 @@ describe("CombatMachine", () => {
     machine.intro();
     const foeText = () =>
       machine
-        .submitAction({ type: "fight", technique: "scratch" })
+        .submitAction({ type: "fight", technique: "gnaw" })
         .find((e) => e.type === "enemy_attack")!.message;
     expect([foeText(), foeText()]).toEqual([
       "Rockitten used Mudslide!",
@@ -146,7 +146,7 @@ describe("CombatMachine", () => {
   });
 
   it("ignores actions when not in DECISION state", () => {
-    const events = machine.submitAction({ type: "fight", technique: "scratch" });
+    const events = machine.submitAction({ type: "fight", technique: "gnaw" });
     expect(events).toHaveLength(0);
   });
 
@@ -160,8 +160,8 @@ describe("CombatMachine", () => {
   it("drains DP based on technique cost", () => {
     machine.intro();
     expect(machine.darkPower).toBe(5);
-    // Scratch costs 1 DP
-    const events = machine.submitAction({ type: "fight", technique: "scratch" });
+    // Gnaw costs 1 DP
+    const events = machine.submitAction({ type: "fight", technique: "gnaw" });
     drainEvents(events);
     expect(machine.darkPower).toBe(4);
   });
@@ -173,7 +173,7 @@ describe("CombatMachine", () => {
 
     it("submitAction does NOT mutate enemy HP until events drain", () => {
       const enemyHpBefore = enemy.currentHp;
-      const events = machine.submitAction({ type: "fight", technique: "scratch" });
+      const events = machine.submitAction({ type: "fight", technique: "gnaw" });
       expect(enemy.currentHp).toBe(enemyHpBefore);
 
       // Drain events up to (but not including) the damage event.
@@ -189,7 +189,7 @@ describe("CombatMachine", () => {
 
     it("submitAction does NOT drain DP until the dp_drain event applies", () => {
       const dpBefore = machine.darkPower;
-      const events = machine.submitAction({ type: "fight", technique: "scratch" });
+      const events = machine.submitAction({ type: "fight", technique: "gnaw" });
       expect(machine.darkPower).toBe(dpBefore);
 
       const dpIdx = events.findIndex((e) => e.type === "dp_drain");
@@ -202,7 +202,7 @@ describe("CombatMachine", () => {
       // Set enemy to 1 HP so any hit ends the battle and triggers XP.
       enemy.currentHp = 1;
       const xpBefore = player.totalXp;
-      const events = machine.submitAction({ type: "fight", technique: "scratch" });
+      const events = machine.submitAction({ type: "fight", technique: "gnaw" });
       expect(player.totalXp).toBe(xpBefore);
 
       const xpIdx = events.findIndex((e) => e.type === "level_up");
