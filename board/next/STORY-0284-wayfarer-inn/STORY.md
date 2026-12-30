@@ -71,5 +71,6 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 ## Decided by the coordinator
 
-- **Open: does the Botbot infect the whole party, or only itself?** This waits for the plague: `baseline/mechanic/plague`, STORY-0281. Upstream
+- **Open: does the Botbot infect the whole party, or only itself?** The plague is recorded now (`baseline/mechanic/plague`, `baseline/mechanic/quarantine`). Proposal: only the Botbot. No later scene needs
+  an infected monster, and a fully infected party loses every monster in Candy Town. Upstream
   infects all, see `baseline/event/botbot-gift` B3.

@@ -28,9 +28,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- Monsters that are infected, cured and safe, or healthy. Spreading in battle and by contact as upstream has it.
+- Monsters that are infected, cured and safe, or healthy. It spreads only in battle, 1 in 8 for each attack, never by contact (`baseline/mechanic/plague`).
 - `quarantine` moves infected monsters to a hidden box and back, some or all.
-- Show the illness on the monster's page.
+- Show the illness on the monster's page. This is our own addition: upstream shows it nowhere.
 - `The cure!` in `spyder_candy_hospital3` sets `hospitalcure:yes` before its battle and inoculates the party after it. Our engine ends the
   event of a lost battle (`src/game/event/lostBattle.ts`), so a loss would lose the cure for good. Upstream gives it.
 
@@ -48,6 +48,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [ ] Fight an infected trainer often enough with fixed dice and catch it as upstream's rule says.
 - [ ] Quarantine with some, all and none infected. No monster is ever lost, also after a reload.
 - [ ] A monster that had the cure cannot catch it.
+- [ ] A player with a fully infected party who never opened a PC gets the Nudiflot in the café and can go on. Upstream locks the game for good there (`baseline/mechanic/quarantine`, faults).
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
