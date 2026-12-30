@@ -104,8 +104,10 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Arrive with no, some and all monsters infected. Each path matches upstream, and the player always has a monster after it.
 - [ ] Sell one painting, and all three as a bundle, for upstream's price.
 - [ ] The egg comes only with upstream's lucky number.
-- [ ] The Achievement Maniac hands out his mission, and it can be finished in a game played from here. His entries in `left-out-events.yaml` go when
-      trading (0261), this town with its boat, and the laboratory (0306) are all there. If one is missing, leave them and move this line to its story.
+- [ ] The Achievement Maniac (`spyder_citypark_house1`) gives his mission, and a player can finish it: get both fossils and Shammer (0306), then trade with
+      the Cat Girl here (0261). All of it is built (STORY-0275), but two events are held back. To let him ask, delete `Talk Maniac1` and `Transfer Missions` below
+      `spyder_citypark_house1` in `scripts/campaign/left-out-events.yaml`, keep `No Missions`, and run `npx tsx scripts/import-maps.ts spyder_citypark_house1`.
+      If the trade, this town's boat or the laboratory is not there yet, do not do this, and move this line to the story that brings the last of them.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

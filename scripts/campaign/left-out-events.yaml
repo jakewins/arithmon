@@ -723,10 +723,10 @@ spyder_greenwash_level2:
     because: "The answer leads to `Talk Got Shammer` or `Talk Got Both` only."
     story: STORY-0306
   Talk Got Shammer:
-    because: "`set_mission` is missing. The mission would be lost for this save."
+    because: "Not tried yet. `set_mission` works since STORY-0275, so the laboratory's story can put it back."
     story: STORY-0306
   Talk Got Both:
-    because: "`set_mission` is missing. The mission would be lost for this save."
+    because: "Not tried yet. `set_mission` works since STORY-0275, so the laboratory's story can put it back."
     story: STORY-0306
 
 spyder_dryadsgrove:

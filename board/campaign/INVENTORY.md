@@ -33,13 +33,13 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 72 | 26 | 0 | 0 |
-| Events | 2449 | 2303 | 53 | 93 | 0 |
+| Events | 2449 | 2302 | 54 | 93 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 41 | 21 | 15 | 10 |
+| Actions | 87 | 41 | 22 | 14 | 10 |
 | Conditions | 39 | 13 | 8 | 3 | 15 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
-| Screens | 23 | 4 | 14 | 5 | 0 |
+| Screens | 23 | 4 | 15 | 4 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
 | Signs and objects | 182 | 178 | 3 | 1 | 0 |
@@ -85,7 +85,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
-| citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
+| citypark_house1 | differs |  | 5 | 2 / 1 / 2 | matches |  |
 | leather_town | differs |  | 56 | 54 / 2 / 0 | matches |  |
 | leather_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
@@ -297,7 +297,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_environment | unverified | 72 | paper_town, route1, cotton_town and 49 more |  |
 | set_kennel_visible | matches | 2 | every map |  |
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
-| set_mission | missing | 4 | citypark_house1, candy_house3, greenwash_level2 | Not registered. An event that names it breaks. |
+| set_mission | differs | 4 | citypark_house1, candy_house3, greenwash_level2 | It gives the mission, and again after the player deleted it. Upstream never gives one (0275). |
 | set_monster_attribute | differs | 33 | paper_town, route2, wayfarer_inn1 and 6 more | Writes to the log only. |
 | set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a part or a number of health). The campaign has none. |
 | set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a status to give). The campaign has none. |
@@ -399,7 +399,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). Missions (0275) are missing. |
+| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). |
 | party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet. |
 | monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412). |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
@@ -413,7 +413,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
 | phone | differs | The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415). |
-| missions | missing | states/mission.py |
+| missions | differs | MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303. |
 | trading | missing | states/transition_trading.py |
 | daycare | missing | states/daycare.py |
 

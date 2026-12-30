@@ -33,3 +33,11 @@ B6 of the missions differs in one point: after YES the maniac can give the missi
   third gets the book and the mission once.
 - The menu with all eleven lines, the mission and the question, in windows of 256x144 and 520x300: all fits.
 - `qa/walkability.ts --live 24`: no differences. The door both ways.
+
+## 2026-12-30: review, pass
+
+- `QA.md` has what was checked.
+- `engine-audit.yaml`: a tool had changed the layout of entries of other stories. Only the lines of this story are changed now.
+- `left-out-events.yaml`: the reason for the two laboratory scenes said that `set_mission` is missing. It works now, and STORY-0306 puts them back.
+- STORY-0303 now says which events to put back, where, and how.
+- `MissionList` can hold more lines than the one mission needs. It is a few lines, and it is how upstream's list works, so it stays.
