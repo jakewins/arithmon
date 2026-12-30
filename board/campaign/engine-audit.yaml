@@ -133,7 +133,7 @@ actions:
       note: "SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse.",
     }
   screen_transition: { status: matches }
-  set_bill: { status: differs, note: "Keeps the amount only. Nothing reads a bill: healing is free on purpose (0262)." }
+  set_bill: { status: differs, note: "Keeps the amount only. No bill is ever above 0: healing is free on purpose (0262). The bank app would show one." }
   set_bubble:
     {
       status: differs,

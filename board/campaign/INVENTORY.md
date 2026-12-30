@@ -32,12 +32,12 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 62 | 36 | 0 | 0 |
-| Events | 2449 | 2176 | 99 | 174 | 0 |
+| Maps | 98 | 67 | 31 | 0 | 0 |
+| Events | 2449 | 2220 | 95 | 134 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 35 | 24 | 18 | 10 |
-| Conditions | 39 | 12 | 8 | 3 | 16 |
+| Actions | 87 | 38 | 21 | 18 | 10 |
+| Conditions | 39 | 14 | 6 | 3 | 16 |
 | Mechanics | 19 | 8 | 8 | 3 | 0 |
 | Screens | 23 | 4 | 14 | 5 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
@@ -79,7 +79,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_town | differs |  | 48 | 45 / 2 / 1 | matches | 1 |
 | cotton_cafe | differs |  | 25 | 1 / 15 / 9 | matches |  |
 | cotton_scoop | differs |  | 12 | 1 / 11 / 0 | matches |  |
-| healing_center | differs |  | 13 | 2 / 1 / 10 | matches |  |
+| healing_center | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | cotton_artshop | differs |  | 32 | 2 / 23 / 7 | matches |  |
 | cotton_house1 | differs |  | 6 | 0 / 6 / 0 | matches |  |
 | cotton_house2 | differs |  | 8 | 2 / 6 / 0 | matches |  |
@@ -87,7 +87,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
 | citypark_house1 | differs |  | 5 | 3 / 0 / 2 | matches |  |
 | leather_town | differs |  | 56 | 54 / 2 / 0 | matches |  |
-| leather_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| leather_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
 | leather_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
@@ -100,7 +100,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | route4 | matches |  | 56 | 56 / 0 / 0 | matches |  |
 | flower_city | differs |  | 74 | 66 / 0 / 8 | matches |  |
-| flower_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| flower_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | flower_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | flower_petshop | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | flower_house1 | matches |  | 7 | 7 / 0 / 0 | matches |  |
@@ -121,7 +121,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | dryadsgrove | differs |  | 102 | 98 / 0 / 4 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
 | timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
-| timber_center | differs |  | 3 | 2 / 1 / 0 | matches |  |
+| timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | timber_cafe | matches |  | 14 | 14 / 0 / 0 | matches |  |
 | timber_house | differs |  | 5 | 3 / 0 / 2 | matches |  |
@@ -146,7 +146,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | greenwash | differs |  | 24 | 23 / 0 / 1 | matches |  |
 | greenwash_level2 | differs |  | 39 | 35 / 0 / 4 | matches |  |
 | greenwash_level3 | matches |  | 9 | 9 / 0 / 0 | matches |  |
-| candy_center | differs |  | 7 | 6 / 1 / 0 | matches |  |
+| candy_center | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
 | candy_hospital3 | differs |  | 13 | 12 / 0 / 1 | matches |  |
@@ -169,6 +169,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 ## Events shared by many maps
 
+Healing is free on purpose (STORY-0262, a decision of the user). So the events of `maps/spyder_cathedral.yaml` about
+money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
+
 | File | Event | Status |
 | --- | --- | --- |
 | maps/start_tuxemon.yaml | Scenario | differs |
@@ -185,46 +188,46 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | maps/start_tuxemon.yaml | Spyder | matches |
 | maps/start_tuxemon.yaml | Xero | missing |
 | maps/start_tuxemon.yaml | Water | missing |
-| maps/spyder.yaml | Allow Swim | missing |
-| maps/spyder.yaml | Bond Up 1000 Steps | missing |
-| maps/spyder.yaml | Cathedral | missing |
-| maps/spyder.yaml | Cathedral Bill | missing |
-| maps/spyder.yaml | Cheat Code ApexPlayer | missing |
-| maps/spyder.yaml | Check Max Moves | missing |
-| maps/spyder.yaml | Choice Surf | missing |
-| maps/spyder.yaml | Create Quarantine Kennel | missing |
-| maps/spyder.yaml | Day Cycle Outside | missing |
-| maps/spyder.yaml | Evolution all | missing |
-| maps/spyder.yaml | Forbid Swim | missing |
-| maps/spyder.yaml | Hide Quarantine Kennel | missing |
-| maps/spyder.yaml | Night Day Cycle Inside | missing |
-| maps/spyder.yaml | Night Day Cycle Outside | missing |
-| maps/spyder.yaml | Not surfable | missing |
-| maps/spyder.yaml | Set Bonding Variable | missing |
-| maps/spyder.yaml | Set Party Status | missing |
-| maps/spyder.yaml | Show Quarantine Kennel | missing |
-| maps/spyder.yaml | Surfable | missing |
-| maps/spyder.yaml | Swim Day Environment | missing |
-| maps/spyder.yaml | Swim Encounters Day | missing |
-| maps/spyder.yaml | Swim Encounters Night | missing |
-| maps/spyder.yaml | Swim Night Environment | missing |
-| maps/spyder.yaml | Teleport Faint | missing |
-| maps/spyder.yaml | Update Time Variables | missing |
+| maps/spyder.yaml | Allow Swim | matches |
+| maps/spyder.yaml | Bond Up 1000 Steps | matches |
+| maps/spyder.yaml | Cathedral | matches |
+| maps/spyder.yaml | Cathedral Bill | matches |
+| maps/spyder.yaml | Cheat Code ApexPlayer | matches |
+| maps/spyder.yaml | Check Max Moves | matches |
+| maps/spyder.yaml | Choice Surf | matches |
+| maps/spyder.yaml | Create Quarantine Kennel | matches |
+| maps/spyder.yaml | Day Cycle Outside | matches |
+| maps/spyder.yaml | Evolution all | matches |
+| maps/spyder.yaml | Forbid Swim | matches |
+| maps/spyder.yaml | Hide Quarantine Kennel | matches |
+| maps/spyder.yaml | Night Day Cycle Inside | matches |
+| maps/spyder.yaml | Night Day Cycle Outside | matches |
+| maps/spyder.yaml | Not surfable | matches |
+| maps/spyder.yaml | Set Bonding Variable | matches |
+| maps/spyder.yaml | Set Party Status | matches |
+| maps/spyder.yaml | Show Quarantine Kennel | matches |
+| maps/spyder.yaml | Surfable | matches |
+| maps/spyder.yaml | Swim Day Environment | matches |
+| maps/spyder.yaml | Swim Encounters Day | matches |
+| maps/spyder.yaml | Swim Encounters Night | matches |
+| maps/spyder.yaml | Swim Night Environment | matches |
+| maps/spyder.yaml | Teleport Faint | matches |
+| maps/spyder.yaml | Update Time Variables | matches |
 | maps/spyder_cathedral.yaml | Agree No | missing |
 | maps/spyder_cathedral.yaml | Agree Yes | missing |
 | maps/spyder_cathedral.yaml | Create Shady Guy | missing |
-| maps/spyder_cathedral.yaml | Heal Afford | missing |
+| maps/spyder_cathedral.yaml | Heal Afford | differs |
 | maps/spyder_cathedral.yaml | Heal Cannot Afford | missing |
-| maps/spyder_cathedral.yaml | Heal No | missing |
+| maps/spyder_cathedral.yaml | Heal No | matches |
 | maps/spyder_cathedral.yaml | Heal Yes | missing |
 | maps/spyder_cathedral.yaml | Proceed Selling | missing |
 | maps/spyder_cathedral.yaml | Read Sign | missing |
 | maps/spyder_cathedral.yaml | Selling No | missing |
 | maps/spyder_cathedral.yaml | Selling Yes | missing |
-| maps/spyder_cathedral.yaml | Talk Nurse | missing |
+| maps/spyder_cathedral.yaml | Talk Nurse | matches |
 | maps/spyder_cathedral.yaml | Talk Shady Guy | missing |
-| maps/spyder_cathedral.yaml | Use Computer | missing |
-| maps/spyder_cathedral.yaml | Use Computer Kernel | missing |
+| maps/spyder_cathedral.yaml | Use Computer | matches |
+| maps/spyder_cathedral.yaml | Use Computer Kernel | matches |
 
 ## Engine: actions
 
@@ -252,21 +255,21 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_wander | matches | 9 | downstairs, cotton_cafe, leather_museum and 1 more | src/game/world/wander.ts. See npc-wander. |
 | choice_monster | matches | 1 | paper_scoop | Checked with one list of five names. The map shows around the window, and keys only, no mouse. |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
-| copy_variable | differs | 2 | clinics | Skips the first argument, upstream no longer passes a character. |
+| copy_variable | matches | 2 | clinics | By its code. STORY-0260 still compares each line of the campaign. |
 | create_kennel | matches | 1 | every map | Ours also keeps to the limit of a box. |
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
 | evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
-| format_variable | differs | 10 | leather_gym, every map, clinics | Knows int and float, not -int. |
+| format_variable | matches | 10 | leather_gym, every map, clinics | By its code. STORY-0260 still compares each line of the campaign. |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
 | get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | Always takes the first monster. Upstream opens a picker, with an optional filter. |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
-| modify_bill | differs | 3 | clinics | No amount from a variable. |
-| modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable. |
+| modify_bill | differs | 3 | clinics | No amount from a variable. Nothing uses it: healing is free on purpose (0262). |
+| modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | Stops at 0. Upstream stops the event with an error. |
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
@@ -287,7 +290,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | remove_tech | unverified | 1 | every map |  |
 | rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse. |
 | screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
-| set_bill | differs | 2 | every map | Ignores the interest and limit arguments. |
+| set_bill | differs | 2 | every map | Keeps the amount only. No bill is ever above 0: healing is free on purpose (0262). The bank app would show one. |
 | set_bubble | differs | 8 | candy_inn2, greenwash_level3 | The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this. |
 | set_char_attribute | differs | 3 | new game | Stores the player's gender. Upstream means to, but skips an attribute that has no value yet. |
 | set_economy | matches | 8 | cotton_scoop, leather_scoop, flower_scoop and 3 more | All shops of the campaign, from upstream's data. |
@@ -296,8 +299,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
 | set_mission | missing | 4 | citypark_house1, candy_house3, greenwash_level2 | Not registered. An event that names it breaks. |
 | set_monster_attribute | differs | 33 | paper_town, route2, wayfarer_inn1 and 6 more | Writes to the log only. |
-| set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | Always heals the player's whole party and ignores which monster was named. |
-| set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | Always clears the player's whole party and ignores which monster was named. |
+| set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a part or a number of health). The campaign has none. |
+| set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a status to give). The campaign has none. |
 | set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |
 | set_random_variable | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
@@ -314,7 +317,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
 | update_time | unverified | 1 | every map |  |
-| variable_math | differs | 5 | leather_gym, clinics | Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result. |
+| variable_math | matches | 5 | leather_gym, clinics | By its code. STORY-0260 still compares each line of the campaign. |
 | wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
 | wild_encounter | missing | 18 | dryadsgrove, scoop4, dragonscave and 1 more | Not registered. An event that names it breaks. |
 
@@ -331,7 +334,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
 | char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
 | char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
-| char_facing_char | differs | 579 | paper_scoop, downstairs, paper_town and 77 more | Also true two tiles away from our nurse in the healing center, behind her counter (0262). The first character is always the player, as in the campaign. |
+| char_facing_char | matches | 579 | paper_scoop, downstairs, paper_town and 77 more | The first character is always the player, as in the campaign. |
 | char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
 | char_healed | missing | 2 | dryadsgrove | Not registered. An event that names it breaks. |
 | char_in | differs | 3 | every map | Always false. |
@@ -352,7 +355,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | kennel | matches | 3 | every map |  |
 | location_inside | unverified | 3 | every map |  |
 | location_type | unverified | 1 | every map |  |
-| money_is | differs | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | No amount from a variable. |
+| money_is | matches | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | By its code. STORY-0260 still compares each line of the campaign. |
 | music_playing | unverified | 75 | bedroom, paper_scoop, downstairs and 71 more |  |
 | party_infected | missing | 3 | candy_town | Not registered. An event that names it breaks. |
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |

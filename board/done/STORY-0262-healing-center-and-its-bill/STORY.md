@@ -80,6 +80,6 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [x] Heal with money, without, and with an old bill in the save: always free, with upstream's words that are not about money. (Was: upstream's price.)
 - [x] Nobody offers to buy a monster. (Was: selling lowers the bill.)
 - [x] Being beaten far from town ends at the last clinic used.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -50,3 +50,8 @@ user.
   healing center from every tile. Only (5,6) facing up asks, as upstream. With the five residents there, each answers from
   each side that can be reached, and never two at once.
 - `qa/walkability.ts` can fail in its first run after the server starts ("40x40 here, but 13x11 upstream"). `main` does the same.
+
+## 2026-12-30: review passed
+
+See QA.md. No code was changed in the review, one note in the engine audit was. Since STORY-0265 part 2 "nothing reads it"
+is no longer true of an old bill: the bank app shows a bill above 0. The game never makes one.
