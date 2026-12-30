@@ -31,9 +31,9 @@ New choice types.
 
 ## Acceptance criteria
 
-- [ ] A five-line question with four numeric choices fits, with the feedback line clear.
-- [ ] Arrow keys reach every choice with two, three and four choices.
-- [ ] All radio variants of the 14 skills pass `qa/math-variants.ts`.
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] A five-line question with four numeric choices fits, with the feedback line clear.
+- [x] Arrow keys reach every choice with two, three and four choices.
+- [x] All radio variants of the 14 skills pass `qa/math-variants.ts`.
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

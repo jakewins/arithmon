@@ -45,13 +45,13 @@ describe("1.OA.D.7 problem generator", () => {
     expect(ids.size).toBe(20);
   });
 
-  it("widget has exactly 2 choices: True and False", () => {
+  it("widget has the choices True and False, always in this order", () => {
     for (let i = 0; i < 100; i++) {
       const widget = Object.values(generate().question.widgets)[0];
       if (widget.type === "radio" || widget.type === "dropdown") {
         expect(widget.options.choices.length).toBe(2);
-        const contents = widget.options.choices.map((c) => c.content).sort();
-        expect(contents).toEqual(["False", "True"]);
+        const contents = widget.options.choices.map((c) => c.content);
+        expect(contents).toEqual(["True", "False"]);
       }
     }
   });

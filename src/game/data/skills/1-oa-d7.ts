@@ -4,7 +4,6 @@
  * involving addition and subtraction are true or false."
  */
 import type { DropdownWidget, PerseusProblem, RadioWidget } from "../problems";
-import { shuffle } from "../radio-helpers";
 
 function randInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
@@ -113,10 +112,10 @@ export function generate(): PerseusProblem {
   const widget: RadioWidget = {
     type: "radio",
     options: {
-      choices: shuffle([
+      choices: [
         { content: "True", correct: eq.isTrue },
         { content: "False", correct: !eq.isTrue },
-      ]),
+      ],
     },
   };
 

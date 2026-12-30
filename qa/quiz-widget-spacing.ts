@@ -5,7 +5,8 @@
  * comparison, number-line, dropdown) we drive `showProblem` twice — once
  * with a short one-line question, once with a long question that wraps
  * to two lines — and screenshot the rendered scene before the answer is
- * submitted. The reviewer eyeballs each of the 12 screenshots to confirm:
+ * submitted. The reviewer eyeballs each of the 12 screenshots,
+ * and one of a radio problem with five lines of question, to confirm:
  *
  *   - There is no pixel overlap between the question text's bottom edge
  *     and the widget's first visible element (label / box / button).
@@ -24,6 +25,9 @@ const SHORT_Q = "What is 7 + 5?";
 const LONG_Q =
   "If you have twelve apples and give away five of them to your friend, " +
   "how many apples are left?";
+const FIVE_LINE_Q =
+  "There are 12 green stickers, 3 yellow stickers and 10 blue stickers in the box. " +
+  "How many stickers are there in all?";
 
 async function waitForScene(page: Page, name: string, timeoutMs = 5000): Promise<void> {
   await page.waitForFunction(
@@ -32,6 +36,8 @@ async function waitForScene(page: Page, name: string, timeoutMs = 5000): Promise
     { timeout: timeoutMs },
   );
 }
+
+const QUESTIONS = { short: SHORT_Q, long: LONG_Q, "five-lines": FIVE_LINE_Q };
 
 /** One problem per widget type, parameterized on the question text. */
 function buildProblem(widget: string, question: string): PerseusProblem {
@@ -165,9 +171,8 @@ function buildProblem(widget: string, question: string): PerseusProblem {
  * answer so the scene's 2-second auto-close fires, then wait for the
  * scene to disappear.
  */
-async function runCase(page: Page, widget: string, label: "short" | "long"): Promise<void> {
-  const question = label === "short" ? SHORT_Q : LONG_Q;
-  const problem = buildProblem(widget, question);
+async function runCase(page: Page, widget: string, label: keyof typeof QUESTIONS): Promise<void> {
+  const problem = buildProblem(widget, QUESTIONS[label]);
   await showProblem(page, problem);
   await waitForScene(page, "MathProblemScene");
   // ~200 ms for fonts/layout to settle.
@@ -227,6 +232,7 @@ async function main(): Promise<void> {
       await runCase(page, w, "short");
       await runCase(page, w, "long");
     }
+    await runCase(page, "radio", "five-lines");
   } finally {
     await close();
   }

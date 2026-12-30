@@ -45,6 +45,27 @@ const CHOICES = ["one", "two", "three", "four"].map((content, i) => ({
   content,
   correct: i === 2,
 }));
+const LONG_CHOICES = CHOICES.map(({ content, correct }) => ({
+  content: `number ${content} of 4`,
+  correct,
+}));
+
+/** Short choices stand in two columns, long ones in one. Each row: choices, keys, answer. */
+const RADIO_MOVES: [typeof CHOICES, string, string][] = [
+  [CHOICES.slice(0, 2), "Right", "two"],
+  [CHOICES.slice(0, 2), "Down", "two"],
+  [CHOICES.slice(0, 2), "Left Up", "one"],
+  [CHOICES.slice(0, 3), "Right", "two"],
+  [CHOICES.slice(0, 3), "Right Down", "three"],
+  [CHOICES.slice(0, 3), "Up", "three"],
+  [CHOICES.slice(0, 3), "Down Down", "one"],
+  [CHOICES, "Right", "two"],
+  [CHOICES, "Down", "three"],
+  [CHOICES, "Right Down", "four"],
+  [CHOICES, "Left Up", "two"],
+  [LONG_CHOICES, "Down Right", "number three of 4"],
+  [LONG_CHOICES, "Up", "number four of 4"],
+];
 
 const CASES: KeyCase[] = [
   { name: "numeric input", widget: NUMERIC, keys: ["2", "9", "Enter"], answer: "29" },
@@ -64,9 +85,17 @@ const CASES: KeyCase[] = [
   {
     name: "radio",
     widget: { type: "radio", options: { choices: CHOICES } },
-    keys: ["ArrowDown", "ArrowDown", "Enter"],
+    keys: ["ArrowDown", "Enter"],
     answer: "three",
   },
+  ...RADIO_MOVES.map(
+    ([choices, moves, answer]): KeyCase => ({
+      name: `radio with ${choices.length} choices, ${moves}`,
+      widget: { type: "radio", options: { choices } },
+      keys: [...moves.split(" ").map((direction) => `Arrow${direction}`), "Enter"],
+      answer,
+    }),
+  ),
   {
     name: "comparison",
     widget: { type: "comparison", options: { left: "12", right: "45", answer: "<" } },
