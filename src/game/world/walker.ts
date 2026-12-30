@@ -136,7 +136,9 @@ function followRoute(world: Surroundings, walker: Walker, route: Route): boolean
   const [dir, ...steps] = route.steps;
   walker.route = undefined;
   if (!dir || !startStep(world, walker, dir)) return false;
-  walker.route = { goal: route.goal, from: neighbor(route.from, dir), steps };
+  if (steps.length > 0) {
+    walker.route = { goal: route.goal, from: neighbor(route.from, dir), steps };
+  }
   return true;
 }
 

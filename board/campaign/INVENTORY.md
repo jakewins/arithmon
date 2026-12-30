@@ -36,10 +36,10 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 12 | 29 | 25 | 21 |
+| Actions | 87 | 14 | 31 | 25 | 17 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
-| Mechanics | 18 | 6 | 4 | 7 | 1 |
-| Screens | 20 | 2 | 4 | 7 | 7 |
+| Mechanics | 19 | 6 | 5 | 7 | 1 |
+| Screens | 22 | 3 | 5 | 7 | 7 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -286,7 +286,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | char_stop | unverified | 44 | bedroom, paper_town, cotton_town and 24 more |  |
 | char_talk | matches | 656 | route2, citypark, route3 and 36 more | Lines come from npcs.json. The place argument is ignored: no campaign event gives one. |
 | char_wander | missing | 9 | downstairs, cotton_cafe, leather_museum and 1 more | Registered, but only logs a warning. |
-| choice_monster | unverified | 1 | paper_scoop |  |
+| choice_monster | matches | 1 | paper_scoop | Checked with one list of five names. The map shows around the window, and keys only, no mouse. |
 | clear_variable | unverified | 10 | paper_rival_downstairs, dojo1, scoop2 and 1 more |  |
 | copy_variable | differs | 2 | clinics | Skips the first argument, upstream no longer passes a character. |
 | create_kennel | unverified | 1 | every map |  |
@@ -304,7 +304,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | modify_bill | differs | 3 | clinics | No amount from a variable. |
 | modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable. |
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
-| open_journal | unverified | 10 | paper_scoop, paper_town |  |
+| open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | differs | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three shops, items only. No monster shop and no stock limits. |
 | pathfind | unverified | 179 | paper_scoop, paper_town, paper_daycare and 38 more |  |
 | pathfind_to_char | unverified | 177 | paper_town, cotton_town, cotton_scoop and 40 more |  |
@@ -318,10 +318,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
 | remove_monster | differs | 4 | nimrod_middle, dryadsgrove, every map and 1 more | No monster from a variable. |
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
-| remove_npc | unverified | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more |  |
+| remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
 | remove_step_tracker | missing | 1 | every map | Registered, but only logs a warning. |
 | remove_tech | unverified | 1 | every map |  |
-| rename_player | unverified | 1 | paper_scoop |  |
+| rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. The first press always counts, upstream can lose it. Keys only, no mouse. |
 | screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
 | set_bill | differs | 2 | every map | Ignores the interest and limit arguments. |
 | set_bubble | differs | 8 | candy_inn2, greenwash_level3 | The bubble goes away with a removed npc. Upstream leaves it behind, which looks like a fault. No campaign scene shows this. |
@@ -405,6 +405,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | walkability | matches | src/game/world/collision.ts. qa/walkability.ts finds no differing step on 22 real maps. |
 | collision-lines | matches | Checked on throwaway copies of dojo2, mansion_basement and greenwash_greenhouse. No imported map has them yet. |
 | tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
+| character-paths | differs | findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around. |
 | draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
 | event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
@@ -429,9 +430,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | character-creation | unverified | CutsceneScene with start_tuxemon.yaml |
 | dialog | matches | baseline/ui/dialog-box |
 | choice-menu | matches | baseline/ui/choice-menu |
+| name-entry | differs | baseline/ui/name-entry. See rename_player. |
+| choose-monster | matches | baseline/ui/choose-monster |
 | pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
-| monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it. |
+| monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. |
 | bag | differs | BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items. |
 | journal | unverified | JournalScene |
 | shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |

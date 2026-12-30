@@ -97,3 +97,10 @@ the shop that never sells.
 
 - Walkability: exits 1 because of Dante's place (STORY-0245).
 - Inventory: run again, 27 of 27 events match. Its output is not committed, as board/TEAM.md says.
+
+## 2026-12-30: review passed
+
+See `QA.md`. Rebased on `main` 2d0c317.
+
+**Changed in the review:** a walker forgets its route at the last step. Before, an empty route stayed on it. That did
+no harm here, but it broke a test of STORY-0245 in a trial merge.
