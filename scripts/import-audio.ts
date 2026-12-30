@@ -316,6 +316,8 @@ for (const slug of Object.keys(MONSTERS)) {
   if (campaignMonsters.has(slug)) wanted.add(call).add(faint);
 }
 
+// Stops here if ffmpeg is missing, before the old files are deleted.
+execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "music"), { recursive: true });
 mkdirSync(join(OUT, "sounds"), { recursive: true });
