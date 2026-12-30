@@ -41,12 +41,17 @@ export interface ComparisonWidget {
   };
 }
 
+export interface LineScale {
+  range: [number, number];
+  step: number;
+  labelStep: number;
+}
+
 export interface NumberLineWidget {
   type: "number-line";
-  options: {
-    range: [number, number];
-    step: number;
-    labelStep: number;
+  options: LineScale & {
+    /** Draws a jump from the start to the marker. */
+    showsJump?: boolean;
     /** Where the marker starts. The left end if not given. */
     start?: number;
     answer: number;
@@ -76,12 +81,17 @@ export type ProblemWidget =
 
 export type ObjectShape = "star" | "gem" | "ball";
 
-/** A picture that the player needs for the answer. The question must say what it shows. */
-export type ProblemFigure =
+export type ObjectFigure =
   /** 1 to 20 objects in lines of 10, with a gap after 5. */
   | { type: "objects"; shape: ObjectShape; count: number }
   /** 1 to 5 rows and columns. */
   | { type: "array"; shape: ObjectShape; rows: number; columns: number };
+
+/** A number line with a jump. The arrow shows where it lands. */
+export type LineFigure = { type: "number-line"; jump: { from: number; to: number } } & LineScale;
+
+/** A picture that the player needs for the answer. The question must say what it shows. */
+export type ProblemFigure = ObjectFigure | LineFigure;
 
 export interface PerseusProblem {
   id: string;

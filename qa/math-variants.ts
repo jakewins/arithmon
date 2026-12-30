@@ -84,7 +84,7 @@ function longestProblems(node: SkillNode): PerseusProblem[] {
     const [rows, objects] =
       figure?.type === "array"
         ? [figure.rows, figure.rows * figure.columns]
-        : [0, figure?.count ?? 0];
+        : [0, figure?.type === "objects" ? figure.count : 0];
     const parts = [rows, objects, toDisplayText(content).length, toDisplayText(answer).length];
     return parts.reduce((sum, part) => sum * 1000 + part, 0);
   };
@@ -236,7 +236,8 @@ async function coveredButtons(page: Page): Promise<string[]> {
 /** Objects of a picture that are hidden, outside the panel, or touch something else. */
 async function figureFaults(page: Page, problem: PerseusProblem): Promise<string[]> {
   const { figure } = problem.question;
-  if (!figure) return [];
+  // The labels of a number line are texts, which are checked for every problem.
+  if (!figure || figure.type === "number-line") return [];
   const { objects, others, empty } = await page.evaluate(() => {
     const drawn = window.A!.getActiveScene()!.children.list as GameObjects.Text[];
     const visible = drawn.filter((object) => object.visible);
@@ -368,8 +369,9 @@ function hintFaults(texts: TextOnScreen[], question: string, hint: string): stri
     faults.push(`"${hint}" is higher than its panel`);
   }
   if (!texts.some(({ text }) => text.endsWith("ENTER: Close"))) faults.push("no key to close");
-  // The title, the button, the question, the hint and the keys.
-  if (texts.length !== 5) faults.push(`shows ${JSON.stringify(texts.map(({ text }) => text))}`);
+  // The title, the button, the question, the hint and the keys, and the labels of a number line.
+  const others = texts.filter(({ text }) => !/^\d+$/.test(text) || text === hint);
+  if (others.length !== 5) faults.push(`shows ${JSON.stringify(texts.map(({ text }) => text))}`);
   return faults;
 }
 

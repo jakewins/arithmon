@@ -60,8 +60,17 @@ describe("pickWrongAnswers", () => {
   });
 });
 
-/** 2.NBT.A.4 offers the two numbers of the question. Its own test checks which is right. */
-const WITHOUT_FOUR_NUMBERS: SkillNodeId[] = ["1.NBT.B.3", "1.OA.D.7", "2.OA.C.3", "2.NBT.A.4"];
+/**
+ * 2.NBT.A.4 offers the two numbers of the question. Its own test checks which is right.
+ * 2.MD.B.6 has no choices.
+ */
+const WITHOUT_FOUR_NUMBERS: SkillNodeId[] = [
+  "1.NBT.B.3",
+  "1.OA.D.7",
+  "2.OA.C.3",
+  "2.NBT.A.4",
+  "2.MD.B.6",
+];
 
 describe("choices of the skills", () => {
   it.each(SKILL_NODES.filter(({ id }) => !WITHOUT_FOUR_NUMBERS.includes(id)))(

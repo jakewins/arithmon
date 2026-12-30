@@ -1,5 +1,6 @@
 import type { Scene } from "phaser";
-import type { ObjectShape, ProblemFigure } from "../../data/problems";
+import type { ObjectFigure, ObjectShape, ProblemFigure } from "../../data/problems";
+import { ABOVE_LINE, BELOW_LINE, drawJump, drawLine } from "./number-line";
 import { CENTER_X, WIDGET_LEFT } from "./widget";
 
 export const OBJECT_W = 7;
@@ -44,7 +45,7 @@ export interface Point {
 }
 
 /** The top left corner of each object. The figure starts at 0, 0. */
-export function placeObjects(figure: ProblemFigure): Point[] {
+export function placeObjects(figure: ObjectFigure): Point[] {
   if (figure.type === "objects") {
     return Array.from({ length: figure.count }, (_, i) => {
       const column = i % LINE_LENGTH;
@@ -80,6 +81,13 @@ export function drawFigure(
   questionBottom: number,
   isBeside: boolean,
 ): ProblemLayout {
+  if (figure.type === "number-line") {
+    const lineY = questionBottom + MAX_GAP + ABOVE_LINE;
+    drawLine(scene, figure, lineY);
+    drawJump(scene.add.graphics(), figure, lineY, figure.jump, true);
+    const bottom = lineY + BELOW_LINE;
+    return { bottom, widgetTop: bottom + MAX_GAP, widgetLeft: WIDGET_LEFT };
+  }
   const points = placeObjects(figure);
   const width = Math.max(...points.map(({ x }) => x)) + OBJECT_W;
   const height = Math.max(...points.map(({ y }) => y)) + OBJECT_H;

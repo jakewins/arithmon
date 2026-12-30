@@ -127,8 +127,14 @@ function oddOrEven(n: number): string {
 
 /** The number of objects in the picture, which must show what the question names. */
 function countShown({ figure }: ShownProblem, name: string): number {
-  if (figure === undefined || `${figure.shape}s` !== name) throw new Error(`no ${name}`);
+  if (figure === undefined || figure.type === "number-line" || `${figure.shape}s` !== name)
+    throw new Error(`no ${name}`);
   return figure.type === "array" ? figure.rows * figure.columns : figure.count;
+}
+
+function shownJump({ figure }: ShownProblem): { from: number; to: number } {
+  if (figure?.type !== "number-line") throw new Error("no jump");
+  return figure.jump;
 }
 
 const OBJECT = "[a-z]+";
@@ -137,8 +143,10 @@ const PLACE = "(?: (?:in|on|by) a [a-z]+)?";
 /** Question patterns with a rule for the answer. `n` has the numbers in the pattern's groups. */
 const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => string | number][] = [
   [/^(?:What is|Solve:) (\d+(?: [+-] \d+)+)\??$/, (_, __, [, sum]) => valueOf(sum)],
-  [/^(?:Show|Find) (\d+ [+-] \d+) on the number line\.$/, (_, __, [, sum]) => valueOf(sum)],
+  [/^(?:Show|Find) (\d+ [+-] \d+)\son the number line\.$/, (_, __, [, sum]) => valueOf(sum)],
   [/^(?:Place|Find) (\d+) on the number line\.$/, ([n]) => n],
+  [/^How long is the jump\?$/, (_, shown) => Math.abs(shownJump(shown).to - shownJump(shown).from)],
+  [/^Where does the jump land\?$/, (_, shown) => shownJump(shown).to],
   [/^What number added to (\d+) makes (\d+)\?$/, ([part, whole]) => whole - part],
   [/^What number has (\d+) tens? and (\d+) ones?\?$/, ([tens, ones]) => tens * 10 + ones],
   [
@@ -414,6 +422,7 @@ export function falseStatements(text: string, answer: string): string[] {
     /take away (\d+)(?: more)?:\s+first (\d+), then (\d+)/gi,
     ([n, first, rest]) => Number(n) === Number(first) + Number(rest),
   );
+  check(/From (\d+) to (\d+) is (\d+)/g, ([a, b, n]) => Number(b) - Number(a) === Number(n));
   check(/(\d+) and (\d+) make (\d+)\b/g, ([a, b, sum]) => Number(a) + Number(b) === Number(sum));
   check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
   check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));

@@ -12,6 +12,8 @@ From the Learning Commons Knowledge Graph v1.18.0 (CC BY 4.0). See `board/math/S
 
 ## What to build
 
+**Changed on 2026-12-30:** where he has to show a sum, the jump goes from the first number to his marker and grows as he moves it, so `showsJump` in the widget data is enough. A drawn jump is a `number-line` figure.
+
 1. Add an optional `jump: { from: number; to: number }` to the number-line widget data, drawn above the line. For "how long is it", show the line and take the answer in a number box. If that needs a figure instead of a widget, add a `number-line` figure to the union from STORY-0513.
 
 ## Numbers and problem types
@@ -65,8 +67,8 @@ Stories 0500-0506, 0507, 0513, 0534. In the 2.MD lane, do one story at a time, i
 
 ## Acceptance criteria
 
-- [ ] Stops: 1 apart on 0-20, 5 apart on 0-50 and 0-100, so they are at least 8 px apart. Every answer is on a stop.
-- [ ] A drawn jump is an arc or arrow from its start to its end, and it does not cover the labels.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.MD.B.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Stops: 1 apart on 0-20, 5 apart on 0-50 and 0-100, so they are at least 8 px apart. Every answer is on a stop.
+- [x] A drawn jump is an arc or arrow from its start to its end, and it does not cover the labels.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.MD.B.6` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
