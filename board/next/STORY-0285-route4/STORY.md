@@ -16,7 +16,8 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 - Our map is a placeholder: 1487 tiles differ from upstream's 20x40 map, and 0 of 56 events match. STORY-0238 replaces it.
 - Doors to: flower_city, route3.
-- Trainers: `spyder_route4_marshall` (puparmor:16 puparmor:16 puparmor:16 puparmor:16); `spyder_route4_roger` (rabbitosaur:16); `spyder_route4_wulf` (cowpignon:14 cowpignon:14 shybulb:14 cowpignon:14 cowpignon:14 shybulb:14); `spyder_route4_rincewind` (k9:16 k9:16); `spyder_route4_rosamund` (foofle:18 foofle:18); `spyder_route4_beck` (katapill:14 tumbleworm:12 spighter:12 katapill:14 tumbleworm:12 spighter:12); `spyder_billie` (billie_choice:18 cardiwing:16 eyesore:16).
+- Trainers: `spyder_route4_marshall` (puparmor:16 puparmor:16); `spyder_route4_roger` (rabbitosaur:16); `spyder_route4_wulf` (cowpignon:14 cowpignon:14 shybulb:14); `spyder_route4_rincewind` (k9:16 k9:16); `spyder_route4_rosamund` (foofle:18); `spyder_route4_beck` (katapill:14 tumbleworm:12 spighter:12); `spyder_billie` (billie_choice:18 cardiwing:16 eyesore:16).
+- The inventory prints four of these teams twice, because upstream has one event for A and one for sight. The teams above are right (`baseline/battle/spyder_route4_rosamund`).
 - Wild monsters from: `db/encounter/spyder_route4.yaml`.
 - Sets: `route4_boost`, `route4_super`, `route4billie`.
 
