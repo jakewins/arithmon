@@ -102,6 +102,7 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   "1.NBT.C.5": 99,
   "1.NBT.C.6": 90,
   "2.OA.B.2": 20,
+  "2.OA.C.3": 20,
 };
 
 const FONT = fontCharacters("public/assets/font/PressStart2P.ttf");
@@ -119,7 +120,10 @@ function shownFaults(problem: PerseusProblem, largest: number): string[] {
   if (numbers.some((n) => Number(n) > largest)) faults.push(`a number is over ${largest}`);
   const values = shown.choices.filter((choice) => /\d/.test(choice)).map(valueOf);
   if (values.some((n) => n < 0 || n > largest)) faults.push(`a choice is not within ${largest}`);
-  if (new Set(values).size !== values.length) faults.push("two choices have the same value");
+  // "5 + 7" is wrong for 12 as two equal groups, but has the same value.
+  const distinct = shown.question.includes("equal groups") ? shown.choices : values;
+  if (new Set<number | string>(distinct).size !== distinct.length)
+    faults.push("two choices have the same value");
   for (const hint of shown.hints) {
     for (const text of falseStatements(hint, solved)) faults.push(`false hint: ${text}`);
   }

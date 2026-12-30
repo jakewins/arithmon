@@ -12,7 +12,8 @@
  * overlap, a line ends inside a sum, the mouse or the H key does not open every hint, a click
  * does not close it, an open hint covers the question, or the feedback does not say the right
  * answer. A picture must be clear of all text, boxes and buttons, and its objects of each other,
- * also with a hint open. Sampling is seeded, so two runs show the same problems.
+ * also with a hint open, and each object must have pixels. Without a hint or an open list, nothing
+ * may cover a button. Sampling is seeded, so two runs show the same problems.
  */
 import type { Browser, Page } from "@playwright/test";
 import type { GameObjects } from "phaser";
@@ -209,11 +210,34 @@ async function buttonFaults(page: Page): Promise<string[]> {
   });
 }
 
+/** Buttons with something solid on top of them. Not for an open hint or list, which cover them. */
+async function coveredButtons(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    type Drawn = GameObjects.Text & { fillAlpha?: number };
+    const drawn = (window.A!.getActiveScene()!.children.list as Drawn[])
+      .filter(({ visible }) => visible)
+      .sort((a, b) => a.depth - b.depth);
+    const isSolid = ({ type, style, fillAlpha }: Drawn) =>
+      type === "Image" || (type === "Text" ? style.backgroundColor : fillAlpha);
+    return drawn.flatMap((button, i) => {
+      if (!button.input?.enabled || !isSolid(button)) return [];
+      const a = button.getBounds();
+      const isCovered = drawn.slice(i + 1).some((other) => {
+        const b = other.getBounds();
+        const isApart =
+          a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+        return isSolid(other) && !isApart;
+      });
+      return isCovered ? [`"${button.text ?? "a box"}" is covered`] : [];
+    });
+  });
+}
+
 /** Objects of a picture that are hidden, outside the panel, or touch something else. */
 async function figureFaults(page: Page, problem: PerseusProblem): Promise<string[]> {
   const { figure } = problem.question;
   if (!figure) return [];
-  const { objects, others } = await page.evaluate(() => {
+  const { objects, others, empty } = await page.evaluate(() => {
     const drawn = window.A!.getActiveScene()!.children.list as GameObjects.Text[];
     const visible = drawn.filter((object) => object.visible);
     const boxOf = (object: GameObjects.Text) => {
@@ -230,10 +254,18 @@ async function figureFaults(page: Page, problem: PerseusProblem): Promise<string
       others: visible
         .filter((object) => !isFigure(object) && !isPanel(object) && isSolid(object))
         .map(boxOf),
+      empty: visible.filter(isFigure).filter((object) => {
+        const { source } = object.texture;
+        const canvas = source[0].image as HTMLCanvasElement;
+        const { width, height } = canvas;
+        const { data } = canvas.getContext("2d")!.getImageData(0, 0, width, height);
+        return object.alpha === 0 || data.every((value, i) => i % 4 !== 3 || value === 0);
+      }).length,
     };
   });
   const count = figure.type === "array" ? figure.rows * figure.columns : figure.count;
   const faults = objects.length === count ? [] : [`picture has ${objects.length}, not ${count}`];
+  if (empty > 0) faults.push(`${empty} objects of the picture cannot be seen`);
   const isOutside = ({ left, right, top, bottom }: Box) =>
     left < PANEL.left || right > PANEL.right || top < PANEL.top || bottom > PANEL.bottom;
   if (objects.some(isOutside)) faults.push("picture goes outside the panel");
@@ -374,6 +406,7 @@ async function checkProblem(
   };
   const checkQuestion = async (state: string) => {
     const texts = await check(state);
+    faults.push(...(await coveredButtons(page)).map((fault) => `${state}: ${fault}`));
     if (!texts.some(({ text }) => text === question)) faults.push(`${state}: question is hidden`);
     return texts;
   };

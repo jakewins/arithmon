@@ -60,7 +60,7 @@ describe("pickWrongAnswers", () => {
   });
 });
 
-const WITHOUT_NUMBER_CHOICES: SkillNodeId[] = ["1.NBT.B.3", "1.OA.D.7"];
+const WITHOUT_NUMBER_CHOICES: SkillNodeId[] = ["1.NBT.B.3", "1.OA.D.7", "2.OA.C.3"];
 
 describe("choices of the skills", () => {
   it.each(SKILL_NODES.filter(({ id }) => !WITHOUT_NUMBER_CHOICES.includes(id)))(

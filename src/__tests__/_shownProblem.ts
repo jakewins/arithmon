@@ -1,8 +1,9 @@
 /** Reads a math problem as the player sees it and works out the answer from that text alone. */
-import { toDisplayText, type PerseusProblem } from "../game/data/problems";
+import { toDisplayText, type PerseusProblem, type ProblemFigure } from "../game/data/problems";
 
 export interface ShownProblem {
   question: string;
+  figure?: ProblemFigure;
   /** Choices in order, for radio and dropdown problems. */
   choices: string[];
   hints: string[];
@@ -14,6 +15,7 @@ export function toShownProblem({ question, hints }: PerseusProblem): ShownProble
     widget.type === "radio" || widget.type === "dropdown" ? widget.options.choices : [];
   return {
     question: toDisplayText(question.content),
+    figure: question.figure,
     choices: choices.map((choice) => toDisplayText(choice.content)),
     hints: hints.map((hint) => toDisplayText(hint.content)),
   };
@@ -70,6 +72,16 @@ function orderWords(left: number, right: number): string {
   return left < right ? "less than" : "equal to";
 }
 
+function oddOrEven(n: number): string {
+  return n % 2 === 0 ? "Even" : "Odd";
+}
+
+/** The number of objects in the picture, which must show what the question names. */
+function countShown({ figure }: ShownProblem, name: string): number {
+  if (figure === undefined || `${figure.shape}s` !== name) throw new Error(`no ${name}`);
+  return figure.type === "array" ? figure.rows * figure.columns : figure.count;
+}
+
 const OBJECT = "[a-z]+";
 const PLACE = "(?: (?:in|on|by) a [a-z]+)?";
 
@@ -92,6 +104,23 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     ([a, b, sum], _, [, , , , turned]) => {
       if (a + b !== sum) throw new Error("the known fact is false");
       return unknownIn(turned);
+    },
+  ],
+  [
+    /^Is the number of ([a-z]+)\nodd or even\?$/,
+    (_, shown, [, name]) => oddOrEven(countShown(shown, name)),
+  ],
+  [/^Is (\d+) odd or even\?$/, ([n]) => oddOrEven(n)],
+  [/^Use the same number twice:\n(\d+) = \? \+ \?$/, ([total]) => total / 2],
+  [
+    /^Which shows (\d+) as\ntwo equal groups\?$/,
+    ([total], { choices }) => {
+      const right = choices.filter((choice) => {
+        const [a, b] = choice.split(" + ").map(Number);
+        return a === b && a + b === total;
+      });
+      if (right.length !== 1) throw new Error(`${right.length} right choices`);
+      return right[0];
     },
   ],
   [/^Which pair of numbers makes (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
@@ -263,6 +292,10 @@ export function falseStatements(text: string, answer: string): string[] {
   check(new RegExp(`${n} ([<>]) ${n}`, "g"), ([a, sign, b]) => {
     return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
   });
+  check(/(\d+) makes (\d+) pairs?\s+with (none|1) left over/g, ([a, pairs, left]) => {
+    return 2 * Number(pairs) + (left === "1" ? 1 : 0) === Number(a);
+  });
+  check(/(\d+) is (odd|even)/g, ([a, word]) => oddOrEven(Number(a)).toLowerCase() === word);
   check(/(?:answer|missing number) is (\d+)\./g, ([a]) => a === answer);
   check(/\bit is (true|false)/gi, ([a]) => a === answer.toLowerCase());
   check(/(\d+) is not (\d+)/g, ([a, b]) => a !== b);

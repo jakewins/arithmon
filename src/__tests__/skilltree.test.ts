@@ -274,18 +274,12 @@ describe("SkillTree.restore", () => {
   it("does not pass a new skill that comes before skills the player was not asked", () => {
     const newerTree = makeNewerTree(makeSession());
     const unseen = { box: 0, lastSeen: 0 };
+    const needsAddTo20 = (id: SkillNodeId): boolean =>
+      id === "1.OA.C.6" ||
+      SKILL_NODES.find((node) => node.id === id)!.prerequisites.some(needsAddTo20);
+    const later = SKILL_NODES.filter(({ id }) => needsAddTo20(id)).map(({ id }) => [id, unseen]);
     newerTree.restore(
-      {
-        ...SAVED,
-        "1.OA.B.4": { box: 1, lastSeen: 3 },
-        "1.OA.C.6": unseen,
-        "1.OA.D.7": unseen,
-        "1.OA.D.8": unseen,
-        "1.OA.A.1": unseen,
-        "1.OA.A.2": unseen,
-        "1.NBT.C.4": unseen,
-        "2.OA.B.2": unseen,
-      },
+      { ...SAVED, "1.OA.B.4": { box: 1, lastSeen: 3 }, ...Object.fromEntries(later) },
       100,
     );
     expect(newerTree.getState(EXTRA)).toEqual(unseen);

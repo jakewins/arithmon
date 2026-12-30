@@ -62,9 +62,9 @@ Stories 0500-0506, 0513, 0510. In the 2.OA lane, do one story at a time, in numb
 
 ## Acceptance criteria
 
-- [ ] 45-55% odd.
-- [ ] Always show "Odd" then "Even", in that order.
-- [ ] "Which shows 12 as two equal groups" has exactly one choice with equal parts and the right total.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text and figure alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.OA.C.3` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] 45-55% odd.
+- [x] Always show "Odd" then "Even", in that order.
+- [x] "Which shows 12 as two equal groups" has exactly one choice with equal parts and the right total.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text and figure alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.OA.C.3` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
