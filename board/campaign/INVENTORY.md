@@ -33,21 +33,21 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 6 | 67 | 25 | 0 |
-| Events | 2449 | 274 | 227 | 1948 | 0 |
+| Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 87 | 139 | 208 | 0 |
 | Walkability of maps | 98 | 13 | 60 | 25 | 0 |
 | Actions | 87 | 3 | 29 | 25 | 30 |
 | Conditions | 39 | 0 | 8 | 5 | 26 |
 | Mechanics | 17 | 0 | 7 | 9 | 1 |
-| Screens | 20 | 0 | 4 | 7 | 9 |
+| Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
 | Cutscenes | 16 | 4 | 0 | 12 | 0 |
-| Encounter tables | 18 | 2 | 9 | 7 | 0 |
+| Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 2 | 0 | 6 | 0 |
 | Items | 73 | 6 | 8 | 59 | 0 |
-| Monsters | 261 | 219 | 27 | 15 | 0 |
+| Monsters | 261 | 261 | 0 | 0 | 0 |
 | Techniques | 235 | 37 | 190 | 8 | 0 |
 | Statuses | 30 | 0 | 0 | 28 | 2 |
 | Music | 13 | 12 | 0 | 0 | 1 |
@@ -105,7 +105,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | flower_petshop | differs, placeholder map | 174 | 16 | 0 / 0 / 16 | 17 extra, 12 lost, 0 trapped | 2 |
 | flower_house1 | differs, placeholder map | 136 | 7 | 0 / 1 / 6 | 8 extra, 6 lost, 0 trapped | 1 |
 | flower_house2 | differs, placeholder map | 70 | 7 | 0 / 3 / 4 | 8 extra, 11 lost, 0 trapped | 1 |
-| routea | differs, placeholder map | 1505 | 58 | 0 / 0 / 58 | 216 extra, 196 lost, 0 trapped | 6 |
+| routea | differs, placeholder map | 1505 | 58 | 0 / 1 / 57 | 216 extra, 196 lost, 0 trapped | 6 |
 | mansion | differs, placeholder map | 647 | 37 | 0 / 4 / 33 | 87 extra, 58 lost, 176 trapped | 9 |
 | mansion_basement | differs, placeholder map | 788 | 33 | 0 / 1 / 32 | 0 extra, 263 lost, 0 trapped | 2 |
 | mansion_top | differs, placeholder map | 673 | 32 | 0 / 1 / 31 | 0 extra, 221 lost, 2 trapped | 4 |
@@ -118,7 +118,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | nimrod_middle | differs, placeholder map | 484 | 38 | 0 / 1 / 37 | 32 extra, 131 lost, 0 trapped | 4 |
 | nimrod_top | differs, placeholder map | 506 | 23 | 0 / 1 / 22 | 0 extra, 205 lost, 0 trapped | 2 |
 | routed | missing |  | 10 |  |  |  |
-| dryadsgrove | differs, placeholder map | 2583 | 102 | 1 / 1 / 100 | 0 extra, 407 lost, 1 trapped | 9 |
+| dryadsgrove | differs, placeholder map | 2583 | 102 | 1 / 2 / 99 | 0 extra, 407 lost, 1 trapped | 9 |
 | route5 | differs, placeholder map | 2061 | 48 | 1 / 2 / 45 | 0 extra, 541 lost, 0 trapped | 2 |
 | timber_town | differs, placeholder map | 2416 | 44 | 1 / 9 / 34 | 362 extra, 363 lost, 1 trapped | 20 |
 | timber_center | differs, placeholder map | 183 | 3 | 0 / 2 / 1 | 22 extra, 0 lost, 0 trapped | 1 |
@@ -160,7 +160,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | radiotower | missing |  | 13 |  |  |  |
 | routee | missing |  | 16 |  |  |  |
 | routeb | differs, placeholder map | 1599 | 23 | 1 / 2 / 20 | 361 extra, 126 lost, 0 trapped | 3 |
-| datacenter | differs, placeholder map | 530 | 53 | 0 / 3 / 50 | 0 extra, 155 lost, 0 trapped | 1 |
+| datacenter | differs, placeholder map | 530 | 53 | 0 / 4 / 49 | 0 extra, 155 lost, 0 trapped | 1 |
 | timber_walledgarden1 | missing |  | 29 |  |  |  |
 | timber_walledgarden2 | missing |  | 26 |  |  |  |
 
@@ -275,7 +275,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | access_pc | differs | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more | Shows one line of text. No kennel, locker or withdraw and deposit. |
 | add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
 | add_item | unverified | 80 | paper_town, cotton_town, cotton_cafe and 23 more |  |
-| add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | Takes a variable name for the monster. Money and exp arguments are ignored. |
+| add_monster | differs | 641 | paper_town, cotton_town, cotton_cafe and 47 more | Keeps the exp and money factors on the monster, but rewards do not use them yet (0249). |
 | add_step_tracker | missing | 2 | every map | Registered, but only logs a warning. |
 | add_tech | missing | 12 | dojo2 | Not registered. An event that names it breaks. |
 | add_tracker | missing | 7 | cotton_town, leather_town, flower_city and 2 more | Not registered. An event that names it breaks. |
@@ -299,7 +299,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | create_npc | differs | 534 | paper_scoop, downstairs, paper_town and 89 more | Ignores the wander argument. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
-| evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Item morphs are guessed from level. |
+| evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
 | format_variable | differs | 10 | leather_gym, every map, clinics | Knows int and float, not -int. |
 | get_party_monster | differs | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Upstream stores the party's ids in iid_slot_0 and up. Ours reads other arguments and stores one variable. |
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
@@ -319,7 +319,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | missing | 1 | route3 | Not registered. An event that names it breaks. |
 | quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
-| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables are partly made up. Battle background comes from the map entry, not set_environment. |
+| random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). Battle background comes from the map entry, not set_environment. |
 | random_integer | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | remove_collision | missing | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more | Not registered. An event that names it breaks. |
 | remove_monster | differs | 4 | nimrod_middle, dryadsgrove, every map and 1 more | No monster from a variable. |
@@ -436,7 +436,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | choice-menu | unverified | translatedDialogChoice.ts |
 | pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
-| monster-info | unverified | MonsterInfoScene |
+| monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. ENTER does not close it. |
 | bag | differs | BagScene has no use for key items, morphs or technique machines. |
 | journal | unverified | JournalScene |
 | shop | differs | ShopScene sells and buys items. No monster shop. |
@@ -1466,24 +1466,24 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
-| spyder_route1 | differs | route1 | db/encounter/spyder_route1.yaml | 6 rows missing, 3 rows not upstream |
+| spyder_route1 | matches | route1 | db/encounter/spyder_route1.yaml |  |
 | spyder_route2 | matches | route2 | db/encounter/spyder_route2.yaml |  |
-| spyder_citypark | differs | citypark | db/encounter/spyder_citypark.yaml | 8 rows missing, 5 rows not upstream |
-| spyder_route3 | differs | route3 | db/encounter/spyder_route3.yaml | 8 rows missing, 4 rows not upstream |
-| spyder_route3_desert | missing | route3 | db/encounter/spyder_route3_desert.yaml |  |
-| spyder_route4 | differs | route4 | db/encounter/spyder_route4.yaml | 8 rows missing, 4 rows not upstream |
-| spyder_routea | missing | routea | db/encounter/spyder_routea.yaml |  |
-| spyder_mansion | differs | mansion_basement | db/encounter/spyder_mansion.yaml | 8 rows missing, 3 rows not upstream |
-| spyder_dryadsgrove | missing | dryadsgrove | db/encounter/spyder_dryadsgrove.yaml |  |
-| spyder_route5 | differs | route5 | db/encounter/spyder_route5.yaml | 5 rows missing, 3 rows not upstream |
-| spyder_routeb | missing | tunnel_below | db/encounter/spyder_routeb.yaml |  |
-| spyder_route6 | differs | route6 | db/encounter/spyder_route6.yaml | 6 rows missing, 3 rows not upstream |
-| spyder_greenwash | missing | greenwash_greenhouse | db/encounter/spyder_greenwash.yaml |  |
-| spyder_dragonscave | missing | dragonscave | db/encounter/spyder_dragonscave.yaml |  |
-| spyder_cotton_tunnel | differs | cotton_tunnel | db/encounter/spyder_cotton_tunnel.yaml | 4 rows missing, 4 rows not upstream |
+| spyder_citypark | matches | citypark | db/encounter/spyder_citypark.yaml |  |
+| spyder_route3 | matches | route3 | db/encounter/spyder_route3.yaml |  |
+| spyder_route3_desert | matches | route3 | db/encounter/spyder_route3_desert.yaml |  |
+| spyder_route4 | matches | route4 | db/encounter/spyder_route4.yaml |  |
+| spyder_routea | matches | routea | db/encounter/spyder_routea.yaml |  |
+| spyder_mansion | matches | mansion_basement | db/encounter/spyder_mansion.yaml |  |
+| spyder_dryadsgrove | matches | dryadsgrove | db/encounter/spyder_dryadsgrove.yaml |  |
+| spyder_route5 | matches | route5 | db/encounter/spyder_route5.yaml |  |
+| spyder_routeb | matches | tunnel_below | db/encounter/spyder_routeb.yaml |  |
+| spyder_route6 | matches | route6 | db/encounter/spyder_route6.yaml |  |
+| spyder_greenwash | matches | greenwash_greenhouse | db/encounter/spyder_greenwash.yaml |  |
+| spyder_dragonscave | matches | dragonscave | db/encounter/spyder_dragonscave.yaml |  |
+| spyder_cotton_tunnel | matches | cotton_tunnel | db/encounter/spyder_cotton_tunnel.yaml |  |
 | spyder_omnichannel | matches | omnichannel1 | db/encounter/spyder_omnichannel.yaml |  |
-| spyder_datacenter | differs | datacenter | db/encounter/spyder_datacenter.yaml | 3 rows missing, 3 rows not upstream |
-| spyder_routec | missing | every map | db/encounter/spyder_routec.yaml |  |
+| spyder_datacenter | matches | datacenter | db/encounter/spyder_datacenter.yaml |  |
+| spyder_routec | matches | every map | db/encounter/spyder_routec.yaml |  |
 
 ## Shops
 
@@ -1582,11 +1582,11 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 
 | Slug | Status | First met | Upstream source | Notes |
 | --- | --- | --- | --- | --- |
-| budaye | differs | paper_scoop | db/monster/budaye.yaml | evolutions: upstream bamboon by other means frondly by other means, ours bamboon@20 frondly@20 |
-| dollfin | differs | paper_scoop | db/monster/dollfin.yaml | evolutions: upstream bigfin by other means delfeco by other means sharpfin by other means, ours bigfin@20 delfeco@20 sharpfin@20 |
-| grintot | differs | paper_scoop | db/monster/grintot.yaml | evolutions: upstream grinflare by other means grintrock by other means, ours grinflare@20 grintrock@20 |
-| ignibus | differs | paper_scoop | db/monster/ignibus.yaml | evolutions: upstream embazook by other means eruptibus by other means, ours embazook@20 eruptibus@20 |
-| memnomnom | differs | paper_scoop | db/monster/memnomnom.yaml | evolutions: upstream mauai by other means miaownolith by other means pyraminx by other means, ours mauai@20 miaownolith@20 pyraminx@20 |
+| budaye | matches | paper_scoop | db/monster/budaye.yaml |  |
+| dollfin | matches | paper_scoop | db/monster/dollfin.yaml |  |
+| grintot | matches | paper_scoop | db/monster/grintot.yaml |  |
+| ignibus | matches | paper_scoop | db/monster/ignibus.yaml |  |
+| memnomnom | matches | paper_scoop | db/monster/memnomnom.yaml |  |
 | rockitten | matches | paper_town | db/monster/rockitten.yaml |  |
 | lambert | matches | paper_town | db/monster/lambert.yaml |  |
 | nut | matches | paper_town | db/monster/nut.yaml |  |
@@ -1605,20 +1605,20 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | aardorn | matches | route2 | db/monster/aardorn.yaml |  |
 | cataspike | matches | route2 | db/monster/cataspike.yaml |  |
 | shybulb | matches | citypark | db/monster/shybulb.yaml |  |
-| squabbit | differs | citypark | db/monster/squabbit.yaml | catch rate: upstream 100, ours 150, moves missing: thunderball@1 shadow_boxing@1 quicksand@4 fledgling@7 one_two@13 stampede@25 electrical_storm@28 snowstorm@31 energy_beam@40, moves not upstream: scratch@1 pounce@4 body_slam@9, evolutions: upstream rabbitosaur@18, ours none |
+| squabbit | matches | citypark | db/monster/squabbit.yaml |  |
 | sumchon | matches | leather_gym | db/monster/sumchon.yaml |  |
 | boxali | matches | leather_gym | db/monster/boxali.yaml |  |
 | rockat | matches | route3 | db/monster/rockat.yaml |  |
 | forturtle | matches | route3 | db/monster/forturtle.yaml |  |
 | grinflare | matches | route3 | db/monster/grinflare.yaml |  |
-| pythwire | differs | route3 | db/monster/pythwire.yaml | types: upstream lightning,metal, ours lightning, catch rate: upstream 100, ours 70, moves missing: strike@1 surge@1 viper@4 radiance@7 constrict@13, moves not upstream: bite@1 psybeam@5 fireball@10 and 1 more |
+| pythwire | matches | route3 | db/monster/pythwire.yaml |  |
 | elofly | matches | route3 | db/monster/elofly.yaml |  |
 | propellercat | matches | route3 | db/monster/propellercat.yaml |  |
 | weavifly | matches | route3 | db/monster/weavifly.yaml |  |
 | nudiflot_male | matches | route3 | db/monster/nudiflot_male.yaml |  |
 | nudiflot_female | matches | route3 | db/monster/nudiflot_female.yaml |  |
-| foofle | differs | route3 | db/monster/foofle.yaml | catch rate: upstream 100, ours 180, moves missing: spit_poison@1 hammerhead@1 refresh@4 lust@7 ice_claw@13 crystal@16 assault@19 nest@25 avalanche@28 mystic_blending@31 platinum@37 stonehenge@40, moves not upstream: tackle@1 wing_attack@5 psybeam@10 |
-| botbot | differs | wayfarer_inn1 | db/monster/botbot.yaml | evolutions: upstream av8r by other means b_ver_1 by other means k9 by other means mrmoswitch by other means picc by other means, ours av8r@20 b_ver_1@20 k9@20 mrmoswitch@20 picc@20 |
+| foofle | matches | route3 | db/monster/foofle.yaml |  |
+| botbot | matches | wayfarer_inn1 | db/monster/botbot.yaml |  |
 | mrmoswitch | matches | wayfarer_inn1 | db/monster/mrmoswitch.yaml |  |
 | lapinou | matches | wayfarer_inn1 | db/monster/lapinou.yaml |  |
 | cairfrey | matches | wayfarer_inn1 | db/monster/cairfrey.yaml |  |
@@ -1627,7 +1627,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | picc | matches | wayfarer_inn2 | db/monster/picc.yaml |  |
 | b_ver_1 | matches | wayfarer_inn2 | db/monster/b_ver_1.yaml |  |
 | puparmor | matches | route4 | db/monster/puparmor.yaml |  |
-| rabbitosaur | differs | route4 | db/monster/rabbitosaur.yaml | moves missing: thunderball@1 shadow_boxing@1 quicksand@4 fledgling@7 one_two@13 stampede@25 electrical_storm@28 snowstorm@31 burrow_blast@37 energy_beam@43, moves not upstream: tackle@1 pounce@7 body_slam@13 rock_throw@25 |
+| rabbitosaur | matches | route4 | db/monster/rabbitosaur.yaml |  |
 | cowpignon | matches | route4 | db/monster/cowpignon.yaml |  |
 | k9 | matches | route4 | db/monster/k9.yaml |  |
 | katapill | matches | route4 | db/monster/katapill.yaml |  |
@@ -1638,7 +1638,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | foxfire | matches | flower_city | db/monster/foxfire.yaml |  |
 | hampotamos | matches | flower_city | db/monster/hampotamos.yaml |  |
 | pharfan | matches | flower_city | db/monster/pharfan.yaml |  |
-| vivipere | differs | flower_petshop | db/monster/vivipere.yaml | evolutions: upstream vivicinder by other means vividactil by other means viviphyta by other means vivisource@24 viviteel@24 vivitrans by other means vivitron@26, ours vivicinder@24 vividactil@24 viviphyta@24 vivisource@24 viviteel@24 vivitrans@24 vivitron@26 |
+| vivipere | matches | flower_petshop | db/monster/vivipere.yaml |  |
 | viviphyta | matches | routea | db/monster/viviphyta.yaml |  |
 | sapsnap | matches | routea | db/monster/sapsnap.yaml |  |
 | trapsnap | matches | routea | db/monster/trapsnap.yaml |  |
@@ -1647,9 +1647,9 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | tarpeur | matches | routea | db/monster/tarpeur.yaml |  |
 | sharpfin | matches | routea | db/monster/sharpfin.yaml |  |
 | shammer | matches | routea | db/monster/shammer.yaml |  |
-| djinnbo | differs | mansion | db/monster/djinnbo.yaml | types: upstream fire,shadow, ours fire, catch rate: upstream 100, ours 80, moves missing: petrify@1 fire_ball@1 fire_claw@4 saber@7 nest@13 tinder@16 lava@19 give_all@25 magma@28 wall_fire@31 flamethrower@37 thunderclap@40 shadow_blast@40, moves not upstream: glare@1 psybeam@5 fireball@10 |
+| djinnbo | matches | mansion | db/monster/djinnbo.yaml |  |
 | ghosteeth | matches | mansion | db/monster/ghosteeth.yaml |  |
-| polyrock | differs | mansion_basement | db/monster/polyrock.yaml | types: upstream earth,heroic, ours earth, catch rate: upstream 100, ours 130, moves missing: punch@1 hammerhead@1 invictus@4 ram@7 fester@13 avalanche@16 assault@19 thunderclap@25 pit@28 meltdown@31 all_in@37 one_two@40, moves not upstream: tackle@1 harden@3 rock_throw@4 body_slam@9 |
+| polyrock | matches | mansion_basement | db/monster/polyrock.yaml |  |
 | rosarin | matches | mansion_basement | db/monster/rosarin.yaml |  |
 | gectile | matches | mansion_top | db/monster/gectile.yaml |  |
 | av8r | matches | mansion_top | db/monster/av8r.yaml |  |
@@ -1657,7 +1657,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | flounce | matches | dojo2 | db/monster/flounce.yaml |  |
 | volconey | matches | dojo2 | db/monster/volconey.yaml |  |
 | prophetoise | matches | dojo2 | db/monster/prophetoise.yaml |  |
-| duggot | differs | dojo2 | db/monster/duggot.yaml | evolutions: upstream breem by other means, ours breem@18 |
+| duggot | matches | dojo2 | db/monster/duggot.yaml |  |
 | drashimi | matches | dojo2 | db/monster/drashimi.yaml |  |
 | coppi | matches | dojo2 | db/monster/coppi.yaml |  |
 | vigueur | matches | dojo2 | db/monster/vigueur.yaml |  |
@@ -1682,7 +1682,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | urcine | matches | dojo3 | db/monster/urcine.yaml |  |
 | flambear | matches | dojo3 | db/monster/flambear.yaml |  |
 | boltnu | matches | dojo3 | db/monster/boltnu.yaml |  |
-| tourbidi | differs | dojo3 | db/monster/tourbidi.yaml | catch rate: upstream 100, ours 150, moves missing: solar_synthesis@1 pollen_blast@1 sleeping_powder@4 walls@7 midnight_mantle@13 web@16 phantasmal_force@19 ring@25 ants@28 stabilo@31 one_two@37 all_in@40, moves not upstream: water_gun@1 psybeam@5 tackle@10 |
+| tourbidi | matches | dojo3 | db/monster/tourbidi.yaml |  |
 | sampsage | matches | dojo4 | db/monster/sampsage.yaml |  |
 | sampsack | matches | dojo4 | db/monster/sampsack.yaml |  |
 | tigrock | matches | nimrod_bottom | db/monster/tigrock.yaml |  |
@@ -1692,13 +1692,13 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | dark_robo | matches | nimrod_middle | db/monster/dark_robo.yaml |  |
 | vivitrans | matches | dryadsgrove | db/monster/vivitrans.yaml |  |
 | nudimind | matches | dryadsgrove | db/monster/nudimind.yaml |  |
-| noctalo | differs | dryadsgrove | db/monster/noctalo.yaml | moves missing: font@28 |
+| noctalo | matches | dryadsgrove | db/monster/noctalo.yaml |  |
 | vivicinder | matches | dryadsgrove | db/monster/vivicinder.yaml |  |
 | masknake | matches | dryadsgrove | db/monster/masknake.yaml |  |
 | criniotherme | matches | dryadsgrove | db/monster/criniotherme.yaml |  |
 | vivitron | matches | dryadsgrove | db/monster/vivitron.yaml |  |
 | exapode | matches | dryadsgrove | db/monster/exapode.yaml |  |
-| dandylion | differs | dryadsgrove | db/monster/dandylion.yaml | catch rate: upstream 70, ours 100, moves missing: pollen_blast@1 solar_synthesis@1 sylvan@4 fester@7 sleeping_powder@13 energy_claws@25 one_two@28 all_in@31, moves not upstream: tackle@1 vine_whip@4 leaf_storm@9 body_slam@14 |
+| dandylion | matches | dryadsgrove | db/monster/dandylion.yaml |  |
 | allagon | matches | dryadsgrove | db/monster/allagon.yaml |  |
 | araignee | matches | dryadsgrove | db/monster/araignee.yaml |  |
 | wolffsky | matches | dryadsgrove | db/monster/wolffsky.yaml |  |
@@ -1712,9 +1712,9 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | zunna | matches | scoop3 | db/monster/zunna.yaml |  |
 | abesnaki | matches | scoop3 | db/monster/abesnaki.yaml |  |
 | cochini | matches | scoop4 | db/monster/cochini.yaml |  |
-| noctula | differs | tunnel_below | db/monster/noctula.yaml | moves missing: font@28 |
-| pipis | differs | tunnel_below | db/monster/pipis.yaml | types: upstream sky,normal, ours sky, catch rate: upstream 100, ours 220, moves missing: rot@1 splinter@1 overfeed@4 peck@7 take_cover@13 all_in@25 blossom@28 one_two@31, moves not upstream: tackle@1 water_gun@5 pounce@10 and 1 more |
-| strella | differs | tunnel_below | db/monster/strella.yaml | types: upstream sky,normal, ours sky, catch rate: upstream 70, ours 80, moves missing: rot@1 splinter@1 overfeed@4 peck@7 take_cover@13 all_in@25 blossom@28 one_two@31 shadow_blast@55, moves not upstream: glare@1 psybeam@5 fireball@10 |
+| noctula | matches | tunnel_below | db/monster/noctula.yaml |  |
+| pipis | matches | tunnel_below | db/monster/pipis.yaml |  |
+| strella | matches | tunnel_below | db/monster/strella.yaml |  |
 | enduros | matches | route6 | db/monster/enduros.yaml |  |
 | cateye | matches | candy_house2 | db/monster/cateye.yaml |  |
 | tumblebee | matches | candy_inn2 | db/monster/tumblebee.yaml |  |
@@ -1724,7 +1724,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | foxko | matches | greenwash | db/monster/foxko.yaml |  |
 | agnsher | matches | greenwash | db/monster/agnsher.yaml |  |
 | tikorch | matches | greenwash | db/monster/tikorch.yaml |  |
-| coleorus | differs | greenwash | db/monster/coleorus.yaml | types: upstream lightning,wood, ours lightning, catch rate: upstream 100, ours 110, moves missing: air_chain@1 buzz@1 fluff_up@4 battery_discharge@7 web@13 caustic_spray@16 cat_calling@19 clairaudience@25 avalanche@28 chameleon@31 needle@37 fester@40, moves not upstream: vine_whip@1 leaf_storm@5 body_slam@10 |
+| coleorus | matches | greenwash | db/monster/coleorus.yaml |  |
 | exclawvate | matches | candy_hospital1 | db/monster/exclawvate.yaml |  |
 | taupypus | matches | candy_hospital1 | db/monster/taupypus.yaml |  |
 | snaki | matches | candy_hospital1 | db/monster/snaki.yaml |  |
@@ -1752,7 +1752,7 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | mk01_beta | matches | radiotower | db/monster/mk01_beta.yaml |  |
 | windeye | matches | routee | db/monster/windeye.yaml |  |
 | dune_pincher | matches | routee | db/monster/dune_pincher.yaml |  |
-| dinoflop | differs | routee | db/monster/dinoflop.yaml | catch rate: upstream 100, ours 160, moves missing: boulder@1 ram@1 rock@4 thunderball@7 mudslide@13 fume@16 air_chain@19 stampede@25 clamp_on@28 electroplate@31 breathe_fire@37 stonehenge@40, moves not upstream: tackle@1 body_slam@5 rock_throw@10 |
+| dinoflop | matches | routee | db/monster/dinoflop.yaml |  |
 | dracune | matches | routeb | db/monster/dracune.yaml |  |
 | pantherafira | matches | routeb | db/monster/pantherafira.yaml |  |
 | fluttaflap | matches | routeb | db/monster/fluttaflap.yaml |  |
@@ -1764,8 +1764,8 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | sadito | matches | datacenter | db/monster/sadito.yaml |  |
 | happito | matches | datacenter | db/monster/happito.yaml |  |
 | neutrito | matches | datacenter | db/monster/neutrito.yaml |  |
-| ouroboutlet | differs | datacenter | db/monster/ouroboutlet.yaml | types: upstream lightning,metal, ours lightning, catch rate: upstream 70, ours 60, moves missing: strike@1 surge@1 viper@4 radiance@7 constrict@13 amnesia@19 shuriken@25 electrical_storm@28, moves not upstream: bite@1 fireball@5 body_slam@10 |
-| sockeserp | differs | datacenter | db/monster/sockeserp.yaml | types: upstream lightning,metal, ours lightning, catch rate: upstream 70, ours 75, moves missing: strike@1 surge@1 viper@4 radiance@7 constrict@13 perfect_cut@19 rust_bomb@25 blade@28, moves not upstream: tackle@1 fireball@5 rock_throw@10 |
+| ouroboutlet | matches | datacenter | db/monster/ouroboutlet.yaml |  |
+| sockeserp | matches | datacenter | db/monster/sockeserp.yaml |  |
 | blasdoor | matches | datacenter | db/monster/blasdoor.yaml |  |
 | tetrchimp | matches | timber_walledgarden1 | db/monster/tetrchimp.yaml |  |
 | apeoro | matches | timber_walledgarden1 | db/monster/apeoro.yaml |  |
@@ -1779,18 +1779,18 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | moloch | matches | every map | db/monster/moloch.yaml |  |
 | squink | matches | flower_petshop | db/monster/squink.yaml |  |
 | potturmeist | matches | flower_petshop | db/monster/potturmeist.yaml |  |
-| fuzzlet | differs | flower_petshop | db/monster/fuzzlet.yaml | evolutions: upstream fuzzina by other means, ours fuzzina@20 |
+| fuzzlet | matches | flower_petshop | db/monster/fuzzlet.yaml |  |
 | woodoor | matches | flower_petshop | db/monster/woodoor.yaml |  |
 | ziggurat | matches | flower_petshop | db/monster/ziggurat.yaml |  |
-| pawsand | missing | route3 | db/monster/pawsand.yaml |  |
-| seirein | missing | route3 | db/monster/seirein.yaml |  |
-| tumblequill | missing | route3 | db/monster/tumblequill.yaml |  |
+| pawsand | matches | route3 | db/monster/pawsand.yaml |  |
+| seirein | matches | route3 | db/monster/seirein.yaml |  |
+| tumblequill | matches | route3 | db/monster/tumblequill.yaml |  |
 | baoby | matches | route3 | db/monster/baoby.yaml |  |
-| imbrickcile | missing | route3 | db/monster/imbrickcile.yaml |  |
-| caper | missing | route4 | db/monster/caper.yaml |  |
+| imbrickcile | matches | route3 | db/monster/imbrickcile.yaml |  |
+| caper | matches | route4 | db/monster/caper.yaml |  |
 | anoleaf | matches | routea | db/monster/anoleaf.yaml |  |
-| toufigel | differs | tunnel_below | db/monster/toufigel.yaml | catch rate: upstream 100, ours 180, moves missing: ice_claw@1 icicle_spear@1 snowball@4 ram@7 sand_spray@13 avalanche@16 snowstorm@19 evasion@25 biting_winds@28 earthquake@31 greenstone@37 mending@40, moves not upstream: scratch@1 wing_attack@5 psybeam@10 |
-| dandicub | differs | route6 | db/monster/dandicub.yaml | catch rate: upstream 100, ours 220, moves missing: pollen_blast@1 solar_synthesis@1 sylvan@4 fester@7 sleeping_powder@13 energy_claws@25 one_two@28 all_in@31, moves not upstream: tackle@1 vine_whip@4 leaf_storm@9 |
+| toufigel | matches | tunnel_below | db/monster/toufigel.yaml |  |
+| dandicub | matches | route6 | db/monster/dandicub.yaml |  |
 | bursa | matches | greenwash_greenhouse | db/monster/bursa.yaml |  |
 | furnursus | matches | cotton_tunnel | db/monster/furnursus.yaml |  |
 | metesaur | matches | cotton_tunnel | db/monster/metesaur.yaml |  |
@@ -1827,22 +1827,22 @@ Fought, met wild, given, traded or sold in the campaign, with everything they ev
 | hectapod | matches | flower_petshop | db/monster/hectapod.yaml |  |
 | potturney | matches | flower_petshop | db/monster/potturney.yaml |  |
 | fuzzina | matches | flower_petshop | db/monster/fuzzina.yaml |  |
-| knightsand | missing | route3 | db/monster/knightsand.yaml |  |
-| bishosand | missing | route3 | db/monster/bishosand.yaml |  |
-| rooksand | missing | route3 | db/monster/rooksand.yaml |  |
-| loliferno | missing | route3 | db/monster/loliferno.yaml |  |
-| spirain | missing | route3 | db/monster/spirain.yaml |  |
-| tumbledillo | missing | route3 | db/monster/tumbledillo.yaml |  |
-| bricgard | missing | route3 | db/monster/bricgard.yaml |  |
-| crankus | missing | route4 | db/monster/crankus.yaml |  |
+| knightsand | matches | route3 | db/monster/knightsand.yaml |  |
+| bishosand | matches | route3 | db/monster/bishosand.yaml |  |
+| rooksand | matches | route3 | db/monster/rooksand.yaml |  |
+| loliferno | matches | route3 | db/monster/loliferno.yaml |  |
+| spirain | matches | route3 | db/monster/spirain.yaml |  |
+| tumbledillo | matches | route3 | db/monster/tumbledillo.yaml |  |
+| bricgard | matches | route3 | db/monster/bricgard.yaml |  |
+| crankus | matches | route4 | db/monster/crankus.yaml |  |
 | qetzlrokilus | matches | cotton_tunnel | db/monster/qetzlrokilus.yaml |  |
 | gryfix | matches | wayfarer_inn2 | db/monster/gryfix.yaml |  |
 | bugnin | matches | route4 | db/monster/bugnin.yaml |  |
 | gladiatorbug | matches | route4 | db/monster/gladiatorbug.yaml |  |
 | ninjasmine | matches | mansion_basement | db/monster/ninjasmine.yaml |  |
 | tobishimi | matches | dojo2 | db/monster/tobishimi.yaml |  |
-| tornicane | missing | route3 | db/monster/tornicane.yaml |  |
-| brickhemoth | missing | route3 | db/monster/brickhemoth.yaml |  |
+| tornicane | matches | route3 | db/monster/tornicane.yaml |  |
+| brickhemoth | matches | route3 | db/monster/brickhemoth.yaml |  |
 
 ## Techniques
 

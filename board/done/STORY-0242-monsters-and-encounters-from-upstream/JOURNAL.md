@@ -76,3 +76,7 @@ Experience is unchanged. STORY-0249 now asks for upstream's formula, with the re
 
 Rebased on STORY-0243 (music and sound). Its sound list still had the old species, and its test failed, so
 `scripts/import-audio.ts` ran again: calls for the 15 new monsters, three more sound files, all credited.
+
+## 2026-12-30: second review, PASS
+
+The three todos hold. See QA.md. The chance of a run step in a dungeon is now a criterion of STORY-0289.

@@ -24,3 +24,7 @@ Differences from upstream, on purpose:
 Not changed: ENTER does not close the page, and upstream's confirm key does. It did not before either.
 
 Not checked: other window sizes than the 1024x600 of the harness.
+
+## 2026-12-30: review, PASS
+
+See QA.md. ENTER closing the page is now a criterion of STORY-0404. No code changed.

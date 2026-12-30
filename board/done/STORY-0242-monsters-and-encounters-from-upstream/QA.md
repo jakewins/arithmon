@@ -1,6 +1,25 @@
 # QA: Monsters and encounters from upstream
 
-**Verdict: NEEDS FIX**
+**Verdict: PASS** (second review, 2026-12-30)
+
+## Second review
+
+| Todo | Result | Evidence |
+|------|--------|----------|
+| 01 dungeon zones, upstream | pass | own script, key held in cotton_tunnel and datacenter: 16 rolls in a walked step (141 of 1,500 steps met one, 9.4%), 9 in a run step (79 of 1,500, 5.3%; 65 of 1,200, 5.4%) |
+| 01 dungeon zones, ours | pass | arrow keys held in the browser: cotton_tunnel 90 of 1,017 steps, dragons_cave 99 of 1,038, datacenter 100 of 990, omnichannel1 88 of 1,083. Together 377 of 4,128, 9.1%; the rule says 9.2% |
+| 01 outdoors | pass | Route 1 by day 111 of 977 (11.4%), Route 2 by night 110 of 981 (11.2%); upstream 11% |
+| 01 running | noted | a run step will keep 9.2% once STORY-0400 lands. Now a criterion of STORY-0289 |
+| 02 info page | pass | STORY-0403 |
+| 03 credits | pass | each exception agrees with ATTRIBUTIONS.md. 192 of 261 battle sheets have no entry there. Rockitten is one: its entry is for the overworld sprites only. CREDITS.md makes no claim for them |
+| Sound list | pass | against main: 159 sounds and 222 technique sounds unchanged, 3 added, the calls of the 246 kept monsters unchanged. The 3 files equal upstream's and have a licence there. No `sf3` file |
+
+Format, lint, tsc and 587 tests pass after a rebase on main ef53ba0.
+
+Not checked: running in our game, which does not exist on this branch; the zones' rectangles (map stories); the
+sounds by ear.
+
+## First review: NEEDS FIX
 
 - Baselines: baseline/monster/{rockitten,budaye,squabbit}, baseline/mechanic/random-encounters (upstream c6b44db1)
 - Our commit: 7e83551, rebased on main 8c3d5ea
