@@ -39,7 +39,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Actions | 87 | 28 | 27 | 22 | 10 |
 | Conditions | 39 | 9 | 9 | 4 | 17 |
 | Mechanics | 19 | 6 | 8 | 5 | 0 |
-| Screens | 22 | 3 | 9 | 7 | 3 |
+| Screens | 22 | 3 | 10 | 7 | 2 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -425,16 +425,16 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | What we found |
 | --- | --- | --- |
-| title | unverified | TitleScene. Load, Autosave and the tune as upstream. |
+| title | differs | IntroScene, TitleScene and OptionsScene, as baseline/ui/title and options. No Battle, Minigame, Exit, keys or language. Shows the names of the game. |
 | character-creation | differs | baseline/event/new-game. No question about the campaign, because there is only spyder. |
 | dialog | matches | baseline/ui/dialog-box |
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Load, Options (sound only) and Close. Upstream adds missions, phone and player card. |
+| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first. The player card (0411), phone (0265) and missions (0275) are missing. |
 | party | unverified | PartyScreen |
 | monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. |
-| bag | differs | BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items. |
+| bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | unverified | JournalScene |
 | shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
 | combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |

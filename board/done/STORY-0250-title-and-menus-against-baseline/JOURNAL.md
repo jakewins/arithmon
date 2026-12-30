@@ -122,3 +122,8 @@ journal in the menu until that talk, as upstream.
 `qa/text-substitution.ts` failed twice while another script ran, and passed three times alone.
 
 The inventory was not regenerated, because the story does not pass yet.
+
+## 2026-12-30: review passed
+
+LOAD stays as upstream has it, by the coordinator's decision; QA.md has the finding. The todo is gone. Rebased on `main`
+1f2727b, repeated the title, the sound and five scripts, and regenerated the inventory.

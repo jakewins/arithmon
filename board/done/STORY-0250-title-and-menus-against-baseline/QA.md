@@ -1,15 +1,15 @@
 # QA: Title, pause menu and options
 
-**Verdict: NEEDS FIX.** The four baselines pass. LOAD in the pause menu breaks the coordinator's extra rule that mashing
-never loses unsaved play: `todos/open/load-from-the-menu-asks-first.md`.
+**Verdict: PASS**
 
 - Baseline: baseline/ui/title, baseline/ui/pause-menu, baseline/ui/options, baseline/ui/save-and-load (the title part)
-- Our commit: STORY-0250, rebased on `main` 8d8db2c (STORY-0239)
+- Our commit: STORY-0250, rebased on `main` 1f2727b
 - QA by: the reviewer agent, who did not write the change
 
-Real keys in headless Chromium, except the random mashing, which steps the game by hand. The title, the sound, the
-pictures and the checked-in scripts ran before the rebase on 0239. The menu lines, the world, the doors, the mashing and
-the unit tests ran after it.
+Real keys in headless Chromium, except the random mashing, which steps the game by hand. On 1f2727b: the title, the sound,
+the Autosave line, lost HP, the unit tests and the scripts title-screen, character-creation, bedroom-intro,
+campaign-intro-playthrough and clinic-whiteout. On 8d8db2c: the menu lines, the world, the doors and the mashing. The
+window sizes and the other checked-in scripts ran before STORY-0239 only.
 
 | Fact | Result | Evidence |
 |---|---|---|
@@ -28,7 +28,8 @@ the unit tests ran after it.
 | options B3 to B5 | pass | |
 | options B10 | not checked | |
 | save-and-load B20, B22 | pass | |
-| save-and-load B21, B23 | not checked | the autosave line was not on screen in this review |
+| save-and-load B21 Autosave | pass | qa/title-autosave.png, with a save copied into the autosave slot; it loads. An autosave alone was not tried |
+| save-and-load B23 | not checked | |
 
 ## Does mashing lose unsaved play?
 
@@ -37,6 +38,14 @@ the unit tests ran after it.
 | EXIT | no: 60 fast presses, held, each 230 ms, three keys, hangs | no | one run of three, by DOWN and then confirm |
 | LOAD | **yes, two presses** | no in three runs | no in three runs |
 | the other lines | no | no | no |
+
+## LOAD in the pause menu
+
+With a save in slot 1, confirm on LOAD and confirm on the slot load at once, and unsaved play is lost. LOAD is the line
+below SAVE. Upstream does the same, and our game has since STORY-0405.
+
+Decided by the coordinator: it stays, because the user asked for saving to work as in the original. The coordinator put a
+question before LOAD to the user. If they want it, it becomes a story of its own.
 
 ## Sound
 
