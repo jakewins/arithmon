@@ -84,6 +84,10 @@ describe("saves", () => {
     session.bills = { bill_cathedral: 100 };
     session.kennels.Kennel.monsters = [Monster.spawn("nut", 3)];
     expect(saveGame(3, here)).toBe(true);
+    // An older version in another tab stops in battle at a name in `status` that it does not know.
+    expect(
+      JSON.parse(storage.getItem("arithmon_save_3")!).player.monsters[0].status,
+    ).toBeUndefined();
 
     player.gameVariables.set("later", "yes");
     player.money = 1;

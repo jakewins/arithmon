@@ -41,8 +41,9 @@ interface SavedMonster {
   currentHp: number;
   /** Technique slugs the player has equipped (may differ from default moveset). */
   techniques: string[];
-  /** Not in saves from before the slots. */
-  /** Older saves can name statuses that we no longer have, and turns. */
+  /** The status that lasts after a battle. */
+  lastingStatus?: string;
+  /** Only in saves from before `lastingStatus`. Older versions stop at a name here that they do not know. */
   status?: { slug: string }[];
   /** Not in saves from before monsters had tastes. */
   traits?: Traits;
@@ -126,14 +127,13 @@ export type SlotContent =
   | { state: "used"; name: string; time?: string; screenshot?: string };
 
 function serializeMonster(m: Monster): SavedMonster {
-  const lasting = lastingStatus(m);
   return {
     slug: m.slug,
     level: m.level,
     totalXp: m.totalXp,
     currentHp: m.currentHp,
     techniques: m.techniques.map((t) => t.slug),
-    status: lasting ? [{ slug: lasting.slug }] : [],
+    lastingStatus: lastingStatus(m)?.slug,
     traits: m.traits,
     name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
     bond: m.bond,
@@ -193,7 +193,8 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   // Restore specific technique loadout
   const techniques = savedTechniques(s.techniques);
   if (techniques.length > 0) m.techniques = techniques;
-  for (const { slug } of s.status ?? []) {
+  const statuses = s.lastingStatus ? [s.lastingStatus] : (s.status ?? []).map(({ slug }) => slug);
+  for (const slug of statuses) {
     const name = currentStatusName(slug);
     if (STATUSES[name]) applyStatus(m, name);
   }
