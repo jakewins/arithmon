@@ -4,6 +4,8 @@ import { CENTER_X, highlightButton, markButton, type MathWidget, type WidgetHost
 
 const SYMBOLS = [">", "=", "<"] as const;
 const BUTTON_SPACING = 26;
+/** From the middle of the screen to that of a number, which has up to three digits. */
+const NUMBER_DISTANCE = 72;
 
 export function createComparison(
   host: WidgetHost,
@@ -14,8 +16,8 @@ export function createComparison(
   let typed = "";
 
   const bigBold: Phaser.Types.GameObjects.Text.TextStyle = { ...BIG_LIGHT, fontStyle: "bold" };
-  addText(scene, CENTER_X - 60, top, left, bigBold).setOrigin(0.5, 0);
-  addText(scene, CENTER_X + 60, top, right, bigBold).setOrigin(0.5, 0);
+  addText(scene, CENTER_X - NUMBER_DISTANCE, top, left, bigBold).setOrigin(0.5, 0);
+  addText(scene, CENTER_X + NUMBER_DISTANCE, top, right, bigBold).setOrigin(0.5, 0);
 
   const buttons = SYMBOLS.map((symbol, i) =>
     scene.add

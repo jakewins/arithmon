@@ -135,6 +135,7 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   // 9099 for 999 is a wrong choice. All others are checked in `2-nbt-a1.test.ts`.
   "2.NBT.A.1": 9099,
   "2.NBT.A.3": 1000,
+  "2.NBT.A.4": 999,
   "2.NBT.B.5": 100,
 };
 

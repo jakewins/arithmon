@@ -2,9 +2,10 @@ import type { GameSkill, SkillNodeId } from "../../skilltree";
 import { generate as generate2NBTA1 } from "./2-nbt-a1";
 import { generate as generate2NBTA2 } from "./2-nbt-a2";
 import { generate as generate2NBTA3 } from "./2-nbt-a3";
+import { generate as generate2NBTA4 } from "./2-nbt-a4";
 import { generate as generate2NBTB5 } from "./2-nbt-b5";
 
-export type Node2NbtId = "2.NBT.A.2" | "2.NBT.A.1" | "2.NBT.A.3" | "2.NBT.B.5";
+export type Node2NbtId = "2.NBT.A.2" | "2.NBT.A.1" | "2.NBT.A.3" | "2.NBT.A.4" | "2.NBT.B.5";
 
 export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
   {
@@ -27,6 +28,13 @@ export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
     example: "seven hundred six = ?",
     prerequisites: ["2.NBT.A.1"],
     generate: generate2NBTA3,
+  },
+  {
+    id: "2.NBT.A.4",
+    name: "Compare to 1000",
+    example: "305 ? 350",
+    prerequisites: ["2.NBT.A.1"],
+    generate: generate2NBTA4,
   },
   {
     id: "2.NBT.B.5",

@@ -242,6 +242,10 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     },
   ],
   [
+    /^Which is (greater|less),\n(\d+) or (\d+)\?$/,
+    ([, a, b], _, [, word]) => (word === "greater" ? Math.max(a, b) : Math.min(a, b)),
+  ],
+  [
     /^(?:Is this true or false\?\s+(.+) = (.+)|Is (.+) = (.+) true or false\?)$/,
     (_, __, [, ...sides]) => {
       const [left, right] = sides.filter(Boolean).map(valueOf);
@@ -401,6 +405,9 @@ export function falseStatements(text: string, answer: string): string[] {
   });
   check(new RegExp(`${n} ([<>]) ${n}`, "g"), ([a, sign, b]) => {
     return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
+  });
+  check(/(\d+) (?:hundred|ten|one)s? is (more|less) than\s(\d+)/g, ([a, word, b]) => {
+    return word === "more" ? Number(a) > Number(b) : Number(a) < Number(b);
   });
   check(/(\d+) rows of (\d+) is\s+(\d+(?: \+ \d+)*)/g, ([rows, inRow, sum]) => {
     return sum === Array(Number(rows)).fill(inRow).join(" + ");
