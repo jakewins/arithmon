@@ -79,7 +79,7 @@ campaign-intro-playthrough and paper-town-bins failed before and pass now.
 
 ## 2026-12-30: reviewed, passed
 
-Rebased on `main` 6b0133a, which has STORY-0247. QA.md has the evidence. For later stories:
+Rebased on `main` 1fa42ce, which has STORY-0247 and STORY-0237. QA.md has the evidence. For later stories:
 
 - `rescueTile` does not count characters. No known save is shut in by one, but a new blocker could do it.
 - A walk whose goal is a ledge tile never ends, because the ledge carries the character on. Check this when a story lets a trainer walk up to a player on a ledge (Citypark has 43 ledge tiles).
