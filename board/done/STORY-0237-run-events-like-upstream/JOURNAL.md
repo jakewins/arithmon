@@ -73,3 +73,11 @@ checks that the next action has not run.
   `spyder-downstairs-test` fail with the same errors on a clean copy of main 0ad9a5c, without this story. They read the player
   after the map key changes and before the new scene has one. `paper-town-bins-test`, `route2-billie-test` and
   `route2-trainers-test` fail as noted above. `math-variants` needs arguments and was not run.
+
+## 2026-12-30, reviewer, second review: PASS
+
+See "Second review" in `QA.md`. The builder's table of events that wait without a lock holds for the ones a player meets
+first. Those left alone match upstream. Rebased on main 39b81f7 (import lines in `save.ts` and `save.test.ts`).
+
+The criterion on the `qa/` scripts stays open: `paper-town-bins-test` and `campaign-intro-playthrough` fail on main too. The same
+scenes, played with real keys from New Game to Route 1, passed in the first review.

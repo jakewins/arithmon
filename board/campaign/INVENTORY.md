@@ -36,9 +36,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 274 | 230 | 1945 | 0 |
 | Doors | 434 | 87 | 139 | 208 | 0 |
 | Walkability of maps | 98 | 13 | 60 | 25 | 0 |
-| Actions | 87 | 7 | 31 | 25 | 24 |
-| Conditions | 39 | 0 | 9 | 5 | 25 |
-| Mechanics | 17 | 0 | 7 | 9 | 1 |
+| Actions | 87 | 9 | 30 | 25 | 23 |
+| Conditions | 39 | 2 | 8 | 4 | 25 |
+| Mechanics | 17 | 2 | 6 | 8 | 1 |
 | Screens | 20 | 0 | 5 | 7 | 8 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
@@ -305,8 +305,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
 | get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | Always takes the first monster. Upstream opens a picker, with an optional filter. |
 | info | differs | 1 | clinics | Sets `level`, upstream sets `info_level`. |
-| load_yaml | differs | 5 | healing_center, leather_center, flower_center and 2 more | A file loads once per session, so its events are gone the second time you enter a map. |
-| lock_controls | unverified | 234 | bedroom, paper_scoop, paper_town and 60 more |  |
+| load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
+| lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
 | modify_bill | differs | 3 | clinics | No amount from a variable. |
 | modify_money | differs | 17 | cotton_artshop, leather_museum, dojo1 and 2 more | No amount from a variable. |
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
@@ -349,7 +349,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
-| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack is a silent no-op. Names match without case but dragonscave and dryadsgrove do not resolve. |
+| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve. |
 | translated_dialog | differs | 1006 | bedroom, paper_scoop, downstairs and 89 more | Ignores the avatar, place and style arguments. |
 | translated_dialog_choice | unverified | 109 | new game, bedroom, paper_scoop and 38 more |  |
 | tune_radio | missing | 2 | paper_rival_bedroom, leather_house1 | Registered, but only logs a warning. |
@@ -364,8 +364,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | Uses | First maps | What we found |
 | --- | --- | --- | --- | --- |
-| battle_outcome | differs | 505 | paper_scoop, downstairs, cotton_town and 43 more | Keeps the last result only for each npc, upstream asks if it ever happened. |
-| battle_outcome_count | missing | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | Not registered. An event that names it breaks. |
+| battle_outcome | matches | 505 | paper_scoop, downstairs, cotton_town and 43 more | The player only. No campaign event asks about another fighter. |
+| battle_outcome_count | matches | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | The player only. |
 | bill_exists | unverified | 1 | every map |  |
 | bill_is | unverified | 2 | clinics |  |
 | button_pressed | unverified | 769 | bedroom, paper_scoop, downstairs and 91 more |  |
@@ -412,8 +412,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | collision-lines | missing | Thin walls drawn as open lines on ten maps (dojo floors, greenhouse, inns, scoop2, tunnel_below, mansion_basement) are ignored. |
 | tile-steps | differs | Upstream moves tile by tile. Ours moves a 12 pixel body and guesses the tile it is on. |
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
-| event-loop | differs | Upstream checks every event each frame and runs them side by side. Ours stops checking while one event blocks, and an event fires again only after its conditions were false. |
-| init-events | missing | walledgarden1 has an event of type init, which upstream runs once on entry. |
+| event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
+| init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | unverified | teleport_faint exists, but the campaign event that calls it is not loaded. |
 | day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |

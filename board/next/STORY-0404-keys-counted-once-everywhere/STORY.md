@@ -8,6 +8,8 @@ STORY-0544 fixed the math screen, where keys that arrive within one slow frame w
 - **A held key answers a math problem.** If the key that chose RECHARGE is still down when the problem opens, its repeats answer it. A radio problem is answered at once, usually wrong, which puts the skill back to the start.
 - **Menus lose quick taps.** Scenes that look at keys once per frame miss a tap that starts and ends within one frame. Seen in the pause menu. From reading the code, the same goes for title, shop, bag, party, journal, monster info, level-up, combat and the choice menus.
 
+Checked in STORY-0237 with a page that hangs for 150 to 500 ms: dialogs and event choices do not count a press twice, on `main` or after it. Two fast presses within the hang count as one.
+
 Depends on: 0544, 0237, 0243, 0244, 0257 (they change several of these files)
 Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/scenes/math/*.ts, src/game/event/ui/
 
