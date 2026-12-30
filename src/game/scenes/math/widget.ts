@@ -20,10 +20,10 @@ export interface WidgetHost {
    * Grades the answer and starts to close the scene. Returns null if the problem is resolved.
    * `reported` is the value for the debug event, if it is not the answer itself.
    */
-  submit(answer: Answer, reported?: string | number): GradeResult | null;
+  submit(answer: Answer, reported?: string): GradeResult | null;
 }
 
-/** The answer area of a problem. The scene sends it input only until the problem is resolved. */
+/** The answer area of a problem. It gets no keys or debug input after the problem is resolved. */
 export interface MathWidget {
   /** Center of the SUBMIT button. The HINT button goes below it. Without this, there are no buttons. */
   submitY?: number;

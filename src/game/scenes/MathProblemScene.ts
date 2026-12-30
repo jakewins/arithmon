@@ -201,7 +201,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     }
   }
 
-  private submit(answer: Answer, reported?: string | number): GradeResult | null {
+  private submit(answer: Answer, reported?: string): GradeResult | null {
     if (this.resolved) return null;
     this.resolved = true;
 

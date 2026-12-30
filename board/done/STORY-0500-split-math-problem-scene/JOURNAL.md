@@ -42,3 +42,20 @@ Not in a story that I read (0501 to 0507 and 0514):
 - `scene.data.correct` is not cleared between problems. CombatScene reads it on shutdown, so a scene that closes without an answer would give the last result.
 - Some text uses `add.text` and some `addText`, so only some of it renders at the screen's resolution.
 - `npx tsc --noEmit -p qa` reports type errors in other QA scripts, for example `bedroom-intro-test.ts`.
+
+## 2026-12-30: Reviewed, PASS
+
+Compared with `main` at f8de054, both games running. There is no upstream baseline, so there is no `QA.md`. Scripts: `qa/local/review-*.ts` in `trees/math`.
+
+- **Grading:** both old graders, the new `SkillTree` and `gradeProblem` give the same result and skill progress in 107,792 checks (14 skills, plus empty, malformed and wrong-type answers).
+- **Random input:** the same keys, clicks and debug input sent to both games for 124 problems, all six widgets. State, visible objects, events, listeners and pixels matched at all 1,131 checks. The script does find a planted color change.
+- **Combat:** 30 recharges in one battle, all six widgets, right and wrong. Keys and mouse did both for each widget; the debug bridge did one. Dark Power and skill progress were correct, with one answer event each, after repeated submits too. The two games matched.
+- **After closing:** no key or pointer listeners and no timers stay. The count does not grow from problem to problem.
+- **`qa/combat-recharge-math.ts`:** not weaker. The old script failed 3 of 3 on `main`; the new one passes on both. It fails if Dark Power is always granted, never granted, the problem does not open, or combat does not resume.
+- **Text criterion left open:** the 12 `quiz-widget-spacing` images are identical on both, so the overlaps are as before (STORY-0504, 0505).
+
+Review edits, no change in behavior: `reported` is now only a string, and the `MathWidget` comment no longer says that all input stops (clicks do not).
+
+Not run: the debug-bridge radio index with no choice, which is the known difference above.
+
+Old fault, also on `main`: if two keys arrive in one frame, Phaser can handle the first twice, so "29" can become "229". The script did this by typing with no delay. A slow device could possibly do it too. No story covers it yet.
