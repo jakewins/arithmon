@@ -126,3 +126,13 @@ Still to do:
   so check the slot screens against it. Both use the texture key `menu-arrow` for the same file.
 - **Any other branch from before this story** can bring back `updateSaveLocation` and `saveGame()` in `OverworldScene.init`.
   Remove both, or saving at map changes comes back. `tsc` finds them.
+
+## Second review passed, 2026-12-30
+
+By the same reviewer, who did not write the change. Rebased on `main` 193dcaa, after dialog (0244) and math (0509 to 0511).
+The one conflict was the imports in TitleScene.ts: ours, plus `preloadWindowArt`. That is the last open point of the merge
+notes, and the text layer was tested with the slot screens. All four todos are fixed. Results and gaps are in QA.md.
+
+- **To tell the user:** the game does not save by itself any more, so the child must use Save. Reload every open tab of the
+  game after it goes live: an old tab still writes slot 1 at its next door.
+- STORY-0404 has the pause menu's lost and held keys. They cannot change a save.

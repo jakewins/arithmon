@@ -39,7 +39,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Actions | 87 | 14 | 31 | 25 | 17 |
 | Conditions | 39 | 3 | 8 | 4 | 24 |
 | Mechanics | 19 | 6 | 5 | 7 | 1 |
-| Screens | 22 | 3 | 5 | 7 | 7 |
+| Screens | 22 | 3 | 6 | 7 | 6 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -426,13 +426,13 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 
 | Name | Status | What we found |
 | --- | --- | --- |
-| title | unverified | TitleScene |
+| title | unverified | TitleScene. Load and Autosave as upstream. |
 | character-creation | unverified | CutsceneScene with start_tuxemon.yaml |
 | dialog | matches | baseline/ui/dialog-box |
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Options (sound only) and Close. Upstream adds missions, phone and player card. |
+| pause-menu | differs | Has Tuxemon, Journal, Bag, Save, Load, Options (sound only) and Close. Upstream adds missions, phone and player card. |
 | party | unverified | PartyScreen |
 | monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. |
 | bag | differs | BagScene lists and uses items as upstream. BAG is in the menu also when the player has no items. |
@@ -440,7 +440,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
 | combat | unverified | CombatScene, with Dark Power and math problems by design |
 | level-up | unverified | LevelUpPopupScene |
-| save-and-load | unverified | One browser save. Upstream has slots. |
+| save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | missing | states/pc.py, pc_kennel.py, pc_locker.py |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |

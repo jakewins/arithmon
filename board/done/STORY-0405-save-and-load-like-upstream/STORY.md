@@ -35,5 +35,5 @@ From source, not yet observed: three slots, each with the player's name and the 
 - [x] Load puts the player on the tile and facing they saved with.
 - [x] A refused write (storage full or blocked) is shown to the player and keeps the old save.
 - [x] New Game does not remove saves, if upstream does not.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
