@@ -37,3 +37,16 @@ Differs from upstream on purpose:
 Event files that relied on the old engine, now as upstream: `Talk William Pre Battle` (omnichannel1) locked
 and never unlocked; `Reject Dragons Cave` (cotton_tunnel) lacked `pathfind player,3,14`.
 `qa/paper-town-blockers-test.ts` expected `Stop 2!` to run once on a tile where upstream repeats it (B31).
+
+## 2026-12-30, reviewer
+
+Changes requested. See `QA.md` and `todos/open/`. Todo 01 blocks: the player can walk away from a nurse and is not healed.
+
+Rebased on main 0ad9a5c. Conflicts in `running.ts` and `types.ts` (main passes the event to `start`) and in
+`save.test.ts` (kept both tests).
+
+Fixed here: `create-npc.test.ts` used `engine.blocking` to see that the event waits for a picture. `blocking` now means that
+an event holds the keys. Upstream creates characters at once and never holds the player, so the engine is right. The test now
+checks that the next action has not run.
+
+`loadEventsFromTiled` on all 99 `spyder_*.tmx` files: 2045 events, none different from a separate reading of the XML.

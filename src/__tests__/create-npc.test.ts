@@ -100,17 +100,21 @@ describe("create_npc for a character whose picture is not loaded", () => {
   });
 
   it("puts it on its tile at once, and shows it when the picture arrives", async () => {
-    const { scene, blocked, context, engine, sprite } = setUp([CREATE]);
+    const { scene, blocked, context, engine, sprite } = setUp([
+      CREATE,
+      { type: "set_variable", args: ["after:yes"] },
+    ]);
     engine.update(context, 0.016);
     engine.update(context, 0.016);
     expect(scene.requested).toEqual(["magician_grey"]);
     expect(blocked).toHaveLength(1);
     expect(sprite().visible).toBe(false);
-    expect(engine.blocking).toBe(true);
+    expect(context.variables.get("after")).toBeUndefined(); // the event waits, the player does not
+    expect(engine.blocking).toBe(false);
 
     await scene.arrive("magician_grey");
     engine.update(context, 0.016);
-    expect(engine.blocking).toBe(false);
+    expect(context.variables.get("after")).toBe("yes");
     expect(sprite()).toMatchObject({ texture: "magician_grey", frame: 4, visible: true });
     expect(scene.anims.exists("npc-walk-magician_grey-up")).toBe(true);
     expect(errors).toEqual([]);
