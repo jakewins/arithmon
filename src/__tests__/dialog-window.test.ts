@@ -189,7 +189,8 @@ describe("text that upstream cuts off", () => {
         ({ x, y, clip }) =>
           x < clip.x || y < clip.y || x + letter > clip.x + clip.w || y + letter > clip.y + clip.h,
       );
-      expect(cut, `in ${pages.join("\n")}`).toEqual([]);
+      // An `expect` for each page would take most of the time.
+      if (cut.length > 0) expect.fail(`cut off: ${JSON.stringify(cut)} in ${pages.join("\n")}`);
       shown.push(letters.map((d) => d.text).join(""));
       box.update(FRAME, true);
     }
@@ -220,12 +221,16 @@ describe("text that upstream cuts off", () => {
       .filter((key) => key !== "menu_alphabet"); // a keyboard, not a dialog
     expect(keys.length).toBeGreaterThan(4000);
     const longest = "W".repeat(15); // PLAYER_NAME_LIMIT upstream. Our own limit is 12.
-    for (const key of keys) {
-      const text = t(key).replace(/\$\{\{[^}]+\}\}/g, longest);
+    // Many keys have the same text.
+    const texts = new Set(keys.map((key) => t(key).replace(/\$\{\{[^}]+\}\}/g, longest)));
+    const wrong = [...texts].filter((text) => {
       const letters = text.replace(/\s/g, "");
-      expect(read(toPages(text), {}, 5).join(""), key).toBe(letters);
-      expect(read([text], { style: "thin-border" }, 5).join(""), key).toBe(letters);
-    }
+      return (
+        read(toPages(text), {}, 5).join("") !== letters ||
+        read([text], { style: "thin-border" }, 5).join("") !== letters
+      );
+    });
+    expect(wrong).toEqual([]);
   });
 });
 
