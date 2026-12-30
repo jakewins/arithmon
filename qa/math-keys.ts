@@ -8,7 +8,7 @@
  * and Tab must never reach the browser, which would move the focus out of the game.
  */
 import type { Browser, Page } from "@playwright/test";
-import type { ProblemWidget } from "../src/game/data/problems";
+import type { NumberLineWidget, ProblemWidget } from "../src/game/data/problems";
 import { launchBrowser, openGame, setupGame, showProblem } from "./harness";
 
 interface KeyCase {
@@ -65,6 +65,25 @@ const RADIO_MOVES: [typeof CHOICES, string, string][] = [
   [CHOICES, "Left Up", "two"],
   [LONG_CHOICES, "Down Right", "number three of 4"],
   [LONG_CHOICES, "Up", "number four of 4"],
+];
+
+const LINE_20_40: NumberLineWidget = {
+  type: "number-line",
+  options: { range: [20, 40], step: 1, labelStep: 5, start: 29, answer: 39 },
+};
+const LINE_0_100: NumberLineWidget = {
+  type: "number-line",
+  options: { range: [0, 100], step: 10, labelStep: 10, answer: 70 },
+};
+
+/** Up and Down go one label step and stop at the ends. */
+const LINE_MOVES: [NumberLineWidget, string, number][] = [
+  [LINE_20_40, "Up Up", 39],
+  [LINE_20_40, "Up Up Up Left", 39],
+  [LINE_20_40, "Down Down", 20],
+  [LINE_20_40, "Down Right", 25],
+  [LINE_0_100, "Up Up Right", 30],
+  [LINE_0_100, "Down Up", 10],
 ];
 
 const CASES: KeyCase[] = [
@@ -127,6 +146,14 @@ const CASES: KeyCase[] = [
     keys: ["1", "h", "Tab*3", "Tab", "7", "Enter"],
     answer: "1,7",
   },
+  ...LINE_MOVES.map(
+    ([widget, moves, answer]): KeyCase => ({
+      name: `number line from ${widget.options.start ?? widget.options.range[0]}, ${moves}`,
+      widget,
+      keys: [...moves.split(" ").map((direction) => `Arrow${direction}`), "Enter"],
+      answer,
+    }),
+  ),
   { name: "held key", widget: NUMBER_LINE, keys: ["ArrowRight*4", "Enter"], answer: 4 },
 ];
 

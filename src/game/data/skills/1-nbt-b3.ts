@@ -54,6 +54,14 @@ function placeHint(n: number): string {
   return `$${n}$ is between $${ten}$ and $${ten + 10}$.`;
 }
 
+/** Twenty numbers from a ten, with n in the first or second half, but never at the start. */
+function placeRange(n: number): [number, number] {
+  const ten = Math.floor(n / 10) * 10;
+  const isSecondHalf = n % 10 === 0 || ten === 90 || Math.random() < 0.5;
+  const first = isSecondHalf ? ten - 10 : ten;
+  return [first, first + 20];
+}
+
 export function generate(): PerseusProblem {
   const id = `1-nbt-b3-gen-${++counter}`;
 
@@ -120,7 +128,7 @@ export function generate(): PerseusProblem {
     const phrasing = pick(NL_PHRASINGS)(answer);
     const widget: ProblemWidget = {
       type: "number-line",
-      options: { range: [0, 100], step: 1, labelStep: 10, answer },
+      options: { range: placeRange(answer), step: 1, labelStep: 5, answer },
     };
     return {
       id,

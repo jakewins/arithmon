@@ -47,6 +47,8 @@ export interface NumberLineWidget {
     range: [number, number];
     step: number;
     labelStep: number;
+    /** Where the marker starts. The left end if not given. */
+    start?: number;
     answer: number;
   };
 }

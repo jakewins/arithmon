@@ -84,8 +84,8 @@ describe("1.NBT.C.4 problem generator", () => {
         expect(widget.options.range).toEqual([0, 100]);
         expect(widget.options.step).toBe(10);
         expect(widget.options.labelStep).toBe(10);
-        expect(widget.options.answer).toBeGreaterThanOrEqual(0);
-        expect(widget.options.answer).toBeLessThanOrEqual(99);
+        expect(widget.options.answer).toBeGreaterThanOrEqual(20);
+        expect(widget.options.answer).toBeLessThanOrEqual(90);
       }
     }
   });
@@ -100,13 +100,14 @@ describe("1.NBT.C.4 problem generator", () => {
     }
   });
 
-  it("number-line variant only appears for tens sub-type", () => {
+  it("number-line variant adds two tens", () => {
     for (let i = 0; i < 500; i++) {
       const problem = generate();
       const widget = Object.values(problem.question.widgets)[0];
       if (widget.type === "number-line") {
         const match = problem.question.content.match(/\$(\d+) \+ (\d+)\$/);
-        const b = parseInt(match![2], 10);
+        const [a, b] = match!.slice(1).map(Number);
+        expect(a % 10).toBe(0);
         expect(b % 10).toBe(0);
       }
     }

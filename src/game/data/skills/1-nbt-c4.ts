@@ -6,7 +6,7 @@
  * Sub-types:
  * - Two-digit + one-digit: e.g. 34 + 5 = 39 (sum ≤ 99)
  * - Two-digit + multiple of 10: e.g. 23 + 40 = 63 (sum ≤ 99)
- * - Number-line variant (tens only): "Show 34 + 20 on the number line"
+ * - Number-line variant (two tens): "Show 30 + 20 on the number line"
  */
 import type { PerseusProblem, ProblemWidget } from "../problems";
 import { makeRadioWidget, sumMistakes } from "../radio-helpers";
@@ -33,10 +33,15 @@ let counter = 0;
 
 export function generate(): PerseusProblem {
   const isTensVariant = Math.random() < 0.5;
+  const isNumberLine = isTensVariant && Math.random() < 0.2;
   let a: number;
   let b: number;
 
-  if (isTensVariant) {
+  if (isNumberLine) {
+    // Two tens, sum ≤ 90: the line stops only at tens.
+    b = randInt(1, 8) * 10;
+    a = randInt(1, 9 - b / 10) * 10;
+  } else if (isTensVariant) {
     // Two-digit + multiple of 10, sum ≤ 99
     const tens = randInt(1, 8) * 10; // 10, 20, ..., 80
     a = randInt(10, 99 - tens);
@@ -56,15 +61,14 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
   let phrasing: string;
 
-  if (isTensVariant && roll < 0.2) {
-    // Number-line only for the tens sub-type — step 10 maps naturally
+  if (isNumberLine) {
     widget = {
       type: "number-line",
       options: { range: [0, 100], step: 10, labelStep: 10, answer },
     };
     widgetKey = "number-line 1";
     phrasing = pick(NL_PHRASINGS)(a, b);
-  } else if (roll < 0.45) {
+  } else if (roll < (isTensVariant ? 0.31 : 0.45)) {
     // For tens: changed the ones digit (23 + 40 = 27), or one ten off.
     const mistakes = isTensVariant
       ? [a + b / 10, Math.abs(a - b), answer - 10, answer + 10]

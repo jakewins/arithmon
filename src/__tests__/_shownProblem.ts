@@ -171,7 +171,7 @@ export function textFaults(text: string): string[] {
     /[{}\\*☃[\]]/,
     /\$(?!\d)/, // A dollar sign is right only in front of an amount.
     / {2}/,
-    /\bis {2}|equal than|(?:greater|less) (?!than)\w/,
+    /\bis {2}|equal than|(?:greater|less) (?!than|is\b)\w/,
     /\b(?:There are 1|1 (?:red |blue |green |yellow )?(?!makes\b|less\b|is\b)[a-z]+s)\b/,
     /undefined|NaN/,
   ];

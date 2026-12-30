@@ -5,6 +5,7 @@ import {
   type PerseusProblem,
   type ProblemWidget,
 } from "../game/data/problems";
+import { LINE_W } from "../game/scenes/math/number-line";
 import { SKILL_NODES } from "../game/skilltree";
 
 const SAMPLES = 1000;
@@ -42,6 +43,14 @@ function faultsIn(problem: PerseusProblem, standard: string): string[] {
     const contents = widget.options.choices.map((c) => c.content);
     if (new Set(contents).size !== contents.length) faults.push("a choice is there twice");
     if (contents.length < 2) faults.push("fewer than two choices");
+  }
+  if (widget.type === "number-line") {
+    const { range, step, start = range[0], answer } = widget.options;
+    const [min, max] = range;
+    const isStop = (n: number) => n >= min && n <= max && (n - min) % step === 0;
+    if (!isStop(answer)) faults.push("the number line has no stop at the answer");
+    if (!isStop(start)) faults.push("the number line has no stop at the start");
+    if ((LINE_W * step) / (max - min) < 8) faults.push("the stops are too close");
   }
   return faults;
 }

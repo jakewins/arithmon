@@ -41,10 +41,20 @@ export function generate(): PerseusProblem {
   let widgetKey: string;
   let phrasing: string;
 
+  let firstHints = [
+    `When you ${isTenMore ? "add" : "subtract"} 10, only the tens digit changes. The ones digit stays the same.`,
+  ];
+
   if (roll < 0.2) {
+    // Holds the start and the answer.
+    const firstTen = Math.floor(Math.min(base, answer) / 10) * 10;
+    firstHints = [
+      `Find $${base}$ on the line.`,
+      `$10$ ${direction} is one big step of ten${isTenMore ? "" : " back"}: $${base}$, $${answer}$.`,
+    ];
     widget = {
       type: "number-line",
-      options: { range: [0, 100], step: 10, labelStep: 10, answer },
+      options: { range: [firstTen, firstTen + 20], step: 1, labelStep: 5, start: base, answer },
     };
     widgetKey = "number-line 1";
     phrasing = pick(NL_PHRASINGS)(base, direction);
@@ -73,9 +83,7 @@ export function generate(): PerseusProblem {
       widgets: { [widgetKey]: widget },
     },
     hints: [
-      {
-        content: `When you ${isTenMore ? "add" : "subtract"} 10, only the tens digit changes. The ones digit stays the same.`,
-      },
+      ...firstHints.map((content) => ({ content })),
       { content: `$${base} ${isTenMore ? "+" : "-"} 10 = ${answer}$` },
     ],
   };

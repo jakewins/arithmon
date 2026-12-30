@@ -81,9 +81,9 @@ New number-line skills (2.MD.B.6 is STORY-0540).
 
 ## Acceptance criteria
 
-- [ ] A test samples 1,000 problems per registered skill and checks that every number-line answer is within the range and on a stop, and that stops are at least 8 px apart.
-- [ ] Every value can be reached with the keyboard in 12 presses or fewer.
-- [ ] No labels overlap at 0-20, 20-40, 80-100 and 0-100 (screenshots).
-- [ ] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
-- [ ] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] A test samples 1,000 problems per registered skill and checks that every number-line answer is within the range and on a stop, and that stops are at least 8 px apart.
+- [x] Every value can be reached with the keyboard in 12 presses or fewer.
+- [x] No labels overlap at 0-20, 20-40, 80-100 and 0-100 (screenshots).
+- [x] For every skill this story touches, a test samples at least 1,000 problems, works out each answer again from the shown text, and checks the answer and the number range. The bulk test in `skill-generators.test.ts` passes for all nodes.
+- [x] Screenshots from the running game show every widget and problem variant that this story touches. The text fits and reads well.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.

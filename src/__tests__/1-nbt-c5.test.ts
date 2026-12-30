@@ -83,9 +83,12 @@ describe("1.NBT.C.5 problem generator", () => {
       const problem = generate();
       const widget = Object.values(problem.question.widgets)[0];
       if (widget.type === "number-line") {
-        expect(widget.options.range).toEqual([0, 100]);
-        expect(widget.options.step).toBe(10);
-        expect(widget.options.labelStep).toBe(10);
+        const [first, last] = widget.options.range;
+        expect(first % 10).toBe(0);
+        expect(last - first).toBe(20);
+        expect(widget.options.step).toBe(1);
+        expect(widget.options.labelStep).toBe(5);
+        expect(problem.question.content).toContain(`$${widget.options.start}$`);
         expect(widget.options.answer).toBeGreaterThanOrEqual(0);
         expect(widget.options.answer).toBeLessThanOrEqual(99);
       }
