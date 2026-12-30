@@ -2,7 +2,9 @@
 
 ## Description
 
-Upstream's monsters have a gender and a bond with their trainer. Rival parties, trades and Ruff set them with `set_monster_attribute`, which only logs here. The friendship scroll from Paper Town counts 1000 steps and then raises the bond, but our step tracker is a stub.
+Upstream's monsters have a gender and a bond with their trainer. Rival parties, trades and Ruff set them with `set_monster_attribute`, which only logs here. The friendship scroll from Paper Town is meant to count 1000 steps and then raise the bond, but our step tracker is a stub. Upstream's own counter is broken: steps left and up count backwards, entering a map counts, and it stops after a load (`baseline/mechanic/bond`). Build what is meant.
+
+A bond also rises by 3 for a beaten opponent and, with the scroll, falls by 10 when the monster faints. Fuzzlet and Dollfin evolve by bond, Vivipere by gender.
 
 Covers: mechanic:taste-and-gender, action:set_monster_attribute, action:modify_monster_bond, action:add_step_tracker, action:remove_step_tracker, condition:step_tracker
 Depends on: STORY-0239, STORY-0242
@@ -16,6 +18,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - tuxemon/event/actions/set_monster_attribute.py
 - tuxemon/event/actions/modify_monster_bond.py
 - tuxemon/event/actions/add_step_tracker.py
+- tuxemon/monster/bond.py
+- tuxemon/combat/reward_system.py
+- ../config_monster.yaml
 - db/taste
 
 ## Our files
@@ -30,7 +35,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Give each monster a gender by upstream's weights, a bond value and a warm and cold taste, and save them.
 - Show gender, tastes and bond on the monster's page where upstream does.
-- Count steps by tile and save the count.
+- Count steps by tile, in every direction, and save the count.
 - Apply taste to stats by upstream's rule.
 
 ## Baselines to capture
