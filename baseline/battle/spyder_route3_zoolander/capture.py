@@ -73,7 +73,7 @@ if mode == "sight":
         print("with the whole text: trainer", trainer(), "player faces", g.player.facing.value)
         print(g.read_dialogs(), [(m[0], m[1]) for m in foe()])
 if mode == "side":
-    # The nth open side; bobette's left is in her sight.
+    # The nth open side, without the tiles where the trainer sees the player.
     print("open sides", open_sides())
     side, (tile, step) = list(open_sides().items())[int(sys.argv[3])]
     put(tile, FACING[step])

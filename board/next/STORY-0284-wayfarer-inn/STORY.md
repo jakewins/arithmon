@@ -42,7 +42,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
 
-- `spyder_wayfarer_inn1`: `enforcers_response:yes`
+- `spyder_wayfarer_inn1`: `enforcers_response:done`. With `yes` the player is taken to the flashback at once, so nothing can be walked.
 
 ## Baselines to capture
 
@@ -50,6 +50,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/map/spyder_wayfarer_inn2`
 - `baseline/event/enforcers-flashback`
 - `baseline/event/botbot-gift`
+- `baseline/battle/spyder_wayfarer1_victor` (all nine trainers)
 
 ## Out of scope
 
@@ -61,8 +62,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
 - [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
 - [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] The flashback goes to `spyder_nimrod_room` and back to 9,x at the inn, with the player visible again.
-- [ ] The botbot is given once and is infected.
+- [ ] The flashback goes to `spyder_nimrod_room` and back to (9,6) at the inn, with the player visible again.
+- [ ] The botbot is given once and is infected. Upstream infects the whole party with it, and leaves the botbot healthy when it goes to the box: to be decided, see `baseline/event/botbot-gift`.
 - [ ] Both stairs lead to the right end of the upper floor, and the thin walls hold.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
