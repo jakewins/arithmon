@@ -10,7 +10,6 @@ import {
 import { Monster, getLeadMonster } from "../../model/Monster";
 import { session } from "../../session";
 import { debugBridge } from "../../debug";
-import { getMapDef } from "../../data/maps";
 
 /**
  * Tuxemon syntax:
@@ -67,14 +66,12 @@ class RandomEncounterAction implements EventAction {
     debugBridge.emit("encounter_started", { monster: wild.slug, level: wild.level });
 
     ctx.scene.scene.pause();
-    const mapKey = (ctx.scene as { mapKey?: string }).mapKey;
-    const environment = mapKey ? getMapDef(mapKey).environment : undefined;
     ctx.scene.scene.launch("CombatScene", {
       playerMonster: lead,
       enemyMonster,
       party: session.player.monsters,
       inventory: session.player.inventory,
-      environment,
+      environment: session.environment,
     });
 
     ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {

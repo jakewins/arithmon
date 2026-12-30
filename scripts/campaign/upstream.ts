@@ -88,7 +88,7 @@ function numbered(props: Props, prefix: string): string[] {
     .map((k) => props[k]);
 }
 
-function tmxEvents(map: TiledMap): GameEvent[] {
+export function tmxEvents(map: TiledMap): GameEvent[] {
   return map.objects
     .filter((o) => o.type === "event" || o.type === "init")
     .map((o) => ({

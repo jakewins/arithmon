@@ -72,6 +72,15 @@ export interface PendingTeleport {
   tileY: number;
   duration: number;
   facing?: Direction;
+  /** For a plain door: where the player stands if the map does not load and they turn back. */
+  goBack?: Turnaround;
+}
+
+/** The tile behind a character, and the way they came. */
+export interface Turnaround {
+  tileX: number;
+  tileY: number;
+  facing: Direction;
 }
 
 export interface NpcState extends Walker {

@@ -5,7 +5,6 @@ import { Monster } from "../../model/Monster";
 import { session } from "../../session";
 import { getLeadMonster } from "../../model/Monster";
 import { debugBridge } from "../../debug";
-import { getMapDef } from "../../data/maps";
 import { t } from "../../i18n";
 
 /**
@@ -85,8 +84,6 @@ class StartBattleAction implements EventAction {
     });
 
     ctx.scene.scene.pause();
-    const mapKey = (ctx.scene as { mapKey?: string }).mapKey;
-    const environment = mapKey ? getMapDef(mapKey).environment : undefined;
     ctx.scene.scene.launch("CombatScene", {
       playerMonster: lead,
       enemyMonster: enemyLead,
@@ -96,7 +93,7 @@ class StartBattleAction implements EventAction {
       enemyParty,
       trainerName,
       goldReward,
-      environment,
+      environment: session.environment,
     });
 
     ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {

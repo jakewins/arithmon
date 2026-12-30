@@ -1,43 +1,140 @@
-import { describe, expect, it } from "vitest";
-import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../game/data/maps";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MAP_REGISTRY,
+  getMapEntry,
+  isKnownMap,
+  readMapProperties,
+  toMapKey,
+} from "../game/data/maps";
+import { isMapLoaded, getLoadedMap, loadMap, mapsInEvents } from "../game/world/mapFiles";
+import { tilesetImage, type TiledMap } from "../game/world/collision";
 
-describe("map registry", () => {
-  it("contains spyder_cotton_town, player_house_bedroom, spyder_bedroom, and spyder_downstairs", () => {
-    expect(MAP_REGISTRY.spyder_cotton_town).toBeDefined();
-    expect(MAP_REGISTRY.player_house_bedroom).toBeDefined();
-    expect(MAP_REGISTRY.spyder_bedroom).toBeDefined();
-    expect(MAP_REGISTRY.spyder_downstairs).toBeDefined();
+const ASSETS = "public/assets";
+const readMap = (key: string) =>
+  JSON.parse(readFileSync(`${ASSETS}/maps/${key}.json`, "utf8")) as TiledMap;
+
+describe("the list of maps", () => {
+  it("is what scripts/list-maps.ts writes for the files we ship", () => {
+    const files = readdirSync(`${ASSETS}/maps`).filter((file) => file.endsWith(".json"));
+    expect(Object.keys(MAP_REGISTRY).sort()).toEqual(
+      files.map((file) => file.replace(".json", "")).sort(),
+    );
+    for (const [key, { hasEventsFile }] of Object.entries(MAP_REGISTRY)) {
+      expect(existsSync(`${ASSETS}/events/${key}.yaml`), key).toBe(hasEventsFile);
+    }
   });
 
-  it("spyder_cotton_town has the correct tileset set", () => {
-    const names = MAP_REGISTRY.spyder_cotton_town.tilesets.map((t) => t.name);
-    expect(names).toEqual([
-      "core_city_and_country",
-      "core_buildings",
-      "core_outdoor",
-      "core_set pieces",
-      "core_outdoor_nature",
+  it("holds maps whose tilesets all have an image", () => {
+    const missing = Object.keys(MAP_REGISTRY).flatMap((key) =>
+      readMap(key)
+        .tilesets.map(tilesetImage)
+        .filter((image) => !existsSync(`${ASSETS}/maps/${image}`)),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("knows a map without loading it, and names one it lacks", () => {
+    expect(isKnownMap("spyder_paper_town")).toBe(true);
+    expect(isKnownMap("constructor")).toBe(false);
+    expect(() => getMapEntry("not_a_map")).toThrow('"not_a_map"');
+  });
+
+  it("finds the key for upstream's file names", () => {
+    expect(toMapKey("spyder_paper_town.tmx")).toBe("spyder_paper_town");
+    expect(toMapKey("spyder_ROUTE1.tmx")).toBe("spyder_route1");
+    expect(toMapKey("not_a_map.tmx")).toBe("not_a_map");
+  });
+});
+
+describe("what a map says about itself", () => {
+  // From baseline/mechanic/map-loading, B7 and B9.
+  it.each([
+    ["spyder_paper_town", "town", false],
+    ["spyder_route1", "route", false],
+    ["spyder_paper_scoop", "shop", true],
+    ["spyder_healing_center", "clinic", true],
+    ["spyder_omnichannel1", "dungeon", true],
+    ["spyder_downstairs", "notype", true],
+    ["starter", "notype", false],
+  ])("%s is of type %s, inside: %s", (key, type, inside) => {
+    expect(readMapProperties(readMap(key))).toMatchObject({ type, inside });
+  });
+
+  it("includes its name and the places around it", () => {
+    expect(readMapProperties(readMap("spyder_paper_town"))).toMatchObject({
+      slug: "paper_town",
+      north: "route1",
+      south: "",
+      east: "brideswood",
+      west: "routec",
+    });
+  });
+});
+
+describe("loading a map", () => {
+  /** Has every picture, so only the map and its events are fetched. */
+  const game = {
+    textures: { exists: () => true },
+    cache: { tilemap: { add() {} } },
+  } as unknown as Phaser.Game;
+  const realFetch = globalThis.fetch;
+  let asked: string[] = [];
+  /** How many requests for a path fail before one works. */
+  let failures: Record<string, number> = {};
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    asked = [];
+    failures = {};
+    globalThis.fetch = async (input) => {
+      const path = String(input);
+      asked.push(path);
+      if ((failures[path] ?? 0) > 0) {
+        failures[path]--;
+        return new Response("no", { status: 503 });
+      }
+      return new Response(readFileSync(`public/${path}`));
+    };
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    globalThis.fetch = realFetch;
+  });
+
+  it("gives the map and its events, and asks for each file once", async () => {
+    await Promise.all([loadMap(game, "spyder_route1"), loadMap(game, "spyder_route1")]);
+    await loadMap(game, "spyder_route1");
+    expect(asked.sort()).toEqual([
+      "assets/events/spyder_route1.yaml",
+      "assets/maps/spyder_route1.json",
     ]);
+    const { events, tiled } = getLoadedMap("spyder_route1");
+    expect(tiled.width).toBe(40);
+    expect(mapsInEvents(events)).toContain("spyder_paper_town");
   });
 
-  it("player_house_bedroom has the indoor tileset set plus shared set pieces", () => {
-    const names = MAP_REGISTRY.player_house_bedroom.tilesets.map((t) => t.name);
-    expect(names).toEqual([
-      "core_indoor_floors",
-      "core_indoor_stairs",
-      "core_indoor_walls",
-      "core_set pieces",
-    ]);
+  it("tries a file again", async () => {
+    failures["assets/maps/spyder_downstairs.json"] = 2;
+    const loaded = loadMap(game, "spyder_downstairs");
+    await vi.runAllTimersAsync();
+    await loaded;
+    expect(isMapLoaded("spyder_downstairs")).toBe(true);
   });
 
-  it("getMapDef throws for unknown keys", () => {
-    expect(() => getMapDef("not_a_map")).toThrow(/Unknown map key/);
+  it("fails with the name of the file, and works when asked again later", async () => {
+    failures["assets/events/spyder_bedroom.yaml"] = 3;
+    const failed = expect(loadMap(game, "spyder_bedroom")).rejects.toThrow("spyder_bedroom.yaml");
+    await vi.runAllTimersAsync();
+    await failed;
+    expect(isMapLoaded("spyder_bedroom")).toBe(false);
+    await loadMap(game, "spyder_bedroom");
+    expect(isMapLoaded("spyder_bedroom")).toBe(true);
   });
 
-  it("allTilesetAssets de-duplicates the shared set-pieces tileset", () => {
-    const keys = allTilesetAssets().map((t) => t.imageKey);
-    const unique = new Set(keys);
-    expect(keys.length).toBe(unique.size);
-    expect(unique.has("core_set_pieces")).toBe(true);
+  it("fails with the name of a map that does not exist", async () => {
+    await expect(loadMap(game, "not_a_map")).rejects.toThrow('"not_a_map"');
+    expect(asked).toEqual([]);
   });
 });

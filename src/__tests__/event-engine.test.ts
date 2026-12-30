@@ -460,6 +460,7 @@ events:
       tileY: 2,
       duration: 0.3,
       facing: "down",
+      goBack: { tileX: 7, tileY: 2, facing: "up" },
     });
   });
 });
@@ -837,6 +838,7 @@ events:
       tileY: 5,
       duration: 0.3,
       facing: "down",
+      goBack: { tileX: 20, tileY: 19, facing: "up" },
     });
   });
 

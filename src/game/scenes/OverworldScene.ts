@@ -2,7 +2,6 @@ import { Scene } from "phaser";
 import { Monster, getLeadMonster } from "../model/Monster";
 import { EventEngine } from "../event/engine";
 import { session } from "../session";
-import { loadEventsFromYaml } from "../event/loader";
 import type {
   Direction,
   EventAction,
@@ -12,9 +11,17 @@ import type {
   PendingTeleport,
 } from "../event/types";
 import { createAction } from "../event/registry";
-import { loadCharacterArt, preloadMapCharacters } from "../event/characterArt";
+import { loadCharacterArt } from "../event/characterArt";
 import { PLAYER_SPRITE_TEMPLATES, getNpc, npcHasFacings, setNpcSprite } from "../data/npcs";
-import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../data/maps";
+import { getMapEntry, isKnownMap, readMapProperties } from "../data/maps";
+import {
+  getLoadedMap,
+  loadMap,
+  loadNeighbors,
+  tilemapKey,
+  tilesetTexture,
+} from "../world/mapFiles";
+import { preloadMap } from "./MapWaitScene";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
 import { FACING_FRAMES } from "../event/actions/charFace";
@@ -23,7 +30,7 @@ import { preloadBubbles, restorePlayerBubble } from "../event/actions/setBubble"
 import { drawLook, restoreLook } from "../event/playerLook";
 import { loadPO } from "../i18n";
 import { followPlayer } from "../event/actions/cameraPosition";
-import { DIRECTIONS, buildCollision, type Collision, type TiledMap } from "../world/collision";
+import { DIRECTIONS, buildCollision, type Collision } from "../world/collision";
 import {
   RUN_SPEED,
   WALK_SPEED,
@@ -64,40 +71,8 @@ export interface OverworldInitData {
   spawnFacing?: Direction;
   /** Move the player if there is no way out from the spawn tile. */
   isArrival?: boolean;
-}
-
-/**
- * Read the active TMX's `<properties>` (slug + cardinal neighbours) into the
- * shape we cache on `session.mapMeta` for the text formatter. Phaser's
- * `tilemap.properties` is either a plain object (`{slug: "route2", ...}`) or
- * the Tiled-1.2+ array form (`[{name: "slug", value: "route2"}, ...]`); we
- * accept both. Missing entries default to empty strings so substitution can
- * still produce a readable (if dashy) result.
- */
-function readMapMeta(properties: object | object[] | undefined): {
-  slug: string;
-  north: string;
-  south: string;
-  east: string;
-  west: string;
-} {
-  const raw: Record<string, string> = {};
-  if (Array.isArray(properties)) {
-    for (const entry of properties as { name?: string; value?: unknown }[]) {
-      if (typeof entry.name === "string") raw[entry.name] = String(entry.value ?? "");
-    }
-  } else if (properties && typeof properties === "object") {
-    for (const [k, v] of Object.entries(properties as Record<string, unknown>)) {
-      raw[k] = String(v ?? "");
-    }
-  }
-  return {
-    slug: raw.slug ?? "",
-    north: raw.north ?? "",
-    south: raw.south ?? "",
-    east: raw.east ?? "",
-    west: raw.west ?? "",
-  };
+  /** Offered to the player if the map does not load. */
+  goBack?: OverworldInitData;
 }
 
 /** A walk that a debug command asked for. It takes the place of the arrow keys. */
@@ -201,14 +176,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   preload() {
-    // Preload every registered map + its tilesets so teleports don't need
-    // a separate loading step.
-    for (const def of Object.values(MAP_REGISTRY)) {
-      this.load.tilemapTiledJSON(def.jsonKey, def.jsonPath);
-    }
-    for (const tileset of allTilesetAssets()) {
-      this.load.image(tileset.imageKey, tileset.imagePath);
-    }
+    const { goBack } = this.scene.settings.data as OverworldInitData;
+    preloadMap(this, this.mapKey, goBack);
 
     // Player sprite templates — all share the same 16×32 frame layout
     for (const template of PLAYER_SPRITE_TEMPLATES) {
@@ -217,93 +186,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         frameHeight: 32,
       });
     }
-    // Per-map event files — keyed by map name
-    this.load.text("events-spyder_bedroom", "assets/events/spyder_bedroom.yaml");
-    this.load.text("events-spyder_downstairs", "assets/events/spyder_downstairs.yaml");
-    this.load.text("events-spyder_healing_center", "assets/events/spyder_healing_center.yaml");
-    this.load.text("events-spyder_paper_scoop", "assets/events/spyder_paper_scoop.yaml");
-    this.load.text("events-spyder_route1", "assets/events/spyder_route1.yaml");
-    this.load.text("events-spyder_brideswood", "assets/events/spyder_brideswood.yaml");
-    this.load.text("events-spyder_paper_town", "assets/events/spyder_paper_town.yaml");
-    this.load.text("events-spyder_cotton_scoop", "assets/events/spyder_cotton_scoop.yaml");
-    this.load.text("events-spyder_paper_manor", "assets/events/spyder_paper_manor.yaml");
-    this.load.text("events-spyder_paper_daycare", "assets/events/spyder_paper_daycare.yaml");
-    this.load.text(
-      "events-spyder_paper_rival_downstairs",
-      "assets/events/spyder_paper_rival_downstairs.yaml",
-    );
-    this.load.text(
-      "events-spyder_paper_rival_bedroom",
-      "assets/events/spyder_paper_rival_bedroom.yaml",
-    );
-    this.load.text(
-      "events-spyder_paper_rival_office",
-      "assets/events/spyder_paper_rival_office.yaml",
-    );
-    this.load.text("events-spyder_route2", "assets/events/spyder_route2.yaml");
-    this.load.text("events-spyder_citypark", "assets/events/spyder_citypark.yaml");
-    this.load.text("events-spyder_route3", "assets/events/spyder_route3.yaml");
-    this.load.text("events-spyder_mansion", "assets/events/spyder_mansion.yaml");
-    this.load.text("events-spyder_mansion_basement", "assets/events/spyder_mansion_basement.yaml");
-    this.load.text("events-spyder_mansion_top", "assets/events/spyder_mansion_top.yaml");
-    this.load.text("events-spyder_route4", "assets/events/spyder_route4.yaml");
-    this.load.text("events-spyder_routeA", "assets/events/spyder_routeA.yaml");
-    this.load.text("events-spyder_timber_town", "assets/events/spyder_timber_town.yaml");
-    this.load.text("events-spyder_timber_center", "assets/events/spyder_timber_center.yaml");
-    this.load.text("events-spyder_timber_cafe", "assets/events/spyder_timber_cafe.yaml");
-    this.load.text("events-spyder_timber_scoop", "assets/events/spyder_timber_scoop.yaml");
-    this.load.text("events-spyder_route5", "assets/events/spyder_route5.yaml");
-    this.load.text("events-spyder_route6", "assets/events/spyder_route6.yaml");
-    this.load.text("events-spyder_leather_town", "assets/events/spyder_leather_town.yaml");
-    this.load.text("events-spyder_leather_center", "assets/events/spyder_leather_center.yaml");
-    this.load.text("events-spyder_leather_gym", "assets/events/spyder_leather_gym.yaml");
-    this.load.text("events-spyder_leather_museum", "assets/events/spyder_leather_museum.yaml");
-    this.load.text("events-spyder_leather_shaft1", "assets/events/spyder_leather_shaft1.yaml");
-    this.load.text("events-spyder_leather_shaft2", "assets/events/spyder_leather_shaft2.yaml");
-    this.load.text("events-spyder_flower_city", "assets/events/spyder_flower_city.yaml");
-    this.load.text("events-spyder_flower_center", "assets/events/spyder_flower_center.yaml");
-    this.load.text("events-spyder_flower_petshop", "assets/events/spyder_flower_petshop.yaml");
-    this.load.text("events-spyder_flower_house1", "assets/events/spyder_flower_house1.yaml");
-    this.load.text("events-spyder_flower_house2", "assets/events/spyder_flower_house2.yaml");
-    this.load.text("events-spyder_flower_scoop", "assets/events/spyder_flower_scoop.yaml");
-    this.load.text("events-spyder_dojo1", "assets/events/spyder_dojo1.yaml");
-    this.load.text("events-spyder_dojo2", "assets/events/spyder_dojo2.yaml");
-    this.load.text("events-spyder_dojo3", "assets/events/spyder_dojo3.yaml");
-    this.load.text("events-spyder_dojo4", "assets/events/spyder_dojo4.yaml");
-    this.load.text("events-spyder_candy_town", "assets/events/spyder_candy_town.yaml");
-    this.load.text("events-spyder_candy_port", "assets/events/spyder_candy_port.yaml");
-    this.load.text("events-spyder_candy_inn1", "assets/events/spyder_candy_inn1.yaml");
-    this.load.text("events-spyder_candy_inn2", "assets/events/spyder_candy_inn2.yaml");
-    this.load.text("events-spyder_candy_cafe", "assets/events/spyder_candy_cafe.yaml");
-    this.load.text("events-spyder_candy_center", "assets/events/spyder_candy_center.yaml");
-    this.load.text("events-spyder_candy_hospital1", "assets/events/spyder_candy_hospital1.yaml");
-    this.load.text("events-spyder_candy_hospital2", "assets/events/spyder_candy_hospital2.yaml");
-    this.load.text("events-spyder_candy_hospital3", "assets/events/spyder_candy_hospital3.yaml");
-    this.load.text("events-spyder_greenwash", "assets/events/spyder_greenwash.yaml");
-    this.load.text("events-spyder_greenwash_level2", "assets/events/spyder_greenwash_level2.yaml");
-    this.load.text("events-spyder_greenwash_level3", "assets/events/spyder_greenwash_level3.yaml");
-    this.load.text(
-      "events-spyder_greenwash_greenhouse",
-      "assets/events/spyder_greenwash_greenhouse.yaml",
-    );
-    this.load.text("events-spyder_cotton_town", "assets/events/spyder_cotton_town.yaml");
-    this.load.text("events-spyder_cotton_house1", "assets/events/spyder_cotton_house1.yaml");
-    this.load.text("events-spyder_cotton_house2", "assets/events/spyder_cotton_house2.yaml");
-    this.load.text("events-spyder_cotton_cafe", "assets/events/spyder_cotton_cafe.yaml");
-    this.load.text("events-spyder_cotton_artshop", "assets/events/spyder_cotton_artshop.yaml");
-    this.load.text("events-spyder_cotton_tunnel", "assets/events/spyder_cotton_tunnel.yaml");
-    this.load.text("events-spyder_omnichannel1", "assets/events/spyder_omnichannel1.yaml");
-    this.load.text("events-spyder_dragons_cave", "assets/events/spyder_dragons_cave.yaml");
-    this.load.text("events-spyder_dryads_grove", "assets/events/spyder_dryads_grove.yaml");
-    this.load.text("events-spyder_nimrod_bottom", "assets/events/spyder_nimrod_bottom.yaml");
-    this.load.text("events-spyder_nimrod_middle", "assets/events/spyder_nimrod_middle.yaml");
-    this.load.text("events-spyder_nimrod_top", "assets/events/spyder_nimrod_top.yaml");
-    this.load.text("events-spyder_nimrod_room", "assets/events/spyder_nimrod_room.yaml");
-    this.load.text("events-spyder_datacenter", "assets/events/spyder_datacenter.yaml");
-    this.load.text("events-spyder_routeB", "assets/events/spyder_routeB.yaml");
-    this.load.text("events-spyder_routeC", "assets/events/spyder_routeC.yaml");
-    this.load.text("events-spyder_diamond_hill", "assets/events/spyder_diamond_hill.yaml");
-
     this.load.text("start-tuxemon", "assets/events/start_tuxemon.yaml");
 
     // i18n translations
@@ -332,8 +214,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         frameHeight: 64,
       });
     }
-
-    preloadMapCharacters(this, this.mapKey);
   }
 
   create() {
@@ -341,17 +221,18 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     const poText = this.cache.text.get("i18n-en") as string;
     if (poText) loadPO(poText);
 
-    const mapDef = getMapDef(this.mapKey);
+    const { tiled, events } = getLoadedMap(this.mapKey);
+    const mapProperties = readMapProperties(tiled);
     session.mapKey = this.mapKey;
-    session.environment = mapDef.environment ?? "grass";
-    session.inside = mapDef.inside ?? false;
-    session.locationType = mapDef.locationType ?? "";
-    const map = this.make.tilemap({ key: mapDef.jsonKey });
-    session.mapMeta = readMapMeta(map.properties);
+    session.environment = getMapEntry(this.mapKey).environment;
+    session.inside = mapProperties.inside;
+    session.locationType = mapProperties.type;
+    session.mapMeta = mapProperties;
+    const map = this.make.tilemap({ key: tilemapKey(this.mapKey) });
 
-    const tilesets = mapDef.tilesets.map((t) => map.addTilesetImage(t.name, t.imageKey)!);
+    const tilesets = tiled.tilesets.map((t) => map.addTilesetImage(t.name, tilesetTexture(t))!);
 
-    this.collision = buildCollision(this.cache.tilemap.get(mapDef.jsonKey).data as TiledMap);
+    this.collision = buildCollision(tiled);
 
     createMapLayers(map, tilesets);
 
@@ -417,11 +298,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       }
     });
 
-    // Event engine — load per-map YAML events by naming convention
-    const eventsYaml = this.cache.text.get(`events-${this.mapKey}`) as string | undefined;
-    const events = eventsYaml ? loadEventsFromYaml(eventsYaml) : [];
     this.eventEngine = new EventEngine(events);
     if (this.isArrival) this.leaveClosedTile(events);
+    void loadNeighbors(this.game, events);
 
     debugBridge.setScene(this);
     debugBridge.emit("scene_started", { scene: "OverworldScene" });
@@ -647,6 +526,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
   private beginTeleport(teleport: PendingTeleport) {
     this.teleporting = true;
+    // The fade gives the map a head start. If this fails, MapWaitScene tries again.
+    loadMap(this.game, teleport.mapKey).catch(() => {});
 
     const picture = shownPicture(this);
     if (picture) this.scene.launch("PictureScene", picture);
@@ -661,6 +542,13 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         spawnTileY: teleport.tileY,
         spawnFacing: teleport.facing,
         isArrival: true,
+        goBack: teleport.goBack && {
+          mapKey: this.mapKey,
+          spawnTileX: teleport.goBack.tileX,
+          spawnTileY: teleport.goBack.tileY,
+          spawnFacing: teleport.goBack.facing,
+          isArrival: true,
+        },
       } satisfies OverworldInitData);
     });
   }
@@ -696,7 +584,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private leaveClosedTile(events: EventDef[]): void {
     const { tileX, tileY, facing } = this.playerWalker;
     const isMap = (mapKey: string) =>
-      mapKey in MAP_REGISTRY && !(this.isLoaded && mapKey === CUT_OFF_MAP);
+      isKnownMap(mapKey) && !(this.isLoaded && mapKey === CUT_OFF_MAP);
     const tile = rescueTile(this.collision, events, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(

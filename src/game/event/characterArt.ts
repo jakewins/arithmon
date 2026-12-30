@@ -1,7 +1,6 @@
 import type { Scene } from "phaser";
 import { getNpc, npcHasFacings, npcsInEvents, npcsInPictures } from "../data/npcs";
-import { loadEventsFromYaml } from "./loader";
-import type { Direction } from "./types";
+import type { Direction, EventDef } from "./types";
 import { WALK_SPEED } from "../world/walker";
 
 const FACING_ROWS: ReadonlyArray<[Direction, number]> = [
@@ -31,18 +30,20 @@ export function createWalkAnims(scene: Scene, keyPrefix: string, textureKey: str
   }
 }
 
-/** Adds the map pictures of these characters to the scene's loader, if not loaded before. */
-function queueCharacterArt(scene: Scene, slugs: string[]): void {
-  for (const slug of slugs) {
-    const sheet = getNpc(slug)?.spritesheet;
-    if (!sheet || scene.textures.exists(sheet)) continue;
-    const path = `assets/sprites/${sheet}.png`;
-    if (npcHasFacings(slug)) {
-      scene.load.spritesheet(sheet, path, { frameWidth: 16, frameHeight: 32 });
-    } else {
-      scene.load.image(sheet, path);
-    }
-  }
+/** A picture and the texture it becomes. */
+export interface ArtFile {
+  texture: string;
+  path: string;
+  /** For a sheet of pictures. */
+  frame?: { frameWidth: number; frameHeight: number };
+}
+
+/** A character's picture on the map. */
+function mapArt(slug: string): ArtFile | undefined {
+  const sheet = getNpc(slug)?.spritesheet;
+  if (!sheet) return undefined;
+  const frame = npcHasFacings(slug) ? { frameWidth: 16, frameHeight: 32 } : undefined;
+  return { texture: sheet, path: `assets/sprites/${sheet}.png`, frame };
 }
 
 /** The key of a character's battle picture: the back, then the front. Undefined if we have none. */
@@ -51,28 +52,25 @@ export function battleTexture(slug: string): string | undefined {
   return sheet && `trainer-${sheet}`;
 }
 
-function queueBattleArt(scene: Scene, slug: string): void {
+function battleArt(slug: string): ArtFile | undefined {
   const texture = battleTexture(slug);
-  if (!texture || scene.textures.exists(texture)) return;
+  if (!texture) return undefined;
   const path = `assets/sprites/trainers/${getNpc(slug)!.combatSheet}.png`;
-  scene.load.spritesheet(texture, path, { frameWidth: 64, frameHeight: 64 });
+  return { texture, path, frame: { frameWidth: 64, frameHeight: 64 } };
 }
 
-/** Call in preload(), after the events files are queued: loads art for this map's characters only. */
-export function preloadMapCharacters(scene: Scene, mapKey: string): void {
-  const eventsKey = `events-${mapKey}`;
-  const queue = (yaml: string) => {
-    const events = loadEventsFromYaml(yaml);
-    queueCharacterArt(scene, npcsInEvents(events));
-    for (const slug of npcsInPictures(events)) queueBattleArt(scene, slug);
-  };
-  const loaded = scene.cache.text.get(eventsKey) as string | undefined;
-  if (loaded) queue(loaded);
-  else {
-    scene.load.once(`filecomplete-text-${eventsKey}`, (_key: string, _type: string, yaml: string) =>
-      queue(yaml),
-    );
-  }
+/** The pictures of the characters that these events show. */
+export function characterArtOf(events: EventDef[]): ArtFile[] {
+  return [...npcsInEvents(events).map(mapArt), ...npcsInPictures(events).map(battleArt)].filter(
+    (file) => file !== undefined,
+  );
+}
+
+/** Adds a picture to the scene's loader, if not loaded before. */
+function queueArt(scene: Scene, file: ArtFile | undefined): void {
+  if (!file || scene.textures.exists(file.texture)) return;
+  if (file.frame) scene.load.spritesheet(file.texture, file.path, file.frame);
+  else scene.load.image(file.texture, file.path);
 }
 
 export function hasCharacterArt(scene: Scene, slug: string): boolean {
@@ -84,7 +82,7 @@ export function hasCharacterArt(scene: Scene, slug: string): boolean {
 export function loadCharacterArt(scene: Scene, slug: string): Promise<boolean> {
   const sheet = getNpc(slug)?.spritesheet;
   if (!sheet || hasCharacterArt(scene, slug)) return Promise.resolve(sheet !== undefined);
-  queueCharacterArt(scene, [slug]);
+  queueArt(scene, mapArt(slug));
   return new Promise((resolve) => {
     const finish = () => resolve(hasCharacterArt(scene, slug));
     const type = npcHasFacings(slug) ? "spritesheet" : "image";
@@ -97,7 +95,7 @@ export function loadCharacterArt(scene: Scene, slug: string): Promise<boolean> {
 
 /** Loads one character's battle picture while the scene runs. */
 export function loadBattleArt(scene: Scene, slug: string): Promise<void> {
-  queueBattleArt(scene, slug);
+  queueArt(scene, battleArt(slug));
   return new Promise((resolve) => {
     scene.load.once(`filecomplete-spritesheet-${battleTexture(slug)}`, () => resolve());
     // As in loadCharacterArt, for a file that fails.

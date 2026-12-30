@@ -1,13 +1,21 @@
 import type { Direction } from "../event/types";
 import { tileMovement, type MovementProperties } from "../data/blockedTiles";
 
-/** The parts of a Tiled JSON map that decide where characters can walk. */
+/** The parts of a Tiled JSON map that we read ourselves. Phaser reads the tiles. */
 export interface TiledMap {
   width: number;
   height: number;
   tilewidth: number;
-  tilesets: { name: string; firstgid: number }[];
+  tilesets: { name: string; firstgid: number; image?: string }[];
   layers: TiledLayer[];
+  properties?: { name: string; value: unknown }[];
+}
+
+/** The file name of a tileset's image. Tiled writes a path from where the map was exported. */
+export function tilesetImage({ name, image }: TiledMap["tilesets"][number]): string {
+  const file = image?.split("/").pop();
+  if (!file) throw new Error(`the tileset "${name}" names no image`);
+  return file;
 }
 
 interface TiledLayer {
@@ -19,6 +27,7 @@ interface TiledLayer {
 }
 
 interface TiledObject {
+  name?: string;
   type?: string;
   x: number;
   y: number;

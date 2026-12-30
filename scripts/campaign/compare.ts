@@ -236,18 +236,12 @@ function countTileDiffs(up: CampaignMap, ours: OurMap): number {
 
 function mapNotes(up: CampaignMap, ours: OurMap): string[] {
   const notes: string[] = [];
-  const known = new Set(ours.def.tilesets.map((t) => t.name));
-  const used = new Set(
-    ours.tiled.layers.flatMap((l) => l.cells.filter(Boolean).map((c) => c.split(":")[0])),
-  );
-  const unknown = [...used].filter((t) => !known.has(t));
-  if (unknown.length) notes.push(`tilesets not registered, tiles invisible: ${unknown.join(", ")}`);
-  if (!ours.eventsLoaded) notes.push("the scene does not load its events file");
+  if (!ours.eventsLoaded) notes.push("maps.json is out of date: run scripts/list-maps.ts");
   const inside = up.tiled.props.inside === "true";
-  if (inside !== (ours.def.inside ?? false)) notes.push(`inside should be ${inside}`);
-  const type = up.tiled.props.map_type ?? "";
-  if (type !== "notype" && type !== (ours.def.locationType ?? "")) {
-    notes.push(`map type should be ${type}, is ${ours.def.locationType ?? "unset"}`);
+  if (inside !== ours.properties.inside) notes.push(`inside should be ${inside}`);
+  const type = up.tiled.props.map_type ?? "notype";
+  if (type !== ours.properties.type) {
+    notes.push(`map type should be ${type}, is ${ours.properties.type}`);
   }
   const names = ["north", "south", "east", "west", "slug", "edges"];
   const wrong = names.filter((n) => up.tiled.props[n] !== ours.tiled.props[n]);

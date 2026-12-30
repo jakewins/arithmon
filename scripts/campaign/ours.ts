@@ -1,21 +1,21 @@
 /** Reads our side of the campaign: map registry, map files, events and engine names. */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { MAP_REGISTRY, type MapDef } from "../../src/game/data/maps";
+import { MAP_REGISTRY, readMapProperties, type MapProperties } from "../../src/game/data/maps";
 import { buildCollision, type Collision } from "../../src/game/world/collision";
 import { readMap, type TiledMap } from "./tiled";
-import { ROOT, yamlEvents, type GameEvent } from "./upstream";
+import { ROOT, tmxEvents, yamlEvents, type GameEvent } from "./upstream";
 
 const PUBLIC = join(ROOT, "public");
 const EVENTS = join(ROOT, "src/game/event");
 
 export interface OurMap {
   key: string;
-  def: MapDef;
+  properties: MapProperties;
   tiled: TiledMap;
   collision: Collision;
   events: GameEvent[];
-  /** The scene lists every events file by hand. A file it skips never loads. */
+  /** False if maps.json does not know the events file. Then it never loads. */
   eventsLoaded: boolean;
 }
 
@@ -28,22 +28,19 @@ export function ourMapKey(upstreamSlug: string): string | undefined {
 export function readOurMap(upstreamSlug: string): OurMap | undefined {
   const key = ourMapKey(upstreamSlug);
   if (!key) return undefined;
-  const def = MAP_REGISTRY[key];
+  const path = join(PUBLIC, "assets/maps", `${key}.json`);
   const events = join(PUBLIC, "assets/events", `${key}.yaml`);
+  const { hasEventsFile } = MAP_REGISTRY[key];
+  const source = JSON.parse(readFileSync(path, "utf8"));
+  const tiled = readMap(path);
   return {
     key,
-    def,
-    tiled: readMap(join(PUBLIC, def.jsonPath)),
-    collision: buildCollision(JSON.parse(readFileSync(join(PUBLIC, def.jsonPath), "utf8"))),
-    events: existsSync(events) ? yamlEvents(events).events : [],
-    eventsLoaded: sceneSource().includes(`"events-${key}"`),
+    properties: readMapProperties(source),
+    tiled,
+    collision: buildCollision(source),
+    events: hasEventsFile ? yamlEvents(events).events : tmxEvents(tiled),
+    eventsLoaded: hasEventsFile === existsSync(events),
   };
-}
-
-let scene = "";
-function sceneSource(): string {
-  scene ||= readFileSync(join(ROOT, "src/game/scenes/OverworldScene.ts"), "utf8");
-  return scene;
 }
 
 /** Names passed to registerAction or registerCondition. */

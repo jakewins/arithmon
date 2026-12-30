@@ -7,6 +7,7 @@ import { Monster, PARTY_LIMIT } from "./model/Monster";
 import { xpForLevel } from "./combat/formula";
 import { debugFlags } from "./combat/techniqueExecutor";
 import { encounterDebugFlags } from "./data/encounters";
+import { getMapEntry } from "./data/maps";
 import { getInventoryItems, addItem } from "./item/inventory";
 import { markSeen, markCaught } from "./model/monsterRegistry";
 import { TINT_DEPTH } from "./world/drawOrder";
@@ -606,6 +607,7 @@ export class DebugBridge {
   /** Teleport the player to a map at the given tile. Restarts OverworldScene. */
   async teleport(mapKey: string, tileX: number, tileY: number): Promise<void> {
     if (!this.activeScene) throw new Error("No active scene");
+    getMapEntry(mapKey); // Throws if there is no such map.
     const scene = this.activeScene.scene;
     // Stop any combat scene that might be running
     if (scene.isActive("CombatScene")) {
