@@ -44,6 +44,67 @@ spyder_leather_town:
           - translated_dialog spyder_leather_sarah_no
           - "set_variable sarah_flashback:"
 
+spyder_leather_museum:
+  Create Historian:
+    because: >
+      A person on 1,8 stops the walk of a player who paid. The question then comes again, and takes the money again.
+      So those who wander stay right of the entrance.
+    instead:
+      Create Historian:
+        conditions:
+          - not char_exists spyder_leathermuseum_historian
+        actions:
+          - create_npc spyder_leathermuseum_historian,26,5
+          - char_wander spyder_leathermuseum_historian,0.8,3,0,29,10
+  Create Postboy:
+    because: "Stays off the entrance, as `Create Historian`."
+    instead:
+      Create Postboy:
+        conditions:
+          - not char_exists spyder_leathermuseum_kasey
+        actions:
+          - create_npc spyder_leathermuseum_kasey,12,10
+          - char_wander spyder_leathermuseum_kasey,0.3,3,0,29,10
+  Create Security:
+    because: "Stays off the entrance, as `Create Historian`."
+    instead:
+      Create Security:
+        conditions:
+          - not char_exists spyder_leathermuseum_security
+        actions:
+          - create_npc spyder_leathermuseum_security,15,5
+          - char_wander spyder_leathermuseum_security,1.0,3,0,29,10
+  Create Visitor:
+    because: "Stays off the entrance, as `Create Historian`."
+    instead:
+      Create Visitor:
+        conditions:
+          - not char_exists spyder_leathermuseum_visitor
+        actions:
+          - create_npc spyder_leathermuseum_visitor,19,10
+          - char_wander spyder_leathermuseum_visitor,0.5,3,0,29,10
+  Create Miner:
+    because: "Upstream lets `spyder_leathermuseum_miner` wander, who does not exist. Davie is meant. Stays off the entrance too."
+    instead:
+      Create Miner:
+        conditions:
+          - not char_exists spyder_leathermuseum_davie
+        actions:
+          - create_npc spyder_leathermuseum_davie,23,9
+          - char_wander spyder_leathermuseum_davie,0.6,3,0,29,10
+  No Pay (Required):
+    because: "Upstream asks for $100 here too, which is always true there. Here a player with less who says NO would stay, and get in free from then on."
+    instead:
+      No Pay (Required):
+        conditions:
+          - is variable_set paymuseum:no
+          - is variable_set notpaidmuseum:yes
+        actions:
+          - lock_controls
+          - pathfind player,1,10
+          - set_variable paymuseum:null
+          - unlock_controls
+
 spyder_leather_gym:
   Bradfort:
     because: "`start_battle` between two characters is missing: the player would have to fight."

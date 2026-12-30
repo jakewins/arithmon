@@ -1,4 +1,4 @@
-"""capture.py yes|no|cancel|poor|poor-required|poor-refuse|twice|line|side <1|2|3>: the way into the museum. See BASELINE.md."""
+"""capture.py yes|no|cancel|poor|poor-required|poor-refuse|twice|line|side <1|2|3>|side-refuse <1|2|3>: the way into the museum. See BASELINE.md."""
 
 import signal
 import sys
@@ -10,7 +10,7 @@ signal.alarm(200)  # SDL swallows a plain kill of a run that hangs.
 which = sys.argv[1]
 HOUSE = "spyder_leather_museum"
 MONEY = {"poor": 49, "poor-required": 99, "poor-refuse": 99}
-REFUSED = which in ("poor-required", "poor-refuse")
+REFUSED = which in ("poor-required", "poor-refuse", "side-refuse")
 g = Game(map="spyder_leather_town", tile=(25, 15), facing="up", money=MONEY.get(which, 500),
          variables={"notpaidmuseum": "yes"} if REFUSED else {})
 g.wait_free()
@@ -71,11 +71,11 @@ def leave() -> None:
 
 
 enter()
-if which == "side":
+if which.startswith("side"):
     if g.tile[0] != int(sys.argv[2]) - 1:
         print("tiles of row 10 and 9", [(x, y, sorted(g.exits((x, y)))) for y in (10, 9) for x in range(3)])
     g.teleport(HOUSE, (int(sys.argv[2]) - 1, 10), "up")
-    ask("yes")
+    ask("yes" if which == "side" else "no")
 elif which == "twice":
     ask("yes", "")
     leave()

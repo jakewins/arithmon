@@ -47,6 +47,7 @@ A hall of 15x15 with a drilling machine and five miners who talk. No fights, no 
 ## Looks like a fault upstream
 
 - **The player can walk on the wall** below the machine: (0..7,9) and (0..7,10) are drawn as a wall and are open. Only (0..7,11) is closed.
+  It is also the only way into the west half: Beryll and Rutherford stand in its two openings (computed from walkability.json).
 
 ## Notes
 

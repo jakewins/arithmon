@@ -36,6 +36,8 @@ Output `yes` is what `capture.py yes` prints, and so on.
   (required-1.png, required-choice.png).
   - YES: as B3, for $100.
   - NO: the player walks to (1,10), which is the door, and stands in the town at (25,15), facing down (outputs `twice`, `poor-refuse`).
+    From (0,9) and (2,9) the player also walks to (1,10), but comes there sideways, and the door works only for one who faces down.
+    So the player stays in the museum, free, before the line (outputs `side-refuse 1`, `side-refuse 3`).
 - **B6** Paying does not last. The question comes at every visit, and paying the $100 does not bring back the $50 (output `twice`).
   It also comes within a visit, when the player goes back to the line and turns up: after the free NO that is $100 or out (output `line`).
 - **B7** b closes the question, and it starts anew at once, from the first page. Only YES or NO ends it (output `cancel`).
@@ -61,7 +63,7 @@ Output `yes` is what `capture.py yes` prints, and so on.
 ## Reproduce
 
 ```bash
-for s in yes no cancel poor poor-required poor-refuse twice line "side 1" "side 3"; do
+for s in yes no cancel poor poor-required poor-refuse twice line "side 1" "side 3" "side-refuse 1" "side-refuse 3"; do
   baseline/tools/run baseline/event/museum-ticket/capture.py $s
 done
 ```

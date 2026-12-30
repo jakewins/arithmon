@@ -21,42 +21,12 @@ events:
       - set_variable paymuseum:null
       - set_variable notpaidmuseum:yes
       - unlock_controls
-  Create Historian:
-    conditions:
-      - not char_exists spyder_leathermuseum_historian
-    actions:
-      - create_npc spyder_leathermuseum_historian,26,5
-      - char_wander spyder_leathermuseum_historian,0.8
-  Create Miner:
-    conditions:
-      - not char_exists spyder_leathermuseum_davie
-    actions:
-      - create_npc spyder_leathermuseum_davie,23,9
-      - char_wander spyder_leathermuseum_miner,0.6
-  Create Postboy:
-    conditions:
-      - not char_exists spyder_leathermuseum_kasey
-    actions:
-      - create_npc spyder_leathermuseum_kasey,12,10
-      - char_wander spyder_leathermuseum_kasey,0.3
-  Create Security:
-    conditions:
-      - not char_exists spyder_leathermuseum_security
-    actions:
-      - create_npc spyder_leathermuseum_security,15,5
-      - char_wander spyder_leathermuseum_security,1.0
   Create Shopkeeper:
     conditions:
       - not char_exists spyder_leathermuseum_giles
     actions:
       - create_npc spyder_leathermuseum_giles,4,9
       - char_face spyder_leathermuseum_giles,left
-  Create Visitor:
-    conditions:
-      - not char_exists spyder_leathermuseum_visitor
-    actions:
-      - create_npc spyder_leathermuseum_visitor,19,10
-      - char_wander spyder_leathermuseum_visitor,0.5
   No Pay (Not Required):
     conditions:
       - is variable_set paymuseum:no
@@ -67,16 +37,6 @@ events:
       - pathfind player,1,8
       - set_variable paymuseum:null
       - set_variable notpaidmuseum:yes
-      - unlock_controls
-  No Pay (Required):
-    conditions:
-      - is variable_set paymuseum:no
-      - is variable_set notpaidmuseum:yes
-      - is money_is player,greater_or_equal,100
-    actions:
-      - lock_controls
-      - pathfind player,1,10
-      - set_variable paymuseum:null
       - unlock_controls
   Pay:
     conditions:
@@ -280,3 +240,42 @@ events:
     actions:
       - transition_teleport player,spyder_leather_town.tmx,25,15,0.3
       - char_face player,down
+  Create Historian:
+    conditions:
+      - not char_exists spyder_leathermuseum_historian
+    actions:
+      - create_npc spyder_leathermuseum_historian,26,5
+      - char_wander spyder_leathermuseum_historian,0.8,3,0,29,10
+  Create Postboy:
+    conditions:
+      - not char_exists spyder_leathermuseum_kasey
+    actions:
+      - create_npc spyder_leathermuseum_kasey,12,10
+      - char_wander spyder_leathermuseum_kasey,0.3,3,0,29,10
+  Create Security:
+    conditions:
+      - not char_exists spyder_leathermuseum_security
+    actions:
+      - create_npc spyder_leathermuseum_security,15,5
+      - char_wander spyder_leathermuseum_security,1.0,3,0,29,10
+  Create Visitor:
+    conditions:
+      - not char_exists spyder_leathermuseum_visitor
+    actions:
+      - create_npc spyder_leathermuseum_visitor,19,10
+      - char_wander spyder_leathermuseum_visitor,0.5,3,0,29,10
+  Create Miner:
+    conditions:
+      - not char_exists spyder_leathermuseum_davie
+    actions:
+      - create_npc spyder_leathermuseum_davie,23,9
+      - char_wander spyder_leathermuseum_davie,0.6,3,0,29,10
+  No Pay (Required):
+    conditions:
+      - is variable_set paymuseum:no
+      - is variable_set notpaidmuseum:yes
+    actions:
+      - lock_controls
+      - pathfind player,1,10
+      - set_variable paymuseum:null
+      - unlock_controls
