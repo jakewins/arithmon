@@ -56,3 +56,25 @@ The review of 0502 suggested it. It helps, but misses both criteria: Kindergarte
 ### Tests
 
 `skilltree.test.ts` plays 150 games with the game's own skills: the struggling player gets over 22.5% Kindergarten problems with runs under 27, and at 80% right the last skill shows before problem 57. The first fails with the old weights, both with [1, 2, 4, 6, 8]. "prioritizes nodes not seen recently" failed until never-asked skills kept weight 1.
+
+## 2026-12-30: Review: PASS
+
+Reviewed by an agent who did not write the change. Own simulation, 300 games of 500 problems, and the game's own class. Scripts: `qa/local/math-review/`.
+
+| Skills, player | Weights | Kindergarten | Longest run without | Last skill seen | Back after a miss: median, 90% |
+| --- | --- | --- | --- | --- | --- |
+| 14, 85/40 | 1, 2, 4, 6, 8 | 20.8% | 21 | 170 | 6, 7 |
+| | **2, 1, 6, 7, 7** | 25.1% | 15 | 166 | 9, 11 |
+| 14, 80% | 1, 2, 4, 6, 8 | 37.0% | 10 | 59 | 3, 4 |
+| | **2, 1, 6, 7, 7** | 36.9% | 11 | 47 | 6, 8 |
+| 14, 50% | 1, 2, 4, 6, 8 | 42.3% | 9 | 169 | 6, 8 |
+| | **2, 1, 6, 7, 7** | 42.0% | 9 | 151 | 9, 12 |
+| 42, 85/40/20 | 1, 2, 4, 6, 8 | 29.0% | 19 | - | 11, 15 |
+| | **2, 1, 6, 7, 7** | 35.0% | 14 | - | 16, 22 |
+| 42, 80% | 1, 2, 4, 6, 8 | 34.6% | 14 | 243 | 9, 11 |
+| | **2, 1, 6, 7, 7** | 33.8% | 15 | 208 | 17, 20 |
+
+- **After a miss** the skill comes back after 6 to 9 problems, at most 18. That is soon enough. With 42 skills it takes about 16, at most 37: look at it again when grade 2 is in.
+- **Twice in a row:** 3 to 4 times a game, 8 at 50% right, nearly all in the first 20 problems, when few skills are open. The same as with the old weights. One correction: at 50% right it can still happen after problem 60 (10 times in 400 games).
+- **80% right:** no more easy problems than before (59% from skills at box 2 or higher, with all weights), and new skills come sooner. There is no sign of more boredom.
+- **Test:** 60 runs, no failure. The means are 17, 48 and 6 standard errors from their limits.

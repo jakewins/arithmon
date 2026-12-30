@@ -66,3 +66,12 @@ One problem: a damaged skill record stops the game from starting (`todos/open/01
 - `save.test.ts`: 12 kinds of damage. Name, money, stored monster and all other skills load, and the next 28 problems come from all 14 skills. Five wrong values for the whole of `skillStates` load as a new start.
 - The reviewer's `saves.ts`: no case throws, and each asks all 14 skills in 300 problems. 6,240 old saves: no asked skill closed, nothing changed.
 - The reviewer's `boot.ts` in the running game: saves with a null skill and with no `box` reach the title screen and Continue.
+
+## 2026-12-30: Second review: PASS
+
+Reviewed by an agent who did not write the change. Scripts: `qa/local/math-review/`.
+
+- **Damaged saves:** 31 kinds, 16 of them new (box as text, 1.5 or true, huge numbers, negative count, all records null, a `__proto__` key). All load with name, money and stored monster, and all 14 skills are asked within 300 problems. In the running game, nine saves, eight of them damaged, reach the title screen and Continue.
+- **By accident:** 8,400 loads of played saves, each with one record damaged. No skill opened that was closed before, and no other asked skill closed. A skill starts passed only if it was passed before. In 103 loads (1%) a skill that was never asked waits again, until the damaged one is passed again.
+- **Old saves:** 6,240 from `main` and c874b0f: no asked skill closed, no box, `lastSeen` or count changed. Six full saves load in the running game.
+- The picture criterion stays open: this story changes no widget and no text.
