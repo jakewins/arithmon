@@ -265,6 +265,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     enemyParty?: Monster[];
     trainerName?: string;
     environment?: string;
+    /** The name of the first character, if two fight and the player only watches. */
+    watchedName?: string;
   }) {
     this.environment = data.environment ?? "grass";
     this.inventory = data.inventory ?? new Map();
@@ -278,9 +280,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       data.trainerName,
       session.player.darkPower,
     );
-    markSeen(session.monsterRegistry, data.enemyMonster.slug);
+    this.machine.isWatched = data.watchedName !== undefined;
+    this.markEnemySeen();
 
-    this.machine.playerName = session.player.name;
+    this.machine.playerName = data.watchedName ?? session.player.name;
     this.machine.isDaytime = isDaytime();
     this.machine.sunHour = session.inside ? null : now().getHours();
     this.machine.runAttempts = Number(session.player.gameVariables.get("run_attempts") ?? 0);
@@ -393,7 +396,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // overlapping the asset's baked-in "XP" label.
     const dpStartX = PLAYER_HUD_X + 8;
     const dpY = PLAYER_HUD_Y + 39;
-    addText(this, dpStartX, dpY - 3, "DP", withColor(SMALL, "#bb66ff")).setDepth(4);
+    const showsDarkPower = !this.machine.isWatched;
+    addText(this, dpStartX, dpY - 3, "DP", withColor(SMALL, "#bb66ff"))
+      .setDepth(4)
+      .setVisible(showsDarkPower);
     this.dpPips = [];
     const pipRowOffsetX = 14; // clears the "DP" prefix
     for (let i = 0; i < MAX_DARK_POWER; i++) {
@@ -406,7 +412,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
           0xbb66ff,
         )
         .setStrokeStyle(1, 0x8833cc)
-        .setDepth(4);
+        .setDepth(4)
+        .setVisible(showsDarkPower);
       this.dpPips.push(pip);
     }
 
@@ -539,6 +546,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     debugBridge.emit("scene_started", { scene: "CombatScene" });
 
     this.events.once("shutdown", () => {
+      stopMusic();
+      resumePreviousMusic();
+      debugBridge.emit("scene_stopped", { scene: "CombatScene" });
+      if (this.machine.isWatched) return;
       // Persist post-battle Dark Power back to the player so the next combat
       // starts where this one ended (covers win, lose, fled, and any debug
       // teardown path). The machine clamps DP into [0, maxDarkPower] already.
@@ -546,9 +557,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       const variables = session.player.gameVariables;
       variables.set("run_attempts", String(this.machine.runAttempts));
       if (this.machine.outcome === "fled") variables.set("battle_last_result", "run");
-      stopMusic();
-      resumePreviousMusic();
-      debugBridge.emit("scene_stopped", { scene: "CombatScene" });
     });
   }
 
@@ -1375,7 +1383,9 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     if (this.eventQueue.length === 0) {
       this.processing = false;
       this.updateHpBars();
-      if (this.machine.state === "DECISION") {
+      if (this.machine.isWatched && this.machine.state === "DECISION") {
+        this.queueEvents(this.machine.watchTurn());
+      } else if (this.machine.state === "DECISION") {
         this.setMenuMode("main");
       } else if (this.machine.state === "FORCE_SWAP") {
         this.forceSwap = true;
@@ -1435,12 +1445,16 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.updateDpPips();
     if (event.type === "swap_in") {
       // As upstream, each opponent counts as seen when it comes out.
-      markSeen(session.monsterRegistry, this.machine.enemy.slug);
+      this.markEnemySeen();
       this.updatePlayerSprite();
       this.updateEnemySprite();
       this.updateNameLabels();
     }
     if (event.type === "faint" || event.type === "swap_in") this.updatePartyTray();
+  }
+
+  private markEnemySeen() {
+    if (!this.machine.isWatched) markSeen(session.monsterRegistry, this.machine.enemy.slug);
   }
 
   /** The battle goes on when the player closes the summary. */

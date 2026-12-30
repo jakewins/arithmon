@@ -12,6 +12,9 @@ import { t } from "../../i18n";
  *
  *   start_battle <character1>,<character2>[,music]
  *
+ * Without "player" the two characters fight each other, and the player only watches:
+ * nothing of theirs changes, and the parties stay in `session.npcParties`, with their wounds.
+ *
  * Either character may be "player"; the other is the NPC trainer. The NPC's
  * party is read from `session.npcParties` (populated dynamically by
  * `add_monster <slug>,<lvl>,<npc>`) first, then from the static `npcParties.ts`
@@ -24,13 +27,16 @@ class StartBattleAction implements EventAction {
   screen = "CombatState";
   done = false;
 
+  isWatched: boolean;
+
   private npcSlug: string;
 
-  constructor(args: string[]) {
+  constructor(private args: string[]) {
     // Tolerate both legacy 1-arg form (just the NPC slug) and the upstream
     // 2-arg form (<player>,<npc> in either order).
     const char1 = args[0] ?? "";
     const char2 = args[1] ?? "";
+    this.isWatched = char2 !== "" && char1 !== "player" && char2 !== "player";
     if (char2 && char2 !== "player") {
       this.npcSlug = char2;
     } else if (char1 && char1 !== "player") {
@@ -41,6 +47,10 @@ class StartBattleAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
+    if (this.isWatched) {
+      this.startWatched(ctx);
+      return;
+    }
     // Prefer the dynamic per-NPC party (e.g. Billie's slot set by
     // `add_monster billie_choice,5,spyder_billie,...`); fall back to the
     // static registry so trainers without a cutscene-driven party still work.
@@ -118,6 +128,53 @@ class StartBattleAction implements EventAction {
       // cutscene that triggered the fight re-runs `add_monster` each time.
       ctx.session.npcParties.delete(this.npcSlug);
 
+      this.done = true;
+    });
+  }
+
+  private startWatched(ctx: EventContext): void {
+    const [first, second] = this.args;
+    const [party, enemyParty] = [first, second].map((slug) =>
+      ctx.npcs.has(slug) ? (ctx.session.npcParties.get(slug) ?? []) : [],
+    );
+    const [playerMonster, enemyMonster] = [party, enemyParty].map(getLeadMonster);
+    if (!playerMonster || !enemyMonster) {
+      console.warn(`start_battle: ${first} or ${second} is not here or cannot fight`);
+      this.done = true;
+      return;
+    }
+
+    debugBridge.emit("watched_battle_started", { first, second });
+    ctx.scene.scene.pause();
+    ctx.scene.scene.launch("CombatScene", {
+      playerMonster,
+      enemyMonster,
+      party,
+      isWild: false,
+      enemyParty,
+      trainerName: t(second),
+      watchedName: t(first),
+      environment: session.environment,
+    });
+
+    const combat = ctx.scene.scene.get("CombatScene");
+    combat.events.once("shutdown", () => {
+      const { variables } = ctx;
+      const outcome = combat.data.get("outcome");
+      if (outcome === "draw") {
+        // Upstream stops the whole game here.
+        variables.remove("battle_last_winner");
+        variables.remove("battle_last_loser");
+        for (const monster of [...party, ...enemyParty]) {
+          monster.currentHp = monster.maxHp;
+          monster.status = null;
+        }
+      } else {
+        const [winner, loser] = outcome === "win" ? [first, second] : [second, first];
+        variables.set("battle_last_winner", winner);
+        variables.set("battle_last_loser", loser);
+        variables.set("battle_last_trainer", loser);
+      }
       this.done = true;
     });
   }

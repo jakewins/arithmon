@@ -240,7 +240,7 @@ export class EventEngine {
     for (const event of this.running) {
       const { currentAction } = event;
       if (currentAction?.screen !== "CombatState" || !currentAction.done) continue;
-      if (!isPartyDefeated(ctx.session)) continue;
+      if (currentAction.isWatched || !isPartyDefeated(ctx.session)) continue;
       if (currentAction.type === "wild_encounter") {
         event.dropTexts();
         continue;

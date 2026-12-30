@@ -77,6 +77,9 @@ const PULSE_SOUND = "sfx_pulse";
 
 export const MAX_DARK_POWER = 5;
 
+/** A battle that the player only watches is a draw after so many turns. Upstream has no end if neither can win. */
+const WATCHED_TURNS = 60;
+
 /** By the shake at which the monster broke out. */
 const CAPTURE_FAILURES = [
   "Capture failed immediately.",
@@ -98,6 +101,8 @@ export class CombatMachine {
   onCapture: ((monster: Monster) => void) | null = null;
   /** The battle ended because the player caught the enemy. */
   caught = false;
+  /** Two characters fight, and the computer plays both. `player` is then the monster of the first. */
+  isWatched = false;
   /** Who uses the items, for the messages. */
   playerName = "Player";
   /** Diurnal and Nocturnal Tuxeballs depend on it. */
@@ -165,7 +170,11 @@ export class CombatMachine {
   }
 
   canAfford(technique: TechniqueDef): boolean {
-    return this.darkPower >= technique.dpCost;
+    return !this.paysDarkPower(this.player) || this.darkPower >= technique.dpCost;
+  }
+
+  private paysDarkPower(monster: Monster): boolean {
+    return monster === this.player && !this.isWatched;
   }
 
   rechargeDarkPower(): void {
@@ -221,10 +230,18 @@ export class CombatMachine {
           ? `${foe} has won!\n${this.playerName} has been defeated!`
           : `${foe} has won!`;
       case "draw":
-        return "All parties have fainted!";
+        return this.player.fainted ? "All parties have fainted!" : "Nobody has won!";
       default:
         return null;
     }
+  }
+
+  /** Work out a turn of a watched battle. */
+  watchTurn(): CombatEvent[] {
+    return this.submitAction({
+      type: "fight",
+      technique: this.chooseTechnique(this.player).slug,
+    });
   }
 
   /** Work out a turn. A refused action gives no events. */
@@ -294,7 +311,7 @@ export class CombatMachine {
   private resolveTurn(action: PlayerAction): CombatEvent[] {
     const events: CombatEvent[] = [];
     this.hits.clear();
-    const enemyTechnique = this.chooseEnemyTechnique();
+    const enemyTechnique = this.chooseTechnique(this.enemy);
     switch (action.type) {
       case "run":
         if (this.run(events)) return events;
@@ -347,8 +364,8 @@ export class CombatMachine {
   }
 
   /** As upstream's AI: any technique that is ready, whether the monster is wild or a trainer's. */
-  private chooseEnemyTechnique(): TechniqueDef {
-    return pickAny(this.readyTechniques(this.enemy)) ?? STRUGGLE;
+  private chooseTechnique(monster: Monster): TechniqueDef {
+    return pickAny(this.readyTechniques(monster)) ?? STRUGGLE;
   }
 
   private readyTechniques(monster: Monster): TechniqueDef[] {
@@ -358,7 +375,9 @@ export class CombatMachine {
     return monster.techniques.filter(
       (t) =>
         !techniqueRefusal(t, foe) &&
-        (isPlayer ? this.canAfford(t) : this.turns >= (readyTurns?.get(t.slug) ?? 0)),
+        (this.paysDarkPower(monster)
+          ? this.canAfford(t)
+          : this.turns >= (readyTurns?.get(t.slug) ?? 0)),
     );
   }
 
@@ -456,7 +475,7 @@ export class CombatMachine {
 
     if (isFree) {
       // Paid for in an earlier part of the battle.
-    } else if (isPlayer) {
+    } else if (this.paysDarkPower(attacker)) {
       this.darkPower -= technique.dpCost;
       this.tell(events, {
         type: "dp_drain",
@@ -478,7 +497,7 @@ export class CombatMachine {
     if (result.hit && isAimed && !defender.isHidden) {
       this.hits.set(defender, { user: attacker, technique });
     }
-    if (isPlayer) this.foundMoney += result.money;
+    if (isPlayer && !this.isWatched) this.foundMoney += result.money;
     if (result.damage) {
       const attackers = this.attackers.get(defender) ?? new Set();
       this.attackers.set(defender, attackers.add(attacker));
@@ -522,7 +541,7 @@ export class CombatMachine {
   private recharge(events: CombatEvent[], user: Monster, technique: TechniqueDef): void {
     const others = user.techniques.filter((t) => t.slug !== technique.slug);
     const readyTurns = this.readyTurns.get(user);
-    if (user !== this.player) {
+    if (!this.paysDarkPower(user)) {
       for (const { slug } of others) {
         if (readyTurns?.has(slug)) readyTurns.set(slug, readyTurns.get(slug)! - 1);
       }
@@ -566,7 +585,7 @@ export class CombatMachine {
         type: "faint",
         message: `${monster.name} fainted!`,
         sounds: [MONSTER_SOUNDS[monster.slug].faint],
-        music: isLast ? endMusic : undefined,
+        music: isLast && !this.isWatched ? endMusic : undefined,
       });
       const hasScroll = getItemCount(this.inventory, FRIENDSHIP_SCROLL) > 0;
       if (hasScroll && this.party.includes(monster)) {
@@ -576,7 +595,7 @@ export class CombatMachine {
       }
     }
     // After both, so that a monster that falls with its foe gains nothing.
-    if (this.enemy.fainted) this.reward(events, this.enemy);
+    if (this.enemy.fainted && !this.isWatched) this.reward(events, this.enemy);
   }
 
   /** Statuses act, then new monsters come in or the battle ends. */
@@ -604,6 +623,16 @@ export class CombatMachine {
     }
     if (this.enemy.fainted) {
       this.tell(events, this.sendOut(this.enemyParty.find((m) => !m.fainted)!));
+    }
+    if (this.isWatched) {
+      if (this.player.fainted) {
+        this.tell(events, this.sendOut(this.party.find((m) => !m.fainted)!));
+      }
+      if (this.turns >= WATCHED_TURNS) {
+        this.outcome = "draw";
+        this.enter("END");
+        return;
+      }
     }
     this.enter(this.player.fainted ? "FORCE_SWAP" : "DECISION");
   }

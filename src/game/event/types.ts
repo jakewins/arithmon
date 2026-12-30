@@ -112,6 +112,8 @@ export interface EventAction {
   done: boolean;
   /** Upstream's name for the screen that is open while the action runs. It holds the keys. */
   screen?: string;
+  /** A battle of two characters. The player did not lose it. */
+  isWatched?: boolean;
   /** The rest of the event does not run. */
   endsEvent?: boolean;
   /** `event` is missing if the scene starts the action itself. */

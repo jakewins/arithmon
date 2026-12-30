@@ -187,7 +187,7 @@ actions:
   start_battle:
     {
       status: differs,
-      note: "Always the player against one npc. The gym and Nimrod let two npcs fight.",
+      note: "A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either.",
     }
   transition_teleport:
     {

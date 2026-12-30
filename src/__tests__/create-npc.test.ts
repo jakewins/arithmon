@@ -67,6 +67,7 @@ function setUp(actions: EventDef["actions"]) {
   const scene = fakeScene();
   const context = {
     scene,
+    session: { npcParties: new Map() },
     npcs: new Map(),
     variables: new Map(),
     player: { tileX: 0, tileY: 0, facing: "down" },

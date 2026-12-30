@@ -81,6 +81,8 @@ class CreateNpcAction implements EventAction {
     };
     // The character is on its tile from here on, also while its picture loads.
     ctx.npcs.set(this.slug, npc);
+    // Who comes back is a new character, whose monsters `add_monster` gives again.
+    ctx.session.npcParties.delete(this.slug);
 
     if (hasCharacterArt(ctx.scene, this.slug)) {
       showNpc(ctx.scene, npc);
