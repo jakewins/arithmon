@@ -2,7 +2,7 @@
 
 ## Description
 
-The first real town: the hacker, Mom with the phone, the road blocks, and doors to nine buildings. Fifteen of 48 events differ and three are missing.
+The first real town: the hacker, Mom with the phone, the road blocks, and doors to seven buildings and a tunnel. Fifteen of 48 events differ and three are missing.
 
 Covers: map:spyder_cotton_town
 Depends on: STORY-0237, STORY-0238, STORY-0239, STORY-0240, STORY-0241, STORY-0243, STORY-0244, STORY-0245, STORY-0249, STORY-0257, STORY-0400
@@ -19,9 +19,9 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Walkability: 453 tiles can be walked on that upstream blocks, 0 the reverse. STORY-0400 should fix this.
 - Data: map type should be town, is unset.
 - The door at 27,26 to cotton_house1 should land on 6,7, ours land on 6,6.
-- The door at 25,8 to cotton_house2 should land on 6,7, ours land on 6,6 and 5,2.
-- The door at 38,19 to test_map should land on 2,2, ours land on .
-- Doors that lead nowhere: dryadsgrove.
+- The door at 25,8 to cotton_house2 should land on 6,7, ours lands on 6,6. (The 5,2 that the inventory adds is the back door at 27,5, which is right.)
+- The door at 38,19 to test_map should land on 2,2, ours does not open.
+- Doors that lead nowhere: dryadsgrove, at 0,7 and 0,8. Both reach it only after Benden of the Dragon's Cave is beaten.
 - Doors to: cotton_artshop, cotton_cafe, cotton_house1, cotton_house2, cotton_scoop, cotton_tunnel, dryadsgrove, healing_center, omnichannel1, route1, route2, test_map.
 - Trainers: `spyder_confusedperson` (pairagrin:2 capiti:2).
 - Sets: `confusedchoice`, `kernelquestbegin`, `spokencottonhacker`, `spokenmomcotton`.
@@ -53,7 +53,9 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/map/spyder_cotton_town`
 - `baseline/event/hacker-intro`
 - `baseline/event/mom-and-the-phone`
-- `baseline/battle/spyder_confusedperson`
+- `baseline/battle/spyder_confusedperson`: upstream starts this battle again by itself after a loss. That fault stays out.
+- `baseline/event/road-block-at-cotton`
+- `baseline/event/kernel-quest-begins`
 
 ## Out of scope
 
