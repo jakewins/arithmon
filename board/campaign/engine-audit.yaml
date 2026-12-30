@@ -121,7 +121,8 @@ actions:
       status: differs,
       note: "A map we lack only logs a warning. Names match without case but dragonscave and dryadsgrove do not resolve.",
     }
-  translated_dialog: { status: differs, note: "Ignores the avatar, place and style arguments." }
+  translated_dialog: { status: matches }
+  translated_dialog_choice: { status: matches }
   update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
   variable_math:
     {
@@ -238,9 +239,8 @@ mechanics:
 screens:
   title: { status: unverified, note: "TitleScene" }
   character-creation: { status: unverified, note: "CutsceneScene with start_tuxemon.yaml" }
-  dialog:
-    { status: differs, note: "One box style at the bottom. No portraits, top or centre placement." }
-  choice-menu: { status: unverified, note: "translatedDialogChoice.ts" }
+  dialog: { status: matches, note: "baseline/ui/dialog-box" }
+  choice-menu: { status: matches, note: "baseline/ui/choice-menu" }
   pause-menu:
     {
       status: differs,

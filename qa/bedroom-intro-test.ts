@@ -109,7 +109,7 @@ async function waitForScoop(page: Page): Promise<void> {
 }
 
 /** Press interact until we leave the bedroom (mapKey changes). */
-async function advanceUntilLeaveBedroom(page: Page, maxSteps = 40): Promise<number> {
+async function advanceUntilLeaveBedroom(page: Page, maxSteps = 80): Promise<number> {
   for (let i = 0; i < maxSteps; i++) {
     const state = (await getState(page)) as FullState;
     if (state.mapKey === "spyder_paper_scoop") return i;

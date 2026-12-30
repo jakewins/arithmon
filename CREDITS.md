@@ -13,6 +13,7 @@ project, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-s
 - `adventurer.png` — player character spritesheet
 - `public/assets/items/` — item pictures, copied by `scripts/generate-items.ts`
 - `public/assets/ui/item/`, `public/assets/ui/monster/` — bag and monster screens
+- `ui/borders/*.png`, `ui/arrow.png` — borders and cursor of dialogs and choice menus
 
 ### Monster battle sheets
 

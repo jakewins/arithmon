@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
 import { bagOf, session } from "../game/session";
+import { windowStub } from "./_windowStub";
 import { Monster } from "../game/model/Monster";
 import { addItem, getItemCount } from "../game/item/inventory";
 import { createInventory } from "../game/item/inventory";
@@ -14,6 +15,7 @@ function stubScene(): Phaser.Scene {
 }
 
 function stubSceneWithUI(): Phaser.Scene {
+  const { dom, scale, textures } = windowStub();
   const makeObj = (overrides: Record<string, unknown> = {}) => ({
     setDepth: vi.fn().mockReturnThis(),
     setScrollFactor: vi.fn().mockReturnThis(),
@@ -31,7 +33,10 @@ function stubSceneWithUI(): Phaser.Scene {
       rectangle: vi.fn(() => makeObj()),
       text: vi.fn(() => makeObj()),
       nineslice: vi.fn(() => makeObj()),
+      dom,
     },
+    scale,
+    textures,
     input: {
       keyboard: {
         addKey: vi.fn(() => ({ isDown: false, _justDown: false })),

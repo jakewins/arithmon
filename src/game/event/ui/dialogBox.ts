@@ -1,163 +1,226 @@
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { addText, BODY, withColor } from "../../ui/textStyle";
+import { LETTER, OPENING_TIME, WindowCanvas, type Rect } from "./window";
 
-const WIDTH = SCREEN_W;
-const HEIGHT = SCREEN_H;
-// Bottom dialog box: ~⅓ of the 144 px viewport. Sized to fit four lines of
-// 8 px text (plus 2 px line spacing) — same MAX_LINES_PER_PAGE as upstream.
-const BOX_H = 48;
-const BOX_Y = HEIGHT - BOX_H;
-const PAD_X = 8;
-const PAD_Y = 4;
-const TEXT_WIDTH = WIDTH - PAD_X * 2;
-const CHARS_PER_SEC = 30;
-const FONT_SIZE = 8;
-const LINE_SPACING = 2;
-const LINE_H = FONT_SIZE + LINE_SPACING;
-const MAX_LINES_PER_PAGE = Math.floor((BOX_H - PAD_Y * 2) / LINE_H);
+// Sizes from upstream/tuxemon/ui/dialogue.py, for the 256x144 screen.
+const BOX_W = SCREEN_W * 0.8;
+const BOX_H = SCREEN_H * 0.25;
+const BORDER = 6;
+const LETTERS_PER_LINE = Math.floor((BOX_W - 2 * BORDER) / LETTER);
+const SECONDS_PER_LETTER = 0.05;
+/** The box starts at this share of its size. */
+const OPENING_SIZE = 0.1;
 
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3; // px per slice edge in the 9x9 source image
+type Align = "start" | "center" | "end";
 
-const TEXT_COLOR = "#1a1a1a";
-const PROMPT_COLOR = "#1a1a1a";
+/** Where the free space around the box goes, across and down. */
+const PLACES: Record<string, [Align, Align]> = {
+  topleft: ["start", "start"],
+  top: ["center", "start"],
+  topright: ["end", "start"],
+  left: ["start", "center"],
+  center: ["center", "center"],
+  right: ["end", "center"],
+  bottomleft: ["start", "end"],
+  bottom: ["center", "end"],
+  bottomright: ["end", "end"],
+};
+const ACROSS: Record<string, Align> = { left: "start", center: "center", right: "end" };
+const DOWN: Record<string, Align> = { top: "start", center: "center", bottom: "end" };
 
-export interface DialogBoxConfig {
-  textColor?: string;
-  promptColor?: string;
+interface DialogStyle {
+  background: string;
+  text: string;
+  shadow: string;
+  border: string;
+  lineSpacing?: number;
 }
 
-/**
- * Splits already-wrapped text (containing newlines) into pages
- * of at most `maxLines` lines each.
- */
-export function paginate(wrappedText: string, maxLines: number): string[] {
-  const lines = wrappedText.split("\n");
-  const pages: string[] = [];
-  for (let i = 0; i < lines.length; i += maxLines) {
-    pages.push(lines.slice(i, i + maxLines).join("\n"));
+function onWhite(text: string): DialogStyle {
+  return { background: "#f8f8f8", text, shadow: "#c0c0c0", border: "borders" };
+}
+
+function flat(background: string, text: string, border: string): DialogStyle {
+  return { background, text, shadow: background, border };
+}
+
+/** upstream/mods/tuxemon/db/dialogue/dialogue.yaml */
+const STYLES: Record<string, DialogStyle> = {
+  default: onWhite("#0a0a0a"),
+  "default-green": onWhite("#003300"),
+  "default-blue": onWhite("#000033"),
+  "default-purple": onWhite("#330033"),
+  "default-turquoise": onWhite("#003333"),
+  "default-umber1": onWhite("#330000"),
+  "default-umber2": onWhite("#333300"),
+  "black-orange": flat("#000000", "#ffcc66", "borders-black"),
+  "black-yellow": flat("#000000", "#ffff00", "borders-black"),
+  "black-green": flat("#000000", "#00ff00", "borders-black"),
+  "black-cyan": flat("#000000", "#00ffff", "borders-black"),
+  "black-magenta": flat("#000000", "#ff00ff", "borders-black"),
+  "blue-yellow": flat("#003366", "#ffff00", "borders-blue"),
+  "orange-black": flat("#ff9900", "#000000", "borders-orange"),
+  "gray-white": flat("#333333", "#f8f8f8", "borders-gray"),
+  "thin-border": { ...onWhite("#0a0a0a"), border: "borders-thin", lineSpacing: 4 },
+};
+
+/** The last arguments of translated_dialog. An unknown or missing name means the default. */
+export interface DialogLayout {
+  place?: string;
+  across?: string;
+  down?: string;
+  style?: string;
+}
+
+/** In translated_dialog each line is a page. */
+export function toPages(text: string): string[] {
+  return text.replace(/\n+$/, "").split("\n");
+}
+
+/** Break one page into lines, as upstream's break_text_into_lines. */
+export function wrapLines(page: string): string[] {
+  const lines: string[] = [];
+  for (const [i, paragraph] of page.split("\n").entries()) {
+    const words = paragraph.split(" ").filter((word) => word.trim() !== "");
+    if (words.length === 0) {
+      if (i > 0) lines.push("");
+      continue;
+    }
+    let line = words[0];
+    for (const word of words.slice(1)) {
+      if (line.length + 1 + word.length > LETTERS_PER_LINE) {
+        lines.push(line);
+        line = word;
+      } else {
+        line += ` ${word}`;
+      }
+    }
+    lines.push(line);
   }
-  return pages.length > 0 ? pages : [""];
+  return lines;
+}
+
+/** How far to move content of `size` into `room`. Content that is too big stays at the start. */
+function offset(align: Align, room: number, size: number): number {
+  const free = Math.max(0, room - size);
+  return align === "start" ? 0 : align === "end" ? free : Math.floor(free / 2);
 }
 
 export class DialogBox {
   isDone = false;
 
-  private scene: Phaser.Scene;
-  private pages: string[] = [];
+  private canvas!: WindowCanvas;
+  private pages: string[][];
   private pageIndex = 0;
-  private charIndex = 0;
-  private charTimer = 0;
-  private pageReady = false;
+  private openFor = 0;
+  private pageFor = 0;
 
-  private border!: Phaser.GameObjects.NineSlice;
-  private label!: Phaser.GameObjects.Text;
-  private prompt!: Phaser.GameObjects.Text;
-
-  private textColor: string;
-  private promptColor: string;
-
+  /** Text that does not fit on its page is cut off, as upstream. */
   constructor(
-    scene: Phaser.Scene,
-    private fullText: string,
-    config?: DialogBoxConfig,
+    private scene: Phaser.Scene,
+    pages: string[],
+    private layout: DialogLayout = {},
   ) {
-    this.scene = scene;
-    this.textColor = config?.textColor ?? TEXT_COLOR;
-    this.promptColor = config?.promptColor ?? PROMPT_COLOR;
+    this.pages = pages.filter((page) => page !== "").map(wrapLines);
   }
 
   start(): void {
-    const scene = this.scene;
-
-    // Nine-slice border (acts as background too — the center slice is the light bg)
-    this.border = scene.add.nineslice(
-      WIDTH / 2,
-      BOX_Y + BOX_H / 2,
-      BORDER_TEXTURE,
-      undefined,
-      WIDTH,
-      BOX_H,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    // Text has the depth of its box, so that a box opened later covers it.
-    this.border.setDepth(100).setScrollFactor(0);
-
-    // Text label — start empty to avoid a flash of full text, then use
-    // getWrappedText with the full string for pagination.
-    this.label = addText(scene, PAD_X, BOX_Y + PAD_Y, "", {
-      ...withColor(BODY, this.textColor),
-      wordWrap: { width: TEXT_WIDTH },
-      lineSpacing: LINE_SPACING,
-    });
-    this.label.setDepth(100).setScrollFactor(0);
-
-    // Paginate from the Phaser-wrapped text (doesn't need to be in the label)
-    const wrappedText = this.label.getWrappedText(this.fullText).join("\n");
-    this.pages = paginate(wrappedText, MAX_LINES_PER_PAGE);
-    this.pageIndex = 0;
-
-    // Prompt indicator (down-arrow in bottom-right of the box)
-    this.prompt = addText(
-      scene,
-      WIDTH - 12,
-      BOX_Y + BOX_H - 10,
-      "\u25bc",
-      withColor(BODY, this.promptColor),
-    );
-    this.prompt.setDepth(100).setScrollFactor(0);
-    this.prompt.setVisible(false);
+    this.canvas = new WindowCanvas(this.scene);
   }
 
   update(dt: number, interactPressed: boolean): void {
     if (this.isDone) return;
 
-    const currentPage = this.pages[this.pageIndex];
-
-    if (!this.pageReady) {
-      // Typewriter effect
-      this.charTimer += dt;
-      const charsToShow = Math.floor(this.charTimer * CHARS_PER_SEC);
-      if (charsToShow > this.charIndex) {
-        this.charIndex = Math.min(charsToShow, currentPage.length);
-        this.label.setText(currentPage.slice(0, this.charIndex));
-      }
-
-      if (this.charIndex >= currentPage.length) {
-        this.pageReady = true;
-        this.prompt.setVisible(true);
-      }
-
-      // Skip to full page text on interact
-      if (interactPressed && !this.pageReady) {
-        this.charIndex = currentPage.length;
-        this.label.setText(currentPage);
-        this.pageReady = true;
-        this.prompt.setVisible(true);
-        return; // consume this press for skip
-      }
-    } else if (interactPressed) {
-      if (this.pageIndex < this.pages.length - 1) {
-        // Advance to next page
-        this.pageIndex++;
-        this.charIndex = 0;
-        this.charTimer = 0;
-        this.pageReady = false;
-        this.prompt.setVisible(false);
-        this.label.setText("");
-      } else {
-        // Last page — dismiss
+    if (this.openFor < OPENING_TIME) {
+      // Upstream loses letters if the player presses now. We wait until the box is open.
+      this.openFor += dt;
+    } else if (this.pageIndex >= this.pages.length) {
+      this.isDone = true;
+      return;
+    } else if (!interactPressed) {
+      this.pageFor += dt;
+    } else if (this.lettersShown() < this.letterCount()) {
+      this.pageFor = Infinity;
+    } else {
+      this.pageIndex++;
+      this.pageFor = 0;
+      if (this.pageIndex >= this.pages.length) {
         this.isDone = true;
+        return;
       }
     }
+
+    const state = `${Math.min(this.openFor, OPENING_TIME)} ${this.pageIndex} ${this.lettersShown()}`;
+    this.canvas.paint(state, (zoom) => this.draw(zoom));
   }
 
   destroy(): void {
-    this.border.destroy();
-    this.label.destroy();
-    this.prompt.destroy();
+    this.canvas.destroy();
+  }
+
+  private lines(): string[] {
+    return this.pages[this.pageIndex] ?? [];
+  }
+
+  /** Spaces take no time. */
+  private letterCount(): number {
+    return this.lines().join("").replace(/ /g, "").length;
+  }
+
+  private lettersShown(): number {
+    return Math.min(this.letterCount(), Math.floor(this.pageFor / SECONDS_PER_LETTER));
+  }
+
+  private draw(zoom: number): void {
+    const style = STYLES[this.layout.style || "default"] ?? STYLES.default;
+    const outer = this.boxRect(zoom);
+    const { x, y, w, h } = outer;
+    const edge = BORDER * zoom;
+    this.canvas.fill(style.background, {
+      x: x + edge,
+      y: y + edge,
+      w: Math.max(0, w - 2 * edge),
+      h: Math.max(0, h - 2 * edge),
+    });
+    const inner = this.canvas.border(style.border, outer, zoom);
+    if (this.openFor >= OPENING_TIME) {
+      this.canvas.clipped(inner, () => this.drawText(style, inner, zoom));
+    }
+  }
+
+  private boxRect(zoom: number): Rect {
+    const [across, down] = PLACES[this.layout.place || "bottom"] ?? PLACES.bottom;
+    const w = Math.floor(BOX_W * zoom);
+    const h = Math.floor(BOX_H * zoom);
+    const x = offset(across, SCREEN_W * zoom, w);
+    const y = offset(down, SCREEN_H * zoom, h);
+    if (this.openFor >= OPENING_TIME) return { x, y, w, h };
+
+    const progress = 1 - (1 - this.openFor / OPENING_TIME) ** 5;
+    const size = OPENING_SIZE + (1 - OPENING_SIZE) * progress;
+    const now = { w: Math.floor(w * size), h: Math.floor(h * size) };
+    return { x: x + ((w - now.w) >> 1), y: y + ((h - now.h) >> 1), ...now };
+  }
+
+  private drawText(style: DialogStyle, inner: Rect, zoom: number): void {
+    const lines = this.lines();
+    const letter = LETTER * zoom;
+    const lineHeight = letter + (style.lineSpacing ?? 0) * zoom;
+    const shadow = Math.floor(zoom / 2);
+    const across = ACROSS[this.layout.across ?? ""] ?? "start";
+    const down = DOWN[this.layout.down ?? ""] ?? "start";
+    const top = inner.y + offset(down, inner.h, lines.length * lineHeight);
+
+    let left = this.lettersShown();
+    for (const [row, line] of lines.entries()) {
+      const start = inner.x + offset(across, inner.w, line.length * letter);
+      const y = top + row * lineHeight;
+      for (const [col, char] of [...line].entries()) {
+        if (char === " ") continue;
+        if (left-- <= 0) return;
+        const x = start + col * letter;
+        this.canvas.text(char, x + shadow, y + shadow, style.shadow, zoom);
+        this.canvas.text(char, x, y, style.text, zoom);
+      }
+    }
   }
 }

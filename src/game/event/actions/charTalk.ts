@@ -36,7 +36,8 @@ class CharTalkAction implements EventAction {
       return;
     }
     this.text = formatText(t(msgid));
-    this.box = new DialogBox(ctx.scene, this.text);
+    // Upstream shows one page here, with a new line for each "\n".
+    this.box = new DialogBox(ctx.scene, [this.text]);
     this.box.start();
     debugBridge.emit("dialog_opened", { text: this.text });
   }

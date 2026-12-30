@@ -1,5 +1,6 @@
 import { Scene } from "phaser";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
+import { preloadWindowArt } from "../event/ui/window";
 import { clearSave, hasSave } from "../save";
 import { PLAYER_SPRITE_TEMPLATES } from "../data/npcs";
 import { createGradientBlue } from "../event/actions/changeBgShared";
@@ -60,6 +61,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
     // of CutsceneScene starting. OverworldScene preloads its own copies on
     // first start; Phaser dedupes by key so the second load is a no-op.
     this.load.image(BORDER_TEXTURE, "assets/ui/dialog-border.png");
+    preloadWindowArt(this);
     this.load.image("choice_gender", "assets/ui/background/choice_gender.png");
     createGradientBlue(this);
     this.load.text("start-tuxemon", "assets/events/start_tuxemon.yaml");

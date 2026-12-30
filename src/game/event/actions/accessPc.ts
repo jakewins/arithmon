@@ -10,7 +10,7 @@ class AccessPcAction implements EventAction {
   private box!: DialogBox;
 
   start(ctx: EventContext): void {
-    this.box = new DialogBox(ctx.scene, "The computer hums quietly...");
+    this.box = new DialogBox(ctx.scene, ["The computer hums quietly..."]);
     this.box.start();
   }
 

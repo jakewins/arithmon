@@ -40,9 +40,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## Acceptance Criteria
 
 - [ ] Deferred from STORY-0247: in the daycare flashback and the bedroom advert the dialog box has upstream's size and place, and covers no character or picture that upstream shows.
-- [ ] `spyder_timber_cafe_flashback1,,bottomright` and a dialog with a portrait match upstream in place, size and text breaks.
-- [ ] Long text pages as upstream does, and `\n` in a line starts a new page or line as upstream does.
-- [ ] The inventory reports no missing and no differing campaign lines.
+- [x] `spyder_timber_cafe_flashback1,,bottomright` and a dialog with a portrait match upstream in place, size and text breaks.
+- [x] Long text pages as upstream does, and `\n` in a line starts a new page or line as upstream does.
+- [x] The inventory reports no missing and no differing campaign lines.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -36,6 +36,7 @@ import {
   type Surroundings,
   type Walker,
 } from "../world/walker";
+import { preloadWindowArt } from "../event/ui/window";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { updateSaveLocation, saveGame } from "../save";
@@ -310,6 +311,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
 
     // Dialog box nine-slice border
     this.load.image("dialog-border", "assets/ui/dialog-border.png");
+    preloadWindowArt(this);
 
     // Background images used by change_bg image overlay
     this.load.image("choice_gender", "assets/ui/background/choice_gender.png");

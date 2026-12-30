@@ -408,11 +408,18 @@ export async function setupNpcStage(
 
 const NATIVE = { width: 256, height: 144 };
 
-/** Screenshot the game at its native 256x144, the size of the upstream baseline images. */
-export async function nativeScreenshot(page: Page, file: string): Promise<void> {
+/**
+ * Screenshot the game at its native 256x144, the size of the upstream baseline images.
+ * Use `zoom` 5 for a baseline of 1280x720.
+ */
+export async function nativeScreenshot(page: Page, file: string, zoom = 1): Promise<void> {
   const viewport = page.viewportSize() ?? VIEWPORT;
-  await page.setViewportSize(NATIVE);
-  await page.waitForFunction(() => document.querySelector("canvas")?.clientWidth === 256);
+  const size = { width: NATIVE.width * zoom, height: NATIVE.height * zoom };
+  await page.setViewportSize(size);
+  await page.waitForFunction(
+    (width) => document.querySelector("canvas")?.getBoundingClientRect().width === width,
+    size.width,
+  );
   await page.waitForTimeout(100);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await page.screenshot({ path: file });
@@ -420,7 +427,8 @@ export async function nativeScreenshot(page: Page, file: string): Promise<void> 
 }
 
 /**
- * Write one image with upstream, ours and the difference next to each other, at 3x.
+ * Write one image with upstream, ours and the difference next to each other, 768 pixels wide each.
+ * Both pictures are 256x144 or both 1280x720.
  * `shift` is how far our picture is from upstream, in pixels. `differing` is the share of
  * pixels that still differ after that shift, from 0 to 1.
  */
@@ -434,22 +442,26 @@ export async function writeSideBySide(
     (file) => `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`,
   );
   const { dataUrl, differing, shift } = await page.evaluate(
-    async ({ upstream, ours, width, height }) => {
-      const scale = 3;
+    async ({ upstream, ours }) => {
       const top = 20;
-      const pixels = await Promise.all(
+      const images = await Promise.all(
         [upstream, ours].map(async (src) => {
           const image = new Image();
           image.src = src;
           await image.decode();
-          if (image.width !== width || image.height !== height) {
-            throw new Error(`image is ${image.width}x${image.height}, not ${width}x${height}`);
-          }
-          const g = new OffscreenCanvas(width, height).getContext("2d")!;
-          g.drawImage(image, 0, 0);
-          return g.getImageData(0, 0, width, height);
+          return image;
         }),
       );
+      const { width, height } = images[0];
+      const scale = 768 / width;
+      const pixels = images.map((image) => {
+        if (image.width !== width || image.height !== height) {
+          throw new Error(`image is ${image.width}x${image.height}, not ${width}x${height}`);
+        }
+        const g = new OffscreenCanvas(width, height).getContext("2d")!;
+        g.drawImage(image, 0, 0);
+        return g.getImageData(0, 0, width, height);
+      });
       const [a, b] = pixels;
       /** Largest channel difference between a pixel and its shifted twin, or 0 off the edge. */
       const deltaAt = (x: number, y: number, dx: number, dy: number): number => {
@@ -460,10 +472,12 @@ export async function writeSideBySide(
       };
       // A camera offset would hide each other difference, so find the shift that fits best.
       const reach = 16;
+      const every = (3 * width) / 256;
       const misfit = (dx: number, dy: number): number => {
         let count = 0;
-        for (let y = reach; y < height - reach; y += 3) {
-          for (let x = reach; x < width - reach; x += 3) if (deltaAt(x, y, dx, dy) > 24) count++;
+        for (let y = reach; y < height - reach; y += every) {
+          for (let x = reach; x < width - reach; x += every)
+            if (deltaAt(x, y, dx, dy) > 24) count++;
         }
         return count;
       };
@@ -514,7 +528,7 @@ export async function writeSideBySide(
       }
       return { dataUrl: canvas.toDataURL("image/png"), differing: count / (width * height), shift };
     },
-    { upstream, ours, ...NATIVE },
+    { upstream, ours },
   );
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, Buffer.from(dataUrl.split(",")[1], "base64"));

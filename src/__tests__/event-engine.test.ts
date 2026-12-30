@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { EventContext, EventDef, NpcState, Direction } from "../game/event/types";
 import { EventEngine } from "../game/event/engine";
-import { paginate } from "../game/event/ui/dialogBox";
 import { session } from "../game/session";
+import { windowStub } from "./_windowStub";
 import { loadEventsFromYaml } from "../game/event/loader";
 import { loadPO } from "../game/i18n";
 import { Monster } from "../game/model/Monster";
@@ -15,6 +15,7 @@ function stubScene(): Phaser.Scene {
 
 /** Scene stub with enough Phaser surface for dialog/choice actions. */
 function stubSceneWithUI(): Phaser.Scene {
+  const { dom, scale, textures } = windowStub();
   const destroyed: { destroy: () => void }[] = [];
   const makeObj = (overrides: Record<string, unknown> = {}) => {
     const obj = {
@@ -42,7 +43,10 @@ function stubSceneWithUI(): Phaser.Scene {
       image: vi.fn(() => makeObj()),
       text: vi.fn(() => makeObj()),
       nineslice: vi.fn(() => makeObj()),
+      dom,
     },
+    scale,
+    textures,
     input: {
       keyboard: {
         addKey: vi.fn((keyCode: number) => {
@@ -621,8 +625,8 @@ events:
     expect(engine.blocking).toBe(true);
     expect(gameVariables.has("greeter_mood")).toBe(false);
 
-    // First frame after start is ignored (absorbs residual interact press)
-    engine.update(makeCtx({ scene }), 0.016);
+    // A press while the menu opens is ignored
+    engine.update(makeCtx({ scene, interactPressed: true }), 0.2);
     expect(gameVariables.has("greeter_mood")).toBe(false);
 
     // Confirm (default selection = first option "good")
@@ -750,10 +754,10 @@ events:
     );
     expect(engine.blocking).toBe(true);
 
-    // Frame 2: skip first-frame guard
+    // Frame 2: the menu opens
     engine.update(
       makeCtx({ scene, controls, player: { tileX: 0, tileY: 0, facing: "down" } }),
-      0.016,
+      0.2,
     );
 
     // Frame 3: confirm choice (first option = "fire")
@@ -915,9 +919,8 @@ events:
       engine.update(makeCtx({ scene, controls, player, interactPressed: interact }), 0.05);
     };
 
-    // Dismiss a dialog by waiting for typewriter (dt=0.05s, ~30 chars/sec means
-    // ~1.5 chars per tick — long enough for a few ticks to cover typical lines)
-    // then pressing interact. Safety cap to avoid infinite loops.
+    // Dismiss a dialog by waiting for typewriter (dt=0.05s, one letter per tick)
+    // and pressing interact. Safety cap to avoid infinite loops.
     const dismissDialog = () => {
       for (let i = 0; i < 200; i++) {
         tick();
@@ -933,10 +936,8 @@ events:
     // Ask Favorite: change_bg → dialog "Welcome..." → translated_dialog_choice
     dismissDialog(); // dismisses Welcome dialog, leaves choice menu blocking
 
-    // Confirm choice. The choice action ignores the first-frame interact (which
-    // would be the press that dismissed the previous dialog), so we need one
-    // tick with interact=false followed by one with interact=true.
-    tick();
+    // Confirm the choice. The menu ignores a press until it is open.
+    for (let i = 0; i < 5; i++) tick();
     tick(true);
     expect(gameVariables.get("favorite")).toBe("fire");
 
@@ -1178,6 +1179,7 @@ events:
       main: { setBackgroundColor: vi.fn() },
     };
     (scene as unknown as Record<string, unknown>).textures = {
+      ...scene.textures,
       exists: vi.fn(() => false),
     };
 
@@ -1187,7 +1189,7 @@ events:
 
     // Confirm the currently visible choice menu by pressing interact
     const confirmChoice = () => {
-      tick(); // one frame with no interact (choice ignores first-frame press)
+      for (let i = 0; i < 5; i++) tick(); // the menu opens
       tick(true); // confirm selection
     };
 
@@ -1573,6 +1575,7 @@ describe("change_bg_char action", () => {
       main: { setBackgroundColor: mockSetBg },
     };
     (scene as unknown as Record<string, unknown>).textures = {
+      ...scene.textures,
       exists: vi.fn((key: string) => key === "trainer-ceo"),
     };
 
@@ -1606,6 +1609,7 @@ describe("change_bg_monster action", () => {
       main: { setBackgroundColor: mockSetBg },
     };
     (scene as unknown as Record<string, unknown>).textures = {
+      ...scene.textures,
       exists: vi.fn(() => false),
     };
 
@@ -1684,6 +1688,7 @@ events:
       main: { setBackgroundColor: vi.fn() },
     };
     (scene as unknown as Record<string, unknown>).textures = {
+      ...scene.textures,
       exists: vi.fn((key: string) => key === "trainer-ceo"),
     };
 
@@ -1702,7 +1707,7 @@ events:
     };
 
     const confirmChoice = () => {
-      tick();
+      for (let i = 0; i < 5; i++) tick(); // the menu opens
       tick(true);
     };
 
@@ -1771,36 +1776,11 @@ events:
   });
 });
 
-describe("paginate", () => {
-  it("returns a single page for short text", () => {
-    const pages = paginate("Hello world", 4);
-    expect(pages).toEqual(["Hello world"]);
-  });
-
-  it("splits text into pages of maxLines lines", () => {
-    const text = "Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7";
-    const pages = paginate(text, 4);
-    expect(pages).toEqual(["Line 1\nLine 2\nLine 3\nLine 4", "Line 5\nLine 6\nLine 7"]);
-  });
-
-  it("handles exact multiple of maxLines", () => {
-    const text = "A\nB\nC\nD";
-    const pages = paginate(text, 4);
-    expect(pages).toEqual(["A\nB\nC\nD"]);
-  });
-
-  it("handles empty text", () => {
-    const pages = paginate("", 4);
-    expect(pages).toEqual([""]);
-  });
-});
-
 describe("dialog pagination (multi-page)", () => {
   it("multi-page dialog advances on interact and dismisses on last page", () => {
     const scene = stubSceneWithUI();
-    // 8 lines of text → should split into 2 pages (6 lines per page at default settings)
-    const longText =
-      "Line one\nLine two\nLine three\nLine four\nLine five\nLine six\nLine seven\nLine eight";
+    // Each line of the text is a page
+    const longText = "Line one\nLine two";
     const event: EventDef = {
       id: 90,
       name: "Long dialog",
@@ -1819,6 +1799,8 @@ describe("dialog pagination (multi-page)", () => {
     // Trigger event
     engine.update(makeCtx({ scene, player: { tileX: 20, tileY: 19, facing: "down" } }), 0.016);
     expect(engine.blocking).toBe(true);
+
+    engine.update(makeCtx({ scene }), 0.2); // the box opens
 
     // Fast-forward typewriter on first page, then press interact to advance page
     // (skip typewriter with interact, then advance to next page with another interact)

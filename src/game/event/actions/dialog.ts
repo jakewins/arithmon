@@ -1,7 +1,7 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { debugBridge } from "../../debug";
-import { DialogBox } from "../ui/dialogBox";
+import { DialogBox, toPages } from "../ui/dialogBox";
 import { formatText } from "../../textFormatter";
 
 class DialogAction implements EventAction {
@@ -23,7 +23,7 @@ class DialogAction implements EventAction {
     // gone — no event currently uses either spelling, and the new spelling
     // for game variables is `${{var:<key>}}`.
     const resolved = formatText(this.text);
-    this.box = new DialogBox(ctx.scene, resolved);
+    this.box = new DialogBox(ctx.scene, toPages(resolved));
     this.box.start();
     debugBridge.emit("dialog_opened", { text: resolved });
   }
