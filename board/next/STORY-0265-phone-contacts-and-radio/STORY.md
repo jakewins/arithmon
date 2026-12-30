@@ -1,0 +1,52 @@
+# STORY-0265: phone-contacts-and-radio
+
+## Description
+
+Mom's phone has apps for the map, banking, contacts and the Tuxepedia. Towns are marked as seen with `add_tracker`. Two radios play stations. None of this exists.
+
+Covers: screen:phone, action:add_contacts, action:add_tracker, condition:tracker, action:tune_radio
+Depends on: STORY-0243, STORY-0250, STORY-0257
+Touches: src/game/scenes/PauseMenuScene.ts, src/game/scenes/PhoneScene.ts, src/game/session.ts, src/game/event/actions/stubs.ts
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- tuxemon/states/phone.py and phone_*.py
+- mods/tuxemon/db
+- mods/nu_phone_map.yaml
+- mods/phone_calls.yaml
+- mods/radio_data.yaml
+- tuxemon/event/actions/add_tracker.py
+
+## Our files
+
+- `src/game/scenes/PauseMenuScene.ts`
+- `src/game/scenes/PhoneScene.ts` (new)
+- `src/game/session.ts`
+- `src/game/event/actions/stubs.ts`
+
+## What to build
+
+- The phone appears in the pause menu with `nu_phone`, and each app with its item.
+- The map app shows the places seen.
+- Radio stations by frequency, as text and sound.
+
+## Baselines to capture
+
+- `baseline/ui/phone`
+- `baseline/ui/phone-map`
+- `baseline/ui/radio`
+
+## Out of scope
+
+- Calls and money transfers which no campaign event uses.
+
+## Acceptance Criteria
+
+- [ ] With only the phone, no app shows. Each app item adds its own.
+- [ ] The town map marks Cotton Town after the visit, also after a reload.
+- [ ] The bedroom radio in the rival's house plays 94.7 as upstream does.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

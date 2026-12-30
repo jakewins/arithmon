@@ -1,0 +1,45 @@
+# STORY-0277: battles-between-characters
+
+## Description
+
+In the gym, Chad and Brad fight each other, and at Nimrod Argon fights Zircon. The player watches. `start_battle` here is always the player against one character, and `get_party_monster` stores something else than upstream.
+
+Covers: action:start_battle, action:get_party_monster
+Depends on: STORY-0237, STORY-0249
+Touches: src/game/event/actions/startBattle.ts, src/game/scenes/CombatScene.ts, src/game/event/actions/getPartyMonster.ts
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- tuxemon/event/actions/start_battle.py
+- tuxemon/event/actions/get_party_monsters.py
+- tuxemon/combat
+
+## Our files
+
+- `src/game/event/actions/startBattle.ts`
+- `src/game/scenes/CombatScene.ts`
+- `src/game/event/actions/getPartyMonster.ts`
+
+## What to build
+
+- Two characters, both played by the computer, no math problems and no menu.
+- `battle_last_winner` and `battle_last_result` are set after every battle.
+- `get_party_monster` stores the party's ids as `iid_slot_0` and up, for the actions that take one.
+
+## Baselines to capture
+
+- `baseline/battle/character-versus-character`
+
+## Out of scope
+
+- The gym and Nimrod themselves.
+
+## Acceptance Criteria
+
+- [ ] A battle between two characters ends by itself, and the winner's name is in `battle_last_winner`.
+- [ ] A draw is recorded as upstream does.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

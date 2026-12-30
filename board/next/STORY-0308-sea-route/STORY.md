@@ -1,0 +1,60 @@
+# STORY-0308: sea-route
+
+## Description
+
+Open water between Paper Town and Candy Town, with twelve trainers and the island of the dragon's cave.
+
+Covers: map:spyder_routec
+Depends on: STORY-0238, STORY-0240, STORY-0241, STORY-0242, STORY-0243, STORY-0249, STORY-0307, STORY-0400
+Touches: none
+
+## Known differences
+
+From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
+
+`spyder_routec`
+
+- Our map is a placeholder: 2193 tiles differ from upstream's 40x40 map, and 0 of 58 events match. STORY-0238 replaces it.
+- Doors to: candy_port, candy_town, dragonscave, dryadsgrove, paper_town, route1.
+- Trainers: `spyder_searoutec_river` (manosting:24); `spyder_searoutec_wade` (picc:20 picc:20 picc:20 picc:20 picc:20 picc:20); `spyder_searoutec_gil` (nudiflot_female:22 nudiflot_female:22 nudimind:24 nudiflot_female:22 nudiflot_female:22 nudimind:24); `spyder_searoutec_leek` (nudikill:27); `spyder_searoutec_beech` (nostray:26); `spyder_searoutec_rutherford` (incandesfin:26 incandesfin:26); `spyder_searoutec_carstair` (axolightl:24); `spyder_searoutec_sandy` (sharpfin:22 sharpfin:22 bigfin:22 sharpfin:22 sharpfin:22 bigfin:22); `spyder_searoutec_more` (picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19); `spyder_searoutec_nigel` (agnigon:36); `spyder_searoutec_stafford` (medushock:22); `spyder_searoutec_maurice` (brewdin:22 fancair:22).
+- Reads from elsewhere: `hospitalcure`.
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- maps/spyder_routec.tmx
+- db/npc for the characters named above
+
+## Our files
+
+- `public/assets/maps/spyder_routec.json`, `public/assets/events/spyder_routec.yaml`
+
+## Variable states to check for walkability
+
+These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
+
+- `spyder_routec`: `hospitalcure:yes`
+
+## Baselines to capture
+
+- `baseline/map/spyder_routec`
+- `baseline/battle/spyder_searoutec_more`
+- `baseline/npc/spyder_searoutec_nigel`
+
+## Out of scope
+
+- The cave.
+
+## Acceptance Criteria
+
+- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [ ] Nigel refuses entry before `hospitalcure:yes` and fights after it.
+- [ ] All edges to six maps line up, so nobody lands on a rock.
+- [ ] Wild sea monsters appear at upstream's rate.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

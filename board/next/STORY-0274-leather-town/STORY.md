@@ -1,0 +1,92 @@
+# STORY-0274: leather-town
+
+## Description
+
+A 40x40 town with a clinic, a shop, two houses, an open air cafe and the captain's landing. Sarah remembers her talk with Zoolander.
+
+Covers: map:spyder_leather_town, map:spyder_leather_center, map:spyder_leather_scoop, map:spyder_leather_house1, map:spyder_leather_house2
+Depends on: STORY-0238, STORY-0239, STORY-0241, STORY-0243, STORY-0244, STORY-0247, STORY-0262, STORY-0264, STORY-0265, STORY-0400
+Touches: none
+
+## Known differences
+
+From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
+
+`spyder_leather_town`
+
+- Our map is a placeholder: 2490 tiles differ from upstream's 40x40 map, and 1 of 56 events match. STORY-0238 replaces it.
+- Doors to: candy_port, citypark, flower_city, leather_center, leather_gym, leather_house1, leather_house2, leather_museum, leather_scoop, leather_shaft1, leather_shaft2, paper_town, route3, routed, timber_town.
+- Sets: `chooses`, `flashback`, `rivergoto`, `sarah_flashback`.
+- Reads from elsewhere: `captainreturns`, `seencandy`, `seentimber`.
+- Cutscenes: Flashback.
+
+`spyder_leather_center`
+
+- Our map is a placeholder: 183 tiles differ from upstream's 13x11 map, and 0 of 3 events match. STORY-0238 replaces it.
+- Doors to: leather_town.
+
+`spyder_leather_scoop`
+
+- We do not have this map. Upstream's is 13x11 with 5 events.
+- Doors to: leather_town.
+- Shops: `spyder_leather_scoop`.
+
+`spyder_leather_house1`
+
+- We do not have this map. Upstream's is 10x8 with 6 events.
+- Doors to: leather_town.
+- Sets: `grinflaretype`.
+
+`spyder_leather_house2`
+
+- We do not have this map. Upstream's is 10x8 with 8 events.
+- Doors to: leather_town.
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- maps/spyder_leather_town.tmx
+- maps/spyder_leather_scoop.tmx
+- maps/spyder_leather_center.yaml
+- db/npc for the characters named above
+
+## Our files
+
+- `public/assets/maps/spyder_leather_town.json`, `public/assets/events/spyder_leather_town.yaml`
+- `public/assets/maps/spyder_leather_center.json`, `public/assets/events/spyder_leather_center.yaml`
+- `public/assets/maps/spyder_leather_scoop.json`, `public/assets/events/spyder_leather_scoop.yaml` (after STORY-0238)
+- `public/assets/maps/spyder_leather_house1.json`, `public/assets/events/spyder_leather_house1.yaml` (after STORY-0238)
+- `public/assets/maps/spyder_leather_house2.json`, `public/assets/events/spyder_leather_house2.yaml` (after STORY-0238)
+
+## Variable states to check for walkability
+
+These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
+
+- `spyder_leather_town`: `captainreturns:yes`
+
+## Baselines to capture
+
+- `baseline/map/spyder_leather_town`
+- `baseline/map/spyder_leather_center`
+- `baseline/map/spyder_leather_scoop`
+- `baseline/map/spyder_leather_house1`
+- `baseline/map/spyder_leather_house2`
+- `baseline/event/sarah-flashback`
+- `baseline/event/open-air-cafe`
+
+## Out of scope
+
+- Museum and Shaft (0276), gym (0278).
+
+## Acceptance Criteria
+
+- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [ ] Exits north to Route 3, west to Route D and east to City Park all work.
+- [ ] The open air cafe heals and becomes the place to wake up in.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

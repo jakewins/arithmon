@@ -1,0 +1,100 @@
+# STORY-0297: timber-town
+
+## Description
+
+A harbour town with a clinic, a shop, a cafe where two florists were overheard, a trade, the captain's landing, and doors to Scoop, the tunnel, Route E and the Walled Garden.
+
+Covers: map:spyder_timber_town, map:spyder_timber_center, map:spyder_timber_scoop, map:spyder_timber_cafe, map:spyder_timber_house
+Depends on: STORY-0238, STORY-0241, STORY-0243, STORY-0244, STORY-0247, STORY-0248, STORY-0261, STORY-0262, STORY-0264, STORY-0265, STORY-0400
+Touches: none
+
+## Known differences
+
+From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
+
+`spyder_timber_town`
+
+- Our map is a placeholder: 2416 tiles differ from upstream's 40x40 map, and 0 of 44 events match. STORY-0238 replaces it.
+- Doors to: candy_port, flower_city, leather_town, paper_town, route5, routee, scoop1, timber_cafe, timber_center, timber_house, timber_scoop, timber_walledgarden1, tunnel.
+- Sets: `rivergoto`, `seentimber`, `timberdantewarn`, `timbermom`.
+- Reads from elsewhere: `captainreturns`, `seencandy`, `walledmidas`.
+
+`spyder_timber_center`
+
+- Our map is a placeholder: 183 tiles differ from upstream's 13x11 map, and 0 of 3 events match. STORY-0238 replaces it.
+- Doors to: timber_town.
+
+`spyder_timber_scoop`
+
+- Our map is a placeholder: 82 tiles differ from upstream's 13x11 map, and 0 of 5 events match. STORY-0238 replaces it.
+- Doors to: timber_town.
+- Shops: `spyder_timber_scoop`.
+
+`spyder_timber_cafe`
+
+- Our map is a placeholder: 214 tiles differ from upstream's 12x12 map, and 0 of 14 events match. STORY-0238 replaces it.
+- Doors to: timber_town.
+- Sets: `chooses`, `flashback`, `florists_cafe`.
+- Reads from elsewhere: `kernelquest`.
+- Cutscenes: Flashback.
+
+`spyder_timber_house`
+
+- We do not have this map. Upstream's is 10x8 with 5 events.
+- Doors to: timber_town.
+- Sets: `chillimp`, `fire_timber_hastraded`, `fire_timber_willtrade`.
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- maps/spyder_timber_town.tmx
+- maps/spyder_timber_cafe.yaml
+- maps/spyder_timber_house.tmx
+- db/npc for the characters named above
+
+## Our files
+
+- `public/assets/maps/spyder_timber_town.json`, `public/assets/events/spyder_timber_town.yaml`
+- `public/assets/maps/spyder_timber_center.json`, `public/assets/events/spyder_timber_center.yaml`
+- `public/assets/maps/spyder_timber_scoop.json`, `public/assets/events/spyder_timber_scoop.yaml`
+- `public/assets/maps/spyder_timber_cafe.json`, `public/assets/events/spyder_timber_cafe.yaml`
+- `public/assets/maps/spyder_timber_house.json`, `public/assets/events/spyder_timber_house.yaml` (after STORY-0238)
+
+## What to build
+
+- Upstream reads `walledmidas`, but no event sets it. Record what upstream's garden door does after Midas.
+
+## Variable states to check for walkability
+
+These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
+
+- `spyder_timber_town`: `captainreturns:yes`, `timbermom:yes`, `walledmidas:yes`
+- `spyder_timber_cafe`: `florists_cafe:yes`
+
+## Baselines to capture
+
+- `baseline/map/spyder_timber_town`
+- `baseline/map/spyder_timber_center`
+- `baseline/map/spyder_timber_scoop`
+- `baseline/map/spyder_timber_cafe`
+- `baseline/map/spyder_timber_house`
+- `baseline/event/dante-warns`
+- `baseline/event/florists-flashback`
+
+## Out of scope
+
+- Inside Scoop and the garden.
+
+## Acceptance Criteria
+
+- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [ ] Dante's warning adds the contacts app and two contacts, once.
+- [ ] Mom gives the surfboard after Arachne was beaten, once.
+- [ ] The garden's doorman wants the gold pass.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -1,0 +1,50 @@
+# STORY-0257: items-from-upstream
+
+## Description
+
+The campaign uses 73 items. We have 14, and eight of those do something else or cost another price: our potion heals 20 where upstream's heals 50, and revive costs 100 instead of 1500. Generate item data from upstream and make healing, reviving and catching work.
+
+Covers: items:*, mechanic:item-effects, screen:bag, action:add_item, condition:has_item
+Depends on: none
+Touches: src/game/data/items.ts, src/game/item/item.ts, src/game/scenes/BagScene.ts
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- db/item
+- tuxemon/core/effects
+- tuxemon/states/item_menu.py
+
+## Our files
+
+- `src/game/data/items.ts`
+- `src/game/item/item.ts`
+- `src/game/scenes/BagScene.ts`
+
+## What to build
+
+- A script that writes the item records: name, picture, price, where it can be used, effects with their numbers, conditions.
+- Effects `heal`, `restore`, `capture` with the special balls (candy, noble, lavish, grand, majestic, diurnal, nocturnal), and curing statuses.
+- The bag sorts items as upstream does. Items whose effect another story builds say they have no effect yet.
+- `add_item x,-1` takes one away and `add_item x,1,npc` gives it to a character.
+
+## Baselines to capture
+
+- `baseline/item/potion`
+- `baseline/item/revive`
+- `baseline/item/tuxeball`
+- `baseline/ui/bag`
+
+## Out of scope
+
+- Morphs (0258), technique machines (0259), boosts and held items (0282), tools and fishing (0279).
+
+## Acceptance Criteria
+
+- [ ] The inventory shows every campaign item as `matches`.
+- [ ] Tests cover each healing and catching item with upstream's numbers.
+- [ ] An item that cannot help is refused and not used up.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

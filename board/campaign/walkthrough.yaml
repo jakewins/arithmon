@@ -1,0 +1,206 @@
+# The order a player meets the spyder campaign's maps in. Written by hand from
+# the event data; scripts/campaign/inventory.ts fails if a reachable map is
+# not listed exactly once. `gates` say what has to happen before the next step.
+- stage: Title and character creation
+  maps: []
+  story:
+    - start_tuxemon.yaml asks for the campaign, gender and look, then sends the player to the bedroom at 4,4.
+  gates:
+    - "scenario_choice:spyder_campaign opens this campaign. The other two choices are out of scope."
+- stage: Bedroom, first monster, downstairs
+  maps: [spyder_bedroom, spyder_paper_scoop, spyder_downstairs]
+  story:
+    - Bedroom asks to skip the intro (question_intro), then shows Beaverbrook's advert (spyder_intro:yes).
+    - The Paper Town Scoop cutscene asks for the player's name and a monster to want (myintrochoice); Billie's pick is billie_choice.
+    - The player is turned away without a monster (intro_scoop:done) and wakes in the bedroom.
+    - Mom talks downstairs. Her lines change after Zoolander, captainreturns and omnichannelradioannounce.
+  gates:
+    - "The front door leads to Paper Town as soon as Mom has spoken."
+- stage: Paper Town
+  maps:
+    - spyder_paper_town
+    - spyder_paper_rival_downstairs
+    - spyder_paper_rival_bedroom
+    - spyder_paper_rival_office
+    - spyder_paper_manor
+    - spyder_paper_daycare
+  story:
+    - Dante (dantefirst) sends the player to the bins, where five abandoned monsters wait (dantebin). Pick one.
+    - Billie fights the player (firstfightdue) and the friendship scroll changes hands.
+    - The rival's house has two flashbacks, a radio, a PC and an office; the manor has a talker.
+  gates:
+    - "Route 1 stays shut until firstfightdue is no longer yes. The town exits say Stop with an empty party."
+    - "The daycare opens with seentimber:yes. The captain's boat needs captainreturns:yes."
+- stage: Route 1 and Brideswood
+  maps: [spyder_brideswood, spyder_route1]
+  story:
+    - First wild monsters (spyder_route1 table). Bjorn tells the player how to run. He does not fight.
+  gates: []
+- stage: Cotton Town
+  maps:
+    - spyder_cotton_town
+    - spyder_cotton_cafe
+    - spyder_cotton_scoop
+    - spyder_healing_center
+    - spyder_cotton_artshop
+    - spyder_cotton_house1
+    - spyder_cotton_house2
+  story:
+    - The hacker stops the player (spokencottonhacker). Mom hands over the phone and its first apps at the cafe door (spokenmomcotton).
+    - The cafe heals and gives the Tuxepedia app; Cayden fights. The Scoop gives five tuxeballs and explains capture.
+    - The cathedral heals on credit and bills the player; a shady guest buys monsters.
+  gates:
+    - "Route 2 stays shut until visitedcottoncafe:yes."
+    - "The tunnel is blocked until dragonscavedrokoro:yes, Omnichannel HQ until hospitalcure:yes."
+- stage: Route 2 and City Park
+  maps: [spyder_route2, spyder_citypark, spyder_citypark_house1]
+  story:
+    - Billie's second fight (route2billie), then Roddick, Marion and Graf.
+    - The park has five item boxes, a nurse and three trainers. The Achievement Maniac's house starts his mission.
+  gates: []
+- stage: Leather Town
+  maps:
+    - spyder_leather_town
+    - spyder_leather_center
+    - spyder_leather_scoop
+    - spyder_leather_house1
+    - spyder_leather_house2
+    - spyder_leather_museum
+    - spyder_leather_gym
+    - spyder_leather_shaft1
+    - spyder_leather_shaft2
+  story:
+    - The museum charges for entry, the gym has two fighters who battle each other while the player watches, and Shaft's two offices are there to read and talk in. None of them has a trainer.
+  gates:
+    - "The north exit leads to Route 3, the west exit to Route D, the east exit back to City Park."
+- stage: Route 3 and the Wayfarer Inn
+  maps: [spyder_route3, spyder_wayfarer_inn1, spyder_wayfarer_inn2]
+  story:
+    - Ten trainers. Wanda gives the fishing rod. Zoolander gives the sledgehammer, which breaks the boulder at 32,7.
+    - Stepping on 4,6 shows Shaft's plan (shaftscheme). The inn gives a monster and carries the spyderbite plague.
+  gates:
+    - "A rookie at 1,2 (spyder_route3_qqq) blocks the way west to Route 4 until beaten."
+- stage: Route 4 and Flower City
+  maps:
+    - spyder_route4
+    - spyder_flower_city
+    - spyder_flower_center
+    - spyder_flower_scoop
+    - spyder_flower_petshop
+    - spyder_flower_house1
+    - spyder_flower_house2
+  story:
+    - Six trainers and Billie's third fight (route4billie), then Flower City's four monster trades, pet shop and captain flashback.
+  gates:
+    - "The dojo monk wants a dojo_pass. Nimrod's guard wants dojothrimonster:yes. Goliath blocks Route 5 until beaten."
+- stage: Route A and Bazaar Mansion
+  maps: [spyder_routea, spyder_mansion, spyder_mansion_basement, spyder_mansion_top]
+  story:
+    - Billie's fourth fight (routeabillie), nine trainers, then the mansion's three floors.
+    - The basement has the lost captain (foundcaptain); walking back past his friends sets captainreturns:yes. Lenny upstairs gives the dojo_pass.
+  gates:
+    - "captainreturns:yes starts the boat between Paper Town, Leather Town and Flower City. Timber Town and Candy Port join once seen."
+- stage: Dojo of the Elements
+  maps: [spyder_dojo1, spyder_dojo2, spyder_dojo3, spyder_dojo4]
+  story:
+    - Floor 1 sells potions that undo a morph, relearn a technique or change a taste. Floors 2 and 3 have five masters and a boss each.
+    - Thri gives a sampsack or a sampsage (dojothrimonster:yes) and Billie fights for the fifth time.
+  gates:
+    - "Each floor's boss leaves the stairs once all five masters are beaten."
+- stage: Nimrod HQ
+  maps: [spyder_nimrod_bottom, spyder_nimrod_room, spyder_nimrod_middle, spyder_nimrod_top]
+  story:
+    - Three floors of enforcers and robots, three flashbacks, and one fight between two characters while the player watches.
+    - Tru is beaten here for the first time.
+  gates: []
+- stage: Route D and Dryad's Grove
+  maps: [spyder_routed, spyder_dryadsgrove]
+  story:
+    - An optional side trip from Flower City or Leather Town. The grove has level 50 trainers and a wild volcoli.
+  gates: []
+- stage: Route 5 and Timber Town
+  maps:
+    - spyder_route5
+    - spyder_timber_town
+    - spyder_timber_center
+    - spyder_timber_scoop
+    - spyder_timber_cafe
+    - spyder_timber_house
+  story:
+    - Goliath (level 35) and five more trainers, then Timber Town (seentimber:yes). Dante warns about Scoop HQ and adds two phone contacts.
+  gates:
+    - "The Walled Garden wants a gold_pass, found much later. Mom's surfboard needs Arachne beaten."
+- stage: Scoop HQ
+  maps: [spyder_scoop1, spyder_scoop2, spyder_scoop3, spyder_scoop4]
+  story:
+    - Four floors of trainers and escaped monsters, a security tape flashback, then Arachne.
+  gates:
+    - "Beating Arachne makes Mom give the surfboard in Timber Town (timbermom:yes)."
+- stage: Tunnel and Route 6
+  maps: [spyder_tunnel, spyder_tunnel_below, spyder_route6]
+  story:
+    - The tunnel's lower level hides two fossils. Route 6 has nine trainers and Billie's sixth fight (route6billie).
+  gates:
+    - "The log at 13,13 on Route 6 has to be removed with an item."
+- stage: Candy Town
+  maps:
+    - spyder_candy_town
+    - spyder_candy_cafe
+    - spyder_candy_scoop
+    - spyder_candy_house1
+    - spyder_candy_house2
+    - spyder_candy_house3
+    - spyder_candy_port
+    - spyder_candy_inn1
+    - spyder_candy_inn2
+    - spyder_diamond_hill
+  story:
+    - Enforcers take infected monsters away on arrival (confiscation_candy, confiscation_done).
+    - The houses buy paintings and trade fossils; the inn has a bee sting that ends in a monster or medicine.
+  gates:
+    - "seencandy:yes adds Candy Port to the boat."
+- stage: Greenwash
+  maps:
+    - spyder_greenwash_greenhouse
+    - spyder_greenwash
+    - spyder_greenwash_level2
+    - spyder_greenwash_level3
+  story:
+    - Enter by the greenhouse. Three flashbacks, a scientist who revives fossils, and Looten, who drops the aardant.
+  gates:
+    - "The front door opens once Looten is beaten."
+- stage: Candy hospital
+  maps:
+    [spyder_candy_center, spyder_candy_hospital1, spyder_candy_hospital2, spyder_candy_hospital3]
+  story:
+    - Two floors of trainers, quarantined monsters to free, then the cure and Billie's seventh fight.
+  gates:
+    - "The top floor wants the aardant. Taking the cure sets hospitalcure:yes."
+- stage: Sea Route C and Dragon's Cave
+  maps: [spyder_routec, spyder_dragonscave, spyder_cotton_tunnel]
+  story:
+    - Surf from Candy Town or Paper Town, past twelve trainers, to the cave. Beat Benden, Tru again, then meet the wild drokoro.
+  gates:
+    - "Nigel opens the cave after hospitalcure:yes. dragonscavedrokoro:yes opens the tunnel back to Cotton Town."
+- stage: Omnichannel HQ and Radio Tower
+  maps:
+    - spyder_omnichannel1
+    - spyder_omnichannel2
+    - spyder_omnichannel3
+    - spyder_omnichannel4
+    - spyder_radiotower
+  story:
+    - Four floors of trainers, the spyder_pass, then the final battle with Beaverbrook. The radio announcement (omnichannelradioannounce) ends the main story.
+  gates:
+    - "The front desk throws the player out until hospitalcure:yes. A PC on floor 2 lowers the screens (omnichannel1wall:yes). The lift wants the spyder_pass."
+- stage: Kernel quest
+  maps: [spyder_routee, spyder_routeb, spyder_datacenter]
+  story:
+    - After Beaverbrook the PCs stop working (kernelquest:yes). Seven quiz computers guard the wild kernel in the data centre.
+  gates:
+    - "Calliope blocks Route E until kernelquestbegin:yes. Mom bumps into the player (bumpintomom:yes), then Cotton Town sets it."
+- stage: Walled Garden
+  maps: [spyder_timber_walledgarden1, spyder_timber_walledgarden2]
+  story:
+    - The gold_pass from the data centre opens a garden of level 50 trainers and Midas. Upstream has no content after Billie's last talk here.
+  gates: []

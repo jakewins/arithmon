@@ -1,0 +1,66 @@
+# STORY-0254: paper-town
+
+## Description
+
+The player's town: the road blocks, the bins with five abandoned monsters, the first fight with Billie, the shop, the rival's house, the manor and the sea. All 53 events match upstream's data. 134 tiles can be walked on that upstream blocks. The mart sign moves upstream and stands still in ours (STORY-0236).
+
+Covers: map:spyder_paper_town, condition:party_size
+Depends on: STORY-0236, STORY-0237, STORY-0239, STORY-0241, STORY-0243, STORY-0244, STORY-0245, STORY-0246, STORY-0249, STORY-0400
+Touches: none
+
+## Known differences
+
+From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
+
+`spyder_paper_town`
+
+- The tiles are upstream's. Of 53 events, 53 match, 0 differ and 0 are missing.
+- Walkability: 134 tiles can be walked on that upstream blocks, 0 the reverse. STORY-0400 should fix this.
+- Data: map type should be town, is unset.
+- Doors to: brideswood, candy_port, downstairs, flower_city, leather_town, paper_daycare, paper_manor, paper_rival_downstairs, paper_scoop, route1, routec, timber_town.
+- Trainers: `spyder_billie` (billie_choice:5).
+- Sets: `agnitechosen`, `dantebin`, `dantefirst`, `firstfightdue`, `firstfightend`, `lambertchosen`, `mymonchoice`, `nutchosen`, `rivergoto`, `rockittenchosen`, `tweesherchosen`.
+- Reads from elsewhere: `battle_last_result`, `captainreturns`, `seencandy`, `seentimber`.
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- maps/spyder_paper_town.tmx
+- db/npc for the characters named above
+
+## Our files
+
+- `public/assets/maps/spyder_paper_town.json`, `public/assets/events/spyder_paper_town.yaml`
+
+## Variable states to check for walkability
+
+These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
+
+- `spyder_paper_town`: `captainreturns:yes`, `dantebin:yes`, `dantefirst:yes`, `firstfightdue:no`, `firstfightdue:yes`, `firstfightend:yes`
+
+## Baselines to capture
+
+- `baseline/map/spyder_paper_town`
+- `baseline/event/dante-and-the-bins`
+- `baseline/event/first-monster`
+- `baseline/battle/first_fight_billie`
+- `baseline/event/town-road-blocks`
+
+## Out of scope
+
+- The captain's boat, which starts in STORY-0290.
+
+## Acceptance Criteria
+
+- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [ ] With no monster, both road blocks stop the player and leave them free to walk back.
+- [ ] Each of the five bins gives its monster, and the other four are gone.
+- [ ] Win, lose and draw against Billie each lead on as upstream does, and Route 1 opens.
+- [ ] The friendship scroll is in the bag after the fight.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -1,0 +1,229 @@
+# What reading our code found out about each action, condition and screen the
+# campaign uses. Written by hand; inventory.ts merges it with counted usage.
+# Names that are not registered, and actions in stubs.ts, are found by the
+# script. Anything not listed here is reported as "unverified".
+# status: matches | differs | missing
+actions:
+  access_pc:
+    { status: differs, note: "Shows one line of text. No kennel, locker or withdraw and deposit." }
+  add_monster:
+    {
+      status: differs,
+      note: "Takes a variable name for the monster. Money and exp arguments are ignored.",
+    }
+  char_talk:
+    {
+      status: differs,
+      note: "Shows only lines copied into npcs.ts. An npc without them says nothing. The place argument is ignored.",
+    }
+  copy_variable:
+    { status: differs, note: "Skips the first argument, upstream no longer passes a character." }
+  create_npc:
+    {
+      status: differs,
+      note: "Ignores the wander argument. An unknown npc gets the player's sprite.",
+    }
+  evolution:
+    {
+      status: differs,
+      note: "Changes the monster at once, no screen and no refusal. Item morphs are guessed from level.",
+    }
+  format_variable: { status: differs, note: "Knows int and float, not -int." }
+  get_party_monster:
+    {
+      status: differs,
+      note: "Upstream stores the party's ids in iid_slot_0 and up. Ours reads other arguments and stores one variable.",
+    }
+  get_player_monster:
+    {
+      status: differs,
+      note: "Always takes the first monster. Upstream opens a picker, with an optional filter.",
+    }
+  info: { status: differs, note: "Sets `level`, upstream sets `info_level`." }
+  load_yaml:
+    {
+      status: differs,
+      note: "A file loads once per session, so its events are gone the second time you enter a map.",
+    }
+  modify_bill: { status: differs, note: "No amount from a variable." }
+  modify_money: { status: differs, note: "No amount from a variable." }
+  modify_monster_bond:
+    { status: differs, note: "Needs arguments. Upstream without arguments means the whole party." }
+  open_shop:
+    { status: differs, note: "Knows three shops, items only. No monster shop and no stock limits." }
+  play_music:
+    { status: differs, note: "Remembers the name so music_playing works. Nothing is heard." }
+  play_sound: { status: differs, note: "Writes to the log. Nothing is heard." }
+  random_encounter:
+    {
+      status: differs,
+      note: "Tables are partly made up. Battle background comes from the map entry, not set_environment.",
+    }
+  remove_monster: { status: differs, note: "No monster from a variable." }
+  set_bill: { status: differs, note: "Ignores the interest and limit arguments." }
+  set_bubble: { status: differs, note: "Draws text instead of upstream's bubble pictures." }
+  set_economy: { status: differs, note: "Knows three of the campaign's nine shops." }
+  set_monster_attribute: { status: differs, note: "Writes to the log only." }
+  set_monster_health:
+    {
+      status: differs,
+      note: "Always heals the player's whole party and ignores which monster was named.",
+    }
+  set_monster_status:
+    {
+      status: differs,
+      note: "Always clears the player's whole party and ignores which monster was named.",
+    }
+  set_party_status:
+    {
+      status: differs,
+      note: "Does nothing. Upstream records whether the party is healthy and what was lost.",
+    }
+  set_template:
+    {
+      status: differs,
+      note: "Changes the session but not the sprite on screen. No default and no invisible.",
+    }
+  start_battle:
+    {
+      status: differs,
+      note: "Always the player against one npc. The gym and Nimrod let two npcs fight.",
+    }
+  transition_teleport:
+    {
+      status: differs,
+      note: "A map we lack is a silent no-op. Names match without case but dragonscave and dryadsgrove do not resolve.",
+    }
+  translated_dialog: { status: differs, note: "Ignores the avatar, place and style arguments." }
+  update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
+  variable_math:
+    {
+      status: differs,
+      note: "Skips the first argument and takes numbers only. Upstream here is name,op,value with an optional result.",
+    }
+conditions:
+  battle_outcome:
+    {
+      status: differs,
+      note: "Keeps the last result only for each npc, upstream asks if it ever happened.",
+    }
+  char_in: { status: differs, note: "Always false." }
+  check_world: { status: differs, note: "Ignores the layer value it is given." }
+  kennel: { status: differs, note: "Does not know hidden." }
+  money_is: { status: differs, note: "No amount from a variable." }
+  step_tracker: { status: differs, note: "Always false." }
+  tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
+  time_is:
+    {
+      status: differs,
+      note: "Knows stage_of_day with equals only. The campaign also asks for daytime.",
+    }
+# Engine behaviour that no single action owns.
+mechanics:
+  walkability:
+    {
+      status: differs,
+      note: "OverworldScene opens all four neighbours of a directional tile and lets tiles win over collision boxes. Upstream does neither. Seen in the running game: the player walks up the wall in the bedroom's downstairs and onto the hedge on Route 1.",
+    }
+  collision-lines:
+    {
+      status: missing,
+      note: "Thin walls drawn as open lines on ten maps (dojo floors, greenhouse, inns, scoop2, tunnel_below, mansion_basement) are ignored.",
+    }
+  tile-steps:
+    {
+      status: differs,
+      note: "Upstream moves tile by tile. Ours moves a 12 pixel body and guesses the tile it is on.",
+    }
+  campaign-events:
+    {
+      status: missing,
+      note: "maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here.",
+    }
+  event-loop:
+    {
+      status: differs,
+      note: "Upstream checks every event each frame and runs them side by side. Ours stops checking while one event blocks, and an event fires again only after its conditions were false.",
+    }
+  init-events:
+    {
+      status: missing,
+      note: "walledgarden1 has an event of type init, which upstream runs once on entry.",
+    }
+  whiteout:
+    {
+      status: unverified,
+      note: "teleport_faint exists, but the campaign event that calls it is not loaded.",
+    }
+  day-night:
+    {
+      status: missing,
+      note: "The tint, night environments and daytime variable come from campaign events that are not loaded.",
+    }
+  surfing:
+    {
+      status: missing,
+      note: "Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters.",
+    }
+  statuses: { status: differs, note: "Three of upstream's 35 statuses exist." }
+  item-effects:
+    {
+      status: differs,
+      note: "Heal, revive and capture exist. No morphs, techniques, boosts, held items, fishing or tools that clear a path.",
+    }
+  npc-wander:
+    {
+      status: missing,
+      note: "Characters stand still. Affects create_npc with wander and char_wander.",
+    }
+  plague:
+    {
+      status: missing,
+      note: "The spyderbite illness, its spread, quarantine and cure do not exist.",
+    }
+  taste-and-gender:
+    {
+      status: missing,
+      note: "Monsters have no tastes, gender or bond. The dojo, trades and rival parties use them.",
+    }
+  animated-tiles:
+    {
+      status: missing,
+      note: "Nothing plays the frames. spyder_paper_town.json has also lost them, so its mart sign has none to play.",
+    }
+  placeholder-maps:
+    {
+      status: differs,
+      note: "51 of our campaign maps are small stand-ins drawn by hand, and 25 do not exist.",
+    }
+  data-by-hand:
+    {
+      status: differs,
+      note: "Each new map means edits to maps.ts, npcs.ts and OverworldScene.ts, so parallel map stories collide.",
+    }
+screens:
+  title: { status: unverified, note: "TitleScene" }
+  character-creation: { status: unverified, note: "CutsceneScene with start_tuxemon.yaml" }
+  dialog:
+    { status: differs, note: "One box style at the bottom. No portraits, top or centre placement." }
+  choice-menu: { status: unverified, note: "translatedDialogChoice.ts" }
+  pause-menu:
+    {
+      status: differs,
+      note: "Has Tuxemon, Journal, Bag, Save and Close. Upstream adds missions, phone, player card and options.",
+    }
+  party: { status: unverified, note: "PartyScreen" }
+  monster-info: { status: unverified, note: "MonsterInfoScene" }
+  bag: { status: differs, note: "BagScene has no use for key items, morphs or technique machines." }
+  journal: { status: unverified, note: "JournalScene" }
+  shop: { status: differs, note: "ShopScene sells and buys items. No monster shop." }
+  combat: { status: unverified, note: "CombatScene, with Dark Power and math problems by design" }
+  level-up: { status: unverified, note: "LevelUpPopupScene" }
+  save-and-load: { status: unverified, note: "One browser save. Upstream has slots." }
+  evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
+  monster-storage: { status: missing, note: "states/pc.py, pc_kennel.py, pc_locker.py" }
+  monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
+  phone: { status: missing, note: "states/phone*.py: map, contacts, banking, radio" }
+  missions: { status: missing, note: "states/mission.py" }
+  trading: { status: missing, note: "states/transition_trading.py" }
+  daycare: { status: missing, note: "states/daycare.py" }

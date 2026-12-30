@@ -1,0 +1,72 @@
+# STORY-0293: nimrod-ground-floor
+
+## Description
+
+Guards, Tru with five monsters, Dr. Elara's memory of Xeon, letters and notes. A side room serves as the stage for two flashbacks.
+
+Covers: map:spyder_nimrod_bottom, map:spyder_nimrod_room
+Depends on: STORY-0238, STORY-0241, STORY-0242, STORY-0243, STORY-0244, STORY-0247, STORY-0249, STORY-0400
+Touches: none
+
+## Known differences
+
+From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
+
+`spyder_nimrod_bottom`
+
+- Our map is a placeholder: 641 tiles differ from upstream's 18x20 map, and 0 of 29 events match. STORY-0238 replaces it.
+- Doors to: flower_city, nimrod_middle, nimrod_room.
+- Trainers: `spyder_nimrod_rebel` (grimachin:25 grimachin:25); `spyder_nimrod_bowie` (tigrock:35 embazook:35 tigrock:35 embazook:35); `spyder_nimrod_tru` (grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25).
+- Sets: `flashback`, `xeon_creation`.
+- Cutscenes: Flashback Xeon.
+
+`spyder_nimrod_room`
+
+- Our map is a placeholder: 168 tiles differ from upstream's 9x7 map, and 0 of 7 events match. STORY-0238 replaces it.
+- Doors to: nimrod_bottom, nimrod_middle, wayfarer_inn1.
+- Sets: `enforcers_response`, `flashback`, `zircon_argon`.
+- Cutscenes: Enforcers Rapid Response, FlashBack Zircon and Argon.
+
+## Upstream sources
+
+Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
+
+- maps/spyder_nimrod_bottom.tmx
+- maps/spyder_nimrod_room.yaml
+- db/npc for the characters named above
+
+## Our files
+
+- `public/assets/maps/spyder_nimrod_bottom.json`, `public/assets/events/spyder_nimrod_bottom.yaml`
+- `public/assets/maps/spyder_nimrod_room.json`, `public/assets/events/spyder_nimrod_room.yaml`
+
+## Variable states to check for walkability
+
+These open, close or fill tiles. Export the baseline and run the check with each one set and not set.
+
+- `spyder_nimrod_bottom`: `xeon_creation:yes`
+- `spyder_nimrod_room`: `enforcers_response:yes`, `zircon_argon:yes`
+
+## Baselines to capture
+
+- `baseline/map/spyder_nimrod_bottom`
+- `baseline/map/spyder_nimrod_room`
+- `baseline/battle/spyder_nimrod_tru`
+- `baseline/event/xeon-flashback`
+
+## Out of scope
+
+- The floors above.
+
+## Acceptance Criteria
+
+- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [ ] Tru can be beaten once here, and `battle_outcome_count` is 1 after it.
+- [ ] The camera comes back to the player after the flashback.
+- [ ] The soldier in Flower City's house reacts to `xeon_creation:done`.
+- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
