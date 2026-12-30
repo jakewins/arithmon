@@ -39,6 +39,7 @@ import {
   teleport,
   setVariable,
 } from "./harness";
+import { playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface NpcSnap {
@@ -104,74 +105,6 @@ async function waitForTrainerBattle(page: Page, npc: string, timeoutMs = 30_000)
     await page.waitForTimeout(120);
   }
   throw new Error(`trainer_battle_started for ${npc} never fired within ${timeoutMs}ms`);
-}
-
-/** Win or lose the current trainer battle by zeroing one side's HP and submitting a fight action. */
-async function endBattle(page: Page, outcome: "win" | "lose"): Promise<void> {
-  await page.waitForFunction(
-    () => (window.A!.getState() as { scene?: string }).scene === "CombatScene",
-    null,
-    { timeout: 15_000 },
-  );
-
-  // Resolve a technique slug from the live combat machine (debug-serialised
-  // monster snapshots don't include techniques).
-  const techSlug = (await page.evaluate(() => {
-    const bridge = window.A as unknown as {
-      getActiveScene(): {
-        machine?: { player?: { techniques?: { slug: string }[] } };
-      } | null;
-    };
-    return bridge.getActiveScene()?.machine?.player?.techniques?.[0]?.slug ?? null;
-  })) as string | null;
-  assert(!!techSlug, "could not resolve a technique slug for forced battle resolution");
-
-  if (outcome === "win") {
-    // KO each enemy in turn; submitting a fight action processes the attack
-    // and flips outcome=win once the party is empty.
-    const battleDeadline = Date.now() + 30_000;
-    while (Date.now() < battleDeadline) {
-      const scene = (await getState(page)).scene as string | undefined;
-      if (scene !== "CombatScene") return;
-      await page.evaluate(() => window.A!.setEnemyHp(0));
-      await page.evaluate(
-        (slug) => window.A!.submitCombatAction({ type: "fight", technique: slug }),
-        techSlug,
-      );
-      await page.waitForTimeout(400);
-    }
-    throw new Error("Win path: battle did not end within 30s");
-  }
-
-  // outcome === "lose": faint the active player monster + every party
-  // member so the combat machine resolves to lose (handlePlayerFaint +
-  // !hasSwapTargets in src/game/combat/machine.ts).
-  await page.evaluate(() => {
-    const bridge = window.A as unknown as {
-      getActiveScene(): {
-        machine?: {
-          player?: { currentHp: number };
-          party?: { currentHp: number }[];
-        };
-      } | null;
-    };
-    const machine = bridge.getActiveScene()?.machine;
-    if (!machine) return;
-    if (machine.player) machine.player.currentHp = 0;
-    for (const p of machine.party ?? []) p.currentHp = 0;
-  });
-
-  const battleDeadline = Date.now() + 30_000;
-  while (Date.now() < battleDeadline) {
-    const scene = (await getState(page)).scene as string | undefined;
-    if (scene !== "CombatScene") return;
-    await page.evaluate(
-      (slug) => window.A!.submitCombatAction({ type: "fight", technique: slug }),
-      techSlug,
-    );
-    await page.waitForTimeout(400);
-  }
-  throw new Error("Lose path: battle did not end within 30s");
 }
 
 /** Wait until the named NPC is absent from the live npc snapshot. */
@@ -246,7 +179,13 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
     // direct teleport (no `char_moved`) keeps `random battle28` from rolling
     // alongside the cutscene — both events sit on (1,8) but only the wild
     // encounter requires player motion.
-    await setupGame(page, { map: "spyder_route2", tileX: 0, tileY: 8 });
+    await setupGame(page, {
+      map: "spyder_route2",
+      tileX: 0,
+      tileY: 8,
+      monsters: [{ slug: "rockitten", level: 16 }],
+      money: 500,
+    });
     await disableWildEncounters(page);
     await waitForIdle(page);
 
@@ -292,7 +231,14 @@ async function testFirstWalkInTriggerAndWin(): Promise<void> {
 
     await screenshot(page, "route2-billie-prebattle");
 
-    await endBattle(page, "win");
+    const { texts, recharges } = await playBattle(page);
+    assert(recharges > 0, "expected the Dark Power to run out against three monsters");
+    // Levels 6, 6 and 3, times 10.
+    const end = texts[texts.length - 1];
+    assert(
+      end.endsWith("has won and received $ 150!\nBillie has been defeated!"),
+      `unexpected last text: ${end}`,
+    );
 
     // Post-battle dialog (spyder_route2_billie2), then Billie walks back to
     // (3,15) and despawns; `route2billie:yes` is set last.
@@ -386,14 +332,21 @@ async function testBattleLossKeepsGateOpen(): Promise<void> {
   console.log("[route2 billie loss whiteout] launching...");
   const { page, close } = await launchGame();
   try {
-    await setupGame(page, { map: "spyder_route2", tileX: 0, tileY: 8 });
+    await setupGame(page, {
+      map: "spyder_route2",
+      tileX: 0,
+      tileY: 8,
+      monsters: [{ slug: "budaye", level: 2 }],
+    });
     await disableWildEncounters(page);
     await waitForIdle(page);
 
     await teleport(page, "spyder_route2", 1, 8);
     await driveCutsceneToBattleStart(page);
 
-    await endBattle(page, "lose");
+    const { texts } = await playBattle(page);
+    const end = texts[texts.length - 1];
+    assert(end.startsWith("Billie has won!\n"), `unexpected last text: ${end}`);
 
     // Wait for combat scene to fully shut down before snapshotting.
     await page.waitForFunction(

@@ -27,6 +27,7 @@ import {
   waitForIdle,
   screenshot,
 } from "./harness";
+import { playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 // ---------------------------------------------------------------------------
@@ -668,34 +669,9 @@ async function phase8_firstFight(page: Page): Promise<void> {
     `expected friendship_scroll in inventory, got ${JSON.stringify(inv)}`,
   );
 
-  // 28. Force-win: read the lead's first technique slug straight off the
-  //     CombatScene's live machine (exposed via debugBridge.getActiveScene),
-  //     drop the enemy to 0 HP, then submit a fight action with that slug.
-  //     The machine processes the attack, detects faint, and (since Billie's
-  //     party is a single monster) flips outcome="win". CombatScene's
-  //     showEndMessage then closes the scene after a 2s pause.
-  const techSlug = (await page.evaluate(() => {
-    const bridge = window.A as unknown as {
-      getActiveScene(): {
-        machine?: { player?: { techniques?: { slug: string }[] } };
-      } | null;
-    };
-    return bridge.getActiveScene()?.machine?.player?.techniques?.[0]?.slug ?? null;
-  })) as string | null;
-  assert(!!techSlug, "could not resolve a technique slug for force-win");
-
-  await page.evaluate(() => window.A!.setEnemyHp(0));
-  await page.evaluate(
-    (slug) => window.A!.submitCombatAction({ type: "fight", technique: slug }),
-    techSlug,
-  );
-
-  // CombatScene shows a 2s end message then resumes OverworldScene.
-  await page.waitForFunction(
-    () => (window.A!.getState() as { scene?: string }).scene === "OverworldScene",
-    null,
-    { timeout: 15_000 },
-  );
+  // 28. Win. Take most of Billie's health first, because a fair fight can be lost.
+  await page.evaluate(() => window.A!.setEnemyHp(1));
+  await playBattle(page);
 
   // First Fight - Win runs more dialogs + Billie pathfinds away. Wait for
   // firstfightend to flip back to "no" (the chain's terminal action).

@@ -32,6 +32,7 @@ import {
   screenshot,
   teleport,
 } from "./harness";
+import { playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface NpcSnap {
@@ -96,42 +97,14 @@ async function waitForTrainerBattle(page: Page, npc: string, timeoutMs = 30_000)
   throw new Error(`trainer_battle_started for ${npc} never fired within ${timeoutMs}ms`);
 }
 
-/** Win the current trainer battle by zeroing each enemy and submitting a fight action. */
-async function winTrainerBattle(page: Page): Promise<void> {
-  await page.waitForFunction(
-    () => (window.A!.getState() as { scene?: string }).scene === "CombatScene",
-    null,
-    { timeout: 15_000 },
-  );
+const MONSTERS = [{ slug: "rockitten", level: 16 }];
 
-  // Resolve the player's first technique by walking the live CombatMachine
-  // (same trick the campaign-intro playthrough uses). The debug-serialized
-  // monster snapshot doesn't include techniques, but the running machine does.
-  const techSlug = (await page.evaluate(() => {
-    const bridge = window.A as unknown as {
-      getActiveScene(): {
-        machine?: { player?: { techniques?: { slug: string }[] } };
-      } | null;
-    };
-    return bridge.getActiveScene()?.machine?.player?.techniques?.[0]?.slug ?? null;
-  })) as string | null;
-  assert(!!techSlug, "could not resolve a technique slug for force-win");
-
-  // KO each enemy in turn. setEnemyHp(0) marks the active enemy; submitting a
-  // fight action processes the attack, detects the faint, and either advances
-  // to the next enemy or flips outcome=win once the party is empty.
-  const battleDeadline = Date.now() + 30_000;
-  while (Date.now() < battleDeadline) {
-    const scene = (await getState(page)).scene as string | undefined;
-    if (scene !== "CombatScene") return;
-    await page.evaluate(() => window.A!.setEnemyHp(0));
-    await page.evaluate(
-      (slug) => window.A!.submitCombatAction({ type: "fight", technique: slug }),
-      techSlug,
-    );
-    await page.waitForTimeout(400);
-  }
-  throw new Error("Battle did not end within 30s");
+/** Win the open battle and check the prize. */
+async function winTrainerBattle(page: Page, prize: string): Promise<void> {
+  const { texts, recharges } = await playBattle(page);
+  const end = texts[texts.length - 1];
+  assert(end.includes(`has won and received ${prize}!`), `unexpected last text: ${end}`);
+  console.log(`  won with ${recharges} problems`);
 }
 
 /** Test interact-style trainer (Roddick). */
@@ -148,7 +121,7 @@ async function testRoddickInteract(): Promise<void> {
     // Spawn at (2,8) — clear of the Billie cutscene trigger column at
     // (1,8)–(1,9) (STORY-0221) — so this test doesn't accidentally fire that
     // cutscene before getting to Roddick.
-    await setupGame(page, { map: "spyder_route2", tileX: 2, tileY: 8 });
+    await setupGame(page, { map: "spyder_route2", tileX: 2, tileY: 8, monsters: MONSTERS });
     await waitForIdle(page);
 
     const initial = (await getState(page)) as PlayerState;
@@ -195,7 +168,7 @@ async function testRoddickInteract(): Promise<void> {
       `expected Roddick party = [spighter L8], got ${JSON.stringify(party)}`,
     );
 
-    await winTrainerBattle(page);
+    await winTrainerBattle(page, "$  80");
     await flushDialogs(page);
     await waitForIdle(page);
 
@@ -227,7 +200,7 @@ async function testMarionSightLine(): Promise<void> {
   const { page, close } = await launchGame();
   try {
     // Spawn south of Marion's sight rect so the first walk step enters it.
-    await setupGame(page, { map: "spyder_route2", tileX: 22, tileY: 14 });
+    await setupGame(page, { map: "spyder_route2", tileX: 22, tileY: 14, monsters: MONSTERS });
     await waitForIdle(page);
 
     const initial = (await getState(page)) as PlayerState;
@@ -256,7 +229,7 @@ async function testMarionSightLine(): Promise<void> {
 
     await screenshot(page, "route2-marion-sightline");
 
-    await winTrainerBattle(page);
+    await winTrainerBattle(page, "$ 140");
     await flushDialogs(page);
     await waitForIdle(page);
 
@@ -282,7 +255,7 @@ async function testGrafSightLineAndPostTalk(): Promise<void> {
   console.log("[route2 graf sight-line + post-talk] launching...");
   const { page, close } = await launchGame();
   try {
-    await setupGame(page, { map: "spyder_route2", tileX: 29, tileY: 9 });
+    await setupGame(page, { map: "spyder_route2", tileX: 29, tileY: 9, monsters: MONSTERS });
     await waitForIdle(page);
 
     const initial = (await getState(page)) as PlayerState;
@@ -314,7 +287,7 @@ async function testGrafSightLineAndPostTalk(): Promise<void> {
       `expected Graf party = [cardiling L7, cataspike L5, cataspike L5], got ${JSON.stringify(party)}`,
     );
 
-    await winTrainerBattle(page);
+    await winTrainerBattle(page, "$ 170");
     await flushDialogs(page);
     await waitForIdle(page);
 

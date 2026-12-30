@@ -9,7 +9,7 @@ actions:
   add_monster:
     {
       status: differs,
-      note: "Keeps the exp and money factors on the monster, but rewards do not use them yet (0249).",
+      note: "The exp and money factors count as upstream. No individual values (0409), gender or tastes (0246).",
     }
   add_item:
     {
@@ -278,8 +278,12 @@ screens:
     }
   journal: { status: unverified, note: "JournalScene" }
   shop: { status: differs, note: "ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop." }
-  combat: { status: unverified, note: "CombatScene, with Dark Power and math problems by design" }
-  level-up: { status: unverified, note: "LevelUpPopupScene" }
+  combat:
+    {
+      status: differs,
+      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268).",
+    }
+  level-up: { status: differs, note: "LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408)." }
   save-and-load:
     {
       status: differs,

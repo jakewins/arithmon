@@ -29,10 +29,11 @@ while g.combat() is not None:
         g.press("a")
     else:
         g.step()
-    if len(g.dialog_log) > lines and shots < 12:
+    if len(g.dialog_log) > lines:
         shots += 1
         g.step(60)
-        g.shot(f"text-{shots}")
+        if shots in (1, 5, 6, 7):  # The first hit, the fainting, the experience and the end.
+            g.shot(f"text-{shots}")
 g.wait_free()
 for line in g.dialog_log:
     print("log", line["frame"], repr(line["text"]), line.get("player"), line.get("enemy"))

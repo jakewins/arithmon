@@ -6,7 +6,7 @@
  * Two screenshots are required by the story:
  *   1. The homemaker dialog (`spyder_papertown_homemaker1`) — body contains
  *      "How are you, Test?" with no literal `${{name}}`.
- *   2. The Billie defeat message in CombatScene — "You defeated Billie!"
+ *   2. The Billie defeat message in CombatScene — "Billie has been defeated!"
  *      with no literal "spyder_billie".
  *
  * Plus a smoke pass that scans every dialog text we open during the run for
@@ -23,6 +23,7 @@ import {
   interact,
   screenshot,
 } from "./harness";
+import { playBattle } from "./battle";
 import type { Page } from "@playwright/test";
 
 interface DialogEvent {
@@ -111,7 +112,7 @@ async function testHomemakerDialog(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Symptom B — "You defeated spyder_billie!" must render as "Billie".
+// Symptom B — The end of the battle must render as "Billie".
 // ---------------------------------------------------------------------------
 
 async function testBillieDefeatMessage(): Promise<void> {
@@ -153,45 +154,10 @@ async function testBillieDefeatMessage(): Promise<void> {
       { timeout: 10_000 },
     );
 
-    // Force-win: drop enemy to 0 HP, then submit any fight action so the
-    // machine detects faint and flips outcome=win.
-    const techSlug = (await page.evaluate(() => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const scene: any = (window.A as any).getActiveScene();
-      return scene?.machine?.player?.techniques?.[0]?.slug ?? null;
-    })) as string | null;
-    assert(!!techSlug, "no technique slug available to force-win");
-
-    await page.evaluate(() => window.A!.setEnemyHp(0));
-    await page.evaluate(
-      (slug) => window.A!.submitCombatAction({ type: "fight", technique: slug }),
-      techSlug,
-    );
-
-    // The end message is written to CombatScene.messageText synchronously
-    // before the scene shuts down on a delay. Poll it until "You defeated"
-    // appears, then read the final text.
-    await page.waitForFunction(
-      () => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const scene: any = (window.A as any).getActiveScene();
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const combat: any = scene?.scene?.get?.("CombatScene") ?? scene;
-        const text = combat?.messageText?.text ?? "";
-        return typeof text === "string" && text.startsWith("You defeated");
-      },
-      null,
-      { timeout: 15_000 },
-    );
-    const endMessage = (await page.evaluate(() => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const scene: any = (window.A as any).getActiveScene();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const combat: any = scene?.scene?.get?.("CombatScene") ?? scene;
-      return String(combat?.messageText?.text ?? "");
-    })) as string;
-
-    await screenshot(page, "text-substitution-billie-defeat");
+    // A fair fight can be lost.
+    await page.evaluate(() => window.A!.setEnemyHp(1));
+    const { texts } = await playBattle(page);
+    const endMessage = texts[texts.length - 1];
 
     assert(
       !endMessage.includes("spyder_billie"),

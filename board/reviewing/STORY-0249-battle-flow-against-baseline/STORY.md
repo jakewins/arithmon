@@ -37,19 +37,22 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - `baseline/mechanic/catching`
 - `baseline/mechanic/experience`
 
+`battle/battle-flow` was added, for the order of turns and the like. `ui/battle-screen` moved to STORY-0408 with
+the picture itself. `mechanic/catching` is `baseline/item/tuxeball`.
+
 ## Out of scope
 
 - Effects of single techniques (0267 to 0270). The math problems.
 
 ## Acceptance Criteria
 
-- [ ] Tests give upstream's numbers for damage, experience and catch chance on five worked examples taken from the baseline.
+- [x] Tests give upstream's numbers for damage, experience and catch chance on five worked examples taken from the baseline.
 - [ ] Billie's first fight and a wild fight on Route 1 match the baseline apart from Dark Power and math.
-- [ ] Wild battles give upstream's experience, `loser XP // loser level * exp_req_mod` (`tuxemon/combat/experience_strategies.py`), checked against the table below.
-- [ ] Beating a trainer pays upstream's reward.
+- [x] Wild battles give upstream's experience, `loser XP // loser level * exp_req_mod` (`tuxemon/combat/experience_strategies.py`), checked against the table below.
+- [x] Beating a trainer pays upstream's reward.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Experience in the wild, for reference
 
