@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
@@ -5,6 +7,7 @@ import { registerAction } from "../game/event/registry";
 import type { EventAction, EventContext } from "../game/event/types";
 import { mustWhiteOut, whiteOut } from "../game/event/whiteout";
 import { Monster } from "../game/model/Monster";
+import { applyStatus } from "../game/combat/statusHandler";
 import { resetSession, session } from "../game/session";
 
 /** Stands in for `start_battle`. As the real one, it ends between two frames, when its scene stops. */
@@ -126,12 +129,36 @@ describe("mustWhiteOut", () => {
   });
 });
 
+describe("the campaign's events", () => {
+  // Under a lock the event goes on after a loss, so what follows the battle must be right for a loss too.
+  it("give nothing after a battle under a lock", () => {
+    const folder = join(__dirname, "../../public/assets/events");
+    const after = readdirSync(folder).flatMap((file) =>
+      loadEventsFromYaml(readFileSync(join(folder, file), "utf8")).flatMap(({ name, actions }) => {
+        const types = actions.map((action) => action.type);
+        const battle = types.indexOf("start_battle");
+        const before = types.slice(0, battle);
+        const isLocked =
+          before.lastIndexOf("lock_controls") > before.lastIndexOf("unlock_controls");
+        return battle >= 0 && isLocked ? [[name, types.slice(battle + 1)]] : [];
+      }),
+    );
+    const { "First Fight - Start": firstFight, ...others } = Object.fromEntries(after);
+    // Its two variables start "First Fight - Win" or "First Fight - Lose", which test the result.
+    expect(firstFight).toEqual(["set_variable", "set_variable"]);
+    expect(Object.keys(others)).toHaveLength(6);
+    for (const types of Object.values(others)) expect(types).toEqual(["unlock_controls"]);
+  });
+});
+
 describe("whiteOut", () => {
-  it("heals the party, and wakes the player at the last healing place", () => {
+  it("heals health and statuses, and wakes the player at the last healing place", () => {
     for (const monster of session.player.monsters) monster.currentHp = 0;
+    applyStatus(session.player.monsters[0], "poisoned");
     session.faintTeleport = { mapKey: "spyder_healing_center", tileX: 6, tileY: 7 };
     expect(whiteOut(session)).toEqual({ mapKey: "spyder_healing_center", tileX: 6, tileY: 7 });
     expect(health()).toEqual(session.player.monsters.map((m) => m.maxHp));
+    expect(session.player.monsters.map((m) => m.status)).toEqual([[], []]);
   });
 
   it("wakes the player at home if an old save has no healing place", () => {

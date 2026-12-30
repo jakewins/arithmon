@@ -1,10 +1,10 @@
 /**
  * Lose battles with real keys. After each loss the player must wake at the place for a whiteout with a
- * healthy party, walk on, and be able to fight the same trainer again.
+ * healthy party and walk on. Then the same fight is lost once more.
  *
  *   npx tsx qa/lost-battles-test.ts [fight...]
  *
- * A fight takes about 15 seconds. Run all of them in parts of three or four, side by side.
+ * A fight takes about 25 seconds. Run all of them in parts of two or three, side by side.
  */
 import type { Browser, Page } from "@playwright/test";
 import { getEvents, getState, launchBrowser, openGame, setupGame, teleport } from "./harness";
@@ -97,36 +97,34 @@ async function loseFight(browser: Browser, name: string): Promise<void> {
     ],
   });
   await setWhiteoutPlace(page);
-  await page.evaluate(() => {
-    for (const index of [0, 1]) window.A!.setMonsterHp(index, 1);
-  });
+  for (const round of [1, 2]) {
+    await page.evaluate(() => {
+      for (const index of [0, 1]) window.A!.setMonsterHp(index, 1);
+    });
 
-  await startFight(page, fight);
-  const { texts } = await playBattle(page);
-  const end = texts[texts.length - 1];
-  assert(/has won!/.test(end) && !/^\S+ has won and/.test(end), `${name}: not lost: ${end}`);
-  await page.waitForTimeout(1500);
-  const woke = await look(page);
-  console.log(
-    `${name}: ${JSON.stringify(end)} -> ${woke.scene} ${woke.mapKey} ${woke.tile} ${woke.health}`,
-  );
-  assert(woke.isHealthy, `${name}: the party is not healed: ${woke.health}`);
-  assert(
-    woke.mapKey === WHITEOUT_PLACE.mapKey &&
-      woke.tile === `${WHITEOUT_PLACE.tileX},${WHITEOUT_PLACE.tileY}`,
-    `${name}: woke at ${woke.mapKey} ${woke.tile}`,
-  );
-  assert(!woke.blocking && woke.money === 500, `${name}: ${JSON.stringify(woke)}`);
+    await startFight(page, fight);
+    const { texts } = await playBattle(page);
+    const end = texts[texts.length - 1];
+    assert(/has won!/.test(end) && !/^\S+ has won and/.test(end), `${name}: not lost: ${end}`);
+    await page.waitForTimeout(1500);
+    const woke = await look(page);
+    console.log(
+      `${name}: ${JSON.stringify(end)} -> ${woke.scene} ${woke.mapKey} ${woke.tile} ${woke.health}`,
+    );
+    assert(woke.isHealthy, `${name}: the party is not healed: ${woke.health}`);
+    assert(
+      woke.mapKey === WHITEOUT_PLACE.mapKey &&
+        woke.tile === `${WHITEOUT_PLACE.tileX},${WHITEOUT_PLACE.tileY}`,
+      `${name}: woke at ${woke.mapKey} ${woke.tile}`,
+    );
+    assert(!woke.blocking && woke.money === 500, `${name}: ${JSON.stringify(woke)}`);
 
-  await page.keyboard.press("ArrowDown", { delay: 300 });
-  await page.waitForTimeout(400);
-  const walked = await look(page);
-  assert(walked.tile !== woke.tile, `${name}: the player cannot walk from ${woke.tile}`);
-
-  await startFight(page, fight);
-  const again = await look(page);
-  assert(again.isHealthy, `${name}: second battle with ${again.health}`);
-  console.log(`${name}: walked to ${walked.tile}, and the battle came again. OK`);
+    await page.keyboard.press("ArrowDown", { delay: 300 });
+    await page.waitForTimeout(400);
+    const walked = await look(page);
+    assert(walked.tile !== woke.tile, `${name}: the player cannot walk from ${woke.tile}`);
+    console.log(`${name}: walked to ${walked.tile}, round ${round} OK`);
+  }
   assertNoErrors();
   await page.close();
 }

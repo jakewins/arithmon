@@ -7,7 +7,8 @@ const FIRST_PLACE: FaintTeleport = { mapKey: "spyder_bedroom", tileX: 3, tileY: 
 /**
  * Upstream's event "Teleport Faint" in `spyder.yaml`: is char_defeated player, not location_type clinic,
  * is current_state WorldState. Test it on each frame before the events run, so that an event whose battle
- * was lost does not go on as if it was won. Under a lock it does go on, and may heal the party itself.
+ * was lost does not go on as if it was won. Upstream lets it go on during the fade, and gives rewards after a
+ * loss; we do not copy that. Under a lock the event does go on, and may heal the party itself.
  */
 export function mustWhiteOut(session: GameSession, engine: EventEngine): boolean {
   const { monsters } = session.player;
@@ -15,8 +16,11 @@ export function mustWhiteOut(session: GameSession, engine: EventEngine): boolean
   return isDefeated && session.locationType !== "clinic" && engine.isWorldOnTop;
 }
 
-/** Heal the party. Returns where the player wakes. */
+/** Heal the party, health and statuses. Nothing is lost. Returns where the player wakes. */
 export function whiteOut(session: GameSession): FaintTeleport {
-  for (const monster of session.player.monsters) monster.currentHp = monster.maxHp;
+  for (const monster of session.player.monsters) {
+    monster.currentHp = monster.maxHp;
+    monster.status = [];
+  }
   return session.faintTeleport ?? FIRST_PLACE;
 }
