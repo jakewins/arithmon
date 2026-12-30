@@ -56,7 +56,7 @@ async function main() {
   // Interact to trigger Open Shop A — pops a "Welcome!" dialog first, then
   // launches the shop on the next interact.
   await interact(page);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1500); // Until the text is complete. Before that, a press only completes it.
   // Register the wait BEFORE dismissing the welcome dialog so we don't miss
   // ShopScene's scene_started fire.
   const shopOpened = waitForEvent(page, "scene_started");

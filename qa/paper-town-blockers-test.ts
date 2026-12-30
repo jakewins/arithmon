@@ -39,10 +39,10 @@ function assert(cond: boolean, msg: string): void {
 
 /** Dismiss the stopthere dialog by interacting until the engine goes idle. */
 async function dismissBlockerDialog(page: Page): Promise<void> {
-  // The translated_dialog renders with a typewriter — a couple of interacts
-  // usually closes it; we then wait for the whole event chain (pathfinds +
+  // Three pages, each drawn letter by letter: up to two interacts for each, and those
+  // while the box opens do nothing. Then wait for the whole event chain (pathfinds +
   // remove_npc + unlock_controls) to finish.
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 20; i++) {
     await interact(page);
     await page.waitForTimeout(120);
     const events = await getEvents(page);

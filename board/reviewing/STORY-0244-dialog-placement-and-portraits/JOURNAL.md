@@ -104,4 +104,12 @@ and not a count. No press counts twice.
   at 256x144. The first dialog in the Scoop shows after `PictureScene` stops.
 - The daycare flashback (17 pages) and the TV scene (9 pages): the box is at upstream's place on each page, and
   the characters are clear of it. Our map is 16 to 24 pixels further left, because maps narrower than the screen
-  are not centered (left to STORY-0400 by STORY-0247).
+  are not centered. STORY-0247 left that to STORY-0400, and it is still so with STORY-0400 merged.
+- From New Game to the first battle (27 pages): Escape at the intro question asks it again, Scoop, home, Dante, a
+  bin, Billie. Also the six signs of Paper Town and UNDER REPAIRS.
+
+All but the UNDER REPAIRS sign was run again after the rebase onto STORY-0400.
+
+**Changed scripts:** `paper-town-blockers-test` allows more presses, because its dialog has three pages.
+`shop-purchase-test` waits until "Welcome!" is drawn. `campaign-intro-playthrough` now passes to the end.
+`route2-billie-test` fails (a battle that does not end within 30 s), as STORY-0400 reports for `main`.
