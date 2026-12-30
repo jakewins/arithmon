@@ -15,3 +15,13 @@ The following UI and map assets are also from Tuxemon (CC BY-SA 4.0):
 - `../ui/background/spyder_monsters.png`
 - `../ui/background/spyder_morph.png`
 - `../maps/spyder_paper_scoop.tmx`
+
+## Characters
+
+`scripts/generate-npcs.ts` copies these from Tuxemon, without changes. Upstream's
+[ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/development/ATTRIBUTIONS.md) names the artists, and the
+license where it is not CC BY-SA 4.0.
+
+- `trainers/*.png`: the pictures of characters in battle (upstream: `mods/tuxemon/gfx/sprites/player/`)
+- The `spritesheet` pictures that `src/game/data/npcs.json` names (upstream: `mods/tuxemon/sprites/`, or
+  `mods/tuxemon/sprites_obj/` for those with `staticProp`)

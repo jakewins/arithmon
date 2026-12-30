@@ -152,11 +152,16 @@ export function scenarioEvents(): GameEvent[] {
   return yamlEvents(join(MOD, "maps", `${SCENARIO}.yaml`)).events;
 }
 
-/** All records of a db folder by slug. A file holds one record or a list. */
+/**
+ * All records of a db folder by slug. A file holds one record or a list.
+ * If a slug is there twice, the last file by name wins. Upstream uses the order on disk.
+ */
 export function readDb<T extends { slug: string }>(folder: string): Map<string, T> {
   const out = new Map<string, T>();
   const dir = join(MOD, "db", folder);
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
+  for (const file of readdirSync(dir)
+    .filter((f) => f.endsWith(".yaml"))
+    .sort()) {
     const data = parse(readFileSync(join(dir, file), "utf8")) as T | T[] | null;
     for (const record of [data ?? []].flat() as T[]) if (record.slug) out.set(record.slug, record);
   }

@@ -2,7 +2,7 @@ import type { EventAction, EventContext, Direction } from "../types";
 import { registerAction } from "../registry";
 import { findPath } from "../pathfinding";
 import { FACING_FRAMES } from "./charFace";
-import { getNpcSprite } from "../../data/npcs";
+import { getNpc, npcHasFacings } from "../../data/npcs";
 
 const TILE_SIZE = 16;
 const NPC_SPEED = 60;
@@ -39,9 +39,8 @@ class PathfindToCharAction implements EventAction {
       return;
     }
 
-    const spriteDef = getNpcSprite(npc.slug);
-    this.spritesheet = spriteDef.spritesheet;
-    this.animated = !spriteDef.staticProp;
+    this.spritesheet = getNpc(npc.slug)?.spritesheet ?? "";
+    this.animated = npcHasFacings(npc.slug);
 
     let targetX: number, targetY: number;
     if (this.targetSlug === "player") {

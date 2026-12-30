@@ -271,14 +271,14 @@ describe("char_stop action", () => {
       anims: { stop: animsStop },
     } as unknown as Phaser.GameObjects.Sprite;
     const npcs = new Map<string, NpcState>();
-    npcs.set("guard", { slug: "guard", tileX: 5, tileY: 5, facing: "left", sprite });
+    npcs.set("spyder_dante", { slug: "spyder_dante", tileX: 5, tileY: 5, facing: "left", sprite });
 
     triggerEvent(
       {
         id: 160,
         name: "Stop",
         conditions: [{ operator: "is", type: "char_at", args: ["player"] }],
-        actions: [{ type: "char_stop", args: ["guard"] }],
+        actions: [{ type: "char_stop", args: ["spyder_dante"] }],
         ...inZone(),
       },
       { npcs },

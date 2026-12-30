@@ -11,12 +11,8 @@ import type {
   PendingTeleport,
 } from "../event/types";
 import { createAction } from "../event/registry";
-import {
-  allNpcSpritesheets,
-  allAnimatedNpcSpritesheets,
-  PLAYER_SPRITE_TEMPLATES,
-  registerNpcSprite,
-} from "../data/npcs";
+import { createWalkAnims, loadCharacterArt, preloadMapCharacters } from "../event/characterArt";
+import { PLAYER_SPRITE_TEMPLATES, setNpcSprite } from "../data/npcs";
 import { MAP_REGISTRY, allTilesetAssets, getMapDef } from "../data/maps";
 import { MONSTERS } from "../data/monsters";
 import { getEncounterTable, isDaytime, rollEncounter } from "../data/encounters";
@@ -275,14 +271,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       });
     }
 
-    // NPC spritesheets — walking sprites are 16x32 (3 cols × 4 rows); static
-    // props can override frame dimensions via NpcSpriteDef.
-    for (const sheet of allNpcSpritesheets()) {
-      this.load.spritesheet(sheet.name, `assets/sprites/${sheet.name}.png`, {
-        frameWidth: sheet.frameWidth,
-        frameHeight: sheet.frameHeight,
-      });
-    }
+    preloadMapCharacters(this, this.mapKey);
   }
 
   create() {
@@ -346,12 +335,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.player.setDepth(5);
 
     // Walk animations — keyed to the current texture
-    this.createDirectionalWalkAnims("walk", playerTexture);
-
-    // NPC walk anims — one set per spritesheet, keyed npc-walk-{sheet}-{dir}.
-    for (const sheet of allAnimatedNpcSpritesheets()) {
-      this.createDirectionalWalkAnims(`npc-walk-${sheet}`, sheet);
-    }
+    createWalkAnims(this, "walk", playerTexture);
 
     this.collisionBodies = this.physics.add.staticGroup();
 
@@ -824,30 +808,6 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     }
   }
 
-  private createDirectionalWalkAnims(keyPrefix: string, textureKey: string) {
-    const rows: ReadonlyArray<[Direction, number]> = [
-      ["down", 0],
-      ["left", 1],
-      ["right", 2],
-      ["up", 3],
-    ];
-    for (const [dir, row] of rows) {
-      const key = `${keyPrefix}-${dir}`;
-      if (this.anims.exists(key)) continue;
-      this.anims.create({
-        key,
-        frames: [
-          { key: textureKey, frame: row * 3 + 0 },
-          { key: textureKey, frame: row * 3 + 1 },
-          { key: textureKey, frame: row * 3 + 2 },
-          { key: textureKey, frame: row * 3 + 1 },
-        ],
-        frameRate: 8,
-        repeat: -1,
-      });
-    }
-  }
-
   update(_time: number, delta: number) {
     if (this.inCombat) return;
 
@@ -1115,14 +1075,15 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     });
   }
 
-  debugSpawnNpc(
+  async debugSpawnNpc(
     slug: string,
     spritesheet: string,
     tileX: number,
     tileY: number,
     facing: Direction = "down",
-  ): void {
-    registerNpcSprite(slug, { spritesheet });
+  ): Promise<void> {
+    setNpcSprite(slug, spritesheet);
+    await loadCharacterArt(this, slug);
     const action = createAction("create_npc", [slug, String(tileX), String(tileY), facing]);
     action.start(this.buildDebugContext());
   }

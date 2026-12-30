@@ -1,6 +1,6 @@
 import type { EventAction, EventContext, Direction } from "../types";
 import { registerAction } from "../registry";
-import { getNpcSprite } from "../../data/npcs";
+import { getNpc, npcHasFacings } from "../../data/npcs";
 
 const TILE_SIZE = 16;
 
@@ -43,18 +43,16 @@ class CreateNpcAction implements EventAction {
 
   start(ctx: EventContext): void {
     const pixelX = this.tileX * TILE_SIZE + TILE_SIZE / 2;
+    const npc = getNpc(this.slug);
+    if (!npc) console.error(`create_npc: "${this.slug}" is not in the character registry`);
+    // Phaser draws its own "missing" picture for a texture that it does not have.
+    const texture = npc?.spritesheet ?? "__MISSING";
 
-    const { spritesheet, staticProp } = getNpcSprite(this.slug);
-
-    // Static props anchor at bottom-center on the tile bottom so off-size
-    // sprites (16x16, 32x32, multi-tile) sit correctly on their placement
-    // tile. Walking sprites keep default origin (centered, vertical center on
-    // tile top — gives feet at tile bottom for a 16x32 sprite).
-    const pixelY = staticProp ? this.tileY * TILE_SIZE + TILE_SIZE : this.tileY * TILE_SIZE;
-
-    const frame = staticProp ? 0 : FACING_FRAMES[this.facing];
-    const sprite = ctx.scene.add.sprite(pixelX, pixelY, spritesheet, frame);
-    if (staticProp) sprite.setOrigin(0.5, 1);
+    const frame = npcHasFacings(this.slug) ? FACING_FRAMES[this.facing] : undefined;
+    const sprite = ctx.scene.add.sprite(pixelX, this.tileY * TILE_SIZE, texture, frame);
+    // As upstream (map/view.py, _position_surfaces): a picture starts at its tile's left edge, and
+    // one taller than a tile starts half its height above the tile.
+    sprite.setOrigin(TILE_SIZE / 2 / sprite.width, sprite.height > TILE_SIZE ? 0.5 : 0);
     sprite.setDepth(5);
 
     // Add a collision body so the player can't walk through the NPC

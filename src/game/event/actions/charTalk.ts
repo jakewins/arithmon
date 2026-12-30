@@ -4,19 +4,14 @@ import { t } from "../../i18n";
 import { formatText } from "../../textFormatter";
 import { debugBridge } from "../../debug";
 import { DialogBox } from "../ui/dialogBox";
-import { getNpcSprite, type NpcSpeech } from "../../data/npcs";
+import { getNpc, type NpcSpeech } from "../../data/npcs";
 
 /**
- * Upstream:
+ * Shows one of the character's own lines from the registry (`src/game/data/npcs.ts`).
  *
- *   char_talk <character>,<field>[,location]
+ *   char_talk <character>,<field>[,place]
  *
- * Looks up the NPC's `speech.profile.default[field]` translation key and shows
- * it in a standard dialog box. We mirror upstream's `db/npc/*.yaml` shape via
- * the optional `speech` map on each NPC registry entry (`src/game/data/npcs.ts`).
- *
- * `location` overrides are accepted in the args list but not yet wired — none
- * of our currently-ported maps use them.
+ * The place is ignored. No campaign character has lines that depend on it.
  */
 class CharTalkAction implements EventAction {
   type = "char_talk";
@@ -33,10 +28,9 @@ class CharTalkAction implements EventAction {
   }
 
   start(ctx: EventContext): void {
-    const def = getNpcSprite(this.npcSlug);
-    const msgid = def.speech?.[this.field];
+    const msgid = getNpc(this.npcSlug)?.speech?.[this.field];
     if (!msgid) {
-      console.warn(`char_talk: ${this.npcSlug} has no "${this.field}" line`);
+      console.error(`char_talk: ${this.npcSlug} has no "${this.field}" line`);
       this.done = true;
       return;
     }

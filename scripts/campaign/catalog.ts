@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { getEncounterTable } from "../../src/game/data/encounters";
 import { ITEMS } from "../../src/game/data/items";
 import { MONSTERS } from "../../src/game/data/monsters";
-import { getNpcSprite, hasNpcSprite } from "../../src/game/data/npcs";
+import { getNpc } from "../../src/game/data/npcs";
 import { getShop } from "../../src/game/data/shops";
 import { STATUS_SLUGS } from "../../src/game/data/statuses";
 import { TECHNIQUES } from "../../src/game/data/techniques";
@@ -188,8 +188,8 @@ function judgeItem(up: ItemRecord | undefined, slug: string): [Status, string[]]
 
 function judgeNpc(up: NpcRecord | undefined, slug: string): [Status, string[]] {
   if (!up) return ["unverified", ["not in upstream's npc folder"]];
-  if (!hasNpcSprite(slug)) return ["missing", ["shown with the player's sprite"]];
-  const ours = getNpcSprite(slug);
+  const ours = getNpc(slug);
+  if (!ours) return ["missing", ["not in our registry"]];
   const notes: string[] = [];
   const sprite = up.template?.sprite_name ?? "none";
   differ(notes, "sprite", sprite, ours.spritesheet);

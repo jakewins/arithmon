@@ -13,15 +13,15 @@ actions:
     }
   char_talk:
     {
-      status: differs,
-      note: "Shows only lines copied into npcs.ts. An npc without them says nothing. The place argument is ignored.",
+      status: matches,
+      note: "Lines come from npcs.json. The place argument is ignored: no campaign event gives one.",
     }
   copy_variable:
     { status: differs, note: "Skips the first argument, upstream no longer passes a character." }
   create_npc:
     {
       status: differs,
-      note: "Ignores the wander argument. An unknown npc gets the player's sprite.",
+      note: "Ignores the wander argument.",
     }
   evolution:
     {
@@ -199,7 +199,7 @@ mechanics:
   data-by-hand:
     {
       status: differs,
-      note: "Each new map means edits to maps.ts, npcs.ts and OverworldScene.ts, so parallel map stories collide.",
+      note: "Each new map means edits to maps.ts and OverworldScene.ts, so parallel map stories collide.",
     }
 screens:
   title: { status: unverified, note: "TitleScene" }

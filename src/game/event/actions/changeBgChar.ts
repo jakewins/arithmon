@@ -1,6 +1,6 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
-import { getNpcSprite, hasNpcSprite } from "../../data/npcs";
+import { getNpc } from "../../data/npcs";
 import { destroyOverlay, setOverlay, NAMED_COLORS, SPRITE_Y } from "./changeBgShared";
 import { SCREEN_W, SCREEN_H } from "../../screen";
 
@@ -72,11 +72,8 @@ class ChangeBgCharAction implements EventAction {
 
 function resolveTextureKey(ctx: EventContext, rawKey: string): string {
   if (!rawKey) return "";
-  if (hasNpcSprite(rawKey)) {
-    const sheet = getNpcSprite(rawKey).spritesheet;
-    if (ctx.scene.textures?.exists(sheet)) return sheet;
-  }
-  return rawKey;
+  const sheet = getNpc(rawKey)?.spritesheet;
+  return sheet && ctx.scene.textures?.exists(sheet) ? sheet : rawKey;
 }
 
 registerAction("change_bg_char", (args) => new ChangeBgCharAction(args));

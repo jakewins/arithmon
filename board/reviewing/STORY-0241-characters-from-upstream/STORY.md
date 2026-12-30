@@ -39,9 +39,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The inventory shows every campaign character as `matches`.
-- [ ] Roddick on Route 2 speaks before and after his fight, with upstream's words.
-- [ ] Sprites load when a map needs them. The game's first load does not grow with 431 sheets.
+- [x] The inventory shows every campaign character as `matches`.
+- [x] Roddick on Route 2 speaks before and after his fight, with upstream's words.
+- [x] Sprites load when a map needs them. The game's first load does not grow with 431 sheets.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

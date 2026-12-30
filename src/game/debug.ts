@@ -51,7 +51,7 @@ export interface DebugCommandHandler {
     tileX: number,
     tileY: number,
     facing?: Direction,
-  ): void;
+  ): Promise<void>;
   debugPathfindNpc?(slug: string, target: string): Promise<void>;
   debugFaceNpc?(slug: string, direction: Direction): void;
   debugRemoveNpc?(slug: string): boolean;
@@ -422,19 +422,19 @@ export class DebugBridge {
   }
 
   /**
-   * Spawn an NPC at a tile for QA testing. The spritesheet must already be
-   * preloaded by the active scene (any sheet in `allNpcSpritesheets()` works).
+   * Spawn an NPC at a tile for QA testing. Loads the sheet
+   * `assets/sprites/<spritesheet>.png` first if the map does not use it.
    */
-  spawnNpc(
+  async spawnNpc(
     slug: string,
     spritesheet: string,
     tileX: number,
     tileY: number,
     facing: Direction = "down",
-  ): void {
+  ): Promise<void> {
     const handler = this.getCommandHandler();
     if (handler?.debugSpawnNpc) {
-      handler.debugSpawnNpc(slug, spritesheet, tileX, tileY, facing);
+      await handler.debugSpawnNpc(slug, spritesheet, tileX, tileY, facing);
     }
   }
 

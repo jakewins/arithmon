@@ -12918,7 +12918,7 @@ msgid "spyder_routea_joe1"
 msgstr "I got my report card from school yesterday."
 
 msgid "spyder_routea_joe2"
-msgstr "'Needs improvement.'' Where have I heard that before?"
+msgstr "'Needs improvement.' Where have I heard that before?"
 
 msgid "spyder_routea_koan1"
 msgstr "Flower City is cold but I like where I'm living."
@@ -16797,8 +16797,7 @@ msgstr ""
 
 msgid "spyder_dojo_sokka1"
 msgstr ""
-"My tuxemon are all of the Metal type, \n"
-" but they each have a second element, or know a technique with two elements. \n"
+"My tuxemon are all of the Metal type, but they each have a second element, or know a technique with two elements. \n"
 " That makes their strengths and weaknesses more difficult to predict."
 
 msgid "spyder_dojo_sokka2"

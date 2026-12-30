@@ -1,6 +1,6 @@
 import type { EventAction, EventContext, Direction } from "../types";
 import { registerAction } from "../registry";
-import { getNpcSprite } from "../../data/npcs";
+import { npcHasFacings } from "../../data/npcs";
 
 export const FACING_FRAMES: Record<Direction, number> = {
   down: 1,
@@ -58,7 +58,7 @@ class CharFaceAction implements EventAction {
       const npc = ctx.npcs.get(this.target);
       if (npc) {
         npc.facing = dir;
-        if (!getNpcSprite(npc.slug).staticProp) {
+        if (npcHasFacings(npc.slug)) {
           npc.sprite.setFrame(FACING_FRAMES[dir]);
         }
       }

@@ -96,7 +96,7 @@ interface DebugBridgeAPI {
     tileX: number,
     tileY: number,
     facing?: "up" | "down" | "left" | "right",
-  ): void;
+  ): Promise<void>;
   pathfindNpcTo(slug: string, target: string): Promise<void>;
   faceNpc(slug: string, direction: "up" | "down" | "left" | "right"): void;
   removeNpc(slug: string): boolean;
@@ -337,8 +337,8 @@ export async function submitAnswer(page: Page): Promise<void> {
 export type Direction = "up" | "down" | "left" | "right";
 
 /**
- * Spawn an NPC at a tile via the real create_npc action. The spritesheet
- * must already be preloaded by the active scene.
+ * Spawn an NPC at a tile via the real create_npc action, with
+ * `assets/sprites/<spritesheet>.png` as its picture.
  */
 export async function spawnNpc(
   page: Page,
