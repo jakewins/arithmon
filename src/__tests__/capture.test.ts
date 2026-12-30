@@ -27,20 +27,19 @@ describe("capture formula", () => {
     expect(strongCheck).toBeGreaterThan(normalCheck);
   });
 
-  it("shakeCheck at 1 HP yields high value", () => {
-    const monster = Monster.spawn("rockitten", 5);
-    monster.currentHp = 1;
-    const sv = shakeCheck(monster, 1.0);
-    // rockitten catchRate=100; at 1 HP the ratio approaches 1, so sv ≈ catchRate.
-    expect(sv).toBeGreaterThan(90);
-  });
-
-  it("shakeCheck at full HP yields lower value", () => {
-    const monster = Monster.spawn("rockitten", 5);
-    const sv = shakeCheck(monster, 1.0);
-    // At full HP: (3*max - 2*max) * catchRate / (3*max) = catchRate/3.
-    // With rockitten catchRate=100, that's ~33.
-    expect(sv).toBeLessThanOrEqual(34);
+  it.each([
+    { hp: "full", left: 1, caught: 1 / 3 },
+    { hp: "half", left: 0.5, caught: 2 / 3 },
+    { hp: "almost none", left: 0.01, caught: 0.99 },
+  ])("catches a common monster at $hp HP as often as upstream", ({ left, caught }) => {
+    const monster = Monster.spawn("cataspike", 3);
+    monster.currentHp = monster.maxHp * left;
+    const throws = 20_000;
+    let successes = 0;
+    for (let i = 0; i < throws; i++) {
+      if (attemptCapture(shakeCheck(monster, 1)).success) successes++;
+    }
+    expect(successes / throws).toBeCloseTo(caught, 1);
   });
 
   it("attemptCapture succeeds when all rolls pass", () => {
