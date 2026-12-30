@@ -55,3 +55,40 @@ of right answers changes only those, because a problem costs no turn.
 - After a whiteout, upstream takes half of a prize for the cathedral's bill. Our `set_bill` ignores that share.
 - No factor on experience for traded, bred, gifted, rescued or purchased monsters.
 - A fifth technique (0259), statuses and their texts (0268), power and range of techniques (0267).
+
+## Decided by the user, passed on by the coordinator
+
+- Fights match the original's difficulty. The user had seen the table above.
+- Catching gives no experience, as upstream. This replaces the user's own commit 8bf06e0.
+
+## 2026-12-30: review, needs fix
+
+Rebased on main 91eeeac. Turn order, damage, experience and money match the running upstream. See `QA.md` and three todos.
+Catching without experience and the difficulty are the user's decisions, so they are not findings.
+
+A second simulation, written from upstream's source and sharing only our data tables, 6000 fights each:
+
+| Fight | Before | Only the order | Only the foe's choice | After |
+|---|---|---|---|---|
+| Billie, first | 73% | 66% | 73% | 66% |
+| Route 1 wild, level 5, day and night | 79% | 74% | 89% | 84% |
+| Billie, Route 2 | 89% | 76% | 87% | 75% |
+| Roddick | 89% | 79% | 88% | 79% |
+| Marion | 90% | 77% | 92% | 78% |
+| Graf | 70% | 51% | 68% | 48% |
+
+The order causes the drop. Damage did not change. With the faster one first, Graf would be at 51% too: what the player lost is
+always being first.
+
+With the levels that the new experience gives (starter / second monster), 3000 fights each:
+
+| Wild fights won, Route 1 + 2 | Levels | Billie, Route 2 | Roddick | Marion | Graf |
+|---|---|---|---|---|---|
+| 0 | 5.7 / 3.3 | 31% | 38% | 39% | 12% |
+| 5 | 6.5 / 3.9 | 46% | 50% | 51% | 24% |
+| 10 | 7.2 / 4.6 | 57% | 62% | 61% | 34% |
+| 10 + 5 | 8.4 / 5.6 | 77% | 80% | 80% | 50% |
+| 15 + 10 | 9.9 / 6.8 | 90% | 93% | 94% | 71% |
+| 25 + 15 | 11.3 / 7.9 | 97% | 98% | 99% | 84% |
+
+Individual values on both sides, as upstream, change this by 3 points at most. On the foes only, Graf would be at 33%.
