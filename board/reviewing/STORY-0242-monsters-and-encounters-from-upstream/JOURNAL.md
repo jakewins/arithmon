@@ -73,3 +73,6 @@ sheets have no artist or licence there, not only the 15 new ones. Upstream's gen
 its code only, so whether we may use them is an open question for the owner.
 
 Experience is unchanged. STORY-0249 now asks for upstream's formula, with the reviewer's table.
+
+Rebased on STORY-0243 (music and sound). Its sound list still had the old species, and its test failed, so
+`scripts/import-audio.ts` ran again: calls for the 15 new monsters, three more sound files, all credited.

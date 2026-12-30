@@ -189,7 +189,9 @@ Licences: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0]
 | `sounds/reverse_spit_01.ogg` | `sounds/monster/reverse_spit_01.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | reversed by Tuxemon |
 | `sounds/reverse_spit_02.ogg` | `sounds/monster/reverse_spit_02.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | reversed by Tuxemon |
 | `sounds/reverse_splash-1.ogg` | `sounds/monster/reverse_splash-1.ogg` | [splash-1.wav](https://www.freesound.org/people/FreqMan/sounds/25819/) | FreqMan | CC BY 4.0 | reversed by Tuxemon |
+| `sounds/reverse_teleport_02.ogg` | `sounds/monster/reverse_teleport_02.ogg` | [50 CC0 sci-fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) | rubberduck | CC0 | reversed by Tuxemon |
 | `sounds/reverse_terminal_03.ogg` | `sounds/monster/reverse_terminal_03.ogg` | [50 CC0 sci-fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) | rubberduck | CC0 | reversed by Tuxemon |
+| `sounds/reverse_tornado1.ogg` | `sounds/monster/reverse_tornado1.ogg` | [Kelvin Shadewing's Soundpacks Vol. 1, 2 and 3](http://www.kelvinshadewing.net/res/sounds) | Kelvin Shadewing | CC BY 3.0 | reversed by Tuxemon |
 | `sounds/reverse_troll_01.ogg` | `sounds/monster/reverse_troll_01.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | reversed by Tuxemon |
 | `sounds/reverse_troll_02.ogg` | `sounds/monster/reverse_troll_02.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | reversed by Tuxemon |
 | `sounds/reverse_weird_09.ogg` | `sounds/monster/reverse_weird_09.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | reversed by Tuxemon |
@@ -209,6 +211,7 @@ Licences: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0]
 | `sounds/splash-1.opus` | `sounds/monster/splash-1.wav` | [splash-1.wav](https://www.freesound.org/people/FreqMan/sounds/25819/) | FreqMan | CC BY 4.0 | re-encoded as Opus |
 | `sounds/squeak.ogg` | `sounds/technique/squeak.ogg` | [Kelvin Shadewing's Soundpacks Vol. 1, 2 and 3](http://www.kelvinshadewing.net/res/sounds) | Kelvin Shadewing | CC BY 3.0 | none |
 | `sounds/techyBeep.ogg` | `sounds/technique/techyBeep.ogg` | [Kelvin Shadewing's Soundpacks Vol. 1, 2 and 3](http://www.kelvinshadewing.net/res/sounds) | Kelvin Shadewing | CC BY 3.0 | none |
+| `sounds/teleport_02.ogg` | `sounds/monster/teleport_02.ogg` | [50 CC0 sci-fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) | rubberduck | CC0 | none |
 | `sounds/terminal_03.ogg` | `sounds/monster/terminal_03.ogg` | [50 CC0 sci-fi SFX](https://opengameart.org/content/50-cc0-sci-fi-sfx) | rubberduck | CC0 | none |
 | `sounds/tornado1.ogg` | `sounds/technique/tornado1.ogg` | [Kelvin Shadewing's Soundpacks Vol. 1, 2 and 3](http://www.kelvinshadewing.net/res/sounds) | Kelvin Shadewing | CC BY 3.0 | none |
 | `sounds/troll_01.ogg` | `sounds/monster/troll_01.ogg` | [80 CC0 creature SFX, 1 and 2](https://opengameart.org/content/80-cc0-creature-sfx) | rubberduck | CC0 | none |
