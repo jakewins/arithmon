@@ -6,7 +6,9 @@
     "sort": "utility",
     "category": "none",
     "sprite": "items/aardant.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -22,7 +24,9 @@
     "sort": "utility",
     "category": "none",
     "sprite": "items/ancient_egg.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -38,7 +42,9 @@
     "sort": "utility",
     "category": "phone",
     "sprite": "items/app_banking.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -54,7 +60,9 @@
     "sort": "utility",
     "category": "phone",
     "sprite": "items/app_contacts.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -70,7 +78,9 @@
     "sort": "utility",
     "category": "phone",
     "sprite": "items/app_map.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -86,7 +96,9 @@
     "sort": "utility",
     "category": "phone",
     "sprite": "items/app_tuxepedia.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -118,7 +130,9 @@
     "sort": "utility",
     "category": "stats",
     "sprite": "items/boost_ranged.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -139,7 +153,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/booster_tech.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -169,7 +185,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/orange.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "heal",
@@ -221,7 +240,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/earth_booster.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -251,7 +272,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/fire_booster.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -281,7 +304,9 @@
     "sort": "utility",
     "category": "fish",
     "sprite": "items/fishing_rod.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -307,7 +332,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/flintstone.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -337,7 +364,9 @@
     "sort": "utility",
     "category": "none",
     "sprite": "items/friendship_scroll.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -369,7 +398,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/imperial_potion.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "heal",
@@ -402,7 +434,9 @@
     "sort": "potion",
     "category": "none",
     "sprite": "items/imperial_tea.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -423,7 +457,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/lucky_bamboo.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -453,7 +489,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/mega_potion.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "heal",
@@ -486,7 +525,9 @@
     "sort": "utility",
     "category": "elements",
     "sprite": "items/metal_berry.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -512,7 +553,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/metal_booster.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -542,7 +585,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/miaow_milk.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -572,7 +617,9 @@
     "sort": "potion",
     "category": "none",
     "sprite": "items/mystery_tea.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -593,7 +640,9 @@
     "sort": "utility",
     "category": "phone",
     "sprite": "items/nu_phone.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [],
     "conditions": [],
     "buyPrice": 0,
@@ -609,7 +658,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/ox_stick.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -687,7 +738,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/peace_lily.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -717,7 +770,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/petrified_dung.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -747,7 +802,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/potion.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "heal",
@@ -780,7 +838,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/pyramidion.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -810,7 +870,9 @@
     "sort": "utility",
     "category": "stats",
     "sprite": "items/raise_melee.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -831,7 +893,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/apple.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "restore"
@@ -865,7 +930,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/revive.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "restore"
@@ -899,7 +967,9 @@
     "sort": "utility",
     "category": "fossil",
     "sprite": "items/rhincus_fossil.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -929,7 +999,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/sea_girdle.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -959,7 +1031,9 @@
     "sort": "utility",
     "category": "fossil",
     "sprite": "items/shammer_fossil.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -989,7 +1063,9 @@
     "sort": "utility",
     "category": "destroy",
     "sprite": "items/sledgehammer.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1031,7 +1107,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/stovepipe.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1061,7 +1139,10 @@
     "sort": "potion",
     "category": "potion",
     "sprite": "items/super_potion.png",
-    "usableIn": ["combat", "overworld"],
+    "usableIn": [
+      "combat",
+      "overworld"
+    ],
     "effects": [
       {
         "type": "heal",
@@ -1110,7 +1191,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/sweet_sand.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1140,7 +1223,9 @@
     "sort": "potion",
     "category": "none",
     "sprite": "items/tea.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1161,7 +1246,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/tectonic_drill.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1191,7 +1278,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/thunderstone.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1221,7 +1310,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1247,7 +1338,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1277,7 +1370,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_earth.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1307,7 +1402,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1337,7 +1434,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_wood.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1367,7 +1466,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_water.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1397,7 +1498,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_water.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1427,7 +1530,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1457,7 +1562,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1483,7 +1590,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1513,7 +1622,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_fire.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1543,7 +1654,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_generic.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1573,7 +1686,9 @@
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_metal.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1599,7 +1714,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1626,7 +1743,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_candy.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1653,7 +1772,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_diurnal.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1680,7 +1801,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_grand.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1707,7 +1830,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_lavish.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1734,7 +1859,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_majestic.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1761,7 +1888,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_noble.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1788,7 +1917,9 @@
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_nocturnal.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "capture"
@@ -1815,7 +1946,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/water_booster.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1845,7 +1978,9 @@
     "sort": "utility",
     "category": "elements",
     "sprite": "items/wood_berry.png",
-    "usableIn": ["combat"],
+    "usableIn": [
+      "combat"
+    ],
     "effects": [
       {
         "type": "unbuilt",
@@ -1871,7 +2006,9 @@
     "sort": "utility",
     "category": "morph",
     "sprite": "items/wood_booster.png",
-    "usableIn": ["overworld"],
+    "usableIn": [
+      "overworld"
+    ],
     "effects": [
       {
         "type": "unbuilt",

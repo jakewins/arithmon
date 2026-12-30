@@ -37,5 +37,45 @@ runs in a row gave the same files (`cmp`).
 
 ### Not checked
 
-- A real save from an older version. A test loads one with an unknown item and without the new field.
+- (Checked below.) A real save from an older version. A test loads one with an unknown item and without the new field.
 - Upstream's texts for 3 and 4 shakes come from its source, not from play.
+
+## 2026-12-30: rebased on 0241, 0242 and 0243
+
+### What changed in the rebase
+
+- `catching.json` has no monsters any more. `generate-monsters.ts` writes `catchResistance` next to `catchRate`,
+  and a threat is known by its `species`. `inventory.ts` compares both numbers: 261 of 261 monsters match.
+- The hotfix's `shakeCheck` and `attemptCapture` are gone. Its three rows for Cataspike are in `capture.test.ts`
+  with new numbers. The hotfix left out the resistance (0.95 to 1.25), so its 33% and 67% were too low.
+  Upstream's own code catches 50.7%, 86.7% and 98.3% at full, half and almost no health (4,000 throws each).
+- Sounds: a monster that breaks out calls, and the cursor and choices of the bag sound as upstream. All 224
+  item records upstream have `sfx: null`, so items and balls are silent. Turning a page is silent too.
+
+### Buying and selling Revive
+
+Played in upstream, `baseline/item/revive` B7 and B8, and in ours, with the same money:
+
+| Cotton Town's scoop     | Upstream | Ours before | Ours now |
+| ----------------------- | -------- | ----------- | -------- |
+| Buy from the shopkeeper | 100      | 100         | 100      |
+| Sell to the shopkeeper  | 20       | 750         | 20       |
+| Sell to the other one   | 750      | 750         | 750      |
+
+So the endless money is real upstream, but only at a merchant who does not stock Revive. A shop pays its own
+`cost` for what it stocks. Ours paid half the item's price everywhere. `resalePrice` in `shops.ts` fixes that,
+and the sell list leaves out what upstream marks as not for resale. The rest of the shops is for STORY-0264.
+
+### Seen in the running game after the rebase (port 8090)
+
+- A save made by the code of `main` (0ad9a5c) loads: party, health, seven kinds of items and money. Then Revive
+  took its fainted Budaye from 0 to 20.
+- Catching with real chances: Rockat at full health broke out twice, with its call, and was caught by the third
+  ball. Budaye was caught at full health and at 1 HP by the first ball.
+- Potion and Revive in and out of battle, a forced failed throw, the threat, the trainer, the kennel, and the
+  shop table above.
+
+### Not checked
+
+- How the sounds sound. The scripts read which sounds the game asks for.
+- `qa/combat-recharge-math.ts` was not run again. It timed out before the rebase.

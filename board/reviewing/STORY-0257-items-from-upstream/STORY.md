@@ -4,7 +4,7 @@
 
 The campaign uses 73 items. We have 14, and eight of those do something else or cost another price: our potion heals 20 where upstream's heals 50, and revive costs 100 instead of 1500. Generate item data from upstream and make healing, reviving and catching work.
 
-Covers: items:*, mechanic:item-effects, screen:bag, action:add_item, condition:has_item
+Covers: items:\*, mechanic:item-effects, screen:bag, action:add_item, condition:has_item
 Depends on: none
 Touches: src/game/data/items.ts, src/game/item/item.ts, src/game/scenes/BagScene.ts
 
@@ -42,9 +42,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] The inventory shows every campaign item as `matches`, except those that differ only because their effect belongs to STORY-0258, 0259, 0279 or 0282. (Reworded by the coordinator.)
+- [x] The inventory shows every campaign item as `matches`, except those that differ only because their effect belongs to STORY-0258, 0259, 0279 or 0282. (Reworded by the coordinator.)
 - [x] Tests cover each healing and catching item with upstream's numbers.
-- [ ] An item that cannot help is refused and not used up, except where upstream lets it be wasted, as with Restoration. (Reworded by the coordinator.)
+- [x] An item that cannot help is refused and not used up, except where upstream lets it be wasted, as with Restoration. (Reworded by the coordinator.)
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
