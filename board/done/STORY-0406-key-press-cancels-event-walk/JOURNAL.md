@@ -50,3 +50,7 @@ At the end of a walk the events of the tile come first here, then the held key. 
 - An unlocked walk that a text of another event interrupts. Upstream ends the walk (from source), ours goes on. No
   campaign event was seen to do this.
 - Shift during an event's walk. Upstream lets the player run then (from source, `MovementMiddleware`), ours walks.
+
+## 2026-12-30: reviewed, passed
+
+Rebased on `main` 0fe94cf, on top of STORY-0245. `QA.md` has the evidence. Upstream was run again for B37: it does crash.

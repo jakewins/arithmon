@@ -306,7 +306,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | modify_monster_bond | differs | 1 | every map | Needs arguments. Upstream without arguments means the whole party. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | differs | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | Knows three shops, items only. No monster shop and no stock limits. |
-| pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. |
+| pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
 | pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. |
 | play_map_animation | missing | 216 | route1, route2, citypark and 7 more | Registered, but only logs a warning. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
@@ -408,7 +408,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | character-paths | differs | findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around. |
 | draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
 | campaign-events | missing | maps/spyder.yaml runs on every map upstream: evolution, whiteout, day and night tint, surfing, quarantine, step bonding. Nothing loads it here. |
-| event-loop | matches | The keys are held while an event walks the player, upstream lets a key press cancel the walk (STORY-0406). Events pause while a battle or menu is open. |
+| event-loop | matches | Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | unverified | src/game/event/whiteout.ts tests on each frame what the campaign event Teleport Faint tests. It heals the party in a clinic too, and has no fade out (0239). A lost battle gives no reward, unlike upstream, by decision. |
 | day-night | missing | The tint, night environments and daytime variable come from campaign events that are not loaded. |
