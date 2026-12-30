@@ -34,6 +34,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
   save that met Mom before this story, mark them when `nu_phone` is in the bag. Do not go by `spokenmomcotton`: it stays unset for a player
   who walks off while Mom leaves (`baseline/event/mom-and-the-phone` B9).
 - Radio stations by frequency, as text and sound.
+- The radio in `spyder_leather_house1` plays `spyder_leatherhouse1_radio` in the afternoon, where upstream has only static (decided in STORY-0274; `baseline/map/spyder_leather_house1` B7).
+- `Seen Leather` in `spyder_leather_town` comes back (left-out-events.yaml; `baseline/map/spyder_leather_town` B4). A save made in the town before must get the mark too: the event runs only at (38,32) and (38,33).
 
 ## Baselines to capture
 

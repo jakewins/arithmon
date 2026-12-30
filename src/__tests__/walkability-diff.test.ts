@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { diffWalkability, type WalkabilityBaseline } from "../../qa/walkabilityDiff";
+import {
+  diffWalkability,
+  withClosedTiles,
+  type WalkabilityBaseline,
+} from "../../qa/walkabilityDiff";
 import type { NudgedMove } from "../game/moveProbe";
 
 const DIRS = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] } as const;
@@ -54,6 +58,18 @@ describe("diffWalkability", () => {
       npcs: [],
       outOfReach: 0,
     });
+  });
+
+  it("wants a tile closed that we close on purpose, and no other", () => {
+    const closed = withClosedTiles(baselineOf(UPSTREAM), [{ x: 1, y: 2 }]);
+    const diffWith = (rows: string[]) => {
+      const probed = { width: 7, height: 4, moves: movesOf(rows), leaks: [], snags: [] };
+      return diffWalkability(closed, probed, closed.npcs);
+    };
+    const ours = ["##.####", "#...###", "##...#.", "#...###"];
+    expect(diffWith(ours)).toMatchObject({ extra: [], missing: [], traps: [] });
+    expect(diffWith(UPSTREAM).extra).not.toEqual([]);
+    expect(diffWith(["##.####", "##..###", "##...#.", "#...###"]).missing).not.toEqual([]);
   });
 
   it("reports a solid tile that we can enter but not leave as a trap", () => {

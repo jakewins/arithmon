@@ -1,6 +1,7 @@
 /** Compares one upstream campaign map with our copy: tiles, events, doors and steps. */
 import { ourMapKey, type OurMap } from "./ours";
 import { argsOf, nameOf, type CampaignMap, type GameEvent } from "./upstream";
+import { closedBoxes } from "./closedTiles";
 import { DIRS, ourSteps, reach, traps, upstreamSteps, type Dir, type Steps } from "./walk";
 
 export type Status = "matches" | "differs" | "missing" | "unverified";
@@ -134,7 +135,10 @@ function usable(e: GameEvent, reachable: Set<string>): boolean | undefined {
 }
 
 function compareWalk(up: CampaignMap, ours: OurMap, landings: string[]): WalkResult {
-  const upSteps = upstreamSteps(up.tiled, up.tileProps, up.collisions);
+  const upSteps = upstreamSteps(up.tiled, up.tileProps, [
+    ...up.collisions,
+    ...closedBoxes(up.slug).map((box) => ({ ...box })),
+  ]);
   const oursSteps = ourSteps(ours.tiled, ours.collision);
   const upReach = reach(upSteps, landings);
   const ourReach = reach(oursSteps, landings);

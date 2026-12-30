@@ -6,12 +6,13 @@
  *
  * Writes public/assets/maps/<map>.json and public/assets/events/<map>.yaml. Do not edit those: the
  * next run would undo it. An event that must wait for something the game lacks goes into
- * scripts/campaign/left-out-events.yaml. Then run scripts/list-maps.ts.
+ * scripts/campaign/left-out-events.yaml, a hole in upstream's walls into closed-tiles.yaml. Then run scripts/list-maps.ts.
  */
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { format, resolveConfig } from "prettier";
 import { parse, stringify } from "yaml";
+import { closedBoxes } from "./campaign/closedTiles";
 import { convertEvents, convertMap, type LeftOut } from "./campaign/convert";
 import { MOD, ROOT } from "./campaign/upstream";
 
@@ -31,7 +32,7 @@ async function importMap(slug: string): Promise<void> {
   const tmx = join(MOD, "maps", `${slug}.tmx`);
   if (!existsSync(tmx)) throw new Error("upstream has no such map");
   const own = join(MOD, "maps", `${slug}.yaml`);
-  const { map, images } = convertMap(tmx, own);
+  const { map, images } = convertMap(tmx, own, closedBoxes(slug));
   const events = convertEvents(tmx, own, leftOut[slug] ?? {});
 
   for (const image of images) {

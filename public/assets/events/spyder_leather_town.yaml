@@ -214,16 +214,6 @@ events:
     actions:
       - create_npc spyder_captain,15,19
       - char_face spyder_captain,right
-  Talk Captain - Flower:
-    x: 15
-    y: 16
-    behav:
-      - talk spyder_captain
-    conditions:
-      - not variable_set seentimber:yes
-    actions:
-      - translated_dialog spyder_river_captain2
-      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
   Destination - Flower:
     x: 14
     y: 17
@@ -499,12 +489,22 @@ events:
       - is variable_set sarah_flashback:done
     actions:
       - translated_dialog spyder_leather_sarah_after
+  Talk Captain - Flower:
+    x: 15
+    y: 16
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+      - not variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
   Talk Sarah No:
     x: 12
     y: 2
-    behav:
-      - talk spyder_leathermuseum_visitor
     conditions:
+      - is char_facing_char player,spyder_leathermuseum_visitor
       - is variable_set sarah_flashback:no
     actions:
       - translated_dialog spyder_leather_sarah_no

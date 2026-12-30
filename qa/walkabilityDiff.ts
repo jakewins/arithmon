@@ -130,6 +130,18 @@ function ableToReach(
   );
 }
 
+/** The baseline as it would be if no step led onto `tiles`. */
+export function withClosedTiles(baseline: WalkabilityBaseline, tiles: Tile[]): WalkabilityBaseline {
+  const closed = new Set(tiles.map(keyOf));
+  const isLeft = (from: string, dir: string) =>
+    !closed.has(keyOf(neighbor(tileOf(from), dir as DirKey)));
+  const moves = Object.entries(baseline.moves).map(([from, dirs]) => [
+    from,
+    [...dirs].filter((dir) => isLeft(from, dir)).join(""),
+  ]);
+  return { ...baseline, moves: Object.fromEntries(moves.filter(([, dirs]) => dirs)) };
+}
+
 /**
  * Compare our probed moves with the upstream ones.
  * A player starts from a teleport, next to an NPC, or from a tile in `starts`.

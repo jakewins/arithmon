@@ -26,6 +26,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 ## What to build
 
 - A script that writes the shop data, with items, monsters, prices and stock.
+- It also replaces `spyder_leather_scoop`, which STORY-0274 wrote into `shops.ts` by hand (`baseline/map/spyder_leather_scoop` B5).
 - Buying monsters: into the party, or into storage when it is full.
 - Modes `both_item` and `buy_monster`, and any other the campaign uses.
 

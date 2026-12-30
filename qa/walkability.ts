@@ -3,18 +3,22 @@
  *
  *   npx tsx qa/walkability.ts baseline/map/<slug> [--live 24] [--from x,y] [--out dir]
  *
+ * It expects the tiles in scripts/campaign/closed-tiles.yaml to be closed here.
+ *
  * Exit code: 0 no differences, 1 differences, 2 the check did not run.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
+import { closedBoxes, tilesOf } from "../scripts/campaign/closedTiles";
 import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
 import { getEvents, getState, launchBrowser, openGame, setupGame, teleport } from "./harness";
 import {
   DIR_KEYS,
   diffWalkability,
   neighbor,
+  withClosedTiles,
   type DirKey,
   type Move,
   type Tile,
@@ -115,6 +119,13 @@ const nudgedText = (move: NudgedMove) =>
   `${at(move)} ${move.dir[0]} in mid-step ${move.nudge}, ${move.frames} frames in`;
 const longMoveText = ({ x, y, dir, toX, toY }: Omit<LongMove, "dir"> & { dir: string }) =>
   `(${x},${y}) ${dir[0]} goes to (${toX},${toY})`;
+
+/** `tile`, or the tile inside if it is a door, which could take the player away at once. */
+function besideDoor(baseline: WalkabilityBaseline, tile: Tile): Tile {
+  const isDoor = baseline.teleports.some((door) => door.x === tile.x && door.y === tile.y);
+  const [dir] = baseline.moves[`${tile.x},${tile.y}`] ?? [];
+  return isDoor && dir ? neighbor(tile, dir as DirKey) : tile;
+}
 
 /** Load the map with the same variables as the baseline, and no others. */
 async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, tile: Tile) {
@@ -470,7 +481,7 @@ async function runLive(
   ];
   const results: LiveResult[] = [];
   const work = async (page: Page) => {
-    await setupBaselineState(page, baseline, diff.tilesInPlay[0]);
+    await setupBaselineState(page, baseline, besideDoor(baseline, diff.tilesInPlay[0]));
     await page.evaluate(() => window.A!.setSuppressEncounters(true));
     for (let job = jobs.shift(); job; job = jobs.shift()) results.push(await job(page));
   };
@@ -632,7 +643,9 @@ async function main(): Promise<number> {
   if (positionals.length !== 1) throw new Error("give one baseline directory");
   const liveCount = Number(values.live);
   if (!Number.isInteger(liveCount) || liveCount < 0) throw new Error("--live needs a count");
-  const { baseline, file } = readBaseline(positionals[0]);
+  const { baseline: upstream, file } = readBaseline(positionals[0]);
+  const closed = closedBoxes(upstream.map).flatMap(tilesOf);
+  const baseline = withClosedTiles(upstream, closed);
   const reach = readReach(file);
   const starts = [...values.from.map(toTile), ...reach.starts];
   const outDir = values.out ?? path.join("qa", "screenshots", "walkability", baseline.map);
@@ -640,7 +653,8 @@ async function main(): Promise<number> {
   const browser = await launchBrowser();
   try {
     const { page, assertNoErrors } = await openGame(browser);
-    await setupBaselineState(page, baseline, starts[0] ?? toTile(Object.keys(baseline.moves)[0]));
+    const start = starts[0] ?? toTile(Object.keys(baseline.moves)[0]);
+    await setupBaselineState(page, baseline, besideDoor(baseline, start));
     const state = await overworldState(page);
     if (state.mapKey !== baseline.map) throw new Error(`the game went to ${state.mapKey}`);
     const startedAt = Date.now();
@@ -662,6 +676,8 @@ async function main(): Promise<number> {
       `\nBaseline: ${file}. Probed ${probed.width * probed.height} tiles in ${probeMs} ms.`,
     );
     console.log(`Tiles in play: ${diff.tilesInPlay.length}.`);
+    if (closed.length > 0)
+      console.log(`Closed here on purpose, ${closed.length} tiles: ${closed.map(at).join(" ")}`);
     printDiff(diff);
     printList("Characters that wander, place not compared", [...wanderers]);
     const known = new Set([...diff.extra, ...diff.missing].map(moveText));

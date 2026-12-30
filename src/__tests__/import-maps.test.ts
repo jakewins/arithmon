@@ -70,6 +70,11 @@ describe("converting a map", () => {
     expect(canStep(collision, { x: 1, y: 0 }, "down")).toBe(true);
   });
 
+  it("closes the tiles that only we close", () => {
+    const { map } = convertMap(...files, [{ x: 1, y: 1 }]);
+    expect(canStep(buildCollision(map as TiledMap), { x: 1, y: 0 }, "down")).toBe(false);
+  });
+
   it("joins the events of both files, and numbers a name that repeats", () => {
     const events = convertEvents(...files, {});
     expect(Object.keys(events)).toEqual(["Door", "Door (2)", "Talk"]);
@@ -108,13 +113,13 @@ describe("the converted maps", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("each have a story that still has to put the left-out events back", () => {
+  it("have no left-out event whose story is done", () => {
     const list = parse(read("scripts/campaign/left-out-events.yaml")) as Record<string, LeftOut>;
     const files = converted.map(({ file }) => file.replace(".yaml", ""));
     expect(Object.keys(list).filter((map) => !files.includes(map))).toEqual([]);
     const stories = new Set(Object.values(list).flatMap((map) => Object.values(map)));
-    const done = [...stories].filter(({ story }) =>
-      readdirSync("board/done").some((name) => name.startsWith(story)),
+    const done = [...stories].filter(
+      ({ story }) => story && readdirSync("board/done").some((name) => name.startsWith(story)),
     );
     expect(existsSync("board/done")).toBe(true);
     expect(done).toEqual([]);

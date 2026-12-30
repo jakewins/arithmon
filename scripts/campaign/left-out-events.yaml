@@ -3,6 +3,7 @@
 # With such an event the player could be locked in, stand before a way that never opens, or get or
 # lose something by mistake. `story` is the one that puts the event back: it deletes the entry here
 # and runs the script again. `instead` holds events that are there until then.
+# An entry without `story` stays: there we differ from upstream on purpose.
 
 spyder_citypark_house1:
   Talk Maniac1:
@@ -15,12 +16,38 @@ spyder_citypark_house1:
 spyder_leather_town:
   Seen Leather:
     because: "`tracker` is missing, so it never runs. It only notes the visit."
-    story: STORY-0274
+    story: STORY-0265
+  Talk Captain - Flower:
+    because: "With `seencandy:yes` alone, upstream's captain asks twice: `Talk Captain - Candy` runs too."
+    instead:
+      Talk Captain - Flower:
+        x: 15
+        y: 16
+        behav:
+          - talk spyder_captain
+        conditions:
+          - not variable_set seentimber:yes
+          - not variable_set seencandy:yes
+        actions:
+          - translated_dialog spyder_river_captain2
+          - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Sarah No:
+    because: "Upstream's Sarah replies to NO only when the player talks to her again. Ours replies at once."
+    instead:
+      Talk Sarah No:
+        x: 12
+        y: 2
+        conditions:
+          - is char_facing_char player,spyder_leathermuseum_visitor
+          - is variable_set sarah_flashback:no
+        actions:
+          - translated_dialog spyder_leather_sarah_no
+          - "set_variable sarah_flashback:"
 
 spyder_leather_center:
   Create Nurse:
     because: "Loads `spyder_cathedral`, which we do not have, so the nurse would not heal. Until then she heals without a bill, as in Cotton Town."
-    story: STORY-0274
+    story: STORY-0262
     instead:
       Create Nurse:
         conditions:
@@ -183,8 +210,7 @@ spyder_scoop3:
     because: "`start_battle` between two characters is missing: the player would have to fight."
     story: STORY-0300
   Talk Donald:
-    because: "Upstream shuts the player in: Donald walks onto the one-way stairs, slides to their top and stays there. Keep our two events for good. In them he stops beside the player."
-    story: STORY-0300
+    because: "Upstream shuts the player in: Donald walks onto the one-way stairs, slides to their top and stays there. In our two events he stops beside the player."
     instead:
       Talk Donald:
         x: 10

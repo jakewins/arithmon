@@ -3,14 +3,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { inflateSync } from "node:zlib";
 import { parse } from "yaml";
+import type { TileBox } from "./closedTiles";
 import { childrenOf, parseXml, propsOf, readMap, type Props, type Xml } from "./tiled";
 
 const TILE = 16;
 
-/** By event name: why it stays out, the story that puts it back, and what is there until then. */
+/** By event name: why it stays out, the story that puts it back, if any, and what is there instead. */
 export type LeftOut = Record<
   string,
-  { because: string; story: string; instead?: Record<string, YamlEvent> }
+  { because: string; story?: string; instead?: Record<string, YamlEvent> }
 >;
 
 /** An event as upstream writes it in yaml. */
@@ -27,7 +28,7 @@ interface YamlEvent {
 
 interface UpstreamYaml {
   events?: Record<string, YamlEvent>;
-  collisions?: { x?: number; y?: number; width?: number; height?: number }[];
+  collisions?: Partial<TileBox>[];
 }
 
 const readYaml = (path: string): UpstreamYaml =>
@@ -79,8 +80,8 @@ function convertTileset(ref: Xml, tmxPath: string, used: Set<number>) {
   return { tileset, image: join(dirname(path), image.attrs.source) };
 }
 
-/** The walls and closed areas that are drawn on the map, and those from its yaml file. */
-function collisionObjects(tmxPath: string, yamlPath: string) {
+/** The walls and closed areas that are drawn on the map, those from its yaml file, and `closed`. */
+function collisionObjects(tmxPath: string, yamlPath: string, closed: TileBox[]) {
   const drawn = readMap(tmxPath)
     .objects.filter(({ type }) => type.toLowerCase().startsWith("collision"))
     .map(({ name, type, x, y, width, height, props, line }) => ({
@@ -88,7 +89,7 @@ function collisionObjects(tmxPath: string, yamlPath: string) {
       ...(Object.keys(props).length ? { properties: propertyList(props) } : {}),
       ...(line ? { polyline: line.map(([px, py]) => ({ x: px - x, y: py - y })) } : {}),
     }));
-  const listed = (readYaml(yamlPath).collisions ?? []).map((box) => ({
+  const listed = [...(readYaml(yamlPath).collisions ?? []), ...closed].map((box) => ({
     name: "",
     type: "collision",
     x: (box.x ?? 0) * TILE,
@@ -99,8 +100,8 @@ function collisionObjects(tmxPath: string, yamlPath: string) {
   return [...drawn, ...listed].map((object, i) => ({ id: i + 1, ...object }));
 }
 
-/** `images` are the paths of the tileset images at upstream. */
-export function convertMap(tmxPath: string, yamlPath: string) {
+/** `images` are the paths of the tileset images at upstream. `closed` are tiles that only we close. */
+export function convertMap(tmxPath: string, yamlPath: string, closed: TileBox[] = []) {
   const root = parseXml(readFileSync(tmxPath, "utf8"));
   const [width, height] = [Number(root.attrs.width), Number(root.attrs.height)];
   const layers = childrenOf(root, "layer").map((layer) => ({
@@ -112,7 +113,7 @@ export function convertMap(tmxPath: string, yamlPath: string) {
   const sets = childrenOf(root, "tileset").map((ref) => convertTileset(ref, tmxPath, used));
   const collisions = {
     ...{ name: "Collisions", type: "objectgroup", opacity: 1, visible: true, x: 0, y: 0 },
-    objects: collisionObjects(tmxPath, yamlPath),
+    objects: collisionObjects(tmxPath, yamlPath, closed),
   };
   const map = {
     ...{ type: "map", version: "1.10", orientation: "orthogonal", renderorder: "right-down" },
