@@ -31,3 +31,8 @@ Tried in the running upstream game: Dojo Pass, Surfboard, Sledgehammer, Spyder P
 | Phone, its apps (`app_tuxepedia`, map, contacts, banking), Friendship Scroll | no, the locker does not offer them | - |
 
 So five items can block the story: Dojo Pass, Sledgehammer, Aardant, Surfboard and Spyder Pass. An item that is only stored blocks too, because events look in the bag, but the player can take it out again. The last column is read in upstream's events, not played.
+
+## 2026-12-30: review passed
+
+By a reviewer who did not write the change. No code changed in the review. Results and gaps are in QA.md. The question on
+DISBAND above is still open for the user.

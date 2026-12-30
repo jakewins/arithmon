@@ -442,7 +442,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
-| monster-storage | differs | TECH waits for its page (0250). Deliberate differences: 0248. |
+| monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
 | phone | missing | states/phone*.py: map, contacts, banking, radio |
 | missions | missing | states/mission.py |

@@ -31,6 +31,6 @@ Recorded: `baseline/ui/monster-storage` (B12), `baseline/ui/monster-info`, `base
 ## Acceptance Criteria
 
 - [x] INFO and TECH on a stored monster show that monster's own values and techniques, and cancel goes back.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -302,7 +302,7 @@
 {"name":"save-and-load","status":"differs","note":"SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load.","uses":0,"maps":[]},
 {"name":"skill-tree","status":"differs","note":"SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen.","uses":0,"maps":[]},
 {"name":"evolution","status":"missing","note":"states/evolution.py and transition_evolution.py","uses":0,"maps":[]},
-{"name":"monster-storage","status":"differs","note":"TECH waits for its page (0250). Deliberate differences: 0248.","uses":0,"maps":[]},
+{"name":"monster-storage","status":"differs","note":"Deliberate differences: 0248.","uses":0,"maps":[]},
 {"name":"monster-picker","status":"missing","note":"states/monster_menu.py as get_player_monster uses it","uses":0,"maps":[]},
 {"name":"phone","status":"missing","note":"states/phone*.py: map, contacts, banking, radio","uses":0,"maps":[]},
 {"name":"missions","status":"missing","note":"states/mission.py","uses":0,"maps":[]},
