@@ -36,10 +36,10 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 271 | 231 | 1947 | 0 |
 | Doors | 434 | 89 | 137 | 208 | 0 |
 | Walkability of maps | 98 | 22 | 51 | 25 | 0 |
-| Actions | 87 | 31 | 26 | 22 | 8 |
-| Conditions | 39 | 10 | 9 | 4 | 16 |
+| Actions | 87 | 32 | 26 | 21 | 8 |
+| Conditions | 39 | 11 | 9 | 4 | 15 |
 | Mechanics | 19 | 7 | 8 | 4 | 0 |
-| Screens | 23 | 3 | 12 | 6 | 2 |
+| Screens | 23 | 3 | 14 | 6 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 216 | 3 | 3 | 210 | 0 |
 | Signs and objects | 182 | 45 | 32 | 105 | 0 |
@@ -337,7 +337,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | set_random_variable | missing | 1 | candy_town | Not registered. An event that names it breaks. |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
 | set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
-| set_tuxepedia | missing | 6 | dojo4 | Not registered. An event that names it breaks. |
+| set_tuxepedia | matches | 6 | dojo4 | The player only. A wrong label is a warning, not a crash. |
 | set_variable | unverified | 334 | bedroom, paper_scoop, downstairs and 64 more |  |
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
 | teleport_faint | unverified | 1 | every map |  |
@@ -383,7 +383,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | has_item | matches | 88 | cotton_town, cotton_artshop, flower_city and 7 more | For the player and for characters, with the optional comparison. |
 | has_kennel | matches | 2 | candy_cafe |  |
 | has_monster | unverified | 34 | flower_city, flower_petshop, dryadsgrove and 3 more |  |
-| has_tuxepedia | unverified | 2 | cotton_tunnel |  |
+| has_tuxepedia | matches | 2 | cotton_tunnel | The player only. A caught monster is not `seen`, as upstream. |
 | kennel | matches | 3 | every map |  |
 | location_inside | unverified | 3 | every map |  |
 | location_type | unverified | 1 | every map |  |
@@ -431,11 +431,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | choice-menu | matches | baseline/ui/choice-menu |
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
-| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The player card (0411), phone (0265) and missions (0275) are missing. |
-| party | unverified | PartyScreen |
-| monster-info | differs | Laid out as upstream, but long texts use the thin font instead of overlapping. |
+| pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). The phone (0265) and missions (0275) are missing. |
+| party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No gender (0246) or held items yet. |
+| monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks gender, tastes and its own size (0246), and its origin (0412). |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
-| journal | unverified | JournalScene |
+| journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | differs | ShopScene uses upstream's prices. No quantity picker, stock limits or monster shop. |
 | combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249). Dark Power and math problems by design. The picture is ours (0408), and so are the statuses (0268). |
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |

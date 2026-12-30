@@ -10,23 +10,23 @@ techniques take a list of monsters, so that the storage can open them too.
 
 ### baseline/ui/party
 
-| Fact             | Result                                                                        |
-| ---------------- | ----------------------------------------------------------------------------- |
-| B1 slots         | As upstream. The slot is 4 pixels taller, so the name does not touch the level.  |
-| B2 a slot        | Name, level, bar and small moving picture. No gender yet (0246).              |
-| B3 left side     | As upstream, with the picture going up and down.                              |
-| B4 numbers       | Three digits fit, seen at level 100.                                          |
-| B5 keys          | As upstream. The cursor sound is called in the code, not heard.               |
-| B6 cancel        | As upstream.                                                                  |
-| B7 menu          | As upstream.                                                                  |
-| B8 INFO, TECH    | As upstream.                                                                  |
-| B9 MOVE          | As upstream. Cancel puts the monster back.                                    |
-| B10 order        | Kept over a save.                                                             |
-| B11 SORT         | As upstream, all four.                                                        |
-| B12 question     | As upstream, but cancel is NO.                                                |
-| B13 message      | As upstream.                                                                  |
-| B14 the only one | As upstream, and also for the last one that can fight.                        |
-| B15 to B18 items | Left out: our monsters hold nothing yet (0282).                               |
+| Fact             | Result                                                                          |
+| ---------------- | ------------------------------------------------------------------------------- |
+| B1 slots         | As upstream. The slot is 4 pixels taller, so the name does not touch the level. |
+| B2 a slot        | Name, level, bar and small moving picture. No gender yet (0246).                |
+| B3 left side     | As upstream, with the picture going up and down.                                |
+| B4 numbers       | Three digits fit, seen at level 100.                                            |
+| B5 keys          | As upstream. The cursor sound is called in the code, not heard.                 |
+| B6 cancel        | As upstream.                                                                    |
+| B7 menu          | As upstream.                                                                    |
+| B8 INFO, TECH    | As upstream.                                                                    |
+| B9 MOVE          | As upstream. Cancel puts the monster back.                                      |
+| B10 order        | Kept over a save.                                                               |
+| B11 SORT         | As upstream, all four.                                                          |
+| B12 question     | As upstream, but cancel is NO.                                                  |
+| B13 message      | As upstream.                                                                    |
+| B14 the only one | As upstream, and also for the last one that can fight.                          |
+| B15 to B18 items | Left out: our monsters hold nothing yet (0282).                                 |
 
 ### baseline/ui/monster-info, a monster of the party
 
@@ -36,7 +36,7 @@ techniques take a list of monsters, so that the storage can open them too.
 | B9 own size                      | We show the species' height and weight: ours have none of their own (0246). |
 | B10 experience                   | As upstream: 0 of 91 at level 5, 29,700 of 29,701 at level 99.              |
 | B11 tastes, B13 bond, B16 gender | STORY-0246.                                                                 |
-| B12 ball and origin              | Left out: our saves do not record them (0412).                                     |
+| B12 ball and origin              | Left out: our saves do not record them (0412).                              |
 | B14 keys                         | As upstream.                                                                |
 | B15 units                        | As upstream. Height and weight use the small font, so that the longest fit. |
 
@@ -56,19 +56,19 @@ B1 to B7 are the tuxepedia's page, below.
 
 ### baseline/ui/player-card
 
-| Fact              | Result                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fact              | Result                                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | B1 card           | The same lines in a larger font, without playtime (0412) and distance (0246): we count neither. The map figure stands for the battle picture, which has no named artist. |
-| B2 seen           | As upstream.                                                                                                                                                                   |
-| B3 empty          | As upstream.                                                                                                                                                                   |
-| B4 battles        | As upstream.                                                                                                                                                                   |
-| B5 distance       | Left out, see B1.                                                                                                                                                              |
-| B6 highest values | 15 wide letters, $999999999 and 100 battles fit.                                                                                                                               |
-| B7, B8 keys       | As upstream.                                                                                                                                                                   |
-| B9 party page     | Levels and alignment. No distance for each monster.                                                                                                                            |
-| B10 bond          | STORY-0246.                                                                                                                                                                    |
-| B11 six monsters  | Fits.                                                                                                                                                                          |
-| B12 silent        | From the code, not heard.                                                                                                                                                      |
+| B2 seen           | As upstream.                                                                                                                                                             |
+| B3 empty          | As upstream.                                                                                                                                                             |
+| B4 battles        | As upstream.                                                                                                                                                             |
+| B5 distance       | Left out, see B1.                                                                                                                                                        |
+| B6 highest values | 15 wide letters, $999999999 and 100 battles fit.                                                                                                                         |
+| B7, B8 keys       | As upstream.                                                                                                                                                             |
+| B9 party page     | Levels and alignment. No distance for each monster.                                                                                                                      |
+| B10 bond          | STORY-0246.                                                                                                                                                              |
+| B11 six monsters  | Fits.                                                                                                                                                                    |
+| B12 silent        | From the code, not heard.                                                                                                                                                |
 
 ### baseline/ui/journal
 
@@ -126,3 +126,8 @@ Rebased on `main` with STORY-0250.
 - 04: the left-out things are in 0246, 0267 and 0282. Playtime and a monster's origin are the new STORY-0412.
 
 TECH and INFO in the storage still wait for STORY-0248. INFO there should open `PartyMonsterScene`, TECH `TechniquesScene`.
+
+## 2026-12-30: second look, passed
+
+The four todos are done, see "Second look" in `QA.md`. Rebased on `main` with the storage of STORY-0248. INFO and TECH for a stored
+monster are the new STORY-0413.
