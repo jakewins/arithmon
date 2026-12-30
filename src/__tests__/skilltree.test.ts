@@ -281,6 +281,7 @@ describe("SkillTree.restore", () => {
         "1.OA.D.7": unseen,
         "1.OA.D.8": unseen,
         "1.OA.A.1": unseen,
+        "1.OA.A.2": unseen,
         "1.NBT.C.4": unseen,
       },
       100,
@@ -324,7 +325,7 @@ function mean(values: number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-// The limits are what the game did before skills stayed open after a miss (STORY-0545).
+// The limits are what older rules (STORY-0545) give with the same skills. New skills move them.
 describe("choice of skills", () => {
   const RUNS = 150;
   const isEasy = (id: SkillNodeId) => id.startsWith("K.");
@@ -348,8 +349,8 @@ describe("choice of skills", () => {
       const asked = playSkills(400, () => 0.8);
       return 1 + Math.max(...SKILL_NODES.map(({ id }) => asked.indexOf(id)));
     });
-    // 57 problems for the 14 skills that the game had then.
-    expect(mean(lastSkill) / SKILL_NODES.length).toBeLessThan(57 / 14);
+    // The old box weights give 80 problems with the skills of today, and gave 57 with the first 14.
+    expect(mean(lastSkill)).toBeLessThan(80);
   });
 });
 

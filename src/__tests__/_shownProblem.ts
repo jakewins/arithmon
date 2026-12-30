@@ -179,6 +179,29 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     (_, __, [, , difference, word, , other]) =>
       Number(other) + (word === "more" ? 1 : -1) * Number(difference),
   ],
+  // Three numbers to add: groups, children, or a group that grows twice.
+  [
+    new RegExp(
+      String.raw`^(?:\w+ has|There are) (\d+) ([a-z]+), (\d+) ([a-z]+) and (\d+) ([a-z]+) (${OBJECT})${PLACE}\. ` +
+        String.raw`How many \7 (?:does \w+ have|are there) in all\?$`,
+    ),
+    ([a, , b, , c]) => a + b + c,
+  ],
+  [
+    new RegExp(
+      String.raw`^\w+ has (\d+) ${OBJECT}\. \w+ has (\d+) ${OBJECT}\. \w+ has (\d+) ${OBJECT}\. ` +
+        String.raw`How many ${OBJECT} do they have in all\?$`,
+    ),
+    ([a, b, c]) => a + b + c,
+  ],
+  [
+    new RegExp(
+      String.raw`^(?:\w+ had|There (?:was|were)) (\d+) ${OBJECT}${PLACE}\. ` +
+        String.raw`(?:\w+ [a-z]+ )?(\d+) more(?: [a-z]+)?\. Then (?:\w+ [a-z]+ )?(\d+) more(?: [a-z]+)?\. ` +
+        String.raw`How many ${OBJECT} (?:does \w+ have|are there) now\?$`,
+    ),
+    ([a, b, c]) => a + b + c,
+  ],
   // An equation with an unknown, with or without a line of text above it.
   [
     new RegExp(

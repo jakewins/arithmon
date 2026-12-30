@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { allCasts, makeWordProblem, SITUATIONS } from "../game/data/word-problems";
+import {
+  allCasts,
+  makeThreeNumberProblem,
+  makeWordProblem,
+  SITUATIONS,
+  THREE_NUMBER_SITUATIONS,
+} from "../game/data/word-problems";
 import { countLines, falseStatements, solveShown, textFaults } from "./_shownProblem";
 
 /** `a` and `b`, with 1 in each place and totals up to 100 for grade 2. */
@@ -25,6 +31,53 @@ const STORIES = SITUATIONS.flatMap((situation) =>
       })),
     ),
 );
+
+/** With 1 where it may be, a pair that makes ten in each place, and the longest numbers. */
+const THREE_NUMBERS: [number, number, number][] = [
+  [2, 1, 3],
+  [6, 4, 7],
+  [6, 7, 4],
+  [7, 6, 4],
+  [1, 1, 1],
+  [10, 8, 2],
+  [12, 4, 1],
+];
+
+const THREE_NUMBER_STORIES = THREE_NUMBER_SITUATIONS.flatMap((situation) =>
+  allCasts(["Ana", "Ben"])
+    .filter(({ thing }) => situation !== "three_children" || !thing.place)
+    .filter(({ thing }) => situation !== "three_groups" || thing.kinds.length > 2)
+    .flatMap((cast) =>
+      THREE_NUMBERS.filter(([a, , c]) => situation !== "three_groups" || (a > 1 && c > 1)).map(
+        (numbers) => ({ numbers, ...makeThreeNumberProblem(situation, numbers, cast) }),
+      ),
+    ),
+);
+
+describe("makeThreeNumberProblem", () => {
+  it("tells stories that can be solved from the text, on five lines", () => {
+    for (const { text, numbers, answer, hints } of THREE_NUMBER_STORIES) {
+      expect(solveShown({ question: text, choices: [], hints }), text).toBe(String(answer));
+      const shownHints = hints.map((hint) => hint.replace(/\$/g, ""));
+      expect(shownHints.flatMap((hint) => falseStatements(hint, String(answer)))).toEqual([]);
+      expect([text, ...shownHints].flatMap(textFaults), text).toEqual([]);
+      expect(text.match(/\d+/g)!.map(Number)).toEqual(numbers);
+      expect(countLines(text), text).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it("makes a ten first if two of the numbers do", () => {
+    const hintsFor = (numbers: [number, number, number]) =>
+      makeThreeNumberProblem("three_children", numbers).hints.slice(1);
+    const ten = ["Do any two make $10$?", "$6 + 4 = 10$.\n$10 + 7 = 17$.\nThe answer is $17$."];
+    expect(hintsFor([6, 7, 4])).toEqual(ten);
+    expect(hintsFor([7, 6, 4])).toEqual(ten);
+    expect(hintsFor([4, 3, 5])).toEqual([
+      "What is $4 + 3$?\nThen add $5$.",
+      "$4 + 3 = 7$.\n$7 + 5 = 12$.\nThe answer is $12$.",
+    ]);
+  });
+});
 
 describe("makeWordProblem", () => {
   it("tells stories that can be solved from the text", () => {

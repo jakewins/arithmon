@@ -88,6 +88,7 @@ const LARGEST_NUMBER: Record<SkillNodeId, number> = {
   "K.OA.A.4": 10,
   "K.NBT.A.1": 19,
   "1.OA.A.1": 20,
+  "1.OA.A.2": 20,
   "1.OA.B.3": 20,
   "1.OA.B.4": 20,
   "1.OA.C.5": 20,

@@ -2,7 +2,7 @@
  * Short stories about adding and taking away. One for each situation and unknown in Table 1 of
  * the standards' glossary, except "both addends unknown", which has many answers.
  */
-import { differenceMistakes, sumMistakes } from "./radio-helpers";
+import { differenceMistakes, shuffle, sumMistakes } from "./radio-helpers";
 
 export const SITUATIONS = [
   "add_to_result",
@@ -19,6 +19,11 @@ export const SITUATIONS = [
 ] as const;
 
 export type Situation = (typeof SITUATIONS)[number];
+
+/** Stories with three numbers to add. */
+export const THREE_NUMBER_SITUATIONS = ["three_groups", "three_children", "add_to_twice"] as const;
+
+export type ThreeNumberSituation = (typeof THREE_NUMBER_SITUATIONS)[number];
 
 export interface WordProblem {
   text: string;
@@ -103,11 +108,14 @@ export function allCasts(names: [string, string]): Cast[] {
   );
 }
 
-function pickCast(situation: Situation): Cast {
-  const isAboutChildren = situation.startsWith("compare") || Math.random() < 0.7;
+function pickCast(isAboutChildren: boolean, minKinds = 2): Cast {
   const name = pick(NAMES);
   const names: [string, string] = [name, pick(NAMES.filter((other) => other !== name))];
-  return pick(allCasts(names).filter(({ thing }) => !thing.place === isAboutChildren));
+  return pick(
+    allCasts(names).filter(
+      ({ thing }) => !thing.place === isAboutChildren && thing.kinds.length >= minKinds,
+    ),
+  );
 }
 
 /** "1 shell", "3 shells" or "1 more shell". */
@@ -239,7 +247,7 @@ export function makeWordProblem(
   situation: Situation,
   a: number,
   b: number,
-  cast: Cast = pickCast(situation),
+  cast: Cast = pickCast(situation.startsWith("compare") || Math.random() < 0.7),
 ): WordProblem {
   const whole = a + b;
   const [answer, equation, lead] = solve(situation, a, b);
@@ -256,5 +264,66 @@ export function makeWordProblem(
       answer === whole
         ? [...sumMistakes(a, b), a, b]
         : [...differenceMistakes(whole, known), known, whole],
+  };
+}
+
+function makeThreeNumberText(
+  situation: ThreeNumberSituation,
+  [a, b, c]: number[],
+  cast: Cast,
+): string {
+  const { thing, names } = cast;
+  const { many, place, kinds } = thing;
+  switch (situation) {
+    case "three_groups": {
+      const [first, second, third] = shuffle([...kinds]);
+      const has = place ? "There are" : `${names[0]} has`;
+      const where = place ? ` ${place}` : "";
+      const ask = place ? "are there" : `does ${names[0]} have`;
+      return `${has} ${a} ${first}, ${b} ${second} and ${count(c, thing, third)}${where}. How many ${many} ${ask} in all?`;
+    }
+    case "three_children": {
+      const third = pick(NAMES.filter((name) => !names.includes(name)));
+      const groups = [a, b, c].map((n, i) => `${[...names, third][i]} has ${count(n, thing)}.`);
+      return `${groups.join(" ")} How many ${many} do they have in all?`;
+    }
+    case "add_to_twice": {
+      const say = sentences(cast);
+      return `${say.start(a)} ${say.gain(b)} Then ${say.gain(c)} ${say.askEnd}`;
+    }
+  }
+}
+
+/**
+ * A story in which three numbers of 1 or more make the answer. For `three_groups` the first and
+ * the last are 2 or more, because "1 red, 3 blue and 1 green shells" is not good English.
+ */
+export function makeThreeNumberProblem(
+  situation: ThreeNumberSituation,
+  numbers: [number, number, number],
+  cast: Cast = pickCast(
+    situation === "three_children" || Math.random() < 0.7,
+    situation === "three_groups" ? 3 : 2,
+  ),
+): WordProblem {
+  const [a, b, c] = numbers;
+  const answer = a + b + c;
+  const orders = [
+    [a, b, c],
+    [b, c, a],
+    [a, c, b],
+  ];
+  const ten = orders.find(([first, second]) => first + second === 10);
+  const [first, second, last] = ten ?? orders[0];
+  const sum = first + second;
+  return {
+    text: makeThreeNumberText(situation, numbers, cast),
+    answer,
+    hints: [
+      "Add two numbers first.\nThen add the last one.",
+      ten ? "Do any two make $10$?" : `What is $${first} + ${second}$?\nThen add $${last}$.`,
+      `$${first} + ${second} = ${sum}$.\n$${sum} + ${last} = ${answer}$.\nThe answer is $${answer}$.`,
+    ],
+    mistakes: [...shuffle([a + b, b + c, a + c]), answer - 1, answer + 1],
   };
 }
