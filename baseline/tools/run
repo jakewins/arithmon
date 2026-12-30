@@ -6,5 +6,5 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 export UPSTREAM_ENV
 UPSTREAM_ENV="$(dirname "$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)")/.upstream-env"
 # A fixed hash seed makes the order of sets the same in each run.
-export PYTHONHASHSEED=0 PYTHONPATH="$HERE" PYTHONUNBUFFERED=1
+export PYTHONHASHSEED=0 PYTHONPATH="$HERE" PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX="$UPSTREAM_ENV/pycache"
 exec "$UPSTREAM_ENV/venv/bin/python" "$@"

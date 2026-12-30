@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import warnings
 from collections import deque
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from datetime import datetime, timedelta
@@ -41,6 +42,9 @@ POST_INTRO = {
     "dantebin": "yes",
     "firstfightdue": "no",
     "firstfightend": "no",
+    "myintrochoice": "budaye",
+    "billie_choice": "budaye",
+    "mymonchoice": "rockitten",
 }
 
 
@@ -174,7 +178,7 @@ class Game:
         facing: str = "down",
         variables: Mapping[str, str | None] | None = None,
         intro: bool = False,
-        party: Iterable[tuple[str, int]] = (("budaye", 5),),
+        party: Iterable[tuple[str, int]] = (("rockitten", 5),),
         items: Mapping[str, int] | None = None,
         money: int = 500,
         name: str = "Red",
@@ -187,6 +191,7 @@ class Game:
     ) -> None:
         self.out = (Path(out) if out else Path(sys.argv[0]).parent).resolve()
         _prepare_process(scale)
+        warnings.filterwarnings("ignore", message="pygame mixer")  # After upstream sets its own.
         self.frame = 0
         self.drawing = True
         self.dialog_log: list[dict[str, Any]] = []
@@ -260,17 +265,25 @@ class Game:
         sounds, game = self.client.sound_manager, self
         start_event, alert = engine.start_event, alerts.alert
 
+        last_starts: dict[int, dict[str, Any]] = {}
+
         def watched_start(event: Any) -> None:
             if event.id not in engine.running_events:
-                box = event.box
-                self.event_log.append(
-                    {"frame": self.frame, "name": event.name, "x": box.x, "y": box.y}
-                )
+                last = last_starts.get(event.id)
+                if last and last["last_frame"] >= self.frame - 1:
+                    last["last_frame"] = self.frame  # Some events start again on each frame.
+                else:
+                    box = event.box
+                    entry = {"frame": self.frame, "name": event.name, "x": box.x, "y": box.y}
+                    last_starts[event.id] = entry | {"last_frame": self.frame}
+                    self.event_log.append(entry)
             start_event(event)
 
         def watched_alert(message: str, *args: Any, **kwargs: Any) -> None:
             if message.strip():
-                self.dialog_log.append({"frame": self.frame, "text": message.strip()})
+                self.dialog_log.append(
+                    {"frame": self.frame, "text": message.strip()} | self._hp_in_play()
+                )
             alert(message, *args, **kwargs)
 
         class Sound:
@@ -468,6 +481,20 @@ class Game:
         finally:
             collisions._entity_map, npcs._on_map = entities, on_map
 
+    def go_through(self, door: Mapping[str, Any]) -> tuple[str, Tile]:
+        """Step onto one of teleports() from a tile next to it. Returns where the player ends up."""
+        here, at = self.map, (door["x"], door["y"])
+        for letter, facing in DIR_NAMES.items():
+            dx, dy = DIRS[letter]
+            before = (at[0] - dx, at[1] - dy)
+            if door["facing"] in ("", facing) and letter in self.exits(before):
+                self.teleport(here, before, facing)
+                self.walk_one(letter)
+                self.wait_until(lambda: self.map != here and self.is_free(), f"the door at {at}", 10)
+                self.step(30)
+                return self.map, self.tile
+        raise DriverError(f"no way to step onto the door at {at}; {self.brief()}")
+
     # --- NPCs and dialogs ---
 
     def npcs(self) -> list[dict[str, Any]]:
@@ -605,9 +632,11 @@ class Game:
 
     def start_trainer(self, slug: str, environment: str = "grass") -> None:
         """Start a battle with a trainer. The party comes from upstream's NPC data."""
-        x, y = self.tile
+        create, remove = [f"create_npc {slug},0,0"], [f"remove_npc {slug}"]
+        if self.client.get_npc(slug):
+            create, remove = [], []
         self.run_event(
-            f"set_environment {environment}", f"create_npc {slug},{x},{y}", f"start_battle player,{slug}"
+            f"set_environment {environment}", *create, f"start_battle player,{slug}", *remove
         )
         self.wait_turn()
 
@@ -631,6 +660,16 @@ class Game:
             "message": str(state.text_area.text),
             "menu": self.menu(),
             **sides,
+        }
+
+    def _hp_in_play(self) -> dict[str, Any]:
+        """The HP of the monsters in play, for the dialog log. Empty outside a battle."""
+        session = self.client.combat_session
+        if "CombatState" not in self.client.active_state_names or len(session.players) != 2:
+            return {}
+        return {
+            side: {m.slug: m.current_hp for m in session.field_monsters.get_monsters(char)}
+            for side, char in zip(("player", "enemy"), session.players)
         }
 
     def wait_turn(self, seconds: float = 90) -> bool:
@@ -771,7 +810,11 @@ class Game:
     # --- Output ---
 
     def shot(self, name: str) -> Path:
-        """Save the frame that the player sees now as <out>/<name>.png, at 256x144."""
+        """Save the frame that the player sees now as <out>/<name>.png, at 256x144.
+
+        The red disc at the bottom right is upstream's sign that an event has locked the controls. It
+        is 30 screen pixels at any scale, so at scale 1 it looks five times too large.
+        """
         self.client.draw()
         path = self.out / f"{name}.png"
         path.parent.mkdir(parents=True, exist_ok=True)

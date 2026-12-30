@@ -35,3 +35,4 @@ trees
 qa/screenshots
 upstream
 .upstream-env
+__pycache__

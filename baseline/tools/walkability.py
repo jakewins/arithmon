@@ -54,6 +54,43 @@ def reachable(allowed: Mapping[Tile, str], starts: Iterable[Tile], doors: set[Ti
     return seen
 
 
+def place(game: Game, tile: Tile) -> None:
+    game.player.abort_movement()
+    game.player.remove_collision()
+    game.player.complete_tile_entry(tile)
+
+
+def quiet_tile(game: Game, starts: Iterable[Tile]) -> Tile:
+    """A reachable tile that no "player is here" event covers, to stand on while the map sets up."""
+    boxes = [
+        event.box
+        for event in game.client.map_manager.events
+        if any(c.type in ("char_at", "char_moved") for c in event.conds)
+    ]
+    for tile in sorted(reachable(moves(game), starts, set())):
+        if not any(
+            b.x <= tile[0] < b.x + b.width and b.y <= tile[1] < b.y + b.height for b in boxes
+        ):
+            return tile
+    raise DriverError(f"each reachable tile of {game.map} has an event")
+
+
+def take_control(game: Game) -> None:
+    """Drop what the map started by itself, such as a cutscene, so that the player can walk."""
+    engine, world = game.client.event_engine, game.session.world
+    engine.suspend()
+    engine.running_events.clear()
+    for state in list(game.client.active_states):
+        if state.name not in ("WorldState", "BackgroundState"):
+            game.client.state_manager.remove_state_by_name(state.name)
+    world.stop_scheduled_callbacks()
+    world.remove_animations_of(world.transition_manager)
+    world.transition_manager.set_transition_state(False)
+    game.client.teleporter.teleport_queue.clear()
+    game.client.movement_manager.unlock_controls(game.player)
+    game.step(5)
+
+
 def walk_every_step(
     game: Game, allowed: Mapping[Tile, str], tiles: Iterable[Tile]
 ) -> dict[str, Any]:
@@ -61,14 +98,12 @@ def walk_every_step(
     tiles = sorted(tiles)
     for npc in game.npcs():
         game.action("remove_npc", npc["slug"])
-    game.client.event_engine.suspend()
+    take_control(game)
     game.drawing = False
     mismatches, carried, steps = [], [], 0
     for tile in tiles:
         for letter in DIR_NAMES:
-            game.player.abort_movement()
-            game.player.remove_collision()
-            game.player.complete_tile_entry(tile)
+            place(game, tile)
             moved = game.walk_one(letter)
             steps += moved
             if moved != (letter in allowed.get(tile, "")):
@@ -166,14 +201,17 @@ def main() -> None:
     out = (args.out or REPO / "baseline/map" / args.map).resolve()
 
     game = Game(map=args.map, tile=starts[0], variables=variables, settle=False)
-    # An event on the start tile may take the player away, so create the NPCs and then look.
-    game.step(3)
+    place(game, quiet_tile(game, starts))
+    game.step(30)
     if game.map != args.map:
         raise DriverError(f"an event moved the player to {game.map}; give another --start")
+    busy = sorted(set(game.busy_events()))
     reach = export(game, out, starts, args.verify)
     print(f"{args.map}: {len(reach['reachable'])} reachable tiles from {reach['starts']}")
     if args.verify:
         print({k: v for k, v in reach["verified"].items() if k != "carried_further"})
+    if busy:
+        print("events that run without the player doing anything:", busy)
     print(f"wrote {out}/walkability.json and reach.json")
     for line in game.errors:
         print("upstream error:", line)
