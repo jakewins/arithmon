@@ -57,7 +57,8 @@ Output `x` is what `capture.py x` prints. Boxes are left, top, width and height 
 
 ### Items to hold
 
-STORY-0282 builds this; recorded here because the entries belong to this menu.
+**Not in the campaign.** Only 12 items can be held, and no map, shop, trainer, wild monster or fishing list of the campaign has one of them
+(STORY-0282, journal). So the player never sees B15 to B18, and we do not build them.
 
 - **B15** EQUIP is there if the bag has an item that a monster can hold; it opens the bag with only those
   (equip-menu.png, equip.png). The item leaves the bag and shows beside the name (held.png; items).
