@@ -2,7 +2,7 @@
 
 ## Description
 
-A long tunnel with a lower level: six trainers, a nurse and two fossils. Neither map exists here.
+A long tunnel with a lower level: six trainers, a nurse and two fossils. Both maps came in with STORY-0238.
 
 Covers: map:spyder_tunnel, map:spyder_tunnel_below
 Depends on: STORY-0238, STORY-0240, STORY-0241, STORY-0242, STORY-0243, STORY-0249, STORY-0257, STORY-0400
@@ -55,6 +55,18 @@ These open, close or fill tiles. Export the baseline and run the check with each
 ## Out of scope
 
 - Reviving the fossils (0306).
+
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Day and night are swapped** in the tunnel's battle backgrounds (`baseline/map/spyder_tunnel` B10). Recommendation: put them right, `grass` by day.
+2. **No music of its own** in the tunnel and the caves, so the battle music stays on after each fight (`baseline/map/spyder_tunnel_below` B12). Recommendation: give both the town's `music_18_nighttide_waltz`, which upstream plays here for a player who comes from the town.
+3. **Wild monsters in the caves come every 9 steps, at level 20 to 30** (B11 there), above the trainers' 16 to 22. The way through is about 70 steps. Recommendation: keep, as upstream; the party has just beaten level 35 in Scoop, or can turn back at any point.
+4. **The nurse** heals but is no place to wake (`baseline/map/spyder_tunnel` B7). Recommendation: keep.
+5. **For the user, words**: nothing serious. "Just give it a poke" and "I think you poked it too hard" (Meitner, can't be avoided on foot) are the roughest. Recommendation: keep.
+
+What a builder should know: nobody can be shut in here, on foot or swimming (`baseline/map/spyder_tunnel` B6). On foot Meitner and Greta can't be avoided, and each door works. The doors at (19,3), (19,4), (19,29) and (19,30) lie in water and need STORY-0307; Route E is there already, Route 6 comes with STORY-0302. Nothing can be missed for good.
 
 ## Acceptance Criteria
 

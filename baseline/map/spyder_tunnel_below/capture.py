@@ -1,3 +1,5 @@
+"""capture.py look|trainer|fossil|doors|press|wild|night: the caves below the tunnel. See BASELINE.md."""
+
 import sys
 
 from driver import Game
@@ -35,4 +37,22 @@ elif part == "doors":
             g.walk_one("d")
         g.wait_free()
         print(tile, "->", g.state()["map"], g.state()["tile"], g.state()["facing"])
+elif part == "press":
+    import floor
+
+    events = g.client.map_manager.events
+    events[:] = [e for e in events if "Teleport" not in e.name]  # A turn on a door's tile leads away.
+    floor.press(g)
+elif part in ("wild", "night"):
+    import floor
+
+    if part == "night":
+        g.set_time(23)
+    # The capture walks to and fro in the first cave.
+    g.teleport(MAP, (9, 5), "down")
+    g.wait_free()
+    print("at", g.tile, "exits", g.exits(g.tile), "music", g.state()["music"])
+    floor.grass(g, "rl", steps=600)
+    floor.wild(g, "rl", part)
+    print("music", g.state()["music"])
 print("errors", g.errors)
