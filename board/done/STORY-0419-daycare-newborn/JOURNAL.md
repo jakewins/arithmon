@@ -25,3 +25,8 @@ Left in, as they are not rude: "gay" (Dragaylion), "Crack", "Snotamos", "Heroine
 - A save from before this story, loaded in the old and in the new version and walked for 301 tiles: the same in every field, but for the new count of a pair.
 - A new save in an older version loads. That version drops the count, so it starts at 0 again.
 - The hospital of `wip/candy` cures ill monsters that join later. A newborn is healthy, and Granny takes no ill parent, so nothing is needed here.
+
+## Review
+
+Passed. See `QA.md`. The filter for names had gaps, which the review closed: "Rabitch", "Tobitch", "Tourbitch", "Pupaki" and "Lolito" from two kinds, and "Bitch", "Nudickheye", "Propenis" and
+"Hamporn8r" from parents that are newborns themselves. A newborn can be a parent once it has evolved, and it keeps its mixed name.
