@@ -374,7 +374,7 @@ function median(values: number[]): number {
 describe("choice of skills", { timeout: 30_000 }, () => {
   const RUNS = 150;
   /** Enough that a rule within the limits also passes with the luck of another seed. */
-  const GOOD_PLAYERS = 500;
+  const GOOD_PLAYERS = 1000;
   const isEasy = (id: string) => id.startsWith("K.");
   const EASY = Object.keys(GAME_SKILLS).filter(isEasy);
 

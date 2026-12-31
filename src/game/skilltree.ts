@@ -62,6 +62,12 @@ const MAX_WAIT = 80;
 const WEAK_LIMIT = 4;
 const KNOWN_LIMIT = 17;
 
+/** How many asked skills are weak and how many are known. */
+interface SkillCounts {
+  weak: number;
+  known: number;
+}
+
 function isCount(value: unknown): value is number {
   return Number.isSafeInteger(value) && (value as number) >= 0;
 }
@@ -82,8 +88,8 @@ function parseSkillState(saved: unknown): SkillState | null {
  */
 export class SkillTree<Id extends string = SkillNodeId> {
   private nodes: Map<Id, SkillNode<Id>> = new Map();
-  /** All skills that need a skill, directly or not. Made when needed. */
-  private above: Map<Id, Id[]> = new Map();
+  /** For each node, the places in `nodes` of all skills that need it, directly or not. */
+  private above: number[][] | null = null;
   private session: GameSession;
   private activeProblem: PerseusProblem | null = null;
   private activeProblemNodeId: Id | null = null;
@@ -94,7 +100,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
 
   register(node: SkillNode<Id>): void {
     this.nodes.set(node.id, node);
-    this.above.clear();
+    this.above = null;
     if (!(node.id in this.session.skillStates)) {
       this.session.skillStates[node.id] = { box: 0, lastSeen: 0 };
     }
@@ -186,55 +192,63 @@ export class SkillTree<Id extends string = SkillNodeId> {
     return this.session.skillEncounter;
   }
 
-  private skillsAbove(nodeId: Id): Id[] {
-    const known = this.above.get(nodeId);
-    if (known) return known;
-    const direct = [...this.nodes.values()].filter((node) => node.prerequisites.includes(nodeId));
-    const found = [...new Set(direct.flatMap(({ id }) => [id, ...this.skillsAbove(id)]))];
-    this.above.set(nodeId, found);
-    return found;
+  private listAbove(): number[][] {
+    if (this.above) return this.above;
+    const nodes = [...this.nodes.values()];
+    const collect = (id: Id, found: Set<number>) => {
+      nodes.forEach((node, i) => {
+        if (found.has(i) || !node.prerequisites.includes(id)) return;
+        found.add(i);
+        collect(node.id, found);
+      });
+      return found;
+    };
+    this.above = nodes.map(({ id }) => [...collect(id, new Set())]);
+    return this.above;
   }
 
   /**
-   * How long a skill waits: longer, the more weak or known skills it shares its turns with. A known
-   * one also waits longer the more of the skills above it are known.
+   * How long an asked skill waits: longer, the more weak or known skills it shares its turns with.
+   * A known one also waits longer the more of the skills above it are known.
    */
-  private waitOf(nodeId: Id, weakCount: number, knownCount: number): number {
-    const { skillStates } = this.session;
-    const { box } = skillStates[nodeId];
-    if (box < PASS_BOX) return BOX_WEIGHT[box] * Math.max(1, weakCount / WEAK_LIMIT);
+  private waitOf(box: number, above: number[], states: SkillState[], counts: SkillCounts): number {
+    if (box < PASS_BOX) return BOX_WEIGHT[box] * Math.max(1, counts.weak / WEAK_LIMIT);
 
-    const asked = this.skillsAbove(nodeId).filter((id) => skillStates[id].lastSeen > 0);
-    const known = asked.filter((id) => skillStates[id].box >= PASS_BOX);
+    let asked = 0;
+    let known = 0;
+    for (const i of above) {
+      if (states[i].lastSeen === 0) continue;
+      asked++;
+      if (states[i].box >= PASS_BOX) known++;
+    }
     // The extra 1 keeps the share low while only a few skills were asked.
-    const share = known.length / (asked.length + 1);
-    const turns = Math.max(1, knownCount / KNOWN_LIMIT);
+    const share = known / (asked + 1);
+    const turns = Math.max(1, counts.known / KNOWN_LIMIT);
     return Math.min(MAX_WAIT, BOX_WEIGHT[box] * turns * (1 + FADE * share ** FADE_POWER));
   }
 
   getNextProblem(): PerseusProblem {
-    this.session.skillEncounter++;
+    const encounter = ++this.session.skillEncounter;
+    const above = this.listAbove();
+    const ids = [...this.nodes.keys()];
+    // Each state is looked up once: a look-up by name for each pair of skills takes most of the time.
+    const states = ids.map((id) => this.session.skillStates[id]);
 
-    const { skillStates } = this.session;
-    const asked = [...this.nodes.keys()].filter((id) => skillStates[id].lastSeen > 0);
-    const weakSkills = asked.filter((id) => skillStates[id].box < PASS_BOX);
-    const knownCount = asked.length - weakSkills.length;
+    const asked = states.filter(({ lastSeen }) => lastSeen > 0);
+    const weakSkills = asked.filter(({ box }) => box < PASS_BOX);
+    const counts = { weak: weakSkills.length, known: asked.length - weakSkills.length };
     // A new skill comes only after a passed one, so that new ones never follow each other.
     const isAfterUnpassed = weakSkills.some(
-      (id) =>
-        !skillStates[id].passed && skillStates[id].lastSeen === this.session.skillEncounter - 1,
+      ({ passed, lastSeen }) => !passed && lastSeen === encounter - 1,
     );
     const candidates: { nodeId: Id; priority: number }[] = [];
-    for (const [nodeId] of this.nodes) {
-      if (!this.isUnlocked(nodeId)) continue;
-      const s = skillStates[nodeId];
-      const encountersSinceLastSeen = this.session.skillEncounter - s.lastSeen;
-      const isNew = s.lastSeen === 0;
-      if (isNew && isAfterUnpassed) continue;
-      const wait = isNew ? 1 : this.waitOf(nodeId, weakSkills.length, knownCount);
-      const priority = encountersSinceLastSeen / wait;
-      candidates.push({ nodeId, priority });
-    }
+    ids.forEach((nodeId, i) => {
+      const { box, lastSeen } = states[i];
+      const isNew = lastSeen === 0;
+      if (isNew && (isAfterUnpassed || !this.isUnlocked(nodeId))) return;
+      const wait = isNew ? 1 : this.waitOf(box, above[i], states, counts);
+      candidates.push({ nodeId, priority: (encounter - lastSeen) / wait });
+    });
 
     // Sort descending by priority; ties broken randomly
     candidates.sort((a, b) => {
@@ -248,8 +262,7 @@ export class SkillTree<Id extends string = SkillNodeId> {
     }
 
     const node = this.nodes.get(chosen.nodeId)!;
-    const s = skillStates[chosen.nodeId];
-    s.lastSeen = this.session.skillEncounter;
+    this.session.skillStates[chosen.nodeId].lastSeen = encounter;
 
     this.activeProblem = node.generate();
     this.activeProblemNodeId = chosen.nodeId;
