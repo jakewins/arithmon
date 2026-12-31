@@ -131,6 +131,16 @@ const TRAINING_ORDER: StatName[] = ["armor", "dodge", "maxHp", "melee", "ranged"
 const countAll = (points: TrainingPoints) =>
   Object.values(points).reduce((sum, count) => sum + count, 0);
 
+/** What items added, from a save, without what cannot be: less than nothing would give a health below 0. */
+export function raisedFromSave(saved?: RaisedStats | null): RaisedStats {
+  const raised: RaisedStats = {};
+  for (const stat of TRAINING_ORDER) {
+    const amount = saved?.[stat];
+    if (Number.isInteger(amount) && amount! > 0) raised[stat] = amount;
+  }
+  return raised;
+}
+
 /** The points of a save, without what cannot be. As upstream, too many in all shrink by the same share. */
 export function pointsFromSave(saved?: TrainingPoints | null): TrainingPoints {
   const points: TrainingPoints = {};

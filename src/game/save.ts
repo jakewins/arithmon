@@ -18,6 +18,7 @@ import type { StepTracker } from "./model/steps";
 import {
   PLAIN_TRAITS,
   pointsFromSave,
+  raisedFromSave,
   traitsForOldMonster,
   type RaisedStats,
   type TrainingPoints,
@@ -224,7 +225,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   // Restore XP (may trigger level-ups if save was mid-level)
   const xpDiff = s.totalXp - m.totalXp;
   if (xpDiff > 0) m.addXp(xpDiff);
-  m.setRaised(s.raised ?? {});
+  m.setRaised(raisedFromSave(s.raised));
   m.setTraining(pointsFromSave(s.training));
   m.currentHp = Math.min(s.currentHp, m.maxHp);
   // Restore specific technique loadout

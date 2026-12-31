@@ -133,7 +133,9 @@ describe("training points", () => {
       resetGame();
     });
 
-    function reload(change: (saved: { training?: unknown }) => void = () => {}): Monster {
+    function reload(
+      change: (saved: { training?: unknown; raised?: unknown }) => void = () => {},
+    ): Monster {
       saveGame(1, here);
       const data = JSON.parse(localStorage.getItem("arithmon_save")!);
       data.player.monsters.forEach(change);
@@ -168,6 +170,14 @@ describe("training points", () => {
     ])("%s do not break or inflate a monster", (_name, training, expected) => {
       session.player.monsters = [Monster.spawn("rockitten", 50)];
       expect(reload((saved) => (saved.training = training)).training).toEqual(expected);
+    });
+
+    it("what an item added is mended in the same way", () => {
+      session.player.monsters = [Monster.spawn("rockitten", 50)];
+      const raised = { maxHp: -5000, melee: "50", speed: 1.5, dodge: 7 };
+      const loaded = reload((saved) => (saved.raised = raised));
+      expect(loaded.raised).toEqual({ dodge: 7 });
+      expect(loaded.currentHp).toBeGreaterThan(0);
     });
 
     it("a save from before them loses no stat and no health", () => {

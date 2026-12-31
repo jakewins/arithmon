@@ -32,14 +32,14 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 62 | 36 | 0 | 0 |
-| Events | 2449 | 2280 | 99 | 70 | 0 |
+| Maps | 98 | 61 | 37 | 0 | 0 |
+| Events | 2449 | 2279 | 100 | 70 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 48 | 24 | 4 | 11 |
+| Actions | 87 | 49 | 24 | 3 | 11 |
 | Conditions | 39 | 17 | 9 | 1 | 12 |
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
-| Screens | 23 | 5 | 17 | 1 | 0 |
+| Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 210 | 0 | 5 | 0 |
 | Data of signs and objects | 182 | 177 | 4 | 1 | 0 |
@@ -73,7 +73,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | paper_rival_bedroom | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | paper_rival_office | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | paper_manor | matches |  | 4 | 4 / 0 / 0 | matches |  |
-| paper_daycare | matches |  | 13 | 13 / 0 / 0 | matches |  |
+| paper_daycare | differs |  | 13 | 12 / 1 / 0 | matches |  |
 | brideswood | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route1 | matches |  | 25 | 25 / 0 / 0 | matches |  |
 | cotton_town | differs |  | 48 | 45 / 2 / 1 | matches | 1 |
@@ -258,7 +258,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | copy_variable | missing | 2 | clinics | Not registered. An event that names it breaks. |
 | create_kennel | matches | 1 | every map | Ours also keeps to the limit of a box. |
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
-| daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
+| daycare | matches | 1 | paper_daycare | Opens the page (0299): see the screen daycare. |
 | dojo_method | differs | 3 | dojo1 | Takes the price itself, only for a change. Going back changes nothing. Xiang's lists have headings and a last question (0291). |
 | evolution | differs | 1 | every map | Asks with NO first. Takes the kind that the item or the cause means, keeps the origin and the share of health, and a NO keeps the item (0258). |
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
@@ -415,7 +415,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | phone | differs | The phone and its map (0265), with a map drawn by us, the bank, the radio in rooms, and the contacts (0415). |
 | missions | differs | MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303. |
 | trading | differs | TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's. |
-| daycare | missing | states/daycare.py |
+| daycare | differs | A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. No newborn (0419). |
 
 ## Doors that do not work
 

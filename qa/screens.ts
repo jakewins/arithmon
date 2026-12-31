@@ -365,6 +365,24 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
       await t.lookAtPopup(`${name}-chosen`);
     }
   },
+  daycare: async (t) => {
+    await t.richGame();
+    await t.page.evaluate(async () => {
+      const { session } = await import("/src/game/session.ts" as string);
+      const { Monster } = await import("/src/game/model/Monster.ts" as string);
+      // The longest names that Granny takes, and a level at which they still grow.
+      const slugs = ["propellercat", "gladiatorbug", "propellercat"];
+      session.player.monsters = slugs.map((slug) => Monster.spawn(slug, 99));
+    });
+    await t.act("daycare", "player");
+    await t.look("empty", "daycare/empty.png");
+    for (const step of ["one", "two"]) {
+      await t.press("Enter");
+      await t.look(`list-${step}`, "daycare/choose.png");
+      await t.press("Enter");
+      await t.look(step, `daycare/${step}.png`);
+    }
+  },
   shop: async (t) => {
     await t.richGame();
     await t.page.evaluate(async () => {

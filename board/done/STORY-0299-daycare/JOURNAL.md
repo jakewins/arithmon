@@ -46,3 +46,11 @@ Frames in Paper Town: median 16.7 ms with nobody and with two in care. The longe
 played again.
 
 Not played: the boy with Ruff while Ruff is in care (his events look only at the party), a lost battle with somebody in care, and taking one that grew out of the shelter.
+
+**Review: pass, with fixes by the reviewer.**
+
+- The page said "$ 1 for 1 EXP". Now: "They grow while you walk. Each costs $ 1 every 2 steps, until your $ 500 is gone."
+- A free place said "Free", which beside a price reads as "costs nothing". Now "Empty". Level 100 has no bar.
+- One damaged box made the game refuse the whole save. Now only that box is left out. `raised` takes no number below 0.
+- `items.json` and `maps.json` were formatted by accident. They are as on `main` again.
+- Open: upstream's code takes the fee once for both monsters (`on_steps`), its screen says twice. Ours takes it twice.

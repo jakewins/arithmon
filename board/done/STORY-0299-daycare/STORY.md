@@ -54,6 +54,7 @@ What a builder should know: `introducedaycare:yes` must be set first, by one tal
 - [x] Monsters in the daycare are kept in the save.
 - [x] With one monster in the party and one or two in care, they can be collected. The party can't be emptied.
 - [x] What doesn't fit into the party goes into the box, and the screen says so.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx qa/screens.ts daycare` reports no fault, and someone looked at its pictures. A new screen is added to it.
