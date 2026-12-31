@@ -129,7 +129,10 @@ const MENU_KEYS: Record<number, MenuKey> = {
  * `onKeyPress` for menus: names the key and ignores repeats, so a held key counts once.
  * It also takes the keys that it ignores: a text field that is open too gets no letters.
  */
-export function onMenuKey(scene: Scene, handle: (key: MenuKey) => void): () => void {
+export function onMenuKey(
+  scene: Scene,
+  handle: (key: MenuKey, event: KeyboardEvent) => void,
+): () => void {
   // Keep the browser from scrolling or going back.
   scene.input.keyboard!.addCapture(Object.keys(MENU_KEYS).map(Number));
   return onKeyPress(scene, (event) => {
@@ -137,7 +140,7 @@ export function onMenuKey(scene: Scene, handle: (key: MenuKey) => void): () => v
     if (!key || event.repeat) return;
     // What comes after a choice or a way back is something that the player has not seen.
     if (key === "confirm" || key === "back") ignoreKeysUntilDrawn(scene);
-    handle(key);
+    handle(key, event);
   });
 }
 

@@ -25,7 +25,8 @@ export class PickMonsterScene extends Scene implements DebugStateProvider {
   private options!: PickMonsterSceneData;
   private selected = 0;
   private view!: PartyView;
-  private confirmedAt = 0;
+  /** From when confirm chooses, by the clock of the key events. */
+  private confirmsFrom = 0;
   /** Gets the keys while a text is open. */
   private message: ((key: MenuKey) => void) | null = null;
   private stopKeys = () => {};
@@ -43,34 +44,40 @@ export class PickMonsterScene extends Scene implements DebugStateProvider {
     announceScreen(this);
     this.options = options;
     this.message = null;
-    this.confirmedAt = performance.now();
+    this.restConfirm();
     this.selected = options.party.findIndex(options.canPick);
     this.view = new PartyView(this, options.party);
     this.view.draw(this.selected);
-    this.stopKeys = onMenuKey(this, (key) => this.press(key));
+    this.stopKeys = onMenuKey(this, (key, event) => this.press(key, event));
   }
 
-  private press(key: MenuKey): void {
+  private press(key: MenuKey, event: KeyboardEvent): void {
     if (this.message) return this.message(key);
     if (key === "back") {
       if (this.options.canGoBack) this.close();
     } else if (key === "confirm") {
-      this.confirm();
+      if (event.timeStamp >= this.confirmsFrom) this.confirm();
+      else this.restConfirm();
     } else {
-      this.confirmedAt = 0;
+      this.confirmsFrom = 0;
       this.moveCursor(key === "up" || key === "left" ? -1 : 1);
     }
   }
 
+  /** Counts from the next picture: in slow frames the keys before it come late or not at all. */
+  private restConfirm(): void {
+    this.confirmsFrom = Infinity;
+    this.game.events.once("postrender", () => (this.confirmsFrom = performance.now() + REST_MS));
+  }
+
   private confirm(): void {
-    const now = performance.now();
-    const isMashed = now - this.confirmedAt < REST_MS;
-    this.confirmedAt = now;
-    if (isMashed) return;
     playSound("sound_menu_select");
     const { party, refusal, onPick } = this.options;
     if (refusal) {
-      this.message = showMessage(this, refusal, () => (this.message = null));
+      this.message = showMessage(this, refusal, () => {
+        this.message = null;
+        this.restConfirm();
+      });
       return;
     }
     onPick(party[this.selected]);
