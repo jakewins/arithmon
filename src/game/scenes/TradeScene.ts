@@ -4,9 +4,7 @@ import { MONSTERS } from "../data/monsters";
 import type { DebugStateProvider } from "../debug";
 import { fill } from "../i18n";
 import type { Monster } from "../model/Monster";
-import { canRelease } from "../model/party";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import { session } from "../session";
 import { onMenuKey, type MenuKey } from "../ui/keys";
 import { askYesNo, preloadPopupArt, showMessage } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
@@ -31,7 +29,7 @@ const FLICKER_END = 6;
 const END = 8;
 const FLICKER = 0.25;
 
-type Mode = "question" | "refused" | "changing" | "message";
+type Mode = "question" | "changing" | "message";
 
 /**
  * Asks if the player really wants to trade, and shows how one monster turns into the other. Upstream does not ask.
@@ -74,12 +72,6 @@ export class TradeScene extends Scene implements DebugStateProvider {
   private ask(): void {
     const { sent, received } = this.trade;
     const name = sent.name.toUpperCase();
-    if (!canRelease(session.player.monsters, sent)) {
-      this.mode = "refused";
-      const text = `${name} is your only monster that can fight. You need one more to trade.`;
-      this.onKey = showMessage(this, text, () => this.close());
-      return;
-    }
     this.mode = "question";
     const question = `Trade ${name}, level ${sent.level}, for ${MONSTERS[received].name.toUpperCase()}?`;
     this.onKey = askYesNo(this, question, (isYes) => (isYes ? this.start() : this.close()));

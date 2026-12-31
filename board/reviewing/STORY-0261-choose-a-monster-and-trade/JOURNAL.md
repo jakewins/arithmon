@@ -15,8 +15,6 @@ Both baselines were missing, so they were captured first.
 
 - **The question**: "Trade BUDAYE, level 7, for CONILEAF?" with pictures of both. Upstream does not ask. NO comes first. A monster with a name of
   its own is asked for by that name.
-- **The last monster that can fight stays.** Upstream trades it. No player would be left without a fighter there, because the new monster comes with
-  full health, so this rule can go if it gets in the way.
 - **No trade ends the event** (`endsEvent`), so a line such as `set_variable mieke_hastraded:yes` does not run. The event that asks must forget the
   answer itself, or it starts again: see the traders of Flower City (0286). Timber Town (0297) and Candy Town (0303) need the same.
 - If nothing fits, the party does not open. Upstream opens it, and the player can only go back.
@@ -45,10 +43,10 @@ Both baselines were missing, so they were captured first.
 | B4   | Same parts at the same times (pictures at 0.6, 2.1, 3.5, 3.7 and 7.1 s).                                                |
 | B5   | Same text. One press closes the text and the picture. Ours shows the text in a smaller window.                          |
 | B6   | Same.                                                                                                                   |
-| B7   | Differs by decision: refused, with a text.                                                                              |
+| B7   | Same.                                                                                                                   |
 | B8   | Differs by decision: the event ends.                                                                                    |
 
-Played in the browser with Mieke of Flower City (0286): the second of two Budayes traded and the other kept, back, NO, the last fighter, and 260
+Played in the browser with Mieke of Flower City (0286): the second of two Budayes traded and the other kept, back, NO, and 260
 presses of Space and Enter in a row, which traded nothing.
 
 ### For whoever merges
