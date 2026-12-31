@@ -100,6 +100,7 @@ class StartBattleAction implements EventAction {
       isWild: false,
       enemyParty,
       trainerName,
+      trainerSlug: this.npcSlug,
       environment: battleEnvironment(session),
     });
 
@@ -155,6 +156,8 @@ class StartBattleAction implements EventAction {
       enemyParty,
       trainerName: t(second),
       watchedName: t(first),
+      trainerSlug: second,
+      watchedSlug: first,
       environment: battleEnvironment(session),
     });
 

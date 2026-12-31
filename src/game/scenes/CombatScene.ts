@@ -16,7 +16,16 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
-import { BattlePlate, loadBattlePlates, PartyTray } from "../ui/battlePlate";
+import { BattlePlate, loadBattlePlates, PartyTray, type Side } from "../ui/battlePlate";
+import { BattleStage, STAGE } from "../ui/battleStage";
+import {
+  fighterArt,
+  fighterArtFromBehind,
+  lookArt,
+  queueArt,
+  type ArtFile,
+} from "../event/characterArt";
+import { chosenLook } from "../event/playerLook";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
 import { openAbove } from "../ui/screens";
@@ -42,13 +51,6 @@ const BORDER_SLICE = 3;
 const RIGHT_W = 102;
 const LEFT_W = WIDTH - RIGHT_W;
 
-// Places of upstream's combat_layouts.yaml and BattleLayout in environment.py. Feet are at the bottom of a picture.
-const ENEMY = { x: 188, feet: 64, island: 88 };
-const OURS = { x: 48, feet: 108, island: 132 };
-/** A fainted monster slides out so far, on its own side. */
-const LEAVE_BY = 150;
-const LEAVE_MS = 600;
-
 const PLAYER_HUD_X = 145;
 const PLAYER_HUD_Y = 45;
 const PAD_X = 4;
@@ -59,6 +61,9 @@ const LIST_BOTTOM = 3;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
+
+/** When the panel comes: with a wild monster, or after the people have left. */
+const plateDelay = (isWild: boolean) => (isWild ? 300 : 1900);
 
 type MenuMode = "hidden" | "main" | "techniques" | "party" | "bag";
 
@@ -91,10 +96,12 @@ function readingTime({ type, message }: CombatEvent): number {
 export class CombatScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private machine!: CombatMachine;
   private background!: Phaser.GameObjects.Image;
-  private enemySprite!: Phaser.GameObjects.Image;
-  private playerSprite!: Phaser.GameObjects.Image;
+  private stage!: BattleStage;
+  private fighters: Partial<Record<Side, ArtFile>> = {};
   private enemyPlate!: BattlePlate;
   private playerPlate!: BattlePlate;
+  /** Whose pictures are there. */
+  private standing!: Record<Side, Monster>;
   /** The monsters that have left the picture. */
   private gone = new Set<Monster>();
   private messageText!: Phaser.GameObjects.Text;
@@ -200,6 +207,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
 
     loadBattlePlates(this);
+    for (const art of Object.values(this.fighters)) queueArt(this, art);
     preloadElementIcons(this);
   }
 
@@ -214,7 +222,15 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     environment?: string;
     /** The name of the first character, if two fight and the player only watches. */
     watchedName?: string;
+    /** Slugs of the trainer, and of the first character if two fight. */
+    trainerSlug?: string;
+    watchedSlug?: string;
   }) {
+    const { trainerSlug, watchedSlug } = data;
+    this.fighters = {
+      player: watchedSlug ? fighterArtFromBehind(watchedSlug) : lookArt(chosenLook(session.player)),
+      opponent: trainerSlug ? fighterArt(trainerSlug) : undefined,
+    };
     this.environment = data.environment ?? "grass";
     this.inventory = data.inventory ?? new Map();
     this.machine = new CombatMachine(
@@ -245,6 +261,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.captureBall = null;
     this.captureShakeIndex = 0;
     this.gone = new Set();
+    this.standing = { player: data.playerMonster, opponent: data.enemyMonster };
   }
 
   create() {
@@ -256,17 +273,16 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.background.setDisplaySize(WIDTH, BOX_Y);
     this.background.setDepth(0);
 
-    // The front island goes on behind the text box.
-    this.addStanding(ENEMY.x, ENEMY.island, islands, 1).setDepth(1);
-    this.addStanding(OURS.x, OURS.island, islands, 0).setDepth(1);
     const { player, enemy } = this.machine;
-    this.enemySprite = this.addStanding(ENEMY.x, ENEMY.feet, `${enemy.slug}-battle`, 0).setDepth(2);
-    this.playerSprite = this.addStanding(OURS.x, OURS.feet, `${player.slug}-battle`, 1).setDepth(2);
+    this.stage = new BattleStage(this, islands, { player, opponent: enemy }, this.fighters);
+    this.stage.open();
 
     this.enemyPlate = new BattlePlate(this, "opponent");
     this.playerPlate = new BattlePlate(this, "player");
     this.enemyPlate.show(enemy);
     this.playerPlate.show(player);
+    this.enemyPlate.slideIn(plateDelay(this.machine.isWild));
+    this.playerPlate.slideIn(plateDelay(false));
 
     // --- Dark Power pips — below player HUD panel, above the party tray ---
     // Player HUD asset ends at PLAYER_HUD_Y + 37 = 82; BOX_Y = 108 with the
@@ -434,10 +450,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       variables.set("run_attempts", String(this.machine.runAttempts));
       if (this.machine.outcome === "fled") variables.set("battle_last_result", "run");
     });
-  }
-
-  private addStanding(x: number, feet: number, texture: string, frame: number) {
-    return this.add.image(x, feet, texture, frame).setOrigin(0.5, 1);
   }
 
   private listenForKeys() {
@@ -1098,21 +1110,24 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   /** Run the event's change and show it, together with its text. */
   private showEvent(event: CombatEvent) {
+    // The opening lasts as long as its text.
+    if (event.type !== "intro" || event.message === "") this.endOpening();
     // The plate of a fallen monster stays until its text is over.
     this.hidePlatesOfGone();
     event.apply?.();
     this.playEventAudio(event);
     const { player, enemy } = this.machine;
-    this.playerSprite.setVisible(!player.isHidden);
-    this.enemySprite.setVisible(!enemy.isHidden);
+    this.stage.monsters.player.setVisible(!player.isHidden);
+    this.stage.monsters.opponent.setVisible(!enemy.isHidden);
+    if (event.type === "swap_out") this.stage.leave("player");
     if (event.type === "swap_in") {
       // As upstream, each opponent counts as seen when it comes out.
       this.markEnemySeen();
       this.showFighters();
     }
     if (event.type === "faint") {
-      if (player.fainted) this.leave(player, this.playerSprite, -LEAVE_BY);
-      if (enemy.fainted) this.leave(enemy, this.enemySprite, LEAVE_BY);
+      if (player.fainted) this.leave(player, "player");
+      if (enemy.fainted) this.leave(enemy, "opponent");
     }
     if (event.type === "faint" || event.type === "swap_in") {
       for (const tray of this.trays) tray.update();
@@ -1124,27 +1139,34 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.updateDpPips();
   }
 
-  /** Puts the monsters in place that stand in battle now. */
+  /** Shows who came out: one side, or both in a battle that the player watches. */
   private showFighters() {
     const { player, enemy } = this.machine;
-    // An item can bring one back.
-    for (const monster of [player, enemy]) if (!monster.fainted) this.gone.delete(monster);
-    if (!this.gone.has(player)) {
-      this.tweens.killTweensOf(this.playerSprite);
-      this.playerSprite.setTexture(`${player.slug}-battle`, 1).setX(OURS.x);
-      this.playerPlate.show(player);
-    }
-    if (!this.gone.has(enemy)) {
-      this.tweens.killTweensOf(this.enemySprite);
-      this.enemySprite.setTexture(`${enemy.slug}-battle`, 0).setX(ENEMY.x);
-      this.enemyPlate.show(enemy);
+    for (const [side, monster] of [
+      ["player", player],
+      ["opponent", enemy],
+    ] as const) {
+      if (monster === this.standing[side] && !this.gone.has(monster)) continue;
+      if (monster.fainted) continue;
+      this.gone.delete(monster);
+      this.standing[side] = monster;
+      this.stage.sendOut(side, monster);
+      const plate = side === "player" ? this.playerPlate : this.enemyPlate;
+      plate.show(monster);
+      plate.slideIn(0);
     }
   }
 
-  private leave(monster: Monster, sprite: Phaser.GameObjects.Image, by: number) {
+  private endOpening() {
+    this.stage.endOpening();
+    this.playerPlate.endSlide();
+    this.enemyPlate.endSlide();
+  }
+
+  private leave(monster: Monster, side: Side) {
     if (this.gone.has(monster)) return;
     this.gone.add(monster);
-    this.tweens.add({ targets: sprite, x: sprite.x + by, duration: LEAVE_MS, ease: "Quad.easeIn" });
+    this.stage.leave(side);
   }
 
   private hidePlatesOfGone() {
@@ -1220,14 +1242,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.captureShakeIndex = 0;
 
     // Create ball at player position
-    const ball = this.add.image(OURS.x, OURS.feet - 46, texture);
+    const ball = this.add.image(STAGE.player.x, STAGE.player.feet - 46, texture);
     ball.setScale(0.5);
     ball.setDepth(10);
     this.captureBall = ball;
 
     // Arc throw from player to enemy
-    const targetX = ENEMY.x;
-    const targetY = ENEMY.feet - 34;
+    const targetX = STAGE.opponent.x;
+    const targetY = STAGE.opponent.feet - 34;
     const midY = Math.min(ball.y, targetY) - 50; // arc peak
 
     this.tweens.add({
@@ -1246,7 +1268,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         ball.angle = 0;
         // Flash the enemy sprite, then shrink it into the ball
         this.tweens.add({
-          targets: this.enemySprite,
+          targets: this.stage.monsters.opponent,
           alpha: 0,
           scaleX: 0,
           scaleY: 0,
@@ -1256,7 +1278,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
             // Ball drops to the island, above the HUD
             this.tweens.add({
               targets: ball,
-              y: ENEMY.feet - 28,
+              y: STAGE.opponent.feet - 28,
               duration: 300,
               ease: "Bounce.easeOut",
               onComplete: () => {
@@ -1355,10 +1377,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     // Monster reappears
     const origScale = 1;
-    this.enemySprite.setScale(0);
-    this.enemySprite.setAlpha(1);
+    this.stage.monsters.opponent.setScale(0);
+    this.stage.monsters.opponent.setAlpha(1);
     this.tweens.add({
-      targets: this.enemySprite,
+      targets: this.stage.monsters.opponent,
       scaleX: origScale,
       scaleY: origScale,
       duration: 400,

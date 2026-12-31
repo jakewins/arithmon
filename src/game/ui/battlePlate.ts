@@ -52,6 +52,8 @@ const EXP = {
 const HP_MS = 700;
 const EXP_MS = 700;
 const EXP_FULL_MS = 300;
+const SLIDE_BY = 115;
+const SLIDE_MS = 700;
 
 export function loadBattlePlates(scene: Scene): void {
   const pictures = {
@@ -128,6 +130,19 @@ export class BattlePlate {
     this.level = monster.level;
     this.updateStatus(monster);
     this.content.setVisible(true);
+  }
+
+  /** From its side of the screen. */
+  slideIn(delay: number): void {
+    const { x } = this.layout;
+    this.content.x = x + (this.exp ? 1 : -1) * SLIDE_BY;
+    const slide = { targets: this.content, x, delay, duration: SLIDE_MS, ease: "Quad.easeOut" };
+    this.scene.tweens.add(slide);
+  }
+
+  endSlide(): void {
+    this.scene.tweens.killTweensOf(this.content);
+    this.content.x = this.layout.x;
   }
 
   hide(): void {

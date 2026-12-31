@@ -59,6 +59,21 @@ function battleArt(slug: string): ArtFile | undefined {
   return { texture, path, frame: { frameWidth: 64, frameHeight: 64 } };
 }
 
+/** The front of a character who fights. If we have no battle picture, it is the one on the map. */
+export function fighterArt(slug: string): ArtFile | undefined {
+  return battleArt(slug) ?? fighterArtFromBehind(slug);
+}
+
+export function fighterArtFromBehind(slug: string): ArtFile | undefined {
+  return npcHasFacings(slug) ? mapArt(slug) : undefined;
+}
+
+/** The player's map picture with this look. */
+export function lookArt(look: string): ArtFile {
+  const frame = { frameWidth: 16, frameHeight: 32 };
+  return { texture: look, path: `assets/sprites/${look}.png`, frame };
+}
+
 /** Every character picture of the game, once. */
 export function allCharacterArt(): ArtFile[] {
   const slugs = allNpcs();
@@ -76,7 +91,7 @@ export function characterArtOf(events: EventDef[]): ArtFile[] {
 }
 
 /** Adds a picture to the scene's loader, if not loaded before. */
-function queueArt(scene: Scene, file: ArtFile | undefined): void {
+export function queueArt(scene: Scene, file: ArtFile | undefined): void {
   if (!file || scene.textures.exists(file.texture)) return;
   if (file.frame) scene.load.spritesheet(file.texture, file.path, file.frame);
   else scene.load.image(file.texture, file.path);

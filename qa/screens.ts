@@ -507,7 +507,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
   battle: async (t) => {
     await t.richGame();
     await startBattle(t);
-    await t.look("start");
+    await lookAtOpening(t);
     await untilMenu(t);
     await t.look("menu");
     await t.press("Enter");
@@ -741,6 +741,20 @@ async function untilFaint(t: Tour): Promise<void> {
     await t.press("Enter", "Enter");
   }
   throw new Error("the monster does not faint");
+}
+
+/** Waits until all have slid into the picture, and keeps the first text there for a look. */
+async function lookAtOpening(t: Tour): Promise<void> {
+  await t.page.waitForFunction(() => {
+    const { tweens, time } = window.A!.getActiveScene()!.scene.get("CombatScene");
+    if (tweens.getTweens().length > 0) return false;
+    time.paused = true;
+    return true;
+  });
+  await t.look("start");
+  await t.page.evaluate(() => {
+    window.A!.getActiveScene()!.scene.get("CombatScene").time.paused = false;
+  });
 }
 
 async function untilMenu(t: Tour): Promise<void> {

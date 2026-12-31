@@ -33,3 +33,6 @@ It has no entry that we could find for these map pictures: `37707_female`, `boul
 We do not publish these battle pictures: `adventurer`, `childactor`, `cochini`, `enforcer_rookie`, `fashionista`,
 `lapinou`, `noclass`, `nurse`, `professor`, `riddler`. Upstream does not clearly say who made them, and has no general
 license for art: its README licenses the code only.
+
+The same holds for the battle pictures of the player's six looks: `adventurer`, `adventurerblack`, `heroine`, `heroineblack`, `enbyasian`,
+`penguin`. A battle shows all these characters with their map picture, twice as large.
