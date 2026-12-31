@@ -31,11 +31,17 @@ function pickSituation(): Situation {
   return situation;
 }
 
+/** The hint "100 is 10 tens" would name the answer to 100 - 90. */
+export function isGivenAway(whole: number, known: number): boolean {
+  return whole === 100 && known === 90;
+}
+
 /** Half of the stories have a number that is easy to add: a few ones, or only tens. */
 function pickParts(): [number, number] {
   const roll = Math.random();
   const easy = roll < 0.3 ? randInt(2, 9) : roll < 0.5 ? 10 * randInt(1, 5) : randInt(11, 60);
   const other = randInt(Math.max(MIN_TOTAL - easy, 11), MAX - easy);
+  if (isGivenAway(easy + other, Math.max(easy, other))) return pickParts();
   return Math.random() < 0.5 ? [easy, other] : [other, easy];
 }
 
