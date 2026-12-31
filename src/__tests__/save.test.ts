@@ -75,6 +75,7 @@ describe("saves", () => {
     player.money = 9999;
     player.darkPower = 2;
     player.gameVariables.set("firstfightdue", "no");
+    player.gameVariables.set("billie_choice", "dollfin");
     const monster = Monster.spawn("budaye", 5);
     monster.currentHp = 7;
     applyStatus(monster, "poison");
@@ -95,7 +96,10 @@ describe("saves", () => {
     expect(loadGame(3)).toBe(true);
 
     expect(session.player).toMatchObject({ name: "Frodo", money: 9999, darkPower: 2 });
-    expect(session.player.gameVariables.toRecord()).toEqual({ firstfightdue: "no" });
+    expect(session.player.gameVariables.toRecord()).toEqual({
+      firstfightdue: "no",
+      billie_choice: "dollfin",
+    });
     expect(session.player.monsters).toMatchObject([
       { slug: "budaye", currentHp: 7, status: { slug: "poison" } },
     ]);
@@ -429,6 +433,24 @@ describe("saves", () => {
     expect(session.player.gameVariables.get("introdcottoncafe2")).toBe(met);
     expect(session.player.gameVariables.has("healchoice")).toBe(false);
   });
+
+  it.each([
+    ["the choice of the Scoop", ["rockitten"], { billie_choice: "dollfin" }, "dollfin"],
+    ["only the player's side", ["rockitten"], { myintrochoice: "grintot" }, "grintot"],
+    ["no choice", ["rockitten"], {}, "budaye"],
+    ["no choice and no monster yet", [], {}, undefined],
+  ])(
+    "gives Billie a first monster from an old save with %s",
+    (_name, slugs, variables, expected) => {
+      session.player.monsters = slugs.map((slug) => Monster.spawn(slug, 5));
+      saveGame(1, here);
+      const save = JSON.parse(localStorage.getItem("arithmon_save")!);
+      save.player.variables = variables;
+      localStorage.setItem("arithmon_save", JSON.stringify(save));
+      loadGame(1);
+      expect(session.player.gameVariables.get("billie_choice")).toBe(expected);
+    },
+  );
 
   // In the first Route 3 Zoolander gave none, and nobody can fight her again after a win.
   it.each([

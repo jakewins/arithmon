@@ -361,14 +361,6 @@ events:
       - add_monster spighter,12,spyder_route4_beck,5,10
       - start_battle player,spyder_route4_beck
       - char_talk spyder_route4_beck,post_battle_lose
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is grass
-    actions:
-      - set_environment grass
   Environment Night:
     x: 2
     y: 0
@@ -445,34 +437,6 @@ events:
       - add_monster foofle,18,spyder_route4_rosamund,5,10
       - start_battle player,spyder_route4_rosamund
       - char_talk spyder_route4_rosamund,post_battle_lose
-  Billie:
-    x: 2
-    y: 6
-    width: 4
-    conditions:
-      - not variable_set route4billie:yes
-      - is char_at player
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_billie,0,4
-      - pathfind_to_char player,spyder_billie
-      - char_face player,spyder_spyder_billie
-      - char_face spyder_spyder_billie,player
-      - unlock_controls
-      - translated_dialog spyder_route4_billie1
-      - add_monster billie_choice,18,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,male
-      - add_monster cardiwing,16,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - add_monster eyesore,16,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - set_monster_attribute add_monster,gender,male
-      - start_battle player,spyder_billie
-      - translated_dialog spyder_route4_billie2
-      - pathfind spyder_billie,0,4
-      - remove_npc spyder_billie
-      - set_variable route4billie:yes
   Create Super Potion:
     x: 17
     y: 33
@@ -583,3 +547,43 @@ events:
       - set_monster_health
       - set_monster_status
       - translated_dialog spyder_output_nurse2
+  Billie:
+    x: 2
+    y: 6
+    width: 4
+    conditions:
+      - not variable_set route4billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,0,4
+      - pathfind_to_char player,spyder_billie
+      - char_face player,spyder_billie
+      - char_face spyder_billie,player
+      - unlock_controls
+      - translated_dialog spyder_route4_billie1
+      - add_monster billie_choice,18,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster cardiwing,16,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster eyesore,16,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - set_variable route4billie:yes
+      - translated_dialog spyder_route4_billie2
+      - pathfind spyder_billie,0,4
+      - remove_npc spyder_billie
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Route Music After a Battle:
+    conditions:
+      - is music_playing music_battle_loop
+    actions:
+      - play_music music_the_wild_places

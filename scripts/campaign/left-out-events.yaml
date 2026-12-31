@@ -546,6 +546,54 @@ spyder_route3:
           - start_battle player,spyder_route3_wanda
           - char_talk spyder_route3_wanda,post_battle_lose
 
+spyder_route4:
+  Billie:
+    because: "Upstream turns `spyder_spyder_billie`, who does not exist, so the player can look away from Billie. And it notes the win only after the walk back, so whoever leaves before that has to fight again."
+    instead:
+      Billie:
+        x: 2
+        y: 6
+        width: 4
+        conditions:
+          - not variable_set route4billie:yes
+          - is char_at player
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_billie,0,4
+          - pathfind_to_char player,spyder_billie
+          - char_face player,spyder_billie
+          - char_face spyder_billie,player
+          - unlock_controls
+          - translated_dialog spyder_route4_billie1
+          - add_monster billie_choice,18,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - add_monster cardiwing,16,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster eyesore,16,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - start_battle player,spyder_billie
+          - set_variable route4billie:yes
+          - translated_dialog spyder_route4_billie2
+          - pathfind spyder_billie,0,4
+          - remove_npc spyder_billie
+  Environment Day:
+    because: "This event is upstream's. With it comes one more: upstream's map asks for no tune, so the battle's goes on until the player leaves."
+    instead:
+      Environment Day:
+        x: 1
+        y: 0
+        conditions:
+          - not time_is stage_of_day,equals,night
+          - not environment_is grass
+        actions:
+          - set_environment grass
+      Route Music After a Battle:
+        conditions:
+          - is music_playing music_battle_loop
+        actions:
+          - play_music music_the_wild_places
+
 spyder_flower_city:
   Talk Mieke - Has Budaye:
     because: Asks for a trade that cannot happen. The answer is saved, so the trade would run later without a question.

@@ -283,6 +283,16 @@ function giveMissedCure({ player }: SaveData, monsters: Monster[]) {
   for (const monster of monsters) monster.plague = "inoculated";
 }
 
+/**
+ * What the player leaves in the Scoop is Billie's first monster. Without it, Billie would fight with two instead of
+ * three. A player who has no monster yet can still choose there.
+ */
+function giveBillieAMonster({ gameVariables: variables, monsters }: GameSession["player"]) {
+  if (monsters.length === 0 || variables.has("billie_choice")) return;
+  const choice = variables.get("myintrochoice");
+  variables.set("billie_choice", choice && MONSTERS[choice] ? choice : "budaye");
+}
+
 /** Where the next OverworldScene.init puts the player after a load. */
 let pendingSavedLocation: SavedLocation | null = null;
 
@@ -496,6 +506,7 @@ export function loadGame(slot: number): boolean {
   // A tab with an older version saves the variable but not the tracker. Without this, no event would add it again.
   if (!p.stepTrackers.steps_bonding) p.gameVariables.remove("start_bonding");
   correctFirstFight(p, parts.battleResults);
+  giveBillieAMonster(p);
 
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);
