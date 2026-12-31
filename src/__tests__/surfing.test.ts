@@ -35,8 +35,8 @@ const tiledOf = (map: string) => JSON.parse(read(`maps/${map}.json`)) as TiledMa
 const SURF = /Surf|Swim|surfable/;
 const surfEvents = eventsOf("spyder").filter(({ name }) => SURF.test(name));
 
-/** In front of the houses of Timber Town. */
-const LAND = { x: 20, y: 20 };
+/** By the south door of Candy Town. */
+const LAND = { x: 11, y: 38 };
 
 /** One map with the events of the water, and `extra` ones. */
 function visit(map: string, at: { tileX: number; tileY: number }, extra: EventDef[] = []) {
@@ -195,13 +195,13 @@ describe("surfing", () => {
   });
 
   it("shuts the doors in the water from and to a map that is not ready", () => {
-    const collision = buildCollision(tiledOf("spyder_timber_town"));
-    const sea = { x: 33, y: 39 };
+    const collision = buildCollision(tiledOf("spyder_candy_town"));
+    const sea = { x: 39, y: 28 };
     const isShut = (from: string, to: string, tile = sea) => isShutDoor(collision, tile, from, to);
-    expect(isShut("spyder_timber_town", "spyder_routee")).toBe(true);
-    expect(isShut("spyder_routee", "spyder_timber_town")).toBe(true);
-    expect(isShut("spyder_timber_town", "spyder_paper_town")).toBe(false);
-    expect(isShut("spyder_timber_town", "spyder_routee", LAND)).toBe(false);
+    expect(isShut("spyder_candy_town", "spyder_routec")).toBe(true);
+    expect(isShut("spyder_routec", "spyder_candy_town")).toBe(true);
+    expect(isShut("spyder_routec", "spyder_paper_town")).toBe(false);
+    expect(isShut("spyder_candy_town", "spyder_routec", LAND)).toBe(false);
   });
 
   it("joins Route C with Candy Town and its port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
