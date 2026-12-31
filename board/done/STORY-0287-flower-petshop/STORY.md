@@ -59,8 +59,8 @@ No variable opens or closes a path here. The default state is enough.
 - [x] The gift is given once.
 - [x] Showing each form gives what upstream gives, bugs and all: a second Vivipere for Vivicinder, nothing for the six others.
 - [x] With a full party the Vivipere goes to the box.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator

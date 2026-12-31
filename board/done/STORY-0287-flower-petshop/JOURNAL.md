@@ -74,3 +74,7 @@ brings. That is upstream's fault, kept as decided.
 
 - The gift on `wip/keys`. By reading, that branch changes neither the events nor the shop, only which presses count while a window opens.
 - The inventory: run again, no difference on this map. Not committed, as agreed.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). Nothing was changed.

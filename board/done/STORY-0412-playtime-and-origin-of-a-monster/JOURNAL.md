@@ -64,3 +64,7 @@ a `document.hidden` that the script set, because the browser here has no window 
 - Bred and rescued monsters in play: nothing makes them yet (daycare: STORY-0299).
 - `wip/keys` merges without a conflict (tried 2026-12-31). The two pages use `onMenuKey` as before; not played together.
 - The inventory was run and not committed, as agreed.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). Nothing was changed.

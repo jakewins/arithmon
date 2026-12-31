@@ -401,7 +401,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | choose-monster | matches | baseline/ui/choose-monster |
 | pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). |
 | party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No held items yet. |
-| monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks its origin (0412). |
+| monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |
