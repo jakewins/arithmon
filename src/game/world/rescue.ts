@@ -155,6 +155,22 @@ function leaveNimrod(
   return cameByBoat || cameByFrontDoor ? saved : FLOWER_CITY_CLINIC;
 }
 
+const OMNICHANNEL_DOOR: SavedLocation = {
+  mapKey: "spyder_cotton_town",
+  tileX: 17,
+  tileY: 10,
+  facing: "down",
+};
+
+/** Omnichannel opens after the hospital's cure, and its lift needs the nurse's pass. */
+function leaveOmnichannel(saved: SavedLocation, { player }: GameSession): SavedLocation {
+  const isInStudio = saved.mapKey === "spyder_radiotower";
+  if (!isInStudio && !saved.mapKey.startsWith("spyder_omnichannel")) return saved;
+  if (player.gameVariables.get("hospitalcure") !== "yes") return OMNICHANNEL_DOOR;
+  if (!isInStudio || player.gameVariables.get("nurse_spyder") === "yes") return saved;
+  return { mapKey: "spyder_omnichannel4", tileX: 10, tileY: 2, facing: "down" };
+}
+
 /**
  * Where an old save goes on. In Flower City, the north west with Nimrod and the yard of the dojo open late in the
  * story. The old map had no walls there, so an old save can be inside, from where the only way leads to Timber Town.
@@ -168,7 +184,7 @@ export function leaveClosedParts(saved: SavedLocation, session: GameSession): Sa
     return FLOWER_CITY_CLINIC;
   }
   if (mapKey !== FLOWER_CITY_CLINIC.mapKey) {
-    return leaveOldMansion(leaveNimrod(saved, session), battleResults);
+    return leaveOmnichannel(leaveOldMansion(leaveNimrod(saved, session), battleResults), session);
   }
   // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.
   const canBeNorthWest =

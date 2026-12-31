@@ -33,7 +33,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 57 | 41 | 0 | 0 |
-| Events | 2449 | 2267 | 112 | 70 | 0 |
+| Events | 2449 | 2280 | 100 | 69 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -41,8 +41,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 20 | 8 | 12 | 0 | 0 |
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 212 | 0 | 3 | 0 |
-| Data of signs and objects | 182 | 178 | 4 | 0 | 0 |
+| Trainer parties | 215 | 214 | 0 | 1 | 0 |
+| Data of signs and objects | 182 | 177 | 5 | 0 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -153,10 +153,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
 | dragonscave | matches |  | 42 | 42 / 0 / 0 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
-| omnichannel1 | differs |  | 19 | 2 / 14 / 3 | matches | 2 |
+| omnichannel1 | matches |  | 19 | 19 / 0 / 0 | matches |  |
 | omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | omnichannel3 | matches |  | 15 | 15 / 0 / 0 | matches |  |
-| omnichannel4 | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| omnichannel4 | differs |  | 16 | 12 / 2 / 2 | matches | 2 |
 | radiotower | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | routee | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
@@ -426,8 +426,8 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | timber_town | 32,7 | timber_walledgarden1 8,11 | missing | no door here leads there |
 | timber_town | 31,7 | timber_walledgarden1 7,11 | missing | no door here leads there |
 | candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
-| omnichannel1 | 1,9 | omnichannel2 1,12 | missing | no door here leads there |
-| omnichannel1 | 2,9 | omnichannel2 2,12 | missing | no door here leads there |
+| omnichannel4 | 10,1 | radiotower 2,17 | missing | no door here leads there |
+| omnichannel4 | 11,1 | radiotower 3,17 | missing | no door here leads there |
 
 ## Characters
 
@@ -1050,8 +1050,8 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_dragonscave_lucille | dragonscave | coleorus:40 | matches |
 | spyder_dragonscave_mal | dragonscave | djinnbo:40 | matches |
 | spyder_cottontunnel_carlos | cotton_tunnel | agnidon:35 legko:35 | missing |
-| spyder_omnichannel_william | omnichannel1 | elowind:36 cardiwing:36 | missing |
-| spyder_omnichannel_enforcer | omnichannel1 | rabbitosaur:35 | missing |
+| spyder_omnichannel_william | omnichannel1 | elowind:36 cardiwing:36 | matches |
+| spyder_omnichannel_enforcer | omnichannel1 | rabbitosaur:35 | matches |
 | spyder_omnichannel_schwartz | omnichannel2 | grinflare:35 strella:35 | matches |
 | spyder_omnichannel_bettger | omnichannel2 | grintrock:35 rabbitosaur:35 | matches |
 | spyder_omnichannel_tohei | omnichannel2 | sludgehog:40 | matches |
@@ -1955,13 +1955,13 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | candy_hospital3 | The cure! | 5,6 | differs |
 | dragonscave | Get Drokoro | 13,3 | same data |
 | dragonscave | Get Drokoro | 12,2 | same data |
-| omnichannel1 | Pass1 | 9,18 | differs |
+| omnichannel1 | Pass1 | 9,18 | same data |
 | omnichannel2 | PC | 1,17 | same data |
 | omnichannel4 | Note | 2,3 | same data |
 | omnichannel4 | No Pass 2 | 12,1 | same data |
 | omnichannel4 | No Pass 1 | 9,1 | same data |
-| omnichannel4 | Pass 1 | 9,1 | same data |
-| omnichannel4 | Pass 2 | 12,1 | same data |
+| omnichannel4 | Pass 1 | 9,1 | differs |
+| omnichannel4 | Pass 2 | 12,1 | differs |
 | omnichannel4 | Intro 2 | 12,16 | same data |
 | omnichannel4 | Intro 1 | 12,6 | same data |
 | routeb | Sign: Datacenter | 7,6 | same data |

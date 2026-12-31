@@ -8,6 +8,10 @@ Covers: map:spyder_omnichannel3, map:spyder_omnichannel4, map:spyder_radiotower
 Depends on: STORY-0244, STORY-0247, STORY-0249, STORY-0311, STORY-0400
 Touches: none
 
+## From STORY-0311
+
+The lift on the fourth floor is shut until this story: remove `spyder_omnichannel4` from `scripts/campaign/left-out-events.yaml` and import the map again.
+
 ## Known differences
 
 From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.

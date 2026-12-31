@@ -209,6 +209,7 @@ describe("saves", () => {
   ])("from before the illness, with the cure taken: %s", (cure, plague) => {
     session.player.monsters = [monster()];
     session.player.gameVariables.set("hospitalcure", cure);
+    session.battleResults = [{ opponent: "spyder_greenwash_looten", outcome: "won" }];
     saveGame(1, place);
     const old = JSON.parse(localStorage.getItem("arithmon_save")!);
     delete old.player.monsters[0].plague;

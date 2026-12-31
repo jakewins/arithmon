@@ -320,10 +320,18 @@ function correctFirstFight(player: GameSession["player"], results: BattleResult[
   if (variables.get("firstfightdue") === "yes") inventory.delete("friendship_scroll");
 }
 
+/** The first Omnichannel gave the cure at its door. The real one needs what Looten in Greenwash leaves behind. */
+function takeBackFalseCure({ gameVariables }: GameSession["player"], results: BattleResult[]) {
+  const isLootenBeaten = results.some(
+    ({ opponent, outcome }) => opponent === "spyder_greenwash_looten" && outcome === "won",
+  );
+  if (!isLootenBeaten) gameVariables.remove("hospitalcure");
+}
+
 /** Older versions had the cure in the hospital, but it did nothing. Nobody can take it twice. */
-function giveMissedCure({ player }: SaveData, monsters: Monster[]) {
+function giveMissedCure({ player }: SaveData, { gameVariables, monsters }: GameSession["player"]) {
   const isOld = player.monsters.every((monster) => monster?.plague === undefined);
-  if (!isOld || player.variables.hospitalcure !== "yes") return;
+  if (!isOld || gameVariables.get("hospitalcure") !== "yes") return;
   for (const monster of monsters) monster.plague = "inoculated";
 }
 
@@ -566,7 +574,8 @@ export function loadGame(slot: number): boolean {
   correctRoute2Billie(p.gameVariables, parts.battleResults);
   correctCafeBarmaid(p.gameVariables);
   giveMissingSledgehammer(p.inventory, parts.battleResults);
-  giveMissedCure(data, p.monsters);
+  takeBackFalseCure(p, parts.battleResults);
+  giveMissedCure(data, p);
   p.steps = data.player.steps ?? 0;
   p.stepTrackers = data.player.stepTrackers ?? {};
   // A tab with an older version saves the variable but not the tracker. Without this, no event would add it again.

@@ -56,17 +56,6 @@ const NPC_PARTIES: Record<string, NpcPartyDef> = {
       { slug: "cataspike", level: 5 },
     ],
   },
-  spyder_omnichannel_enforcer: {
-    name: "Enforcer",
-    monsters: [{ slug: "rabbitosaur", level: 35 }],
-  },
-  spyder_omnichannel_william: {
-    name: "William",
-    monsters: [
-      { slug: "elowind", level: 36 },
-      { slug: "cardiwing", level: 36 },
-    ],
-  },
 };
 
 export function getNpcParty(npcSlug: string): NpcPartyDef | undefined {
