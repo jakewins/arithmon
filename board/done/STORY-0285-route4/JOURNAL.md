@@ -64,3 +64,9 @@ On 24ec9bd4, 1000 battles each. One of the five first monsters at the level show
 - The route's music after a catch.
 - Wild battles in the game in other grass than the zone near (8,6).
 - Old saves on Route A and in Flower City from a real old version. Only the script covered them.
+
+## 2026-12-31: review, PASS
+
+See QA.md. One fix: a press of A on the frame that a trainer sees the player froze the game, here, on `main` and upstream.
+The new exports and all walks agree. A catch or a run brings back the tune from before the battle, because only a win plays a tune of its own in between.
+The inventory shows Route 4 as `differs`, for the extra music event and for Billie. Both are in `scripts/campaign/left-out-events.yaml`.

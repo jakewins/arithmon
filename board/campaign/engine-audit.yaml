@@ -211,7 +211,7 @@ conditions:
   battle_outcome:
     { status: matches, note: "The player only. No campaign event asks about another fighter." }
   battle_outcome_count: { status: matches, note: "The player only." }
-  button_pressed: { status: matches, note: "INTERACT only. The campaign asks for no other." }
+  button_pressed: { status: matches, note: "INTERACT only. The campaign asks for no other. A press starts nothing on the frame that another event locks the controls: upstream starts both and freezes." }
   char_at: { status: matches, note: "The player only. No campaign event asks about another." }
   char_exists: { status: matches }
   char_facing: { status: matches }

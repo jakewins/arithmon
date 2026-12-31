@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 71 | 27 | 0 | 0 |
-| Events | 2449 | 2314 | 48 | 87 | 0 |
+| Maps | 98 | 70 | 28 | 0 | 0 |
+| Events | 2449 | 2313 | 49 | 87 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 46 | 20 | 9 | 12 |
@@ -98,7 +98,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | route3 | differs |  | 77 | 74 / 3 / 0 | matches |  |
 | wayfarer_inn1 | matches |  | 43 | 43 / 0 / 0 | matches |  |
 | wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
-| route4 | matches |  | 56 | 56 / 0 / 0 | matches |  |
+| route4 | differs |  | 56 | 55 / 1 / 0 | matches |  |
 | flower_city | differs |  | 74 | 66 / 0 / 8 | matches |  |
 | flower_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | flower_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
@@ -329,7 +329,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | battle_outcome_count | matches | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | The player only. |
 | bill_exists | unverified | 1 | every map |  |
 | bill_is | missing | 2 | clinics | Not registered. An event that names it breaks. |
-| button_pressed | matches | 769 | bedroom, paper_scoop, downstairs and 91 more | INTERACT only. The campaign asks for no other. |
+| button_pressed | matches | 769 | bedroom, paper_scoop, downstairs and 91 more | INTERACT only. The campaign asks for no other. A press starts nothing on the frame that another event locks the controls: upstream starts both and freezes. |
 | char_at | matches | 815 | bedroom, paper_scoop, downstairs and 95 more | The player only. No campaign event asks about another. |
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
 | char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
