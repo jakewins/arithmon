@@ -880,6 +880,18 @@ events:
       - not char_exists spyder_dryadsgrove_boy
     actions:
       - create_npc spyder_dryadsgrove_boy,25,30,wander
+  Talk Boy Healthy:
+    x: 20
+    y: 33
+    behav:
+      - talk spyder_dryadsgrove_boy
+    conditions:
+      - is char_healed player
+      - not variable_set ruff:yes
+      - not variable_set ruff:proceed
+    actions:
+      - translated_dialog spyder_dryadsgrove_boy_healthy
+      - translated_dialog_choice yes:no,ruff
   Create Dad:
     x: 36
     y: 29
@@ -896,19 +908,15 @@ events:
     conditions: []
     actions:
       - translated_dialog spyder_dryadsgrove_dad1
-  Ruff Yes:
-    x: 20
-    y: 34
+  Talk Boy Not Healthy:
+    x: 21
+    y: 33
+    behav:
+      - talk spyder_dryadsgrove_boy
     conditions:
-      - is variable_set ruff:yes
+      - not char_healed player
     actions:
-      - translated_dialog spyder_dryadsgrove_boy_yes
-      - set_variable ruff:proceed
-      - add_monster wolffsky,10
-      - translated_dialog wolffsky,,center,center,center
-      - set_monster_attribute add_monster,name,RUFF
-      - set_monster_attribute add_monster,gender,male
-      - set_monster_attribute add_monster,acquisition,traded
+      - translated_dialog spyder_dryadsgrove_boy_not_healthy
   Ruff No:
     x: 21
     y: 34
@@ -926,20 +934,6 @@ events:
       - is variable_set ruff:proceed
     actions:
       - translated_dialog spyder_dryadsgrove_boy_after
-  Ruff Party Yes:
-    x: 23
-    y: 34
-    behav:
-      - talk spyder_dryadsgrove_boy
-    conditions:
-      - is variable_set ruff:proceed
-      - is has_monster player,wolffsky
-      - not variable_set returnruff:yes
-      - is party_size player,greater_than,1
-    actions:
-      - translated_dialog spyder_dryadsgrove_boy_after
-      - translated_dialog spyder_dryadsgrove_boy_question
-      - translated_dialog_choice yes:no,returnruff
   Return Ruff No:
     x: 23
     y: 33
@@ -948,15 +942,6 @@ events:
     actions:
       - translated_dialog spyder_dryadsgrove_boy_after_no
       - set_variable returnruff:null
-  Return Ruff Yes:
-    x: 23
-    y: 32
-    conditions:
-      - is variable_set returnruff:yes
-    actions:
-      - translated_dialog spyder_dryadsgrove_boy_after_yes
-      - get_player_monster ruff_back,slug,wolffsky
-      - remove_monster ruff_back
   Teleport to Sea:
     x: 3
     y: 39
@@ -1004,3 +989,41 @@ events:
     actions:
       - random_encounter spyder_dryadsgrove,11
       - play_map_animation grass,0.1,noloop,player
+  Ruff Yes:
+    x: 20
+    y: 34
+    conditions:
+      - is variable_set ruff:yes
+    actions:
+      - translated_dialog spyder_dryadsgrove_boy_yes
+      - set_variable ruff:proceed
+      - add_monster wolffsky,10
+      - translated_dialog wolffsky,,center,center,center
+      - set_monster_attribute add_monster,name,RUFF
+      - set_monster_attribute add_monster,gender,male
+      - set_monster_attribute add_monster,acquisition,traded
+      - set_monster_attribute add_monster,owner,spyder_dryadsgrove_boy
+  Ruff Party Yes:
+    x: 23
+    y: 34
+    behav:
+      - talk spyder_dryadsgrove_boy
+    conditions:
+      - is variable_set ruff:proceed
+      - is check_party_parameter player,owner,spyder_dryadsgrove_boy,greater_than,0
+      - not variable_set returnruff:yes
+      - is party_size player,greater_than,1
+    actions:
+      - translated_dialog spyder_dryadsgrove_boy_after
+      - translated_dialog spyder_dryadsgrove_boy_question
+      - translated_dialog_choice yes:no,returnruff
+  Return Ruff Yes:
+    x: 23
+    y: 32
+    conditions:
+      - is variable_set returnruff:yes
+    actions:
+      - translated_dialog spyder_dryadsgrove_boy_after_yes
+      - get_player_monster ruff_back,owner,spyder_dryadsgrove_boy
+      - remove_monster ruff_back
+      - set_variable returnruff:null

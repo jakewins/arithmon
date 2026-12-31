@@ -96,6 +96,7 @@ Licences: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0]
 | `music/JRPG_winBattleBoss.opus` | `music/JRPGCollection2/ogg/JRPG_winBattleBoss.ogg` | [JRPG Collection 2](https://yubatake.bandcamp.com/album/jrpg-collection-2) | Yubatake | CC BY 4.0 | re-encoded as Opus |
 | `music/Jester_Theme.opus` | `music/Jester Theme.mp3` | [Jester Theme](https://hydrogene.itch.io/high-quality-8-bit-musics) | Hydrogene | CC0 | re-encoded as Opus |
 | `music/back34.opus` | `music/back34.mp3` | [back34](https://opengameart.org/content/8bit-style-music) | Tom Peter | CC BY-SA 3.0 | re-encoded as Opus |
+| `music/lunar_joyride.opus` | `music/lunar_joyride.mp3` | [Lunar Joyride](https://opengameart.org/content/lunar-joyride-8-bit) | FoxSynergy | CC BY 3.0 | re-encoded as Opus |
 | `music/peasant_kingdom.opus` | `music/peasant_kingdom.ogg` | [Peasant Kingdom](https://opengameart.org/content/peasant-kingdom) | Spring | CC BY 3.0 | re-encoded as Opus |
 | `music/taking_poison.opus` | `music/taking_poison.ogg` | [Taking Poison](https://opengameart.org/content/taking-poison) | Trevor Lentz | CC BY-SA 3.0 | re-encoded as Opus |
 | `sounds/Bark.opus` | `sounds/monster/Bark.wav` | [Superpowers Asset Packs](https://github.com/sparklinlabs/superpowers-asset-packs) | Sparklin Labs | CC0 | re-encoded as Opus |

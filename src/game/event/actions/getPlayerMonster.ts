@@ -4,10 +4,11 @@ import { MONSTERS } from "../../data/monsters";
 import type { Monster } from "../../model/Monster";
 import type { PickMonsterSceneData } from "../../scenes/PickMonsterScene";
 
-/** The filters that the campaign uses. Upstream has more. */
-const FILTERS: Record<string, (monster: Monster) => string> = {
+/** The filters that the campaign uses. Upstream has more, but not `owner`. */
+const FILTERS: Record<string, (monster: Monster) => string | undefined> = {
   slug: ({ slug }) => slug,
   evolution_stage: ({ slug }) => MONSTERS[slug].stage,
+  owner: ({ owner }) => owner,
 };
 
 /**

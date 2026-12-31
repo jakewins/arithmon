@@ -56,23 +56,20 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Catching everything that lives here.
 
-## Decisions needed from the coordinator
+## Decisions
 
-From the baselines.
+By the coordinator, from the baselines.
 
-## Decisions needed from the coordinator
-
-From the baselines.
-
-1. **Whoever brings Ruff back can't play on** (`baseline/event/ruff` B9): the thanks and the list of monsters come again without end, and only closing the game helps. Recommendation: this differs from upstream on purpose: the event sets `returnruff` back when it ends, so it runs once.
-2. **Any Wolffsky can be given away for Ruff**, for example the player's own of level 25 (same file). Wild ones live on Route A at night. Recommendation: this differs from upstream on purpose: only the Wolffsky that came from the boy can be chosen. If the engine can't tell them apart without much work, choose by the name RUFF.
-3. **After Ruff has gone back**, the boy still asks "how's RUFF going?" (B5), because `ruff` stays `proceed`. Upstream's player never sees this, since the game hangs. Recommendation: keep that page and write no new text. He doesn't offer Ruff a second time.
-4. **There is no reward for bringing Ruff back.** The criterion below speaks of "upstream's reward". Recommendation: no reward; change the criterion to "takes back the right monster, once, and the player can go on".
-5. **Ferris (level 50, three monsters) stands in the only way from Cotton Town** (`baseline/map/spyder_dryadsgrove` B5). Benden must be beaten first, so it comes late. The other four can be avoided. Recommendation: keep.
-6. **Three of the four sea doors end between rocks**, and the player can only swim back (B3). Nobody is trapped. Recommendation: keep.
-7. **Volcoli is gone for good after running or losing.** This was decided in STORY-0273 and STORY-0279: as upstream. Nothing to decide.
-8. **Route D is silent**, because its map asks for a tune by its file name (`baseline/map/spyder_routed` B4). The tune is there, with artist and licence. Recommendation: play it; upstream clearly meant to.
-9. **Words for the user**: a boy gives his hurt pet away because the family can't pay the vet, and cries ("_SNIFF_"); his dad feels bad about it; "You must be rich"; the nymphs' "mortal", "Pray you survive your visit." and "Ungrateful man.", said to every player. Recommendation: keep, and tell the user about Ruff, which is the sad one.
+1. **The event after Ruff's return runs once.** Upstream's never ends, and only closing the game helps.
+2. **Only the boy's Wolffsky can be given back**, never one of the player's own. The sign for it lives through storage, evolution, a new name,
+   save and load. If that monster was traded away or released, the boy does not ask for it; the player is never stuck and loses no other monster.
+3. The boy's old question ("how's RUFF going?") stays after the return.
+4. No reward for bringing Ruff back, as upstream.
+5. Ferris stays in the way from Cotton Town.
+6. The sea doors between rocks stay.
+7. Volcoli comes once, however the fight ends.
+8. Route D plays `music_lunar_joyride`, with its artist and licence in `CREDITS.md`.
+9. The words stay. The coordinator shows them to the user.
 
 What a builder should know:
 
@@ -84,13 +81,13 @@ What a builder should know:
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Ruff's owner takes back the right monster and gives upstream's reward.
-- [ ] Volcoli's tile opens after the fight, however it ended.
-- [ ] Doors to Cotton Town, the sea, Flower City and Leather Town all land right.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Ruff's owner takes back the right monster, once, and the player can go on.
+- [x] Volcoli's tile opens after the fight, however it ended.
+- [x] Doors to Cotton Town, the sea, Flower City and Leather Town all land right.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again and `board/campaign/engine-audit.yaml` updated. The coordinator commits the output.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

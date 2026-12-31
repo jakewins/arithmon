@@ -30,6 +30,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - Empty or remove `CUT_OFF_MAPS` in `OverworldScene.ts`, which sends saves on these maps elsewhere. Then `rescueTile` must count
   water as a way: Volcoli's islet in Dryad's Grove, round (6,20), has no exit on foot, so today a save there opens at (18,18).
 
+- In the water of Dryad's Grove two events change the background to and fro, one each frame, here and upstream (journal of STORY-0295).
+  So the monsters of the water come half as often, and their battle shows the meadow: ours always, upstream often. Decide whether ours shows the water.
+- `spyder_routed` is in `CUT_OFF_MAPS` too. A door in the water puts the player ashore as long as `rescueTile` does not count water.
+
 ## Baselines to capture
 
 - `baseline/mechanic/surfing`

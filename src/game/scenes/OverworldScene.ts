@@ -86,6 +86,7 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_dryadsgrove: LEATHER_TOWN_GATE,
   spyder_routeb: LEATHER_TOWN_GATE,
   spyder_routec: LEATHER_TOWN_GATE,
+  spyder_routed: LEATHER_TOWN_GATE,
 };
 
 /** In Paper Town a sign shuts the pier, so a player there cannot walk away. */

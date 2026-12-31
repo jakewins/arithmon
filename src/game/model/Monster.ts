@@ -102,6 +102,8 @@ export class Monster {
   acquisition: Acquisition = "unknown";
   /** null in saves from before the day was kept. */
   acquiredOn: MonthDay | null = null;
+  /** Slug of the character who will take it back, and takes no other. */
+  owner?: string;
   /** Slug of the ball that caught it. */
   ball = DEFAULT_BALL;
   raised: RaisedStats = {};

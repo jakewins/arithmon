@@ -16,6 +16,8 @@ import { MOD, ROOT, readDb } from "./campaign/upstream";
 const OUT = join(ROOT, "public/assets/audio");
 const BATTLE_MUSIC = ["music_battle_loop", "music_win_battle_boss", "music_gameover"];
 const TITLE_MUSIC = "music_main_theme";
+/** Route D asks for this one by its file name, so the inventory does not list it. */
+const ROUTE_D_MUSIC = "music_lunar_joyride";
 /** Sounds that our code names itself. sfx_pulse is for statuses and swaps. */
 const CODE_SOUNDS = ["coinecho", "sound_menu_select", "sfx_pulse"];
 /** Different on purpose: nothing shows that upstream's menu sound, "sf3-sfx-menu-select", is free. */
@@ -63,6 +65,13 @@ const CREDITS: Credit[] = [
     licence: "CC BY 3.0",
     link: "https://opengameart.org/content/peasant-kingdom",
     files: ["peasant_kingdom"],
+  },
+  {
+    work: "Lunar Joyride",
+    author: "FoxSynergy",
+    licence: "CC BY 3.0",
+    link: "https://opengameart.org/content/lunar-joyride-8-bit",
+    files: ["lunar_joyride"],
   },
   {
     work: "Taking Poison",
@@ -322,7 +331,7 @@ execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "music"), { recursive: true });
 mkdirSync(join(OUT, "sounds"), { recursive: true });
-const music = shipAll("music", [...campaign("music"), ...BATTLE_MUSIC, TITLE_MUSIC]);
+const music = shipAll("music", [...campaign("music"), ...BATTLE_MUSIC, TITLE_MUSIC, ROUTE_D_MUSIC]);
 const sounds = shipAll("sounds", wanted);
 // The pack's own terms ask that this file goes with it, unchanged.
 copyFileSync(join(MOD, "sounds/readme.txt"), join(OUT, "sounds/kelvin-shadewing-readme.txt"));

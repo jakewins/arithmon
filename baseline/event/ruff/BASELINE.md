@@ -33,6 +33,14 @@ A boy who can't pay the vet gives away Ruff, a Wolffsky. The player can bring Ru
 - **B8** YES: "Oh wow! Oh wow! You just made my day. My week! My year! I missed RUFF so much." / "_SNIFF_ You're the best!", then the list of the party, where only a Wolffsky can be chosen. The one that is chosen is gone. There is **no reward**, and the boy never keeps Ruff at his side.
 - **B9** **Then the same two pages and the list come again, and again** (without-end.png). In 60 seconds they came about twenty times, and the player had not one free moment; no key ends it (output `return yes`). It doesn't matter if a monster is chosen or the list is closed (output `return back`). The way out is to close the game; what wasn't saved is lost.
 
+## Ours by design
+
+Decided in STORY-0295.
+
+- B8, B9: the thanks and the list come **once**. If the player closes the list, Ruff stays, and the boy can be asked again.
+- B6, B8: only **the boy's own Wolffsky** can be chosen, and he asks only if that one is in the party. It carries his name as its owner (`Monster.owner`), also in the box, under another name, as another kind, and after a save and a load.
+- If Ruff was traded away or released, is in the box, or is the player's only monster, there is just the page of B5.
+
 ## Looks like a fault upstream
 
 - **B9**: "Return Ruff Yes" waits for `returnruff:yes` and never changes it.

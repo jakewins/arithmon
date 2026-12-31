@@ -88,7 +88,7 @@ actions:
   get_player_monster:
     {
       status: differs,
-      note: "The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open.",
+      note: "The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295).",
     }
   info:
     {
@@ -182,7 +182,11 @@ actions:
       note: "Stores the player's gender. Upstream means to, but skips an attribute that has no value yet.",
     }
   set_economy: { status: matches, note: "All shops of the campaign, from upstream's data." }
-  set_monster_attribute: { status: matches, note: "The attributes of the campaign: name, gender and acquisition." }
+  set_monster_attribute:
+    {
+      status: matches,
+      note: "The attributes of the campaign: name, gender and acquisition. The attribute owner is ours, for RUFF (0295).",
+    }
   set_monster_health:
     {
       status: differs,

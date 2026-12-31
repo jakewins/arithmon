@@ -1389,13 +1389,66 @@ spyder_greenwash_level2:
     because: "Not tried yet. `set_mission` works since STORY-0275, so the laboratory's story can put it back."
     story: STORY-0306
 
+spyder_routed:
+  Play Music:
+    because: "Upstream asks for the tune by its file name, finds none, and is silent there."
+    instead:
+      Play Music:
+        x: 0
+        y: 0
+        conditions:
+          - not music_playing music_lunar_joyride
+        actions:
+          - play_music music_lunar_joyride
+
 spyder_dryadsgrove:
-  Talk Boy Healthy:
-    because: "Not tried yet. `char_healed` works since STORY-0281, so the grove's story can put it back."
-    story: STORY-0295
-  Talk Boy Not Healthy:
-    because: "Not tried yet. `char_healed` works since STORY-0281, so the grove's story can put it back."
-    story: STORY-0295
+  Ruff Yes:
+    because: "The last action is ours. It marks RUFF, so that the boy can take back this monster and no other."
+    instead:
+      Ruff Yes:
+        x: 20
+        y: 34
+        conditions:
+          - is variable_set ruff:yes
+        actions:
+          - translated_dialog spyder_dryadsgrove_boy_yes
+          - set_variable ruff:proceed
+          - add_monster wolffsky,10
+          - translated_dialog wolffsky,,center,center,center
+          - set_monster_attribute add_monster,name,RUFF
+          - set_monster_attribute add_monster,gender,male
+          - set_monster_attribute add_monster,acquisition,traded
+          - set_monster_attribute add_monster,owner,spyder_dryadsgrove_boy
+  Ruff Party Yes:
+    because: "Upstream asks whoever has any Wolffsky with them, also one that the player caught."
+    instead:
+      Ruff Party Yes:
+        x: 23
+        y: 34
+        behav:
+          - talk spyder_dryadsgrove_boy
+        conditions:
+          - is variable_set ruff:proceed
+          - is check_party_parameter player,owner,spyder_dryadsgrove_boy,greater_than,0
+          - not variable_set returnruff:yes
+          - is party_size player,greater_than,1
+        actions:
+          - translated_dialog spyder_dryadsgrove_boy_after
+          - translated_dialog spyder_dryadsgrove_boy_question
+          - translated_dialog_choice yes:no,returnruff
+  Return Ruff Yes:
+    because: "Upstream takes any Wolffsky, and never forgets the answer. So the thanks and the choice come again without end."
+    instead:
+      Return Ruff Yes:
+        x: 23
+        y: 32
+        conditions:
+          - is variable_set returnruff:yes
+        actions:
+          - translated_dialog spyder_dryadsgrove_boy_after_yes
+          - get_player_monster ruff_back,owner,spyder_dryadsgrove_boy
+          - remove_monster ruff_back
+          - set_variable returnruff:null
 
 spyder_datacenter:
   PC2:

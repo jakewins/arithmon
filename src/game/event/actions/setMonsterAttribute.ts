@@ -6,7 +6,7 @@ import { monsterInVariable, partyMonsterInVariable } from "../monsterVariable";
 
 /**
  * `set_monster_attribute <variable>,<attribute>,<value>`: the variable holds a monster's id. As upstream, unknown
- * values change nothing, and an acquisition does not set the bond.
+ * values change nothing, and an acquisition does not set the bond. The attribute `owner` is ours.
  */
 class SetMonsterAttributeAction implements EventAction {
   type = "set_monster_attribute";
@@ -22,6 +22,7 @@ class SetMonsterAttributeAction implements EventAction {
     if (attribute === "name") monster.name = value;
     else if (attribute === "gender" && isGender(value)) monster.gender = value;
     else if (attribute === "acquisition" && isAcquisition(value)) monster.acquisition = value;
+    else if (attribute === "owner") monster.owner = value;
     else console.warn(`set_monster_attribute: cannot set ${attribute} to ${value}`);
   }
 

@@ -62,6 +62,8 @@ interface SavedMonster {
   /** Not in saves from before the page of a monster told its origin, as the next one. */
   acquiredOn?: MonthDay | null;
   ball?: string;
+  /** Only if it belongs to somebody else. Not in saves from before the boy in Dryad's Grove gave RUFF away. */
+  owner?: string;
 }
 
 export interface SavedLocation {
@@ -153,6 +155,7 @@ function serializeMonster(m: Monster): SavedMonster {
     acquisition: m.acquisition,
     acquiredOn: m.acquiredOn,
     ball: m.ball,
+    owner: m.owner,
     steps: m.steps,
   };
 }
@@ -221,6 +224,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   m.acquisition = s.acquisition ?? "unknown";
   m.acquiredOn = s.acquiredOn ?? null;
   m.ball = s.ball && ITEMS[s.ball] ? s.ball : DEFAULT_BALL;
+  m.owner = s.owner;
   m.steps = s.steps ?? 0;
   return m;
 }

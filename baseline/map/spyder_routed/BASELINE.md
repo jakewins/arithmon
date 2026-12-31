@@ -35,6 +35,10 @@ Two pieces of river with grass and a forest between them, and nobody there: one 
 
 - **B4** **No music**: the map asks for `lunar_joyride.mp3`, and the game answers "Entry 'lunar_joyride.mp3' not found in table 'music'" (output `map`; `baseline/mechanic/music` B11).
 
+## Ours by design
+
+- B4: ours plays the tune that upstream's map means, `music_lunar_joyride` (STORY-0295).
+
 ## Every event of the map
 
 | Event                                                          | Fact |

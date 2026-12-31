@@ -74,6 +74,25 @@ describe("a status over five turns", () => {
   });
 });
 
+// Upstream crashes here: baseline/battle/spyder_dryadsgrove_aquemini, the fight with Petra.
+it("lets go of a monster whose Lifeleech came from one that fainted, and the fight goes on", () => {
+  const exapode = Monster.spawn("exapode", 50);
+  const sumchon = Monster.spawn("sumchon", 50);
+  const lead = Monster.spawn("rockitten", 60);
+  machine = new CombatMachine(lead, exapode, [lead], new Map(), false, [exapode, sumchon], "Petra");
+  machine.intro();
+  applyStatus(lead, "lifeleech", exapode);
+  exapode.currentHp = 1;
+  lead.techniques = [TECHNIQUES.ram];
+  turn("ram");
+  expect(exapode.fainted).toBe(true);
+  expect(machine.enemy).toBe(sumchon);
+  expect(lead.status).toBeNull();
+  const { currentHp } = sumchon;
+  turn("ram");
+  expect(sumchon.currentHp).toBeLessThan(currentHp);
+});
+
 describe("a status that changes stats", () => {
   it.each([
     // Ours on the user, then on the target: Ram (melee, armor) and Splinter (ranged, armor).
