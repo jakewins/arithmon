@@ -15,6 +15,8 @@ describe("Trainer battle restrictions", () => {
   let machine: CombatMachine;
 
   beforeEach(() => {
+    // Before the monsters, whose stats have a random part: a weak one can faint in one turn.
+    vi.spyOn(Math, "random").mockReturnValue(0.1);
     player = Monster.spawn("rockitten", 5);
     enemy = Monster.spawn("budaye", 5);
     enemyParty = [enemy, Monster.spawn("ignibus", 4)];
@@ -23,7 +25,6 @@ describe("Trainer battle restrictions", () => {
     addItem(inventory, "tuxeball", 3);
     addItem(inventory, "potion", 1);
     machine = new CombatMachine(player, enemy, party, inventory, false, enemyParty, "Silver");
-    vi.spyOn(Math, "random").mockReturnValue(0.1);
     machine.intro();
   });
 
