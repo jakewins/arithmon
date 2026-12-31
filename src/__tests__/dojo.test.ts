@@ -116,9 +116,9 @@ describe("the form before", () => {
 
 it("an old save in the dojo without the pass goes on in Flower City", () => {
   const saved = { mapKey: "spyder_dojo4", tileX: 5, tileY: 6, facing: "down" };
-  expect(leaveClosedParts(saved, session.player).mapKey).toBe("spyder_flower_city");
+  expect(leaveClosedParts(saved, session).mapKey).toBe("spyder_flower_city");
   session.player.inventory.set("dojo_pass", 1);
-  expect(leaveClosedParts(saved, session.player)).toBe(saved);
+  expect(leaveClosedParts(saved, session)).toBe(saved);
 });
 
 describe("Master Wan", () => {

@@ -49,7 +49,7 @@ strongest technique that can be paid. In brackets the sums in one battle.
 | Thri      | 45% (2)       | 72% (3)  | 93% (4)   | 100% (3) | 100% (3)      | 100% (2)  | 100% (3)  | 100% (3)  |
 | Billie    | 0% (2)        | 2% (3)   | 50% (8)   | 90% (9)  | 17% (9)       | 82% (13)  | 100% (14) | 100% (10) |
 
-The dojo trains the party itself, as its monsters give five times the experience. The whole way, 30 runs each, with a new try after each loss and no other training:
+The dojo trains the party itself: its monsters give five times the plain experience, as every trainer's do. Wild ones give two or three times. The whole way, 30 runs each, with a new try after each loss and no other training:
 
 | Start               | Losses (most runs) | Sums (most runs) | Turns | First monster after Wan, after Tu, at the end |
 | ------------------- | ------------------ | ---------------- | ----- | --------------------------------------------- |
@@ -83,3 +83,15 @@ Walkability: no differences in all seven states. All doors lead to upstream's ti
 
 - The pathway of a child who trains elsewhere first. Where wild monsters are strong enough was not looked into.
 - The simulation evolves by level only and uses no items, so real play is somewhat easier.
+
+## 2026-12-31: reviewed, PASS
+
+By an agent that did not write it, on `main` fd0d5b01.
+
+- **Losses**: real battles with a Nut 6 and an ill Rockitten 5, after a load right in front of each of the twelve and Thri, and to Billie with the five choices other than Budaye. Each time healed, the same money and bag, free to walk, nothing asked or given.
+- **Thri's gift**: a save made by today's `main` after B at the question is asked again, gets one monster, and Nimrod's guard is gone. Ten saves of that version, beside the masters and on the line, go on.
+- **Between Thri and Billie** the menu opens, with the bag and the save. After a loss to Billie the player is free, and Billie comes again on the way up.
+- **Money**: upstream's battle was traced. Hephastus' Mystikapi blows itself up in the first turn, with nobody having hurt it, and pays nothing. The other three pay $300 each. The explanation above is right.
+- **Difficulty**: an own simulation, 400 battles each with two helpers, at level 25, 30 and 35: Toph 24%, 91%, 100%; Saturn 0%, 21%, 84%; Billie 2%, 40%, 90%. The table above has only 60 battles for each number, so its numbers can be off by 10 or more.
+- Corrected above: every trainer gives five times the experience, not only the dojo's.
+- Baselines: `qa/walkability.ts` finds no differences in all seven states.

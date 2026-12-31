@@ -32,16 +32,16 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 67 | 31 | 0 | 0 |
-| Events | 2449 | 2311 | 57 | 81 | 0 |
+| Maps | 98 | 65 | 33 | 0 | 0 |
+| Events | 2449 | 2295 | 75 | 79 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 47 | 22 | 7 | 11 |
+| Actions | 87 | 47 | 24 | 5 | 11 |
 | Conditions | 39 | 17 | 9 | 1 | 12 |
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
 | Screens | 23 | 5 | 17 | 1 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 208 | 0 | 7 | 0 |
+| Trainer parties | 215 | 209 | 0 | 6 | 0 |
 | Signs and objects | 182 | 177 | 4 | 1 | 0 |
 | Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
@@ -109,10 +109,10 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | mansion | matches |  | 37 | 37 / 0 / 0 | matches |  |
 | mansion_basement | matches |  | 33 | 33 / 0 / 0 | matches |  |
 | mansion_top | differs |  | 32 | 30 / 2 / 0 | matches |  |
-| dojo1 | differs |  | 48 | 44 / 0 / 4 | matches |  |
-| dojo2 | matches |  | 23 | 23 / 0 / 0 | matches |  |
-| dojo3 | matches |  | 23 | 23 / 0 / 0 | matches |  |
-| dojo4 | differs |  | 13 | 12 / 0 / 1 | matches |  |
+| dojo1 | differs |  | 48 | 31 / 14 / 3 | matches |  |
+| dojo2 | differs |  | 23 | 22 / 1 / 0 | matches |  |
+| dojo3 | differs |  | 23 | 22 / 1 / 0 | matches |  |
+| dojo4 | differs |  | 13 | 11 / 2 / 0 | matches |  |
 | nimrod_bottom | matches |  | 29 | 29 / 0 / 0 | matches |  |
 | nimrod_room | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | nimrod_middle | differs |  | 38 | 36 / 0 / 2 | matches |  |
@@ -244,7 +244,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | change_bg | differs | 14 | new game, bedroom, paper_scoop and 1 more | An R:G:B background becomes black, and there is no `item` category. The campaign uses neither. |
 | change_bg_char | differs | 3 | bedroom, omnichannel4 | 153 of 431 characters have no battle picture here and show their map picture at twice its size. The campaign shows only the CEO, who has one. |
 | change_bg_monster | matches | 5 | bedroom |  |
-| change_taste | missing | 2 | dojo1 | Registered, but only logs a warning. |
+| change_taste | differs | 2 | dojo1 | Takes the price as a fourth argument, in the same step as the change, and only if the purse has it (0291). |
 | char_face | matches | 1372 | bedroom, paper_scoop, downstairs and 96 more | Turns to a direction or a character. During a map change the player turns on arrival. |
 | char_move | matches | 1 | greenwash | Takes fixed steps and waits if something is in the way. The campaign has one, in Greenwash. |
 | char_plague | matches | 13 | wayfarer_inn1, wayfarer_inn2, candy_hospital3 and 1 more | No check of who can catch it: the campaign does not use that argument. |
@@ -259,12 +259,12 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | create_kennel | matches | 1 | every map | Ours also keeps to the limit of a box. |
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
-| dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
+| dojo_method | differs | 3 | dojo1 | Takes the price itself, only for a change. Going back changes nothing. Xiang's lists have headings and a last question (0291). |
 | evolution | differs | 1 | every map | Asks with NO first. Takes the kind that the item or the cause means, keeps the origin and the share of health, and a NO keeps the item (0258). |
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | differs | 1 | every map | TechniquesScene asks once more, with NO first. One monster at a time, after the battle and not at its menu (0259). |
-| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261). The campaign has no others. If nothing fits, the party does not open. |
+| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
@@ -312,7 +312,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | trading | differs | 8 | flower_city, timber_house, candy_house2 and 1 more | Without a trade the event ends, so the player can come back (0261). Upstream goes on and notes a trade. |
 | transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. A key held through the door walks on, but deliberately not back through it (0414). |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
-| translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more | Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). |
+| translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more | Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). Our own `must_choose` takes the way back away, for Thri's gift (0292). |
 | tune_radio | unverified | 2 | paper_rival_bedroom, leather_house1 |  |
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
@@ -325,7 +325,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 
 | Name | Status | Uses | First maps | What we found |
 | --- | --- | --- | --- | --- |
-| battle_outcome | matches | 505 | paper_scoop, downstairs, cotton_town and 43 more | The player only. No campaign event asks about another fighter. |
+| battle_outcome | matches | 505 | paper_scoop, downstairs, cotton_town and 43 more | The player only. No campaign event asks about another fighter. Our own `a:b:c` asks for all of them (0292). |
 | battle_outcome_count | matches | 15 | flower_city, nimrod_bottom, dragonscave and 1 more | The player only. |
 | bill_exists | unverified | 1 | every map |  |
 | bill_is | missing | 2 | clinics | Not registered. An event that names it breaks. |
@@ -940,7 +940,7 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_dojo_ares | dojo3 | urcine:30 flambear:30 boltnu:30 tourbidi:30 | matches |
 | spyder_dojo_tu | dojo3 | urcine:30 skwib:30 mystikapi:30 graffiki:30 sludgehog:30 | matches |
 | spyder_dojo_thri | dojo4 | sampsage:35 sampsack:35 | matches |
-| spyder_billie | dojo4 | billie_choice:34 eyesore:30 cardiwing:30 viviphyta:30 | missing |
+| spyder_billie | dojo4 | billie_choice:34 eyesore:30 cardiwing:30 viviphyta:30 | matches |
 | spyder_nimrod_rebel | nimrod_bottom | grimachin:25 | matches |
 | spyder_nimrod_bowie | nimrod_bottom | tigrock:35 embazook:35 | matches |
 | spyder_nimrod_tru | nimrod_bottom | grimachin:20 tigrock:25 komodraw:25 sharpfin:25 embazook:25 | matches |

@@ -66,6 +66,6 @@ From the baselines. Upstream does the first part of each; the recommendation is 
 - [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [x] Each service with enough money, too little, no fitting monster, and backing out. Money and party match upstream every time.
 - [x] The four boards can be read. The thin walls in front of them hold.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

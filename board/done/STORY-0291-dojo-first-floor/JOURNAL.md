@@ -47,3 +47,14 @@ Enter and a held Enter at three of them change nothing. Walkability: no differen
 
 - The shares of the tastes (B4 of dojo-taste) come from the same weights as for a new monster, which `traits.test.ts` checks.
 - The sounds were not listened to.
+
+## 2026-12-31: reviewed, PASS
+
+By an agent that did not write it, partly before and partly after the rebase onto `main` fd0d5b01.
+
+- **Nothing is paid without the change.** About 1,000 random keys at the four sellers, some held with repeats, with the money and every value of each monster compared after each key: 8 sales, each with its one change, nothing else. On fixed paths: exactly enough, one too little, B and NO at each step.
+- **A morph undone**: Rockitten, Rockat and Vivipere morphed and turned back, four times each. No stored value differs, with a nickname, an illness, a status, raised values, four techniques and 61 HP. A fainted monster stays fainted.
+  A script did the same with every kind that can turn back, on `main` b12fef96 with its raised stats: only the HP of a hurt monster can differ, by 1, from rounding.
+- **The page closed** at each step of three sellers: the game goes on as last saved. A save right after a sale keeps it, and nothing is asked or paid on loading.
+- **Without the pass is a safe sign**: the pass can't be sold, no locker is in the dojo, and the monk bars the door without it. A script put a save on every tile of the first four floors and of today's: nobody is stuck.
+- Baselines: `qa/walkability.ts` finds no differences. `dojo.test.ts` now gives `leaveClosedParts` the session.

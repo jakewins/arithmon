@@ -95,6 +95,6 @@ From the baselines. Upstream does the first part of each; the recommendation is 
 - [x] Masters have the extra techniques the event gives them.
 - [x] Technique machines from floor 3 are given once.
 - [x] After Billie's fight her monsters are marked as seen in the journal.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
