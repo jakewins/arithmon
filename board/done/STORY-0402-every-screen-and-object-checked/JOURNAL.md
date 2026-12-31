@@ -155,3 +155,17 @@ STORY-0289 landed in the meantime, so the mansion belongs to the finished maps h
 - The ground floor has 28 that work, the cellar 27 and the top floor 23.
 - The failure is a slip of the check, not of the game: `Talk Josephine before`, 12,21→12,20, gets a line of Catholi. In the check, Catholi's fight was probably started on the way (13,19 to 13,21 start it). Played by hand from 12,21, Josephine offers to heal.
 - Not checked: Josephine from 13,20, where that fight starts.
+
+## 2026-12-31: review: PASS, with three fixes
+
+Broken on purpose, and each was reported: a sign that works from one side only, a sign that is gone, a text with no translation, an item given twice, a text off the screen, and two texts over each other. The item was only reported after a fix here.
+
+Fixed in the review:
+
+- The check compares the items that a thing gives. Money is not compared, and neither are events with a question, battle or screen before the item.
+- Josephine from 12,21: the check held the key too long and walked on into Catholi's fight. It walks one tile now, and this side works.
+- Tall grass was taken for a scene, so three sides of the beachcomber on Route 1 were left out. They work.
+
+All maps with a baseline: 970 work, 38 not checked. The only 8 failures are on `spyder_omnichannel1`, our old invented map, which STORY-0311 ports. The ten maps that landed since (dojo, Nimrod, Route D, the grove), run after the rebase: 225 work, 0 fail, 51 not checked. Route D has nothing to press.
+
+The reason "a door or a scene is on that tile" was compared with upstream's data for each side on the first maps: an event is there each time: a door, a trainer's fight or a scene. Not checked for want of support: `check_party_parameter`, `char_healed`, `battle_outcome_count` and too little money.

@@ -42,7 +42,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Screens | 23 | 5 | 17 | 1 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 210 | 0 | 5 | 0 |
-| Signs and objects | 182 | 177 | 4 | 1 | 0 |
+| Data of signs and objects | 182 | 177 | 4 | 1 | 0 |
 | Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -405,7 +405,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |
-| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. The picture is ours (0408), and so are the icons of statuses. |
+| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. TUXEMON opens the full party (0417). The rest of the picture is ours (0408), and so are the icons of statuses. |
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
@@ -1785,190 +1785,193 @@ Techniques and menus name more sounds. See `db/sounds/`.
 
 ## Signs and objects
 
-| Map | Name | At | Status |
+`same data` says only that the event is upstream's, not that the sign works in the game.
+`npx tsx qa/interactables.ts <map>` tries each one with real keys.
+
+| Map | Name | At | Data |
 | --- | --- | --- | --- |
-| bedroom | Resting in Bed | 0,2 | matches |
-| bedroom | Use Computer | 3,1 | matches |
-| bedroom | Use Computer Kernel | 3,1 | matches |
-| paper_scoop | CapDev 1st | 8,8 | matches |
-| paper_scoop | CapDev 2nd | 9,8 | matches |
-| paper_scoop | CapDev 3rd | 10,8 | matches |
-| paper_scoop | CapDev 4th | 11,8 | matches |
-| paper_scoop | CapDev 5th | 12,8 | matches |
-| paper_scoop | Potions | 8,5 | matches |
-| downstairs | Home Sign | 1,1 | matches |
-| paper_town | Mart Sign | 16,12 | matches |
-| paper_town | Sign for Protagonist House | 12,6 | matches |
-| paper_town | Under Repairs | 4,15 | matches |
-| paper_town | Paper Town Sign | 12,1 | matches |
-| paper_town | Sign for Daycare, Before Opening | 16,4 | matches |
-| paper_town | Sign for Daycare, After Opening | 16,4 | matches |
-| paper_town | Sign for Sunnyside Manor | 12,12 | matches |
-| paper_town | Sign for Rival House | 28,5 | matches |
-| paper_town | Rockitten | 22,9 | matches |
-| paper_town | Lambert | 22,11 | matches |
-| paper_town | Nut | 27,9 | matches |
-| paper_town | Tweesher | 29,9 | matches |
-| paper_town | Agnite | 30,11 | matches |
-| paper_rival_downstairs | Flashback | 8,9 | matches |
-| paper_rival_downstairs | Package | 8,9 | matches |
-| paper_rival_downstairs | TV | 4,7 | matches |
-| paper_rival_bedroom | Bed | 5,5 | matches |
-| paper_rival_bedroom | Bookshelf | 5,2 | matches |
-| paper_rival_bedroom | Radio | 0,5 | matches |
-| paper_rival_bedroom | Use Computer | 2,3 | matches |
-| paper_rival_bedroom | Weights | 1,6 | matches |
-| paper_rival_office | Haiku | 2,4 | matches |
-| paper_daycare | Pamphlet 1 | 8,5 | matches |
-| paper_daycare | Pamphlet 2 | 8,5 | matches |
-| route1 | Route 1 Sign | 24,17 | matches |
-| cotton_town | Sign: Cotton Scoop | 27,35 | matches |
-| cotton_town | Sign: Cathedral Centre | 17,26 | matches |
-| cotton_town | fountain | 8,23 | matches |
-| cotton_town | Sign: Omnichannel HQ | 22,9 | matches |
-| cotton_town | Sign: Cotton Town | 24,37 | matches |
-| cotton_town | Door locked | 20,34 | matches |
-| cotton_town | Door locked | 35,26 | matches |
-| cotton_cafe | Talk Barmaid | 0,5 | matches |
-| cotton_scoop | Open Shop | 2,6 | matches |
-| cotton_scoop | Open Shop | 1,7 | matches |
-| cotton_scoop | Open Tech | 2,4 | matches |
-| cotton_artshop | Barmaid Sell Starry | 9,3 | matches |
-| cotton_artshop | Barmaid Sell Trepidation | 11,3 | matches |
-| cotton_artshop | Barmaid Sell Monsters | 7,3 | matches |
-| cotton_artshop | Player Bought Billie | 3,3 | matches |
-| cotton_house1 | Watch TV | 9,2 | matches |
-| route2 | Sign: City Park | 9,2 | matches |
-| route2 | Sign: Column 1 | 11,7 | matches |
-| route2 | Sign: Column 2 | 15,5 | matches |
-| route2 | Sign: Route 2 | 1,7 | matches |
-| citypark | Sign: Achievement Maniac's House | 32,3 | matches |
-| citypark | Sign: Leather Town | 1,12 | matches |
-| leather_town | Sign: Route 3 | 5,1 | matches |
-| leather_town | Sign: Open Air | 9,24 | matches |
-| leather_town | Sign: Leather Town | 36,30 | matches |
-| leather_town | Sign: Shaft 1 | 14,3 | matches |
-| leather_town | Sign: Leather CBD | 18,11 | matches |
-| leather_town | Sign: Shaft 2 | 21,3 | matches |
-| leather_town | Sign: Leather Scoop | 12,9 | matches |
-| leather_town | Door locked | 27,34 | matches |
-| leather_town | Door locked | 24,27 | matches |
-| leather_town | Door locked | 13,34 | matches |
-| leather_town | Notes1 | 30,14 | matches |
-| leather_town | Notes2 | 30,13 | matches |
-| leather_town | Notes3 | 30,12 | matches |
-| leather_town | Notes4 | 30,11 | matches |
-| leather_scoop | Open Shop | 2,6 | matches |
-| leather_scoop | Open Shop | 1,7 | matches |
-| leather_house1 | Radio | 7,5 | matches |
-| leather_house2 | TV | 3,2 | matches |
-| leather_museum | Plaque - Agate | 6,7 | matches |
-| leather_museum | Plaque - Diamond | 13,7 | matches |
-| leather_museum | Plaque - Emerald | 9,7 | matches |
-| leather_museum | Plaque - Nimrod1 | 16,3 | matches |
-| leather_museum | Plaque - Nimrod2 | 19,3 | matches |
-| leather_museum | Plaque - Nimrod3 | 22,3 | matches |
-| leather_museum | Plaque - Nimrod4 | 25,3 | matches |
-| leather_museum | Plaque - Nimrod5 | 28,3 | matches |
-| leather_museum | Plaque - Opal | 7,7 | matches |
-| leather_museum | Plaque - Quartz | 12,7 | matches |
-| leather_museum | Plaque - Ruby | 10,7 | matches |
-| leather_museum | Plaque - Shaft | 7,5 | matches |
-| leather_gym | Board | 6,2 | matches |
-| leather_gym | Chadine | 5,8 | matches |
-| leather_shaft1 | Sign | 10,10 | matches |
-| leather_shaft2 | PC | 0,6 | matches |
-| leather_shaft2 | Papers | 2,6 | matches |
-| leather_shaft2 | Dude | 7,4 | matches |
-| leather_shaft2 | Achievement | 4,2 | matches |
-| route3 | Sign: Wayfarer Inn | 9,3 | matches |
-| wayfarer_inn1 | Talk Shopkeeper | 11,7 | matches |
-| wayfarer_inn1 | Guestbook | 10,6 | matches |
-| wayfarer_inn2 | Watch TV | 11,6 | matches |
-| flower_city | Sign: Flower City | 36,3 | matches |
-| flower_city | Sign: Route 5 | 2,6 | matches |
-| flower_city | Sign: Dojo | 35,17 | matches |
-| flower_city | Sign: Flower Scoop | 22,23 | matches |
-| flower_city | Door locked | 32,3 | matches |
-| flower_city | Sign Alert | 6,16 | matches |
-| flower_scoop | Open Shop 1 | 2,6 | matches |
-| flower_scoop | Open Shop 2 | 1,7 | matches |
-| flower_petshop | Talk Shop Assistant1 | 7,5 | matches |
-| flower_petshop | Talk Shop Assistant2 | 8,4 | matches |
-| flower_house1 | TV | 5,2 | matches |
-| mansion | Painting | 11,7 | matches |
-| dojo1 | Board A | 1,1 | matches |
-| dojo1 | Board B | 6,1 | matches |
-| dojo1 | Board C | 14,1 | matches |
-| dojo1 | Board D | 19,1 | matches |
-| nimrod_bottom | PC Email | 4,16 | matches |
-| nimrod_bottom | Notes | 2,16 | matches |
-| nimrod_room | Papers 1 | 6,3 | matches |
-| nimrod_room | Papers 2 | 3,3 | matches |
-| nimrod_top | PC Email | 11,15 | matches |
-| dryadsgrove | Get Volcoli | 6,18 | matches |
-| timber_town | Sign: Timber Town | 6,1 | matches |
-| timber_town | Sign: Scoop | 30,23 | matches |
-| timber_town | Sign: Timber Scoop | 11,11 | matches |
-| timber_town | Door locked | 4,12 | matches |
-| timber_scoop | Open Shop | 2,6 | matches |
-| timber_scoop | Open Shop | 1,7 | matches |
-| timber_cafe | Talk Barmaid | 1,5 | matches |
-| timber_cafe | Use Computer | 10,3 | matches |
-| timber_cafe | Use Computer Kernel | 10,3 | matches |
+| bedroom | Resting in Bed | 0,2 | same data |
+| bedroom | Use Computer | 3,1 | same data |
+| bedroom | Use Computer Kernel | 3,1 | same data |
+| paper_scoop | CapDev 1st | 8,8 | same data |
+| paper_scoop | CapDev 2nd | 9,8 | same data |
+| paper_scoop | CapDev 3rd | 10,8 | same data |
+| paper_scoop | CapDev 4th | 11,8 | same data |
+| paper_scoop | CapDev 5th | 12,8 | same data |
+| paper_scoop | Potions | 8,5 | same data |
+| downstairs | Home Sign | 1,1 | same data |
+| paper_town | Mart Sign | 16,12 | same data |
+| paper_town | Sign for Protagonist House | 12,6 | same data |
+| paper_town | Under Repairs | 4,15 | same data |
+| paper_town | Paper Town Sign | 12,1 | same data |
+| paper_town | Sign for Daycare, Before Opening | 16,4 | same data |
+| paper_town | Sign for Daycare, After Opening | 16,4 | same data |
+| paper_town | Sign for Sunnyside Manor | 12,12 | same data |
+| paper_town | Sign for Rival House | 28,5 | same data |
+| paper_town | Rockitten | 22,9 | same data |
+| paper_town | Lambert | 22,11 | same data |
+| paper_town | Nut | 27,9 | same data |
+| paper_town | Tweesher | 29,9 | same data |
+| paper_town | Agnite | 30,11 | same data |
+| paper_rival_downstairs | Flashback | 8,9 | same data |
+| paper_rival_downstairs | Package | 8,9 | same data |
+| paper_rival_downstairs | TV | 4,7 | same data |
+| paper_rival_bedroom | Bed | 5,5 | same data |
+| paper_rival_bedroom | Bookshelf | 5,2 | same data |
+| paper_rival_bedroom | Radio | 0,5 | same data |
+| paper_rival_bedroom | Use Computer | 2,3 | same data |
+| paper_rival_bedroom | Weights | 1,6 | same data |
+| paper_rival_office | Haiku | 2,4 | same data |
+| paper_daycare | Pamphlet 1 | 8,5 | same data |
+| paper_daycare | Pamphlet 2 | 8,5 | same data |
+| route1 | Route 1 Sign | 24,17 | same data |
+| cotton_town | Sign: Cotton Scoop | 27,35 | same data |
+| cotton_town | Sign: Cathedral Centre | 17,26 | same data |
+| cotton_town | fountain | 8,23 | same data |
+| cotton_town | Sign: Omnichannel HQ | 22,9 | same data |
+| cotton_town | Sign: Cotton Town | 24,37 | same data |
+| cotton_town | Door locked | 20,34 | same data |
+| cotton_town | Door locked | 35,26 | same data |
+| cotton_cafe | Talk Barmaid | 0,5 | same data |
+| cotton_scoop | Open Shop | 2,6 | same data |
+| cotton_scoop | Open Shop | 1,7 | same data |
+| cotton_scoop | Open Tech | 2,4 | same data |
+| cotton_artshop | Barmaid Sell Starry | 9,3 | same data |
+| cotton_artshop | Barmaid Sell Trepidation | 11,3 | same data |
+| cotton_artshop | Barmaid Sell Monsters | 7,3 | same data |
+| cotton_artshop | Player Bought Billie | 3,3 | same data |
+| cotton_house1 | Watch TV | 9,2 | same data |
+| route2 | Sign: City Park | 9,2 | same data |
+| route2 | Sign: Column 1 | 11,7 | same data |
+| route2 | Sign: Column 2 | 15,5 | same data |
+| route2 | Sign: Route 2 | 1,7 | same data |
+| citypark | Sign: Achievement Maniac's House | 32,3 | same data |
+| citypark | Sign: Leather Town | 1,12 | same data |
+| leather_town | Sign: Route 3 | 5,1 | same data |
+| leather_town | Sign: Open Air | 9,24 | same data |
+| leather_town | Sign: Leather Town | 36,30 | same data |
+| leather_town | Sign: Shaft 1 | 14,3 | same data |
+| leather_town | Sign: Leather CBD | 18,11 | same data |
+| leather_town | Sign: Shaft 2 | 21,3 | same data |
+| leather_town | Sign: Leather Scoop | 12,9 | same data |
+| leather_town | Door locked | 27,34 | same data |
+| leather_town | Door locked | 24,27 | same data |
+| leather_town | Door locked | 13,34 | same data |
+| leather_town | Notes1 | 30,14 | same data |
+| leather_town | Notes2 | 30,13 | same data |
+| leather_town | Notes3 | 30,12 | same data |
+| leather_town | Notes4 | 30,11 | same data |
+| leather_scoop | Open Shop | 2,6 | same data |
+| leather_scoop | Open Shop | 1,7 | same data |
+| leather_house1 | Radio | 7,5 | same data |
+| leather_house2 | TV | 3,2 | same data |
+| leather_museum | Plaque - Agate | 6,7 | same data |
+| leather_museum | Plaque - Diamond | 13,7 | same data |
+| leather_museum | Plaque - Emerald | 9,7 | same data |
+| leather_museum | Plaque - Nimrod1 | 16,3 | same data |
+| leather_museum | Plaque - Nimrod2 | 19,3 | same data |
+| leather_museum | Plaque - Nimrod3 | 22,3 | same data |
+| leather_museum | Plaque - Nimrod4 | 25,3 | same data |
+| leather_museum | Plaque - Nimrod5 | 28,3 | same data |
+| leather_museum | Plaque - Opal | 7,7 | same data |
+| leather_museum | Plaque - Quartz | 12,7 | same data |
+| leather_museum | Plaque - Ruby | 10,7 | same data |
+| leather_museum | Plaque - Shaft | 7,5 | same data |
+| leather_gym | Board | 6,2 | same data |
+| leather_gym | Chadine | 5,8 | same data |
+| leather_shaft1 | Sign | 10,10 | same data |
+| leather_shaft2 | PC | 0,6 | same data |
+| leather_shaft2 | Papers | 2,6 | same data |
+| leather_shaft2 | Dude | 7,4 | same data |
+| leather_shaft2 | Achievement | 4,2 | same data |
+| route3 | Sign: Wayfarer Inn | 9,3 | same data |
+| wayfarer_inn1 | Talk Shopkeeper | 11,7 | same data |
+| wayfarer_inn1 | Guestbook | 10,6 | same data |
+| wayfarer_inn2 | Watch TV | 11,6 | same data |
+| flower_city | Sign: Flower City | 36,3 | same data |
+| flower_city | Sign: Route 5 | 2,6 | same data |
+| flower_city | Sign: Dojo | 35,17 | same data |
+| flower_city | Sign: Flower Scoop | 22,23 | same data |
+| flower_city | Door locked | 32,3 | same data |
+| flower_city | Sign Alert | 6,16 | same data |
+| flower_scoop | Open Shop 1 | 2,6 | same data |
+| flower_scoop | Open Shop 2 | 1,7 | same data |
+| flower_petshop | Talk Shop Assistant1 | 7,5 | same data |
+| flower_petshop | Talk Shop Assistant2 | 8,4 | same data |
+| flower_house1 | TV | 5,2 | same data |
+| mansion | Painting | 11,7 | same data |
+| dojo1 | Board A | 1,1 | same data |
+| dojo1 | Board B | 6,1 | same data |
+| dojo1 | Board C | 14,1 | same data |
+| dojo1 | Board D | 19,1 | same data |
+| nimrod_bottom | PC Email | 4,16 | same data |
+| nimrod_bottom | Notes | 2,16 | same data |
+| nimrod_room | Papers 1 | 6,3 | same data |
+| nimrod_room | Papers 2 | 3,3 | same data |
+| nimrod_top | PC Email | 11,15 | same data |
+| dryadsgrove | Get Volcoli | 6,18 | same data |
+| timber_town | Sign: Timber Town | 6,1 | same data |
+| timber_town | Sign: Scoop | 30,23 | same data |
+| timber_town | Sign: Timber Scoop | 11,11 | same data |
+| timber_town | Door locked | 4,12 | same data |
+| timber_scoop | Open Shop | 2,6 | same data |
+| timber_scoop | Open Shop | 1,7 | same data |
+| timber_cafe | Talk Barmaid | 1,5 | same data |
+| timber_cafe | Use Computer | 10,3 | same data |
+| timber_cafe | Use Computer Kernel | 10,3 | same data |
 | scoop3 | Intro | 10,3 | missing |
-| candy_town | Mart Sign | 8,14 | matches |
-| candy_cafe | Talk Barmaid | 1,5 | matches |
-| candy_cafe | Use Computer | 10,3 | matches |
+| candy_town | Mart Sign | 8,14 | same data |
+| candy_cafe | Talk Barmaid | 1,5 | same data |
+| candy_cafe | Use Computer | 10,3 | same data |
 | candy_cafe | Use Computer Kernel | 10,3 | differs |
-| candy_scoop | Open Shop | 2,6 | matches |
-| candy_scoop | Open Shop | 1,7 | matches |
-| candy_scoop | Open Tech | 2,4 | matches |
-| candy_house1 | TV | 1,1 | matches |
-| candy_inn1 | Talk Cott | 11,7 | matches |
-| greenwash_level2 | Flashback Fossilator | 9,1 | matches |
-| greenwash_level2 | Flashback Dempsey | 13,1 | matches |
-| greenwash_level3 | Note | 8,3 | matches |
-| greenwash_level3 | PC1 | 7,3 | matches |
-| greenwash_level3 | PC2 | 9,3 | matches |
-| greenwash_level3 | PC3 | 10,10 | matches |
-| candy_center | Elevator1 | 13,4 | matches |
-| candy_center | Elevator2 | 17,4 | matches |
-| candy_hospital1 | Elevator1a | 7,14 | matches |
-| candy_hospital1 | Elevator2a | 11,14 | matches |
-| candy_hospital1 | Elevator1b | 8,14 | matches |
-| candy_hospital1 | Elevator2b | 12,14 | matches |
-| candy_hospital1 | PC Researcher 1 | 4,1 | matches |
-| candy_hospital1 | PC Researcher 2 | 16,1 | matches |
-| candy_hospital2 | Elevator1a | 7,14 | matches |
-| candy_hospital2 | Elevator2a | 11,14 | matches |
-| candy_hospital2 | Elevator1b | 8,14 | matches |
-| candy_hospital2 | Elevator2b | 12,14 | matches |
-| candy_hospital2 | PC Dr Lee 1 | 2,3 | matches |
-| candy_hospital2 | PC Dr Lee 2 | 8,1 | matches |
+| candy_scoop | Open Shop | 2,6 | same data |
+| candy_scoop | Open Shop | 1,7 | same data |
+| candy_scoop | Open Tech | 2,4 | same data |
+| candy_house1 | TV | 1,1 | same data |
+| candy_inn1 | Talk Cott | 11,7 | same data |
+| greenwash_level2 | Flashback Fossilator | 9,1 | same data |
+| greenwash_level2 | Flashback Dempsey | 13,1 | same data |
+| greenwash_level3 | Note | 8,3 | same data |
+| greenwash_level3 | PC1 | 7,3 | same data |
+| greenwash_level3 | PC2 | 9,3 | same data |
+| greenwash_level3 | PC3 | 10,10 | same data |
+| candy_center | Elevator1 | 13,4 | same data |
+| candy_center | Elevator2 | 17,4 | same data |
+| candy_hospital1 | Elevator1a | 7,14 | same data |
+| candy_hospital1 | Elevator2a | 11,14 | same data |
+| candy_hospital1 | Elevator1b | 8,14 | same data |
+| candy_hospital1 | Elevator2b | 12,14 | same data |
+| candy_hospital1 | PC Researcher 1 | 4,1 | same data |
+| candy_hospital1 | PC Researcher 2 | 16,1 | same data |
+| candy_hospital2 | Elevator1a | 7,14 | same data |
+| candy_hospital2 | Elevator2a | 11,14 | same data |
+| candy_hospital2 | Elevator1b | 8,14 | same data |
+| candy_hospital2 | Elevator2b | 12,14 | same data |
+| candy_hospital2 | PC Dr Lee 1 | 2,3 | same data |
+| candy_hospital2 | PC Dr Lee 2 | 8,1 | same data |
 | candy_hospital3 | The cure! | 5,6 | differs |
-| dragonscave | Get Drokoro | 13,3 | matches |
-| dragonscave | Get Drokoro | 12,2 | matches |
+| dragonscave | Get Drokoro | 13,3 | same data |
+| dragonscave | Get Drokoro | 12,2 | same data |
 | omnichannel1 | Pass1 | 9,18 | differs |
-| omnichannel2 | PC | 1,17 | matches |
-| omnichannel4 | Note | 2,3 | matches |
-| omnichannel4 | No Pass 2 | 12,1 | matches |
-| omnichannel4 | No Pass 1 | 9,1 | matches |
-| omnichannel4 | Pass 1 | 9,1 | matches |
-| omnichannel4 | Pass 2 | 12,1 | matches |
-| omnichannel4 | Intro 2 | 12,16 | matches |
-| omnichannel4 | Intro 1 | 12,6 | matches |
-| routeb | Sign: Datacenter | 7,6 | matches |
-| datacenter | PC1 | 1,3 | matches |
+| omnichannel2 | PC | 1,17 | same data |
+| omnichannel4 | Note | 2,3 | same data |
+| omnichannel4 | No Pass 2 | 12,1 | same data |
+| omnichannel4 | No Pass 1 | 9,1 | same data |
+| omnichannel4 | Pass 1 | 9,1 | same data |
+| omnichannel4 | Pass 2 | 12,1 | same data |
+| omnichannel4 | Intro 2 | 12,16 | same data |
+| omnichannel4 | Intro 1 | 12,6 | same data |
+| routeb | Sign: Datacenter | 7,6 | same data |
+| datacenter | PC1 | 1,3 | same data |
 | datacenter | PC2 | 7,3 | differs |
-| datacenter | PC3 | 15,3 | matches |
-| datacenter | PC4 | 4,8 | matches |
-| datacenter | PC6 | 17,8 | matches |
-| datacenter | PC8 | 14,13 | matches |
-| datacenter | PC7 | 7,13 | matches |
-| datacenter | PC9 | 11,18 | matches |
-| datacenter | PC10 | 17,18 | matches |
-| datacenter | PC5 | 11,8 | matches |
+| datacenter | PC3 | 15,3 | same data |
+| datacenter | PC4 | 4,8 | same data |
+| datacenter | PC6 | 17,8 | same data |
+| datacenter | PC8 | 14,13 | same data |
+| datacenter | PC7 | 7,13 | same data |
+| datacenter | PC9 | 11,18 | same data |
+| datacenter | PC10 | 17,18 | same data |
+| datacenter | PC5 | 11,8 | same data |
 
 ## Cutscenes
 

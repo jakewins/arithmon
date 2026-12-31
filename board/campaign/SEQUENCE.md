@@ -18,7 +18,7 @@ in `public/assets/events` and `public/assets/maps`.
 
 | Story | Slug | Depends on | Group | Shared code files |
 | --- | --- | --- | --- | --- |
-| 0400 | tile-locked-movement | none | 1 | `scenes/OverworldScene.ts`, `data/blockedTiles.ts`, `event/pathfinding.ts`, `debug.ts`, `moveProbe.ts` |
+| 0400 | tile-locked-movement | none | 1 | `scenes/OverworldScene.ts`, `data/blockedTiles.ts`, `world/collision.ts`, `debug.ts`, `moveProbe.ts` |
 | 0235 | load-maps-from-data | 0400 | 2 | `scenes/OverworldScene.ts`, `data/maps.ts`, `event/actions/transitionTeleport.ts` |
 | 0236 | animate-map-tiles | 0400 | 3 | `scenes/OverworldScene.ts` |
 | 0237 | run-events-like-upstream | none | 1 | `event/engine.ts`, `event/loader.ts`, `event/registry.ts`, `session.ts`, `save.ts` |
@@ -34,7 +34,7 @@ in `public/assets/events` and `public/assets/maps`.
 | 0247 | player-look-and-camera-in-scenes | none | 1 | `event/actions/setTemplate.ts`, `event/actions/setBubble.ts`, `event/actions/changeBg.ts` |
 | 0248 | monster-storage | none | 2 | `session.ts`, `save.ts`, `scenes/StorageScene.ts` |
 | 0249 | battle-flow-against-baseline | 0242 | 2 | `scenes/CombatScene.ts`, `combat/machine.ts`, `combat/formula.ts` |
-| 0250 | title-and-menus-against-baseline | none | 2 | `scenes/TitleScene.ts`, `scenes/PartyScreen.ts`, `scenes/PauseMenuScene.ts`, `scenes/JournalScene.ts` |
+| 0250 | title-and-menus-against-baseline | none | 2 | `scenes/IntroScene.ts`, `scenes/TitleScene.ts`, `scenes/PauseMenuScene.ts`, `scenes/OptionsScene.ts`, `ui/popup.ts` |
 | 0251 | new-game-and-bedroom | 0237, 0243, 0244, 0247, 0248, 0400 | 3 | only its own data files |
 | 0252 | paper-town-scoop-intro | 0237, 0241, 0243, 0244, 0247, 0400 | 2 | only its own data files |
 | 0253 | downstairs-with-mom | 0237, 0241, 0243, 0245, 0400 | 7 | only its own data files |
@@ -45,7 +45,7 @@ in `public/assets/events` and `public/assets/maps`.
 | 0258 | evolution-screen-and-morph-items | 0239, 0242, 0257 | 6 | `scenes/EvolutionScene.ts`, `scenes/BagScene.ts`, `model/Monster.ts` |
 | 0259 | learning-and-forgetting-techniques | 0239, 0242, 0257 | 8 | `model/Monster.ts`, `scenes/BagScene.ts` |
 | 0260 | variables-and-money-in-events | 0237 | 2 | `event/actions/variableMath.ts`, `event/actions/copyVariable.ts`, `event/actions/formatVariable.ts`, `event/actions/modifyMoney.ts` |
-| 0261 | choose-a-monster-and-trade | 0242 | 3 | `scenes/PartyScreen.ts`, `event/actions/getPlayerMonster.ts`, `event/actions/removeMonster.ts` |
+| 0261 | choose-a-monster-and-trade | 0242 | 2 | `scenes/PartyScreen.ts`, `event/actions/getPlayerMonster.ts`, `event/actions/removeMonster.ts` |
 | 0262 | healing-center-and-its-bill | 0237, 0239, 0240, 0241, 0248, 0260, 0261, 0400 | 8 | `event/actions/setBill.ts`, `event/actions/modifyBill.ts`, `event/actions/setMonsterHealth.ts`, `event/actions/setMonsterStatus.ts`, `session.ts` |
 | 0263 | cotton-town | 0237, 0238, 0239, 0240, 0241, 0243, 0244, 0245, 0249, 0257, 0400 | 7 | only its own data files |
 | 0264 | all-shops | 0257 | 2 | `data/shops.ts`, `scenes/ShopScene.ts` |
@@ -106,8 +106,8 @@ Stories in one group do not depend on each other and name no shared file in comm
 depends on has landed. The groups only show what is safe, so nobody has to wait for a whole group.
 
 1. 0400, 0237, 0241, 0242, 0243, 0244, 0247, 0257
-2. 0235, 0248, 0249, 0250, 0252, 0260, 0264
-3. 0236, 0251, 0261, 0265, 0267, 0277
+2. 0235, 0248, 0249, 0250, 0252, 0260, 0261, 0264
+3. 0236, 0251, 0265, 0267, 0277
 4. 0238, 0268, 0273, 0282
 5. 0239, 0266, 0269, 0279, 0289, 0293, 0304
 6. 0240, 0245, 0258, 0270, 0294

@@ -30,5 +30,5 @@ Touches: src/game/scenes/CombatScene.ts, src/game/scenes/PickMonsterScene.ts, sr
 - [x] Four techniques and RECHARGE stand clear of the frame, and "Lv100" with the widest names stands inside the plate on both sides.
 - [x] Holding or mashing a key swaps nobody. A swap costs one turn, and none after a faint.
 - [x] `npx tsx qa/screens.ts battle` reports no fault with these steps in it, and someone looked at its pictures.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
