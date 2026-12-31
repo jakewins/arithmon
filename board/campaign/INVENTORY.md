@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 56 | 42 | 0 | 0 |
-| Events | 2449 | 2278 | 102 | 69 | 0 |
+| Maps | 98 | 54 | 44 | 0 | 0 |
+| Events | 2449 | 2276 | 104 | 69 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -138,9 +138,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_house1 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | candy_house2 | differs |  | 7 | 5 / 0 / 2 | matches |  |
 | candy_house3 | differs |  | 10 | 6 / 0 / 4 | matches |  |
-| candy_port | matches |  | 18 | 18 / 0 / 0 | matches |  |
+| candy_port | differs |  | 18 | 18 / 0 / 0 | matches |  |
 | candy_inn1 | matches |  | 13 | 13 / 0 / 0 | matches |  |
-| candy_inn2 | matches |  | 20 | 20 / 0 / 0 | matches |  |
+| candy_inn2 | differs |  | 20 | 18 / 2 / 0 | matches |  |
 | diamond_hill | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | greenwash_greenhouse | matches |  | 41 | 41 / 0 / 0 | matches |  |
 | greenwash | differs |  | 24 | 23 / 0 / 1 | matches |  |

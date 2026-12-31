@@ -55,3 +55,7 @@ With both, all sea doors between the port, the town and Route C lead both ways t
 ### With the user
 
 The words of Lyle and Bob and the bee's question are upstream's until there is an answer.
+
+## 2026-12-31: review passed
+
+See `QA.md`. One fix: Back at the bee's first question ends the talk, as upstream. The baseline was wrong there. It may land before STORY-0303.
