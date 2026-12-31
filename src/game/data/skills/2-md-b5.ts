@@ -160,9 +160,10 @@ function makeGrown(): Story {
   };
 }
 
-/** A hint would name the answer, as for 12 - 6 or 41 - 21, where 20 goes away first. */
+/** A hint would name the answer: 12 - 6, 41 - 21, where 20 goes away first, or 100 - 90, where 100 is 10 tens. */
 function isGivenAway({ whole, known, isPlus }: Story): boolean {
-  return !isPlus && [known, known - (known % 10)].includes(whole - known);
+  if (isPlus) return false;
+  return [known, known - (known % 10)].includes(whole - known) || (whole === 100 && known === 90);
 }
 
 function makeStory(): Story {
