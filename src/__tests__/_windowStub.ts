@@ -54,7 +54,7 @@ export function windowStub(zoom = 5) {
   return {
     drawn,
     dom: () => element,
-    game: { events: { on() {}, off() {} } },
+    game: { events: { on() {}, off() {}, once() {} }, loop: { rawDelta: 0 } },
     scale: { zoom },
     textures: { get: () => ({ getSourceImage: () => ({ width: 18, height: 18 }) }) },
   };

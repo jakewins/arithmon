@@ -1,6 +1,7 @@
 import { playSound } from "../../audio";
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { LETTER, OPENING_TIME, openingSize, WindowCanvas } from "./window";
+import { ignoreKeysUntilDrawn, isTooEarly } from "../../ui/keys";
+import { LETTER, OPENING_TIME, openingSize, openingStep, WindowCanvas } from "./window";
 
 // Sizes from upstream/tuxemon/states/choice_state.py and menu/theme.py, for the 256x144 screen.
 const BORDER = 6;
@@ -36,7 +37,7 @@ export class ChoiceMenu {
   private maxLetters: number;
 
   constructor(
-    scene: Phaser.Scene,
+    private scene: Phaser.Scene,
     private labels: string[],
     private canCancel = true,
   ) {
@@ -53,7 +54,8 @@ export class ChoiceMenu {
   update(dt: number, hasFocus: boolean, confirmPressed: boolean): void {
     const presses = this.presses.splice(0);
     if (this.openFor < OPENING_TIME) {
-      this.openFor += dt;
+      this.openFor += openingStep(this.scene, dt);
+      if (this.openFor >= OPENING_TIME) ignoreKeysUntilDrawn(this.scene);
     } else if (hasFocus) {
       this.repeatHeldArrow(presses.length > 0, dt);
       for (const name of presses) this.press(name);
@@ -75,6 +77,7 @@ export class ChoiceMenu {
     const onDown = (_key: Phaser.Input.Keyboard.Key, event: KeyboardEvent) => {
       if (event.repeat || handled.has(event)) return;
       handled.add(event);
+      if (isTooEarly(this.scene, event)) return;
       this.presses.push(name);
     };
     this.keys[name].on("down", onDown);

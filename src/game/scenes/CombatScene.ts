@@ -16,7 +16,7 @@ import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
-import { onMenuKey, type MenuKey } from "../ui/keys";
+import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
 import { addStatusIcon } from "../ui/statusIcons";
 import { addRangeLabel, shownPower } from "../ui/techniqueIcons";
 import type { OverworldScene } from "./OverworldScene";
@@ -668,6 +668,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   private setMenuMode(mode: MenuMode) {
     this.menuMode = mode;
+    ignoreKeysUntilDrawn(this);
 
     // As upstream, a text has the whole width while there is no menu.
     const leftW = mode === "hidden" || mode === "bag" ? WIDTH : LEFT_W;

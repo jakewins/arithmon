@@ -6,6 +6,23 @@ import type { Scene } from "phaser";
  */
 const handled = new WeakSet<KeyboardEvent>();
 
+/** When each scene drew its newest menu, by the clock of the key events. */
+const menuDrawnAt = new WeakMap<Scene, number>();
+
+/**
+ * Keys count again when the next picture is drawn. Call it when a menu opens: in a slow frame the
+ * player may press before the menu is there to see. `onKeyPress` calls it for a new screen.
+ */
+export function ignoreKeysUntilDrawn(scene: Scene): void {
+  menuDrawnAt.set(scene, Infinity);
+  scene.game.events.once("postrender", () => menuDrawnAt.set(scene, performance.now()));
+}
+
+/** The key was pressed before the player could see the menu that it would go to. */
+export function isTooEarly(scene: Scene, event: KeyboardEvent): boolean {
+  return event.timeStamp < (menuDrawnAt.get(scene) ?? 0);
+}
+
 /**
  * Calls `handle` once for each key press, also in slow frames. A held key repeats: check `event.repeat`.
  * The repeats of a key that was already down when the screen opened do not count.
@@ -18,10 +35,12 @@ export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void)
   const listener = (event: KeyboardEvent) => {
     if (handled.has(event)) return;
     handled.add(event);
+    if (isTooEarly(scene, event)) return;
     if (event.repeat && !pressedHere.has(event.keyCode)) return;
     pressedHere.add(event.keyCode);
     handle(event);
   };
+  ignoreKeysUntilDrawn(scene);
   const keyboard = scene.input.keyboard!;
   keyboard.on("keydown", listener);
   return () => keyboard.off("keydown", listener);
@@ -30,7 +49,7 @@ export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void)
 /** Calls `handle` for the keys that talk to people and turn pages. A held key is one press, as upstream. */
 export function onInteractKey(scene: Scene, handle: () => void): void {
   const press = (event: KeyboardEvent) => {
-    if (!event.repeat) handle();
+    if (!event.repeat && !isTooEarly(scene, event)) handle();
   };
   for (const key of ["SPACE", "Z", "ENTER"]) scene.input.keyboard!.on(`keydown-${key}`, press);
 }

@@ -2,9 +2,9 @@ import { debugBridge } from "../../debug";
 import { t } from "../../i18n";
 import { MONSTERS } from "../../data/monsters";
 import { SCREEN_H, SCREEN_W } from "../../screen";
-import { ARROW_KEYS, KeyHold, onMenuKey, type MenuKey } from "../../ui/keys";
+import { ARROW_KEYS, ignoreKeysUntilDrawn, KeyHold, onMenuKey, type MenuKey } from "../../ui/keys";
 import type { Direction } from "../types";
-import { OPENING_TIME, openingSize, WindowCanvas, type Rect } from "./window";
+import { OPENING_TIME, openingSize, openingStep, WindowCanvas, type Rect } from "./window";
 
 // Sizes from baseline/ui/choose-monster, for the 256x144 screen.
 const LETTER = 4;
@@ -57,7 +57,10 @@ export class MonsterChoice {
   }
 
   update(dt: number): void {
-    this.openFor += dt;
+    if (this.openFor < OPENING_TIME) {
+      this.openFor += openingStep(this.scene, dt);
+      if (this.openFor >= OPENING_TIME) ignoreKeysUntilDrawn(this.scene);
+    }
     if (this.arrowHold.update(dt) >= REPEAT_DELAY) this.move(this.heldArrow);
     const state = `${Math.min(this.openFor, OPENING_TIME)} ${this.column} ${this.row}`;
     this.canvas.paint(state, (zoom) => this.draw(zoom));

@@ -23,6 +23,14 @@ export interface Rect {
   h: number;
 }
 
+/**
+ * Seconds since the last frame, to open a window. Phaser's `dt` is too small when frames get slow:
+ * a window took 2 seconds to open, and took no key in that time. 0 for a key press between frames.
+ */
+export function openingStep(scene: Phaser.Scene, dt: number): number {
+  return dt === 0 ? 0 : Math.max(dt, scene.game.loop.rawDelta / 1000);
+}
+
 /** How large a window is while it opens, from 0.01 to 1. As upstream's PopInClamped. */
 export function openingSize(openFor: number): number {
   const progress = 1 - (1 - Math.min(1, openFor / OPENING_TIME)) ** 5;

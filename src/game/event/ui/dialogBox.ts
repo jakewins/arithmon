@@ -1,5 +1,5 @@
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { LETTER, OPENING_TIME, WindowCanvas, type Rect } from "./window";
+import { LETTER, OPENING_TIME, openingStep, WindowCanvas, type Rect } from "./window";
 
 // Sizes from upstream/tuxemon/ui/dialogue.py, for the 256x144 screen.
 const BOX_W = SCREEN_W * 0.8;
@@ -151,7 +151,7 @@ export class DialogBox {
 
     if (this.openFor < OPENING_TIME) {
       // Upstream loses letters if the player presses now. We wait until the box is open.
-      this.openFor += dt;
+      this.openFor += openingStep(this.scene, dt);
     } else if (this.pageIndex >= this.pages.length) {
       this.isDone = true;
       return;

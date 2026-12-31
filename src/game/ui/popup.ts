@@ -1,7 +1,8 @@
 import type { Scene } from "phaser";
 import { playSound } from "../audio";
+import { onSceneEvent } from "../sceneEvents";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import type { MenuKey } from "./keys";
+import { ignoreKeysUntilDrawn, type MenuKey } from "./keys";
 import { addText, SMALL, withWrap } from "./textStyle";
 
 // The windows of the menus. Sizes are measured in the baselines below baseline/ui.
@@ -68,12 +69,15 @@ export function openWindow(
     border.setSize(width, height);
   };
   resize(OPENING_SIZE);
-  scene.tweens.addCounter({
-    from: OPENING_SIZE,
-    to: 1,
-    duration: OPENING_MS,
-    onUpdate: (tween) => resize(tween.getValue() ?? 1),
-    onComplete: onOpen,
+  // By the clock. A tween runs late when frames get slow, and keys are lost until the window is open.
+  const openedAt = performance.now();
+  const stopGrowing = onSceneEvent(scene, "update", () => {
+    const share = Math.min(1, (performance.now() - openedAt) / OPENING_MS);
+    resize(OPENING_SIZE + share * (1 - OPENING_SIZE));
+    if (share < 1) return;
+    stopGrowing();
+    ignoreKeysUntilDrawn(scene);
+    onOpen();
   });
   return scene.add.container(0, 0, [border, background]);
 }
