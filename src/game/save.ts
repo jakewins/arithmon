@@ -1,4 +1,5 @@
 import {
+  battleCount,
   session,
   resetSession,
   type BattleResult,
@@ -322,10 +323,9 @@ function correctFirstFight(player: GameSession["player"], results: BattleResult[
 
 /** The first Omnichannel gave the cure at its door. The real one needs what Looten in Greenwash leaves behind. */
 function takeBackFalseCure({ gameVariables }: GameSession["player"], results: BattleResult[]) {
-  const isLootenBeaten = results.some(
-    ({ opponent, outcome }) => opponent === "spyder_greenwash_looten" && outcome === "won",
-  );
-  if (!isLootenBeaten) gameVariables.remove("hospitalcure");
+  if (battleCount(results, "spyder_greenwash_looten", "won") === 0) {
+    gameVariables.remove("hospitalcure");
+  }
 }
 
 /** Older versions had the cure in the hospital, but it did nothing. Nobody can take it twice. */

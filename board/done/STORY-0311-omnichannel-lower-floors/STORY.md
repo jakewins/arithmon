@@ -85,6 +85,6 @@ What a builder should know: the Enforcer (Rabbitosaur 35), Schwartz (two at 35) 
 - [x] Before the cure the player is thrown out to the right tile in Cotton Town.
 - [x] The PC lowers the screens on both floors for good.
 - [x] The nurse gives the pass once.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

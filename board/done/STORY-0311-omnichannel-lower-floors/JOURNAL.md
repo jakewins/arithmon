@@ -19,9 +19,9 @@ The hall was made by hand, with texts of our own. It is upstream's now, by `scri
 | map/spyder_omnichannel1            | B1 to B9          |                    |                                                                                                    |
 | map/spyder_omnichannel2            | B1 to B10         |                    | B5: the places by keys, the ways from them by the map. B10: 157 steps counted, running, 9 machines |
 | event/omnichannel-screens          | B1 to B4          | B5: see the lift   | B5: floors 3 and 4 with one forced wild monster each at most                                       |
-| battle/spyder_omnichannel_enforcer | B1 to B3, most B4 | B4: not healed     |                                                                                                    |
+| battle/spyder_omnichannel_enforcer | B1 to B4          |                    |                                                                                                    |
 
-- **Not healed**: after a loss the party wakes without health, at the place stored last. That is so in the whole game, not only here.
+- **Waking after a loss**, as upstream: in a clinic without health, so the nurse has to heal; at any other stored place, such as the cafe of Cotton Town, healed. Played after a loss to the Enforcer (review).
 - **Walkability**, `qa/walkability.ts --live 4`: no differences in both states of the hall and on the second floor. For the hall add `--from 2,12`: the check starts on the Enforcer's tile, and
   then counts him as one difference.
 - **`qa/interactables.ts`**: hall 8 work, second floor 3, none fails; it named 8 failures before. The nurse is not checked by it, as the screen is up. She was played by keys.
@@ -79,3 +79,7 @@ In one go without healing: the three trainers, then with the 50 steps from the P
 |       | 5       | 100            | 100              | 100                 |
 
 Nobody must do it in one go: each trainer stays beaten, and the way out is open between them.
+
+## 2026-12-31: review passed
+
+See `QA.md`. The review corrected the lines on waking after a loss, and `takeBackFalseCure` uses `battleCount`.
