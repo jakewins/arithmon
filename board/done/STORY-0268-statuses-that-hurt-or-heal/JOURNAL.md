@@ -115,3 +115,12 @@ monster with 300 health lost 75.
 - A choice of ours: in upstream's code the burn would first replace the old status, such as sleep, and then go. Here the old one stays.
 - The reasons for the two simulations (STORY-0267) are right: the review's script gives 62/59/60 with "always the strongest"
   and 52/49/50 as it was, and 57 against the Billie of the game.
+
+## 2026-12-31: on `main` with STORY-0246
+
+- Rebased on `main` d0db69b8. Conflicts by hand in `Monster.ts`, `save.ts`, `formula.test.ts` and `save.test.ts`. The tests of
+  techniques and statuses use `PLAIN_TRAITS`, because they need fixed stats. The branch from before is `keep/moves-before-squash`.
+- A save now names a lasting status in `lastingStatus`, and no longer in `status`. An older version, in another tab or after
+  going back, reads `status` and stopped in battle at `poison`, which it does not know. Now it loads the monster without a status.
+- An older version also leaves out nine new techniques: Demiurge, Hawk, Lock Horns, Panjandrum, Ring, Scope, Snowball, Struggle and Ubuntu.
+- Won at level 7 with two helpers, always the strongest technique, 4000 battles each: Billie 66, Roddick 61, Marion 66, Bobette 65.
