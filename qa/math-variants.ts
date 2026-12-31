@@ -113,8 +113,9 @@ function wrongAnswer(widget: ProblemWidget): string {
     case "comparison":
       return widget.options.answer === ">" ? "1" : "0";
     case "number-line": {
-      const { range, answer } = widget.options;
-      return String(answer === range[0] ? range[1] : range[0]);
+      // A marker that is still at its start is not always accepted.
+      const { range, start = range[0], answer } = widget.options;
+      return String(range.find((end) => end !== answer && end !== start));
     }
   }
 }

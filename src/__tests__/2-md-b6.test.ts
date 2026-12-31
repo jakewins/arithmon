@@ -31,7 +31,7 @@ function hintFaults({ question, variant, hints, answer, line }: Problem): string
     ...falseStatements(hint, String(answer)),
     ...textFaults(hint),
     ...hint.split("\n").filter((row) => !row || countLines(row) > 1),
-    ...(hint.split("\n").length > 3 ? [`${hint} is too long`] : []),
+    ...(hint.split("\n").length > 4 ? [`${hint} is too long`] : []),
   ]);
   if (!text.includes(`Each small mark is ${line.step}.`)) faults.push("wrong size of the marks");
   const last = variant === "place" ? `= ${answer}.\nThe jump from 0` : `The answer is ${answer}.`;
@@ -96,11 +96,30 @@ describe("2.MD.B.6 problem generator", () => {
     expect(shows.flatMap(showFaults).slice(0, 3)).toEqual([]);
   });
 
-  it("does not ask for a landing place or a number with a label, or after a hidden one", () => {
+  it("does not ask for a landing place or a number with a label", () => {
     const faulty = PROBLEMS.filter(
       ({ variant, line, answer }) =>
-        ["place", "landing"].includes(variant) && (answer % line.labelStep === 0 || answer > 90),
+        ["place", "landing"].includes(variant) && answer % line.labelStep === 0,
     );
+    expect(faulty.slice(0, 3)).toEqual([]);
+  });
+
+  it("never goes to 90 or 95, where the line has no label", () => {
+    const faulty = PROBLEMS.filter(({ question, options, jump, hints }) => {
+      const places = [options?.start, options?.answer, jump?.from, jump?.to];
+      return /\b9[05]\b/.test([question, ...hints, ...places].join(" "));
+    });
+    expect(faulty.slice(0, 3)).toEqual([]);
+  });
+
+  it("names the answer only in the last hint", () => {
+    const faulty = PROBLEMS.filter(({ variant, hints, answer }) => {
+      const early = hints
+        .slice(0, -1)
+        .join("\n")
+        .replace(/Each small mark is \d+/, "");
+      return variant !== "place" && new RegExp(`\\b${answer}\\b`).test(early);
+    });
     expect(faulty.slice(0, 3)).toEqual([]);
   });
 });

@@ -45,3 +45,7 @@ Median problem, and 10 to 90% of 300 players, with STORY-0540 in the game:
 - Nine planted faults. One was not found at first (wrong tens in the new hundred). A check for it was added, and it now fails.
 - Radio, 60,000 problems: each rank of the right answer has 23-27% in every kind.
 - `qa/math-variants.ts 2.NBT.B.6`: 0 of 8 have faults. The longest question is one line. Looked at the four kinds, typed and picked, at 256 by 144 with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.NBT.B.6-` with `three`, `three_with_pair`, `four_with_pair` or `four_with_two_pairs`.
+
+## 2026-12-31: Review passed
+
+The checks are in `QA.md`. **Changed in the review:** "Now there is 1 hundred and 2 tens", not "are". The words are shared with STORY-0538, where there are always 2 hundreds or more. `textFaults` now finds "there are 1" also inside a sentence. 8,000 problems of each of the 34 skills have no other fault of that kind.

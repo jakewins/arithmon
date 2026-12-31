@@ -44,9 +44,7 @@ function hintFaults({ question, hints, numbers, answer }: Problem): string[] {
     faults.push("does not end at the answer");
   const newHundred = hints
     .join("\n")
-    .match(
-      /is (\d+) tens\.\nThat is a new hundred\.\nNow there are 1 hundred\nand (\d|no) tens?\./,
-    );
+    .match(/is (\d+) tens\.\nThat is a new hundred\.\nNow there is 1 hundred\nand (\d|no) tens?\./);
   const [, tens, left] = newHundred ?? [];
   if (answer > 99 && (Number(tens) * 10 !== answer || (Number(left) || 0) !== Number(tens) - 10))
     faults.push("is wrong about the new hundred");

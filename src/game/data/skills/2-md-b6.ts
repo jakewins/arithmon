@@ -25,18 +25,28 @@ function pickLine(): LineScale {
   return roll < 0.3 ? LINE_20 : roll < 0.6 ? LINE_50 : LINE_100;
 }
 
-/** A mark from `min` to `max`. */
-function pickStop({ step }: LineScale, min: number, max: number): number {
-  return randInt(Math.ceil(min / step), Math.floor(max / step)) * step;
+/** 90 has no room for its label on the long line, so no problem or hint has 90 or 95. */
+function isHardToFind(n: number): boolean {
+  return n === 90 || n === 95;
 }
 
-/** A mark without a label below it. 90 has no room for its label, so 95 would be hard to find. */
+/** A mark from `min` to `max`. */
+function pickStop({ step }: LineScale, min: number, max: number): number {
+  for (;;) {
+    const n = randInt(Math.ceil(min / step), Math.floor(max / step)) * step;
+    if (!isHardToFind(n)) return n;
+  }
+}
+
+/** A mark without a label below it. */
 function pickSmallMark(line: LineScale): number {
   for (;;) {
     const n = pickStop(line, line.step, line.range[1]);
-    if (n % line.labelStep !== 0 && n < 90) return n;
+    if (n % line.labelStep !== 0) return n;
   }
 }
+
+const TELL_TO_MOVE = "Move the yellow marker.";
 
 function tellMarks({ step }: LineScale): string {
   return `Each small mark is $${step}$.`;
@@ -51,26 +61,26 @@ function splitJump({ step }: LineScale, start: number, change: number, isPlus: b
 }
 
 /** 35 is one small mark after 30. */
-function countMarks({ step, labelStep }: LineScale, n: number): { label: number; more: string } {
+function countMarks({ step, labelStep }: LineScale, n: number): { label: number; marks: string } {
   const marks = (n % labelStep) / step;
   return {
     label: n - (n % labelStep),
-    more: `$${marks}$ small mark${marks === 1 ? "" : "s"} more`,
+    marks: `$${marks}$ small mark${marks === 1 ? "" : "s"}`,
   };
 }
 
 function makePlace(): Task {
   const line = pickLine();
   const answer = pickSmallMark(line);
-  const { label, more } = countMarks(line, answer);
-  const go = label === 0 ? `Start at $0$.\nGo ${more}.` : `Go to $${label}$.\nThen ${more}.`;
+  const { label, marks } = countMarks(line, answer);
+  const go = label === 0 ? `Start at $0$.\nGo ${marks}.` : `Go to $${label}$.\nThen ${marks} more.`;
   return {
     variant: "place",
     text: `Place $${answer}$ on the number line.`,
     answer,
     widget: { type: "number-line", options: { ...line, showsJump: true, answer } },
     hints: [
-      tellMarks(line),
+      `${TELL_TO_MOVE}\n${tellMarks(line)}`,
       go,
       `$${label} + ${answer - label} = ${answer}$.\nThe jump from $0$ is $${answer}$ long.`,
     ],
@@ -86,11 +96,14 @@ function makeShow(isPlus: boolean): Task {
     const start = pickStop(line, least, end);
     const change = pickStop(line, least, line.step === 1 ? 9 : end);
     const answer = isPlus ? start + change : start - change;
-    if (answer <= 0 || answer > end || answer === change) continue;
-
-    const sign = isPlus ? "+" : "-";
+    if (answer <= 0 || answer > end) continue;
     const parts = splitJump(line, start, change, isPlus);
     const middle = isPlus ? start + parts[0] : start - parts[0];
+    // No hint before the last may name the answer.
+    if ([change, ...parts].includes(answer)) continue;
+    if ([middle, answer].some(isHardToFind)) continue;
+
+    const sign = isPlus ? "+" : "-";
     const toTen = line.step === 1 ? ` to get to $${middle}$` : "";
     const jumps =
       parts.length === 1
@@ -106,7 +119,7 @@ function makeShow(isPlus: boolean): Task {
       answer,
       widget: { type: "number-line", options: { ...line, showsJump: true, start, answer } },
       hints: [
-        `Start at $${start}$.\n${isPlus ? "Plus goes to the right" : "Minus goes to the left"}.\n${tellMarks(line)}`,
+        `${TELL_TO_MOVE}\nIt starts at $${start}$.\n${isPlus ? "Plus goes to the right" : "Minus goes to the left"}.\n${tellMarks(line)}`,
         ...jumps,
         `$${from} ${sign} ${last} = ${answer}$.\nThe answer is $${answer}$.`,
       ],
@@ -123,11 +136,13 @@ function makeLength(startsAtZero: boolean): Task {
     const from = startsAtZero ? 0 : pickStop(line, line.step, end);
     const to = pickStop(line, from + least, end);
     const answer = to - from;
-    if (to <= from || to > end || answer < least || answer === from) continue;
+    if (to <= from || to > end || answer < least) continue;
     if (line.step === 1 && !startsAtZero && answer > 9) continue;
 
     const parts = splitJump(line, from, answer, true);
     const middle = from + parts[0];
+    if (!startsAtZero && [from, middle].includes(answer)) continue;
+    if ([middle, answer].some(isHardToFind)) continue;
     const ends = `The jump starts at $${from}$.\nIt lands at $${to}$.`;
     const hints = startsAtZero
       ? [
@@ -164,7 +179,7 @@ function makeLanding(): Task {
     const to = pickSmallMark(line);
     const from = pickStop(line, 0, end);
     if (Math.abs(to - from) < 3 * line.step) continue;
-    const { label, more } = countMarks(line, to);
+    const { label, marks } = countMarks(line, to);
     return {
       variant: "landing",
       text: "Where does the jump land?",
@@ -172,7 +187,10 @@ function makeLanding(): Task {
       figure: { type: "number-line", ...line, jump: { from, to } },
       hints: [
         `Look at the arrow.\n${tellMarks(line)}`,
-        `It lands after $${label}$.\nCount ${more}.`,
+        // The number of marks from 0 on the short line would be the answer.
+        label === 0
+          ? "Start at $0$.\nCount the small marks."
+          : `It lands after $${label}$.\nCount ${marks} more.`,
         `$${label} + ${to - label} = ${to}$.\nThe answer is $${to}$.`,
       ],
     };

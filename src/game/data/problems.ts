@@ -50,7 +50,7 @@ export interface LineScale {
 export interface NumberLineWidget {
   type: "number-line";
   options: LineScale & {
-    /** Draws a jump from the start to the marker. */
+    /** Draws a jump from the start to the marker. The start is never the answer. */
     showsJump?: boolean;
     /** Where the marker starts. The left end if not given. */
     start?: number;

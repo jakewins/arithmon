@@ -45,3 +45,15 @@ Median problem, and 10 to 90% of 300 players:
 - `qa/math-keys.ts`: all 40 cases pass.
 - `qa/math-variants.ts 2.MD.B.6`: 0 of 6 have faults. The script now knows that a number line has labels while a hint is open. The skills that already had a number line have no faults either. Looked at the six kinds at 256 by 144, with every hint and a wrong answer, and at the skill screen. At 1024 by 600: `qa/screenshots/math-2.MD.B.6-` with `place`, `show_plus`, `show_minus`, `length`, `length_from_0` or `landing`.
 - The limits of `skilltree.test.ts` hold with a longest wait of 80, with 34 and with all 37 skills.
+
+## 2026-12-31: Review passed
+
+The checks are in `QA.md`. **Changed in the review** (the examples under "Hints" above are from before):
+
+- **No problem or hint has 90 or 95.** The label 90 has no room beside 100. Leaving the numbers out is simpler than a line that looks different from that of the older skills.
+- **SUBMIT before the marker has moved does nothing**, as with an empty box. It was a wrong answer. Only for lines with a jump: there the start is never the answer.
+- **The first hint says "Move the yellow marker."** Nothing told the player that the marker is what shows the answer.
+- **The answer is only in the last hint.** Not "Now jump 5 more" when the answer is 5, "First go to 15" when it is 15, or "Count 3 small marks" from 0.
+- "Go 1 small mark" from 0, without "more".
+
+Six planted faults in the first and fourth point each made a test fail. `qa/math-keys.ts` has a case for SUBMIT without a move. `qa/math-variants.ts` no longer answers with the start.

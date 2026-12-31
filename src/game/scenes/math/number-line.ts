@@ -141,6 +141,8 @@ export function createNumberLine(
   scene.input.on("pointerupoutside", stopDragging);
 
   function submit() {
+    // No jump yet is like an empty box, and never the answer.
+    if (showsJump && value === start) return;
     const result = host.submit(value);
     if (!result) return;
     marker.setFillStyle(result.correct ? 0x44cc44 : 0xcc4444);

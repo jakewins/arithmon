@@ -171,6 +171,15 @@ const CASES: KeyCase[] = [
     answer: 3,
   },
   {
+    name: "number line with a jump, not sent before the marker moves",
+    widget: {
+      type: "number-line",
+      options: { range: [0, 20], step: 1, labelStep: 5, showsJump: true, start: 8, answer: 13 },
+    },
+    keys: ["Enter", "ArrowUp", "Enter"],
+    answer: 13,
+  },
+  {
     name: "keys that close a hint",
     widget: NUMERIC,
     keys: ["2", "h", "Enter*4", "9", "Enter"],
