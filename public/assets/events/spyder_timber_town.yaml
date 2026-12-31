@@ -381,3 +381,21 @@ events:
     actions:
       - translated_dialog spyder_river_captain2
       - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
+  Stop! - Scoop:
+    x: 29
+    y: 23
+    conditions:
+      - is char_at player
+      - not variable_set timberdantewarn:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - pathfind spyder_dante,29,25
+      - translated_dialog spyder_timber_dante2
+      - add_item app_contacts
+      - translated_dialog app_contacts,,center,center,center
+      - add_contacts player,spyder_papertown_mom,family,100
+      - add_contacts player,spyder_dante,friend,80
+      - set_variable timberdantewarn:yes
+      - unlock_controls
+      - pathfind spyder_dante,24,31

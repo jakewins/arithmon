@@ -80,6 +80,7 @@ import "./actions/loadYaml";
 import "./actions/modifyMoney";
 import "./actions/setEconomy";
 import "./actions/setBill";
+import "./actions/addContacts";
 import "./actions/addTracker";
 import "./actions/tuneRadio";
 import "./conditions/moneyIs";

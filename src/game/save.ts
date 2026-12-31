@@ -3,6 +3,7 @@ import {
   resetSession,
   type BattleResult,
   type GameSession,
+  type PlayerState,
   type SkillState,
 } from "./session";
 import { cutMusic } from "./audio";
@@ -12,6 +13,7 @@ import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kenne
 import { DEFAULT_BALL, Monster, type MonthDay } from "./model/Monster";
 import { START_BOND, type Acquisition } from "./model/bond";
 import type { Plague } from "./model/plague";
+import { DANTES_CONTACTS, type Contact } from "./contacts";
 import type { StepTracker } from "./model/steps";
 import { PLAIN_TRAITS, traitsForOldMonster, type RaisedStats, type Traits } from "./model/traits";
 import { applyStatus, lastingStatus } from "./combat/statusHandler";
@@ -130,6 +132,8 @@ interface SaveData {
   missions?: string[];
   /** Not in saves from before the phone worked. */
   seenTowns?: string[];
+  /** Not in saves from before the contacts app. */
+  contacts?: Contact[];
   kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
 }
 
@@ -349,6 +353,11 @@ function townsFromOldSave({ player, location, faintTeleport, battleResults = [] 
   ];
 }
 
+/** An older version drops the contacts but keeps the app, and Dante comes only once. */
+function contactsFromOldSave({ inventory, steps }: PlayerState): Contact[] {
+  return inventory.has("app_contacts") ? DANTES_CONTACTS.map((c) => ({ ...c, steps })) : [];
+}
+
 /** Write the session to a slot. False if the browser refused it; then the slot is as before. */
 export function saveGame(slot: number, location: SavedLocation, screenshot?: string): boolean {
   const p = session.player;
@@ -383,6 +392,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     },
     battleResults: session.battleResults,
     seenTowns: session.seenTowns,
+    contacts: session.contacts,
     bank: session.bank,
     missions: session.missions,
     bills: session.bills,
@@ -534,6 +544,7 @@ export function loadGame(slot: number): boolean {
   session.battleResults = parts.battleResults;
   session.npcBags = parts.npcBags;
   session.seenTowns = data.seenTowns ?? townsFromOldSave(data);
+  session.contacts = data.contacts ?? contactsFromOldSave(p);
   session.bank = data.bank ?? 0;
   session.missions = data.missions ?? [];
   session.bills = data.bills ?? {};

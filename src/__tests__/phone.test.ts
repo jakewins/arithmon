@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { transactions, transfer } from "../game/bank";
+import { weakenContacts, type Contact } from "../game/contacts";
 import { broadcast, stationSignal } from "../game/data/radio";
 import { loadPO, t } from "../game/i18n";
 import { session } from "../game/session";
@@ -36,6 +37,43 @@ describe("the bank", () => {
     expect(account()).toEqual([400, 250, { bill_cathedral: 20 }]);
     transfer("e_pay", 200, "bill_cathedral");
     expect(account()).toEqual([400, 230, {}]);
+  });
+});
+
+/** Seen upstream: baseline/ui/phone-contacts, `capture.py steps`. Steps when the app opens, Mom's strength, Dante's. */
+const SEEN = [
+  [499, 100, 80],
+  [500, 100, 80],
+  [25_000, 100, 80],
+  [25_500, 100, 80],
+  [50_000, 100, 80],
+  [50_500, 100, 80],
+  [101_000, 99, 79],
+  [151_500, 98, 78],
+  [1_000_000, 90, 61],
+];
+
+describe("the strength of a contact", () => {
+  const contact = (relation: string, strength: number): Contact => ({
+    slug: relation,
+    relation,
+    strength,
+    steps: 0,
+  });
+
+  it("falls when the app opens after many steps", () => {
+    const contacts = [contact("family", 100), contact("friend", 80)];
+    const seen = SEEN.map(([walked]) => {
+      weakenContacts(contacts, walked);
+      return [walked, ...contacts.map((c) => c.strength)];
+    });
+    expect(seen).toEqual(SEEN);
+  });
+
+  it("is never below 0", () => {
+    const contacts = [contact("family", 100), contact("friend", 80), contact("rival", 3)];
+    weakenContacts(contacts, 100_000_000);
+    expect(contacts.map((c) => c.strength)).toEqual([0, 0, 0]);
   });
 });
 

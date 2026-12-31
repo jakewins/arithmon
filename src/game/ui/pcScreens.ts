@@ -37,6 +37,8 @@ export class FirstLook {
   }
 }
 
+const FRAME_GAP = { x: 5.6, y: 2.8 };
+
 /** A screen with its own keys. It takes none before the player had time to see it. */
 export abstract class PcScreen {
   protected canvas: WindowCanvas;
@@ -102,6 +104,18 @@ export abstract class PcScreen {
 
   protected centered(text: string, middle: number, y: number, letter: number, zoom: number): void {
     this.text(text, middle - (text.length * letter) / 2, y, letter, zoom);
+  }
+
+  /** The cursor on a page of the phone: around small letters, of this width. */
+  protected frame(width: number, middle: number, y: number, zoom: number): void {
+    const px = (length: number) => Math.round(length * zoom);
+    const area = {
+      x: px(middle - width / 2 - FRAME_GAP.x),
+      y: px(y - FRAME_GAP.y),
+      w: px(width + 2 * FRAME_GAP.x),
+      h: px(SMALL_LETTER + 2 * FRAME_GAP.y),
+    };
+    this.canvas.outline(BLACK, area, zoom);
   }
 }
 

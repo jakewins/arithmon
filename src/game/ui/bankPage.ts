@@ -3,13 +3,11 @@ import { playSound } from "../audio";
 import { t } from "../i18n";
 import { SCREEN_W } from "../screen";
 import type { ArrowKey } from "./keys";
-import { BLACK, HEADING_LETTER, MOVE_SOUND, PcScreen, SCREEN, SMALL_LETTER } from "./pcScreens";
+import { HEADING_LETTER, MOVE_SOUND, PcScreen, SCREEN, SMALL_LETTER } from "./pcScreens";
 
 const MIDDLE_Y = 73;
 const LINE_H = 8;
 const BUTTON_H = 13;
-/** From a button's text to the frame around it. */
-const GAP = { x: 5.6, y: 2.8 };
 
 /** The bank app: lines about the money, and buttons below. From baseline/ui/phone-banking. */
 export class BankPage<Button extends string> extends PcScreen {
@@ -53,19 +51,8 @@ export class BankPage<Button extends string> extends PcScreen {
     for (const [i, button] of this.buttons.entries()) {
       const label = t(button).toUpperCase();
       this.centered(label, middle, y, SMALL_LETTER, zoom);
-      if (i === this.selected) this.drawFrame(label.length * SMALL_LETTER, y, zoom);
+      if (i === this.selected) this.frame(label.length * SMALL_LETTER, middle, y, zoom);
       y += BUTTON_H;
     }
-  }
-
-  private drawFrame(width: number, y: number, zoom: number): void {
-    const px = (length: number) => Math.round(length * zoom);
-    const area = {
-      x: px((SCREEN_W - width) / 2 - GAP.x),
-      y: px(y - GAP.y),
-      w: px(width + 2 * GAP.x),
-      h: px(SMALL_LETTER + 2 * GAP.y),
-    };
-    this.canvas.outline(BLACK, area, zoom);
   }
 }

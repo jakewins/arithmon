@@ -520,6 +520,24 @@ describe("saves", () => {
       expect(session.missions).toEqual([]);
     });
 
+    it("come back with the contacts, and with Dante's two if an older version dropped them", () => {
+      const mom = { slug: "spyder_papertown_mom", relation: "family", strength: 99, steps: 500 };
+      session.contacts = [mom];
+      load(() => (session.contacts = []));
+      expect(session.contacts).toEqual([mom]);
+      load((save) => delete save.contacts);
+      expect(session.contacts).toEqual([]);
+      load((save) => {
+        delete save.contacts;
+        save.player.steps = 700;
+        save.player.inventory = { app_contacts: 1 };
+      });
+      expect(session.contacts).toEqual([
+        { slug: "spyder_papertown_mom", relation: "family", strength: 100, steps: 700 },
+        { slug: "spyder_dante", relation: "friend", strength: 80, steps: 700 },
+      ]);
+    });
+
     it("stay in a save, in their order", () => {
       session.seenTowns = ["leather_town", "cotton_town"];
       expect(load(() => {})).toEqual(["leather_town", "cotton_town"]);

@@ -60,6 +60,7 @@ function makeSession(): GameSession {
     npcBags: new Map(),
     shopStock: {},
     seenTowns: [],
+    contacts: [],
     bank: 0,
     missions: [],
     bills: {},

@@ -3,6 +3,7 @@ import type { GameVariables } from "./event/types";
 import { type Inventory, createInventory } from "./item/inventory";
 import { type Kennels, SHELTER, storeMonster } from "./model/kennels";
 import { Monster, PARTY_LIMIT } from "./model/Monster";
+import type { Contact } from "./contacts";
 import type { StepTracker } from "./model/steps";
 import { type MonsterRegistry, createMonsterRegistry, markCaught } from "./model/monsterRegistry";
 
@@ -101,6 +102,8 @@ export interface GameSession {
   shopStock: Record<string, number>;
   /** Towns that the map of the phone names, as upstream's slugs, the first seen first. */
   seenTowns: string[];
+  /** In the phone's app, the first added first. */
+  contacts: Contact[];
   /** Money in the bank, which the phone moves to and from the wallet. */
   bank: number;
   /** Slugs of the missions that the player was given, also when they are done. */
@@ -183,6 +186,7 @@ function createSession(): GameSession {
     npcBags: new Map(),
     shopStock: {},
     seenTowns: [],
+    contacts: [],
     bank: 0,
     missions: [],
     bills: {},

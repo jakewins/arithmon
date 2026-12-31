@@ -1242,8 +1242,26 @@ spyder_timber_town:
           - translated_dialog spyder_river_captain2
           - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
   "Stop! - Scoop":
-    because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."
-    story: STORY-0415
+    because: "Upstream leaves the controls free while Dante comes, so who holds UP goes through the door without the warning and the app. Ours locks them, and notes the scene before Dante walks back."
+    instead:
+      "Stop! - Scoop":
+        x: 29
+        y: 23
+        conditions:
+          - is char_at player
+          - not variable_set timberdantewarn:yes
+        actions:
+          - char_stop player
+          - lock_controls
+          - pathfind spyder_dante,29,25
+          - translated_dialog spyder_timber_dante2
+          - add_item app_contacts
+          - translated_dialog app_contacts,,center,center,center
+          - add_contacts player,spyder_papertown_mom,family,100
+          - add_contacts player,spyder_dante,friend,80
+          - set_variable timberdantewarn:yes
+          - unlock_controls
+          - pathfind spyder_dante,24,31
   Seen Timber 1:
     because: "It opens the boat to this town, which the story of the town must check first."
     story: STORY-0297

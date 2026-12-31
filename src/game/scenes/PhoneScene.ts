@@ -3,9 +3,11 @@ import { t } from "../i18n";
 import { getInventoryItems } from "../item/inventory";
 import type { ItemDef } from "../item/item";
 import { transactions, transfer, type Transaction } from "../bank";
+import { weakenContacts } from "../contacts";
 import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { BankPage } from "../ui/bankPage";
+import { ContactsPage } from "../ui/contactsPage";
 import { NumberPicker } from "../ui/pcScreens";
 import { PhoneHome, TownMap } from "../ui/phoneScreens";
 import { ViewScene } from "../ui/views";
@@ -20,6 +22,7 @@ export class PhoneScene extends ViewScene implements DebugStateProvider {
   private apps: Record<string, () => Promise<void>> = {
     app_banking: () => this.openBank(),
     app_map: () => this.openMap(),
+    app_contacts: () => this.openContacts(),
   };
 
   constructor() {
@@ -105,6 +108,20 @@ export class PhoneScene extends ViewScene implements DebugStateProvider {
     if (amount === "back") return false;
     transfer(transaction, amount, bill);
     return true;
+  }
+
+  /** Upstream's list of calls has no answer for anybody in the campaign. */
+  private async openContacts(): Promise<void> {
+    const { contacts, player } = session;
+    weakenContacts(contacts, player.steps);
+    const page = this.open(new ContactsPage(this, contacts));
+    for (;;) {
+      const chosen = await this.result(page);
+      if (chosen === "back") break;
+      const call = `${t("action_call")} ${t(contacts[chosen].slug).toUpperCase()}`;
+      if ((await this.askLabels([call])) !== undefined) await this.say(t("phone_no_answer"), true);
+    }
+    this.close(page);
   }
 
   private async openMap(): Promise<void> {
