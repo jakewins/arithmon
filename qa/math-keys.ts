@@ -70,7 +70,8 @@ const BOX_KEYS: [ProblemWidget, string, string][] = [
   [THREE_BOXES, "7 Enter Enter 0 Enter 6 Enter", "7,0,6"],
   // A held Enter goes on by one box only.
   [THREE_BOXES, "7 Enter*5 0 Enter*5 6 Enter*5", "7,0,6"],
-  [THREE_BOXES, "7 h Tab*3 Tab 0 h Enter*3 Enter 6 Enter", "7,0,6"],
+  // The second tap on a hint does not go on to the next box (STORY-0551).
+  [THREE_BOXES, "7 h Tab*3 Tab 0 h Enter*3 Enter Tab 6 Enter", "7,0,6"],
 ];
 const NUMBER_LINE: ProblemWidget = {
   type: "number-line",
