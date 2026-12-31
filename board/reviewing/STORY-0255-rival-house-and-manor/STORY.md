@@ -80,12 +80,12 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Both flashbacks tint the screen and give the player back at the right place. The package asks until the first NO or YES and never again; the TV asks each time (`baseline/event/billie-grandma-flashback` B2, B3, `baseline/event/billie-tv-flashback` B4).
-- [ ] Both daycare doors are open and the inside can be walked before and after `seentimber:yes`. Granny Piper and the pamphlet change with it.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Both flashbacks tint the screen and give the player back at the right place. The package asks until the first NO or YES and never again; the TV asks each time (`baseline/event/billie-grandma-flashback` B2, B3, `baseline/event/billie-tv-flashback` B4).
+- [x] Both daycare doors are open and the inside can be walked before and after `seentimber:yes`. Granny Piper and the pamphlet change with it.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

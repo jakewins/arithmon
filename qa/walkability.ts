@@ -336,6 +336,7 @@ async function checkDoorLive(
   }
   // A door on the map edge fires when the player on its tile pushes outward.
   for (const dir of DIR_KEYS) pushes.push({ x: door.x, y: door.y, dir });
+  let elsewhere = "";
   for (const push of pushes) {
     await teleport(page, baseline.map, push.x, push.y);
     await placePlayer(page, baseline.map, push);
@@ -367,13 +368,18 @@ async function checkDoorLive(
     const arrival = { x: Number(first?.data.toX), y: Number(first?.data.toY) };
     const isRight =
       mapKey === mapName(door.to_map) && arrival.x === door.to_x && arrival.y === door.to_y;
-    return {
-      text: `${text}: from ${moveText(push)} the player gets to ${mapKey} ${at(arrival)}`,
-      outcome: isRight ? "agrees" : "disagrees",
-    };
+    const result = `from ${moveText(push)} the player gets to ${mapKey} ${at(arrival)}`;
+    if (isRight) return { text: `${text}: ${result}`, outcome: "agrees" };
+    const isOtherDoor = baseline.teleports.some(
+      (other) =>
+        mapKey === mapName(other.to_map) && arrival.x === other.to_x && arrival.y === other.to_y,
+    );
+    if (!isOtherDoor) return { text: `${text}: ${result}`, outcome: "disagrees" };
+    // This door may need another direction: then the held key leads over it to a door further on.
+    elsewhere = `, but ${result}`;
   }
   return {
-    text: `${text}: did not fire from ${pushes.length} pushes`,
+    text: `${text}: did not fire from ${pushes.length} pushes${elsewhere}`,
     outcome: isOpenUpstream ? "disagrees" : "agrees",
   };
 }
