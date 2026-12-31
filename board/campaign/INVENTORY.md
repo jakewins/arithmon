@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 64 | 34 | 0 | 0 |
-| Events | 2449 | 2288 | 84 | 77 | 0 |
+| Maps | 98 | 63 | 35 | 0 | 0 |
+| Events | 2449 | 2286 | 88 | 75 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 47 | 24 | 5 | 11 |
@@ -117,8 +117,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | nimrod_room | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | nimrod_middle | differs |  | 38 | 31 / 7 / 0 | matches |  |
 | nimrod_top | matches |  | 23 | 23 / 0 / 0 | matches |  |
-| routed | matches |  | 10 | 10 / 0 / 0 | matches |  |
-| dryadsgrove | differs |  | 102 | 100 / 0 / 2 | matches |  |
+| routed | differs |  | 10 | 9 / 1 / 0 | matches |  |
+| dryadsgrove | differs |  | 102 | 99 / 3 / 0 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
 | timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
@@ -264,7 +264,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | differs | 1 | every map | TechniquesScene asks once more, with NO first. One monster at a time, after the battle and not at its menu (0259). |
-| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. |
+| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295). |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
@@ -298,7 +298,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_kennel_visible | matches | 2 | every map |  |
 | set_layer | unverified | 33 | paper_rival_downstairs, paper_daycare, leather_town and 11 more |  |
 | set_mission | differs | 4 | citypark_house1, candy_house3, greenwash_level2 | It gives the mission, and again after the player deleted it. Upstream never gives one (0275). |
-| set_monster_attribute | matches | 33 | paper_town, route2, wayfarer_inn1 and 6 more | The attributes of the campaign: name, gender and acquisition. |
+| set_monster_attribute | matches | 33 | paper_town, route2, wayfarer_inn1 and 6 more | The attributes of the campaign: name, gender and acquisition. The attribute owner is ours, for RUFF (0295). |
 | set_monster_health | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a part or a number of health). The campaign has none. |
 | set_monster_status | differs | 36 | bedroom, paper_town, cotton_cafe and 16 more | No second argument (a status to give). The campaign has none. |
 | set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |

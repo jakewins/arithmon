@@ -84,3 +84,7 @@ A loss costs no money and leads home.
 - An older version that loads and saves a game with Ruff. That it drops the mark was read from the code.
 - Real swimming, which does not exist yet: the swimmer's sprite on these maps, and saves in the water.
 - The tune by ear.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). Nothing was changed. STORY-0307 has the decision about the sea behind battles, and two more criteria.

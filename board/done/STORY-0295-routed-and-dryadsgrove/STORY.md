@@ -88,6 +88,6 @@ What a builder should know:
 - [x] Ruff's owner takes back the right monster, once, and the player can go on.
 - [x] Volcoli's tile opens after the fight, however it ended.
 - [x] Doors to Cotton Town, the sea, Flower City and Leather Town all land right.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again and `board/campaign/engine-audit.yaml` updated. The coordinator commits the output.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
