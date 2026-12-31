@@ -46,7 +46,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
-| Items | 73 | 66 | 7 | 0 | 0 |
+| Items | 73 | 73 | 0 | 0 | 0 |
 | Monsters | 275 | 275 | 0 | 0 | 0 |
 | Techniques | 235 | 235 | 0 | 0 | 0 |
 | Statuses | 30 | 30 | 0 | 0 | 0 |
@@ -381,7 +381,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
-| item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
+| item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | differs | Who sneezes pays no Dark Power. The cure comes before Billie's battle, not after. A shelter that was never made counts as empty. |
 | taste-and-gender | differs | src/game/model/traits.ts and bond.ts. The dojo cannot change a taste yet (0291). |
@@ -400,7 +400,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | name-entry | differs | baseline/ui/name-entry. See rename_player. |
 | choose-monster | matches | baseline/ui/choose-monster |
 | pause-menu | differs | As baseline/ui/pause-menu, but EXIT asks first and SKILLS is ours (0548). |
-| party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No held items yet. |
+| party | differs | As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No EQUIP, UNEQUIP and SWAP ITEM: the campaign has nothing to hold (0282). |
 | monster-info | differs | The tuxepedia page is laid out as upstream, but long texts use the thin font. |
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
@@ -1139,16 +1139,16 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | sledgehammer | matches | route3 | db/item/sledgehammer.yaml |  |
 | fishing_rod | matches | route3 | db/item/fishing_rod.yaml |  |
 | super_potion | matches | route4 | db/item/super_potion.yaml |  |
-| boost_ranged | differs | route4 | db/item/boost_ranged.yaml | effect not ported: buff ranged 0.2 |
+| boost_ranged | matches | route4 | db/item/boost_ranged.yaml |  |
 | dojo_pass | matches | flower_city | db/item/dojo_pass.yaml |  |
-| tea | differs | routea | db/item/tea.yaml | effect not ported: gain_xp 125 |
+| tea | matches | routea | db/item/tea.yaml |  |
 | cureall | matches | routea | db/item/cureall.yaml |  |
-| mystery_tea | differs | mansion | db/item/mystery_tea.yaml | effect not ported: gain_xp 500 |
+| mystery_tea | matches | mansion | db/item/mystery_tea.yaml |  |
 | tm_ice_shield | matches | mansion_basement | db/item/tm_ice_shield.yaml |  |
 | tuxeball_grand | matches | mansion_basement | db/item/tuxeball_grand.yaml |  |
 | tm_ubuntu | matches | mansion_top | db/item/tm_ubuntu.yaml |  |
-| metal_berry | differs | mansion_top | db/item/metal_berry.yaml | effect not ported: switch_type metal |
-| wood_berry | differs | dojo2 | db/item/wood_berry.yaml | effect not ported: switch_type wood |
+| metal_berry | matches | mansion_top | db/item/metal_berry.yaml |  |
+| wood_berry | matches | dojo2 | db/item/wood_berry.yaml |  |
 | tm_all_in | matches | dojo3 | db/item/tm_all_in.yaml |  |
 | tm_blade | matches | dojo3 | db/item/tm_blade.yaml |  |
 | tm_panjandrum | matches | dojo3 | db/item/tm_panjandrum.yaml |  |
@@ -1163,9 +1163,9 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | aardant | matches | greenwash | db/item/aardant.yaml |  |
 | tuxeball_candy | matches | cotton_tunnel | db/item/tuxeball_candy.yaml |  |
 | imperial_potion | matches | cotton_tunnel | db/item/imperial_potion.yaml |  |
-| imperial_tea | differs | cotton_tunnel | db/item/imperial_tea.yaml | effect not ported: gain_xp 3000 |
+| imperial_tea | matches | cotton_tunnel | db/item/imperial_tea.yaml |  |
 | petrified_dung | matches | cotton_tunnel | db/item/petrified_dung.yaml |  |
-| raise_melee | differs | cotton_tunnel | db/item/raise_melee.yaml | effect not ported: change_stat melee 0.05 |
+| raise_melee | matches | cotton_tunnel | db/item/raise_melee.yaml |  |
 | spyder_pass | matches | omnichannel1 | db/item/spyder_pass.yaml |  |
 | revive | matches | cotton_scoop | db/item/revive.yaml |  |
 | miaow_milk | matches | cotton_scoop | db/item/miaow_milk.yaml |  |

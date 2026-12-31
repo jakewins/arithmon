@@ -14,8 +14,8 @@ Touches: src/game/data/items.ts, src/game/combat/machine.ts, src/game/model/Mons
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
 
-- db/item/boost_*.yaml
-- db/item/*_berry.yaml
+- db/item/boost\_\*.yaml
+- db/item/\*\_berry.yaml
 - tuxemon/core/effects (buff, change_stat, switch_type, gain_xp, food_preference)
 
 ## Our files
@@ -51,6 +51,6 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - ~~A held item is shown on the monster's page and is kept in the save.~~
 - [x] A raised stat is kept in the save.
 - [x] Kataro keeps his Wood Berry, as upstream: its trainers use only potions (`baseline/item/wood_berry` B9).
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
