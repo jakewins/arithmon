@@ -104,6 +104,22 @@ export function drawOtherTaste(traits: Traits, kind: "warm" | "cold"): Traits {
   return { ...traits, [kind]: drawTaste(Object.fromEntries(others), Math.random) };
 }
 
+/** Of 1, how often a newborn has another taste than its parents. Less often in place of a rare one. */
+const NEW_TASTE_CHANCE = 0.3;
+
+/** The warm and the cold taste of a newborn, each from one of the parents. */
+export function tastesFromParents(traits: Traits, mother: Traits, father: Traits): Traits {
+  let child = traits;
+  for (const kind of ["warm", "cold"] as const) {
+    const taste = (Math.random() < 0.5 ? mother : father)[kind];
+    const tastes: Record<string, Taste> = kind === "warm" ? WARM_TASTES : COLD_TASTES;
+    child = { ...child, [kind]: taste };
+    const isNew = !taste || Math.random() < NEW_TASTE_CHANCE * tastes[taste].weight;
+    if (isNew) child = drawOtherTaste(child, kind);
+  }
+  return child;
+}
+
 function drawTaste<Slug extends string>(
   tastes: Record<Slug, Taste>,
   random: () => number,

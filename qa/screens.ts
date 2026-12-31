@@ -374,6 +374,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
       // The longest names that Granny takes, and a level at which they still grow.
       const slugs = ["propellercat", "gladiatorbug", "propellercat"];
       session.player.monsters = slugs.map((slug) => Monster.spawn(slug, 99));
+      for (const monster of session.player.monsters) monster.gender = "male";
     });
     await t.act("daycare", "player");
     await t.look("empty", "daycare/empty.png");
@@ -382,6 +383,36 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
       await t.look(`list-${step}`, "daycare/choose.png");
       await t.press("Enter");
       await t.look(step, `daycare/${step}.png`);
+    }
+    // A pair, and the longest texts about its newborn.
+    await t.press("Escape");
+    for (const [step, tiles] of [
+      ["pair", 0],
+      ["halfway", 2500],
+      ["newborn", 5000],
+    ] as const) {
+      await t.page.evaluate(
+        async ({ tiles, name }) => {
+          const { session } = await import("/src/game/session.ts" as string);
+          const { Daycare } = session.kennels;
+          Daycare.pairTiles = tiles;
+          Daycare.monsters[1].gender = "female";
+          for (const monster of Daycare.monsters) monster.name = name;
+          while (session.player.monsters.length < 6) {
+            session.player.monsters.push(session.player.monsters[0]);
+          }
+        },
+        // Not NAME: a newborn's name has no letter twice in a row.
+        { tiles, name: "WMWMWMWMWMWMWMW" },
+      );
+      await t.act("daycare", "player");
+      await t.look(step, step === "newborn" ? "daycare/ready.png" : undefined);
+      if (step !== "newborn") await t.press("Escape");
+    }
+    await t.press("Enter");
+    for (const text of ["who", "where", "parent-1", "parent-2"]) {
+      await t.lookAtPopup(text);
+      await t.press("Enter");
     }
   },
   shop: async (t) => {

@@ -416,7 +416,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | phone | differs | The phone and its map (0265), with a map drawn by us, the bank, the radio in rooms, and the contacts (0415). |
 | missions | differs | MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303. |
 | trading | differs | TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's. |
-| daycare | differs | A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. No newborn (0419). |
+| daycare | differs | A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. A male and a female get a newborn after 5,000 tiles, and both parents come back (0419). |
 
 ## Doors that do not work
 

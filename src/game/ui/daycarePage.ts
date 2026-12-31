@@ -23,6 +23,10 @@ const TRAINING_Y = 88;
 const TRAINING_LINE_H = 8;
 const BUTTONS_Y = 115;
 const LINE_H = 9;
+/** In place of the button to leave another one: the way to the newborn. */
+const NEWBORN = { y: 105, gap: 6 };
+const START_AGAIN_Y = 114;
+const PAIR_BUTTON_Y = 123;
 /** From the text to the arrow before it, which is 5 wide. */
 const ARROW_X = 10;
 
@@ -36,6 +40,12 @@ function trainingText(money: number): string[] {
   ];
 }
 
+/** Shorter, as the newborn needs room too. */
+function pairText(money: number): string[] {
+  if (money <= 0) return trainingText(money).slice(0, 2);
+  return ["Each grows for $ 1 every 2 steps,", `until your $ ${money} is gone.`];
+}
+
 export class DaycarePage extends PcScreen {
   /** Index of the button that the player chose. */
   result?: number | "back";
@@ -46,6 +56,8 @@ export class DaycarePage extends PcScreen {
     private monsters: Monster[],
     private money: number,
     private buttons: string[],
+    /** Of 1, how far a pair is on its way to a newborn. */
+    private pairShare?: number,
   ) {
     super(scene);
   }
@@ -70,12 +82,15 @@ export class DaycarePage extends PcScreen {
     this.centered("Tuxemon in Daycare", MIDDLE, 17, TITLE_LETTER, zoom);
     for (const [i, middle] of PLACES.entries()) this.drawPlace(this.monsters[i], middle, zoom);
 
-    for (const [i, line] of trainingText(this.money).entries()) {
+    const isPair = this.pairShare !== undefined;
+    const text = isPair ? pairText(this.money) : trainingText(this.money);
+    for (const [i, line] of text.entries()) {
       this.centered(line, MIDDLE, TRAINING_Y + i * TRAINING_LINE_H, HEADING_LETTER, zoom);
     }
+    if (isPair) this.drawNewborn(this.pairShare!, zoom);
 
     for (const [i, label] of this.buttons.entries()) {
-      const y = BUTTONS_Y + i * LINE_H;
+      const y = isPair ? PAIR_BUTTON_Y : BUTTONS_Y + i * LINE_H;
       this.centered(label, MIDDLE, y, HEADING_LETTER, zoom);
       if (i !== this.selected) continue;
       const left = MIDDLE - (label.length * HEADING_LETTER) / 2 - ARROW_X;
@@ -96,9 +111,27 @@ export class DaycarePage extends PcScreen {
     this.centered(`Lv ${monster.level}`, middle, LEVEL_Y, HEADING_LETTER, zoom);
     if (monster.level >= MAX_LEVEL) return;
     // How far it is to the next level.
-    const bar = { x: px(middle - BAR.w / 2), y: px(BAR.y), w: px(BAR.w), h: px(BAR.h) };
+    this.drawBar(middle - BAR.w / 2, BAR.y, monster.xpProgress, zoom);
+  }
+
+  /** Upstream's words, and a bar in place of its number of steps. */
+  private drawNewborn(share: number, zoom: number): void {
+    if (share >= 1) {
+      return this.centered("Newborn Ready!", MIDDLE, NEWBORN.y + 4, HEADING_LETTER, zoom);
+    }
+    const label = share < 0.5 ? "Newborn: Not Ready Yet" : "Newborn: Halfway There";
+    const labelW = label.length * HEADING_LETTER;
+    const left = MIDDLE - (labelW + NEWBORN.gap + BAR.w) / 2;
+    this.centered(label, left + labelW / 2, NEWBORN.y, HEADING_LETTER, zoom);
+    this.drawBar(left + labelW + NEWBORN.gap, NEWBORN.y + 1, share, zoom);
+    this.centered("Take back, and it starts again.", MIDDLE, START_AGAIN_Y, HEADING_LETTER, zoom);
+  }
+
+  private drawBar(left: number, top: number, share: number, zoom: number): void {
+    const px = (length: number) => Math.round(length * zoom);
+    const bar = { x: px(left), y: px(top), w: px(BAR.w), h: px(BAR.h) };
     this.canvas.fill("#ffffff", bar);
-    this.canvas.fill(BAR.color, { ...bar, w: Math.round(bar.w * monster.xpProgress) });
+    this.canvas.fill(BAR.color, { ...bar, w: Math.round(bar.w * share) });
     this.canvas.outline(BLACK, bar, zoom);
   }
 }

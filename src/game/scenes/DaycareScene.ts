@@ -3,6 +3,8 @@ import { t } from "../i18n";
 import { DAYCARE, DAYCARE_LIMIT, isTooYoung } from "../model/daycare";
 import { createKennel, SHELTER, storeMonster } from "../model/kennels";
 import { PARTY_LIMIT, type Monster } from "../model/Monster";
+import { markCaught } from "../model/monsterRegistry";
+import { isPair, makeNewborn, TILES_FOR_NEWBORN } from "../model/newborn";
 import { canRelease } from "../model/party";
 import { isInfected } from "../model/plague";
 import { session } from "../session";
@@ -13,6 +15,8 @@ import { ViewScene } from "../ui/views";
 
 const LEAVE = "Leave Tuxemon";
 const TAKE_BACK = "Take back";
+/** Upstream's words. */
+const COLLECT = "Collect Newborn";
 
 /** Granny Piper keeps up to two monsters, which grow while the player walks. The world is behind it. */
 export class DaycareScene extends ViewScene implements DebugStateProvider {
@@ -34,13 +38,19 @@ export class DaycareScene extends ViewScene implements DebugStateProvider {
   }
 
   private async showPage(): Promise<void> {
-    const { monsters } = session.kennels[DAYCARE];
+    const kennel = session.kennels[DAYCARE];
+    const { monsters } = kennel;
     for (;;) {
+      const pairShare = isPair(monsters) ? (kennel.pairTiles ?? 0) / TILES_FOR_NEWBORN : undefined;
+      const isReady = pairShare !== undefined && pairShare >= 1;
       const buttons = [
         ...(monsters.length < DAYCARE_LIMIT ? [LEAVE] : []),
-        ...(monsters.length > 0 ? [TAKE_BACK] : []),
+        // One button when it is ready, so that nobody takes the parents back and loses the newborn.
+        ...(monsters.length > 0 ? [isReady ? COLLECT : TAKE_BACK] : []),
       ];
-      const page = this.open(new DaycarePage(this, monsters, session.player.money, buttons));
+      const page = this.open(
+        new DaycarePage(this, monsters, session.player.money, buttons, pairShare),
+      );
       const chosen = await this.result(page);
       if (chosen === "back") return this.close(page);
       if (buttons[chosen] === LEAVE) {
@@ -48,7 +58,7 @@ export class DaycareScene extends ViewScene implements DebugStateProvider {
         this.close(page);
         await this.leaveMonster();
       } else {
-        const texts = takeAllBack();
+        const texts = buttons[chosen] === COLLECT ? collectNewborn() : takeAllBack();
         this.close(page);
         for (const text of texts) await this.say(text);
       }
@@ -84,13 +94,34 @@ function whyNot(monster: Monster): string | undefined {
 
 /** Everybody goes to the party, or to the shelter if it is full. Returns what the player reads. */
 function takeAllBack(): string[] {
+  const kennel = session.kennels[DAYCARE];
+  kennel.pairTiles = undefined;
+  return kennel.monsters
+    .splice(0)
+    .map((monster) => give(monster) ?? `${monster.name} is back with you. ${levelText(monster)}`);
+}
+
+/** Upstream keeps the parents. Ours come back too. */
+function collectNewborn(): string[] {
+  const parents = [...session.kennels[DAYCARE].monsters];
+  const newborn = makeNewborn(parents);
+  markCaught(session.monsterRegistry, newborn.slug);
+  const [first, second] = parents.map(({ name }) => name);
+  const intro = `This is ${newborn.name}, the newborn of ${first} and ${second}!`;
+  // The newborn first: upstream gives it the first free place.
+  const place = give(newborn) ?? `${newborn.name} is with you now. ${levelText(newborn)}`;
+  return [intro, place, ...takeAllBack()];
+}
+
+const levelText = ({ level }: Monster) => `It is at level ${level}.`;
+
+/** Returns what the player reads if it went to the shelter. */
+function give(monster: Monster): string | undefined {
   const { kennels, player } = session;
-  return kennels[DAYCARE].monsters.splice(0).map((monster) => {
-    if (player.monsters.length < PARTY_LIMIT) {
-      player.monsters.push(monster);
-      return `${monster.name} is back with you. It is at level ${monster.level}.`;
-    }
-    storeMonster(kennels, monster);
-    return `Your party is full. ${monster.name} is in the box ${t(SHELTER).toUpperCase()} of the computer.`;
-  });
+  if (player.monsters.length < PARTY_LIMIT) {
+    player.monsters.push(monster);
+    return undefined;
+  }
+  storeMonster(kennels, monster);
+  return `Your party is full. ${monster.name} is in the box ${t(SHELTER).toUpperCase()} of the computer.`;
 }

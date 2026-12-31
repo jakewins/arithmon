@@ -1,5 +1,5 @@
 import type { GameSession } from "../session";
-import { trainInDaycare } from "./daycare";
+import { stepInDaycare } from "./daycare";
 
 /** Counts down the player's steps for events. */
 export interface StepTracker {
@@ -20,5 +20,5 @@ export function countStep(session: GameSession): void {
   for (const tracker of Object.values(player.stepTrackers)) {
     tracker.left = Math.max(0, tracker.left - 1);
   }
-  trainInDaycare(session);
+  stepInDaycare(session);
 }

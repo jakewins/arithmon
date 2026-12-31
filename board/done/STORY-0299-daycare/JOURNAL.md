@@ -29,7 +29,7 @@ after "Take back" the map asks which one goes, then for the evolution. From the 
 
 ### Deliberate differences
 
-- All in "Decisions" of the story: no newborn, Granny opens for whoever is in care, Back works everywhere, the training happens.
+- All in "Decisions" of the story: no newborn (built later, in STORY-0419), Granny opens for whoever is in care, Back works everywhere, the training happens.
 - **A sick monster is not taken**, and Granny says so. Upstream takes it. The hospital's cure comes only once, so one left here would stay sick and spread it later. The PC
   refuses sick ones too.
 - The page has pictures, levels, the way to the next level, the price and the player's money. The buttons are "Leave Tuxemon" and "Take back". What is said there is our own.

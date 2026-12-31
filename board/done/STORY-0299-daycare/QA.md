@@ -8,7 +8,7 @@ By a reviewer who did not write the change, against `baseline/ui/daycare` and `b
 | B1 to B4, B7, B14 | pass, with the differences in the story's "Decisions" | played with keys |
 | B5, B6, B8, B9 | differ on purpose | Back works, a text says why somebody is refused, nobody loses the last one |
 | B11, the rule | pass, but for the price of two, see below | walked: level 5 to 6 is 91 EXP, $91, 182 tiles; 7 to 8 is 169, $169, 338 |
-| B12, B13, B15 to B17 | left out | STORY-0419 |
+| B12, B13, B15 to B17 | left out here | built later, in STORY-0419 |
 | B18 | pass | saved with keys in two slots, tab closed, both loaded: same monsters, EXP and money |
 | Map B5, B7, B8 and the flashback with Billie | pass | played to the end with somebody in care |
 

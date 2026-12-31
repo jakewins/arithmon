@@ -1,10 +1,12 @@
-import { beforeEach, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { MONSTERS, type Gender } from "../game/data/monsters";
 import { TECHNIQUES } from "../game/data/techniques";
 import { DAYCARE, DAYCARE_LIMIT } from "../game/model/daycare";
 import { nextToEvolve } from "../game/model/evolution";
 import { createKennel } from "../game/model/kennels";
 import { Monster } from "../game/model/Monster";
 import { countStep } from "../game/model/steps";
+import { isPair, isRude, makeNewborn, mixNames, TILES_FOR_NEWBORN } from "../game/model/newborn";
 import { withTooManyTechniques } from "../game/model/party";
 import { loadGame, resetGame, saveGame } from "../game/save";
 import { session } from "../game/session";
@@ -131,4 +133,102 @@ it("keeps all of a monster in a save", () => {
   expect(loadGame(2)).toBe(true);
   expect(inCare()[0]).toMatchObject(before);
   expect(session.kennels[DAYCARE]).toMatchObject({ visible: false, limit: DAYCARE_LIMIT });
+});
+
+describe("a newborn", () => {
+  function parent(slug: string, level: number, gender: Gender): Monster {
+    const monster = Monster.spawn(slug, level);
+    monster.gender = gender;
+    return monster;
+  }
+
+  it.each<[Gender[], number | undefined]>([
+    [["male", "female"], 100],
+    [["female", "male"], 100],
+    [["male", "male"], undefined],
+    [["male", "neuter"], undefined],
+    [["male"], undefined],
+  ])("of %s: %s tiles count", (genders, counted) => {
+    leave(...genders.map((gender) => parent("rockat", 20, gender)));
+    walk(100);
+    saveGame(1, here);
+    expect(loadGame(1)).toBe(true);
+    expect(session.kennels[DAYCARE].pairTiles).toBe(counted);
+  });
+
+  it("needs 5000 tiles, also without money, and its parents grow as all others", () => {
+    leave(parent("rockat", 20, "male"), parent("propellercat", 20, "female"));
+    session.player.money = 100;
+    walk(4999);
+    expect(session.kennels[DAYCARE].pairTiles).toBeLessThan(TILES_FOR_NEWBORN);
+    walk(2);
+    expect(session.kennels[DAYCARE].pairTiles).toBe(TILES_FOR_NEWBORN);
+    expect(inCare().map((m) => m.totalXp)).toEqual([8050, 8050]);
+  });
+
+  // baseline/ui/daycare B17.
+  it("is as upstream's, and its parents stay as they were", () => {
+    const pair = [parent("rockat", 20, "male"), parent("propellercat", 24, "female")];
+    const before = structuredClone(pair.map((m) => ({ ...m })));
+    for (let i = 0; i < 200; i++) {
+      const child = makeNewborn(pair);
+      expect(child).toMatchObject({
+        slug: "rockitten",
+        name: "Rockaercat",
+        level: 22,
+        acquisition: "bred",
+        bond: 40,
+        plague: null,
+        currentHp: child.maxHp,
+      });
+      const known = child.techniques.map(({ slug }) => slug);
+      expect(new Set(known).size).toBe(known.length);
+      const own = new Set(Monster.spawn("rockitten", 22).techniques.map(({ slug }) => slug));
+      const learned = known.filter((slug) => !own.has(slug));
+      expect(learned.length).toBeLessThanOrEqual(1);
+      for (const slug of learned) expect(pair[0].techniques.map((t) => t.slug)).toContain(slug);
+    }
+    expect(pair).toEqual(before.map((m) => expect.objectContaining(m)));
+  });
+
+  it("comes from every pair that Granny takes", () => {
+    const kinds = Object.values(MONSTERS).filter(({ stage }) => stage !== "basic");
+    const mothers = kinds.filter(({ genders }) => genders.includes("female"));
+    for (const father of kinds.filter(({ genders }) => genders.includes("male"))) {
+      const mother = mothers[Math.floor(Math.random() * mothers.length)];
+      const pair = [parent(father.slug, 30, "male"), parent(mother.slug, 41, "female")];
+      expect(isPair(pair)).toBe(true);
+      const child = makeNewborn(pair);
+      expect(MONSTERS[child.slug].evolvesFrom).toEqual([]);
+      expect(child.name.length).toBeLessThanOrEqual(15);
+      expect(child.techniques.length).toBeGreaterThan(0);
+    }
+  });
+
+  // All but the last are upstream's. It does not cut a long name.
+  it.each([
+    ["Rockat", "Propellercat", "Rockaercat"],
+    ["Mk01 Gamma", "Blasdoor", "Mk01 gaor"],
+    ["Ferricran", "Sapsnap", "Feriapsnap"],
+    ["abcdefghijklmno", "opqrstuvwxyzabc", "Abcdefghiuvwxyz"],
+  ])("of %s and %s is %s", (first, second, name) => expect(mixNames(first, second)).toBe(name));
+
+  // Found by reading the names of all pairs.
+  it("keeps the name of its kind if the mixed one is rude", () => {
+    const pair = [parent("coppi", 20, "male"), parent("tigrock", 20, "female")];
+    pair[0].maxHp = 999;
+    const child = makeNewborn(pair);
+    expect(mixNames(pair[0].name, pair[1].name)).toBe("Cock");
+    expect(child.name).toBe(MONSTERS[child.slug].name);
+  });
+
+  it.each([
+    [true, "Cock Spycock Volcock Tikoch Crapi Crapod Crapsnap Shagon Shat Shart Tsushitel Sheitan"],
+    [true, "Fock Fokilus Coitel Coumchon Cardicran Coaldiki Ruptitel Anushock Nudieye Nuditron"],
+    [true, "Woankus Heroin Pupaedilo Ninjapi Agnignon Spicran Spiki Katard Wopi Dandyidi"],
+    [false, "Rockaercat Boercat Heroine Shetoise Tigrock Cataspike Cochini Bamboard Sharpfin"],
+    [false, "Parapi Agnigon Knighter Dragaylion Baobab Snowrilock Cardinale Crack Apeonquak"],
+  ])("rude: %s for %s", (expected, names) => {
+    expect(names.split(" ").filter((name) => isRude(name) !== expected)).toEqual([]);
+  });
 });

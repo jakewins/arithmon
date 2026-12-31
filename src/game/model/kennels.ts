@@ -11,6 +11,8 @@ export interface Kennel {
   visible: boolean;
   /** How many monsters fit, if not `KENNEL_LIMIT`. */
   limit?: number;
+  /** Only in the daycare: how far the player walked with a pair in it. */
+  pairTiles?: number;
 }
 
 /** By name, in the order in which they were made. */

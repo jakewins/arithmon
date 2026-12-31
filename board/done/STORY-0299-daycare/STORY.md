@@ -33,13 +33,13 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Out of scope
 
-- The newborn: STORY-0419.
+- The newborn: built later, in STORY-0419.
 
 ## Decisions
 
 Decided by the coordinator, from the baseline (`baseline/ui/daycare`). Nobody's monster can be lost or held back.
 
-1. **The newborn** (B12 to B17) is left out of this first version, with nothing about it on the screen. STORY-0419 builds it. Two monsters of opposite gender train like any other two.
+1. **The newborn** (B12 to B17) is left out of this first version, with nothing about it on the screen. STORY-0419 has built it since. Two monsters of opposite gender train like any other two.
 2. **The screen opens whenever somebody is in Granny's care** (B8, B9), also for a party of one. The last monster that can fight can't be left; she then says her line about the "only tuxemon".
 3. **The training works, by the rule in upstream's own code** (B11): 0.25 EXP a step for each monster, two steps to a tile, 1 money for each EXP, only while there is money. The parts of an EXP are counted together. A Rockat of level 20 then needs about 2,500 tiles for one level, for 1,261 money.
 4. **The fee is paid while walking**, as in the code.

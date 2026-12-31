@@ -308,7 +308,7 @@
 {"name":"phone","status":"differs","note":"The phone and its map (0265), with a map drawn by us, the bank, the radio in rooms, and the contacts (0415).","uses":0,"maps":[]},
 {"name":"missions","status":"differs","note":"MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303.","uses":0,"maps":[]},
 {"name":"trading","status":"differs","note":"TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's.","uses":0,"maps":[]},
-{"name":"daycare","status":"differs","note":"A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. No newborn (0419).","uses":0,"maps":[]}
+{"name":"daycare","status":"differs","note":"A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. A male and a female get a newborn after 5,000 tiles, and both parents come back (0419).","uses":0,"maps":[]}
 ],
 "trainers": [
 {"slug":"spyder_billie","map":"spyder_paper_town","party":"billie_choice:5","status":"matches"},

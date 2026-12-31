@@ -147,7 +147,10 @@ interface SaveData {
   seenTowns?: string[];
   /** Not in saves from before the contacts app. */
   contacts?: Contact[];
-  kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
+  kennels?: Record<
+    string,
+    { monsters: SavedMonster[]; visible: boolean; limit?: number; pairTiles?: number }
+  >;
 }
 
 /** For a save that is damaged or from a newer version. A child of six has to understand it. */
@@ -428,9 +431,9 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
     bills: session.bills,
     shopStock: session.shopStock,
     kennels: Object.fromEntries(
-      Object.entries(session.kennels).map(([name, { monsters, visible, limit }]) => [
+      Object.entries(session.kennels).map(([name, { monsters, visible, limit, pairTiles }]) => [
         name,
-        { monsters: monsters.map(serializeMonster), visible, limit },
+        { monsters: monsters.map(serializeMonster), visible, limit, pairTiles },
       ]),
     ),
   };
@@ -524,7 +527,13 @@ function buildParts(data: SaveData) {
       continue;
     }
     const { monsters: boxed, visible, limit } = box;
-    kennels[name] = { monsters: deserializeMonsters(boxed, seedOf), visible, limit };
+    const pairTiles = Number(box.pairTiles) > 0 ? Number(box.pairTiles) : undefined;
+    kennels[name] = {
+      monsters: deserializeMonsters(boxed, seedOf),
+      visible,
+      limit,
+      ...(pairTiles && { pairTiles }),
+    };
   }
   createKennel(kennels, SHELTER);
   for (const monster of deserializeMonsters(data.monsterStorage, seedOf)) {
