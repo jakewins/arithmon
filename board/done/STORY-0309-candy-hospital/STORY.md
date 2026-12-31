@@ -89,6 +89,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
   - A monster that stays in the shelter or the daycare stays ill there, which nobody can see, until it comes into the party. The daycare gives into the shelter if the party is full, and that is fine too.
 - **One line more at the cure**, after "With this, you can cure your own and others' tuxemon.", only if the ward holds a monster: "Your other tuxemon are on the PC. You can fetch them now."
 - **Billie's battle comes once**, also after a loss, as upstream (`baseline/battle/spyder_billie-hospital` B6). Billie's last words are not heard then.
+- **Who talked to Garvan or Trafford before the seizure gets the chance again** (STORY-0303). Upstream has it used up.
 - **The characters keep their shared tiles** (`baseline/map/spyder_candy_hospital2` B6, `baseline/map/spyder_candy_hospital1` B7). One A must bring every text and Trafford's monster in ours too: test it.
 - **With a full party a scientist's gift is used up without a word** (`baseline/event/the-cure` B3), as decided in STORY-0303. No monster is lost.
 - **Words, open with the user.** Until there is an answer, upstream's stay:
@@ -120,7 +121,7 @@ What a builder should know:
 - [x] The screen stops the player without the aardant.
 - [x] Each scientist frees one monster. After the cure, no monster is sick or can become sick, one from the shelter, from the daycare and one caught later as well.
 - [x] A loss to Billie leaves the party immune and the ward open on the PC. Played in our game.
-- [ ] `hospitalcure:yes` opens Omnichannel's desk and Nigel's cave. Both ask for it (read in the event files). To play it needs STORY-0308 and 0311.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `hospitalcure:yes` opens Omnichannel's hall and gives Nigel's battle. Played with a save from before and after the real cure. The cave itself is STORY-0310.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

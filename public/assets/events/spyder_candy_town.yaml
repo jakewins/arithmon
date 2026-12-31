@@ -354,6 +354,8 @@ events:
       - translated_dialog spyder_enforcer_candy5
       - wait 1
       - quarantine player,spyderbite,in
+      - clear_variable quarantine_garvan
+      - clear_variable quarantine_qua2
       - set_variable party_sick:yes
       - pathfind spyder_candy_henrik,21,5
       - set_variable confiscation_done:yes
@@ -375,6 +377,8 @@ events:
       - wait 1
       - set_variable confiscation_done:yes
       - set_variable confiscation_all:yes
+      - clear_variable quarantine_garvan
+      - clear_variable quarantine_qua2
       - transition_teleport player,spyder_candy_cafe.tmx,5,3,0.3
       - remove_npc spyder_candy_henrik
   Seen Candy:

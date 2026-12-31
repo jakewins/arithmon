@@ -107,6 +107,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - **To prove by play**: no order of infection, confiscation, the kernel's quest and the cure leaves anybody without a monster. From STORY-0312: `kernelquest` is no longer set after a loss against Beaverbrook.
 - **With a full party the scientists' gift is used up**, and the monster waits in the box until the cure (`baseline/mechanic/quarantine` B6). Kept as upstream. The player gets no word about it; no monster is lost.
 - **The gardener gives the present** since STORY-0273, unlike upstream.
+- **Henrik gives Garvan's and Trafford's chance back** when he takes monsters. Each gives one back once, and upstream uses that up also when a child talks to
+  them before. Ours clears `quarantine_garvan` and `quarantine_qua2` in both events of the seizure. A deliberate difference.
 
 From the baselines, all as recommended:
 
@@ -131,7 +133,7 @@ What a builder should know: the enforcer waits on the row (14..35,3) only, so wh
 - [x] The egg comes only with upstream's lucky number.
 - [x] The Achievement Maniac (`spyder_citypark_house1`) gives his mission again. That a player can finish it is a criterion of STORY-0306: upstream's
       events use up the one Shammer Fossil twice.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 - [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

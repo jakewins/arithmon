@@ -1818,7 +1818,7 @@ spyder_route6:
 
 spyder_candy_town:
   Entry Candy:
-    because: &seizure "Upstream leaves the controls free between Henrik's texts, so the player can walk off. Ours locks them from `Entry Candy` to the end. Henrik also says that the monsters are looked after and come back, which nobody says upstream."
+    because: &seizure "Upstream leaves the controls free between Henrik's texts, so the player can walk off. Ours locks them from `Entry Candy` to the end. Henrik also says that the monsters are looked after and come back, which nobody says upstream. Garvan and Trafford each give one back once; who spoke to them before gets the chance again."
     instead:
       Entry Candy:
         x: 14
@@ -1873,6 +1873,8 @@ spyder_candy_town:
           - translated_dialog spyder_enforcer_candy5
           - wait 1
           - quarantine player,spyderbite,in
+          - clear_variable quarantine_garvan
+          - clear_variable quarantine_qua2
           - set_variable party_sick:yes
           - pathfind spyder_candy_henrik,21,5
           - set_variable confiscation_done:yes
@@ -1897,6 +1899,8 @@ spyder_candy_town:
           - wait 1
           - set_variable confiscation_done:yes
           - set_variable confiscation_all:yes
+          - clear_variable quarantine_garvan
+          - clear_variable quarantine_qua2
           - transition_teleport player,spyder_candy_cafe.tmx,5,3,0.3
           - remove_npc spyder_candy_henrik
   Seen Candy:

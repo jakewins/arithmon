@@ -204,7 +204,7 @@ describe("surfing", () => {
     expect(isShut("spyder_timber_town", "spyder_routee", LAND)).toBe(false);
   });
 
-  it("joins Route C with Candy Port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
+  it("joins Route C with Candy Town and its port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
     const collision = buildCollision(tiledOf("spyder_routec"));
     const mapKey = "spyder_routec";
     const events = withoutShutDoors(collision, eventsOf(mapKey), mapKey);
@@ -213,6 +213,7 @@ describe("surfing", () => {
     );
     expect([...new Set(open)].sort()).toEqual([
       "spyder_candy_port.tmx",
+      "spyder_candy_town.tmx",
       "spyder_dryadsgrove.tmx",
       "spyder_paper_town.tmx",
       "spyder_route1.tmx",

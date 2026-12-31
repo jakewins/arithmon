@@ -147,6 +147,30 @@ describe("quarantine", () => {
   });
 });
 
+describe("the seizure in Candy Town", () => {
+  it.each([
+    ["Seen Candy + Infected", ["infected", null]],
+    ["Teleport all infected", ["infected", "infected"]],
+  ] as [string, (Plague | null)[]][])("%s: both in the hospital can help again", (name, party) => {
+    const town = readFileSync("public/assets/events/spyder_candy_town.yaml", "utf8");
+    const { actions } = loadEventsFromYaml(town).find((event) => event.name === name)!;
+    session.player.monsters = party.map((p) => monster(p));
+    const helpers = ["quarantine_garvan", "quarantine_qua2"];
+    for (const helper of helpers) session.player.gameVariables.set(helper, "yes");
+    const engine = new EventEngine([]);
+    engine.runActions(
+      "seizure",
+      actions.filter(({ type }) => /quarantine|variable/.test(type)),
+    );
+    engine.update(makeContext(), 1 / 60);
+    expect(helpers.map((helper) => session.player.gameVariables.has(helper))).toEqual([
+      false,
+      false,
+    ]);
+    expect(session.player.gameVariables.get("confiscation_done")).toBe("yes");
+  });
+});
+
 describe("after the cure", () => {
   const events = (file: string) =>
     loadEventsFromYaml(readFileSync(`public/assets/events/${file}.yaml`, "utf8"));

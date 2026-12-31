@@ -282,11 +282,14 @@ async function trySide(
 
   // Longer than the wait for the first repeat, so a repeat that counts as a press shows here.
   await hold(page, "Space", REPEAT_AFTER + 150);
-  const isAnswer = (s: Seen) => s.texts.length > 0 || s.scene !== "OverworldScene";
+  // A lift asks for the floor without a text.
+  const asksAtOnce = expected.texts.length === 0 && expected.after !== undefined;
+  const isAnswer = (s: Seen) =>
+    s.texts.length > 0 || s.scene !== "OverworldScene" || (asksAtOnce && s.blocking);
   let answer = await until(page, 1200, isAnswer);
   // A walk or a dark screen can come before the text.
   if (!isAnswer(answer) && answer.blocking) answer = await until(page, 8000, isAnswer);
-  if (answer.texts.length === 0 && answer.scene === "OverworldScene") {
+  if (!isAnswer(answer)) {
     return fails(`does nothing (the player looks ${answer.facing})`);
   }
   if (isFirst) return readOn(page, thing);
