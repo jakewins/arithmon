@@ -56,7 +56,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 0 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
 Only 98 maps are real copies of upstream's layout.
 
-Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 1 read differently: spyder_candy_prof_nocateye.
+Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 2 read differently: spyder_cottontown_hacker2, spyder_candy_prof_nocateye.
 
 ## Maps
 

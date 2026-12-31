@@ -51,7 +51,7 @@ Route E, Route B and the data centre came with STORY-0238. New: the doors in the
 
 ### Open
 
-- **Finding the way.** The hint comes only after a talk with one of the five in Cotton Town's clinic. It says "north-east of Timber Town", but the way is in the water at the town's south-east edge, (33,39) going down.
+- **Finding the way.** The hint comes only after a talk with one of the five in Cotton Town's clinic. It said "north-east of Timber Town", but the way is in the water at the town's south-east edge, (33,39) going down. Changed to "south-east" in the review.
 - **The surfboard** is needed. Mom gives it on (17,20) in Timber Town after a win over Arachne. The story can be finished without that win, and nothing then says what is missing. Scoop stays open, and its upper door leads onto Mom's tile.
 - **The garden.** With the gold pass the doorman says "Please, come in", and the doors behind do nothing. Smallest fix once STORY-0308 has landed: take the two doors out of `left-out-events.yaml` and put
   `spyder_timber_walledgarden1` into `SHUT` in `water.ts`. Then the door says "This way is not open yet.".

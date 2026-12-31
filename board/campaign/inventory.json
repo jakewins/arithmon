@@ -997,7 +997,7 @@
 {"map":"spyder_omnichannel4","name":"Watch 2","at":[11,16,1,1],"status":"matches"},
 {"map":"spyder_omnichannel4","name":"Watch 1","at":[11,6,1,1],"status":"matches"}
 ],
-"dialog": {"used":829,"missing":[],"differs":["spyder_candy_prof_nocateye"]},
+"dialog": {"used":829,"missing":[],"differs":["spyder_cottontown_hacker2","spyder_candy_prof_nocateye"]},
 "catalog": {
 "monsters": [
 {"slug":"budaye","status":"matches","source":"db/monster/budaye.yaml","first":"spyder_paper_scoop","maps":["spyder_paper_scoop","spyder_paper_town","spyder_route2","spyder_route4","spyder_flower_city","spyder_routea","spyder_mansion","spyder_dojo4","spyder_route6","spyder_candy_hospital3","spyder_omnichannel3"],"notes":[]},

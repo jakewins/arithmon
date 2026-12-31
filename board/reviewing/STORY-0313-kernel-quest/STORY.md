@@ -132,6 +132,7 @@ All recommendations above are accepted. In short:
 - The Kernel can be fought again, as upstream. Electra is not beaten by a loss: test it.
 - The questions stay. The list with the answers goes to the user.
 - Words: Calliope's "little squirt" goes to the user, with the milder line. Until he answers, upstream's words stay.
+- **The hacker says "south-east of Timber Town"**, a deliberate difference (`spyder_cottontown_hacker2`). Upstream says "north-east" (`baseline/event/kernel-quest-begins` B3), but the way starts in the water at (33,39), the south-east edge of the town.
 
 ## Acceptance Criteria
 
