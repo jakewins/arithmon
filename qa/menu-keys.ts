@@ -5,7 +5,7 @@
  *
  * In a slow frame a key can arrive after a menu opened and before it is drawn. This check sends ENTER
  * in just that moment, when each menu opens. Nothing in the menu may be chosen.
- * It also holds the key of RECHARGE down, taps three times on RECHARGE and on a hint, types a name in one
+ * It also holds the key of RECHARGE down, taps three times on RECHARGE, HINT and a hint, types a name in one
  * frame, opens a question in slow frames, and walks up to a question with an arrow held.
  */
 import type { Page } from "@playwright/test";
@@ -176,18 +176,34 @@ const countAnswers = (page: Page) =>
   page.evaluate(() => window.A!.events.filter((e) => e.type === "math_problem_answered").length);
 
 /** Does not wait until the problem takes taps. */
-async function openProblem(page: Page, widget: ProblemWidget): Promise<void> {
+async function openProblem(
+  page: Page,
+  widget: ProblemWidget,
+  hints = ["Count on."],
+): Promise<void> {
   await page.evaluate(
-    (answer) =>
+    ({ answer, hints }) =>
       window.A!.showProblem({
         id: "qa-keys",
         standard: "QA",
         variant: "qa",
         question: { content: "What is the answer?", widgets: { answer } },
-        hints: [{ content: "Count on." }],
+        hints: hints.map((content) => ({ content })),
       }),
-    widget,
+    { answer: widget, hints },
   );
+}
+
+async function clickText(page: Page, text: string): Promise<void> {
+  const canvas = (await page.locator("canvas").boundingBox())!;
+  const button = `s.children.list.find((o) => o.text === "${text}").getBounds()`;
+  const { centerX, centerY } = await read(
+    page,
+    "MathProblemScene",
+    `(({ centerX, centerY }) => ({ centerX, centerY }))(${button})`,
+  );
+  const zoom = canvas.width / SCREEN_W;
+  await page.mouse.click(canvas.x + centerX * zoom, canvas.y + centerY * zoom, TAP);
 }
 
 async function checkHeldKey(page: Page, isManyTaps: boolean): Promise<void> {
@@ -221,18 +237,10 @@ async function checkHeldKey(page: Page, isManyTaps: boolean): Promise<void> {
 
 /** The next quick taps must not go to what is below the hint. */
 async function checkTapsOnHint(page: Page): Promise<void> {
-  const canvas = (await page.locator("canvas").boundingBox())!;
-  const clickFirstChoice = async () => {
-    const button = "s.children.list.find((o) => o.text === '1').getBounds()";
-    const { centerX, centerY } = await read(
-      page,
-      "MathProblemScene",
-      `(({ centerX, centerY }) => ({ centerX, centerY }))(${button})`,
-    );
-    const zoom = canvas.width / SCREEN_W;
-    await page.mouse.click(canvas.x + centerX * zoom, canvas.y + centerY * zoom, TAP);
+  const taps = {
+    ENTER: () => page.keyboard.press("Enter", TAP),
+    mouse: () => clickText(page, "1"),
   };
-  const taps = { ENTER: () => page.keyboard.press("Enter", TAP), mouse: clickFirstChoice };
   for (const [name, tap] of Object.entries(taps)) {
     await page.evaluate(() => window.A!.clearEvents());
     await openProblem(page, HELD[0]);
@@ -251,6 +259,38 @@ async function checkTapsOnHint(page: Page): Promise<void> {
       `${name} three times on a hint only closes it, a new tap answers`,
       afterThree === 0 && (await countAnswers(page)) === 1,
     );
+    await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
+  }
+}
+
+/** Quick taps must not skip the first hint, which nobody could read. */
+async function checkTapsOnHintButton(page: Page): Promise<void> {
+  const openHint = () => read(page, "MathProblemScene", "s.openHint");
+  const taps = { H: () => page.keyboard.press("h", TAP), mouse: () => clickText(page, "? HINT") };
+  for (const [name, tap] of Object.entries(taps)) {
+    await page.evaluate(() => window.A!.clearEvents());
+    await openProblem(page, HELD[0], ["One.", "Two.", "Three."]);
+    await waitForTaps(page);
+    for (let i = 0; i < 3; i++) {
+      await tap();
+      await page.waitForTimeout(150);
+    }
+    const afterThree = await openHint();
+    await waitForTaps(page);
+    await tap();
+    await page.waitForTimeout(100);
+    check(
+      `${name} three times on HINT opens the first hint, a new tap the second`,
+      afterThree === 0 && (await openHint()) === 1,
+    );
+    await page.keyboard.press("Enter", TAP);
+    await page.keyboard.press("h", TAP);
+    await page.waitForTimeout(100);
+    check("ENTER closes a hint at once, and H opens the next one", (await openHint()) === 2);
+    for (let i = 0; i < 2; i++) {
+      await page.keyboard.press("Enter", TAP); // Closes the hint, then answers.
+      await waitForTaps(page);
+    }
     await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
   }
 }
@@ -354,6 +394,7 @@ async function main() {
     await checkHeldKey(page, false);
     await checkHeldKey(page, true);
     await checkTapsOnHint(page);
+    await checkTapsOnHintButton(page);
     await page.evaluate(() => window.A!.setMonsterHp(0, 1));
     await page.waitForTimeout(300);
     await checkPauseMenu(page);

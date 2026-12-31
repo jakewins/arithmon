@@ -25,7 +25,15 @@ import {
 } from "../src/game/data/problems";
 import { SKILL_NODES, type SkillNode } from "../src/game/skilltree";
 import { SCREEN_H, SCREEN_W } from "../src/game/screen";
-import { getState, launchBrowser, openGame, screenshot, setupGame, showProblem } from "./harness";
+import {
+  getState,
+  launchBrowser,
+  openGame,
+  screenshot,
+  setupGame,
+  showProblem,
+  waitForTaps,
+} from "./harness";
 
 const SAMPLES = 2000;
 const MAX_PAGES = 4;
@@ -440,6 +448,7 @@ async function checkProblem(
   const longestHint = hints.reduce((a, b) => (b.length > a.length ? b : a));
   for (const press of [clickHint, () => page.keyboard.press("h")]) {
     for (const [i, hint] of hints.entries()) {
+      await waitForTaps(page);
       await press(page);
       await waitForHint(page, i);
       const texts = await check(`hint ${i + 1}`);
@@ -448,6 +457,7 @@ async function checkProblem(
     }
   }
   // Must close the hint only, not press what is below it.
+  await waitForTaps(page);
   await clickAt(page, SCREEN_W / 2, SCREEN_H / 2);
   await waitForHint(page, null);
   await checkQuestion("closed hint");

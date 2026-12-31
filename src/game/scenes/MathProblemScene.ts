@@ -48,11 +48,13 @@ const LINE_CHARS = 28;
 const HINT_DEPTH = 20;
 
 /**
- * A double tap on RECHARGE, or on an open hint, must not answer the problem. The taps of a child are
- * up to 0.3 s apart, and nobody reads a problem in that time. Each ignored tap starts the time again.
+ * A double tap on RECHARGE, or on an open hint, must not answer the problem, and one on HINT must not skip
+ * a hint. The taps of a child are up to 0.3 s apart, and nobody reads a problem or a hint in that time.
+ * Each ignored tap starts the time again.
  */
 const DOUBLE_TAP_MS = 300;
-const ANSWER_KEYS = ["Enter", " ", "z"];
+/** Digits and arrows count at once. */
+const DOUBLE_TAP_KEYS = ["Enter", " ", "z", "h"];
 
 /** Shows one problem, grades the answer, then goes back to the scene that opened it. */
 export class MathProblemScene extends Scene implements DebugStateProvider, DebugCommandHandler {
@@ -64,7 +66,8 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
   /** Index of the hint on screen. */
   private openHint: number | null = null;
   private nextHint = 0;
-  private keyThatClosedHint: string | null = null;
+  /** The key that opened or closed a hint last. */
+  private hintKey: string | null = null;
   /** The first time that is too late for a double tap, by the clock of the key events. */
   private doubleTapEnd = 0;
   private resolved = false;
@@ -252,7 +255,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     const { hints } = this.problem;
     this.openHint = null;
     this.nextHint = 0;
-    this.keyThatClosedHint = null;
+    this.hintKey = null;
 
     // Takes a click anywhere on the screen, so nothing below the panel gets it.
     const clickArea = this.add
@@ -316,6 +319,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     this.nextHint = (this.nextHint + 1) % hints.length;
     this.hintText.setText(keepSumsTogether(toDisplayText(hints[this.openHint].content)));
     this.hintPanel.forEach((object) => object.setVisible(true));
+    this.waitForDoubleTap();
   }
 
   private closeHint() {
@@ -325,20 +329,23 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
 
   private handleKey(event: KeyboardEvent) {
     if (this.resolved) return;
-    if (event.key === "h" || event.key === "H") {
-      if (!event.repeat) this.showNextHint();
-      return;
-    }
-    // The key that closed the hint must not go on to submit the answer, held or in a double tap.
-    const isDoubleTap = ANSWER_KEYS.includes(event.key) && event.timeStamp < this.doubleTapEnd;
-    if ((event.repeat || isDoubleTap) && event.key === this.keyThatClosedHint) {
+    const key = event.key === "H" ? "h" : event.key;
+    // The key that closed a hint must not go on to submit the answer, held or in a double tap. The one
+    // that opened it must not go on to the next.
+    const isDoubleTap = DOUBLE_TAP_KEYS.includes(key) && event.timeStamp < this.doubleTapEnd;
+    if ((event.repeat || isDoubleTap) && key === this.hintKey) {
       if (!event.repeat) this.ignoreTap(event.timeStamp);
       return;
     }
-    this.keyThatClosedHint = null;
+    if (key === "h") {
+      if (event.repeat) return;
+      this.hintKey = key;
+      return this.showNextHint();
+    }
+    this.hintKey = null;
     if (this.openHint !== null) {
       this.closeHint();
-      this.keyThatClosedHint = event.key;
+      this.hintKey = key;
       // A digit is the start of an answer. Other keys only close the hint.
       if (!/^[0-9]$/.test(event.key)) return this.waitForDoubleTap();
     }
