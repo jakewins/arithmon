@@ -32,6 +32,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - `baseline/event/captains-boat`
 
+## Still open
+
+Only the flashback in the Scoop of Flower City. It waits for the user's answer about the drinking, and its two entries stay in `left-out-events.yaml` until then.
+
 ## Out of scope
 
 - The sea route on foot (0308).
@@ -46,8 +50,8 @@ What a builder should know: mashed confirm keys take the first line and end in P
 
 ## Acceptance Criteria
 
-- [ ] Test every pair of towns with each of the three lists. The player lands on the pier and can walk away.
-- [ ] Leaving the menu without an answer does nothing.
+- [x] Test every pair of towns with each of the three lists. The player lands on the pier and can walk away.
+- [x] Leaving the menu without an answer does nothing.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

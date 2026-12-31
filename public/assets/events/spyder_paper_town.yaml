@@ -359,12 +359,14 @@ events:
       - "create_npc spyder_captain,4,14"
       - "char_face spyder_captain,up"
 
+  # Differs from upstream (STORY-0290): with `seencandy:yes` alone its captain asks twice, as `Talk Captain - Candy` runs too.
   "Talk Captain - Flower":
     x: 13
     y: 15
     behav: "talk spyder_captain"
     conditions:
       - "not variable_set seentimber:yes"
+      - "not variable_set seencandy:yes"
     actions:
       - "translated_dialog spyder_river_captain2"
       - "translated_dialog_choice paper_town:leather_town:flower_city,rivergoto"

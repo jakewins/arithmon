@@ -60,26 +60,6 @@ events:
     actions:
       - create_npc spyder_captain,8,22
       - char_face spyder_captain,up
-  Talk Captain - Flower:
-    x: 10
-    y: 20
-    behav:
-      - talk spyder_captain
-    conditions:
-      - not variable_set seentimber:yes
-    actions:
-      - translated_dialog spyder_river_captain2
-      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
-  Talk Captain - Timber:
-    x: 11
-    y: 20
-    behav:
-      - talk spyder_captain
-    conditions:
-      - not variable_set seencandy:yes
-    actions:
-      - translated_dialog spyder_river_captain2
-      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
   Talk Captain - Candy:
     x: 12
     y: 20
@@ -379,3 +359,25 @@ events:
       - not music_playing music_18_nighttide_waltz
     actions:
       - play_music music_18_nighttide_waltz
+  Talk Captain - Flower:
+    x: 10
+    y: 20
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+      - not variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Captain - Timber:
+    x: 11
+    y: 20
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seencandy:yes
+      - is variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto

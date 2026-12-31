@@ -1213,6 +1213,34 @@ spyder_mansion_top:
           - char_face spyder_top_mickey,right
 
 spyder_timber_town:
+  Talk Captain - Flower:
+    because: "With `seencandy:yes` alone, upstream's captain asks twice: `Talk Captain - Candy` runs too."
+    instead:
+      Talk Captain - Flower:
+        x: 10
+        y: 20
+        behav:
+          - talk spyder_captain
+        conditions:
+          - not variable_set seentimber:yes
+          - not variable_set seencandy:yes
+        actions:
+          - translated_dialog spyder_river_captain2
+          - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Captain - Timber:
+    because: "Without `seentimber:yes`, upstream's captain asks twice: `Talk Captain - Flower` runs too."
+    instead:
+      Talk Captain - Timber:
+        x: 11
+        y: 20
+        behav:
+          - talk spyder_captain
+        conditions:
+          - not variable_set seencandy:yes
+          - is variable_set seentimber:yes
+        actions:
+          - translated_dialog spyder_river_captain2
+          - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
   "Stop! - Scoop":
     because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."
     story: STORY-0415
