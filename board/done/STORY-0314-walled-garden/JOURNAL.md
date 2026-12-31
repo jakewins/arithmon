@@ -71,9 +71,9 @@ By another agent, in a trial merge with wip/radiotower.
 
 - **The end.** After every frame was noted whether the menu could open. From the last of the two to Billie's exit there are only four such moments, and in each the variables agree with the wins. So a save can never
   hold a win over Augustus, Musa or Midas without its variable, and nothing can be missed for good. Played with each of the two last: read, mashed with Escape, with held keys, with real battles, and loaded after it.
-  The player was free each time. Midas and Billie reach the player on 12 and 13 tiles, also on (9,19), where they appear.
+  The player was free each time. Midas and Billie reach the player on nine and ten tiles, also on (9,19), where they appear.
 - **By hand only:** a win without its variable would stop the story, for the last words don't set it a second time. And Billie and Crassus, both on their way on one frame, wait for each other. Crassus is always beaten by then.
-- **Midas for real:** lost three times at level 20, won at 70 and at 90. The loser wakes at (6,7) in Timber Town's clinic with the money and a party without health. The nurse, the bank, the water and
+- **Midas for real:** lost five times at level 20, won once at 70 and four times at 90. The loser wakes at (6,7) in Timber Town's clinic with the money and a party without health. The nurse, the bank, the water and
   the garden's door take half a minute. Midas then comes at once, and those who are beaten stay beaten.
 - **Without the pass:** from each tile around the yard, on foot and swimming, only tiles inside walls lead in. A key held during a load in the gap doesn't get past the doorman. With the pass thrown away, before the garden
   or after it, the doorman refuses, and the box in the data centre gives the pass again.
