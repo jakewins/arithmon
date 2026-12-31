@@ -310,9 +310,9 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | differs | 8 | flower_city, timber_house, candy_house2 and 1 more | Without a trade the event ends, so the player can come back (0261). Upstream goes on and notes a trade. |
-| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. |
+| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. A key held through the door walks on, but deliberately not back through it (0414). |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
-| translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
+| translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more | Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). |
 | tune_radio | unverified | 2 | paper_rival_bedroom, leather_house1 |  |
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
 | update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
@@ -333,7 +333,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | char_at | matches | 815 | bedroom, paper_scoop, downstairs and 95 more | The player only. No campaign event asks about another. |
 | char_defeated | unverified | 158 | route2, citypark, route3 and 36 more |  |
 | char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
-| char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
+| char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more | Seen on the tile where a key turns the player, before the step begins (0416). |
 | char_facing_char | matches | 579 | paper_scoop, downstairs, paper_town and 77 more | The first character is always the player, as in the campaign. |
 | char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
 | char_healed | matches | 2 | dryadsgrove |  |

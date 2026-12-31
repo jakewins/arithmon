@@ -24,3 +24,7 @@ Only events that have `char_facing` and no button can change: the doors in the s
 - `spyder_cotton_artshop` "Pay Up" and `spyder_leather_museum` "Pay Option" and "Pay Requirement", (0..2,9): they start on the line for a player
   who turns up there. Before, that player walked past. As upstream.
 - "Reject Dragons Cave" in Cotton Tunnel looks down, and `main` saw that already. Trainers look for the tile only (`char_at`), so none changes.
+
+## 2026-12-31: review passed
+
+See `QA.md`.

@@ -35,6 +35,11 @@ export class WalkKeys {
     return DIRECTIONS.filter((dir) => this.keys[dir].isDown && !this.spent.includes(dir));
   }
 
+  /** Take all keys for up until the next press. */
+  release(): void {
+    for (const key of KEYS) Object.assign(this.keys[key], { isDown: false, isUp: true });
+  }
+
   /** Those of these arrow keys that are down do nothing more until the next press. */
   spend(directions: Direction[]): void {
     this.spent = [...this.spent, ...directions.filter((dir) => this.keys[dir].isDown)];

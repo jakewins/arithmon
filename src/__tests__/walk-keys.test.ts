@@ -33,6 +33,13 @@ describe("WalkKeys", () => {
     expect(new WalkKeys(newKeys()).readArrows()).toEqual([]);
   });
 
+  it("takes the keys for up when the window loses the focus", () => {
+    const keys = new WalkKeys(newKeys("right", "shift"));
+    keys.release();
+    expect(keys.readArrows()).toEqual([]);
+    expect(keys.isRunning).toBe(false);
+  });
+
   it("ignores a spent key until the next press, also through a door", () => {
     const before = new WalkKeys(newKeys("up"));
     before.spend(["up", "left"]);

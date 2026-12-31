@@ -32,3 +32,7 @@ before a door. So a key that comes up in the fade or while the map loads is up.
 
 None starts from another tile. A held key leads on into what is in front, as upstream: from Cotton Town to Billie on Route 2 (1,8). `main` did that
 too with a real keyboard.
+
+## 2026-12-31: review passed
+
+See `QA.md`.

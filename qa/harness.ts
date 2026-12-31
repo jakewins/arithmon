@@ -159,6 +159,7 @@ export async function openGame(
   const page = await browser.newPage({ viewport });
   // tsx wraps named functions in a __name helper that the page does not have.
   await page.addInitScript("globalThis.__name = (fn) => fn");
+  await page.addInitScript(repeatHeldKey);
 
   // Capture browser errors and console errors. Any of these crash the harness
   // as soon as they fire — we want game-runtime errors to blow up the test
@@ -205,6 +206,35 @@ export async function openGame(
       }
     },
   };
+}
+
+/** Runs in the page. A real keyboard repeats the last key that went down. Playwright's does not. */
+function repeatHeldKey(): void {
+  const DELAY_MS = 400;
+  const EVERY_MS = 33;
+  let held: KeyboardEvent | undefined;
+  let timer = 0;
+  const stop = () => {
+    held = undefined;
+    clearTimeout(timer);
+  };
+  const repeat = () => {
+    if (!held) return;
+    const { key, code, keyCode, shiftKey } = held;
+    const init = { key, code, keyCode, shiftKey, repeat: true, bubbles: true, cancelable: true };
+    (document.activeElement ?? window).dispatchEvent(new KeyboardEvent("keydown", init));
+    timer = window.setTimeout(repeat, EVERY_MS);
+  };
+  const onDown = (event: KeyboardEvent) => {
+    if (!event.isTrusted || event.repeat) return;
+    stop();
+    held = event;
+    timer = window.setTimeout(repeat, DELAY_MS);
+  };
+  // Before the listeners of the game, which can end the event.
+  window.addEventListener("keydown", onDown, true);
+  window.addEventListener("keyup", ({ code }) => code === held?.code && stop(), true);
+  window.addEventListener("blur", stop);
 }
 
 /** The game starts with a picture that waits for any key. Go on to the title. */

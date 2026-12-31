@@ -262,7 +262,13 @@ async function main(): Promise<void> {
   try {
     // Boot once on paper_town, then teleport between cases — re-launching for
     // every map would be ~20s of dead time per case.
-    await setupGame(page, { map: "spyder_paper_town", tileX: 20, tileY: 11 });
+    await setupGame(page, {
+      map: "spyder_paper_town",
+      tileX: 20,
+      tileY: 11,
+      // Or the art shop asks for its entrance fee, and Billie comes for a painting.
+      variables: { bought_starry: "yes", artshop_billie: "yes" },
+    });
     await page.evaluate(() => window.A!.setSuppressWander(true)); // They can stand in the way.
     await waitForIdle(page);
 

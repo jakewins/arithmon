@@ -18,3 +18,13 @@ export function onSceneEvent<Args extends unknown[]>(
   scene.events.once("shutdown", stop);
   return stop;
 }
+
+/**
+ * Calls `listener` when the window loses the focus, until the scene stops. Phaser itself lets go of the keys then,
+ * but forgets to do so in every scene as soon as one scene has stopped.
+ */
+export function onFocusLost(scene: Scene, listener: () => void): void {
+  const { events } = scene.game;
+  events.on("blur", listener);
+  scene.events.once("shutdown", () => events.off("blur", listener));
+}

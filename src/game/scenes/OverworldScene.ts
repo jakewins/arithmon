@@ -59,7 +59,7 @@ import { preloadWindowArt } from "../event/ui/window";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame, type SavedLocation } from "../save";
-import { onSceneEvent } from "../sceneEvents";
+import { onFocusLost, onSceneEvent } from "../sceneEvents";
 import { onInteractKey } from "../ui/keys";
 import { exitTiles, leaveClosedParts, rescueTile, waysBack } from "../world/rescue";
 import { updateWander } from "../world/wander";
@@ -205,9 +205,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
     this.spawnFacing = data.spawnFacing ?? (saved?.facing as Direction) ?? DEFAULT_SPAWN.facing;
     restoreLook(session.player);
-    // From here on, so that a key that comes up while the map loads is up.
-    const keysBefore = this.teleporting ? this.walkKeys : undefined;
-    this.walkKeys = new WalkKeys(this.input.keyboard!.createCursorKeys(), keysBefore);
+    this.startWalkKeys();
     this.teleporting = false;
     this.inCombat = false;
     this.interactPressed = false;
@@ -644,6 +642,14 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         },
       } satisfies OverworldInitData);
     });
+  }
+
+  /** Call before the map loads, so that a key that comes up in the meantime is up. */
+  private startWalkKeys(): void {
+    const before = this.teleporting ? this.walkKeys : undefined;
+    this.walkKeys = new WalkKeys(this.input.keyboard!.createCursorKeys(), before);
+    // Without focus the game does not see a key come up, and the player would walk on.
+    onFocusLost(this, () => this.walkKeys.release());
   }
 
   private finishArrival(): void {
