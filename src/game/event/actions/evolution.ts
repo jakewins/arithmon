@@ -1,3 +1,5 @@
+import { ITEMS } from "../../data/items";
+import { t } from "../../i18n";
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 import { removeItem } from "../../item/inventory";
@@ -19,9 +21,11 @@ class EvolutionAction implements EventAction {
       this.done = true;
       return;
     }
+    const { species, item } = monster.evolving!;
     const data: EvolutionSceneData = {
       monster,
-      species: monster.evolving!.species,
+      species,
+      question: evolutionQuestion(item),
       onAnswer: (isYes) => answerEvolution(ctx.session, monster, isYes),
     };
     const { scene } = ctx.scene;
@@ -35,6 +39,15 @@ class EvolutionAction implements EventAction {
 
   update(): void {}
   cleanup(): void {}
+}
+
+/** The words about the item are ours. Upstream does not say that it will be gone. */
+export function evolutionQuestion(item?: string): string {
+  if (!item) return t("allow_evolution");
+  const { name, category } = ITEMS[item];
+  // Each fossil is in the world once, and a scientist needs it.
+  const warning = category === "fossil" ? "There is only one. " : "";
+  return `The ${name} will be used up.\n${warning}${t("allow_evolution")}`;
 }
 
 /** After a NO nothing has changed, and the next level asks again. An item is still in the bag. */

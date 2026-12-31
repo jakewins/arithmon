@@ -2,9 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { xpForLevel } from "../game/combat/formula";
 import { ITEMS } from "../game/data/items";
 import { TECHNIQUES } from "../game/data/techniques";
-import { answerEvolution } from "../game/event/actions/evolution";
+import { answerEvolution, evolutionQuestion } from "../game/event/actions/evolution";
 import { createCondition } from "../game/event/registry";
 import type { EventContext, EventDef } from "../game/event/types";
+import { t } from "../game/i18n";
 import { addItem, getItemCount } from "../game/item/inventory";
 import { canUseItem, useItem } from "../game/item/use";
 import { nextToEvolve } from "../game/model/evolution";
@@ -202,6 +203,14 @@ describe("an item that makes a monster evolve", () => {
     random.mockRestore();
     expect([first, last].sort()).toEqual(["mauai", "pyraminx"]);
   });
+});
+
+it.each([
+  ["a new level", undefined, ""],
+  ["an item", "lucky_bamboo", "The Lucky Bamboo will be used up.\n"],
+  ["a fossil", "rhincus_fossil", "The Rhincus Fossil will be used up.\nThere is only one. "],
+])("the question after %s", (_cause, item, warning) => {
+  expect(evolutionQuestion(item)).toBe(warning + t("allow_evolution"));
 });
 
 it("counts the monsters of a stage", () => {

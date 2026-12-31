@@ -2,7 +2,7 @@ import { Scene, TintModes } from "phaser";
 import { pauseMusic, playSound, resumeMusic } from "../audio";
 import { MONSTERS } from "../data/monsters";
 import { debugBridge, type DebugStateProvider } from "../debug";
-import { fill, t } from "../i18n";
+import { fill } from "../i18n";
 import type { Monster } from "../model/Monster";
 import { statsAt, traitsAfterEvolution, type StatName } from "../model/traits";
 import { SCREEN_H, SCREEN_W } from "../screen";
@@ -13,6 +13,7 @@ import { announceScreen } from "../ui/screens";
 export interface EvolutionSceneData {
   monster: Monster;
   species: string;
+  question: string;
   /** Called at the answer, before the pictures change. */
   onAnswer: (isYes: boolean) => void;
 }
@@ -72,7 +73,7 @@ export class EvolutionScene extends Scene implements DebugStateProvider {
   }
 
   private ask(): void {
-    const { monster, species, onAnswer } = this.evolution;
+    const { monster, species, question, onAnswer } = this.evolution;
     const back = this.add.rectangle(0, 0, SCREEN_W, SCREEN_H, PAPER).setOrigin(0);
     const names = {
       name: monster.name.toUpperCase(),
@@ -91,7 +92,6 @@ export class EvolutionScene extends Scene implements DebugStateProvider {
       ),
     ];
     for (const line of lines) line.setOrigin(0.5, 0);
-    const question = t("allow_evolution");
     debugBridge.emit("dialog_opened", { text: question });
     const answer = (isYes: boolean) => {
       onAnswer(isYes);
