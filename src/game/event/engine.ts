@@ -140,6 +140,14 @@ import "./actions/quarantine";
 import "./conditions/partyInfected";
 import "./conditions/charHealed";
 
+function needsPress({ conditions }: EventDef): boolean {
+  return conditions.some(({ type }) => type === "button_pressed");
+}
+
+function locksControls({ actions }: EventDef): boolean {
+  return actions.some(({ type }) => type === "lock_controls");
+}
+
 /**
  * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,
  * starts those whose conditions are true and that do not run yet, and steps those that run.
@@ -261,10 +269,18 @@ export class EventEngine {
     return this.running.some((event) => event.def === def);
   }
 
+  /**
+   * A press starts nothing on a frame where another event takes the controls, as a trainer who sees the player
+   * does. Upstream starts both, and the text below the lock can never be closed.
+   */
   private startEvents(ctx: EventContext): void {
-    for (const def of [...this.inits, ...this.events]) {
-      if (this.isRunning(def) || !this.conditionsHold(ctx, def)) continue;
-      if (def.conditions.some((c) => c.type === "button_pressed")) {
+    const ready = [...this.inits, ...this.events].filter(
+      (def) => !this.isRunning(def) && this.conditionsHold(ctx, def),
+    );
+    const isLocking = ready.some((def) => !needsPress(def) && locksControls(def));
+    for (const def of ready) {
+      if (needsPress(def)) {
+        if (isLocking) continue;
         debugBridge.emit("npc_interact", { npc: def.name });
       }
       this.running.push(new RunningEvent(def));

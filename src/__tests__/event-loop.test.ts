@@ -219,6 +219,22 @@ events:
     expect(variables.get("phase")).toBe("done");
   });
 
+  // Upstream starts both. Then a text lies below the lock, and the game is stuck.
+  it("starts only the trainer who comes up when the player also talks to them on that frame", () => {
+    const map = new TestMap(`
+events:
+  Talk: { conditions: [is button_pressed INTERACT, not variable_set seen], actions: [test_dialog talk, test_count battles] }
+  Sight: { conditions: [not variable_set seen], actions: ["set_variable seen:yes", lock_controls, test_dialog sight, unlock_controls, test_count battles] }
+`);
+    map.press();
+    expect(openTexts).toEqual(["sight"]);
+    map.press();
+    map.frames(2);
+    expect(openTexts).toEqual([]);
+    expect(map.controls.locked).toBe(false);
+    expect(count("battles")).toBe(1);
+  });
+
   it("counts locks, and hides key presses from events and dialogs below a lock", () => {
     const map = new TestMap(`
 events:
