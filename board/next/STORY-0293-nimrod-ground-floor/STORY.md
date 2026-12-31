@@ -58,6 +58,15 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - The floors above.
 
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **NO at Dr. Elara's question is for good**, and it is the option under the cursor (`baseline/event/xeon-flashback` B5). Recommendation: Elara asks again until the scene was seen. The story doesn't need it, so upstream's way does no harm either.
+2. **For the user, words**: two medical reports in the meeting room about a soldier who hears voices of the dead and an overseer in distress (`baseline/map/spyder_nimrod_room` B4, Notes), and the soldier's "Damn it..." in Flower City (`xeon-flashback` B7). Recommendation: keep both unless the user objects; the reports come only with A at the papers.
+
+What a builder should know: the inventory names each trainer's monsters twice, because there is one event for the sight and one for speaking. Each has them once (`baseline/battle/spyder_nimrod_tru` B1). Of the states listed above, none can be exported: each starts a scene and ends as `done`. No tile depends on them. The win over Tru frees one tile, (7,19).
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.

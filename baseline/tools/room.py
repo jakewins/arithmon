@@ -105,6 +105,9 @@ def report_doors(g: Game) -> None:
             arrived = g.go_through(door)
         except DriverError as error:
             print(f"door {(door['x'], door['y'])} not taken: {error}")
+            g.step(120)  # A door that lies on the way may be taking the player along.
+            g.teleport(home, back)
+            g.wait_free()
             continue
         s = g.state()
         print(f"door {(door['x'], door['y'])} going {door['facing'] or 'any way'} ->", arrived,
