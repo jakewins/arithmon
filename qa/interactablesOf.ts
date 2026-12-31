@@ -48,6 +48,8 @@ export interface Expected {
   texts: string[];
   /** What comes after them, which the check does not play. */
   after?: "question" | "battle" | "screen" | "change of map";
+  /** How many of each item the player gets, or loses. Only up to `after`. */
+  items: Record<string, number>;
 }
 
 interface Target {
@@ -116,16 +118,20 @@ function expectedOf(event: GameEvent): Expected {
   texts ??= readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
   npcs ??= readDb<NpcRecord>("npc");
   const said: string[] = [];
+  const items: Record<string, number> = {};
   for (const action of event.actions) {
-    const [first, field] = argsOf(action);
+    const [first, field, owner = "player"] = argsOf(action);
     const name = nameOf(action);
+    if (name === "add_item" && owner === "player") {
+      items[first] = (items[first] ?? 0) + Number(field || 1);
+    }
     if (name === "translated_dialog") said.push(texts.get(first) ?? first);
     else if (name === "char_talk") {
       const key = npcs.get(first)?.speech?.profile?.default?.[field];
       if (key) said.push(texts.get(key) ?? key);
-    } else if (AFTER[name]) return { texts: said, after: AFTER[name] };
+    } else if (AFTER[name]) return { texts: said, items, after: AFTER[name] };
   }
-  return { texts: said };
+  return { texts: said, items };
 }
 
 /** A state in which the conditions are true, or why there is none. */

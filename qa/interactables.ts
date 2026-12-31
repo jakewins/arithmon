@@ -51,6 +51,8 @@ interface Seen {
   blocking: boolean;
   at: string;
   facing?: Direction;
+  isMoving: boolean;
+  pixel: { x: number; y: number };
   npcs: { slug: string; tileX: number; tileY: number }[];
 }
 
@@ -82,6 +84,8 @@ async function look(page: Page): Promise<Seen> {
       blocking: state.blocking === true,
       at: `${state.player?.tileX},${state.player?.tileY}`,
       facing: state.player?.facing,
+      isMoving: state.player?.isMoving === true,
+      pixel: { x: state.player?.pixelX, y: state.player?.pixelY },
       npcs: state.npcs ?? [],
     };
   });
@@ -173,7 +177,7 @@ async function readBoth(
 }
 
 /** Turn the pages, and see that each text is right and the player is free at the end. */
-async function readOn(page: Page, { expected, alsoAnswer }: Interactable): Promise<Result> {
+async function readOn(page: Page, { state, expected, alsoAnswer }: Interactable): Promise<Result> {
   const { texts, after } = expected;
   if (alsoAnswer.length > 0) return readBoth(page, { expected, alsoAnswer });
   let quiet = 0;
@@ -198,7 +202,24 @@ async function readOn(page: Page, { expected, alsoAnswer }: Interactable): Promi
   if (said.length < texts.length) return fails(`leaves out ${short(texts[said.length])}`);
   if (after) return fails(`no ${after} opens`);
   if (said.length > texts.length) return fails(`also says ${short(said[texts.length])}`);
+  const got = await itemsGot(page, state.items);
+  const isRight = [...Object.keys(got), ...Object.keys(expected.items)].every(
+    (slug) => got[slug] === expected.items[slug],
+  );
+  if (!isRight) {
+    return fails(`gives ${JSON.stringify(got)}, not ${JSON.stringify(expected.items)}`);
+  }
   return { outcome: "works", detail: "" };
+}
+
+/** What changed in the bag since `enter`, which put one of each of `before` in it. */
+async function itemsGot(page: Page, before: string[]): Promise<Record<string, number>> {
+  const now = await page.evaluate(async () => {
+    const { session } = await import("/src/game/session.ts" as string);
+    return Object.fromEntries(session.player.inventory) as Record<string, number>;
+  });
+  for (const slug of before) now[slug] = (now[slug] ?? 0) - 1;
+  return Object.fromEntries(Object.entries(now).filter(([, count]) => count !== 0));
 }
 
 async function trySide(
@@ -215,7 +236,7 @@ async function trySide(
   const { slug } = target;
   const standsThere = ({ npcs }: Seen) =>
     !slug || npcs.some((n) => n.slug === slug && `${n.tileX},${n.tileY}` === side.target);
-  const before = await until(page, 1500, (s) => standsThere(s) && !s.blocking);
+  const before = await until(page, 1500, (s) => standsThere(s) && !s.blocking && !s.isMoving);
   if (!standsThere(before)) return fails(`${slug} is not at ${side.target}`);
   const inTheWay = before.npcs.find((n) => `${n.tileX},${n.tileY}` === stand);
   if (inTheWay) return { outcome: "not checked", detail: `${inTheWay.slug} stands there` };
@@ -223,9 +244,13 @@ async function trySide(
     return { outcome: "not checked", detail: "a scene starts on arrival" };
   }
 
-  const isThere = async () => (await look(page)).at === stand;
+  // Up again a quarter into the step, or the player walks on into the next tile. A shorter tap only turns.
+  const isThere = async () => {
+    const { x, y } = (await look(page)).pixel;
+    return Math.abs(x - before.pixel.x) + Math.abs(y - before.pixel.y) >= 4;
+  };
   if (before.at !== stand) await hold(page, ARROWS[side.walk], 1200, isThere);
-  await until(page, 400, (s) => s.at === stand);
+  await until(page, 800, (s) => s.at === stand && !s.isMoving);
   // One more push: into a sign or a person, it only turns the player.
   if (side.isBlocked) {
     const start = Date.now();
