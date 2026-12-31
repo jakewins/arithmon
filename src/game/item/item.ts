@@ -1,4 +1,5 @@
 import type { ElementSlug } from "../data/elements";
+import type { BattleStat } from "../data/statuses";
 import type { StatName } from "../model/traits";
 
 export type ItemCategory =
@@ -35,8 +36,8 @@ export type ItemEffect =
   | { type: "gain_xp"; amount: number }
   /** The monster has only this type until the battle ends. */
   | { type: "switch_type"; element: ElementSlug }
-  /** It changes nothing, as upstream: baseline/item/boost_ranged B5. */
-  | { type: "boost"; stat: StatName; ratio: number };
+  /** Raises the stat by this share until the battle ends. Upstream's does nothing: baseline/item/boost_ranged. */
+  | { type: "boost"; stat: BattleStat; ratio: number };
 
 /** What must be true before the item can be used: of a monster, or for a tool of the tile in front. */
 export type ItemCondition =

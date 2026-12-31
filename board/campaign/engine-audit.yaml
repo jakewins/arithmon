@@ -332,7 +332,7 @@ mechanics:
   item-effects:
     {
       status: differs,
-      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries, the teas and Raise Melee match, and so does Boost Ranged, which upstream uses up for nothing (0282). No item of the campaign can be held, so holding is left out.",
+      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out.",
     }
   npc-wander:
     {

@@ -26,13 +26,15 @@ export function prizeFor(loser: Monster): number {
 }
 
 /**
- * A stat with the change by the monster's status. Upstream works these out and then never uses them, by mistake.
+ * A stat with the changes by the monster's status and by items. Upstream works them out and never uses them, by mistake.
  * We follow its records, as a technique such as Boulder would do nothing: baseline/battle/status-damage B6.
  */
 export function battleStat(monster: Monster, stat: BattleStat): number {
-  const { status } = monster;
+  const { status, boosts } = monster;
   const factor = status?.isSettled ? (STATUSES[status.slug].stats[stat] ?? 1) : 1;
-  return Math.max(1, Math.round(monster[stat] * factor));
+  // As upstream, the item adds its share of the plain stat.
+  const boost = Math.floor(monster[stat] * (boosts[stat] ?? 0));
+  return Math.max(1, Math.round(monster[stat] * factor) + boost);
 }
 
 /** A held monster has half the power and potency with some ranges. */

@@ -2,7 +2,7 @@ import { isThreat } from "../combat/capture";
 import type { ElementSlug } from "../data/elements";
 import { MONSTERS } from "../data/monsters";
 import { TECHNIQUES, techniqueKey } from "../data/techniques";
-import type { StatusInstance } from "../data/statuses";
+import type { BattleStat, StatusInstance } from "../data/statuses";
 import { evolutionsByItem, pickEvolution } from "../model/evolution";
 import { MAX_TECHNIQUES, type LevelUpSummary, type Monster } from "../model/Monster";
 import { removeItem, type Inventory } from "./inventory";
@@ -15,6 +15,7 @@ export interface ItemResult {
   currentHp: number;
   status: StatusInstance | null;
   elements: ElementSlug[];
+  boosts: Partial<Record<BattleStat, number>>;
   /** In place of "It failed!". */
   problem?: string;
 }
@@ -79,6 +80,7 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
     currentHp: target.currentHp,
     status: target.status,
     elements: target.elements,
+    boosts: target.boosts,
   };
   for (const effect of item.effects) {
     switch (effect.type) {
@@ -102,6 +104,7 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
         result.success = true;
         break;
       case "boost":
+        result.boosts = { ...result.boosts, [effect.stat]: effect.ratio };
         result.success = true;
         break;
       case "capture":
@@ -121,6 +124,7 @@ export function applyItemResult(target: Monster, result: ItemResult): void {
   target.currentHp = result.currentHp;
   target.status = result.status;
   target.elements = result.elements;
+  target.boosts = result.boosts;
 }
 
 export function itemResultText(result: ItemResult): string {

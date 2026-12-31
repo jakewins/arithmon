@@ -26,9 +26,12 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- Effects `change_stat`, `buff`, `switch_type` and `gain_xp`, each as the running upstream game does it.
+- Effects `change_stat`, `buff`, `switch_type` and `gain_xp`, each as the running upstream game does it, but for the two decisions below.
 - ~~`food_preference`~~: only food has it, and the campaign has no food.
 - ~~A monster holds one item; EQUIP, UNEQUIP and SWAP ITEM; immunities by items~~: see above.
+
+- By decision (coordinator, 2026-12-31) two things differ from upstream: Boost Ranged gives its 20% until the battle ends, and Raise Melee stays
+  after an evolution.
 
 ## Baselines to capture
 

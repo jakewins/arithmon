@@ -41,6 +41,11 @@ Output `x` is what `capture.py x` prints.
 
 B5: the text promises 20%, and the item does nothing.
 
+## Ours by design
+
+By decision, the item does what its text says (B5): the monster that got it has 20% more Ranged, rounded down, until the battle ends. It keeps
+this when it goes back and comes in again, no other monster has it, and it is not saved. A second one adds nothing.
+
 ## Assets
 
 `upstream/mods/tuxemon/gfx/items/boost_ranged.png`

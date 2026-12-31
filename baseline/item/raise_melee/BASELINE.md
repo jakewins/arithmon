@@ -44,6 +44,10 @@ Output `x` is what `capture.py x` prints; "output" is the run without a word.
 
 B7: the item's text says "Increase Melee by 5%." and nothing warns the player.
 
+## Ours by design
+
+By decision, the raise stays after an evolution (B7), as the number that the item added. The campaign has only one of these items.
+
 ## Assets
 
 `upstream/mods/tuxemon/gfx/items/raise_melee.png`

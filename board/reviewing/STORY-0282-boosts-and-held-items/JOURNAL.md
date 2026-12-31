@@ -26,7 +26,7 @@ So the coordinator dropped EQUIP, UNEQUIP, SWAP ITEM, holding and the immunities
 | item/boost_ranged | B1 | same text (inventory) |
 | | B2 | on the monster in battle (played); that the bench may have it is one rule for all items (test, potion) |
 | | B3, B4 | same two texts, the enemy attacks after it, one used up (test, played) |
-| | B5, B6 | Ranged stays the same (test) |
+| | B5, B6 | differs by decision: 20% more Ranged for that monster until the battle ends (test) |
 | | B7 | same text, not used up (test, played) |
 | | B8 | the parcel is there already (0285) |
 | item/wood_berry | B1 | same texts (inventory) |
@@ -37,7 +37,8 @@ So the coordinator dropped EQUIP, UNEQUIP, SWAP ITEM, holding and the immunities
 | | B10 | not checked: the mansion is another story |
 | item/raise_melee | B1, B3, B4, B5 | upstream's numbers: 227, 238, 249, 261, then 301 at level 25; 331 to 349 with a salty taste (test) |
 | | B2 | "It worked!", back on the map (played) |
-| | B6, B7 | kept by a save, lost by an evolution: 259 (test) |
+| | B6 | kept by a save (test) |
+| | B7 | differs by decision: kept by an evolution (test, played: 274 before and after, with 12 of the item) |
 | | B8 | not checked: the tunnel is another story |
 | item/tea | B1 | same texts (inventory) |
 | | B2 to B5 | 8,125; 216 and level 6; 1,000 and level 10; 10,648 and level 22; no text; the summary; health stays (test; Tea and Mystery Tea played) |
@@ -66,7 +67,18 @@ Random techniques make these low; they are for the comparison only.
 - A save of `main` with all these items loads here, and nothing is lost.
 - A save from here loads in `main`. That version does not know the raised Melee: 199 is 189 there, and after it saves, the raise is gone for good. The items are all there.
 
-### Upstream's faults that we keep
+## 2026-12-31: two decisions of the coordinator
 
-- Boost Ranged is used up, says "It worked!" and does nothing. (Statuses that change stats are the other way round in our game: they work by decision, though upstream never uses them.)
-- An evolution takes away what Raise Melee gave.
+- **Boost Ranged works as its text says.** Its share counts in `battleStat`, beside the changes by a status, so on the plain Ranged. It belongs to the monster, stays over a swap, and ends in
+  `leaveBattle`. No screen of a battle shows changes of stats, so none shows this one.
+- **Raise Melee stays after an evolution**, as the number that the item added. The page of the evolution counts it too.
+
+1,000 fights each, level 16, 18 and 20, two helpers two levels lower, without and with a Boost Ranged on the first monster that has a ranged attack. The boost costs a turn, and that evens it out:
+
+| Fight | Random techniques | Strongest technique |
+| --- | --- | --- |
+| Rosamund | 66% / 69% | 66% / 68% |
+| Billie, Route 4 | 40% / 37% | 60% / 59% |
+| Billie, Route A | 6% / 6% | 29% / 29% |
+
+Without the item, the five fights of the first table are still the same as on `main`, to the last digit.

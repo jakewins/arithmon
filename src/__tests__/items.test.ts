@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { battleStat } from "../game/combat/formula";
 import { CombatMachine } from "../game/combat/machine";
 import { applyStatus } from "../game/combat/statusHandler";
 import { ITEMS } from "../game/data/items";
@@ -263,15 +264,25 @@ describe("items in a battle", () => {
     expect(rockitten.elements).toEqual(["earth"]);
   });
 
-  // baseline/item/boost_ranged B5.
-  it("Boost Ranged is used up and changes nothing, as upstream", () => {
-    const monster = Monster.spawn("rockitten", 80);
+  // By decision, it does what its text says: baseline/item/boost_ranged, "Ours by design".
+  it("Boost Ranged gives one monster 20% more Ranged until the battle ends", () => {
+    const [monster, helper] = [Monster.spawn("rockitten", 80), Monster.spawn("nut", 80)];
     const { ranged } = monster;
-    const inventory: Inventory = new Map([["boost_ranged", 1]]);
-    const machine = start([monster], inventory);
+    const inventory: Inventory = new Map([["boost_ranged", 2]]);
+    const machine = start([monster, helper], inventory);
+    const boosted = ranged + Math.floor(ranged * 0.2);
     expect(use(machine, "boost_ranged")).toEqual(["Red used Boost Ranged!", "It worked!"]);
-    expect(monster.ranged).toBe(ranged);
-    expect(inventory.size).toBe(0);
+    expect(battleStat(monster, "ranged")).toBe(boosted);
+    expect(battleStat(monster, "melee")).toBe(monster.melee);
+    for (const partyIndex of [1, 0]) {
+      drainEvents(machine.submitAction({ type: "swap", partyIndex }));
+      expect(battleStat(monster, "ranged")).toBe(boosted);
+      expect(battleStat(helper, "ranged")).toBe(helper.ranged);
+    }
+    use(machine, "boost_ranged");
+    expect(battleStat(monster, "ranged")).toBe(boosted);
+    machine.leaveBattle();
+    expect(battleStat(monster, "ranged")).toBe(ranged);
   });
 
   it.each(["potion", "revive", "wood_berry"])("refuses %s on a healthy monster", (itemSlug) => {
@@ -317,7 +328,8 @@ describe("Raise Melee", () => {
     expect(raise(monster)).toEqual([349]);
   });
 
-  it("stays in a save, and is gone after an evolution", () => {
+  // Upstream loses it in an evolution. Ours keeps it, by decision.
+  it("stays in a save and after an evolution, as the number that the item gave", () => {
     vi.stubGlobal("localStorage", new MemoryStorage());
     resetGame();
     const monster = Monster.spawn("rockitten", 24, withMelee(11));
@@ -328,8 +340,10 @@ describe("Raise Melee", () => {
     loadGame(1);
     const [loaded] = session.player.monsters;
     expect(loaded.melee).toBe(monster.melee);
+    const raised = loaded.raised.melee!;
+    expect(raised).toBeGreaterThan(0);
     loaded.evolveInto("rockat");
-    expect(loaded.melee).toBe(259);
+    expect(loaded.melee).toBe(259 + raised);
     vi.unstubAllGlobals();
   });
 });

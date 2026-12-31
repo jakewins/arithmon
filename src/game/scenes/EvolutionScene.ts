@@ -78,7 +78,8 @@ export class EvolutionScene extends Scene implements DebugStateProvider {
       name: monster.name.toUpperCase(),
       evolve: MONSTERS[species].name.toUpperCase(),
     };
-    const now = statsAt(species, monster.level, traitsAfterEvolution(monster.traits, species));
+    const traits = traitsAfterEvolution(monster.traits, species);
+    const now = statsAt(species, monster.level, traits, monster.raised);
     const stats = STATS.map(([stat, label]) => {
       const change = now[stat] - monster[stat];
       return `${label}: ${monster[stat]} > ${now[stat]} (${change > 0 ? "+" : ""}${change})`;

@@ -285,8 +285,8 @@ export class CombatMachine {
   private snapshot(): () => void {
     const { player, enemy, darkPower, foundMoney } = this;
     const monsters = [...this.party, ...this.enemyParty].map((monster) => {
-      const { currentHp, status, elements, isHidden, plague } = monster;
-      return { monster, values: { currentHp, status, elements, isHidden, plague } };
+      const { currentHp, status, elements, boosts, isHidden, plague } = monster;
+      return { monster, values: { currentHp, status, elements, boosts, isHidden, plague } };
     });
     return () => {
       Object.assign(this, { player, enemy, darkPower, foundMoney });
@@ -304,6 +304,7 @@ export class CombatMachine {
     for (const monster of [...this.party, ...this.enemyParty]) {
       // First its own types: they decide whether a burn or poison can last.
       monster.elements = MONSTERS[monster.slug].types;
+      monster.boosts = {};
       monster.status = lastingStatus(monster);
     }
   }

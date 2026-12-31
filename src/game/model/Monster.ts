@@ -1,7 +1,7 @@
 import { MONSTERS, type Gender, type MonsterDef } from "../data/monsters";
 import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { ElementSlug } from "../data/elements";
-import type { StatusInstance } from "../data/statuses";
+import type { BattleStat, StatusInstance } from "../data/statuses";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 import { leastBond, MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
 import type { Plague } from "./plague";
@@ -92,6 +92,8 @@ export class Monster {
   status: StatusInstance | null = null;
   /** A technique can change them until the end of the battle. */
   elements: ElementSlug[];
+  /** Shares that items add to its stats until the end of the battle. */
+  boosts: Partial<Record<BattleStat, number>> = {};
   /** Out of reach in this turn of a battle. */
   isHidden = false;
   /** From 0 to MAX_BOND. */
@@ -207,7 +209,7 @@ export class Monster {
     Object.assign(this, statsAt(this.slug, this.level, this.traits, this.raised));
   }
 
-  /** By a share of what it is now. The number stays the same at later levels. */
+  /** By a share of what it is now. The number stays the same at later levels and after an evolution. */
   raiseStat(stat: StatName, ratio: number): void {
     this.setRaised({
       ...this.raised,
@@ -228,8 +230,6 @@ export class Monster {
     this.elements = MONSTERS[slug].types;
     if (!isNamed) this.name = MONSTERS[slug].name;
     this.traits = traitsAfterEvolution(this.traits, slug);
-    // Upstream loses it here: baseline/item/raise_melee B7.
-    this.raised = {};
     this.setStats();
     this.currentHp = this.currentHp > 0 ? Math.max(1, Math.round(share * this.maxHp)) : 0;
     this.bond = Math.max(this.bond, leastBond(MONSTERS[slug].stage));
