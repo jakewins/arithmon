@@ -55,3 +55,7 @@ strongest technique that can be paid, "any" one at random. At full health, 200 b
 
 Chip and Clarence are the hardest after Looten, and can be avoided. Dippel is the hardest who can't. Each fight starts at full health here. On foot nobody heals between the
 greenhouse and Looten, so it is harder than the table says. That was not simulated.
+
+## 2026-12-31: review passed
+
+See `QA.md`. It has the simulation of all fights in one row.

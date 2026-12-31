@@ -47,3 +47,7 @@ STORY-0303's.
 - Selby's three times, Dempsey's twice, with calm and with mashed keys: back on the same tile, facing up, visible, and the player can walk. NO three times: nothing.
 - **A save inside a scene**: the menu does not open there. A save made by the script goes on in the scene from its start, and ends as it should, for both.
 - The soldier's scene was started by its variable. It ends in the cafe at (4,7), left, visible and free to walk.
+
+## 2026-12-31: review passed
+
+See `QA.md`. The top floor plays the tune too now.
