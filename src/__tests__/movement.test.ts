@@ -381,7 +381,7 @@ describe("an old save in Flower City", () => {
     const { player } = session;
     if (variable) player.gameVariables.set(variable, "yes");
     const saved = { mapKey: "spyder_flower_city", tileX, tileY, facing: "up" };
-    const { tileX: x, tileY: y } = leaveClosedParts(saved, player);
+    const { tileX: x, tileY: y } = leaveClosedParts(saved, session);
     expect([x, y]).toEqual(expected);
   });
 });

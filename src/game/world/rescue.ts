@@ -1,6 +1,6 @@
 import type { Direction, EventDef } from "../event/types";
 import type { SavedLocation } from "../save";
-import type { GameSession } from "../session";
+import type { BattleResult, GameSession } from "../session";
 import { DIRECTIONS, OPPOSITE, canStep, neighbor, type Collision, type Tile } from "./collision";
 
 const keyOf = ({ x, y }: Tile) => `${x},${y}`;
@@ -89,16 +89,35 @@ const FLOWER_CITY_CLINIC: SavedLocation = {
   facing: "down",
 };
 
+/** Where the door of the first mansion was. */
+const OLD_MANSION_DOOR: SavedLocation = {
+  mapKey: "spyder_route3",
+  tileX: 22,
+  tileY: 11,
+  facing: "down",
+};
+
 /**
- * In Flower City, the north west with Nimrod and the yard of the dojo open late in the story. The old map had no
- * walls there, so an old save can be inside, from where the only way leads on to Timber Town.
+ * The first mansion stood on Route 3. Today's is behind Route A, where nobody gets past Koan without a win. Who did
+ * not beat Koan goes back to Route 3, not to a place far too hard for them.
+ */
+function leaveOldMansion(saved: SavedLocation, results: BattleResult[]): SavedLocation {
+  const hasPassedKoan = results.some(
+    ({ opponent, outcome }) => opponent === "spyder_routea_koan" && outcome === "won",
+  );
+  return saved.mapKey.startsWith("spyder_mansion") && !hasPassedKoan ? OLD_MANSION_DOOR : saved;
+}
+
+/**
+ * Where an old save goes on. In Flower City, the north west with Nimrod and the yard of the dojo open late in the
+ * story. The old map had no walls there, so an old save can be inside, from where the only way leads to Timber Town.
  */
 export function leaveClosedParts(
   saved: SavedLocation,
-  { gameVariables, inventory }: GameSession["player"],
+  { player: { gameVariables, inventory }, battleResults }: GameSession,
 ): SavedLocation {
   const { mapKey, tileX: x, tileY: y } = saved;
-  if (mapKey !== FLOWER_CITY_CLINIC.mapKey) return saved;
+  if (mapKey !== FLOWER_CITY_CLINIC.mapKey) return leaveOldMansion(saved, battleResults);
   // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.
   const canBeNorthWest = ["dojothrimonster", "captainreturns"].some(
     (name) => gameVariables.get(name) === "yes",

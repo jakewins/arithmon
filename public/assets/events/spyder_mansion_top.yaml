@@ -32,31 +32,6 @@ events:
       - not environment_is interior
     actions:
       - set_environment interior
-  Talk Mickey:
-    x: 4
-    y: 10
-    width: 3
-    conditions:
-      - not battle_outcome player,won,spyder_top_mickey
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_top_mickey
-      - char_talk spyder_top_mickey,pre_battle
-      - unlock_controls
-      - add_monster gectile,25,spyder_top_mickey,5,10
-      - add_monster cardiwing,25,spyder_top_mickey,5,10
-      - start_battle player,spyder_top_mickey
-      - char_talk spyder_top_mickey,post_battle_lose
-  Create Mickey:
-    x: 3
-    y: 10
-    conditions:
-      - not char_exists spyder_top_mickey
-    actions:
-      - create_npc spyder_top_mickey,3,10
-      - char_face spyder_top_mickey,right
   Create Jackson:
     x: 15
     y: 9
@@ -309,3 +284,40 @@ events:
       - is check_char_parameter player,moving,1
     actions:
       - random_encounter spyder_mansion,0.6
+  Talk Mickey:
+    x: 4
+    y: 10
+    width: 3
+    conditions:
+      - not battle_outcome player,won,spyder_top_mickey
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_top_mickey
+      - char_talk spyder_top_mickey,pre_battle
+      - unlock_controls
+      - add_monster gectile,25,spyder_top_mickey,5,10
+      - add_monster cardiwing,25,spyder_top_mickey,5,10
+      - start_battle player,spyder_top_mickey
+      - char_talk spyder_top_mickey,post_battle_lose
+      - pathfind spyder_top_mickey,3,9
+      - char_face spyder_top_mickey,right
+  Create Mickey:
+    x: 3
+    y: 10
+    conditions:
+      - not char_exists spyder_top_mickey
+      - not battle_outcome player,won,spyder_top_mickey
+    actions:
+      - create_npc spyder_top_mickey,3,10
+      - char_face spyder_top_mickey,right
+  Create Mickey Aside:
+    x: 3
+    y: 9
+    conditions:
+      - not char_exists spyder_top_mickey
+      - is battle_outcome player,won,spyder_top_mickey
+    actions:
+      - create_npc spyder_top_mickey,3,9
+      - char_face spyder_top_mickey,right

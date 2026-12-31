@@ -757,6 +757,51 @@ spyder_nimrod_middle:
     because: "`start_battle` between two characters is missing: the player would have to fight."
     story: STORY-0294
 
+spyder_mansion_top:
+  Talk Mickey:
+    because: &mickey "Mickey stands in the only opening to TM: Ubuntu, and there is one fight. Upstream's goes back there for good. Ours stands one tile aside after the fight."
+    instead:
+      Talk Mickey:
+        x: 4
+        y: 10
+        width: 3
+        conditions:
+          - not battle_outcome player,won,spyder_top_mickey
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_top_mickey
+          - char_talk spyder_top_mickey,pre_battle
+          - unlock_controls
+          - add_monster gectile,25,spyder_top_mickey,5,10
+          - add_monster cardiwing,25,spyder_top_mickey,5,10
+          - start_battle player,spyder_top_mickey
+          - char_talk spyder_top_mickey,post_battle_lose
+          - pathfind spyder_top_mickey,3,9
+          - char_face spyder_top_mickey,right
+  Create Mickey:
+    because: *mickey
+    instead:
+      Create Mickey:
+        x: 3
+        y: 10
+        conditions:
+          - not char_exists spyder_top_mickey
+          - not battle_outcome player,won,spyder_top_mickey
+        actions:
+          - create_npc spyder_top_mickey,3,10
+          - char_face spyder_top_mickey,right
+      Create Mickey Aside:
+        x: 3
+        y: 9
+        conditions:
+          - not char_exists spyder_top_mickey
+          - is battle_outcome player,won,spyder_top_mickey
+        actions:
+          - create_npc spyder_top_mickey,3,9
+          - char_face spyder_top_mickey,right
+
 spyder_timber_town:
   "Stop! - Scoop":
     because: "`add_contacts` is missing. The event stops before it notes that it ran, and gives the phone app again without end."

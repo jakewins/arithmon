@@ -198,8 +198,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
     const saved =
-      location &&
-      (CUT_OFF_MAPS[location.mapKey] ?? leaveClosedParts(leavePier(location), session.player));
+      location && (CUT_OFF_MAPS[location.mapKey] ?? leaveClosedParts(leavePier(location), session));
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
