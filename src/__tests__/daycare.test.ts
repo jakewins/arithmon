@@ -226,6 +226,8 @@ describe("a newborn", () => {
     [true, "Cock Spycock Volcock Tikoch Crapi Crapod Crapsnap Shagon Shat Shart Tsushitel Sheitan"],
     [true, "Fock Fokilus Coitel Coumchon Cardicran Coaldiki Ruptitel Anushock Nudieye Nuditron"],
     [true, "Woankus Heroin Pupaedilo Ninjapi Agnignon Spicran Spiki Katard Wopi Dandyidi"],
+    [true, "Bitch Rabitch Pupaki Lolito Nudickheye Propenis Hamporn8r"],
+    [false, "Bearlolith Pishimi Cardic"],
     [false, "Rockaercat Boercat Heroine Shetoise Tigrock Cataspike Cochini Bamboard Sharpfin"],
     [false, "Parapi Agnigon Knighter Dragaylion Baobab Snowrilock Cardinale Crack Apeonquak"],
   ])("rude: %s for %s", (expected, names) => {

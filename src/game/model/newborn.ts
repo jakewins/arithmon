@@ -10,13 +10,14 @@ export const TILES_FOR_NEWBORN = 5000;
 
 const STAGE_RANKS: Record<Stage, number> = { basic: 1, standalone: 2, stage1: 3, stage2: 4 };
 /**
- * Rude words and slurs, or what sounds like one, in the mixed names of all pairs. `$` is the end of the name. No
- * letter comes twice in a row in such a name.
+ * Rude words and slurs, or what sounds like one, in the mixed names of all pairs, and of pairs of newborns: Bird9 and
+ * Lapitch. `$` is the end of the name. No letter comes twice in a row in such a name.
  */
 const RUDE_PARTS = [
   ...["[ck]ock", "[ck]och$", "coit", "coum", "crap", "dicr", "dik", "fo(ck|ch|k)", "shag"],
   ...["sh(a|i|ai|ei)t", "shart", "tit", "anus", "nudi[et]", "woank", "heroin$", "paed"],
   ...["jap", "nignon", "spi(c|k[ai])", "tard$", "wop", "yid"],
+  ...["bitch", "dick", "lolit($|[^h])", "paki", "penis", "porn", "slut"],
 ];
 const RUDE = new RegExp(RUDE_PARTS.join("|"), "i");
 
