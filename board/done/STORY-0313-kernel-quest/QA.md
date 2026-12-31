@@ -5,7 +5,7 @@
 ## Changed in the review
 
 - **The hacker says "south-east of Timber Town"**, as the coordinator asked. A deliberate difference: upstream says "north-east". Followed with keys: `qa/the-way-from-timber-town.png`.
-- **Rebased on STORY-0308.** Route E is out of the list of shut maps, Route C too. The test of shut water doors used Route E and now uses Candy Town.
+- **Rebased on 23f1b365**, with STORY-0303 and STORY-0308. Route E was the last map in `SHUT_BY_WATER`, so that rule, its test and its arguments are gone. `SHUT` still holds the Dragon's Cave. The way from the river to Billie's last words was walked again after that, and the doors between Candy Town and Route C too.
 - Route B's upstream walkability was not verified. Made again: 183 tiles, 540 steps, no mismatch.
 
 ## Facts

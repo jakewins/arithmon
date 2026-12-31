@@ -18,7 +18,6 @@ import {
 import { exitTiles, rescueTile } from "../game/world/rescue";
 import {
   battleEnvironment,
-  isShutDoor,
   mayEnterWater,
   settleInWater,
   withoutShutDoors,
@@ -34,9 +33,6 @@ const tiledOf = (map: string) => JSON.parse(read(`maps/${map}.json`)) as TiledMa
 
 const SURF = /Surf|Swim|surfable/;
 const surfEvents = eventsOf("spyder").filter(({ name }) => SURF.test(name));
-
-/** By the south door of Candy Town. */
-const LAND = { x: 11, y: 38 };
 
 /** One map with the events of the water, and `extra` ones. */
 function visit(map: string, at: { tileX: number; tileY: number }, extra: EventDef[] = []) {
@@ -194,20 +190,8 @@ describe("surfing", () => {
     }
   });
 
-  it("shuts the doors in the water from and to a map that is not ready", () => {
-    const collision = buildCollision(tiledOf("spyder_candy_town"));
-    const sea = { x: 39, y: 28 };
-    const isShut = (from: string, to: string, tile = sea) => isShutDoor(collision, tile, from, to);
-    expect(isShut("spyder_candy_town", "spyder_routec")).toBe(true);
-    expect(isShut("spyder_routec", "spyder_candy_town")).toBe(true);
-    expect(isShut("spyder_routec", "spyder_paper_town")).toBe(false);
-    expect(isShut("spyder_candy_town", "spyder_routec", LAND)).toBe(false);
-  });
-
   it("joins Route C with Candy Town and its port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
-    const collision = buildCollision(tiledOf("spyder_routec"));
-    const mapKey = "spyder_routec";
-    const events = withoutShutDoors(collision, eventsOf(mapKey), mapKey);
+    const events = withoutShutDoors(eventsOf("spyder_routec"));
     const open = events.flatMap(({ actions }) =>
       actions.filter(({ type }) => type === "transition_teleport").map(({ args }) => args[1]),
     );
@@ -231,7 +215,7 @@ describe("nobody is stranded", () => {
   it.each(waterMaps)("%s: with the board, each tile has a way out", (map) => {
     const events = eventsOf(map);
     const collision = { ...buildCollision(tiledOf(map)), isWaterOpen: true };
-    const doors = exitTiles(withoutShutDoors(collision, events, map), isKnownMap);
+    const doors = exitTiles(withoutShutDoors(events), isKnownMap);
     const keys = doors.map(({ x, y }) => `${x},${y}`);
     const steps = ourSteps(tiledOf(map) as never, collision);
     expect(traps(steps, reach(steps, keys), keys)).toEqual([]);

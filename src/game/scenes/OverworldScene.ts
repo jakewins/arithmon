@@ -769,7 +769,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       if (type === "remove_collision") openObstacle(opened, args[0]);
     }
     opened.isWaterOpen = hasSurfboard(session);
-    const doors = withoutShutDoors(opened, events, this.mapKey);
+    const doors = withoutShutDoors(events);
     const tile = rescueTile(opened, doors, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(

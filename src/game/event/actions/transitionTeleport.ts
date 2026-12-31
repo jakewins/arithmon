@@ -45,9 +45,7 @@ class TransitionTeleportAction implements EventAction {
       return;
     }
     debugBridge.emit("teleport", { map: this.mapKey, x: this.tileX, y: this.tileY });
-    const { collision, player } = ctx;
-    const from = ctx.session.mapKey;
-    const isShut = !!collision && isShutDoor(collision, restTile(player), from, this.mapKey);
+    const isShut = isShutDoor(this.mapKey);
     if (isShut || !isKnownMap(this.mapKey)) {
       if (!isShut) console.warn(`transition_teleport: there is no map "${this.mapKey}"`);
       this.message = createAction("dialog", [CLOSED_TEXT]);

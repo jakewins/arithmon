@@ -14,7 +14,6 @@ import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
 import { closedBoxes, tilesOf } from "../scripts/campaign/closedTiles";
 import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
-import { buildCollision } from "../src/game/world/collision";
 import { isShutDoor } from "../src/game/world/water";
 import {
   type DebugEvent,
@@ -503,11 +502,8 @@ async function runLive(
     const first = { x: 2 * x - nextX, y: 2 * y - nextY, dir: nudge[0] as DirKey };
     return { first, then: dir[0] as DirKey };
   });
-  const mapFile = path.join("public", "assets", "maps", `${baseline.map}.json`);
-  const collision = buildCollision(JSON.parse(fs.readFileSync(mapFile, "utf-8")));
   const isLeftOut = (door: Door) =>
-    mapName(door.to_map) === LEFT_OUT_MAP ||
-    isShutDoor(collision, door, baseline.map, mapName(door.to_map));
+    mapName(door.to_map) === LEFT_OUT_MAP || isShutDoor(mapName(door.to_map));
   const jobs: ((page: Page) => Promise<LiveResult>)[] = [
     ...baseline.teleports.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, !isLeftOut(door)),

@@ -16,32 +16,17 @@ export const hasSurfboard = ({ player }: GameSession): boolean => player.invento
 export const mayEnterWater = ({ player }: GameSession): boolean =>
   player.gameVariables.get("swimming") === "yes";
 
-/**
- * Maps that are not built and checked yet. No door in the water leads there or away from there, until the story
- * named here takes its map out. The doors on land are open.
- */
-const SHUT_BY_WATER: string[] = [];
-
-/** The same, but no door leads there at all. */
+/** Maps that are not built and checked yet. No door leads there, until the story named here takes its map out. */
 const SHUT = [
   "spyder_dragonscave", // STORY-0310
 ];
 
-/** Is the door from map `from` to map `to` on this tile still shut? */
-export const isShutDoor = (collision: Collision, tile: Tile, from: string, to: string): boolean =>
-  SHUT.includes(to) ||
-  ([from, to].some((map) => SHUT_BY_WATER.includes(map)) && isSwimmable(collision, tile));
+/** Is a door to this map still shut? */
+export const isShutDoor = (mapKey: string): boolean => SHUT.includes(mapKey);
 
-/** The events of a map without its doors that are still shut. */
-export const withoutShutDoors = (
-  collision: Collision,
-  events: EventDef[],
-  mapKey: string,
-): EventDef[] =>
-  events.filter((event) => {
-    const [door] = exitTiles([event], () => true);
-    return !door || !exitTiles([event], (to) => isShutDoor(collision, door, mapKey, to)).length;
-  });
+/** The events without the doors that are still shut. */
+export const withoutShutDoors = (events: EventDef[]): EventDef[] =>
+  events.filter((event) => exitTiles([event], isShutDoor).length === 0);
 
 /**
  * On each new map and after a load: whoever comes out in the water swims, and without the board the water is shut. An old save can
