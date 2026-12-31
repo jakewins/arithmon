@@ -57,6 +57,7 @@ function toItemEffect(rule: Rule, doneText: string): ItemEffect {
   if (text === "restore" || text === "capture" || text === "fishing" || text === "evolve")
     return { type: text };
   if (text === "remove_entity") return { type: text, doneText };
+  if (rule.type === "learn_tm") return { type: "teach", technique: amount };
   return { type: "unbuilt", upstream: text };
 }
 
@@ -71,6 +72,9 @@ function toItemCondition(rule: Rule): ItemCondition {
   if (text === "wild_monster") return { type: "wild" };
   if (text === "base species !threat") return { type: "not_threat" };
   if (rule.type === "facing_sprite") return { type: "facing_sprite", sprite: operator };
+  if (text.startsWith("base tags ")) return { type: "tags", any: ratio.split(":") };
+  if (text.startsWith("base types ")) return { type: "element", element: ratio };
+  if (text.startsWith("not has_tech ")) return { type: "not_known", technique: operator };
   if (text === "can_evolve") return { type: "can_evolve" };
   if (rule.type === "has_path") return { type: "has_path", item: operator };
   if (text === "facing_tile surfable") return { type: "facing_water" };

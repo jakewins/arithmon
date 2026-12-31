@@ -1,5 +1,5 @@
 import { MONSTERS } from "../data/monsters";
-import type { Monster } from "./Monster";
+import { MAX_TECHNIQUES, type Monster } from "./Monster";
 
 export type PartyOrder = "level" | "hp" | "name" | "id";
 
@@ -13,6 +13,11 @@ const ORDERS: Record<PartyOrder, (a: Monster, b: Monster) => number> = {
 /** Changes the order as upstream's SORT. Equal monsters keep their order. */
 export function sortParty(party: Monster[], order: PartyOrder): void {
   party.sort(ORDERS[order]);
+}
+
+/** The first that must forget a technique. */
+export function withTooManyTechniques(party: Monster[]): Monster | undefined {
+  return party.find((monster) => monster.techniques.length > MAX_TECHNIQUES);
 }
 
 /** Upstream lets the last monster that can fight go. The player would then wake up in a hospital. */

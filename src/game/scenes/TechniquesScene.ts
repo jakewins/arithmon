@@ -3,12 +3,12 @@ import { playSound } from "../audio";
 import type { DebugStateProvider } from "../debug";
 import { MONSTERS } from "../data/monsters";
 import type { TechniqueDef } from "../data/techniques";
-import { hasText, t } from "../i18n";
+import { fill, hasText, t } from "../i18n";
 import { formatText } from "../textFormatter";
 import type { Monster } from "../model/Monster";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { onMenuKey, type MenuKey } from "../ui/keys";
-import { addArrow, addLine, preloadPopupArt } from "../ui/popup";
+import { addArrow, addLine, askYesNo, preloadPopupArt, showMessage } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
 import { addRangeLabel, addSpeedIcon, shownPower } from "../ui/techniqueIcons";
 import { addText, BODY_LIGHT, SMALL, withWrap } from "../ui/textStyle";
@@ -26,23 +26,32 @@ const FACTS_BACK = 0xd0d0d8;
 const BAR = 0x38a850;
 
 const LIST = { x: 92, right: 246 };
-/** A monster learns four. More can only come from held items. */
+/** A monster keeps four. More are there only until the player has chosen. */
 const FOUR_LINES = { y: 20, pitch: 12 };
 const SIX_LINES = { y: 16, pitch: 9 };
 const FACTS_X = 14;
 const BAR_W = 70;
 
+export interface TechniquesSceneData extends MonsterPagesData {
+  /** The player must choose a technique that the monster forgets. The last one is new. */
+  onForget?: (technique: TechniqueDef) => void;
+}
+
 export class TechniquesScene extends Scene implements DebugStateProvider {
   private monsters: Monster[] = [];
   private index = 0;
   private selected = 0;
+  private onForget?: TechniquesSceneData["onForget"];
+  private onKey: (key: MenuKey) => void = () => {};
+  private stopKeys = () => {};
   private page?: Phaser.GameObjects.Container;
 
   constructor() {
     super("TechniquesScene");
   }
 
-  init({ monsters, index }: MonsterPagesData) {
+  init({ monsters, index, onForget }: TechniquesSceneData) {
+    this.onForget = onForget;
     this.monsters = monsters;
     this.index = index;
     this.selected = 0;
@@ -66,27 +75,61 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
     area(BLUE, 0, 72, 256, 72);
     area(FACTS_BACK, 10, 72, 238, 72);
     this.draw();
-    const stopKeys = onMenuKey(this, (key) => {
-      if (key === "back") {
-        stopKeys();
-        this.scene.stop();
-      } else if (key !== "confirm") {
-        this.press(key);
+    this.onKey = (key) => this.press(key);
+    this.stopKeys = onMenuKey(this, (key) => this.onKey(key));
+  }
+
+  private press(key: MenuKey): void {
+    if (key === "up" || key === "down") return this.select(key);
+    if (this.onForget) {
+      const { techniques } = this.monsters[this.index];
+      if (key === "confirm") this.askToForget(techniques[this.selected]);
+      // The way out: the monster stays as it was.
+      if (key === "back") this.askToForget(techniques[techniques.length - 1]);
+    } else if (key === "back") {
+      this.close();
+    } else if (key !== "confirm") {
+      this.turnPage(key);
+    }
+  }
+
+  /** NO goes back to the list, so mashed keys never drop a technique. */
+  private askToForget(technique: TechniqueDef): void {
+    const { techniques } = this.monsters[this.index];
+    const newest = techniques[techniques.length - 1];
+    const [old, tech] = [technique.name, newest.name];
+    const isNewest = technique === newest;
+    const question = isNewest ? `Forget the new ${tech}?` : `Forget ${old} and learn ${tech}?`;
+    this.onKey = askYesNo(this, question, (isYes) => {
+      if (!isYes) {
+        this.onKey = (key) => this.press(key);
+        return;
       }
+      this.onForget!(technique);
+      const text = isNewest
+        ? fill("tech_no_learn", { tech })
+        : fill("tech_replaced", { old, new: tech });
+      this.onKey = showMessage(this, text, () => this.close());
     });
   }
 
-  private press(key: Exclude<MenuKey, "confirm" | "back">): void {
+  private close(): void {
+    this.stopKeys();
+    this.scene.stop();
+  }
+
+  private turnPage(key: "left" | "right"): void {
     const count = this.monsters.length;
-    if (key === "left" || key === "right") {
-      this.index = (this.index + (key === "left" ? count - 1 : 1)) % count;
-      this.selected = 0;
-    } else {
-      const lines = this.monsters[this.index].techniques.length;
-      if (lines < 2) return;
-      this.selected = (this.selected + (key === "up" ? lines - 1 : 1)) % lines;
-      playSound("sound_menu_select");
-    }
+    this.index = (this.index + (key === "left" ? count - 1 : 1)) % count;
+    this.selected = 0;
+    this.draw();
+  }
+
+  private select(key: "up" | "down"): void {
+    const lines = this.monsters[this.index].techniques.length;
+    if (lines < 2) return;
+    this.selected = (this.selected + (key === "up" ? lines - 1 : 1)) % lines;
+    playSound("sound_menu_select");
     this.draw();
   }
 
@@ -104,6 +147,8 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
         addLine(this, LIST.x, y, technique.name.toUpperCase()),
         addLine(this, LIST.right, y, `${technique.dpCost} DP`).setOrigin(1, 0),
       ]);
+      const isNew = this.onForget && i === techniques.length - 1;
+      if (isNew) this.page.add(addLine(this, LIST.right - 34, y, "NEW").setOrigin(1, 0));
       if (i === this.selected) this.page.add(addArrow(this, LIST.x - 4, y + 2.5));
     }
     if (techniques[this.selected]) this.drawFacts(techniques[this.selected]);

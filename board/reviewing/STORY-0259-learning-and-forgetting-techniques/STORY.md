@@ -16,7 +16,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - tuxemon/event/actions/get_pending_moves.py
 - tuxemon/event/actions/add_tech.py
 - tuxemon/states/monster_moves.py
-- db/item/tm_*.yaml
+- db/item/tm\_\*.yaml
 
 ## Our files
 
@@ -42,9 +42,9 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
-- [ ] A monster due a fifth technique asks, and either answer sticks after a save.
-- [ ] `tm_avalanche` works on the monsters upstream allows and is refused for the others.
+- [x] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
+- [x] A monster due a fifth technique asks, and either answer sticks after a save.
+- [x] `tm_avalanche` works on the monsters upstream allows and is refused for the others.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

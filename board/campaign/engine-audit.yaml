@@ -67,6 +67,12 @@ actions:
       status: differs,
       note: "Asks with NO first. Takes the kind that the item or the cause means, keeps the origin and the share of health, and a NO keeps the item (0258).",
     }
+  get_pending_moves:
+    {
+      status: differs,
+      note: "TechniquesScene asks once more, with NO first. One monster at a time, after the battle and not at its menu (0259).",
+    }
+  remove_tech: { status: matches, note: "Uses up a machine only if the monster keeps its technique (0259)." }
   format_variable: { status: matches, note: "Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262)." }
   get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
   get_player_monster:
@@ -243,6 +249,9 @@ conditions:
     { status: matches, note: "For the player and for characters, with the optional comparison." }
   kennel: { status: matches }
   has_kennel: { status: differs, note: "A shelter that was never made has no monsters. Upstream reports a fault, and its café locks the player in." }
+  check_evolution: { status: matches }
+  check_max_tech: { status: matches }
+  check_party_parameter: { status: matches }
   char_healed: { status: matches }
   party_infected: { status: matches }
   money_is: { status: differs, note: "No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260)." }
@@ -284,7 +293,7 @@ mechanics:
   campaign-events:
     {
       status: differs,
-      note: "maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back two of its 25 events until their stories: 0258, 0259.",
+      note: "maps/spyder.yaml is loaded unchanged with every campaign map. All its 25 events run.",
     }
   event-loop: { status: matches, note: "Events pause while a battle or menu is open." }
   init-events:

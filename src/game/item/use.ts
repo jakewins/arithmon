@@ -1,8 +1,9 @@
 import { isThreat } from "../combat/capture";
 import { MONSTERS } from "../data/monsters";
+import { TECHNIQUES, techniqueKey } from "../data/techniques";
 import type { StatusInstance } from "../data/statuses";
 import { evolutionsByItem, pickEvolution } from "../model/evolution";
-import type { Monster } from "../model/Monster";
+import { MAX_TECHNIQUES, type Monster } from "../model/Monster";
 import { removeItem, type Inventory } from "./inventory";
 import type { ItemDef, ItemUse } from "./item";
 
@@ -41,6 +42,12 @@ export function canUseItem(item: ItemDef, target: Monster, isWildEnemy = false):
         return isWildEnemy;
       case "not_threat":
         return !isThreat(target);
+      case "tags":
+        return condition.any.some((tag) => MONSTERS[target.slug].tags.includes(tag));
+      case "element":
+        return MONSTERS[target.slug].types.some((type) => type === condition.element);
+      case "not_known":
+        return !target.techniques.some(({ slug }) => slug === techniqueKey(condition.technique));
       case "can_evolve":
         return MONSTERS[target.slug].evolutions.length > 0;
       case "has_path":
@@ -93,6 +100,7 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
       case "remove_entity":
       case "fishing":
       case "evolve":
+      case "teach":
       case "unbuilt":
         throw new Error(`${item.slug} is not for a monster of the party`);
     }
@@ -109,10 +117,19 @@ export function itemResultText(result: ItemResult): string {
   return result.success ? "It worked!" : (result.problem ?? "It failed!");
 }
 
-/** Use an item of the bag outside of battles. Returns what to tell the player, if anything. */
+/** Use an item of the bag outside of battles. Returns what to tell the player, if no question follows on the map. */
 export function useItem(item: ItemDef, target: Monster, inventory: Inventory): string | undefined {
+  const lesson = item.effects.find((e) => e.type === "teach");
+  if (lesson) {
+    target.techniques.push(TECHNIQUES[techniqueKey(lesson.technique)]);
+    if (target.techniques.length > MAX_TECHNIQUES) {
+      target.taughtBy = item.slug;
+      return undefined;
+    }
+    if (item.consumable) removeItem(inventory, item.slug);
+    return "It worked!";
+  }
   if (item.effects.some((e) => e.type === "evolve")) {
-    // The question comes next. It uses up the item.
     target.evolving = { species: pickEvolution(target, item.slug), item: item.slug };
     return undefined;
   }

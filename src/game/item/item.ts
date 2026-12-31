@@ -25,6 +25,8 @@ export type ItemEffect =
   | { type: "remove_entity"; doneText: string }
   | { type: "fishing" }
   | { type: "evolve" }
+  /** Upstream's name of the technique. */
+  | { type: "teach"; technique: string }
   /** An effect that we do not have yet, in upstream's words. */
   | { type: "unbuilt"; upstream: string };
 
@@ -40,6 +42,10 @@ export type ItemCondition =
   | { type: "facing_water" }
   /** It has an evolution. Those that need an item need nothing else, so `has_path` says it all. */
   | { type: "can_evolve" }
+  /** The kind has one of these. */
+  | { type: "tags"; any: string[] }
+  | { type: "element"; element: string }
+  | { type: "not_known"; technique: string }
   /** One of its evolutions needs this item. */
   | { type: "has_path"; item: string }
   /** Only on items whose effect we do not have yet. */

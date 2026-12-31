@@ -210,6 +210,8 @@ function ourEffectText(e: ItemEffect): string {
   switch (e.type) {
     case "heal":
       return `heal ${e.amount} ${e.unit}`;
+    case "teach":
+      return `learn_tm ${e.technique}`;
     case "unbuilt":
       return e.upstream;
     default:
@@ -229,6 +231,12 @@ function ourConditionText(c: ItemCondition): string {
       return "base species !threat";
     case "facing_sprite":
       return `facing_sprite ${c.sprite}`;
+    case "tags":
+      return `base tags ${c.any.join(":")}`;
+    case "element":
+      return `base types ${c.element}`;
+    case "not_known":
+      return `not has_tech ${c.technique}`;
     case "has_path":
       return `has_path ${c.item}`;
     case "facing_water":

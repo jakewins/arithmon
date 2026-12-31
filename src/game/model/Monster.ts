@@ -96,6 +96,8 @@ export class Monster {
   moneyModifier = 0;
   /** It won a level, so it must still be seen if it can evolve. */
   hasNewLevel = false;
+  /** The machine that taught its fifth technique. It is used up only if the monster keeps that one. */
+  taughtBy: string | null = null;
   /** The player must still say if it may become this kind. Only a YES uses up the item. */
   evolving: { species: string; item?: string } | null = null;
 
@@ -256,10 +258,9 @@ export class Monster {
       if (entry.learnedAt === this.level) {
         const tech = TECHNIQUES[entry.slug];
         if (tech && !this.techniques.some((t) => t.slug === tech.slug)) {
-          if (this.techniques.length < MAX_TECHNIQUES) {
-            this.techniques.push(tech);
-            newMoves.push(tech);
-          }
+          // A fifth comes on top. The player then says on the map which one goes.
+          this.techniques.push(tech);
+          newMoves.push(tech);
         }
       }
     }
@@ -270,15 +271,6 @@ export class Monster {
       newStats: this.snapshot(),
       newMoves,
     };
-  }
-
-  /**
-   * Replace a technique at the given index with a new one.
-   * Used when the monster already knows MAX_TECHNIQUES moves and learns a new one.
-   */
-  replaceTechnique(index: number, newTech: TechniqueDef): void {
-    if (index < 0 || index >= this.techniques.length) return;
-    this.techniques[index] = newTech;
   }
 }
 

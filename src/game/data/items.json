@@ -1277,14 +1277,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm acid"
+        "type": "teach",
+        "technique": "acid"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech acid"
+        "type": "not_known",
+        "technique": "acid"
       }
     ],
     "buyPrice": 2500,
@@ -1305,18 +1305,21 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm all_in"
+        "type": "teach",
+        "technique": "all_in"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags leadership:fury"
+        "type": "tags",
+        "any": [
+          "leadership",
+          "fury"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech all_in"
+        "type": "not_known",
+        "technique": "all_in"
       }
     ],
     "buyPrice": 2500,
@@ -1337,18 +1340,22 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm avalanche"
+        "type": "teach",
+        "technique": "avalanche"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags calamity:ice:rock"
+        "type": "tags",
+        "any": [
+          "calamity",
+          "ice",
+          "rock"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech avalanche"
+        "type": "not_known",
+        "technique": "avalanche"
       }
     ],
     "buyPrice": 2500,
@@ -1369,18 +1376,21 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm blade"
+        "type": "teach",
+        "technique": "blade"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags sharp:steel"
+        "type": "tags",
+        "any": [
+          "sharp",
+          "steel"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech blade"
+        "type": "not_known",
+        "technique": "blade"
       }
     ],
     "buyPrice": 2500,
@@ -1401,18 +1411,22 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm blossom"
+        "type": "teach",
+        "technique": "blossom"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags plant:healing:bug"
+        "type": "tags",
+        "any": [
+          "plant",
+          "healing",
+          "bug"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech blossom"
+        "type": "not_known",
+        "technique": "blossom"
       }
     ],
     "buyPrice": 2500,
@@ -1433,18 +1447,21 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm frostbite"
+        "type": "teach",
+        "technique": "frostbite"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags bite:ice"
+        "type": "tags",
+        "any": [
+          "bite",
+          "ice"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech frostbite"
+        "type": "not_known",
+        "technique": "frostbite"
       }
     ],
     "buyPrice": 2500,
@@ -1465,18 +1482,18 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm ice_shield"
+        "type": "teach",
+        "technique": "ice_shield"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base types frost"
+        "type": "element",
+        "element": "frost"
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech ice_shield"
+        "type": "not_known",
+        "technique": "ice_shield"
       }
     ],
     "buyPrice": 2500,
@@ -1497,18 +1514,22 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm panjandrum"
+        "type": "teach",
+        "technique": "panjandrum"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags gadgets:calamity:bomber"
+        "type": "tags",
+        "any": [
+          "gadgets",
+          "calamity",
+          "bomber"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech panjandrum"
+        "type": "not_known",
+        "technique": "panjandrum"
       }
     ],
     "buyPrice": 2500,
@@ -1529,14 +1550,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm scope"
+        "type": "teach",
+        "technique": "scope"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech scope"
+        "type": "not_known",
+        "technique": "scope"
       }
     ],
     "buyPrice": 2500,
@@ -1557,18 +1578,21 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm shadow_boxing"
+        "type": "teach",
+        "technique": "shadow_boxing"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags fists:darkness"
+        "type": "tags",
+        "any": [
+          "fists",
+          "darkness"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech shadow_boxing"
+        "type": "not_known",
+        "technique": "shadow_boxing"
       }
     ],
     "buyPrice": 2500,
@@ -1589,18 +1613,21 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm supernova"
+        "type": "teach",
+        "technique": "supernova"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags celestial:light"
+        "type": "tags",
+        "any": [
+          "celestial",
+          "light"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech supernova"
+        "type": "not_known",
+        "technique": "supernova"
       }
     ],
     "buyPrice": 2500,
@@ -1621,18 +1648,20 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm ubuntu"
+        "type": "teach",
+        "technique": "ubuntu"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "base tags shapeshifter"
+        "type": "tags",
+        "any": [
+          "shapeshifter"
+        ]
       },
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech ubuntu"
+        "type": "not_known",
+        "technique": "ubuntu"
       }
     ],
     "buyPrice": 2500,
@@ -1653,14 +1682,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "learn_tm vorpal"
+        "type": "teach",
+        "technique": "vorpal"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "not has_tech vorpal"
+        "type": "not_known",
+        "technique": "vorpal"
       }
     ],
     "buyPrice": 2500,

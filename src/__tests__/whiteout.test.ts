@@ -5,7 +5,7 @@ import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
 import { createAction, createCondition, registerAction } from "../game/event/registry";
 import type { EventAction, EventContext, EventDef } from "../game/event/types";
-import { WAITING_EVENTS, readyCampaignEvents } from "../game/event/campaignEvents";
+import { readyCampaignEvents } from "../game/event/campaignEvents";
 import { Monster } from "../game/model/Monster";
 import { applyStatus } from "../game/combat/statusHandler";
 import { resetSession, session } from "../game/session";
@@ -255,10 +255,9 @@ describe("spyder.yaml", () => {
     expect(readFileSync(ours, "utf8")).toBe(readFileSync(upstream, "utf8"));
   });
 
-  it("holds back only events that are in it, and we know every name in the others", () => {
+  it("has 25 events, and we know every name in them", () => {
     const names = campaign.map((event) => event.name);
     expect(names).toHaveLength(25);
-    expect(names).toEqual(expect.arrayContaining(Object.keys(WAITING_EVENTS)));
     for (const { conditions, actions } of readyCampaignEvents(campaign)) {
       for (const { type, args } of conditions)
         expect(() => createCondition(type, args)).not.toThrow();

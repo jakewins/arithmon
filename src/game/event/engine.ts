@@ -119,6 +119,7 @@ import "./actions/updateTime";
 import "./conditions/timeIs";
 // Todo 09: remaining actions and conditions
 import "./actions/teleportFaint";
+import "./actions/getPendingMoves";
 import "./actions/removeTech";
 import "./actions/setPartyStatus";
 import "./actions/updateTileProperties";

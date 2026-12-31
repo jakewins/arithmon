@@ -4451,6 +4451,12 @@ msgstr "Are you sure you would like to release {name}?"
 msgid "tuxemon_released"
 msgstr "{name} has been released."
 
+msgid "tech_no_learn"
+msgstr "Decided not to learn {tech}."
+
+msgid "tech_replaced"
+msgstr "{old} replaced with {new}."
+
 msgid "new_tech_delete"
 msgstr ""
 "Tuxemon has too many techniques.\n"
