@@ -78,6 +78,6 @@ Route E isn't named in the decision, but only the water leads there and it isn't
 - [x] The player can never be left on water without a way out.
 - [x] A battle in the water of Dryad's Grove always shows the sea.
 - [x] A save on each map of `CUT_OFF_MAPS` loads where it was made, for a player who came by the water.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

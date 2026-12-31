@@ -36,10 +36,14 @@ The eleven events of the water were in `spyder.yaml` already, but nothing behind
   from there is put on land that has a way out while Route C is shut. That ends with STORY-0308.
 - **All six looks** change to the swimmer and back, and the music goes on.
 - **Saves without the board** in the water of Leather Town, Flower City, Route 1, Paper Town, the grove and Route D, in the garden, and on the pier: all on land that has a way out.
-  With it: the grove, Route D, both gardens and the pier load on their tile.
+  With it: the grove, Route D and the pier load on their tile. The gardens go to the town (changed in the review).
 - **Billie on Route 6** meets a swimmer at (3,9), as upstream's tiles have it; the sea behind the battle, and she goes. Other trainers see nobody in the water: no zone covers any.
 
 ### Differs on purpose
 
 - The tunnel's corner tiles (11,24) and (12,25) are land. Upstream takes them for water, so somebody on foot without a board would turn into a swimmer there.
 - Characters who wander don't walk into open water. In a scene they may, as upstream.
+
+## 2026-12-31: reviewed
+
+PASS, see QA.md. The doors to the Walled Garden are held back until STORY-0314. Flower City and Route D are not joined by water: rocks close the canal, as upstream.

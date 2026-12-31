@@ -33,12 +33,12 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 59 | 39 | 0 | 0 |
-| Events | 2449 | 2277 | 102 | 70 | 0 |
-| Doors | 434 | 430 | 2 | 2 | 0 |
+| Events | 2449 | 2275 | 102 | 72 | 0 |
+| Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 49 | 24 | 3 | 11 |
-| Conditions | 39 | 17 | 9 | 1 | 12 |
-| Mechanics | 20 | 8 | 11 | 1 | 0 |
+| Actions | 87 | 50 | 23 | 3 | 11 |
+| Conditions | 39 | 18 | 8 | 1 | 12 |
+| Mechanics | 20 | 8 | 12 | 0 | 0 |
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 210 | 0 | 5 | 0 |
@@ -120,7 +120,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routed | differs |  | 10 | 9 / 1 / 0 | matches |  |
 | dryadsgrove | differs |  | 102 | 99 / 3 / 0 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
-| timber_town | differs |  | 44 | 38 / 6 / 0 | matches |  |
+| timber_town | differs |  | 44 | 36 / 6 / 2 | matches | 2 |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | timber_cafe | differs |  | 14 | 12 / 2 / 0 | matches |  |
@@ -315,7 +315,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more | Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). Our own `must_choose` takes the way back away, for Thri's gift (0292). |
 | tune_radio | unverified | 2 | paper_rival_bedroom, leather_house1 |  |
 | unlock_controls | matches | 236 | bedroom, paper_scoop, paper_town and 60 more | Takes away one lock. |
-| update_tile_properties | differs | 2 | every map | Sets a flag only. No tile becomes surfable. |
+| update_tile_properties | matches | 2 | every map | Opens and shuts the water, the only tile kind of the campaign (0307). |
 | update_time | unverified | 1 | every map |  |
 | variable_math | matches | 5 | leather_gym, clinics | Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game. |
 | wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
@@ -335,9 +335,9 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | char_exists | matches | 471 | paper_scoop, downstairs, paper_town and 86 more |  |
 | char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more | Seen on the tile where a key turns the player, before the step begins (0416). |
 | char_facing_char | matches | 579 | paper_scoop, downstairs, paper_town and 77 more | The first character is always the player, as in the campaign. |
-| char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
+| char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Deliberate: with surfable it is true only where a step into the water is possible, so not beside a bridge (0307). |
 | char_healed | matches | 2 | dryadsgrove |  |
-| char_in | differs | 3 | every map | Always false. |
+| char_in | differs | 3 | every map | The player and surfable only, as in the campaign. Two bank tiles in the tunnel that upstream takes for water are land (0307). |
 | char_moved | matches | 223 | route1, route2, citypark and 7 more | The player only, once for each step. No campaign event asks about another. |
 | char_sprite | differs | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more | Always looks at the player. The campaign asks about no one else. |
 | check_char_parameter | unverified | 15 | wayfarer_inn1, mansion_basement, mansion_top and 9 more |  |
@@ -360,7 +360,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | party_infected | matches | 3 | candy_town |  |
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |
 | step_tracker | differs | 1 | every map | Real steps in every direction, saved. Upstream counts left and up backwards, adds other people's steps, and stops after a load. |
-| tile_property_updated | differs | 2 | every map | Reads a flag, not a tile. |
+| tile_property_updated | matches | 2 | every map | Surfable only, as in the campaign (0307). |
 | time_is | matches | 43 | paper_town, route1, cotton_town and 17 more | Every fact of the clock, with equals only: the campaign uses nothing else. Another operator is an error. |
 | tracker | unverified | 5 | leather_town, flower_city, timber_town and 1 more |  |
 | variable_set | unverified | 728 | new game, bedroom, paper_scoop and 70 more |  |
@@ -379,7 +379,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
-| surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
+| surfing | differs | Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land; doors in the water to maps that are not ready are shut (SHUT_BY_WATER in world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro. |
 | techniques-of-a-new-monster | differs | The last four it can have learned, as upstream. Noctula and Noctalo have `font` at level 7 and at 28 (db/monster/noctula.yaml, noctalo.yaml), and upstream's is_eligible (tuxemon/monster/moves.py) looks only at the first. So its bats know `font` twice from level 7 to 27. By decision ours have it once there, and keep `rot` up to level 24 (0301). From 28 to 30 both have it twice. |
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out. |
@@ -423,6 +423,8 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | From | At | To | Status | Notes |
 | --- | --- | --- | --- | --- |
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
+| timber_town | 32,7 | timber_walledgarden1 8,11 | missing | no door here leads there |
+| timber_town | 31,7 | timber_walledgarden1 7,11 | missing | no door here leads there |
 | candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
 | omnichannel1 | 1,9 | omnichannel2 1,12 | missing | no door here leads there |
 | omnichannel1 | 2,9 | omnichannel2 2,12 | missing | no door here leads there |
