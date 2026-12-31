@@ -6,6 +6,7 @@ import {
   C_RIGHT,
   C_WRONG,
   CENTER_X,
+  isConfirm,
   type MathWidget,
   type WidgetHost,
 } from "./widget";
@@ -92,7 +93,7 @@ export function createDropdown(
       } else if (event.key === "ArrowUp") {
         keyIndex = (keyIndex - 1 + n) % n;
         select(keyIndex);
-      } else if (event.key === "Enter" || event.key === " " || event.key === "z") {
+      } else if (isConfirm(event)) {
         submit();
       }
     },

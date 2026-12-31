@@ -1,5 +1,5 @@
 import { BODY_LIGHT, withColor } from "../../ui/textStyle";
-import { C_INPUT, CENTER_X, type MathWidget, type WidgetHost } from "./widget";
+import { C_INPUT, CENTER_X, isConfirm, type MathWidget, type WidgetHost } from "./widget";
 
 export function createNumericInput(host: WidgetHost): MathWidget {
   const { scene, top } = host;
@@ -28,7 +28,7 @@ export function createNumericInput(host: WidgetHost): MathWidget {
         if (typed.length < 5) setTyped(typed + event.key);
       } else if (event.key === "Backspace") {
         setTyped(typed.slice(0, -1));
-      } else if (event.key === "Enter") {
+      } else if (isConfirm(event)) {
         submit();
       }
     },

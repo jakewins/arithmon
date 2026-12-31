@@ -1,6 +1,6 @@
 import type { MultiInputWidget } from "../../data/problems";
 import { addText, BODY_LIGHT, withColor } from "../../ui/textStyle";
-import { C_HINT, C_INPUT, CENTER_X, type MathWidget, type WidgetHost } from "./widget";
+import { C_HINT, C_INPUT, CENTER_X, isConfirm, type MathWidget, type WidgetHost } from "./widget";
 
 const BOX_W = 40;
 /** From one box to the next. "hundreds" is 64 px wide and still clear of "tens". */
@@ -70,10 +70,10 @@ export function createMultiInput(
         if (typed[active].length < 3) setTyped(active, typed[active] + event.key);
       } else if (event.key === "Backspace") {
         setTyped(active, typed[active].slice(0, -1));
-      } else if (event.key === "Enter" && !event.repeat) {
+      } else if (isConfirm(event) && !event.repeat) {
         // A held key must not run through the boxes and submit.
         if (active === last) submit();
-        // An early Enter must not put the tens in the box for the ones.
+        // An early confirm must not put the tens in the box for the ones.
         else if (typed[active] !== "") moveBy(1);
       }
     },

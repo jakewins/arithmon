@@ -16,7 +16,7 @@ import { launchBrowser, openGame, setupGame, showProblem } from "./harness";
 interface KeyCase {
   name: string;
   widget: ProblemWidget;
-  /** `"ArrowRight*4"` holds the key: one press and three repeats. */
+  /** `"ArrowRight*4"` holds the key: one press and three repeats. `"Space"` is the space bar. */
   keys: string[];
   answer: unknown;
 }
@@ -70,6 +70,9 @@ const BOX_KEYS: [ProblemWidget, string, string][] = [
   [THREE_BOXES, "7 Enter Enter 0 Enter 6 Enter", "7,0,6"],
   // A held Enter goes on by one box only.
   [THREE_BOXES, "7 Enter*5 0 Enter*5 6 Enter*5", "7,0,6"],
+  // The space bar does the same as Enter.
+  [TWO_BOXES, "Space 1 Space 7 Space", "1,7"],
+  [THREE_BOXES, "7 Space*5 0 Space*5 6 Space*5", "7,0,6"],
   // The second tap on a hint does not go on to the next box (STORY-0551).
   [THREE_BOXES, "7 h Tab*3 Tab 0 h Enter*3 Enter Tab 6 Enter", "7,0,6"],
 ];
@@ -124,6 +127,8 @@ const LINE_MOVES: [NumberLineWidget, string, number][] = [
 
 const CASES: KeyCase[] = [
   { name: "numeric input", widget: NUMERIC, keys: ["2", "9", "Enter"], answer: "29" },
+  { name: "numeric input, Space", widget: NUMERIC, keys: ["2", "9", "Space"], answer: "29" },
+  { name: "empty input, Space", widget: NUMERIC, keys: ["Space", "2", "Space"], answer: "2" },
   { name: "same digit", widget: NUMERIC, keys: ["1", "1", "Enter"], answer: "11" },
   {
     name: "backspace",
@@ -172,6 +177,12 @@ const CASES: KeyCase[] = [
     answer: 3,
   },
   {
+    name: "number line, Space",
+    widget: NUMBER_LINE,
+    keys: ["ArrowRight", "ArrowRight", "ArrowRight", "Space"],
+    answer: 3,
+  },
+  {
     name: "number line with a jump, not sent before the marker moves",
     widget: {
       type: "number-line",
@@ -184,6 +195,12 @@ const CASES: KeyCase[] = [
     name: "keys that close a hint",
     widget: NUMERIC,
     keys: ["2", "h", "Enter*4", "9", "Enter"],
+    answer: "29",
+  },
+  {
+    name: "Space that closes a hint",
+    widget: NUMERIC,
+    keys: ["2", "h", "Space*4", "9", "Space"],
     answer: "29",
   },
   { name: "digit on an open hint", widget: NUMERIC, keys: ["2", "h", "9", "Enter"], answer: "29" },
@@ -221,7 +238,8 @@ interface KeyStep {
 
 function toSteps(keys: string[]): KeyStep[] {
   return keys.flatMap((entry) => {
-    const [key, count = "1"] = entry.split("*");
+    const [name, count = "1"] = entry.split("*");
+    const key = name === "Space" ? " " : name;
     const keyCode = KEY_CODES[key] ?? key.charCodeAt(0);
     const downs = Array.from({ length: Number(count) }, (_, i) => ({
       type: "keydown" as const,

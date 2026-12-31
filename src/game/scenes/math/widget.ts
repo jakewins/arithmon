@@ -40,6 +40,11 @@ export interface MathWidget {
   typedText?(): string;
 }
 
+/** The same keys confirm here as in the menus. */
+export function isConfirm({ key }: KeyboardEvent): boolean {
+  return ["Enter", " ", "z"].includes(key);
+}
+
 export function highlightButton(buttons: Phaser.GameObjects.Text[], selected: number): void {
   buttons.forEach((b, i) => b.setBackgroundColor(i === selected ? "#555599" : "#333355"));
 }

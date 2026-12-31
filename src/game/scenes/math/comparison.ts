@@ -1,6 +1,13 @@
 import type { ComparisonWidget } from "../../data/problems";
 import { addText, BIG_LIGHT } from "../../ui/textStyle";
-import { CENTER_X, highlightButton, markButton, type MathWidget, type WidgetHost } from "./widget";
+import {
+  CENTER_X,
+  highlightButton,
+  isConfirm,
+  markButton,
+  type MathWidget,
+  type WidgetHost,
+} from "./widget";
 
 const SYMBOLS = [">", "=", "<"] as const;
 const BUTTON_SPACING = 26;
@@ -55,7 +62,7 @@ export function createComparison(
         highlight((highlighted + 1) % n);
       else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
         highlight((highlighted - 1 + n) % n);
-      else if (event.key === "Enter" || event.key === " " || event.key === "z") choose(highlighted);
+      else if (isConfirm(event)) choose(highlighted);
     },
     /** `text` is the index of a symbol: 0 is ">", 1 is "=", 2 is "<". */
     typeAnswer(text) {

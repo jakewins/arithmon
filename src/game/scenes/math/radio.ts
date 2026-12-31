@@ -3,6 +3,7 @@ import { SCREEN_W } from "../../screen";
 import { BODY_LIGHT } from "../../ui/textStyle";
 import {
   highlightButton,
+  isConfirm,
   markButton,
   type MathWidget,
   WIDGET_LEFT,
@@ -75,7 +76,7 @@ export function createRadio(host: WidgetHost, { choices }: RadioWidget["options"
       else if (event.key === "ArrowUp") moveDown(-1);
       else if (event.key === "ArrowRight") moveAcross(1);
       else if (event.key === "ArrowLeft") moveAcross(-1);
-      else if (event.key === "Enter" || event.key === " " || event.key === "z") choose(highlighted);
+      else if (isConfirm(event)) choose(highlighted);
     },
     /** `text` is the index of a choice, from 0. */
     typeAnswer(text) {

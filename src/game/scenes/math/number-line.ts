@@ -1,7 +1,15 @@
 import type { Scene } from "phaser";
 import type { LineScale, NumberLineWidget } from "../../data/problems";
 import { addText, BODY_LIGHT, withColor } from "../../ui/textStyle";
-import { C_HINT, C_INPUT, CENTER_X, type MathWidget, PANEL_W, type WidgetHost } from "./widget";
+import {
+  C_HINT,
+  C_INPUT,
+  CENTER_X,
+  isConfirm,
+  type MathWidget,
+  PANEL_W,
+  type WidgetHost,
+} from "./widget";
 
 export const LINE_W = PANEL_W - 24;
 const LINE_X = CENTER_X - LINE_W / 2;
@@ -161,7 +169,7 @@ export function createNumberLine(
       else if (event.key === "ArrowRight") setValue(Math.min(value + step, max));
       else if (event.key === "ArrowDown") setValue(Math.max(value - labelStep, min));
       else if (event.key === "ArrowUp") setValue(Math.min(value + labelStep, max));
-      else if (event.key === "Enter") submit();
+      else if (isConfirm(event)) submit();
     },
     typeAnswer(text) {
       const n = parseInt(text, 10);
