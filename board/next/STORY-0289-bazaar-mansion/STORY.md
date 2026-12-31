@@ -77,6 +77,20 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - The boat (0290).
 
+## Decisions needed from the coordinator
+
+From the baselines. Upstream does the first part of each; the recommendation is mine.
+
+1. **TM: Ubuntu can be lost for good** (`baseline/map/spyder_mansion_top` B8). Mickey stands in the only opening to it and returns there. Recommendation: after the fight, Mickey stands one tile aside for good.
+2. **The hole is one way, and the way out is past Catholi (Foofle 20, Rosarin 24)**, with a wild monster every ten steps on every tile and no healing before that fight (`spyder_mansion_basement` B4, B6, B9). Nobody is caught for ever: a loss wakes the player at the last centre, and the captain stays found.
+   Recommendation: keep it, as battles match upstream. The nurse before Lucy is free.
+3. **The captain and the friends speak of drinking**: "last night's drinking session" (`baseline/event/lost-captain` B2). Recommendation: decide it together with the captain's flashback in the Flower Scoop, which waits for the user. A mild wording would be "during last night's singing", which fits what Buddy B says.
+4. Catholi says "The scalpel can cut to save a life or to end it." Recommendation: show it to the user; keep it if they don't mind.
+
+The walkability of the parcels is recorded together, in the folders `all-done` (cellar) and `all-taken` (top floor): each parcel only frees its own tile.
+
+The order that the story asks for, with every fight that can't be avoided, is in `baseline/event/lost-captain` B1.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
