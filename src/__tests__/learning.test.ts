@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { xpForLevel } from "../game/combat/formula";
 import { ITEMS } from "../game/data/items";
 import { MONSTERS } from "../game/data/monsters";
 import { TECHNIQUES } from "../game/data/techniques";
-import "../game/event/engine";
+import { readyCampaignEvents } from "../game/event/campaignEvents";
+import { EventEngine } from "../game/event/engine";
+import { loadEventsFromYaml } from "../game/event/loader";
 import { createAction, createCondition } from "../game/event/registry";
 import type { EventContext, EventDef } from "../game/event/types";
 import { addItem, getItemCount } from "../game/item/inventory";
@@ -60,6 +63,23 @@ describe("a fifth technique", () => {
     saveGame(1, here);
     loadGame(1);
     expect(slugs(session.player.monsters[1])).toEqual(left);
+  });
+
+  it("is asked about after the battle, not below its menu", () => {
+    nutAt10();
+    const file = new URL("../../public/assets/events/spyder.yaml", import.meta.url);
+    const [question] = readyCampaignEvents(loadEventsFromYaml(readFileSync(file, "utf8"))).filter(
+      ({ name }) => name === "Check Max Moves",
+    );
+    const actions = [{ type: "set_variable", args: ["asked:yes"] }];
+    const engine = new EventEngine([{ ...question, actions }]);
+    const { gameVariables: variables } = session.player;
+    const scene = { scene: { key: "OverworldScene" } };
+    const ctx = { scene, session, variables, controls: {} } as unknown as EventContext;
+    engine.runUnder(ctx, "MainCombatMenuState");
+    expect(variables.get("asked")).toBeUndefined();
+    engine.update(ctx, 1 / 60);
+    expect(variables.get("asked")).toBe("yes");
   });
 
   it("is asked about before an evolution", () => {
