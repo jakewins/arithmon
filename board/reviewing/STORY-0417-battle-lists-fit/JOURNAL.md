@@ -22,3 +22,5 @@ In each: back out of the party, the bag and the choice for an item; hold confirm
 The capture with six put the new monster away: the party still had six.
 
 All 25 tours of `screens.ts` pass with the changed check. The pictures of the battle were looked at.
+
+After the rebase on main (`b12fef96`): the checks pass, `screens.ts battle` has no fault, and the party of six was played again, wild and against a trainer.
