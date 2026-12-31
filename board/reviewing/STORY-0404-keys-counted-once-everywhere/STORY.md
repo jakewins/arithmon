@@ -26,8 +26,8 @@ Touches: src/game/event/actions/renamePlayer.ts, src/game/scenes/*.ts, src/game/
 
 ## Acceptance Criteria
 
-- [ ] At normal and at slow frame rates, each press counts exactly once in name entry and in every menu listed. A check in the running game covers each one, and fails on the old code.
-- [ ] A key still held from choosing RECHARGE does not answer the problem, for every widget. It works again after it is released and pressed.
-- [ ] ENTER closes the monster info page, as upstream's confirm key does (`baseline/ui/monster-info`, B7). Today only SPACE, ESC, X, B and BACKSPACE do.
-- [ ] Opening and closing screens quickly never triggers a choice the player did not make, above all in shops, saving and battles.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] At normal and at slow frame rates, each press counts exactly once in name entry and in every menu listed. A check in the running game covers each one, and fails on the old code. (Shop, name entry, Tuxepedia, party pages and monster info counted right on `main` already, so nothing fails there: see the journal.)
+- [x] A key still held from choosing RECHARGE does not answer the problem, for every widget. It works again after it is released and pressed.
+- [x] ENTER closes the monster info page, as upstream's confirm key does (`baseline/ui/monster-info`, B7). Today only SPACE, ESC, X, B and BACKSPACE do.
+- [x] Opening and closing screens quickly never triggers a choice the player did not make, above all in shops, saving and battles.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
