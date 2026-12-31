@@ -117,6 +117,58 @@ events:
       - add_monster lapinou,30,spyder_scoop_taggart,5,10
       - start_battle player,spyder_scoop_taggart
       - translated_dialog spyder_scoop_taggart2
+  Intro:
+    x: 10
+    y: 3
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set cctv_scoop:yes
+    actions:
+      - translated_dialog spyder_scoop_cctv
+      - translated_dialog_choice yes:no,cctv_scoop
+  Watch:
+    x: 10
+    y: 2
+    conditions:
+      - is variable_set cctv_scoop:yes
+    actions:
+      - set_template player,invisible
+      - lock_controls
+      - set_layer 102:51:0:128
+      - create_npc spyder_scoop_nash,5,4
+      - char_face spyder_scoop_nash,right
+      - create_npc spyder_scoop_reese,6,4
+      - char_face spyder_scoop_reese,left
+      - translated_dialog spyder_scoop_arachne_flashback1,,bottomleft
+      - translated_dialog spyder_scoop_arachne_flashback2,,bottomright
+      - translated_dialog spyder_scoop_arachne_flashback3,,bottomleft
+      - create_npc spyder_scoop_arachne,6,3
+      - char_face spyder_scoop_arachne,down
+      - translated_dialog spyder_scoop_arachne_flashback4
+      - char_face spyder_scoop_reese,up
+      - char_face spyder_scoop_nash,up
+      - translated_dialog spyder_scoop_arachne_flashback5,,bottomleft
+      - translated_dialog spyder_scoop_arachne_flashback6
+      - translated_dialog spyder_scoop_arachne_flashback7,,bottomright
+      - translated_dialog spyder_scoop_arachne_flashback8
+      - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+      - add_monster spighter,35,spyder_scoop_arachne,5,10
+      - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+      - add_monster rockat,35,spyder_scoop_reese,5,10
+      - start_battle spyder_scoop_reese,spyder_scoop_arachne
+      - char_face spyder_scoop_arachne,up
+      - remove_npc spyder_scoop_arachne
+      - translated_dialog spyder_scoop_arachne_flashback9,,bottomleft
+      - translated_dialog spyder_scoop_arachne_flashback10,,bottomright
+      - pathfind spyder_scoop_reese,6,3
+      - pathfind spyder_scoop_nash,5,3
+      - remove_npc spyder_scoop_reese
+      - remove_npc spyder_scoop_nash
+      - set_variable cctv_scoop:null
+      - set_layer
+      - unlock_controls
+      - set_template player,default
   Talk Donald:
     x: 10
     y: 10

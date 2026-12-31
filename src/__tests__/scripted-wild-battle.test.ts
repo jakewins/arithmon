@@ -21,7 +21,10 @@ const scene = {
     key: "OverworldScene",
     pause: vi.fn(),
     launch,
-    get: () => ({ events: { once: (_: string, onEnd: () => void) => (end = onEnd) } }),
+    get: () => ({
+      events: { once: (_: string, onEnd: () => void) => (end = onEnd) },
+      data: { get: (key: string) => (key === "outcome" ? "win" : undefined) },
+    }),
   },
 } as unknown as Phaser.Scene;
 
@@ -110,6 +113,39 @@ describe("wild_encounter", () => {
     session.player.gameVariables.set("kernelquest", "done");
     meet("spyder_datacenter", "PC2", makeContext("kernel", 7, 3));
     expect(said).toEqual([]);
+  });
+});
+
+describe("Weaver and Arachne leave when Arachne is beaten and the landrace is gone", () => {
+  const THIEVES = ["spyder_scoop_weaver", "spyder_scoop_arachne"];
+
+  it.each([
+    ["the landrace first", ["Talk Landrace", "Talk Arachne"]],
+    ["Arachne first", ["Talk Arachne", "Talk Landrace"]],
+  ])("%s", (_, order) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const names = ["Talk Landrace", "Talk Arachne", "Escape"];
+    const engine = new EventEngine(
+      readEvents("spyder_scoop4").filter(({ name }) => names.includes(name)),
+    );
+    const ctx = makeContext("spyder_scoop_landrace", 10, 8);
+    const person = ctx.npcs.get("spyder_scoop_landrace")!;
+    for (const slug of THIEVES) ctx.npcs.set(slug, { ...person, slug, tileX: 11, tileY: 4 });
+
+    const isThere: boolean[] = [];
+    for (const name of order) {
+      const slug = name === "Talk Arachne" ? "spyder_scoop_arachne" : "spyder_scoop_landrace";
+      const { tileX, tileY } = ctx.npcs.get(slug)!;
+      Object.assign(ctx.player, { tileX: tileX - 1, tileY });
+      engine.update({ ...ctx, interactPressed: true }, 1 / 60);
+      for (let frame = 0; frame < 3; frame++) engine.update(ctx, 1 / 60);
+      end!();
+      for (let frame = 0; frame < 30; frame++) engine.update(ctx, 1 / 60);
+      isThere.push(THIEVES.some((thief) => ctx.npcs.has(thief)));
+    }
+    expect(isThere).toEqual([true, false]);
+    expect(said[said.length - 1]).toBe("spyder_scoop_landrace3");
+    expect(ctx.controls.locked).toBe(false);
   });
 });
 

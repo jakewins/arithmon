@@ -1430,12 +1430,6 @@ spyder_scoop2:
           - clear_variable leavescoopasked
 
 spyder_scoop3:
-  Intro:
-    because: "The answer leads to `Watch` only."
-    story: STORY-0300
-  Watch:
-    because: "`start_battle` between two characters is missing: the player would have to fight."
-    story: STORY-0300
   Talk Donald:
     because: "Upstream shuts the player in: Donald walks onto the one-way stairs, slides to their top and stays there. In our two events he stops beside the player."
     instead:
@@ -1515,6 +1509,186 @@ spyder_tunnel_below:
         actions:
           - set_environment cave
       Play Music: *waltz
+
+spyder_scoop4:
+  Play Music:
+    because: "Upstream's has no tune in it, so the battle's goes on until the player leaves. Ours plays that of the floors below."
+    instead:
+      Play Music:
+        x: 0
+        y: 0
+        conditions:
+          - not music_playing music_omnichannel
+        actions:
+          - play_music music_omnichannel
+  Create LapinouB:
+    because: "Upstream puts it on the tile of the first Lapinou, where one battle can take both away. Its event lies at (10,16)."
+    instead:
+      Create LapinouB:
+        x: 10
+        y: 16
+        conditions:
+          - not char_exists spyder_scoop_lapinoub
+          - not variable_set scooplapinoub:yes
+        actions:
+          - create_npc spyder_scoop_lapinoub,10,16,wander
+  Create Weaver:
+    because: &escape "Upstream's Weaver and Arachne leave after the landrace, also when Arachne was never beaten. The game then stops where Arachne should fight, and Mom never brings the surfboard. Ours leave when both are beaten."
+    instead:
+      Create Weaver:
+        x: 7
+        y: 6
+        conditions:
+          - not char_exists spyder_scoop_weaver
+          - not variable_set scooplandrace:yes
+        actions:
+          - create_npc spyder_scoop_weaver,7,6
+      Create Weaver (2):
+        x: 7
+        y: 6
+        conditions:
+          - not char_exists spyder_scoop_weaver
+          - is variable_set scooplandrace:yes
+          - not battle_outcome player,won,spyder_scoop_arachne
+        actions:
+          - create_npc spyder_scoop_weaver,7,6
+  Create Arachne:
+    because: *escape
+    instead:
+      Create Arachne:
+        x: 11
+        y: 4
+        conditions:
+          - not char_exists spyder_scoop_arachne
+          - not variable_set scooplandrace:yes
+        actions:
+          - create_npc spyder_scoop_arachne,11,4
+          - char_face spyder_scoop_arachne,left
+      Create Arachne (2):
+        x: 11
+        y: 4
+        conditions:
+          - not char_exists spyder_scoop_arachne
+          - is variable_set scooplandrace:yes
+          - not battle_outcome player,won,spyder_scoop_arachne
+        actions:
+          - create_npc spyder_scoop_arachne,11,4
+          - char_face spyder_scoop_arachne,left
+  Talk Landrace:
+    because: *escape
+    instead:
+      Talk Landrace:
+        x: 10
+        y: 7
+        behav:
+          - talk spyder_scoop_landrace
+        conditions:
+          - not variable_set scooplandrace:yes
+        actions:
+          - translated_dialog spyder_scoop_landrace1
+          - wild_encounter sludgehog,40,3,,interior
+          - translated_dialog spyder_scoop_landrace2
+          - set_variable scooplandrace:yes
+          - remove_npc spyder_scoop_landrace
+          - set_variable scoopescape:yes
+      Escape:
+        x: 11
+        y: 3
+        conditions:
+          - is variable_set scoopescape:yes
+          - is variable_set scooplandrace:yes
+          - is battle_outcome player,won,spyder_scoop_arachne
+          - is char_exists spyder_scoop_arachne
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - clear_variable scoopescape
+          - pathfind spyder_scoop_arachne,11,4
+          - char_face spyder_scoop_arachne,left
+          - pathfind spyder_scoop_weaver,11,3
+          - remove_npc spyder_scoop_weaver
+          - pathfind spyder_scoop_arachne,10,4
+          - char_face spyder_scoop_arachne,down
+          - translated_dialog spyder_scoop_landrace3
+          - pathfind spyder_scoop_arachne,10,3
+          - char_face spyder_scoop_arachne,right
+          - remove_npc spyder_scoop_arachne
+          - unlock_controls
+  Talk Arachne:
+    because: *escape
+    instead:
+      Talk Arachne:
+        x: 10
+        y: 10
+        behav:
+          - talk spyder_scoop_arachne
+        conditions:
+          - not battle_outcome player,won,spyder_scoop_arachne
+        actions:
+          - translated_dialog spyder_scoop_arachne1
+          - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+          - add_monster spighter,35,spyder_scoop_arachne,5,10
+          - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+          - clear_variable scoopescape
+          - start_battle player,spyder_scoop_arachne
+          - translated_dialog spyder_scoop_arachne2
+          - set_variable scoopescape:yes
+  Talk Arachne 1:
+    because: *escape
+    instead:
+      Talk Arachne 1:
+        x: 9
+        y: 5
+        conditions:
+          - not battle_outcome player,won,spyder_scoop_arachne
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_scoop_arachne
+          - translated_dialog spyder_scoop_arachne1
+          - unlock_controls
+          - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+          - add_monster spighter,35,spyder_scoop_arachne,5,10
+          - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+          - clear_variable scoopescape
+          - start_battle player,spyder_scoop_arachne
+          - translated_dialog spyder_scoop_arachne2
+          - set_variable scoopescape:yes
+  Talk Arachne 2:
+    because: *escape
+    instead:
+      Talk Arachne 2:
+        x: 11
+        y: 6
+        conditions:
+          - not battle_outcome player,won,spyder_scoop_arachne
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_scoop_arachne
+          - translated_dialog spyder_scoop_arachne1
+          - unlock_controls
+          - add_monster cardiwing,35,spyder_scoop_arachne,5,10
+          - add_monster spighter,35,spyder_scoop_arachne,5,10
+          - add_monster abesnaki,35,spyder_scoop_arachne,5,10
+          - clear_variable scoopescape
+          - start_battle player,spyder_scoop_arachne
+          - translated_dialog spyder_scoop_arachne2
+          - set_variable scoopescape:yes
+  Post Talk Weaver:
+    because: *escape
+    instead:
+      Post Talk Weaver:
+        x: 6
+        y: 6
+        behav:
+          - talk spyder_scoop_weaver
+        conditions:
+          - is battle_outcome player,won,spyder_scoop_weaver
+        actions:
+          - translated_dialog spyder_scoop_weaver2
 
 spyder_candy_town:
   Entry Candy:
