@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/2-md-c8";
-import {
-  countLines,
-  falseStatements,
-  solveShown,
-  textFaults,
-  toShownProblem,
-} from "./_shownProblem";
+import { countLines, hasNumber, hintFaults, solveShown, toShownProblem } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 10_000 }, () => {
   const problem = generate();
@@ -26,11 +20,9 @@ function coinsIn(text: string): Set<string> {
   return new Set((text.match(COIN) ?? []).map((coin) => coin.replace("ies", "y")));
 }
 
-function hintFaults({ question, hints, answer }: Problem): string[] {
+function faultsOf({ question, hints, answer }: Problem): string[] {
   const faults = hints.flatMap((hint) => [
-    ...falseStatements(hint, String(answer)),
-    ...textFaults(hint),
-    ...hint.split("\n").filter((line) => !line || countLines(line) > 1),
+    ...hintFaults(hint, answer),
     ...(hint.split("\n").length > 3 ? [`${hint} is too long`] : []),
   ]);
   const text = hints.join("\n");
@@ -47,7 +39,7 @@ function hintFaults({ question, hints, answer }: Problem): string[] {
   const [, first] = text.match(/That is (\d+) cents/) ?? [];
   if (first && sum?.[1] !== first) faults.push("adds other numbers");
   const early = hints.slice(0, -1).join("\n");
-  if (new RegExp(`\\b(?:${answer}|answer)\\b`).test(early)) faults.push("answers early");
+  if (hasNumber(early, answer) || early.includes("answer")) faults.push("answers early");
   if (!hints[hints.length - 1].endsWith(`${answer}.\nThe answer is ${answer}.`))
     faults.push("does not end at the answer");
   return faults.map((fault) => `${question}: ${fault}`);
@@ -92,7 +84,7 @@ describe("2.MD.C.8 problem generator", () => {
   });
 
   it("goes in true small steps to the answer, one step a line", () => {
-    expect(PROBLEMS.flatMap(hintFaults).slice(0, 3)).toEqual([]);
+    expect(PROBLEMS.flatMap(faultsOf).slice(0, 3)).toEqual([]);
     const isLong = PROBLEMS.filter(
       ({ question }) => question.split("\n").reduce((sum, line) => sum + countLines(line), 0) > 5,
     );

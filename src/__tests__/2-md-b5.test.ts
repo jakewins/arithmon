@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/2-md-b5";
-import {
-  countLines,
-  falseStatements,
-  solveShown,
-  textFaults,
-  toShownProblem,
-} from "./_shownProblem";
+import { countLines, hasNumber, hintFaults, solveShown, toShownProblem } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 10_000 }, () => {
   const problem = generate();
@@ -60,13 +54,8 @@ function sizeFaults({ question, answer }: Problem): string[] {
   return told.length === 0 || faults.length > 0 ? [question] : [];
 }
 
-function hintFaults({ question, hints, answer, numbers }: Problem): string[] {
-  const faults = hints.flatMap((hint) => [
-    ...falseStatements(hint, String(answer)),
-    ...textFaults(hint),
-    ...hint.split("\n").filter((line) => !line || countLines(line) > 1),
-    ...(hint.split("\n").length > 4 ? [`${hint} is too long`] : []),
-  ]);
+function faultsOf({ question, hints, answer, numbers }: Problem): string[] {
+  const faults = hints.flatMap((hint) => hintFaults(hint, answer));
   if (!hints[hints.length - 1].endsWith(`= ${answer}.\nThe answer is ${answer}.`))
     faults.push("does not end at the answer");
   const [, more, ten] = hints.join("\n").match(/First add (\d+) to make (\d+)/) ?? [];
@@ -74,7 +63,7 @@ function hintFaults({ question, hints, answer, numbers }: Problem): string[] {
   // One way only.
   if (/Take/.test(hints.join()) && /Count up/.test(hints.join())) faults.push("has two ways");
   const early = hints.slice(0, -1).join("\n");
-  if (new RegExp(`\\b(?:${answer}|answer)\\b`).test(early)) faults.push("answers early");
+  if (hasNumber(early, answer) || early.includes("answer")) faults.push("answers early");
   const [, a, b] = hints[0].match(/(\d+) [+-] (?:\?|(\d+))/)!;
   if (!numbers.includes(Number(a)) || (b && !numbers.includes(Number(b))))
     faults.push("the equation has other numbers");
@@ -101,7 +90,7 @@ describe("2.MD.B.5 problem generator", () => {
   });
 
   it("goes in true small steps to the answer, one step a line", () => {
-    expect(PROBLEMS.flatMap(hintFaults).slice(0, 3)).toEqual([]);
+    expect(PROBLEMS.flatMap(faultsOf).slice(0, 3)).toEqual([]);
     const isLong = PROBLEMS.filter(({ question }) => countLines(question) > 5);
     expect(isLong.slice(0, 3)).toEqual([]);
   });

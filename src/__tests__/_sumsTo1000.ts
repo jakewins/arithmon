@@ -1,10 +1,9 @@
 /** What the two tests of 2.NBT.B.7 share. */
 import type { PerseusProblem } from "../game/data/problems";
 import {
-  countLines,
-  falseStatements,
+  hasNumber,
+  hintFaults,
   solveShown,
-  textFaults,
   toShownProblem,
   type ShownProblem,
 } from "./_shownProblem";
@@ -37,12 +36,7 @@ export function readSums(generate: () => PerseusProblem, count: number): Sum[] {
 
 /** The equations must lead from the first number to the answer, each from where the last ended. */
 export function sumHintFaults({ question, hints, a, b, isPlus, answer }: Sum): string[] {
-  const faults = hints.flatMap((hint) => [
-    ...falseStatements(hint, String(answer)),
-    ...textFaults(hint),
-    ...hint.split("\n").filter((line) => !line || countLines(line) > 1),
-    ...(hint.split("\n").length > 4 ? [`${hint} is too long`] : []),
-  ]);
+  const faults = hints.flatMap((hint) => hintFaults(hint, answer));
   let [reached, changed] = [a, 0];
   for (const [text, start, sign, change, end] of hints
     .join("\n")
@@ -52,7 +46,6 @@ export function sumHintFaults({ question, hints, a, b, isPlus, answer }: Sum): s
   }
   if (reached !== answer || changed !== b) faults.push(`ends at ${reached}`);
   const early = hints.slice(0, -1).join("\n");
-  if (new RegExp(`\\b${answer}\\b`).test(early) || early.includes("answer"))
-    faults.push("gives the answer early");
+  if (hasNumber(early, answer) || early.includes("answer")) faults.push("gives the answer early");
   return faults.map((fault) => `${question}: ${fault}`);
 }

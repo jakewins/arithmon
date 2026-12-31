@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "../game/data/skills/2-nbt-b6";
-import {
-  countLines,
-  falseStatements,
-  solveShown,
-  textFaults,
-  toShownProblem,
-  valueOf,
-} from "./_shownProblem";
+import { hasNumber, hintFaults, solveShown, toShownProblem, valueOf } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 10_000 }, () => {
   const shown = toShownProblem(generate());
@@ -23,13 +16,8 @@ function shareOf(isIncluded: (problem: Problem) => boolean): number {
 }
 
 /** Each sum in the hints may use the numbers of the question, their tens and ones, and older sums. */
-function hintFaults({ question, hints, numbers, answer }: Problem): string[] {
-  const faults = hints.flatMap((hint) => [
-    ...falseStatements(hint, String(answer)),
-    ...textFaults(hint),
-    ...hint.split("\n").filter((line) => !line || countLines(line) > 1),
-    ...(hint.split("\n").length > 4 ? [`${hint} is too long`] : []),
-  ]);
+function faultsOf({ question, hints, numbers, answer }: Problem): string[] {
+  const faults = hints.flatMap((hint) => hintFaults(hint, answer));
   const known = new Set([10, ...numbers.flatMap((n) => [n, n % 10, n - (n % 10)])]);
   for (const [text, terms, sum] of hints.join("\n").matchAll(/(\d+(?: \+ \d+)+) = (\d+)/g)) {
     if (terms.split(" + ").some((term) => !known.has(Number(term))))
@@ -48,8 +36,7 @@ function hintFaults({ question, hints, numbers, answer }: Problem): string[] {
   const [, tens, left] = newHundred ?? [];
   if (answer > 99 && (Number(tens) * 10 !== answer || (Number(left) || 0) !== Number(tens) - 10))
     faults.push("is wrong about the new hundred");
-  if (new RegExp(`\\b${answer}\\b`).test(hints.slice(0, -1).join("\n")))
-    faults.push("gives the answer early");
+  if (hasNumber(hints.slice(0, -1).join("\n"), answer)) faults.push("gives the answer early");
   return faults.map((fault) => `${question}: ${fault}`);
 }
 
@@ -74,7 +61,7 @@ describe("2.NBT.B.6 problem generator", () => {
   });
 
   it("goes in true small steps to the answer, one step a line", () => {
-    expect(PROBLEMS.flatMap(hintFaults).slice(0, 3)).toEqual([]);
+    expect(PROBLEMS.flatMap(faultsOf).slice(0, 3)).toEqual([]);
   });
 
   it("tells to look for ones that make ten only if there are some", () => {

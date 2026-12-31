@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LineScale } from "../game/data/problems";
 import { generate } from "../game/data/skills/2-md-b6";
-import {
-  countLines,
-  falseStatements,
-  solveShown,
-  textFaults,
-  toShownProblem,
-} from "./_shownProblem";
+import { hasNumber, hintFaults, solveShown, toShownProblem } from "./_shownProblem";
 
 const PROBLEMS = Array.from({ length: 10_000 }, () => {
   const problem = generate();
@@ -25,14 +19,9 @@ function shareOf(isIncluded: (problem: Problem) => boolean): number {
   return PROBLEMS.filter(isIncluded).length / PROBLEMS.length;
 }
 
-function hintFaults({ question, variant, hints, answer, line }: Problem): string[] {
+function faultsOf({ question, variant, hints, answer, line }: Problem): string[] {
   const text = hints.join("\n");
-  const faults = hints.flatMap((hint) => [
-    ...falseStatements(hint, String(answer)),
-    ...textFaults(hint),
-    ...hint.split("\n").filter((row) => !row || countLines(row) > 1),
-    ...(hint.split("\n").length > 4 ? [`${hint} is too long`] : []),
-  ]);
+  const faults = hints.flatMap((hint) => hintFaults(hint, answer));
   if (!text.includes(`Each small mark is ${line.step}.`)) faults.push("wrong size of the marks");
   const last = variant === "place" ? `= ${answer}.\nThe jump from 0` : `The answer is ${answer}.`;
   if (!hints[hints.length - 1].includes(last)) faults.push("does not end at the answer");
@@ -91,7 +80,7 @@ describe("2.MD.B.6 problem generator", () => {
   });
 
   it("goes in true small steps to the answer, one step a line", () => {
-    expect(PROBLEMS.flatMap(hintFaults).slice(0, 3)).toEqual([]);
+    expect(PROBLEMS.flatMap(faultsOf).slice(0, 3)).toEqual([]);
     const shows = PROBLEMS.filter(({ variant }) => variant.startsWith("show"));
     expect(shows.flatMap(showFaults).slice(0, 3)).toEqual([]);
   });
@@ -118,7 +107,7 @@ describe("2.MD.B.6 problem generator", () => {
         .slice(0, -1)
         .join("\n")
         .replace(/Each small mark is \d+/, "");
-      return variant !== "place" && new RegExp(`\\b${answer}\\b`).test(early);
+      return variant !== "place" && hasNumber(early, answer);
     });
     expect(faulty.slice(0, 3)).toEqual([]);
   });

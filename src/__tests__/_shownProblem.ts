@@ -31,6 +31,7 @@ const LINE_CHARS = 28;
 
 /** Lines that a text without line ends takes on the math screen. */
 export function countLines(text: string): number {
+  if (text.length <= LINE_CHARS) return 1;
   let [lines, length] = [1, 0];
   // Each word but the last needs room for the space after it.
   for (const word of text.match(/\S+ ?/g) ?? []) {
@@ -451,86 +452,146 @@ export function solveShown(shown: ShownProblem): string {
   return String(answer(match.slice(1).map(Number), shown, match));
 }
 
+const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
+const [n, places] = [String.raw`(\d+)`, String.raw`(\d+ tens? and \d+ ones?)`];
+const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)*)(?! tens?)`;
+
+/**
+ * What a hint may state, and when it is true. The first part is text that each such statement has:
+ * a search for it is much faster than the pattern, and most hints have only a few of them.
+ */
+const CHECKS: [string, RegExp, (parts: string[], answer: string) => boolean][] = [
+  [" = ", new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b)],
+  [" has ", new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b)],
+  [" ten", new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10],
+  ["hundred", new RegExp(`${n} is (${PLACES})`, "g"), ([a, b]) => Number(a) === placesValue(b)],
+  ["hundred", new RegExp(`(${PLACES}) is ${n}`, "g"), ([a, b]) => placesValue(a) === Number(b)],
+  [
+    "irst",
+    /take away (\d+)(?: more)?:\s+first (\d+), then (\d+)/gi,
+    ([n, first, rest]) => Number(n) === Number(first) + Number(rest),
+  ],
+  ["From ", /From (\d+) to (\d+) is (\d+)/g, ([a, b, n]) => Number(b) - Number(a) === Number(n)],
+  [" make ", /(\d+) and (\d+) make (\d+)\b/g, adds],
+  [" ten", /(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b)],
+  [" + ", /(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum)],
+  [" one", new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b)],
+  [
+    " is ",
+    /^([A-Z][a-z-]+(?: hundred| thousand)?) is (.+)\.$/gm,
+    ([words, digits]) => {
+      // "It is" and "The answer is" are not about words for numbers.
+      if (!NUMBER_WORDS.test(words.toLowerCase()) && words !== "One thousand") return true;
+      const tens = digits.match(/^(\d+) tens?$/)?.[1];
+      const value = tens ? Number(tens) * 10 : valueOf(digits.replace(" and ", " + "));
+      return wordsValue(words.toLowerCase()) === value;
+    },
+  ],
+  [" ten", /(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds],
+  [
+    " take away ",
+    /(\d+) tens? take away (\d+) tens?\s+is (\d+) tens?/g,
+    ([a, b, left]) => Number(a) - Number(b) === Number(left),
+  ],
+  [" more is ", /(\d+) and (\d+) more is (\d+)/g, adds],
+  [
+    "is ",
+    /(\d+) (?:hundred|ten)s? (and|take away) (\d+)(?: more)?\s+is (\d+) (?:hundred|ten)/g,
+    ([a, word, n, b]) => Number(a) + (word === "and" ? 1 : -1) * Number(n) === Number(b),
+  ],
+  [" needs ", /(\d+) needs (\d+) more to make (\d+)/g, adds],
+  [" more than ", /(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum])],
+  [
+    " between ",
+    new RegExp(`${n} is between ${n} and ${n}`, "g"),
+    ([a, low, high]) => Number(low) < Number(a) && Number(a) < Number(high),
+  ],
+  [
+    " greater than ",
+    new RegExp(`${n} is greater than ${n}`, "g"),
+    ([a, b]) => Number(a) > Number(b),
+  ],
+  [" less than ", new RegExp(`${n} is less than ${n}`, "g"), ([a, b]) => Number(a) < Number(b)],
+  [" equal to ", new RegExp(`${n} is equal to ${n}`, "g"), ([a, b]) => Number(a) === Number(b)],
+  [" < ", new RegExp(`${n} < ${n}`, "g"), ([a, b]) => Number(a) < Number(b)],
+  [" > ", new RegExp(`${n} > ${n}`, "g"), ([a, b]) => Number(a) > Number(b)],
+  [
+    " than",
+    /(\d+) (?:hundred|ten|one)s? is (more|less) than\s(\d+)/g,
+    ([a, word, b]) => (word === "more" ? Number(a) > Number(b) : Number(a) < Number(b)),
+  ],
+  [
+    " rows of ",
+    /(\d+) rows of (\d+) is\s+(\d+(?: \+ \d+)*)/g,
+    ([rows, inRow, sum]) => sum === Array(Number(rows)).fill(inRow).join(" + "),
+  ],
+  [
+    " left over",
+    /(\d+) makes (\d+) pairs?\s+with (none|1) left over/g,
+    ([a, pairs, left]) => 2 * Number(pairs) + (left === "1" ? 1 : 0) === Number(a),
+  ],
+  ["is odd", /(\d+) is odd/g, ([a]) => Number(a) % 2 === 1],
+  ["is even", /(\d+) is even/g, ([a]) => Number(a) % 2 === 0],
+  [" is ", /(?:answer|missing number) is (\d+)\./g, ([a], answer) => a === answer],
+  ["is true", /\bit is true/gi, (_, answer) => answer === "True"],
+  ["is false", /\bit is false/gi, (_, answer) => answer === "False"],
+  [" is not ", /(\d+) is not (\d+)/g, ([a, b]) => a !== b],
+];
+
 /** Statements in a hint that are false. `answer` is the right answer to the question. */
 export function falseStatements(text: string, answer: string): string[] {
   // `9 + ? = 14` must be true with the answer in it.
-  const hint = text.replace(/(?<=^|\s)\?/g, answer);
+  const hint = text.includes("?") ? text.replace(/(?<=^|\s)\?/g, answer) : text;
   const found: string[] = [];
-  const check = (pattern: RegExp, isTrue: (parts: string[]) => boolean) => {
-    for (const [part, ...parts] of hint.matchAll(pattern)) if (!isTrue(parts)) found.push(part);
-  };
-  const [n, places] = [String.raw`(\d+)`, String.raw`(\d+ tens? and \d+ ones?)`];
-  const side = String.raw`(\d+ tens? and \d+ ones?|\d+(?: [+-] \d+)*)(?! tens?)`;
-  check(new RegExp(`${side} = ${side}`, "g"), ([a, b]) => valueOf(a) === valueOf(b));
-  check(new RegExp(`${n} has ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
-  check(new RegExp(`${n} is ${n} tens?\\.`, "g"), ([a, b]) => Number(a) === Number(b) * 10);
-  check(new RegExp(`${n} is (${PLACES})`, "g"), ([a, b]) => Number(a) === placesValue(b));
-  check(new RegExp(`(${PLACES}) is ${n}`, "g"), ([a, b]) => placesValue(a) === Number(b));
-  check(
-    /take away (\d+)(?: more)?:\s+first (\d+), then (\d+)/gi,
-    ([n, first, rest]) => Number(n) === Number(first) + Number(rest),
-  );
-  check(/From (\d+) to (\d+) is (\d+)/g, ([a, b, n]) => Number(b) - Number(a) === Number(n));
-  check(/(\d+) and (\d+) make (\d+)\b/g, ([a, b, sum]) => Number(a) + Number(b) === Number(sum));
-  check(/(\d+) tens? is (\d+)\b(?! tens?)/g, ([a, b]) => Number(a) * 10 === Number(b));
-  check(/(\d+) is (\d+(?: \+ \d+)+)/g, ([a, sum]) => Number(a) === valueOf(sum));
-  check(new RegExp(`${n} is ${places}`, "g"), ([a, b]) => Number(a) === valueOf(b));
-  check(/^([A-Z][a-z-]+(?: hundred| thousand)?) is (.+)\.$/gm, ([words, digits]) => {
-    // "It is" and "The answer is" are not about words for numbers.
-    if (!NUMBER_WORDS.test(words.toLowerCase()) && words !== "One thousand") return true;
-    const tens = digits.match(/^(\d+) tens?$/)?.[1];
-    const value = tens ? Number(tens) * 10 : valueOf(digits.replace(" and ", " + "));
-    return wordsValue(words.toLowerCase()) === value;
-  });
-  const adds = ([a, b, sum]: string[]) => Number(a) + Number(b) === Number(sum);
-  check(/(\d+) tens? and (\d+) tens? is (\d+) tens?/g, adds);
-  check(/(\d+) tens? take away (\d+) tens?\s+is (\d+) tens?/g, ([a, b, left]) => {
-    return Number(a) - Number(b) === Number(left);
-  });
-  check(/(\d+) and (\d+) more is (\d+)/g, adds);
-  check(
-    /(\d+) (?:hundred|ten)s? (and|take away) (\d+)(?: more)?\s+is (\d+) (?:hundred|ten)/g,
-    ([a, word, n, b]) => Number(a) + (word === "and" ? 1 : -1) * Number(n) === Number(b),
-  );
-  check(/(\d+) needs (\d+) more to make (\d+)/g, adds);
-  check(/(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum]));
-  check(new RegExp(`${n} is between ${n} and ${n}`, "g"), ([a, low, high]) => {
-    return Number(low) < Number(a) && Number(a) < Number(high);
-  });
-  check(new RegExp(`${n} is (greater than|less than|equal to) ${n}`, "g"), ([a, words, b]) => {
-    return orderWords(Number(a), Number(b)) === words;
-  });
-  check(new RegExp(`${n} ([<>]) ${n}`, "g"), ([a, sign, b]) => {
-    return sign === "<" ? Number(a) < Number(b) : Number(a) > Number(b);
-  });
-  check(/(\d+) (?:hundred|ten|one)s? is (more|less) than\s(\d+)/g, ([a, word, b]) => {
-    return word === "more" ? Number(a) > Number(b) : Number(a) < Number(b);
-  });
-  check(/(\d+) rows of (\d+) is\s+(\d+(?: \+ \d+)*)/g, ([rows, inRow, sum]) => {
-    return sum === Array(Number(rows)).fill(inRow).join(" + ");
-  });
-  check(/(\d+) makes (\d+) pairs?\s+with (none|1) left over/g, ([a, pairs, left]) => {
-    return 2 * Number(pairs) + (left === "1" ? 1 : 0) === Number(a);
-  });
-  check(/(\d+) is (odd|even)/g, ([a, word]) => oddOrEven(Number(a)).toLowerCase() === word);
-  check(/(?:answer|missing number) is (\d+)\./g, ([a]) => a === answer);
-  check(/\bit is (true|false)/gi, ([a]) => a === answer.toLowerCase());
-  check(/(\d+) is not (\d+)/g, ([a, b]) => a !== b);
+  for (const [needed, pattern, isTrue] of CHECKS) {
+    if (!hint.includes(needed)) continue;
+    // `matchAll` would copy the pattern each time, which takes longer than the search.
+    pattern.lastIndex = 0;
+    for (let match = pattern.exec(hint); match; match = pattern.exec(hint))
+      if (!isTrue(match.slice(1), answer)) found.push(match[0]);
+  }
+  if (!hint.includes("Both sides")) return found;
   const equal = hint.match(/Both sides are (\d+)/)?.[1];
   const values = [...hint.matchAll(/ = (\d+)/g)].map(([, value]) => value);
   if (equal && values.some((value) => value !== equal)) found.push(`Both sides are ${equal}`);
   return found;
 }
 
+const TEXT_FAULTS = [
+  /[{}\\*☃[\]]/,
+  /\$(?!\d| means dollars)/, // A dollar sign is right only in front of an amount.
+  / {2}/,
+  /\bis {2}|equal than|(?:greater|less) (?!than|is\b)\w/,
+  /\b(?:[Tt]here are 1|1 (?:more |fewer |[a-z]+ )?(?!makes\b|less\b|is\b|leaves\b|ones\b)[a-z]+s)\b/,
+  /undefined|NaN/,
+];
+
 /** Text that a player must never see: markup, double spaces, broken grammar. */
 export function textFaults(text: string): string[] {
-  const patterns = [
-    /[{}\\*☃[\]]/,
-    /\$(?!\d| means dollars)/, // A dollar sign is right only in front of an amount.
-    / {2}/,
-    /\bis {2}|equal than|(?:greater|less) (?!than|is\b)\w/,
-    /\b(?:[Tt]here are 1|1 (?:more |fewer |[a-z]+ )?(?!makes\b|less\b|is\b|leaves\b|ones\b)[a-z]+s)\b/,
-    /undefined|NaN/,
-  ];
-  return patterns.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
+  return TEXT_FAULTS.flatMap((pattern) => text.match(pattern)?.[0] ?? []);
+}
+
+/** Many problems have the same hint, so each one is checked once. */
+const checkedHints = new Map<string, string[]>();
+
+/** False statements, bad text, and lines that are empty, too long or too many. */
+export function hintFaults(hint: string, answer: number): string[] {
+  const key = `${answer}|${hint}`;
+  let faults = checkedHints.get(key);
+  if (!faults) {
+    const lines = hint.split("\n");
+    faults = [
+      ...falseStatements(hint, String(answer)),
+      ...textFaults(hint),
+      ...lines.filter((line) => !line || countLines(line) > 1),
+      ...(lines.length > 4 ? [`${hint} is too long`] : []),
+    ];
+    checkedHints.set(key, faults);
+  }
+  return faults;
+}
+
+/** `38` is in "38 + 5", and not in "138". */
+export function hasNumber(text: string, n: number): boolean {
+  return text.match(/\d+/g)?.includes(String(n)) ?? false;
 }
