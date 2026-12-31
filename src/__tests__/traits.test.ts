@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import "../game/event/engine";
-import { createAction } from "../game/event/registry";
-import type { EventContext } from "../game/event/types";
 import { Monster } from "../game/model/Monster";
 import { PLAIN_TRAITS, statsAt, type StatName, type Traits } from "../game/model/traits";
 import { loadGame, resetGame, saveGame } from "../game/save";
@@ -64,7 +62,7 @@ describe("the values of a monster", () => {
     monster.addXp(20 ** 3);
     expect(monster).toMatchObject(statsAt("nut", monster.level, traits));
     session.player.monsters = [monster];
-    createAction("evolution", []).start({ session } as EventContext);
+    monster.evolveInto("bolt");
     const [evolved] = session.player.monsters;
     expect(evolved.slug).toBe("bolt");
 

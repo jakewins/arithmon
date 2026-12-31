@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { Monster } from "../game/model/Monster";
 import { PLAIN_TRAITS } from "../game/model/traits";
 import { xpForLevel } from "../game/combat/formula";
-import { MONSTERS, evolutionAtLevel } from "../game/data/monsters";
+import { MONSTERS } from "../game/data/monsters";
 import { TECHNIQUES } from "../game/data/techniques";
 
 describe("Monster.spawn", () => {
@@ -120,17 +120,8 @@ describe("Monster.addXp", () => {
   });
 });
 
-describe("evolutionAtLevel", () => {
-  it.each([
-    ["rockitten", 23, undefined],
-    ["rockitten", 24, "rockat"],
-    ["squabbit", 18, "rabbitosaur"],
-    ["budaye", 60, undefined], // needs an item
-  ])("%s at level %i becomes %s", (slug, level, species) => {
-    expect(evolutionAtLevel(MONSTERS[slug], level)).toBe(species);
-  });
-
-  it("leads only to monsters that we have", () => {
+describe("the evolutions", () => {
+  it("lead only to monsters that we have", () => {
     const targets = Object.values(MONSTERS).flatMap((def) => def.evolutions.map((e) => e.species));
     expect(targets.filter((slug) => !MONSTERS[slug])).toEqual([]);
   });

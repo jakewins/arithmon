@@ -229,6 +229,8 @@ function ourConditionText(c: ItemCondition): string {
       return "base species !threat";
     case "facing_sprite":
       return `facing_sprite ${c.sprite}`;
+    case "has_path":
+      return `has_path ${c.item}`;
     case "facing_water":
       return "facing_tile surfable";
     case "unbuilt":

@@ -596,7 +596,7 @@ export class DebugBridge {
     // that the side effect of stat recomputation happens.
     monster.totalXp = xp;
     while (monster.totalXp >= xpForLevel(monster.level + 1)) {
-      monster.addXp(0);
+      if (monster.addXp(0).summary) monster.hasNewLevel = true;
     }
   }
 

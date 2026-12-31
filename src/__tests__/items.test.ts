@@ -91,7 +91,7 @@ describe("itemProblem", () => {
     ["book_wishes", "overworld", "Book of Wishes cannot be used here!"],
     ["boost_ranged", "overworld", "Boost Ranged cannot be used here!"],
     ["boost_ranged", "combat", "Boost Ranged has no effect yet."],
-    ["miaow_milk", "overworld", "Miaow Milk has no effect yet."],
+    ["tea", "overworld", "Tea has no effect yet."],
     ["aardant", "overworld", null],
   ] as const)("%s in %s with a healthy party", (slug, place, problem) => {
     expect(itemProblem(ITEMS[slug], [budaye()], place)).toBe(problem);

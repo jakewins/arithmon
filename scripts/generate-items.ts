@@ -54,7 +54,8 @@ function toItemEffect(rule: Rule, doneText: string): ItemEffect {
   if (rule.type === "heal" && (unit === "fixed" || unit === "percentage")) {
     return { type: "heal", amount: Number(amount), unit };
   }
-  if (text === "restore" || text === "capture" || text === "fishing") return { type: text };
+  if (text === "restore" || text === "capture" || text === "fishing" || text === "evolve")
+    return { type: text };
   if (text === "remove_entity") return { type: text, doneText };
   return { type: "unbuilt", upstream: text };
 }
@@ -70,6 +71,8 @@ function toItemCondition(rule: Rule): ItemCondition {
   if (text === "wild_monster") return { type: "wild" };
   if (text === "base species !threat") return { type: "not_threat" };
   if (rule.type === "facing_sprite") return { type: "facing_sprite", sprite: operator };
+  if (text === "can_evolve") return { type: "can_evolve" };
+  if (rule.type === "has_path") return { type: "has_path", item: operator };
   if (text === "facing_tile surfable") return { type: "facing_water" };
   return { type: "unbuilt", upstream: text };
 }

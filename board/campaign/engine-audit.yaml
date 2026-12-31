@@ -65,7 +65,7 @@ actions:
   evolution:
     {
       status: differs,
-      note: "Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258).",
+      note: "Asks with NO first. Takes the kind that the item or the cause means, keeps the origin and the share of health, and a NO keeps the item (0258).",
     }
   format_variable: { status: matches, note: "Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262)." }
   get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
@@ -330,7 +330,7 @@ mechanics:
   taste-and-gender:
     {
       status: differs,
-      note: "src/game/model/traits.ts and bond.ts. A monster keeps its random part and its size when it evolves; upstream draws them again. The dojo cannot change a taste yet (0291), and no monster evolves by gender or bond (0258).",
+      note: "src/game/model/traits.ts and bond.ts. The dojo cannot change a taste yet (0291).",
     }
   animated-tiles:
     {
@@ -412,7 +412,7 @@ screens:
       status: differs,
       note: "SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen.",
     }
-  evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
+  evolution: { status: differs, note: "EvolutionScene, the question and the change. NO comes first, in our windows (0258)." }
   monster-storage: { status: differs, note: "Deliberate differences: 0248." }
   monster-picker: { status: matches, note: "PickMonsterScene (0261)." }
   phone:

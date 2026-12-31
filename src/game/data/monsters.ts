@@ -16,6 +16,9 @@ export type ShapeSlug = keyof typeof SHAPES;
 
 export type Gender = "male" | "female" | "neuter";
 
+/** How often it has evolved. "standalone" is a kind that never does. */
+export type Stage = "basic" | "stage1" | "stage2" | "standalone";
+
 type Comparison = "equals" | "greater_than";
 
 /** One way to evolve. Every cause that is set must hold. Upstream takes the first that does. */
@@ -55,20 +58,13 @@ export interface MonsterDef {
   /** `cat_<species>` is the message with the species name. */
   species: string;
   shape: ShapeSlug;
-  /** How far it has evolved. */
-  stage: "basic" | "stage1" | "stage2" | "standalone";
+  stage: Stage;
+  /** Upstream's words for it, such as `rock`. They decide which machines can teach it. */
+  tags: string[];
   /** One of these, each as likely as the others. */
   genders: Gender[];
   heightCm: number;
   weightKg: number;
   /** Message with the description. */
   descriptionKey: string;
-}
-
-/** The species that this monster becomes by level alone. The other causes are for STORY-0258. */
-export function evolutionAtLevel(def: MonsterDef, level: number): string | undefined {
-  return def.evolutions.find((e) => {
-    const levelOnly = Object.keys(e).every((cause) => cause === "species" || cause === "level");
-    return levelOnly && e.level !== undefined && level >= e.level;
-  })?.species;
 }

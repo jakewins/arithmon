@@ -1,18 +1,14 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
-import { MONSTERS, evolutionAtLevel } from "../../data/monsters";
+import { nextToEvolve } from "../../model/evolution";
 
+/** `check_evolution player`: a monster of the party wants to evolve. */
 class CheckEvolutionCondition implements EventCondition {
   type = "check_evolution";
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
-
   test(ctx: EventContext): boolean {
-    return ctx.session.player.monsters.some(
-      (mon) => evolutionAtLevel(MONSTERS[mon.slug], mon.level) !== undefined,
-    );
+    return nextToEvolve(ctx.session) !== undefined;
   }
 }
 
-registerCondition("check_evolution", (args) => new CheckEvolutionCondition(args));
+registerCondition("check_evolution", () => new CheckEvolutionCondition());

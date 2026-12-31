@@ -24,6 +24,7 @@ export type ItemEffect =
   /** Takes away the obstacle in front of the player. `doneText` is the message for it. */
   | { type: "remove_entity"; doneText: string }
   | { type: "fishing" }
+  | { type: "evolve" }
   /** An effect that we do not have yet, in upstream's words. */
   | { type: "unbuilt"; upstream: string };
 
@@ -37,6 +38,10 @@ export type ItemCondition =
   /** The character there has this picture. */
   | { type: "facing_sprite"; sprite: string }
   | { type: "facing_water" }
+  /** It has an evolution. Those that need an item need nothing else, so `has_path` says it all. */
+  | { type: "can_evolve" }
+  /** One of its evolutions needs this item. */
+  | { type: "has_path"; item: string }
   /** Only on items whose effect we do not have yet. */
   | { type: "unbuilt"; upstream: string };
 

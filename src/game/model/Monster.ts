@@ -3,9 +3,15 @@ import { TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { ElementSlug } from "../data/elements";
 import type { StatusInstance } from "../data/statuses";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
-import { MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
+import { leastBond, MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
 import type { Plague } from "./plague";
-import { drawTraits, statsAt, type MonsterStatsSnapshot, type Traits } from "./traits";
+import {
+  drawTraits,
+  statsAt,
+  traitsAfterEvolution,
+  type MonsterStatsSnapshot,
+  type Traits,
+} from "./traits";
 
 export type { MonsterStatsSnapshot };
 
@@ -55,7 +61,7 @@ function techniquesAt(def: MonsterDef, level: number): TechniqueDef[] {
 
 export class Monster {
   readonly id: string;
-  readonly slug: string;
+  slug: string;
   /** The name of its kind, or its own. */
   name: string;
   level: number;
@@ -88,6 +94,10 @@ export class Monster {
    */
   expModifier = 1;
   moneyModifier = 0;
+  /** It won a level, so it must still be seen if it can evolve. */
+  hasNewLevel = false;
+  /** The player must still say if it may become this kind. Only a YES uses up the item. */
+  evolving: { species: string; item?: string } | null = null;
 
   private constructor(
     slug: string,
@@ -173,6 +183,19 @@ export class Monster {
 
   private setStats(): void {
     Object.assign(this, statsAt(this.slug, this.level, this.traits));
+  }
+
+  /** Become another kind. All that is not told here stays, also the techniques, as upstream. */
+  evolveInto(slug: string): void {
+    const isNamed = this.name !== MONSTERS[this.slug].name;
+    const share = this.currentHp / this.maxHp;
+    this.slug = slug;
+    this.elements = MONSTERS[slug].types;
+    if (!isNamed) this.name = MONSTERS[slug].name;
+    this.traits = traitsAfterEvolution(this.traits, slug);
+    this.setStats();
+    this.currentHp = this.currentHp > 0 ? Math.max(1, Math.round(share * this.maxHp)) : 0;
+    this.bond = Math.max(this.bond, leastBond(MONSTERS[slug].stage));
   }
 
   private snapshot(): MonsterStatsSnapshot {

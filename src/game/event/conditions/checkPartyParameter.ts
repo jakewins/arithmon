@@ -1,42 +1,29 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { MONSTERS } from "../../data/monsters";
+import { compareNumbers } from "../compare";
 
+/**
+ * `check_party_parameter player,<attribute>,<value>,<operator>,<times>`: compares how many monsters of the party have
+ * the value with `times`, which counts as no more than the size of the party. The campaign asks for their stage.
+ */
 class CheckPartyParameterCondition implements EventCondition {
   type = "check_party_parameter";
-  private param: string;
-  private value: string;
-  private operator: string;
-  private threshold: number;
 
-  constructor(args: string[]) {
-    // Format: player,param,value,operator,threshold
-    this.param = args[1] ?? "";
-    this.value = args[2] ?? "";
-    this.operator = args[3] ?? "greater_than";
-    this.threshold = Number(args[4] ?? "0");
-  }
+  constructor(private args: string[]) {}
 
   test(ctx: EventContext): boolean {
-    let count = 0;
-    for (const mon of ctx.session.player.monsters) {
-      if (String((mon as unknown as Record<string, unknown>)[this.param]) === this.value) {
-        count++;
-      }
-    }
-    switch (this.operator) {
-      case "greater_than":
-        return count > this.threshold;
-      case "less_than":
-        return count < this.threshold;
-      case "equals":
-        return count === this.threshold;
-      case "greater_or_equal":
-        return count >= this.threshold;
-      case "less_or_equal":
-        return count <= this.threshold;
-      default:
-        return false;
-    }
+    const [, attribute, value, operator, times] = this.args;
+    const { monsters } = ctx.session.player;
+    if (monsters.length === 0) return false;
+    const count = monsters.filter((monster) => {
+      const attributes: Record<string, unknown> = {
+        ...monster,
+        stage: MONSTERS[monster.slug].stage,
+      };
+      return String(attributes[attribute]) === value;
+    }).length;
+    return compareNumbers(count, operator, Math.min(Number(times), monsters.length));
   }
 }
 

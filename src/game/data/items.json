@@ -158,18 +158,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path booster_tech"
+        "type": "has_path",
+        "item": "booster_tech"
       }
     ],
     "buyPrice": 0,
@@ -245,18 +243,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path earth_booster"
+        "type": "has_path",
+        "item": "earth_booster"
       }
     ],
     "buyPrice": 0,
@@ -277,18 +273,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path fire_booster"
+        "type": "has_path",
+        "item": "fire_booster"
       }
     ],
     "buyPrice": 0,
@@ -335,18 +329,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path flintstone"
+        "type": "has_path",
+        "item": "flintstone"
       }
     ],
     "buyPrice": 2000,
@@ -460,18 +452,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path lucky_bamboo"
+        "type": "has_path",
+        "item": "lucky_bamboo"
       }
     ],
     "buyPrice": 2000,
@@ -556,18 +546,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path metal_booster"
+        "type": "has_path",
+        "item": "metal_booster"
       }
     ],
     "buyPrice": 0,
@@ -588,18 +576,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path miaow_milk"
+        "type": "has_path",
+        "item": "miaow_milk"
       }
     ],
     "buyPrice": 2000,
@@ -661,18 +647,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path ox_stick"
+        "type": "has_path",
+        "item": "ox_stick"
       }
     ],
     "buyPrice": 2000,
@@ -741,18 +725,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path peace_lily"
+        "type": "has_path",
+        "item": "peace_lily"
       }
     ],
     "buyPrice": 2000,
@@ -773,18 +755,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path petrified_dung"
+        "type": "has_path",
+        "item": "petrified_dung"
       }
     ],
     "buyPrice": 0,
@@ -841,18 +821,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path pyramidion"
+        "type": "has_path",
+        "item": "pyramidion"
       }
     ],
     "buyPrice": 2000,
@@ -970,18 +948,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path rhincus_fossil"
+        "type": "has_path",
+        "item": "rhincus_fossil"
       }
     ],
     "buyPrice": 0,
@@ -1002,18 +978,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path sea_girdle"
+        "type": "has_path",
+        "item": "sea_girdle"
       }
     ],
     "buyPrice": 2000,
@@ -1034,18 +1008,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path shammer_fossil"
+        "type": "has_path",
+        "item": "shammer_fossil"
       }
     ],
     "buyPrice": 0,
@@ -1110,18 +1082,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path stovepipe"
+        "type": "has_path",
+        "item": "stovepipe"
       }
     ],
     "buyPrice": 2000,
@@ -1194,18 +1164,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path sweet_sand"
+        "type": "has_path",
+        "item": "sweet_sand"
       }
     ],
     "buyPrice": 2000,
@@ -1249,18 +1217,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path tectonic_drill"
+        "type": "has_path",
+        "item": "tectonic_drill"
       }
     ],
     "buyPrice": 2000,
@@ -1281,18 +1247,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path thunderstone"
+        "type": "has_path",
+        "item": "thunderstone"
       }
     ],
     "buyPrice": 2000,
@@ -1949,18 +1913,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path water_booster"
+        "type": "has_path",
+        "item": "water_booster"
       }
     ],
     "buyPrice": 0,
@@ -2009,18 +1971,16 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "evolve"
+        "type": "evolve"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "can_evolve"
+        "type": "can_evolve"
       },
       {
-        "type": "unbuilt",
-        "upstream": "has_path wood_booster"
+        "type": "has_path",
+        "item": "wood_booster"
       }
     ],
     "buyPrice": 0,

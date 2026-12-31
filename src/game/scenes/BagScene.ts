@@ -3,11 +3,11 @@ import { playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { DialogBox } from "../event/ui/dialogBox";
 import { bagPages, battleBag, worldBag, type BagEntry } from "../item/bag";
-import { removeItem, type Inventory } from "../item/inventory";
+import type { Inventory } from "../item/inventory";
 import type { ItemDef } from "../item/item";
 import { isTool, toolProblem } from "../item/tool";
 import { itemRefusal } from "../combat/statusHandler";
-import { applyItemResult, canUseItem, itemProblem, itemResult, itemResultText } from "../item/use";
+import { canUseItem, itemProblem, useItem } from "../item/use";
 import type { Monster } from "../model/Monster";
 import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
@@ -304,11 +304,9 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
       return;
     }
     const target = this.party[targetIndex];
-    const result = itemResult(item, target);
-    applyItemResult(target, result);
-    if (item.consumable) removeItem(session.player.inventory, item.slug);
+    const message = useItem(item, target, session.player.inventory);
     debugBridge.emit("bag_use_item", { item: item.slug, target: target.slug, targetIndex });
-    this.returnToMap(itemResultText(result));
+    this.returnToMap(message);
   }
 
   private useTool(item: ItemDef) {

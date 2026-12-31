@@ -189,7 +189,7 @@ describe("set_monster_attribute", () => {
     saveGame(1, here);
     loadGame(1);
     expect(session.player.monsters[0]).toMatchObject(facts);
-    run("evolution");
+    session.player.monsters[0].evolveInto("bolt");
     expect(session.player.monsters[0]).toMatchObject({ slug: "bolt", ...facts, gender: "neuter" });
   });
 

@@ -41,6 +41,7 @@ interface MonsterRecord {
   weight: number;
   moveset: { technique: string; level_learned: number; learning_method?: string }[];
   evolutions: Fields[];
+  tags: string[];
 }
 interface EncounterRecord {
   slug: string;
@@ -146,6 +147,7 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     species: up.species,
     shape: up.shape as MonsterDef["shape"],
     stage: up.stage as MonsterDef["stage"],
+    tags: up.tags,
     genders: genders as MonsterDef["genders"],
     heightCm: up.height,
     weightKg: up.weight,

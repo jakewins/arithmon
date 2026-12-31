@@ -735,7 +735,7 @@ export class CombatMachine {
         message: "",
         levelUp: summary ? { monster: winner, summary } : undefined,
         apply: () => {
-          winner.addXp(gained);
+          if (winner.addXp(gained).summary) winner.hasNewLevel = true;
           winner.changeBond(BOND_FOR_WIN);
           debugBridge.emit("xp_gained", { monster: winner.slug, xp });
           for (const { newLevel, newMoves, oldStats, newStats } of levelUps) {

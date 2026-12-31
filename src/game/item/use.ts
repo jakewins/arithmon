@@ -1,6 +1,9 @@
 import { isThreat } from "../combat/capture";
+import { MONSTERS } from "../data/monsters";
 import type { StatusInstance } from "../data/statuses";
+import { evolutionsByItem, pickEvolution } from "../model/evolution";
 import type { Monster } from "../model/Monster";
+import { removeItem, type Inventory } from "./inventory";
 import type { ItemDef, ItemUse } from "./item";
 
 /** What an item leaves a monster with. */
@@ -38,6 +41,10 @@ export function canUseItem(item: ItemDef, target: Monster, isWildEnemy = false):
         return isWildEnemy;
       case "not_threat":
         return !isThreat(target);
+      case "can_evolve":
+        return MONSTERS[target.slug].evolutions.length > 0;
+      case "has_path":
+        return evolutionsByItem(target, condition.item).length > 0;
       case "facing_sprite":
       case "facing_water":
       case "unbuilt":
@@ -85,6 +92,7 @@ export function itemResult(item: ItemDef, target: Monster): ItemResult {
       case "capture":
       case "remove_entity":
       case "fishing":
+      case "evolve":
       case "unbuilt":
         throw new Error(`${item.slug} is not for a monster of the party`);
     }
@@ -99,4 +107,17 @@ export function applyItemResult(target: Monster, result: ItemResult): void {
 
 export function itemResultText(result: ItemResult): string {
   return result.success ? "It worked!" : (result.problem ?? "It failed!");
+}
+
+/** Use an item of the bag outside of battles. Returns what to tell the player, if anything. */
+export function useItem(item: ItemDef, target: Monster, inventory: Inventory): string | undefined {
+  if (item.effects.some((e) => e.type === "evolve")) {
+    // The question comes next. It uses up the item.
+    target.evolving = { species: pickEvolution(target, item.slug), item: item.slug };
+    return undefined;
+  }
+  const result = itemResult(item, target);
+  applyItemResult(target, result);
+  if (item.consumable) removeItem(inventory, item.slug);
+  return itemResultText(result);
 }

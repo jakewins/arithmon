@@ -43,10 +43,10 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
-- [ ] A rockitten reaching level 24 is asked, can refuse, and is asked again as upstream does.
-- [ ] A budaye at level 30 without an item does not evolve. With a lucky bamboo it becomes a bamboon.
-- [ ] Health, techniques, name and bond carry over by upstream's rules.
+- [x] Deferred from STORY-0257: the inventory shows every item whose effect this story builds as `matches`.
+- [x] A rockitten reaching level 24 is asked, can refuse, and is asked again as upstream does.
+- [x] A budaye at level 30 without an item does not evolve. With a lucky bamboo it becomes a bamboon.
+- [x] Health, techniques, name and bond carry over by upstream's rules.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

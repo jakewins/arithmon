@@ -11,8 +11,6 @@ export const LOADED_BY_EVENTS = ["spyder_cathedral"];
  * takes its line out.
  */
 export const WAITING_EVENTS: Record<string, string> = {
-  // A monster would change its species without a word.
-  "Evolution all": "STORY-0258",
   // Needs the action get_pending_moves.
   "Check Max Moves": "STORY-0259",
 };

@@ -63,15 +63,6 @@ describe("the tuxepedia", () => {
     expect(pageRows(monsterRegistry, 0)[0]).toMatchObject({ number: 1, isCaught: true });
   });
 
-  it("has the species that a monster evolved into as caught", () => {
-    const monsterRegistry = createMonsterRegistry();
-    const monsters = [Monster.spawn("rockitten", 99)];
-    const ctx = { session: { monsterRegistry, player: { monsters } } } as unknown as EventContext;
-    createAction("evolution", [])!.start(ctx);
-    expect(monsters[0].slug).not.toBe("rockitten");
-    expect(getStatus(monsterRegistry, monsters[0].slug)).toBe("caught");
-  });
-
   it("has a row for each number and each monster once", () => {
     const registry = createMonsterRegistry();
     const all = Object.values(MONSTERS).filter(({ txmnId }) => txmnId > 0);

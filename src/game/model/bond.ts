@@ -1,3 +1,5 @@
+import type { Stage } from "../data/monsters";
+
 // Upstream's config_monster.yaml and tuxemon/monster/bond.py; baseline/mechanic/bond.
 
 /** How a monster came to the player: the bond it starts with, and a factor on the experience it gains. */
@@ -30,6 +32,11 @@ export function startBond(origin: Acquisition): number {
 
 export function experienceFactor(origin: Acquisition): number {
   return ORIGINS[origin].experience;
+}
+
+/** A monster that evolves has at least this bond then. */
+export function leastBond(stage: Stage): number {
+  return { basic: 0, standalone: 0, stage1: 20, stage2: 40 }[stage];
 }
 
 /** How red the heart is, in thirds. */
