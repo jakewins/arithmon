@@ -62,6 +62,45 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Anything after it. Upstream's story stops here.
 
+## Decided
+
+By the coordinator, 2026-12-31, from the baselines.
+
+- **Midas comes when the event of Augustus or Musa has ended**, whichever of them is beaten last. Upstream starts him under the closing battle and crashes (`baseline/battle/spyder_walled_midas` B2).
+- **Billie comes when Midas has walked out.** Upstream crashes there too (B4). Midas's words after the win, `spyder_walled_midas2`, are then seen for the first time.
+- **Tests** for both orders, Augustus last and Musa last, and for entering the room again with both beaten.
+- **As upstream**: Midas follows with no time to heal, and comes back after a loss as soon as the room is entered. Then only he is left to fight.
+- **Billie's words** after the Kernel about the "exclusive club" and the "new walking trail" stay, though they lead nowhere.
+
+## How a player learns of the garden
+
+- The only true hint is the doorman in Timber Town, on the garden's bank, and that is reached by swimming: "Welcome to the Walled Garden. Gold Pass, please."
+- The gold pass lies in the data centre, in the open room at the entrance (STORY-0313). So the garden opens after Beaverbrook, when Calliope lets the player pass, and doesn't need the Kernel.
+
+## What is left after Billie's last scene
+
+There are no credits and no last picture: Billie leaves, and the player stands in the hall and can walk on. Read from upstream's data, not played:
+
+- **Trainers** whom the player walked around, everywhere: each fights once. In the garden that can be Girard, Astor, Carnegie, Fugger, and one of Ford and Vanderbilt. Dryad's Grove, a side trip, has trainers of level 50. No trainer in the `.tmx` maps fights again after a win.
+- **Monsters**: wild ones, the Kernel again, and the Tuxepedia to fill.
+- **Missions**: the campaign has one, the Maniac's (both fossils or a Shammer, and the trade with the cat girl in Candy Town).
+- **Places**: all stay open. Mom at home has her last words, "Congratulations! You took down the corporations!", but nobody sends the player there. In the garden nothing changes, though Midas says that it is now open to all: `walledmidas` is never set, and so the public garden and Midas beside its door, whose words exist, are never seen.
+
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Should the child get an end that feels like one?** For the user. The smallest step uses only what upstream has: set `walledmidas:yes` after the win over Midas. Then Midas stands before the garden and says "Welcome one and all to the Public Garden." / "Lovers of tuxemon and the sport of tuxemon battling are our honored guests.", and the doorman has a new line (`baseline/map/spyder_timber_town` B14). Recommendation: do this in any case, as it is plainly meant.
+2. **For the user, words:**
+
+| Key                         | Speaker              | Avoidable              | Now                                                                                               | Milder proposal                                                                          |
+| --------------------------- | -------------------- | ---------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `spyder_walled_midas2`      | Midas, after the win | no, for who fights him | "I want to say 'hoi polloi'? 'Villein'?" "Seeing a pleb like you triumph has made me reconsider." | "I want to say 'beginner'?" "Seeing a beginner like you triumph has made me reconsider." |
+| `spyder_walled_vanderbilt1` | Vanderbilt           | yes, by Ford's side    | "People have justifications for hurting others, but they are rarely good justifications."         | keep                                                                                     |
+| `spyder_walled_astor1`      | Astor                | yes                    | "What should you do if you find a spider on your bed?" "Capture and sell!"                        | keep                                                                                     |
+
+What a builder should know: to Midas the player fights Ford or Vanderbilt (three of level 50), Rufus, Crassus, Alexander, Osman, Augustus and Musa (two of level 50 each), then Midas (Apeoro 55, Brewdin 55, Narcileaf 50): 18 monsters. The player can leave to heal at any time but between the last of Augustus and Musa and Midas. The garden stores no place to wake: a loss leads to the one stored last. No one-way steps, and nothing can be missed for good. In our engine nothing starts below a battle, by reading, but two events can run side by side after it.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
