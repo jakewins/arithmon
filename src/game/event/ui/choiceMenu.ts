@@ -1,6 +1,6 @@
 import { playSound } from "../../audio";
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { ignoreKeysUntilDrawn, isTooEarly } from "../../ui/keys";
+import { ArrowRepeat, ignoreKeysUntilDrawn, isTooEarly } from "../../ui/keys";
 import { LETTER, OPENING_TIME, openingSize, openingStep, WindowCanvas } from "./window";
 
 // Sizes from upstream/tuxemon/states/choice_state.py and menu/theme.py, for the 256x144 screen.
@@ -13,8 +13,6 @@ const SCROLL_BAR_W = 4;
 const MAX_H = SCREEN_H * 0.8;
 /** A longer list gets a scroll bar. */
 const MAX_WITHOUT_SCROLL = 13;
-/** A held arrow key moves the cursor on each frame after this many seconds. */
-const REPEAT_DELAY = 0.5;
 
 // Key codes, because the Phaser global is not there when the module loads.
 const KEYS = { up: 38, down: 40, space: 32, z: 90, enter: 13, escape: 27, x: 88, backspace: 8 };
@@ -31,7 +29,11 @@ export class ChoiceMenu {
   /** The keys that went down since the last frame, also if they are up again. */
   private presses: KeyName[] = [];
   private removeListeners: (() => void)[] = [];
-  private heldFor = 0;
+  /**
+   * Only for an arrow pressed in this menu. Upstream also moves on with one held from walking, but
+   * then a child who walks up to a question can choose the wrong answer.
+   */
+  private repeat: ArrowRepeat;
   private openFor = 0;
   private scrollRows = 0;
   private maxLetters: number;
@@ -43,6 +45,7 @@ export class ChoiceMenu {
   ) {
     this.maxLetters = Math.max(...labels.map((label) => label.length));
     this.canvas = new WindowCanvas(scene);
+    this.repeat = new ArrowRepeat(scene);
     const keyboard = scene.input.keyboard!;
     for (const name of Object.keys(KEYS) as KeyName[]) {
       this.keys[name] = keyboard.addKey(KEYS[name]);
@@ -57,11 +60,13 @@ export class ChoiceMenu {
       this.openFor += openingStep(this.scene, dt);
       if (this.openFor >= OPENING_TIME) ignoreKeysUntilDrawn(this.scene);
     } else if (hasFocus) {
-      this.repeatHeldArrow(presses.length > 0, dt);
       for (const name of presses) this.press(name);
+      const arrow = this.repeat.update(dt);
+      if (arrow && !this.result) this.moveBy(arrow === "up" ? -1 : 1);
       // Presses that do not come from the keyboard, such as those of the debug bridge.
       if (confirmPressed) this.result ??= "chosen";
     }
+    if (!hasFocus) this.repeat.stop();
     const state = `${Math.min(this.openFor, OPENING_TIME)} ${this.selected} ${this.scrollRows}`;
     this.canvas.paint(state, (zoom) => this.draw(zoom));
   }
@@ -87,16 +92,11 @@ export class ChoiceMenu {
   /** In the order of the presses: a slow frame can hold several. */
   private press(name: KeyName): void {
     if (this.result) return;
-    if (name === "up") this.moveBy(-1);
-    else if (name === "down") this.moveBy(1);
-    else if (name === "space" || name === "z" || name === "enter") this.result = "chosen";
+    if (name === "up" || name === "down") {
+      this.repeat.start(name);
+      this.moveBy(name === "up" ? -1 : 1);
+    } else if (name === "space" || name === "z" || name === "enter") this.result = "chosen";
     else if (this.canCancel) this.result = "cancelled";
-  }
-
-  private repeatHeldArrow(isNew: boolean, dt: number): void {
-    const step = this.keys.down.isDown ? 1 : this.keys.up.isDown ? -1 : 0;
-    this.heldFor = step === 0 || isNew ? 0 : this.heldFor + dt;
-    if (this.heldFor >= REPEAT_DELAY) this.moveBy(step);
   }
 
   private moveBy(step: number): void {

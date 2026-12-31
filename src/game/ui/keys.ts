@@ -137,6 +137,10 @@ export class ArrowRepeat {
     this.hold.start(this.scene.input.keyboard!.addKey(ARROW_KEYS[arrow]));
   }
 
+  stop(): void {
+    this.hold.stop();
+  }
+
   /** Call once in each frame. Returns the arrow if it counts as one more press. */
   update(dt: number): ArrowKey | undefined {
     return this.hold.update(dt) >= REPEAT_DELAY ? this.arrow : undefined;

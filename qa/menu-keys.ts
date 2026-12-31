@@ -5,7 +5,8 @@
  *
  * In a slow frame a key can arrive after a menu opened and before it is drawn. This check sends ENTER
  * in just that moment, when each menu opens. Nothing in the menu may be chosen.
- * It also holds the key of RECHARGE down, taps twice on RECHARGE and on a hint, types a name in one frame, and opens a question in slow frames.
+ * It also holds the key of RECHARGE down, taps twice on RECHARGE and on a hint, types a name in one
+ * frame, opens a question in slow frames, and walks up to a question with an arrow held.
  */
 import type { Page } from "@playwright/test";
 import type { ProblemWidget } from "../src/game/data/problems";
@@ -96,6 +97,47 @@ const HELD: ProblemWidget[] = [
   { type: "comparison", options: { left: "3", right: "5", answer: "<" } },
   { type: "number-line", options: { range: [0, 10], step: 1, labelStep: 5, answer: 4 } },
 ];
+
+/** A child who walks up to a question must not go to another answer by accident. */
+async function checkArrowFromWalking(page: Page): Promise<void> {
+  const selected = () => read(page, "OverworldScene", `${QUESTION}.selected`);
+  await page.keyboard.down("ArrowUp");
+  await page.waitForTimeout(700);
+  const args = '["yes:no:maybe", "qa_answer"]';
+  await read(
+    page,
+    "OverworldScene",
+    `s.eventEngine.runActions("qa", [{ type: "translated_dialog_choice", args: ${args} }])`,
+  );
+  await page.waitForTimeout(1200);
+  const whileHeld = await selected();
+  await page.keyboard.up("ArrowUp");
+  await page.keyboard.press("ArrowUp", TAP);
+  await page.waitForTimeout(100);
+  const afterPress = await selected();
+  check(
+    "an arrow held from walking moves nothing, a new press does",
+    whileHeld === 0 && afterPress === 2,
+  );
+  await page.evaluate(() => {
+    const menu = (window.A!.getActiveScene() as any).eventEngine.running
+      .map((e: any) => e.currentAction?.menu)
+      .find(Boolean);
+    let count = 0;
+    const { moveBy } = menu;
+    menu.moveBy = (step: number) => (count++, moveBy.call(menu, step));
+    (window as any).countMoves = () => count;
+  });
+  await page.keyboard.down("ArrowDown");
+  await page.waitForTimeout(1000);
+  await page.keyboard.up("ArrowDown");
+  check(
+    "an arrow held in the question repeats",
+    (await page.evaluate(() => (window as any).countMoves())) > 5,
+  );
+  await page.keyboard.press("Enter", TAP);
+  await page.waitForTimeout(400);
+}
 
 const countAnswers = (page: Page) =>
   page.evaluate(() => window.A!.events.filter((e) => e.type === "math_problem_answered").length);
@@ -271,6 +313,7 @@ async function main() {
     await setupGame(page, { items: [{ slug: "potion", count: 2 }] });
     await page.waitForTimeout(700);
     await checkName(page);
+    await checkArrowFromWalking(page);
     await checkHeldKey(page, false);
     await checkHeldKey(page, true);
     await checkDoubleTapOnHint(page);
