@@ -55,7 +55,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 By the coordinator.
 
 1. More stays in the way between Paper Town and the rest of the sea, as upstream.
-2. The route gets a tune, as the tunnel does: `music_18_nighttide_waltz`, unless a tune of the sea fits better.
+2. The route gets a tune, as the tunnel does: `music_mystic_island` (Yubatake, CC BY 4.0), that of the grove next door.
 3. Nigel lets everybody pass after the cure. The cave's door stays shut, with words, until STORY-0310.
 4. The words stay as they are.
 

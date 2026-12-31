@@ -589,6 +589,6 @@ events:
       - set_environment ocean
   Play Music:
     conditions:
-      - not music_playing music_18_nighttide_waltz
+      - not music_playing music_mystic_island
     actions:
-      - play_music music_18_nighttide_waltz
+      - play_music music_mystic_island

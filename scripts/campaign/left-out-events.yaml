@@ -2009,7 +2009,7 @@ spyder_routed:
 
 spyder_routec:
   Environment Day:
-    because: "This event is upstream's. With it comes a tune: upstream's map asks for none, so the battle's goes on until the player leaves."
+    because: "This event is upstream's. With it comes the tune of the grove next door: upstream's map asks for none, so the battle's goes on until the player leaves."
     instead:
       Environment Day:
         x: 1
@@ -2019,7 +2019,11 @@ spyder_routec:
           - not environment_is ocean
         actions:
           - set_environment ocean
-      Play Music: *waltz
+      Play Music:
+        conditions:
+          - not music_playing music_mystic_island
+        actions:
+          - play_music music_mystic_island
 
 spyder_dryadsgrove:
   Ruff Yes:

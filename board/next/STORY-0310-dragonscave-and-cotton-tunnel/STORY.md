@@ -35,7 +35,7 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 ## The shut door
 
-STORY-0308 shut the door from Route C, (12,23), which is reached after the cure. When this story is built, take `spyder_dragonscave` out of `SHUT` in `src/game/world/water.ts`, and go through it both ways.
+STORY-0308 shut the doors that lead here: from Route C, (12,23), which is reached after the cure, and from the Cotton Tunnel, (3,16), which opens with `dragonscavedrokoro:yes`. When this story is built, take `spyder_dragonscave` out of `SHUT` in `src/game/world/water.ts`, and go through both of them both ways.
 
 ## Upstream sources
 
