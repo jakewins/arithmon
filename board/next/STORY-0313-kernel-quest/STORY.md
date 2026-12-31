@@ -83,6 +83,52 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - The quizzes are upstream's. They are not math problems of ours.
 
+## Decided
+
+By the coordinator, 2026-12-31, from the baselines.
+
+- **"Correct!" comes once**, and the screen opens. Upstream repeats it without end and holds the player for good (`baseline/event/data-centre-quiz` B2).
+- **A wrong answer says "Wrong!"**, upstream's own word, without the fight, and the computer can be asked again at once. Upstream's player gets neither word nor fight, but a child has to see that the answer didn't fit. The screen stays shut.
+- **Computer 7 says only "Correct!"** after the right answer: no "Wrong!", no Blasdoor.
+- **After a loss to the Kernel nothing that follows happens**: `kernelquest` stays `yes`, Billie doesn't come, and the Kernel can be fought again. Our `wild_encounter` goes on after a loss, as upstream (`stopLostBattles` in `src/game/event/engine.ts`), so this needs a change for this event.
+- **Billie's words after the win can't be missed**: the event has no tile and comes before the player can take a step. Test it, also after a save and a reload right after the battle.
+- **The questions stay as they are.**
+
+## The questions
+
+| Computer    | Needed for the Kernel | Question                         | Choices, the right one marked         | Can a first grader know it?                            |
+| ----------- | --------------------- | -------------------------------- | ------------------------------------- | ------------------------------------------------------ |
+| 10, (17,18) | yes, first            | "11000001"                       | **Baobaraffe**, Statursus, Exclawvate | No. It is 193 in binary, Baobaraffe's number           |
+| 8, (14,13)  | yes, second           | "Which is the smallest monster?" | **Ignibus**, Squink, Possessun        | Reading yes. Only by looking up the height: 68, 70, 69 |
+| 5, (11,8)   | yes, third            | "10010000"                       | **Shammer**, Drokoro, Rhincus         | No. 144 in binary                                      |
+| 9, (11,18)  | no                    | "Which is the heaviest monster?" | Apeoro, **Jemuar**, Mauai             | Only by looking up the weight: 145, 150, 139           |
+| 7, (7,13)   | no                    | "Which is the tallest monster?"  | Pythock, **Snarlon**, Pigabyte        | Only by looking up the height: 154, 160, 155           |
+| 4, (4,8)    | no                    | "Which is the lightest monster?" | **Snokari**, Woodoor, Furnursus       | Only by looking up the weight: 45, 46, 47              |
+| 6, (17,8)   | no                    | "1001101"                        | **Shybulb**, Ruption, Narcileaf       | No. 77 in binary                                       |
+
+Where the player can look up number, height and weight in our game, and for which monsters, was not checked. With three choices and no price for a wrong one a child gets through by trying: at the three computers that are needed the right answer is the first in the list. While the names are shown the question can't be seen any more.
+
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Running from the Kernel** also finishes the quest upstream, and Billie praises the player. Recommendation: as after a loss, nothing that follows, so that only a win or a catch counts.
+2. **The Kernel can be fought again** after the win. Recommendation: keep, as upstream. It is one of the few fights left at the end.
+3. **Electra on Route B** is beaten for good after a loss upstream (`routebelectra`). Our engine ends a trainer's event at a loss, so by reading it is right already. Recommendation: test it.
+4. **For the user, words:**
+
+| Key                       | Speaker  | Avoidable | Now                                                                              | Milder proposal                                                    |
+| ------------------------- | -------- | --------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `spyder_routee_calliope1` | Calliope | no        | "So you're the little squirt who crashed Omnichannel and blew up all our plans?" | "So you're the little one who upset all our plans at Omnichannel?" |
+
+What a builder should know:
+
+- **Fights that can't be avoided**: Calliope (Tumblebee 40, Windeye 35) and Aiolos (Dune Pincher 35, Dinoflop 40) on Route E; Electra (35, 45, 40), Cytherea (35, 35, 40), Nephthys (45, 45), Sedna (40) and Calypso (40, 35, 40) on Route B; Onnes (45, 40), Chomsky (45, 40) and the Kernel 50 in the data centre. That is 20 monsters of trainers, and the Kernel, with no healing place on the way, and wild monsters of 40 to 50 every 9 steps in the data centre. The player can turn back at any time.
+- **A loss** leads to the place stored last. None of the three maps stores one.
+- **The way there** is over the water: Route E's south bank can be reached only by a swim, so it needs Mom's surfboard.
+- **What reads `kernelquest`**: the PCs in the bedroom, the cafes of Timber and Candy Town and the cathedral, the five people in the clinic (they set `bumpintomom`), and the data centre. None expects it after a loss to Beaverbrook.
+- **The gold pass** lies at (1,14), before any computer or trainer, until it is taken. Nothing here can be missed for good. No one-way steps.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
