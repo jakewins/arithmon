@@ -111,8 +111,36 @@ events:
       - is char_facing_tile player
       - is button_pressed INTERACT
       - not variable_set hospitalcure:yes
+      - not has_kennel player,quarantine,greater_than,0
     actions:
       - translated_dialog spyder_hospital_cure1
+      - set_variable hospitalcure:yes
+      - char_plague spyderbite,inoculated
+      - create_npc spyder_billie,4,12
+      - pathfind spyder_billie,5,8
+      - translated_dialog spyder_hospital_billie1
+      - add_monster billie_choice,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster cardinale,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster eyesore,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,40,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - translated_dialog spyder_hospital_billie2
+  The Cure And The Others:
+    x: 5
+    y: 6
+    width: 2
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - not variable_set hospitalcure:yes
+      - is has_kennel player,quarantine,greater_than,0
+    actions:
+      - translated_dialog spyder_hospital_cure1
+      - translated_dialog spyder_hospital_cure2
       - set_variable hospitalcure:yes
       - char_plague spyderbite,inoculated
       - create_npc spyder_billie,4,12

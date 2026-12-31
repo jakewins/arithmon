@@ -14885,6 +14885,12 @@ msgstr ""
 "It's the cure to the Spyder Bite infection! \n"
 " With this, you can cure your own and others' tuxemon."
 
+# Not in upstream.
+msgid "spyder_hospital_cure2"
+msgstr ""
+"Your other tuxemon are on the PC.\n"
+" You can fetch them now."
+
 msgid "spyder_searoutec_nigel3"
 msgstr ""
 "Sorry, I cannot permit entrance to the sacred cave while the Spyder Bite "

@@ -24,6 +24,8 @@ training points, traits, bond, origin, day, ball and techniques (HP was not). Th
 
 - **Older version, new save**, and that save again in the new one: some taken, all taken with and without a shelter. None lost, the player walks.
 - **Old save, new version**: on the row, on (5,3) in the café with a healthy and an ill party, before Indiana with the old answer, before the guard with the old NO.
+- **An old save from a town without its walls**: the town, its houses and the hospital are in `BEHIND_NIMROD` now. Nobody rightful is sent back: who comes by boat has
+  `captainreturns`, over Route 6 a win by Nimrod or the boat, and over the water the surfboard. The runs with old saves above were made before that.
 - **Ill in the shelter**: nobody takes it; it can be picked up. **In the daycare** there is none, ours refuses ill monsters.
 
 ### Deliberate differences

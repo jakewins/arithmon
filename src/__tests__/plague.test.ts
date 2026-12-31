@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
 import { applyStatus } from "../game/combat/statusHandler";
 import { TECHNIQUES, type TechniqueDef } from "../game/data/techniques";
+import { readyCampaignEvents } from "../game/event/campaignEvents";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
 import { createCondition } from "../game/event/registry";
@@ -143,6 +144,36 @@ describe("quarantine", () => {
     expect(illnesses(session.npcParties.get("spyder_billie")!)).toEqual([null]);
     run("char_plague spyderbite,infected,spyder_billie");
     expect(illnesses(session.npcParties.get("spyder_billie")!)).toEqual(["infected"]);
+  });
+});
+
+describe("after the cure", () => {
+  const events = (file: string) =>
+    loadEventsFromYaml(readFileSync(`public/assets/events/${file}.yaml`, "utf8"));
+
+  it.each([
+    ["yes", ["inoculated", "inoculated"]],
+    ["no", ["infected", null]],
+  ])("an ill monster that comes into the party is well at once: %s", (cure, plagues) => {
+    session.player.monsters = [monster("infected"), monster()];
+    session.player.gameVariables.set("hospitalcure", cure);
+    const late = readyCampaignEvents([]);
+    new EventEngine(late).update(makeContext(1, 1), 1 / 60);
+    expect(illnesses(session.player.monsters)).toEqual(plagues);
+  });
+
+  it.each([
+    ["is empty", 0, "The cure!"],
+    ["holds a monster", 1, "The Cure And The Others"],
+  ])("the table tells of the ward only if it %s", (_, count, name) => {
+    session.kennels.quarantine = { monsters: count ? [monster()] : [], visible: false };
+    const ctx = makeContext(5, 7);
+    const holds = events("spyder_candy_hospital3").filter((event) =>
+      event.conditions
+        .filter(({ type }) => type === "has_kennel")
+        .some((c) => createCondition(c.type, c.args).test(ctx, event) === (c.operator === "is")),
+    );
+    expect(holds.map((event) => event.name)).toEqual([name]);
   });
 });
 

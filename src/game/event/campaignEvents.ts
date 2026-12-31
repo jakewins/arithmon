@@ -13,10 +13,22 @@ const EXTRA_CONDITIONS: Record<string, ConditionDef> = {
   "Night Day Cycle Outside": { operator: "is", type: "check_world", args: ["layer"] },
 };
 
-/** The events of the campaign's file, as we run them. */
+/** Upstream's cure reaches only the party of that moment. Ours also reaches a monster that comes into it ill later. */
+const CURE_FOR_LATE_COMERS: Omit<EventDef, "id"> = {
+  name: "Cure For Late Comers",
+  conditions: [
+    { operator: "is", type: "variable_set", args: ["hospitalcure:yes"] },
+    { operator: "not", type: "party_infected", args: ["player", "spyderbite", "none"] },
+    { operator: "is", type: "current_state", args: ["WorldState"] },
+  ],
+  actions: [{ type: "char_plague", args: ["spyderbite", "inoculated"] }],
+};
+
+/** The events of the campaign's file, as we run them, and our own. */
 export function readyCampaignEvents(events: EventDef[]): EventDef[] {
-  return events.map((event) => {
+  const ready = events.map((event) => {
     const extra = EXTRA_CONDITIONS[event.name];
     return extra ? { ...event, conditions: [...event.conditions, extra] } : event;
   });
+  return [...ready, { ...CURE_FOR_LATE_COMERS, id: events.length }];
 }

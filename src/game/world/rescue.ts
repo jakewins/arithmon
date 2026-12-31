@@ -142,6 +142,16 @@ const BEHIND_NIMROD = [
   "spyder_greenwash",
   "spyder_greenwash_level2",
   "spyder_greenwash_level3",
+  "spyder_candy_town",
+  "spyder_candy_cafe",
+  "spyder_candy_scoop",
+  "spyder_candy_house1",
+  "spyder_candy_house2",
+  "spyder_candy_house3",
+  "spyder_candy_center",
+  "spyder_candy_hospital1",
+  "spyder_candy_hospital2",
+  "spyder_candy_hospital3",
 ];
 
 /**

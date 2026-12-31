@@ -83,7 +83,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - **The party is made immune directly after `set_variable hospitalcure:yes`, before Billie's battle.** Our `spyder_candy_hospital3.yaml` has it so since STORY-0281; keep it. Our engine ends Billie's event at a loss, and with upstream's order a child who loses would keep an ill party with a table that is used up.
 - **The screen's one way stays** (`baseline/event/hospital-screen` B3): with the aardant in the bag, whoever goes in gets out by taking the cure or by losing to Billie. Nobody is stuck.
 - **What an event does after a lost battle**, for the whole campaign: `board/campaign/after-a-loss.md`.
-- **One event for the whole campaign cures every ill monster in the party once `hospitalcure:yes` is set**, in `spyder.yaml`: `is variable_set hospitalcure:yes`, `not party_infected player,spyderbite,none`, `is current_state WorldState` → `char_plague spyderbite,inoculated`. Upstream cures only the party of that moment, and only once (`baseline/event/the-cure` B11 to B14).
+- **One event for the whole campaign cures every ill monster in the party once `hospitalcure:yes` is set** (built in `src/game/event/campaignEvents.ts`, as our `spyder.yaml` stays upstream's file): `is variable_set hospitalcure:yes`, `not party_infected player,spyderbite,none`, `is current_state WorldState` → `char_plague spyderbite,inoculated`. Upstream cures only the party of that moment, and only once (`baseline/event/the-cure` B11 to B14).
   - It reaches those that come out of the shelter later: the PC gives an ill monster out like any other and refuses only to put one away (played upstream, output `out`; in ours only `putMonsterAway` in `StorageScene.ts` asks, read). It reaches those from the daycare in the same way, and the ward's are immune already.
   - It reaches those that fall ill afterwards, at the end of the battle.
   - A monster that stays in the shelter or the daycare stays ill there, which nobody can see, until it comes into the party. The daycare gives into the shelter if the party is full, and that is fine too.
@@ -112,15 +112,15 @@ What a builder should know:
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] The lifts connect all three floors in every direction.
-- [ ] The screen stops the player without the aardant.
-- [ ] Each scientist frees one monster. After the cure, no monster is sick or can become sick, one from the shelter, from the daycare and one caught later as well.
-- [ ] A loss to Billie leaves the party immune and the ward open on the PC. Played in our game.
-- [ ] `hospitalcure:yes` opens Omnichannel's desk and Nigel's cave.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] The lifts connect all three floors in every direction.
+- [x] The screen stops the player without the aardant.
+- [x] Each scientist frees one monster. After the cure, no monster is sick or can become sick, one from the shelter, from the daycare and one caught later as well.
+- [x] A loss to Billie leaves the party immune and the ward open on the PC. Played in our game.
+- [ ] `hospitalcure:yes` opens Omnichannel's desk and Nigel's cave. Both ask for it (read in the event files). To play it needs STORY-0308 and 0311.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
