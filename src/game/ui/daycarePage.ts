@@ -1,5 +1,6 @@
 import type { Scene } from "phaser";
 import { playSound } from "../audio";
+import { MAX_LEVEL } from "../combat/formula";
 import type { Rect } from "../event/ui/window";
 import type { Monster } from "../model/Monster";
 import { SCREEN_W } from "../screen";
@@ -13,16 +14,27 @@ const MIDDLE = SCREEN_W / 2;
 /** The middle of each of the two places. */
 const PLACES = [MIDDLE - 50, MIDDLE + 50];
 const TITLE_LETTER = 8;
-const PICTURE = { size: 40, y: 28 };
+const PICTURE = { size: 36, y: 27 };
 const FRAME: Rect = { x: 0, y: 0, w: 64, h: 64 };
-const NAME_Y = 70;
-const LEVEL_Y = 78;
-const BAR = { y: 87, w: 50, h: 4, color: "#3c78d8" };
-const TRAINING_Y = 96;
-const BUTTONS_Y = 114;
+const NAME_Y = 64;
+const LEVEL_Y = 72;
+const BAR = { y: 81, w: 50, h: 4, color: "#3c78d8" };
+const TRAINING_Y = 88;
+const TRAINING_LINE_H = 8;
+const BUTTONS_Y = 115;
 const LINE_H = 9;
 /** From the text to the arrow before it, which is 5 wide. */
 const ARROW_X = 10;
+
+/** In words for a first grader, who must know that all the money can go. For the numbers see model/daycare.ts. */
+function trainingText(money: number): string[] {
+  if (money <= 0) return ["They grow while you walk,", "but that costs money.", "You have $ 0."];
+  return [
+    "They grow while you walk.",
+    "Each costs $ 1 every 2 steps,",
+    `until your $ ${money} is gone.`,
+  ];
+}
 
 export class DaycarePage extends PcScreen {
   /** Index of the button that the player chose. */
@@ -58,10 +70,9 @@ export class DaycarePage extends PcScreen {
     this.centered("Tuxemon in Daycare", MIDDLE, 17, TITLE_LETTER, zoom);
     for (const [i, middle] of PLACES.entries()) this.drawPlace(this.monsters[i], middle, zoom);
 
-    this.centered("Training while you walk", MIDDLE, TRAINING_Y, HEADING_LETTER, zoom);
-    const money =
-      this.money > 0 ? `$ 1 for 1 EXP. You have $ ${this.money}` : "No training: you have $ 0";
-    this.centered(money, MIDDLE, TRAINING_Y + LINE_H - 1, HEADING_LETTER, zoom);
+    for (const [i, line] of trainingText(this.money).entries()) {
+      this.centered(line, MIDDLE, TRAINING_Y + i * TRAINING_LINE_H, HEADING_LETTER, zoom);
+    }
 
     for (const [i, label] of this.buttons.entries()) {
       const y = BUTTONS_Y + i * LINE_H;
@@ -78,11 +89,12 @@ export class DaycarePage extends PcScreen {
     const area = { x: px(middle - size / 2), y: px(y), w: px(size), h: px(size) };
     if (!monster) {
       this.canvas.outline("#a0a0a0", area, zoom);
-      return this.centered("Free", middle, y + size / 2 - 3, HEADING_LETTER, zoom);
+      return this.centered("Empty", middle, y + size / 2 - 3, HEADING_LETTER, zoom);
     }
     this.canvas.picture(`${monster.slug}-battle`, FRAME, area);
     this.centered(monster.nameWithSign, middle, NAME_Y, HEADING_LETTER, zoom);
     this.centered(`Lv ${monster.level}`, middle, LEVEL_Y, HEADING_LETTER, zoom);
+    if (monster.level >= MAX_LEVEL) return;
     // How far it is to the next level.
     const bar = { x: px(middle - BAR.w / 2), y: px(BAR.y), w: px(BAR.w), h: px(BAR.h) };
     this.canvas.fill("#ffffff", bar);

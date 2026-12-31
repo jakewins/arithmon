@@ -77,6 +77,33 @@ it("loses no technique, and asks for a fifth and an evolution after a save too",
   expect(nextToEvolve(session)?.evolving).toEqual({ species: "weavifly" });
 });
 
+it("asks for no evolution twice", () => {
+  leave(Monster.spawn("puparmor", 11));
+  walk(2 * (13 ** 3 - 11 ** 3));
+  const [monster] = inCare().splice(0);
+  session.player.monsters.push(monster);
+  expect(nextToEvolve(session)).toBe(monster);
+  monster.evolving = null; // The player said no.
+  expect(nextToEvolve(session)).toBeUndefined();
+});
+
+it.each([{}, null, { monsters: null }, { monsters: "x" }])(
+  "loads a save with a damaged box, and keeps the others: %j",
+  (box) => {
+    leave(Monster.spawn("rockat", 20));
+    saveGame(1, here);
+    const data = JSON.parse(localStorage.getItem("arithmon_save")!);
+    localStorage.setItem(
+      "arithmon_save",
+      JSON.stringify({ ...data, kennels: { Kennel: data.kennels[DAYCARE], [DAYCARE]: box } }),
+    );
+    expect(loadGame(1)).toBe(true);
+    expect(session.player.monsters.map(({ slug }) => slug)).toEqual(["nut"]);
+    expect(session.kennels.Kennel.monsters.map(({ slug }) => slug)).toEqual(["rockat"]);
+    walk(2);
+  },
+);
+
 it("does not ask for an evolution without a new level", () => {
   leave(Monster.spawn("puparmor", 20));
   walk(2);

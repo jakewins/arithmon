@@ -179,9 +179,9 @@ function serializeMonster(m: Monster): SavedMonster {
 
 /** Rebuild saved monsters. One whose species is gone is left out, so that the rest still loads. */
 function deserializeMonsters(saved: SavedMonster[], seedOf: SeedOf): Monster[] {
-  const known = saved.filter((s) => MONSTERS[s.slug]);
+  const known = saved.filter((s) => MONSTERS[s?.slug]);
   for (const s of saved) {
-    if (!MONSTERS[s.slug]) console.warn(`save: no monster "${s.slug}", it is left out`);
+    if (!MONSTERS[s?.slug]) console.warn(`save: no monster "${s?.slug}", it is left out`);
   }
   return known.map((s) => deserializeMonster(s, seedOf));
 }
@@ -490,7 +490,13 @@ function restoreParts(data: SaveData) {
   const seedOf = countingSeeds(data.player.name);
   const monsters = deserializeMonsters(data.player.monsters, seedOf);
   const kennels: Kennels = {};
-  for (const [name, { monsters: boxed, visible, limit }] of Object.entries(data.kennels ?? {})) {
+  for (const [name, box] of Object.entries(data.kennels ?? {})) {
+    // One damaged box must not cost the player the whole save. The game makes it again when it needs it.
+    if (!Array.isArray(box?.monsters)) {
+      console.warn(`save: the box "${name}" is damaged, it is left out`);
+      continue;
+    }
+    const { monsters: boxed, visible, limit } = box;
     kennels[name] = { monsters: deserializeMonsters(boxed, seedOf), visible, limit };
   }
   createKennel(kennels, SHELTER);
