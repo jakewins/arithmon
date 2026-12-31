@@ -57,8 +57,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [x] Vince talks twice and fights the third time.
 - [x] Both holes in the roof and both tiles of the front door lead to the right floor of the mansion. The roof can be reached only from the top floor, as upstream.
 - [x] After a battle on Route A the route's music plays again.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator

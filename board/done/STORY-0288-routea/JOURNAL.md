@@ -80,3 +80,9 @@ The work was played on 2ef1c7cb, then put on `main` 9ae0ca3e. Played again there
 
 - The mansion in play, beyond its doors to Route A.
 - Speaking to Koan, Dagger and Lexi from beside.
+
+## 2026-12-31: Review passed
+
+The checks are in `QA.md`. **Changed in the review:** the question which technique to forget waits until a trainer who comes up has fought. An old save in front of Gillette showed the list on top of the battle.
+
+The wins against Billie in the table above are too low for a team that has evolved, and Billie had monsters there that Billie never picks. `QA.md` has new numbers.
