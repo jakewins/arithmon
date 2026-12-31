@@ -92,4 +92,20 @@ describe("onKeyPress", () => {
     keyboard.press("A", true);
     expect(got).toEqual([false, true]);
   });
+
+  // The key that chose RECHARGE is still down when the problem opens.
+  it("ignores a key that was down before the screen opened, until it is pressed again", () => {
+    const keyboard = new FakeKeyboard();
+    const got: string[] = [];
+    const stop = onMenuKey(keyboard.addScene(), () => {
+      stop();
+      onKeyPress(keyboard.addScene(), (event) => got.push(event.repeat ? "repeat" : "press"));
+    });
+    keyboard.press("SPACE");
+    for (let i = 0; i < 3; i++) keyboard.press("SPACE", true);
+    expect(got).toEqual([]);
+    keyboard.press("SPACE");
+    keyboard.press("SPACE", true);
+    expect(got).toEqual(["press", "repeat"]);
+  });
 });

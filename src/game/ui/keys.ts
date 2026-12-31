@@ -8,14 +8,18 @@ const handled = new WeakSet<KeyboardEvent>();
 
 /**
  * Calls `handle` once for each key press, also in slow frames. A held key repeats: check `event.repeat`.
+ * The repeats of a key that was already down when the screen opened do not count.
  *
  * Only the first listener in the whole game gets a press, so have one open at a time. Call the
  * returned function as the screen starts to close, because Phaser closes it only later.
  */
 export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void): () => void {
+  const pressedHere = new Set<number>();
   const listener = (event: KeyboardEvent) => {
     if (handled.has(event)) return;
     handled.add(event);
+    if (event.repeat && !pressedHere.has(event.keyCode)) return;
+    pressedHere.add(event.keyCode);
     handle(event);
   };
   const keyboard = scene.input.keyboard!;
