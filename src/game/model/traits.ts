@@ -97,6 +97,13 @@ export function isGender(text: string): text is Gender {
   return text === "male" || text === "female" || text === "neuter";
 }
 
+/** Another warm or cold taste, by chance. Never the one it has. */
+export function drawOtherTaste(traits: Traits, kind: "warm" | "cold"): Traits {
+  const tastes: Record<string, Taste> = kind === "warm" ? WARM_TASTES : COLD_TASTES;
+  const others = Object.entries(tastes).filter(([slug]) => slug !== traits[kind]);
+  return { ...traits, [kind]: drawTaste(Object.fromEntries(others), Math.random) };
+}
+
 function drawTaste<Slug extends string>(
   tastes: Record<Slug, Taste>,
   random: () => number,

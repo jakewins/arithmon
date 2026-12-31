@@ -29,12 +29,15 @@ const LIST = { x: 92, right: 246 };
 /** A monster keeps four. More are there only until the player has chosen. */
 const FOUR_LINES = { y: 20, pitch: 12 };
 const SIX_LINES = { y: 16, pitch: 9 };
+const MAX_LINES = 6;
 const FACTS_X = 14;
 const BAR_W = 70;
 
 export interface TechniquesSceneData extends MonsterPagesData {
   /** The player must choose a technique that the monster forgets. The last one is new. */
   onForget?: (technique: TechniqueDef) => void;
+  /** The player chooses one to forget and then one to learn in its place, or goes back and changes nothing. */
+  onExchange?: (old: TechniqueDef, learned: TechniqueDef) => void;
 }
 
 export class TechniquesScene extends Scene implements DebugStateProvider {
@@ -42,6 +45,9 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
   private index = 0;
   private selected = 0;
   private onForget?: TechniquesSceneData["onForget"];
+  private onExchange?: TechniquesSceneData["onExchange"];
+  /** Chosen for `onExchange`. The list then shows what can be learned instead. */
+  private toForget?: TechniqueDef;
   private onKey: (key: MenuKey) => void = () => {};
   private stopKeys = () => {};
   private page?: Phaser.GameObjects.Container;
@@ -50,8 +56,10 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
     super("TechniquesScene");
   }
 
-  init({ monsters, index, onForget }: TechniquesSceneData) {
+  init({ monsters, index, onForget, onExchange }: TechniquesSceneData) {
     this.onForget = onForget;
+    this.onExchange = onExchange;
+    this.toForget = undefined;
     this.monsters = monsters;
     this.index = index;
     this.selected = 0;
@@ -79,6 +87,13 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
     this.stopKeys = onMenuKey(this, (key) => this.onKey(key));
   }
 
+  private get techniques(): TechniqueDef[] {
+    const monster = this.monsters[this.index];
+    if (!this.toForget) return monster.techniques;
+    // The one that goes can be learned again, as upstream.
+    return monster.learnable(monster.techniques.filter((known) => known !== this.toForget));
+  }
+
   private press(key: MenuKey): void {
     if (key === "up" || key === "down") return this.select(key);
     if (this.onForget) {
@@ -88,9 +103,29 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
       if (key === "back") this.askToForget(techniques[techniques.length - 1]);
     } else if (key === "back") {
       this.close();
+    } else if (this.onExchange) {
+      if (key === "confirm") this.exchange(this.techniques[this.selected]);
     } else if (key !== "confirm") {
       this.turnPage(key);
     }
+  }
+
+  private exchange(technique: TechniqueDef): void {
+    if (!this.toForget) {
+      this.toForget = technique;
+      this.selected = 0;
+      playSound("sound_menu_select");
+      this.draw();
+      return;
+    }
+    const old = this.toForget;
+    const question = `Forget ${old.name} and learn ${technique.name}?`;
+    this.onKey = askYesNo(this, question, (isYes) => {
+      this.onKey = (key) => this.press(key);
+      if (!isYes) return;
+      this.onExchange!(old, technique);
+      this.close();
+    });
   }
 
   /** NO goes back to the list, so mashed keys never drop a technique. */
@@ -126,7 +161,7 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
   }
 
   private select(key: "up" | "down"): void {
-    const lines = this.monsters[this.index].techniques.length;
+    const lines = this.techniques.length;
     if (lines < 2) return;
     this.selected = (this.selected + (key === "up" ? lines - 1 : 1)) % lines;
     playSound("sound_menu_select");
@@ -135,14 +170,26 @@ export class TechniquesScene extends Scene implements DebugStateProvider {
 
   private draw(): void {
     this.page?.destroy();
-    const { slug, name, techniques } = this.monsters[this.index];
+    const { slug, name } = this.monsters[this.index];
+    const { techniques } = this;
+    const heading = !this.onExchange
+      ? `${MONSTERS[slug].txmnId}. ${name.toUpperCase()}`
+      : this.toForget
+        ? "LEARN WHICH?"
+        : "FORGET WHICH?";
     this.page = this.add.container(0, 0, [
       this.add.image(37, 36, `${slug}-battle`, 0),
-      addText(this, 80, 1, `${MONSTERS[slug].txmnId}. ${name.toUpperCase()}`, BODY_LIGHT),
+      addText(this, 80, 1, heading, BODY_LIGHT),
     ]);
     const lines = techniques.length > 4 ? SIX_LINES : FOUR_LINES;
-    for (const [i, technique] of techniques.entries()) {
-      const y = lines.y + i * lines.pitch;
+    if (techniques.length > MAX_LINES) {
+      const place = `${this.selected + 1}/${techniques.length}`;
+      this.page.add(addText(this, LIST.right, 1, place, BODY_LIGHT).setOrigin(1, 0));
+    }
+    const first = Math.max(0, this.selected + 1 - MAX_LINES);
+    for (const [row, technique] of techniques.slice(first, first + MAX_LINES).entries()) {
+      const i = first + row;
+      const y = lines.y + row * lines.pitch;
       this.page.add([
         addLine(this, LIST.x, y, technique.name.toUpperCase()),
         addLine(this, LIST.right, y, `${technique.dpCost} DP`).setOrigin(1, 0),

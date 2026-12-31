@@ -98,6 +98,8 @@ import "./conditions/locationType";
 import "./actions/evolution";
 import "./actions/getPlayerMonster";
 import "./actions/trading";
+import "./actions/dojoMethod";
+import "./actions/changeTaste";
 import "./actions/getPartyMonster";
 import "./actions/info";
 import "./actions/modifyMonsterBond";

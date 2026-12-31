@@ -1,11 +1,12 @@
 import { MONSTERS, type Gender, type MonsterDef } from "../data/monsters";
-import { TECHNIQUES, TechniqueDef } from "../data/techniques";
+import { STRUGGLE, TECHNIQUES, TechniqueDef } from "../data/techniques";
 import type { ElementSlug } from "../data/elements";
 import type { BattleStat, StatusInstance } from "../data/statuses";
 import { MAX_LEVEL, xpForLevel } from "../combat/formula";
 import { leastBond, MAX_BOND, START_BOND, startBond, type Acquisition } from "./bond";
 import type { Plague } from "./plague";
 import {
+  drawOtherTaste,
   drawTraits,
   statsAt,
   traitsAfterEvolution,
@@ -233,6 +234,22 @@ export class Monster {
     this.setStats();
     this.currentHp = this.currentHp > 0 ? Math.max(1, Math.round(share * this.maxHp)) : 0;
     this.bond = Math.max(this.bond, leastBond(MONSTERS[slug].stage));
+  }
+
+  /** For a price, a mentor of the dojo gives it another taste. */
+  changeTaste(kind: "warm" | "cold"): void {
+    this.traits = drawOtherTaste(this.traits, kind);
+    this.setStats();
+    this.currentHp = Math.min(this.currentHp, this.maxHp);
+  }
+
+  /** What it can have learned by its level, without what it `knows`. Everyone can learn Struggle. */
+  learnable(knows = this.techniques): TechniqueDef[] {
+    return MONSTERS[this.slug].moveset
+      .filter(({ learnedAt }) => learnedAt <= this.level)
+      .map(({ slug }) => TECHNIQUES[slug])
+      .concat(STRUGGLE)
+      .filter((technique) => !knows.some(({ slug }) => slug === technique.slug));
   }
 
   private snapshot(): MonsterStatsSnapshot {

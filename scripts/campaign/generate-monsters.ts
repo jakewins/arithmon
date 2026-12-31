@@ -41,6 +41,7 @@ interface MonsterRecord {
   weight: number;
   moveset: { technique: string; level_learned: number; learning_method?: string }[];
   evolutions: Fields[];
+  history?: { slug: string; evolves_into?: string[] }[];
   tags: string[];
 }
 interface EncounterRecord {
@@ -121,7 +122,7 @@ function toEvolution(e: Fields, where: string): MonsterEvolution {
   } as MonsterEvolution;
 }
 
-function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
+function toMonster(up: MonsterRecord, names: Map<string, string>, slugs: string[]): MonsterDef {
   const name = names.get(up.slug);
   if (!name) throw new Error(`${up.slug}: no name in base.po`);
   if (up.moveset.some((m) => m.learning_method && m.learning_method !== "fallback")) {
@@ -143,6 +144,9 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
       .filter((m) => m.learning_method !== "fallback")
       .map((m) => ({ slug: techniqueKey(m.technique), learnedAt: m.level_learned })),
     evolutions: up.evolutions.map((e) => toEvolution(e, up.slug)),
+    evolvesFrom: (up.history ?? [])
+      .filter(({ slug, evolves_into }) => slugs.includes(slug) && evolves_into?.includes(up.slug))
+      .map(({ slug }) => slug),
     txmnId: up.txmn_id,
     species: up.species,
     shape: up.shape as MonsterDef["shape"],
@@ -393,7 +397,7 @@ function monstersSource(slugs: string[]): string {
     export const SHAPES = ${record(stats)} as const satisfies Record<string, MonsterBaseStats>;
 
     export const MONSTERS: Record<string, MonsterDef> = ${record(
-      ups.map((up) => [up.slug, toMonster(up, names)]),
+      ups.map((up) => [up.slug, toMonster(up, names, slugs)]),
     )};`;
 }
 

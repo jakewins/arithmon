@@ -119,6 +119,11 @@ export function leaveClosedParts(
   saved: SavedLocation,
   { player: { gameVariables, inventory }, battleResults }: GameSession,
 ): SavedLocation {
+  // The monk lets nobody into the dojo without the pass. The first dojo had no fights, and could be entered at once.
+  if (saved.mapKey.startsWith("spyder_dojo") && !inventory.has("dojo_pass")) {
+    return FLOWER_CITY_CLINIC;
+  }
+
   const { mapKey, tileX: x, tileY: y } = saved;
   if (mapKey !== FLOWER_CITY_CLINIC.mapKey) return leaveOldMansion(saved, battleResults);
   // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.

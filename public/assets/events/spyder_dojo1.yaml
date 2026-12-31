@@ -107,26 +107,6 @@ events:
     actions:
       - translated_dialog spyder_dojo_fu3
       - translated_dialog spyder_dojo_fu3a
-  Talk Fu2b:
-    behav:
-      - talk spyder_dojo_fu
-    conditions:
-      - is variable_set fufirsttime:yes
-      - not check_party_parameter player,stage,stage1,greater_than,0
-      - is check_party_parameter player,stage,stage2,greater_than,0
-    actions:
-      - translated_dialog spyder_dojo_fu3
-      - translated_dialog spyder_dojo_fu3b
-  Talk Fu2c:
-    behav:
-      - talk spyder_dojo_fu
-    conditions:
-      - is variable_set fufirsttime:yes
-      - is check_party_parameter player,stage,stage1,greater_than,0
-      - not check_party_parameter player,stage,stage2,greater_than,0
-    actions:
-      - translated_dialog spyder_dojo_fu3
-      - translated_dialog spyder_dojo_fu3c
   Talk Fu2d:
     behav:
       - talk spyder_dojo_fu
@@ -137,13 +117,6 @@ events:
     actions:
       - translated_dialog spyder_dojo_fu3
       - translated_dialog spyder_dojo_fu3d
-  Talk No Choice:
-    conditions:
-      - is variable_set dojo_stage:no_choice
-    actions:
-      - translated_dialog spyder_dojo_fu_nochoice
-      - clear_variable dojo_stage
-      - modify_money player,500
   Talk Student1 No Stage:
     behav:
       - talk spyder_dojo_fu_student1
@@ -165,15 +138,6 @@ events:
     actions:
       - translated_dialog spyder_dojo_fu_student1
       - translated_dialog spyder_dojo_fu_student1c
-  Talk Student1 Yes:
-    conditions:
-      - is variable_set student1_yn:yes
-      - not variable_set potion_xiang:no_choice
-    actions:
-      - clear_variable student1_yn
-      - get_player_monster dojo_stage,evolution_stage,stage2
-      - dojo_method dojo_stage,monster
-      - modify_money player,-500
   Talk Student2 No:
     conditions:
       - is variable_set student2_yn:no
@@ -195,15 +159,6 @@ events:
     actions:
       - translated_dialog spyder_dojo_fu_student1
       - translated_dialog spyder_dojo_fu_student1c
-  Talk Student2 Yes:
-    conditions:
-      - is variable_set student2_yn:yes
-      - not variable_set potion_xiang:no_choice
-    actions:
-      - clear_variable student2_yn
-      - get_player_monster dojo_stage,evolution_stage,stage1
-      - dojo_method dojo_stage,monster
-      - modify_money player,-500
   Talk Xiang No Money:
     behav:
       - talk spyder_dojo_xiang
@@ -213,35 +168,6 @@ events:
       - not money_is player,greater_or_equal,200
     actions:
       - translated_dialog spyder_dojo_xiang3a
-  Talk Xiang Potion:
-    conditions:
-      - is variable_set xiang_yn:yes
-      - not variable_set xiang_potion_choice:yes
-      - is current_state WorldState
-    actions:
-      - get_player_monster potion_xiang
-      - dojo_method potion_xiang,technique
-      - set_variable xiang_potion_choice:yes
-  Talk Xiang Reset:
-    conditions:
-      - not variable_set dojo_notech
-      - is variable_set xiang_potion_choice:yes
-      - is current_state WorldState
-    actions:
-      - modify_money player,-200
-      - translated_dialog spyder_dojo_xiang3b
-      - set_variable xiang_yn:null
-      - set_variable xiang_potion_choice:null
-  Talk Xiang Wait:
-    conditions:
-      - is variable_set dojo_notech
-      - is variable_set xiang_potion_choice:yes
-      - is current_state WorldState
-    actions:
-      - translated_dialog spyder_dojo_xiang3c
-      - set_variable xiang_yn:null
-      - set_variable xiang_potion_choice:null
-      - clear_variable dojo_notech
   Talk Xiang1:
     behav:
       - talk spyder_dojo_xiang
@@ -273,18 +199,6 @@ events:
     conditions: []
     actions:
       - translated_dialog spyder_dojo_zhao1
-  Talk Zhu Cold:
-    conditions:
-      - is variable_set which_taste:taste_cold
-      - not variable_set zhu_taste_done:yes
-    actions:
-      - change_taste tasteful_zhu,cold,random
-      - set_variable zhu_taste_done:yes
-  Talk Zhu End:
-    conditions:
-      - is variable_set zhu_taste_done:yes
-    actions:
-      - set_variable zhu_taste_done:null
   Talk Zhu No Money:
     behav:
       - talk spyder_dojo_zhu
@@ -294,29 +208,6 @@ events:
       - not money_is player,greater_or_equal,50
     actions:
       - translated_dialog spyder_dojo_zhu3a
-  Talk Zhu Reset:
-    conditions:
-      - is variable_set zhu_taste_done:null
-    actions:
-      - set_variable zhu_yn:null
-      - set_variable zhu_taste_choice:null
-      - set_variable which_taste:null
-  Talk Zhu Taste:
-    conditions:
-      - is variable_set zhu_yn:yes
-      - not variable_set zhu_taste_choice:yes
-    actions:
-      - get_player_monster tasteful_zhu
-      - translated_dialog_choice taste_cold:taste_warm,which_taste
-      - set_variable zhu_taste_choice:yes
-      - modify_money player,-50
-  Talk Zhu Warm:
-    conditions:
-      - is variable_set which_taste:taste_warm
-      - not variable_set zhu_taste_done:yes
-    actions:
-      - change_taste tasteful_zhu,warm,random
-      - set_variable zhu_taste_done:yes
   Talk Zhu1:
     behav:
       - talk spyder_dojo_zhu
@@ -345,3 +236,126 @@ events:
     actions:
       - transition_teleport player,spyder_flower_city.tmx,34,18,0.3
       - char_face player,down
+  Talk Fu2b:
+    behav:
+      - talk spyder_dojo_fu
+    conditions:
+      - is variable_set fufirsttime:yes
+      - not check_party_parameter player,stage,stage1,greater_than,0
+      - is check_party_parameter player,stage,stage2,greater_than,0
+    actions:
+      - translated_dialog spyder_dojo_fu3
+      - translated_dialog spyder_dojo_fu3c
+  Talk Fu2c:
+    behav:
+      - talk spyder_dojo_fu
+    conditions:
+      - is variable_set fufirsttime:yes
+      - is check_party_parameter player,stage,stage1,greater_than,0
+      - not check_party_parameter player,stage,stage2,greater_than,0
+    actions:
+      - translated_dialog spyder_dojo_fu3
+      - translated_dialog spyder_dojo_fu3b
+  Talk Student1 Money:
+    behav:
+      - talk spyder_dojo_fu_student1
+    conditions:
+      - is money_is player,greater_or_equal,500
+      - is check_party_parameter player,stage,stage2,greater_than,0
+      - not variable_set student1_yn
+    actions:
+      - translated_dialog spyder_dojo_fu_student1b
+      - translated_dialog spyder_dojo_fu_student1
+      - translated_dialog_choice no:yes,student1_yn
+  Talk Student1 Yes:
+    conditions:
+      - is variable_set student1_yn:yes
+    actions:
+      - clear_variable student1_yn
+      - get_player_monster dojo_stage,evolution_stage,stage2
+      - dojo_method dojo_stage,monster,500
+  Talk Student2 Money:
+    behav:
+      - talk spyder_dojo_fu_student2
+    conditions:
+      - is money_is player,greater_or_equal,500
+      - is check_party_parameter player,stage,stage1,greater_than,0
+      - not variable_set student2_yn
+    actions:
+      - translated_dialog spyder_dojo_fu_student1a
+      - translated_dialog spyder_dojo_fu_student1
+      - translated_dialog_choice no:yes,student2_yn
+  Talk Student2 Yes:
+    conditions:
+      - is variable_set student2_yn:yes
+    actions:
+      - clear_variable student2_yn
+      - get_player_monster dojo_stage,evolution_stage,stage1
+      - dojo_method dojo_stage,monster,500
+  Talk No Choice:
+    conditions:
+      - is variable_set dojo_stage:no_choice
+    actions:
+      - translated_dialog spyder_dojo_fu_nochoice
+      - clear_variable dojo_stage
+  Talk Xiang2:
+    behav:
+      - talk spyder_dojo_xiang
+    conditions:
+      - is variable_set xiangfirsttime:yes
+      - not variable_set xiang_yn:yes
+      - is money_is player,greater_or_equal,200
+    actions:
+      - translated_dialog spyder_dojo_xiang3
+      - translated_dialog spyder_dojo_xiang3d
+      - translated_dialog_choice no:yes,xiang_yn
+  Talk Xiang Potion:
+    conditions:
+      - is variable_set xiang_yn:yes
+    actions:
+      - clear_variable xiang_yn
+      - get_player_monster potion_xiang,optional
+      - dojo_method potion_xiang,technique,200,xiang_potion_choice
+  Talk Xiang Reset:
+    conditions:
+      - is variable_set xiang_potion_choice:yes
+    actions:
+      - clear_variable xiang_potion_choice
+      - translated_dialog spyder_dojo_xiang3b
+  Talk Zhu YN:
+    behav:
+      - talk spyder_dojo_zhu
+    conditions:
+      - is variable_set zhufirsttime:yes
+      - not variable_set zhu_yn:yes
+      - is money_is player,greater_or_equal,50
+    actions:
+      - translated_dialog spyder_dojo_zhu3
+      - translated_dialog_choice no:yes,zhu_yn
+  Talk Zhu Taste:
+    conditions:
+      - is variable_set zhu_yn:yes
+    actions:
+      - clear_variable zhu_yn
+      - clear_variable zhu_taste_choice
+      - get_player_monster tasteful_zhu,optional
+      - set_variable zhu_taste_choice:yes
+  Talk Zhu Taste (2):
+    conditions:
+      - is variable_set zhu_taste_choice:yes
+      - not variable_set tasteful_zhu:no_choice
+    actions:
+      - clear_variable zhu_taste_choice
+      - translated_dialog_choice taste_cold:taste_warm,which_taste
+  Talk Zhu Cold:
+    conditions:
+      - is variable_set which_taste:taste_cold
+    actions:
+      - clear_variable which_taste
+      - change_taste tasteful_zhu,cold,random,50
+  Talk Zhu Warm:
+    conditions:
+      - is variable_set which_taste:taste_warm
+    actions:
+      - clear_variable which_taste
+      - change_taste tasteful_zhu,warm,random,50

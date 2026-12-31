@@ -731,18 +731,177 @@ spyder_routea:
           - play_music music_the_wild_places
 
 spyder_dojo1:
+  Talk Fu2b:
+    because: "Upstream has the texts of Fu2b and Fu2c the wrong way round, and sends the player to the wrong student."
+    instead:
+      Talk Fu2b:
+        behav:
+          - talk spyder_dojo_fu
+        conditions:
+          - is variable_set fufirsttime:yes
+          - not check_party_parameter player,stage,stage1,greater_than,0
+          - is check_party_parameter player,stage,stage2,greater_than,0
+        actions:
+          - translated_dialog spyder_dojo_fu3
+          - translated_dialog spyder_dojo_fu3c
+  Talk Fu2c:
+    because: "Upstream has the texts of Fu2b and Fu2c the wrong way round, and sends the player to the wrong student."
+    instead:
+      Talk Fu2c:
+        behav:
+          - talk spyder_dojo_fu
+        conditions:
+          - is variable_set fufirsttime:yes
+          - is check_party_parameter player,stage,stage1,greater_than,0
+          - not check_party_parameter player,stage,stage2,greater_than,0
+        actions:
+          - translated_dialog spyder_dojo_fu3
+          - translated_dialog spyder_dojo_fu3b
   Talk Student1 Money:
-    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
-    story: STORY-0291
+    because: "Our NO comes first, so that mashed keys buy nothing."
+    instead:
+      Talk Student1 Money:
+        behav:
+          - talk spyder_dojo_fu_student1
+        conditions:
+          - is money_is player,greater_or_equal,500
+          - is check_party_parameter player,stage,stage2,greater_than,0
+          - not variable_set student1_yn
+        actions:
+          - translated_dialog spyder_dojo_fu_student1b
+          - translated_dialog spyder_dojo_fu_student1
+          - translated_dialog_choice no:yes,student1_yn
+  Talk Student1 Yes:
+    because: "Our `dojo_method` takes the money itself, and only when the monster has changed."
+    instead:
+      Talk Student1 Yes:
+        conditions:
+          - is variable_set student1_yn:yes
+        actions:
+          - clear_variable student1_yn
+          - get_player_monster dojo_stage,evolution_stage,stage2
+          - dojo_method dojo_stage,monster,500
   Talk Student2 Money:
-    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
-    story: STORY-0291
+    because: "Our NO comes first, so that mashed keys buy nothing."
+    instead:
+      Talk Student2 Money:
+        behav:
+          - talk spyder_dojo_fu_student2
+        conditions:
+          - is money_is player,greater_or_equal,500
+          - is check_party_parameter player,stage,stage1,greater_than,0
+          - not variable_set student2_yn
+        actions:
+          - translated_dialog spyder_dojo_fu_student1a
+          - translated_dialog spyder_dojo_fu_student1
+          - translated_dialog_choice no:yes,student2_yn
+  Talk Student2 Yes:
+    because: "Our `dojo_method` takes the money itself, and only when the monster has changed."
+    instead:
+      Talk Student2 Yes:
+        conditions:
+          - is variable_set student2_yn:yes
+        actions:
+          - clear_variable student2_yn
+          - get_player_monster dojo_stage,evolution_stage,stage1
+          - dojo_method dojo_stage,monster,500
+  Talk No Choice:
+    because: "Gives back money that ours does not take before."
+    instead:
+      Talk No Choice:
+        conditions:
+          - is variable_set dojo_stage:no_choice
+        actions:
+          - translated_dialog spyder_dojo_fu_nochoice
+          - clear_variable dojo_stage
   Talk Xiang2:
-    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
-    story: STORY-0291
+    because: "Our NO comes first, so that mashed keys buy nothing."
+    instead:
+      Talk Xiang2:
+        behav:
+          - talk spyder_dojo_xiang
+        conditions:
+          - is variable_set xiangfirsttime:yes
+          - not variable_set xiang_yn:yes
+          - is money_is player,greater_or_equal,200
+        actions:
+          - translated_dialog spyder_dojo_xiang3
+          - translated_dialog spyder_dojo_xiang3d
+          - translated_dialog_choice no:yes,xiang_yn
+  Talk Xiang Potion:
+    because: "Upstream takes the money, and often a technique, from who goes back. Ours takes both only for the exchange."
+    instead:
+      Talk Xiang Potion:
+        conditions:
+          - is variable_set xiang_yn:yes
+        actions:
+          - clear_variable xiang_yn
+          - get_player_monster potion_xiang,optional
+          - dojo_method potion_xiang,technique,200,xiang_potion_choice
+  Talk Xiang Reset:
+    because: "The money is paid already. The text comes only after an exchange."
+    instead:
+      Talk Xiang Reset:
+        conditions:
+          - is variable_set xiang_potion_choice:yes
+        actions:
+          - clear_variable xiang_potion_choice
+          - translated_dialog spyder_dojo_xiang3b
+  Talk Xiang Wait:
+    because: "It says that a technique was forgotten, which is not true."
   Talk Zhu YN:
-    because: "Takes money for a service that does nothing yet (`dojo_method`, `change_taste`)."
-    story: STORY-0291
+    because: "Our NO comes first, so that mashed keys buy nothing."
+    instead:
+      Talk Zhu YN:
+        behav:
+          - talk spyder_dojo_zhu
+        conditions:
+          - is variable_set zhufirsttime:yes
+          - not variable_set zhu_yn:yes
+          - is money_is player,greater_or_equal,50
+        actions:
+          - translated_dialog spyder_dojo_zhu3
+          - translated_dialog_choice no:yes,zhu_yn
+  Talk Zhu Taste:
+    because: "Upstream takes the money before the answer, and after going back Zhu never speaks again."
+    instead:
+      Talk Zhu Taste:
+        conditions:
+          - is variable_set zhu_yn:yes
+        actions:
+          - clear_variable zhu_yn
+          - clear_variable zhu_taste_choice
+          - get_player_monster tasteful_zhu,optional
+          - set_variable zhu_taste_choice:yes
+      Talk Zhu Taste (2):
+        conditions:
+          - is variable_set zhu_taste_choice:yes
+          - not variable_set tasteful_zhu:no_choice
+        actions:
+          - clear_variable zhu_taste_choice
+          - translated_dialog_choice taste_cold:taste_warm,which_taste
+  Talk Zhu Cold:
+    because: "Upstream changes the first taste of the game twice. Ours does so once, and takes the money with it."
+    instead:
+      Talk Zhu Cold:
+        conditions:
+          - is variable_set which_taste:taste_cold
+        actions:
+          - clear_variable which_taste
+          - change_taste tasteful_zhu,cold,random,50
+  Talk Zhu Warm:
+    because: "Upstream changes the first taste of the game twice. Ours does so once, and takes the money with it."
+    instead:
+      Talk Zhu Warm:
+        conditions:
+          - is variable_set which_taste:taste_warm
+        actions:
+          - clear_variable which_taste
+          - change_taste tasteful_zhu,warm,random,50
+  Talk Zhu End:
+    because: "Our events clear the variables themselves."
+  Talk Zhu Reset:
+    because: "Our events clear the variables themselves."
 
 spyder_dojo4:
   Billie encounter:

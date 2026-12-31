@@ -53,6 +53,8 @@ export interface MonsterDef {
   catchResistance: [min: number, max: number];
   moveset: { slug: string; learnedAt: number }[];
   evolutions: MonsterEvolution[];
+  /** The kinds one step before it. None for ten kinds that only trainers have, as our game lacks theirs. */
+  evolvesFrom: string[];
   /** Upstream's number of the monster. */
   txmnId: number;
   /** `cat_<species>` is the message with the species name. */

@@ -75,10 +75,20 @@ actions:
   remove_tech: { status: matches, note: "Uses up a machine only if the monster keeps its technique (0259)." }
   format_variable: { status: matches, note: "Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262)." }
   get_party_monster: { status: matches, note: "Stores the party's ids in iid_slot_0 and up." }
+  change_taste:
+    {
+      status: differs,
+      note: "Takes the price as a fourth argument, in the same step as the change, and only if the purse has it (0291).",
+    }
+  dojo_method:
+    {
+      status: differs,
+      note: "Takes the price itself, only for a change. Going back changes nothing. Xiang's lists have headings and a last question (0291).",
+    }
   get_player_monster:
     {
       status: differs,
-      note: "The filters slug and evolution_stage, or none (0261). The campaign has no others. If nothing fits, the party does not open.",
+      note: "The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open.",
     }
   info:
     {
