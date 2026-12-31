@@ -31,10 +31,11 @@ export function loseArrow(time = performance.now()): void {
 
 /** The key was pressed before the player could see the menu that it would go to. */
 export function isTooEarly({ keyCode, timeStamp }: KeyboardEvent): boolean {
-  const isConfirm = MENU_KEYS[keyCode] === "confirm";
-  if (timeStamp >= listensFrom) return isConfirm && timeStamp < confirmsFrom;
-  if (Object.values(ARROW_KEYS).includes(keyCode)) loseArrow(timeStamp);
-  return true;
+  if (timeStamp < listensFrom) {
+    if (Object.values(ARROW_KEYS).includes(keyCode)) loseArrow(timeStamp);
+    return true;
+  }
+  return MENU_KEYS[keyCode] === "confirm" && timeStamp < confirmsFrom;
 }
 
 /**

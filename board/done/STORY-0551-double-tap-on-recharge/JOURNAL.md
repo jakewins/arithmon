@@ -38,3 +38,18 @@ whole battles, 35 of 313 kinds of problems with held keys, and 22 flows through 
 held and with unseen ENTERs. One shows a real difference: the bank page. An arrow held from walking
 moves nothing in the question, the monster choice, the name, the pause menu and its lists, the PC and
 the battle.
+
+**Review: pass, with fixes by the reviewer.**
+
+- Three taps 200 ms apart answered the problem, because the third came after the 0.3 s. Now each ignored
+  tap starts the time again. The checks in `qa/menu-keys.ts` tap three times.
+- A finger in slow frames answered with the second tap: the tap was judged when it arrived, not when it
+  happened. The same rule lost a tap at 306 ms, which was the sixth of "5 of 6". `filterTaps` now asks for
+  the time of the event.
+- Down while a window opens was lost, but ENTER up to 0.2 s later counted and took the first answer. `main`
+  has this too. Now ENTER does not count for 0.3 s after a lost arrow, in all menus (`loseArrow`).
+- `items.json` and `maps.json` were formatted by accident. They are as on `main` again.
+- `keys.test.ts` had lost the case of several choices with a picture in between. It is back.
+
+The error `reading 'drawImage'` is on `main` too. It comes when a script stops the battle while its problem
+is open: the end of the problem then writes into the battle. In the game only the debug bridge does that.
