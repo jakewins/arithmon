@@ -2045,8 +2045,15 @@ spyder_greenwash_level2:
 
 spyder_greenwash_level3:
   Flashback Fossilator:
-    because: "Upstream leaves the camera on the player, far from the three who talk. Ours looks at them, as in Dempsey's flashback."
+    because: "Upstream leaves the camera on the player, far from the three who talk. Ours looks at them, as in Dempsey's flashback. The town's tune is here too, for who loads here. The scenes keep the tune that they came with."
     instead:
+      Play Music:
+        conditions:
+          - not music_playing music_town_theme
+          - not variable_set flashback:on
+          - not char_sprite player,invisible
+        actions:
+          - play_music music_town_theme
       Flashback Fossilator:
         conditions:
           - is variable_set unveildefossilator:yes
