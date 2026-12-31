@@ -52,14 +52,6 @@ events:
       - set_variable rivergoto:nothing
       - transition_teleport player,spyder_timber_town.tmx,8,21,0.3
       - char_face player,up
-  Talk Captain - Candy:
-    behav:
-      - talk spyder_captain
-    conditions:
-      - is variable_set seencandy:yes
-    actions:
-      - translated_dialog spyder_river_captain2
-      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
   Talk Monk:
     behav:
       - talk spyder_candyport_monk
@@ -141,3 +133,29 @@ events:
     actions:
       - transition_teleport player,spyder_routec.tmx,0,35,0.3
       - char_face player,right
+  Talk Captain - Candy:
+    behav:
+      - talk spyder_captain
+    conditions:
+      - is variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town:candy_port,rivergoto
+  Talk Captain - Timber:
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seencandy:yes
+      - is variable_set seentimber:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city:timber_town,rivergoto
+  Talk Captain - Flower:
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+      - not variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto

@@ -24,12 +24,6 @@ events:
       - char_face player,down
       - set_variable beeevent:stung
       - unlock_controls
-  Bee Event Stung:
-    conditions:
-      - is variable_set beeevent:stung
-    actions:
-      - translated_dialog spyder_candyinn_monk6
-      - set_variable beeevent:done
   Bee Event Stung Item:
     conditions:
       - is variable_set beeevent:done
@@ -149,6 +143,24 @@ events:
     actions:
       - translated_dialog spyder_candyinn_monk2
       - set_variable beeevent:start
+  Bee Event Stung:
+    x: 1
+    y: 3
+    height: 3
+    conditions:
+      - is variable_set beeevent:stung
+      - not char_at player
+    actions:
+      - translated_dialog spyder_candyinn_monk6
+      - set_variable beeevent:done
+  Talk Monk Question:
+    behav:
+      - talk spyder_candyinn_monk
+    conditions:
+      - not variable_set allergicbee
+    actions:
+      - translated_dialog spyder_candyinn_monk1
+      - translated_dialog_choice yes:no,allergicbee,must_choose
   Talk Monk Allergic Yes:
     conditions:
       - is variable_set allergicbee:yes
@@ -157,14 +169,6 @@ events:
       - not variable_set beeevent
     actions:
       - translated_dialog spyder_candyinn_monk3
-      - translated_dialog_choice spyder_allergic_mild:spyder_allergic_severe,beereaction
+      - translated_dialog_choice spyder_allergic_mild:spyder_allergic_severe,beereaction,must_choose
       - translated_dialog spyder_candyinn_monk4
       - set_variable beeevent:start
-  Talk Monk Question:
-    behav:
-      - talk spyder_candyinn_monk
-    conditions:
-      - not variable_set allergicbee
-    actions:
-      - translated_dialog spyder_candyinn_monk1
-      - translated_dialog_choice yes:no,allergicbee

@@ -134,6 +134,10 @@ const BEHIND_NIMROD = [
   "spyder_scoop2",
   "spyder_scoop3",
   "spyder_scoop4",
+  "spyder_candy_port",
+  "spyder_candy_inn1",
+  "spyder_candy_inn2",
+  "spyder_diamond_hill",
 ];
 
 /**

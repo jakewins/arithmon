@@ -1,0 +1,10 @@
+{
+  "map": "spyder_diamond_hill",
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten"},
+  "starts": ["19,51", "19,52", "19,55"],
+  "reachable": ["16,51", "17,51", "18,51", "19,51", "16,52", "17,52", "18,52", "19,52", "13,53", "14,53", "15,53", "16,53", "17,53", "18,53", "13,54", "19,55"],
+  "cut_off_by_npcs": ["13,53", "13,54"],
+  "one_way": [],
+  "inactive_teleports": [],
+  "verified": {"tiles": 16, "steps_walked": 38, "mismatches": [], "carried_further": []}
+}

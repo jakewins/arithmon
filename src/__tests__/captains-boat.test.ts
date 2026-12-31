@@ -20,7 +20,7 @@ const runsWith = (variables: string[]) => (event: EventDef) =>
 describe.each(PORTS)("the captain in %s", (town) => {
   const events = eventsOf(town);
 
-  // Upstream asks twice in some states.
+  // Upstream asks twice in some states, and not at all in Candy Port without Candy Town.
   it.each([
     { seen: [], ports: 3 },
     { seen: ["seentimber"], ports: 4 },
@@ -32,9 +32,7 @@ describe.each(PORTS)("the captain in %s", (town) => {
       .filter(runsWith(["captainreturns", ...seen]))
       .flatMap(({ actions }) => actions.filter(({ type }) => type === "translated_dialog_choice"))
       .map(({ args }) => args[0]);
-    // Candy Port is reached only from Candy Town, which notes that.
-    const isSilent = town === "candy_port" && !seen.includes("seencandy");
-    expect(questions).toEqual(isSilent ? [] : [PORTS.slice(0, ports).join(":")]);
+    expect(questions).toEqual([PORTS.slice(0, ports).join(":")]);
   });
 
   it("forgets the answer first, and lands where every other captain does", () => {

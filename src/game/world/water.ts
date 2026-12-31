@@ -22,8 +22,6 @@ export const mayEnterWater = ({ player }: GameSession): boolean =>
  */
 const SHUT_BY_WATER = [
   "spyder_candy_town", // STORY-0303
-  "spyder_candy_port", // STORY-0304
-  "spyder_diamond_hill", // STORY-0304
   "spyder_routec", // STORY-0308
   "spyder_routee", // STORY-0313
 ];
