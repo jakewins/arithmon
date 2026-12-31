@@ -6,22 +6,23 @@ import type { Scene } from "phaser";
  */
 const handled = new WeakSet<KeyboardEvent>();
 
-/** From when each scene takes keys for its newest menu, by the clock of the key events. */
-const listensFrom = new WeakMap<Scene, number>();
+/** From when the game takes keys for its newest menu, by the clock of the key events. */
+let listensFrom = 0;
 
 /**
  * Keys count again when the next picture is drawn. Call it when a menu opens: in a slow frame the
- * player may press before the menu is there to see. `onKeyPress` calls it for a new screen.
+ * player may press before the menu is there to see. `onKeyPress` calls it for a new screen,
+ * and `onMenuKey` after each choice.
  * With `waitMs`, keys count only that long after the picture.
  */
 export function ignoreKeysUntilDrawn(scene: Scene, waitMs = 0): void {
-  listensFrom.set(scene, Infinity);
-  scene.game.events.once("postrender", () => listensFrom.set(scene, performance.now() + waitMs));
+  listensFrom = Infinity;
+  scene.game.events.once("postrender", () => (listensFrom = performance.now() + waitMs));
 }
 
 /** The key was pressed before the player could see the menu that it would go to. */
-export function isTooEarly(scene: Scene, event: KeyboardEvent): boolean {
-  return event.timeStamp < (listensFrom.get(scene) ?? 0);
+export function isTooEarly(event: KeyboardEvent): boolean {
+  return event.timeStamp < listensFrom;
 }
 
 /**
@@ -40,7 +41,7 @@ export function onKeyPress(
   const listener = (event: KeyboardEvent) => {
     if (handled.has(event)) return;
     handled.add(event);
-    if (isTooEarly(scene, event)) return;
+    if (isTooEarly(event)) return;
     if (event.repeat && !pressedHere.has(event.keyCode)) return;
     pressedHere.add(event.keyCode);
     handle(event);
@@ -54,7 +55,7 @@ export function onKeyPress(
 /** Calls `handle` for the keys that talk to people and turn pages. A held key is one press, as upstream. */
 export function onInteractKey(scene: Scene, handle: () => void): void {
   const press = (event: KeyboardEvent) => {
-    if (!event.repeat && !isTooEarly(scene, event)) handle();
+    if (!event.repeat && !isTooEarly(event)) handle();
   };
   for (const key of ["SPACE", "Z", "ENTER"]) scene.input.keyboard!.on(`keydown-${key}`, press);
 }
@@ -116,7 +117,10 @@ export function onMenuKey(scene: Scene, handle: (key: MenuKey) => void): () => v
   scene.input.keyboard!.addCapture(Object.keys(MENU_KEYS).map(Number));
   return onKeyPress(scene, (event) => {
     const key = MENU_KEYS[event.keyCode];
-    if (key && !event.repeat) handle(key);
+    if (!key || event.repeat) return;
+    // What comes after a choice or a way back is something that the player has not seen.
+    if (key === "confirm" || key === "back") ignoreKeysUntilDrawn(scene);
+    handle(key);
   });
 }
 

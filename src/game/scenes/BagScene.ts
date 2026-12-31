@@ -12,7 +12,7 @@ import type { LevelUpSummary, Monster } from "../model/Monster";
 import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
-import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { NumberPicker } from "../ui/pcScreens";
 import { addText, SMALL, withWrap } from "../ui/textStyle";
 import type { OverworldScene } from "./OverworldScene";
@@ -266,7 +266,6 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
     } else if (this.battle) {
       this.openTargets(item);
     } else {
-      ignoreKeysUntilDrawn(this);
       this.openConfirm(item, 0);
     }
   }
@@ -289,7 +288,6 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
   }
 
   private openTargets(item: ItemDef) {
-    ignoreKeysUntilDrawn(this);
     const monsters = new ItemTargetView(this, this.party, (m) => canUseItem(item, m));
     this.view = { mode: "target", item, monsters };
   }

@@ -3,7 +3,7 @@ import { playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { t } from "../i18n";
 import { deleteSave, loadGame, readSlot, SAVE_SLOTS, type SlotContent } from "../save";
-import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addArrow, addLine, BORDER, openWindow, preloadPopupArt } from "../ui/popup";
 import type { OverworldScene } from "./OverworldScene";
 
@@ -229,7 +229,6 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
           moveArrow();
         } else if (key === "back" || key === "confirm") {
           window.destroy();
-          ignoreKeysUntilDrawn(this);
           this.view = "list";
           this.onKey = (next) => this.pressInList(next);
           if (key === "confirm") this.answer(ANSWERS[answer]);

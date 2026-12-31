@@ -6,7 +6,7 @@ import { fill, t } from "../i18n";
 import type { Monster } from "../model/Monster";
 import { statsAt, traitsAfterEvolution, type StatName } from "../model/traits";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
+import { onMenuKey, type MenuKey } from "../ui/keys";
 import { addLine, askYesNo, preloadPopupArt, showMessage } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
 
@@ -108,7 +108,6 @@ export class EvolutionScene extends Scene implements DebugStateProvider {
     this.after = this.addMonster(this.evolution.species);
     this.mode = "changing";
     pauseMusic();
-    ignoreKeysUntilDrawn(this);
     this.onKey = (key) => {
       if (key === "confirm" || key === "back") this.seconds = END;
     };

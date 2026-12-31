@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import type { Scene } from "phaser";
 import { describe, expect, it } from "vitest";
-import { ignoreKeysUntilDrawn, onKeyPress, onMenuKey, type MenuKey } from "../game/ui/keys";
+import { onKeyPress, onMenuKey, type MenuKey } from "../game/ui/keys";
 
 const CODES = { DOWN: 40, SPACE: 32, Z: 90, ESC: 27, A: 65 };
 
@@ -39,9 +39,8 @@ class FakeKeyboard {
 
 describe("onMenuKey", () => {
   it.each([
-    { presses: ["SPACE", "SPACE"], keys: ["confirm", "confirm"] },
+    { presses: ["DOWN", "DOWN"], keys: ["down", "down"] },
     { presses: ["DOWN", "SPACE"], keys: ["down", "confirm"] },
-    { presses: ["SPACE", "Z", "ESC"], keys: ["confirm", "confirm", "back"] },
     { presses: ["A", "DOWN"], keys: ["down"] },
   ] as const)("counts $presses once each, in one frame or in several", ({ presses, keys }) => {
     for (const isSlow of [true, false]) {
@@ -94,7 +93,6 @@ describe("onMenuKey", () => {
     keyboard.addScene((scene) =>
       onMenuKey(scene, () => {
         opened++;
-        ignoreKeysUntilDrawn(scene);
       }),
     );
     keyboard.press("SPACE");

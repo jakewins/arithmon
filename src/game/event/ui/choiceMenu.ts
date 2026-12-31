@@ -82,7 +82,7 @@ export class ChoiceMenu {
     const onDown = (_key: Phaser.Input.Keyboard.Key, event: KeyboardEvent) => {
       if (event.repeat || handled.has(event)) return;
       handled.add(event);
-      if (isTooEarly(this.scene, event)) return;
+      if (isTooEarly(event)) return;
       this.presses.push(name);
     };
     this.keys[name].on("down", onDown);
