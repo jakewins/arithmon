@@ -24,7 +24,7 @@ A monk asks whether the player is allergic to bee stings. Whatever the answer, a
 
 - **B1** The monk at (1,4), only from (1,5): "Are you allergic to bee stings?", YES and NO, YES under the cursor (ask-1.png).
 - **B2** NO: "No? Good, because I lost my Tumblebee." YES: "Yes? Wait, how is the reaction?", MILD ALLERGIC REACTION and SEVERE ALLERGIC REACTION, then "Then it's better if you..."
-- **B3** Back doesn't get out of either question (output `back`).
+- **B3** Back at the first question ends the talk, and the monk asks again when spoken to. Back at the second goes on without an answer: "Then it's better if you...", the sting, both apologies, and then **no present, ever**. `beeevent` stays `done`, and the monk says nothing any more (output `back`).
 - **B4** Then "B-z-z-z", with a sign over the player, "B-z-z-z", with a sign over the monk, "B-z-z-z", "Keep calm and don't move a muscle..." The screen goes black, and the player stands at (5,6), facing down, the monk before them at (5,7). The sting itself isn't shown and costs no HP.
 - **B5** "Please take this as apology." comes twice, one behind the other (output `no`). Then:
 
@@ -44,6 +44,7 @@ Create Monk Before, Talk Monk Question B1; Talk Monk Allergic No and Yes B2; Bee
 ## Looks like a fault upstream
 
 - B5: the text comes twice.
+- B3: Back at the second question loses the present.
 
 ## Notes
 

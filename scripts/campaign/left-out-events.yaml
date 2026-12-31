@@ -1961,19 +1961,8 @@ spyder_candy_inn2:
         actions:
           - translated_dialog spyder_candyinn_monk6
           - set_variable beeevent:done
-  Talk Monk Question:
-    because: &answer "As upstream, going back does not close the question. Ours would go on without an answer, and then nothing is given."
-    instead:
-      Talk Monk Question:
-        behav:
-          - talk spyder_candyinn_monk
-        conditions:
-          - not variable_set allergicbee
-        actions:
-          - translated_dialog spyder_candyinn_monk1
-          - translated_dialog_choice yes:no,allergicbee,must_choose
   Talk Monk Allergic Yes:
-    because: *answer
+    because: "Upstream goes on without an answer when the player goes back here, and then nothing is ever given. Ours waits for an answer."
     instead:
       Talk Monk Allergic Yes:
         conditions:

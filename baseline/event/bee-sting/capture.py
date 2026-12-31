@@ -24,6 +24,7 @@ g.talk(SLUG)
 follow(g, "ask" if mode == "no" else "")
 print("menu", g.menu())
 if mode == "back":
+    g.step(100)  # B does nothing while the menu opens.
     g.press("b", after=60)
     follow(g, "")
     show("after Back")
@@ -37,6 +38,7 @@ follow(g, "")
 if g.menu():
     print("menu", g.menu())
     if mode == "back":
+        g.step(100)
         g.press("b", after=60)
         follow(g, "")
         show("after Back at the second question")

@@ -143,6 +143,14 @@ events:
     actions:
       - translated_dialog spyder_candyinn_monk2
       - set_variable beeevent:start
+  Talk Monk Question:
+    behav:
+      - talk spyder_candyinn_monk
+    conditions:
+      - not variable_set allergicbee
+    actions:
+      - translated_dialog spyder_candyinn_monk1
+      - translated_dialog_choice yes:no,allergicbee
   Bee Event Stung:
     x: 1
     y: 3
@@ -153,14 +161,6 @@ events:
     actions:
       - translated_dialog spyder_candyinn_monk6
       - set_variable beeevent:done
-  Talk Monk Question:
-    behav:
-      - talk spyder_candyinn_monk
-    conditions:
-      - not variable_set allergicbee
-    actions:
-      - translated_dialog spyder_candyinn_monk1
-      - translated_dialog_choice yes:no,allergicbee,must_choose
   Talk Monk Allergic Yes:
     conditions:
       - is variable_set allergicbee:yes

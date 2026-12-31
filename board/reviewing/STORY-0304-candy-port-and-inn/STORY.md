@@ -77,6 +77,7 @@ From the baselines, all as recommended:
 
 - **The bee's present depends on the answer**, as upstream (`baseline/event/bee-sting` B5): medicine, Tumbleworm 15 or Tumblebee 20, once.
 - **"Please take this as apology." comes once** (B5 there: twice).
+- **Back at the first question ends the talk**, as upstream, and the monk asks again. **Back at the second does nothing.** Upstream goes on there without an answer, and then nothing is ever given (B3 there).
 - **The captain gives the list without Candy Port** to a player who wasn't in Candy Town yet (`baseline/map/spyder_candy_port` B7: silence).
 - **Diamond Hill is built as it is**, 16 tiles of shore.
 - **Open, with the user.** Upstream's words stay until there is an answer. Lyle: "I was arrested and threatened with death on several occasions but I have gotten used to this kind of intimidation."; milder: "I was arrested and threatened several times, but I don't let that stop me." Bob: "But no matter how short my life may be, I will continue to fight to protect the environment."; milder: "But I will never stop protecting the environment." The bribe, the exile, the arrested journalists and the allergy stay.

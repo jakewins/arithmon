@@ -4,7 +4,7 @@
 
 The maps came with STORY-0238. New here:
 
-- **The bee** (`spyder_candy_inn2` in `scripts/campaign/left-out-events.yaml`): the apology comes once, and going back does not close the two questions. In our engine it did close them, and the scene then ended without a present. The cause of the second apology: `Bee Event Stung` began in the fade before the map change and again after it. It now waits until the player is no longer in the monk's corner. `src/__tests__/candy-port.test.ts` plays the three answers over the map change.
+- **The bee** (`spyder_candy_inn2` in `scripts/campaign/left-out-events.yaml`): the apology comes once, and going back does not close the second question. In our engine it did close it, and the scene then ended without a present, as upstream (corrected in the review: the first baseline pressed B while the menu was still opening). The cause of the second apology: `Bee Event Stung` began in the fade before the map change and again after it. It now waits until the player is no longer in the monk's corner. `src/__tests__/candy-port.test.ts` plays the three answers over the map change.
 - **The captain** in Candy Port shows the same lists as on the other landings: three towns, four with `seentimber`, five with `seencandy`.
 - **Water doors**: `spyder_candy_port` and `spyder_diamond_hill` are no longer in `SHUT_BY_WATER`. The sea doors to Route C wait for STORY-0308.
 - **Old saves**: the port, the inn and the hill are in `BEHIND_NIMROD`. Who cannot be there yet goes on in front of Flower City's clinic.
@@ -16,7 +16,7 @@ The maps came with STORY-0238. New here:
 | Fact                       | Result                                                                                                                                                                              |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bee B1, B2                 | Played, the three ways and all words. NO, mild, severe                                                                                                                              |
-| Bee B3                     | Played: Back leaves both questions open                                                                                                                                             |
+| Bee B3                     | Corrected in the review, see `QA.md`                                                                                                                                                |
 | Bee B4                     | Played: the texts, player on (5,6) down, monk on (5,7) up. The signs over the heads were not looked at                                                                              |
 | Bee B5                     | Presents as upstream: Cureall and Restoration, Tumbleworm 15, Tumblebee 20. The apology once, **not as upstream**                                                                   |
 | Bee B6                     | Played with six monsters: Tumblebee 20 in the shelter. With a full shelter too: it moves to `Kennel_1`, the Tumblebee is first in a new one                                         |
