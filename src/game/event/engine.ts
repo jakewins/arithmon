@@ -150,6 +150,11 @@ function locksControls({ actions }: EventDef): boolean {
   return actions.some(({ type }) => type === "lock_controls");
 }
 
+/** "Which technique do you want to delete?" */
+function asksToForget({ conditions }: EventDef): boolean {
+  return conditions.some(({ type }) => type === "check_max_tech");
+}
+
 /**
  * Runs the events of one map, as upstream's `eventengine.py`: each frame it checks all events,
  * starts those whose conditions are true and that do not run yet, and steps those that run.
@@ -273,7 +278,8 @@ export class EventEngine {
 
   /**
    * A press starts nothing on a frame where another event takes the controls, as a trainer who sees the player
-   * does. Upstream starts both, and the text below the lock can never be closed.
+   * does. Upstream starts both, and the text below the lock can never be closed. Nor is a technique forgotten
+   * until the trainer has fought: a save can load in front of one, and the list would lie on the battle.
    */
   private startEvents(ctx: EventContext): void {
     const ready = [...this.inits, ...this.events].filter(
@@ -281,6 +287,7 @@ export class EventEngine {
     );
     const isLocking = ready.some((def) => !needsPress(def) && locksControls(def));
     for (const def of ready) {
+      if (asksToForget(def) && (isLocking || ctx.controls.locked)) continue;
       if (needsPress(def)) {
         if (isLocking) continue;
         debugBridge.emit("npc_interact", { npc: def.name });

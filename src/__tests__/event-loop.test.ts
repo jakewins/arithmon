@@ -5,6 +5,8 @@ import { EventEngine } from "../game/event/engine";
 import { loadEventsFromTiled, loadEventsFromYaml, type TiledObject } from "../game/event/loader";
 import { createAction, createCondition, registerAction } from "../game/event/registry";
 import type { Direction, EventAction, EventContext, EventDef, NpcState } from "../game/event/types";
+import { TECHNIQUES } from "../game/data/techniques";
+import { Monster } from "../game/model/Monster";
 import { session } from "../game/session";
 import type { Walker } from "../game/world/walker";
 
@@ -233,6 +235,23 @@ events:
     expect(openTexts).toEqual([]);
     expect(map.controls.locked).toBe(false);
     expect(count("battles")).toBe(1);
+  });
+
+  // A save can load in front of a trainer. The list of techniques would lie on the battle, which takes the keys.
+  it("asks which technique to forget only after a trainer who comes up", () => {
+    const nut = Monster.spawn("nut", 10);
+    nut.techniques = Object.values(TECHNIQUES).slice(0, 5);
+    session.player.monsters = [nut];
+    const map = new TestMap(`
+events:
+  Sight: { conditions: [not variable_set seen], actions: ["set_variable seen:yes", lock_controls, wait 1, unlock_controls, test_dialog sight] }
+  Ask: { conditions: [is check_max_tech player], actions: [test_dialog ask] }
+`);
+    map.frames(5);
+    expect(openTexts).toEqual([]);
+    map.frames(200);
+    session.player.monsters = [];
+    expect(openTexts[0]).toBe("sight");
   });
 
   it("counts locks, and hides key presses from events and dialogs below a lock", () => {
