@@ -17,6 +17,7 @@ import { DANTES_CONTACTS, type Contact } from "./contacts";
 import type { StepTracker } from "./model/steps";
 import {
   PLAIN_TRAITS,
+  pointsFromSave,
   traitsForOldMonster,
   type RaisedStats,
   type TrainingPoints,
@@ -221,7 +222,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   const xpDiff = s.totalXp - m.totalXp;
   if (xpDiff > 0) m.addXp(xpDiff);
   m.setRaised(s.raised ?? {});
-  m.setTraining(s.training ?? {});
+  m.setTraining(pointsFromSave(s.training));
   m.currentHp = Math.min(s.currentHp, m.maxHp);
   // Restore specific technique loadout
   const techniques = savedTechniques(s.techniques);

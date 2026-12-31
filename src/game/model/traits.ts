@@ -128,6 +128,23 @@ const MAX_ALL_POINTS = 300;
 /** Upstream's order. It matters when only some of the points still fit. */
 const TRAINING_ORDER: StatName[] = ["armor", "dodge", "maxHp", "melee", "ranged", "speed"];
 
+const countAll = (points: TrainingPoints) =>
+  Object.values(points).reduce((sum, count) => sum + count, 0);
+
+/** The points of a save, without what cannot be. As upstream, too many in all shrink by the same share. */
+export function pointsFromSave(saved?: TrainingPoints | null): TrainingPoints {
+  const points: TrainingPoints = {};
+  for (const stat of TRAINING_ORDER) {
+    const count = saved?.[stat];
+    if (Number.isInteger(count) && count! > 0) points[stat] = Math.min(count!, MAX_POINTS);
+  }
+  const share = Math.min(1, MAX_ALL_POINTS / countAll(points));
+  for (const stat of TRAINING_ORDER) {
+    if (points[stat]) points[stat] = Math.floor(points[stat] * share);
+  }
+  return points;
+}
+
 /** One more point in each stat where the loser is better: baseline/mechanic/training-points. */
 export function pointsAfterWin(
   points: TrainingPoints,
@@ -135,7 +152,7 @@ export function pointsAfterWin(
   loser: MonsterStatsSnapshot,
 ): TrainingPoints {
   const after = { ...points };
-  let all = Object.values(points).reduce((sum, count) => sum + count, 0);
+  let all = countAll(points);
   for (const stat of TRAINING_ORDER) {
     const count = after[stat] ?? 0;
     if (loser[stat] <= winner[stat] || count >= MAX_POINTS || all >= MAX_ALL_POINTS) continue;

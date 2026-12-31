@@ -156,6 +156,20 @@ describe("training points", () => {
       ]);
     });
 
+    const each = (count: number) => Object.fromEntries(STATS.map((stat) => [stat, count]));
+    it.each([
+      ["200 in each", each(200), each(50)],
+      ["100 in each", each(100), each(50)],
+      ["5000 in one", { melee: 5000 }, { melee: 150 }],
+      ["less than none", each(-5), {}],
+      ["no numbers", { maxHp: "50", melee: null, speed: 1.5, luck: 9, dodge: 4 }, { dodge: 4 }],
+      ["a text", "abc", {}],
+      ["null", null, {}],
+    ])("%s do not break or inflate a monster", (_name, training, expected) => {
+      session.player.monsters = [Monster.spawn("rockitten", 50)];
+      expect(reload((saved) => (saved.training = training)).training).toEqual(expected);
+    });
+
     it("a save from before them loses no stat and no health", () => {
       const monster = Monster.spawn("rockitten", 50);
       session.player.monsters = [monster];
