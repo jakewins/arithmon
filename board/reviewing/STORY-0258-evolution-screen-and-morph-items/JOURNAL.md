@@ -53,6 +53,8 @@ By tests only: the fainted monster, B5 of the bamboo, and the causes besides lev
 
 ### For a merge
 
+- `wip/flower` conflicts in `generate-monsters.ts`, `data/monsters.ts` and `generated/monsters.ts` (tried 2026-12-31): keep the new fields of both sides,
+  then generate again. `wip/keys` has no conflict.
 - `wip/flower` adds the same `pauseMusic` and `resumeMusic` to `audio.ts`, and changes `generated/monsters.ts`: run
   `scripts/campaign/generate-monsters.ts` after the merge. The data now has `stage` and `tags`.
 - `wip/keys` touches only `ui/keys.ts`. The page uses `onMenuKey` and `askYesNo`.
