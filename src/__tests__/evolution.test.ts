@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { xpForLevel } from "../game/combat/formula";
 import { ITEMS } from "../game/data/items";
+import { TECHNIQUES } from "../game/data/techniques";
 import { answerEvolution } from "../game/event/actions/evolution";
 import { createCondition } from "../game/event/registry";
 import type { EventContext, EventDef } from "../game/event/types";
@@ -79,7 +80,7 @@ describe("the causes of an evolution", () => {
     return wanted();
   };
 
-  it("are the bond, the gender, the place and the techniques of the party", () => {
+  it("are the gender and the place", () => {
     const vivipere = (gender: "male" | "female", level: number) =>
       raised("vivipere", (m) => (m.gender = gender), level);
     session.inside = false;
@@ -89,6 +90,29 @@ describe("the causes of an evolution", () => {
     session.inside = true;
     expect(vivipere("female", 5)).toBe("vivitrans");
     session.inside = false;
+  });
+
+  it("are the techniques and the element", () => {
+    const vivipere = (change: (m: Monster) => void) =>
+      raised("vivipere", (m) => {
+        m.gender = "male";
+        change(m);
+      });
+    session.inside = false;
+    expect(vivipere(() => {})).toBeUndefined();
+    expect(vivipere((m) => m.techniques.push(TECHNIQUES.salamander))).toBe("vivicinder");
+    expect(vivipere((m) => (m.elements = ["wood"]))).toBe("viviphyta");
+  });
+
+  it.each([
+    [300, 200, "bugnin"],
+    [200, 300, "sumchon"],
+    [300, 300, "gladiatorbug"],
+  ])("are dodge %i and speed %i: %s", (dodge, speed, species) => {
+    const [katacoon] = withParty(["katacoon", 12]);
+    gainLevel(katacoon);
+    Object.assign(katacoon, { dodge, speed });
+    expect(wanted()).toBe(species);
   });
 
   it("are the monsters beside it", () => {

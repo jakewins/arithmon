@@ -36,17 +36,17 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Events | 2449 | 2314 | 54 | 81 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 46 | 21 | 8 | 12 |
-| Conditions | 39 | 14 | 9 | 1 | 15 |
+| Actions | 87 | 47 | 22 | 7 | 11 |
+| Conditions | 39 | 17 | 9 | 1 | 12 |
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
-| Screens | 23 | 5 | 16 | 2 | 0 |
+| Screens | 23 | 5 | 17 | 1 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
 | Signs and objects | 182 | 177 | 4 | 1 | 0 |
 | Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
-| Items | 73 | 33 | 40 | 0 | 0 |
+| Items | 73 | 66 | 7 | 0 | 0 |
 | Monsters | 275 | 275 | 0 | 0 | 0 |
 | Techniques | 235 | 235 | 0 | 0 | 0 |
 | Statuses | 30 | 30 | 0 | 0 | 0 |
@@ -260,10 +260,10 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | create_npc | matches | 534 | paper_scoop, downstairs, paper_town and 89 more | The fourth argument can also be a direction, for the debug bridge. |
 | daycare | missing | 1 | paper_daycare | Registered, but only logs a warning. |
 | dojo_method | missing | 3 | dojo1 | Registered, but only logs a warning. |
-| evolution | differs | 1 | every map | Changes the monster at once, no screen and no refusal. Only evolutions by level alone happen; the other causes are in the data (0258). |
+| evolution | differs | 1 | every map | Asks with NO first. Takes the kind that the item or the cause means, keeps the origin and the share of health, and a NO keeps the item (0258). |
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
-| get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
+| get_pending_moves | differs | 1 | every map | TechniquesScene asks once more, with NO first. One monster at a time, after the battle and not at its menu (0259). |
 | get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261). The campaign has no others. If nothing fits, the party does not open. |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
@@ -287,7 +287,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | remove_noc | missing | 3 | cotton_artshop | Upstream's own typo for remove_npc. Upstream has no such action either. |
 | remove_npc | differs | 148 | paper_scoop, paper_town, paper_rival_downstairs and 39 more | Does nothing while a map change is on its way. Upstream's characters vanish and come back while the screen fades. |
 | remove_step_tracker | unverified | 1 | every map |  |
-| remove_tech | unverified | 1 | every map |  |
+| remove_tech | matches | 1 | every map | Uses up a machine only if the monster keeps its technique (0259). |
 | rename_player | differs | 1 | paper_scoop | SPACE is our confirm key, so it types a space only after a typed letter. No name starts with a space. The first press always counts, upstream can lose it. Keys only, no mouse. |
 | screen_transition | matches | 8 | bedroom, cotton_cafe, flower_scoop and 3 more |  |
 | set_bill | differs | 2 | every map | Keeps the amount only. No bill is ever above 0: healing is free on purpose (0262). The bank app would show one. |
@@ -341,9 +341,9 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | char_moved | matches | 223 | route1, route2, citypark and 7 more | The player only, once for each step. No campaign event asks about another. |
 | char_sprite | differs | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more | Always looks at the player. The campaign asks about no one else. |
 | check_char_parameter | unverified | 15 | wayfarer_inn1, mansion_basement, mansion_top and 9 more |  |
-| check_evolution | unverified | 1 | every map |  |
-| check_max_tech | unverified | 1 | every map |  |
-| check_party_parameter | unverified | 14 | dojo1 |  |
+| check_evolution | matches | 1 | every map |  |
+| check_max_tech | matches | 1 | every map |  |
+| check_party_parameter | matches | 14 | dojo1 |  |
 | check_world | differs | 3 | every map | Without a colour it is true when there is no tint. Upstream's is then always true, so the night takes away the colour of a flashback. |
 | cooldown_days | differs | 2 | candy_town | The wait starts when the event has run, not when it is asked, so the gardener gives her present. A wait that is more than a week too long, from a wrong clock, starts again. |
 | current_state | unverified | 13 | dojo1, every map |  |
@@ -374,7 +374,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | tile-steps | matches | src/game/world/walker.ts, for the player and the characters. |
 | character-paths | differs | findPath takes upstream's path of several short ones. Upstream may plan a step up a ledge that nobody can take; ours goes around. |
 | draw-order | differs | src/game/world/drawOrder.ts. Sorted by the feet. Upstream sorts by x first, which looks wrong in mid-step and beside wide objects. Upstream's tile layers match. |
-| campaign-events | differs | maps/spyder.yaml is loaded unchanged with every campaign map. src/game/event/campaignEvents.ts holds back two of its 25 events until their stories: 0258, 0259. |
+| campaign-events | differs | maps/spyder.yaml is loaded unchanged with every campaign map. All its 25 events run. |
 | event-loop | matches | Events pause while a battle or menu is open. |
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
@@ -384,7 +384,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
 | plague | differs | Who sneezes pays no Dark Power. The cure comes before Billie's battle, not after. A shelter that was never made counts as empty. |
-| taste-and-gender | differs | src/game/model/traits.ts and bond.ts. A monster keeps its random part and its size when it evolves; upstream draws them again. The dojo cannot change a taste yet (0291), and no monster evolves by gender or bond (0258). |
+| taste-and-gender | differs | src/game/model/traits.ts and bond.ts. The dojo cannot change a taste yet (0291). |
 | animated-tiles | matches | Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus. |
 | placeholder-maps | matches | scripts/import-maps.ts converts 76 maps from upstream. scripts/campaign/left-out-events.yaml lists the events that it leaves out until the game can run them. |
 | data-by-hand | matches | scripts/list-maps.ts lists the maps in public/assets. Size, tilesets, type and neighbours come from the map file, which loads on the way in. |
@@ -409,7 +409,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
-| evolution | missing | states/evolution.py and transition_evolution.py |
+| evolution | differs | EvolutionScene, the question and the change. NO comes first, in our windows (0258). |
 | monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | matches | PickMonsterScene (0261). |
 | phone | differs | The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415). |
@@ -1144,59 +1144,59 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | tea | differs | routea | db/item/tea.yaml | effect not ported: gain_xp 125 |
 | cureall | matches | routea | db/item/cureall.yaml |  |
 | mystery_tea | differs | mansion | db/item/mystery_tea.yaml | effect not ported: gain_xp 500 |
-| tm_ice_shield | differs | mansion_basement | db/item/tm_ice_shield.yaml | effect not ported: learn_tm ice_shield |
+| tm_ice_shield | matches | mansion_basement | db/item/tm_ice_shield.yaml |  |
 | tuxeball_grand | matches | mansion_basement | db/item/tuxeball_grand.yaml |  |
-| tm_ubuntu | differs | mansion_top | db/item/tm_ubuntu.yaml | effect not ported: learn_tm ubuntu |
+| tm_ubuntu | matches | mansion_top | db/item/tm_ubuntu.yaml |  |
 | metal_berry | differs | mansion_top | db/item/metal_berry.yaml | effect not ported: switch_type metal |
 | wood_berry | differs | dojo2 | db/item/wood_berry.yaml | effect not ported: switch_type wood |
-| tm_all_in | differs | dojo3 | db/item/tm_all_in.yaml | effect not ported: learn_tm all_in |
-| tm_blade | differs | dojo3 | db/item/tm_blade.yaml | effect not ported: learn_tm blade |
-| tm_panjandrum | differs | dojo3 | db/item/tm_panjandrum.yaml | effect not ported: learn_tm panjandrum |
-| tm_shadow_boxing | differs | dojo3 | db/item/tm_shadow_boxing.yaml | effect not ported: learn_tm shadow_boxing |
-| tm_scope | differs | dojo3 | db/item/tm_scope.yaml | effect not ported: learn_tm scope |
+| tm_all_in | matches | dojo3 | db/item/tm_all_in.yaml |  |
+| tm_blade | matches | dojo3 | db/item/tm_blade.yaml |  |
+| tm_panjandrum | matches | dojo3 | db/item/tm_panjandrum.yaml |  |
+| tm_shadow_boxing | matches | dojo3 | db/item/tm_shadow_boxing.yaml |  |
+| tm_scope | matches | dojo3 | db/item/tm_scope.yaml |  |
 | app_contacts | matches | timber_town | db/item/app_contacts.yaml |  |
 | surfboard | matches | timber_town | db/item/surfboard.yaml |  |
 | gold_pass | matches | timber_town | db/item/gold_pass.yaml |  |
-| shammer_fossil | differs | tunnel_below | db/item/shammer_fossil.yaml | effect not ported: evolve |
-| rhincus_fossil | differs | tunnel_below | db/item/rhincus_fossil.yaml | effect not ported: evolve |
+| shammer_fossil | matches | tunnel_below | db/item/shammer_fossil.yaml |  |
+| rhincus_fossil | matches | tunnel_below | db/item/rhincus_fossil.yaml |  |
 | ancient_egg | matches | candy_house3 | db/item/ancient_egg.yaml |  |
 | aardant | matches | greenwash | db/item/aardant.yaml |  |
 | tuxeball_candy | matches | cotton_tunnel | db/item/tuxeball_candy.yaml |  |
 | imperial_potion | matches | cotton_tunnel | db/item/imperial_potion.yaml |  |
 | imperial_tea | differs | cotton_tunnel | db/item/imperial_tea.yaml | effect not ported: gain_xp 3000 |
-| petrified_dung | differs | cotton_tunnel | db/item/petrified_dung.yaml | effect not ported: evolve |
+| petrified_dung | matches | cotton_tunnel | db/item/petrified_dung.yaml |  |
 | raise_melee | differs | cotton_tunnel | db/item/raise_melee.yaml | effect not ported: change_stat melee 0.05 |
 | spyder_pass | matches | omnichannel1 | db/item/spyder_pass.yaml |  |
 | revive | matches | cotton_scoop | db/item/revive.yaml |  |
-| miaow_milk | differs | cotton_scoop | db/item/miaow_milk.yaml | effect not ported: evolve |
-| pyramidion | differs | cotton_scoop | db/item/pyramidion.yaml | effect not ported: evolve |
-| ox_stick | differs | cotton_scoop | db/item/ox_stick.yaml | effect not ported: evolve |
-| tm_avalanche | differs | cotton_scoop | db/item/tm_avalanche.yaml | effect not ported: learn_tm avalanche |
-| tm_blossom | differs | cotton_scoop | db/item/tm_blossom.yaml | effect not ported: learn_tm blossom |
+| miaow_milk | matches | cotton_scoop | db/item/miaow_milk.yaml |  |
+| pyramidion | matches | cotton_scoop | db/item/pyramidion.yaml |  |
+| ox_stick | matches | cotton_scoop | db/item/ox_stick.yaml |  |
+| tm_avalanche | matches | cotton_scoop | db/item/tm_avalanche.yaml |  |
+| tm_blossom | matches | cotton_scoop | db/item/tm_blossom.yaml |  |
 | tuxeball_noble | matches | leather_scoop | db/item/tuxeball_noble.yaml |  |
 | tuxeball_lavish | matches | leather_scoop | db/item/tuxeball_lavish.yaml |  |
 | mega_potion | matches | flower_scoop | db/item/mega_potion.yaml |  |
 | tuxeball_majestic | matches | timber_scoop | db/item/tuxeball_majestic.yaml |  |
 | tuxeball_diurnal | matches | timber_scoop | db/item/tuxeball_diurnal.yaml |  |
 | tuxeball_nocturnal | matches | timber_scoop | db/item/tuxeball_nocturnal.yaml |  |
-| peace_lily | differs | candy_scoop | db/item/peace_lily.yaml | effect not ported: evolve |
-| lucky_bamboo | differs | candy_scoop | db/item/lucky_bamboo.yaml | effect not ported: evolve |
-| tm_frostbite | differs | candy_scoop | db/item/tm_frostbite.yaml | effect not ported: learn_tm frostbite |
-| tm_supernova | differs | candy_scoop | db/item/tm_supernova.yaml | effect not ported: learn_tm supernova |
-| tm_vorpal | differs | candy_scoop | db/item/tm_vorpal.yaml | effect not ported: learn_tm vorpal |
-| tm_acid | differs | candy_scoop | db/item/tm_acid.yaml | effect not ported: learn_tm acid |
-| wood_booster | differs | paper_scoop | db/item/wood_booster.yaml | effect not ported: evolve |
-| water_booster | differs | paper_scoop | db/item/water_booster.yaml | effect not ported: evolve |
-| sweet_sand | differs | paper_scoop | db/item/sweet_sand.yaml | effect not ported: evolve |
-| metal_booster | differs | paper_scoop | db/item/metal_booster.yaml | effect not ported: evolve |
-| sea_girdle | differs | paper_scoop | db/item/sea_girdle.yaml | effect not ported: evolve |
-| earth_booster | differs | paper_scoop | db/item/earth_booster.yaml | effect not ported: evolve |
-| flintstone | differs | paper_scoop | db/item/flintstone.yaml | effect not ported: evolve |
-| thunderstone | differs | paper_scoop | db/item/thunderstone.yaml | effect not ported: evolve |
-| tectonic_drill | differs | paper_scoop | db/item/tectonic_drill.yaml | effect not ported: evolve |
-| stovepipe | differs | paper_scoop | db/item/stovepipe.yaml | effect not ported: evolve |
-| fire_booster | differs | paper_scoop | db/item/fire_booster.yaml | effect not ported: evolve |
-| booster_tech | differs | wayfarer_inn1 | db/item/booster_tech.yaml | effect not ported: evolve |
+| peace_lily | matches | candy_scoop | db/item/peace_lily.yaml |  |
+| lucky_bamboo | matches | candy_scoop | db/item/lucky_bamboo.yaml |  |
+| tm_frostbite | matches | candy_scoop | db/item/tm_frostbite.yaml |  |
+| tm_supernova | matches | candy_scoop | db/item/tm_supernova.yaml |  |
+| tm_vorpal | matches | candy_scoop | db/item/tm_vorpal.yaml |  |
+| tm_acid | matches | candy_scoop | db/item/tm_acid.yaml |  |
+| wood_booster | matches | paper_scoop | db/item/wood_booster.yaml |  |
+| water_booster | matches | paper_scoop | db/item/water_booster.yaml |  |
+| sweet_sand | matches | paper_scoop | db/item/sweet_sand.yaml |  |
+| metal_booster | matches | paper_scoop | db/item/metal_booster.yaml |  |
+| sea_girdle | matches | paper_scoop | db/item/sea_girdle.yaml |  |
+| earth_booster | matches | paper_scoop | db/item/earth_booster.yaml |  |
+| flintstone | matches | paper_scoop | db/item/flintstone.yaml |  |
+| thunderstone | matches | paper_scoop | db/item/thunderstone.yaml |  |
+| tectonic_drill | matches | paper_scoop | db/item/tectonic_drill.yaml |  |
+| stovepipe | matches | paper_scoop | db/item/stovepipe.yaml |  |
+| fire_booster | matches | paper_scoop | db/item/fire_booster.yaml |  |
+| booster_tech | matches | wayfarer_inn1 | db/item/booster_tech.yaml |  |
 
 ## Monsters
 

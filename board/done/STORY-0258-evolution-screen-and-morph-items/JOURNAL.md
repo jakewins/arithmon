@@ -58,3 +58,7 @@ By tests only: the fainted monster, B5 of the bamboo, and the causes besides lev
 - `wip/flower` adds the same `pauseMusic` and `resumeMusic` to `audio.ts`, and changes `generated/monsters.ts`: run
   `scripts/campaign/generate-monsters.ts` after the merge. The data now has `stage` and `tags`.
 - `wip/keys` touches only `ui/keys.ts`. The page uses `onMenuKey` and `askYesNo`.
+
+## 2026-12-31: review passed
+
+Tests for three more causes. `generated/monsters.ts` was generated again on `main` d08eb897. Details in QA.md.

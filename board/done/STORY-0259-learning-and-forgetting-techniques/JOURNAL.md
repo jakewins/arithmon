@@ -41,3 +41,7 @@ evolution next, Avalanche on a Rockitten of level 30 with both answers, and the 
 
 - `src/game/data/items.json` and `generated/monsters.ts` are generated: run `scripts/generate-items.ts` and `scripts/campaign/generate-monsters.ts`.
 - `campaignEvents.ts` has no `WAITING_EVENTS` any more. All 25 events of the campaign's file run.
+
+## 2026-12-31: review passed
+
+One fix: a technique learned in the middle of a trainer's battle was never asked about. Details in QA.md.
