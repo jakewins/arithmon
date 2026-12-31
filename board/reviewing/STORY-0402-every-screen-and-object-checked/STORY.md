@@ -28,5 +28,5 @@ Touches: qa/, scripts/campaign/coverage.ts
 - [x] The object check reports Billie's sign on the code before STORY-0400, and passes on it after.
 - [x] The screen check reports the monster info overlaps on the code before STORY-0403.
 - [x] Every one of the 182 signs and 20 screens has a story that names its check.
-- [ ] The `qa` skill tells reviewers to run both.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] The `qa` skill tells reviewers to run both.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

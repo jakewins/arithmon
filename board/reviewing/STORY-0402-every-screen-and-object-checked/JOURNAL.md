@@ -145,3 +145,5 @@ Pictures looked at by eye, not only by the check. A level 100 touches the edge o
 - An event is tried in one state that makes it hold. Where upstream runs two events at once, both texts are accepted.
 - The questions about evolution and about a fifth technique, the daycare and the new-game question about the look have no step in `qa/screens.ts`.
 - A picture over a picture, which only a person sees.
+- The numbers for objects are from before STORY-0414 and STORY-0416 landed. After them only Paper Town was run again: 60 work, 0 fail.
+- `coverage.ts` still ends with 9 problems that were there before: `mechanic:character-paths`, `mechanic:draw-order` and 7 items have no story.
