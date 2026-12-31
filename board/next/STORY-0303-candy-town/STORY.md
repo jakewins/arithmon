@@ -27,25 +27,25 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 `spyder_candy_scoop`
 
-- We do not have this map. Upstream's is 13x11 with 7 events.
+- The map came in with STORY-0238. Upstream's is 13x11 with 7 events.
 - Doors to: candy_town.
 - Shops: `spyder_candy_scoop`, `spyder_candy_tech`.
 
 `spyder_candy_house1`
 
-- We do not have this map. Upstream's is 10x8 with 16 events.
+- The map came in with STORY-0238. Upstream's is 10x8 with 16 events.
 - Doors to: candy_town.
 - Sets: `muse_bought`, `muse_bundle`, `muse_monsters`, `muse_starry`, `muse_trepidation`.
 
 `spyder_candy_house2`
 
-- We do not have this map. Upstream's is 10x8 with 7 events.
+- The map came in with STORY-0238. Upstream's is 10x8 with 7 events.
 - Doors to: candy_town.
 - Sets: `cateye`, `prof_candy_hastraded`, `prof_willtrade`.
 
 `spyder_candy_house3`
 
-- We do not have this map. Upstream's is 10x8 with 10 events.
+- The map came in with STORY-0238. Upstream's is 10x8 with 10 events.
 - Doors to: candy_town.
 - Sets: `catgirl_candy_hastraded`, `catgirl_candy_willtrade`, `giveegg`, `rhincus`, `shammer`.
 - Reads from elsewhere: `luckgiveegg`.
@@ -94,10 +94,33 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/event/confiscation`
 - `baseline/event/sell-the-paintings`
 - `baseline/event/candy-trades`
+- `baseline/event/candy-garden`
 
 ## Out of scope
 
 - The guard's flashback inside Greenwash (0306). Hospital (0309).
+
+## Decided
+
+- **The PC in the café opens the shelter as long as the party is empty**, whatever `kernelquest` says (`baseline/event/confiscation` B5: upstream leaves the player stuck for good).
+- **The café's door never stays shut for a player who has no monster at all**, in the party or the shelter: Nora's Nudiflot 25 comes in every such case, also without a shelter (`baseline/mechanic/quarantine`, "Looks like a fault upstream").
+- **To prove by play**: no order of infection, confiscation, the kernel's quest and the cure leaves anybody without a monster. From STORY-0312: `kernelquest` is no longer set after a loss against Beaverbrook.
+- **With a full party the scientists' gift is used up**, and the monster waits in the box until the cure (`baseline/mechanic/quarantine` B6). Kept as upstream. The player gets no word about it; no monster is lost.
+- **The gardener gives the present** since STORY-0273, unlike upstream.
+
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Nobody tells the child that the monsters come back** (`baseline/event/confiscation` B6). Before the hospital there are only "to be quarantined until Greenwash develops a cure" and "the Enforcers took them to the Hospital!". The first kind word is the scientist's on the hospital's first floor. Recommendation: one line of our own, said by Henrik after his last text, because he speaks to a player who lost some as well as to one who lost all: "The nurses will look after them. You will get them back." If he should stay mean, Nora says it in the café, but then a player who lost only some never hears it.
+2. **Back at the party ends a trade for good** (`baseline/event/candy-trades` B4, B10), so a wrong key loses the Zunna or the Propellercat. Recommendation: mark the trade as done only when a monster was traded, as the same question may come up for the other trades of the campaign.
+3. **The trades say too little** (B2, B5, B8 there). Recommendation: Indiana says "I wish I could trade it for a nice quiet tuxemon, like a CATEYE." before the question as well; with both fossils ask once and let the player choose either; afterwards both repeat their first text.
+4. **Tillie is silent with two paintings, and buys only once** (`baseline/event/sell-the-paintings` B5, B8). Recommendation: with two she offers to buy one, as with one; keep the single sale.
+5. **The guard's story in the café is lost by one NO**, and NO lies under the cursor (`baseline/map/spyder_candy_cafe` B5, B7). Recommendation: ask again next time.
+6. **The ancient egg has no use** (`baseline/event/candy-garden` B5). Recommendation: keep it as a find.
+7. **For the user, words**: the enforcer's "Hand them over now ..." and "Don't you even think of trying to steal your tuxemon back" (can't be avoided with an infected monster); the guard's story (optional): "a chain reaction that destroys the entire facility", "Oh God... what have we done?"; milder: "Oh no... what have we done?". Recommendation: keep the first two with the line of point 1, and take the milder one for the third.
+
+What a builder should know: the enforcer waits on the row (14..35,3) only, so who comes by the port or by sea meets him late or never. An infection caught after his visit is left alone. Nothing else in the town can be missed but points 2 to 5. The doors at (33,0), (34,0) and (39,28) to (39,35) lie in water.
 
 ## Acceptance Criteria
 
