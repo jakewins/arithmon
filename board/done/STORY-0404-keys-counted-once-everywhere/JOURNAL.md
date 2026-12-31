@@ -69,3 +69,23 @@ Hangs of 150, 300 and 500 ms, and all frames slow (150 ms).
 
 Touch, real phones, other browsers than Chromium, a real slow computer (all hangs were made by a script), and the screen for a map that does not load. In the PC, disband and release were not tried with early keys: their windows are the ones checked in the events and in the shop.
 
+
+## 2026-12-31: Reviewed, moved to done
+
+By a reviewer who did not build it. See `QA.md`. Two small faults of one kind were left, and are fixed:
+
+- **Save, DELETE:** ENTER pressed before the list was drawn again saved the game in the slot just emptied. `qa/menu-keys.ts` checks it.
+- **Evolution (STORY-0258), YES:** ENTER pressed before the change was drawn skipped all of it.
+
+Both had no `ignoreKeysUntilDrawn(this)`, so it is easy to forget.
+
+### Proposal: one rule in place of the calls
+
+In `onMenuKey`, call `ignoreKeysUntilDrawn(scene)` before `handle(key)` for confirm and back, and keep one time for the whole game, not one for each scene. What comes after a choice is always something that the player has not seen. The calls in the bag, the save screen and the evolution then go away. Windows and `CombatScene.setMenuMode` keep theirs: they also open without a key.
+
+Tried in the 13 flows with menus on top of each other: all good but one, where ENTER opens the phone's bank again and changes nothing. The price: of two ENTERs within one slow frame only the first counts. Two cases in `keys.test.ts` must change for that.
+
+### Left as it is
+
+- After a window closes, an unseen ENTER can open it again from the list below: shop (number), phone (bank), Tuxepedia (page), the list of techniques to forget. Nothing is bought, moved or forgotten.
+- **A double tap on RECHARGE answers a radio or comparison problem** with the first choice, also on `main`. The problem listens after about 40 ms. Upstream has no such screen. A wait of 0.2 seconds, as windows have, would stop most of it.
