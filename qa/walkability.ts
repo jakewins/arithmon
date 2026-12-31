@@ -13,7 +13,15 @@ import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
 import { closedBoxes, tilesOf } from "../scripts/campaign/closedTiles";
 import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
-import { getEvents, getState, launchBrowser, openGame, setupGame, teleport } from "./harness";
+import {
+  type DebugEvent,
+  getEvents,
+  getState,
+  launchBrowser,
+  openGame,
+  setupGame,
+  teleport,
+} from "./harness";
 import {
   DIR_KEYS,
   diffWalkability,
@@ -316,6 +324,15 @@ const hasMoveOnto = (moves: Record<string, string>, tile: Tile) =>
     });
   });
 
+/** The tile that the player had walked to when a door took them away. Undefined without a step. */
+function doorOfTeleport(events: DebugEvent[]): Tile | undefined {
+  const teleportAt = events.findIndex(({ type }) => type === "teleport");
+  const step = events
+    .slice(0, Math.max(teleportAt, 0))
+    .findLast(({ type }) => type === "player_moved");
+  return step && { x: Number(step.data.toX), y: Number(step.data.toY) };
+}
+
 /** Walk into a teleport from each open side until it fires. A closed one must not fire. */
 async function checkDoorLive(
   page: Page,
@@ -357,26 +374,24 @@ async function checkDoorLive(
       .catch(() => false);
     await page.keyboard.up(ARROWS[push.dir]);
     if (!arrived) continue;
+    // The held key can move the player on, so take the first tile that the new map reported.
+    const { mapKey } = await overworldState(page);
+    const events = await getEvents(page);
+    const first = events.find(({ type, data }) => type === "player_moved" && data.fromX === -1);
+    const arrival = { x: Number(first?.data.toX), y: Number(first?.data.toY) };
+    const result = `from ${moveText(push)} the player gets to ${mapKey} ${at(arrival)}`;
+    const usedDoor = doorOfTeleport(events) ?? push;
+    if (usedDoor.x !== door.x || usedDoor.y !== door.y) {
+      // This door needs another direction: the held key led over it to a door further on.
+      elsewhere = `, but ${result} through ${at(usedDoor)}`;
+      continue;
+    }
     if (!isOpenUpstream) {
       return { text: `${text}: opened from ${moveText(push)}`, outcome: "disagrees" };
     }
-    // The held key can move the player on, so take the first tile that the new map reported.
-    const { mapKey } = await overworldState(page);
-    const first = (await getEvents(page)).find(
-      ({ type, data }) => type === "player_moved" && data.fromX === -1,
-    );
-    const arrival = { x: Number(first?.data.toX), y: Number(first?.data.toY) };
     const isRight =
       mapKey === mapName(door.to_map) && arrival.x === door.to_x && arrival.y === door.to_y;
-    const result = `from ${moveText(push)} the player gets to ${mapKey} ${at(arrival)}`;
-    if (isRight) return { text: `${text}: ${result}`, outcome: "agrees" };
-    const isOtherDoor = baseline.teleports.some(
-      (other) =>
-        mapKey === mapName(other.to_map) && arrival.x === other.to_x && arrival.y === other.to_y,
-    );
-    if (!isOtherDoor) return { text: `${text}: ${result}`, outcome: "disagrees" };
-    // This door may need another direction: then the held key leads over it to a door further on.
-    elsewhere = `, but ${result}`;
+    return { text: `${text}: ${result}`, outcome: isRight ? "agrees" : "disagrees" };
   }
   return {
     text: `${text}: did not fire from ${pushes.length} pushes${elsewhere}`,
