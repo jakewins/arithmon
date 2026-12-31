@@ -192,19 +192,6 @@ events:
     actions:
       - create_npc spyder_nimrod_tru,10,6
       - char_face spyder_nimrod_tru,up
-  Benden Defeated:
-    x: 7
-    y: 14
-    conditions:
-      - is battle_outcome player,won,spyder_dragonscave_benden
-      - not variable_set dragonscavebenden2:yes
-    actions:
-      - pathfind spyder_dragonscave_benden,17,10
-      - pathfind player,18,10
-      - translated_dialog spyder_dragonscave_mallory3
-      - char_face spyder_dragonscave_benden,right
-      - translated_dialog spyder_dragonscave_benden4
-      - set_variable dragonscavebenden2:yes
   Teleport to Cotton Tunnel:
     x: 16
     y: 1
@@ -215,13 +202,6 @@ events:
     actions:
       - transition_teleport player,spyder_cotton_tunnel.tmx,3,16,0.3
       - char_face player,up
-  Environment:
-    x: 1
-    y: 0
-    conditions:
-      - not environment_is cave
-    actions:
-      - set_environment cave
   Talk Tomas (2):
     x: 15
     y: 33
@@ -320,22 +300,6 @@ events:
       - char_talk spyder_dragonscave_benden,post_battle_lose
       - set_monster_health
       - set_monster_status
-  Talk Ray:
-    x: 17
-    y: 11
-    width: 2
-    conditions:
-      - not battle_outcome player,won,spyder_dragonscave_ray
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_dragonscave_ray
-      - char_talk spyder_dragonscave_ray,pre_battle
-      - unlock_controls
-      - add_monster ghosteeth,40,spyder_dragonscave_ray,5,10
-      - start_battle player,spyder_dragonscave_ray
-      - char_talk spyder_dragonscave_ray,post_battle_lose
   Talk Tru:
     x: 10
     y: 4
@@ -473,3 +437,46 @@ events:
       - set_monster_health
       - set_monster_status
       - translated_dialog spyder_output_nurse2
+  Environment:
+    x: 1
+    y: 0
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz
+  Benden Defeated:
+    x: 7
+    y: 14
+    conditions:
+      - is battle_outcome player,won,spyder_dragonscave_benden
+      - not variable_set dragonscavebenden2:yes
+    actions:
+      - pathfind spyder_dragonscave_benden,17,10
+      - pathfind player,17,11
+      - translated_dialog spyder_dragonscave_mallory3
+      - char_face spyder_dragonscave_benden,right
+      - translated_dialog spyder_dragonscave_benden4
+      - set_variable dragonscavebenden2:yes
+  Talk Ray:
+    x: 17
+    y: 11
+    width: 2
+    conditions:
+      - not battle_outcome player,won,spyder_dragonscave_ray
+      - is variable_set dragonscavebenden2:yes
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_dragonscave_ray
+      - char_talk spyder_dragonscave_ray,pre_battle
+      - unlock_controls
+      - add_monster ghosteeth,40,spyder_dragonscave_ray,5,10
+      - start_battle player,spyder_dragonscave_ray
+      - char_talk spyder_dragonscave_ray,post_battle_lose
+      - remove_npc spyder_dragonscave_ray

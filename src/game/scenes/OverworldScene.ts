@@ -96,6 +96,8 @@ const LEATHER_TOWN_GATE = { mapKey: "spyder_leather_town", tileX: 38, tileY: 32,
  */
 const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_brideswood: { mapKey: "spyder_paper_town", tileX: 39, tileY: 6, facing: "left" },
+  // Until Drokoro is met, somebody shuts its door in the town.
+  spyder_cotton_tunnel: { mapKey: "spyder_cotton_town", tileX: 5, tileY: 36, facing: "down" },
   spyder_datacenter: LEATHER_TOWN_GATE,
   spyder_dragonscave: LEATHER_TOWN_GATE,
   spyder_dryadsgrove: LEATHER_TOWN_GATE,

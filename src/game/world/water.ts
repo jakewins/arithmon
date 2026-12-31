@@ -17,9 +17,7 @@ export const mayEnterWater = ({ player }: GameSession): boolean =>
   player.gameVariables.get("swimming") === "yes";
 
 /** Maps that are not built and checked yet. No door leads there, until the story named here takes its map out. */
-const SHUT = [
-  "spyder_dragonscave", // STORY-0310
-];
+const SHUT: string[] = [];
 
 /** Is a door to this map still shut? */
 export const isShutDoor = (mapKey: string): boolean => SHUT.includes(mapKey);

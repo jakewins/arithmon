@@ -1,28 +1,240 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
-  # --- Battle background ---
-
-  Environment:
-    conditions:
-      - not environment_is cave
+  Candy Tuxeball:
+    behav:
+      - talk spyder_cottontunnel_box2
+    conditions: []
     actions:
-      - set_environment cave
-
-  # --- Encounter zones ---
-
+      - translated_dialog tuxeball_candy,,center,center,center
+      - add_item tuxeball_candy
+      - remove_npc spyder_cottontunnel_box2
+      - set_variable cottontunnel_candy:yes
+  Create Angry Brute:
+    conditions:
+      - not char_exists spyder_dragonscave_angrybrute
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_dragonscave_angrybrute,10,3
+      - char_face spyder_dragonscave_angrybrute,right
+  Create Benden:
+    conditions:
+      - not char_exists spyder_dragonscave_benden
+      - is variable_set dragonscavedrokoro:yes
+      - not variable_set cottontunnelbenden:yes
+    actions:
+      - create_npc spyder_dragonscave_benden,3,12
+  Create Candy Tuxeball:
+    conditions:
+      - not char_exists spyder_cottontunnel_box2
+      - not variable_set cottontunnel_candy:yes
+    actions:
+      - create_npc spyder_cottontunnel_box2,7,18
+  Create Carlos:
+    conditions:
+      - not char_exists spyder_cottontunnel_carlos
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_cottontunnel_carlos,37,9
+  Create Concerned Brute:
+    conditions:
+      - not char_exists spyder_dragonscave_concernedbrute
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_dragonscave_concernedbrute,13,4
+      - char_face spyder_dragonscave_concernedbrute,left
+  Create Cureall:
+    conditions:
+      - not char_exists spyder_cottontunnel_box5
+      - not variable_set cottontunnel_cureall:yes
+    actions:
+      - create_npc spyder_cottontunnel_box5,32,3
+  Create Imperial Potion:
+    conditions:
+      - not char_exists spyder_cottontunnel_box4
+      - not variable_set cottontunnel_potion:yes
+    actions:
+      - create_npc spyder_cottontunnel_box4,8,10
+  Create Imperial Tea:
+    conditions:
+      - not char_exists spyder_cottontunnel_box3
+      - not variable_set cottontunnel_tea:yes
+    actions:
+      - create_npc spyder_cottontunnel_box3,31,17
+  Create Lazy Brute:
+    conditions:
+      - not char_exists spyder_dragonscave_lazybrute
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_dragonscave_lazybrute,12,6
+      - char_face spyder_dragonscave_lazybrute,up
+  Create Petrified Dung:
+    conditions:
+      - not char_exists spyder_cottontunnel_box1
+      - not variable_set cottontunnel_dung:yes
+    actions:
+      - create_npc spyder_cottontunnel_box1,24,15
+  Create Professor:
+    conditions:
+      - not char_exists spyder_cottontunnel_professor
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_cottontunnel_professor,0,19
+      - char_face spyder_cottontunnel_professor,left
+  Create Raise Melee:
+    conditions:
+      - not char_exists spyder_cottontunnel_box6
+      - not variable_set cottontunnel_melee:yes
+    actions:
+      - create_npc spyder_cottontunnel_box6,1,3
+  Create ShopAssistant:
+    conditions:
+      - not char_exists spyder_cottontunnel_shopassistant
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - create_npc spyder_cottontunnel_shopassistant,22,15
+      - char_face spyder_cottontunnel_shopassistant,up
+  Cureall:
+    behav:
+      - talk spyder_cottontunnel_box5
+    conditions: []
+    actions:
+      - translated_dialog cureall,,center,center,center
+      - add_item cureall
+      - remove_npc spyder_cottontunnel_box5
+      - set_variable cottontunnel_cureall:yes
   Encounters:
-    x: 1
-    y: 3
-    width: 38
-    height: 17
     conditions:
       - is check_char_parameter player,moving,1
-      - is char_at player
     actions:
       - random_encounter spyder_cotton_tunnel,0.6
-
-  # --- Map connections ---
-
-  Go Cotton Town:
+  Imperial Potion:
+    behav:
+      - talk spyder_cottontunnel_box4
+    conditions: []
+    actions:
+      - translated_dialog imperial_potion,,center,center,center
+      - add_item imperial_potion
+      - remove_npc spyder_cottontunnel_box4
+      - set_variable cottontunnel_potion:yes
+  Imperial Tea:
+    behav:
+      - talk spyder_cottontunnel_box3
+    conditions: []
+    actions:
+      - translated_dialog imperial_tea,,center,center,center
+      - add_item imperial_tea
+      - remove_npc spyder_cottontunnel_box3
+      - set_variable cottontunnel_tea:yes
+  Petrified Dung:
+    behav:
+      - talk spyder_cottontunnel_box1
+    conditions: []
+    actions:
+      - translated_dialog petrified_dung,,center,center,center
+      - add_item petrified_dung
+      - remove_npc spyder_cottontunnel_box1
+      - set_variable cottontunnel_dung:yes
+  Post Talk Carlos:
+    behav:
+      - talk spyder_cottontunnel_carlos
+    conditions:
+      - is battle_outcome player,won,spyder_cottontunnel_carlos
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - char_talk spyder_cottontunnel_carlos,post_battle_lose
+  Raise Melee:
+    behav:
+      - talk spyder_cottontunnel_box6
+    conditions: []
+    actions:
+      - translated_dialog raise_melee,,center,center,center
+      - add_item raise_melee
+      - remove_npc spyder_cottontunnel_box6
+      - set_variable cottontunnel_melee:yes
+  Reject Teleport to Dragon's Cave:
+    x: 3
+    y: 16
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+      - not variable_set dragonscavedrokoro:yes
+    actions:
+      - translated_dialog spyder_dragonscave_blocked
+      - pathfind player,3,14
+  Talk Angry Brute:
+    behav:
+      - talk spyder_dragonscave_angrybrute
+    conditions: []
+    actions:
+      - translated_dialog spyder_dragonscave_angrybrute1
+  Talk Benden Captured:
+    behav:
+      - talk spyder_dragonscave_benden
+    conditions:
+      - is has_tuxepedia player,drokoro,caught
+    actions:
+      - lock_controls
+      - translated_dialog spyder_cottontunnel_benden_cap
+      - translated_dialog spyder_cottontunnel_benden1
+      - set_variable cottontunnelbenden:yes
+      - pathfind spyder_dragonscave_benden,2,8
+      - remove_npc spyder_dragonscave_benden
+      - unlock_controls
+  Talk Benden Not Captured:
+    behav:
+      - talk spyder_dragonscave_benden
+    conditions:
+      - not has_tuxepedia player,drokoro,caught
+    actions:
+      - lock_controls
+      - translated_dialog spyder_cottontunnel_benden_nocap
+      - translated_dialog spyder_cottontunnel_benden1
+      - set_variable cottontunnelbenden:yes
+      - pathfind spyder_dragonscave_benden,2,8
+      - remove_npc spyder_dragonscave_benden
+      - unlock_controls
+  Talk Carlos:
+    x: 37
+    y: 14
+    conditions:
+      - not battle_outcome player,won,spyder_cottontunnel_carlos
+      - is char_at player
+      - not char_defeated player
+      - is variable_set dragonscavedrokoro:yes
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_cottontunnel_carlos
+      - char_talk spyder_cottontunnel_carlos,pre_battle
+      - unlock_controls
+      - add_monster agnidon,35,spyder_cottontunnel_carlos,5,10
+      - add_monster legko,35,spyder_cottontunnel_carlos,5,10
+      - start_battle player,spyder_cottontunnel_carlos
+      - char_talk spyder_cottontunnel_carlos,post_battle_lose
+  Talk Concerned Brute:
+    behav:
+      - talk spyder_dragonscave_concernedbrute
+    conditions: []
+    actions:
+      - translated_dialog spyder_dragonscave_concernedbrute1
+  Talk Lazy Brute:
+    behav:
+      - talk spyder_dragonscave_lazybrute
+    conditions: []
+    actions:
+      - translated_dialog spyder_dragonscave_lazybrute1
+  Talk Professor:
+    behav:
+      - talk spyder_cottontunnel_professor
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottontunnel_professor1
+  Talk ShopAssistant:
+    behav:
+      - talk spyder_cottontunnel_shopassistant
+    conditions: []
+    actions:
+      - translated_dialog spyder_cottontunnel_shopassistant1
+  Teleport to Cotton Town:
     x: 35
     y: 3
     conditions:
@@ -30,9 +242,8 @@ events:
       - is char_facing player,up
     actions:
       - transition_teleport player,spyder_cotton_town.tmx,2,36,0.3
-      - char_face player,up
-
-  Go Dragons Cave:
+      - char_face player,down
+  Teleport to Dragon's Cave:
     x: 3
     y: 16
     conditions:
@@ -42,19 +253,7 @@ events:
     actions:
       - transition_teleport player,spyder_dragonscave.tmx,16,5,0.3
       - char_face player,down
-
-  Reject Dragons Cave:
-    x: 3
-    y: 16
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-      - not variable_set dragonscavedrokoro:yes
-    actions:
-      - dialog The way ahead is blocked by rubble. It looks like it leads deeper underground...
-      - pathfind player,3,14
-
-  Go Dryads Grove:
+  Teleport to Dryad's Grove:
     x: 31
     y: 3
     conditions:
@@ -62,4 +261,16 @@ events:
       - is char_facing player,up
     actions:
       - transition_teleport player,spyder_dryadsgrove.tmx,36,36,0.3
-      - char_face player,up
+      - char_face player,down
+  Environment:
+    x: 0
+    y: 0
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz

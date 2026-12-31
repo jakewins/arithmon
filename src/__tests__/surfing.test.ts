@@ -190,7 +190,7 @@ describe("surfing", () => {
     }
   });
 
-  it("joins Route C with Candy Town and its port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
+  it("joins Route C with Candy Town and its port, the cave, Paper Town, Route 1 and the grove", () => {
     const events = withoutShutDoors(eventsOf("spyder_routec"));
     const open = events.flatMap(({ actions }) =>
       actions.filter(({ type }) => type === "transition_teleport").map(({ args }) => args[1]),
@@ -198,6 +198,7 @@ describe("surfing", () => {
     expect([...new Set(open)].sort()).toEqual([
       "spyder_candy_port.tmx",
       "spyder_candy_town.tmx",
+      "spyder_dragonscave.tmx",
       "spyder_dryadsgrove.tmx",
       "spyder_paper_town.tmx",
       "spyder_route1.tmx",

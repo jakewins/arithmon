@@ -2543,6 +2543,69 @@ spyder_routec:
         actions:
           - play_music music_mystic_island
 
+spyder_dragonscave:
+  Environment:
+    because: &cave "This event is upstream's. With it comes a tune: upstream's map asks for none, so the battle's goes on until the player leaves."
+    instead:
+      Environment:
+        x: 1
+        y: 0
+        conditions:
+          - not environment_is cave
+        actions:
+          - set_environment cave
+      Play Music: *waltz
+  Benden Defeated:
+    because: "Upstream's walk ends at (18,10) and leads over Ray's tile. Ours ends on that tile, where upstream's player stands in the end too, so Ray's battle starts after Benden's words."
+    instead:
+      Benden Defeated:
+        x: 7
+        y: 14
+        conditions:
+          - is battle_outcome player,won,spyder_dragonscave_benden
+          - not variable_set dragonscavebenden2:yes
+        actions:
+          - pathfind spyder_dragonscave_benden,17,10
+          - pathfind player,17,11
+          - translated_dialog spyder_dragonscave_mallory3
+          - char_face spyder_dragonscave_benden,right
+          - translated_dialog spyder_dragonscave_benden4
+          - set_variable dragonscavebenden2:yes
+  Talk Ray:
+    because: "Upstream's Ray speaks before Benden has finished, and stays after the win. Then the player is shut in between the two until the map loads again. Ours waits, and leaves after the last words."
+    instead:
+      Talk Ray:
+        x: 17
+        y: 11
+        width: 2
+        conditions:
+          - not battle_outcome player,won,spyder_dragonscave_ray
+          - is variable_set dragonscavebenden2:yes
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_dragonscave_ray
+          - char_talk spyder_dragonscave_ray,pre_battle
+          - unlock_controls
+          - add_monster ghosteeth,40,spyder_dragonscave_ray,5,10
+          - start_battle player,spyder_dragonscave_ray
+          - char_talk spyder_dragonscave_ray,post_battle_lose
+          - remove_npc spyder_dragonscave_ray
+
+spyder_cotton_tunnel:
+  Environment:
+    because: *cave
+    instead:
+      Environment:
+        x: 0
+        y: 0
+        conditions:
+          - not environment_is cave
+        actions:
+          - set_environment cave
+      Play Music: *waltz
+
 spyder_dryadsgrove:
   Ruff Yes:
     because: "The last action is ours. It marks RUFF, so that the boy can take back this monster and no other."

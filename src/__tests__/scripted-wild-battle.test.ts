@@ -271,3 +271,57 @@ describe("the gardener", () => {
     expect(visit()).toBe(1);
   });
 });
+
+describe("Ray in the Dragon's Cave", () => {
+  const RAY = "spyder_dragonscave_ray";
+
+  /** Texts stay open for some frames. Notes for each if Ray is still there. */
+  function slowTexts(ctx: EventContext): string[] {
+    const log: string[] = [];
+    for (const type of ["translated_dialog", "char_talk"]) {
+      registerAction(type, (args) => {
+        const open = { type, frames: 5, done: false };
+        const start = () => {
+          log.push(`${args.join(" ")}${ctx.npcs.has(RAY) ? "" : ", Ray is gone"}`);
+        };
+        const update = () => {
+          open.done = --open.frames === 0;
+        };
+        return Object.assign(open, { start, update, cleanup: () => {} });
+      });
+    }
+    return log;
+  }
+
+  it("speaks after Benden, and frees the way after the last words", () => {
+    session.battleResults.push({
+      opponent: "spyder_dragonscave_benden",
+      outcome: "won",
+      location: "spyder_dragonscave",
+      turns: 1,
+      timestamp: 0,
+    });
+    const ctx = makeContext(RAY, 18, 9);
+    Object.assign(ctx.player, { tileX: 17, tileY: 11 });
+    const texts = slowTexts(ctx);
+    const names = ["Benden Defeated", "Talk Ray"];
+    const engine = new EventEngine(
+      readEvents("spyder_dragonscave").filter(({ name }) => names.includes(name)),
+    );
+    const run = () => {
+      for (let frame = 0; frame < 40; frame++) engine.update(ctx, 1 / 60);
+    };
+    run();
+    end!();
+    run();
+    expect(texts).toEqual([
+      "spyder_dragonscave_mallory3",
+      "spyder_dragonscave_benden4",
+      `${RAY} pre_battle`,
+      `${RAY} post_battle_lose`,
+    ]);
+    expect(ctx.npcs.has(RAY)).toBe(false);
+    expect(ctx.controls.locked).toBe(false);
+    expect(launch).toHaveBeenCalledTimes(1);
+  });
+});

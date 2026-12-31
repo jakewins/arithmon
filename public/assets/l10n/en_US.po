@@ -14557,7 +14557,7 @@ msgstr "What is this? These villains are trying to steal Drokoro! But why?"
 
 msgid "spyder_dragonscave_mallory3"
 msgstr ""
-"The Drokoro is ours! \n"
+"Mallory: The Drokoro is ours! \n"
 " We got Shaft to dig it up from beneath Route 3, and we would have kept it if that infuriating kid hadn't interrupted our plans. \n"
 " It is time for the Pillars to combine their strength and rule this region outright! \n"
 " Too long have we let the Cathedral and the public tell us what can and cannot be done with Tuxemon. \n"
