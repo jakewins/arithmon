@@ -3,7 +3,7 @@
 **Verdict: PASS**, with one decision for the user below.
 
 By a reviewer who did not write the change, on 2026-12-31, on `main` 33da34cb, in headless Chromium with real keys. Parties, places and illness
-were set by hand. The saves, the PC and most battles were checked before the last two rebases, and a battle and two catches again after them.
+were set by hand. The PC, the release and most catches were checked before the last two rebases. Old saves, a battle and two catches were checked again after them.
 
 ## Can the illness trap or rob a child?
 
@@ -33,6 +33,7 @@ An ill monster in the shelter during the cure stays ill, and nothing cures it la
 | A sneeze with charging, charged up or exhausted | differed: the status stayed. Fixed, with a test |
 | A landing or a foreseen hit | never a sneeze, as upstream, which chooses it with the technique |
 | Saves of 84f13e42 and d3af51d7, without `hospitalcure`, with yes and no | load. Only "yes" makes the party immune |
+| A save with one monster ill and poisoned, one immune and poisoned | both keep both |
 | The new save in both older versions, and back | loads. The illness is lost there. With "yes" all are immune again |
 | Cure in the hospital, battle won, load | immune |
 | Seizure in Candy Town with upstream's events put back, all ill, load | Nudiflot, and he walks out |
@@ -40,4 +41,6 @@ An ill monster in the shelter during the cure stays ill, and nothing cures it la
 
 ## Not checked
 
-Evolution of an ill monster in the running game (read only). A real save of the player.
+Two to four ill monsters at the PC (read only: the rule is the same as for one and five). The gifts of Ruff and the pet shop to six ill monsters:
+they use the same `add_monster` as the Botbot, and Ruff could not be given back while he waits in the shelter. The new save in a version with
+`lastingStatus` but without the illness (24ec9bd4). Evolution of an ill monster in the running game (read only). A real save of the player.
