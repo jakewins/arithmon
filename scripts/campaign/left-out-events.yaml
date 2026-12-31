@@ -2555,21 +2555,64 @@ spyder_dragonscave:
         actions:
           - set_environment cave
       Play Music: *waltz
+  Talk Benden:
+    because: &heal "The variable is ours. With upstream's events Benden walks off while these words are still open, and heals only after Mallory's."
+    instead:
+      Talk Benden:
+        x: 6
+        y: 14
+        behav:
+          - talk spyder_dragonscave_benden
+        conditions:
+          - not battle_outcome player,won,spyder_dragonscave_benden
+        actions:
+          - char_talk spyder_dragonscave_benden,pre_battle
+          - add_monster dragarbor,36,spyder_dragonscave_benden,5,10
+          - add_monster sapragon,38,spyder_dragonscave_benden,5,10
+          - start_battle player,spyder_dragonscave_benden
+          - char_talk spyder_dragonscave_benden,post_battle_lose
+          - set_monster_health
+          - set_monster_status
+          - set_variable dragonscavebenden:yes
+  Talk Benden (2):
+    because: *heal
+    instead:
+      Talk Benden (2):
+        x: 5
+        y: 15
+        conditions:
+          - not battle_outcome player,won,spyder_dragonscave_benden
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_dragonscave_benden
+          - char_talk spyder_dragonscave_benden,pre_battle
+          - unlock_controls
+          - add_monster dragarbor,36,spyder_dragonscave_benden,5,10
+          - add_monster sapragon,38,spyder_dragonscave_benden,5,10
+          - start_battle player,spyder_dragonscave_benden
+          - char_talk spyder_dragonscave_benden,post_battle_lose
+          - set_monster_health
+          - set_monster_status
+          - set_variable dragonscavebenden:yes
   Benden Defeated:
-    because: "Upstream's walk ends at (18,10) and leads over Ray's tile. Ours ends on that tile, where upstream's player stands in the end too, so Ray's battle starts after Benden's words."
+    because: "Upstream's walk ends at (18,10) and leads over Ray's tile. Ours ends on that tile, where upstream's player stands in the end too, so Ray's battle starts after Benden's words. The keys are locked: after a load, a player could run past Ray and be shut in behind the two."
     instead:
       Benden Defeated:
         x: 7
         y: 14
         conditions:
-          - is battle_outcome player,won,spyder_dragonscave_benden
+          - is variable_set dragonscavebenden:yes
           - not variable_set dragonscavebenden2:yes
         actions:
+          - lock_controls
           - pathfind spyder_dragonscave_benden,17,10
           - pathfind player,17,11
           - translated_dialog spyder_dragonscave_mallory3
           - char_face spyder_dragonscave_benden,right
           - translated_dialog spyder_dragonscave_benden4
+          - unlock_controls
           - set_variable dragonscavebenden2:yes
   Talk Ray:
     because: "Upstream's Ray speaks before Benden has finished, and stays after the win. Then the player is shut in between the two until the map loads again. Ours waits, and leaves after the last words."

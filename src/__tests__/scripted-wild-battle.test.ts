@@ -274,6 +274,7 @@ describe("the gardener", () => {
 
 describe("Ray in the Dragon's Cave", () => {
   const RAY = "spyder_dragonscave_ray";
+  const BENDEN = "spyder_dragonscave_benden";
 
   /** Texts stay open for some frames. Notes for each if Ray is still there. */
   function slowTexts(ctx: EventContext): string[] {
@@ -294,27 +295,32 @@ describe("Ray in the Dragon's Cave", () => {
   }
 
   it("speaks after Benden, and frees the way after the last words", () => {
-    session.battleResults.push({
-      opponent: "spyder_dragonscave_benden",
-      outcome: "won",
-      location: "spyder_dragonscave",
-      turns: 1,
-      timestamp: 0,
-    });
     const ctx = makeContext(RAY, 18, 9);
-    Object.assign(ctx.player, { tileX: 17, tileY: 11 });
+    Object.assign(ctx.player, { tileX: 5, tileY: 15 });
     const texts = slowTexts(ctx);
-    const names = ["Benden Defeated", "Talk Ray"];
+    const names = ["Talk Benden (2)", "Benden Defeated", "Talk Ray"];
     const engine = new EventEngine(
       readEvents("spyder_dragonscave").filter(({ name }) => names.includes(name)),
     );
     const run = () => {
-      for (let frame = 0; frame < 40; frame++) engine.update(ctx, 1 / 60);
+      for (let frame = 0; frame < 60; frame++) engine.update(ctx, 1 / 60);
+    };
+    const win = (opponent: string) => {
+      const result = { opponent, outcome: "won", location: "", turns: 1, timestamp: 0 } as const;
+      session.battleResults.push(result);
+      end!();
     };
     run();
-    end!();
+    win(BENDEN);
+    run();
+    // Nobody walks here.
+    Object.assign(ctx.player, { tileX: 17, tileY: 11 });
+    run();
+    win(RAY);
     run();
     expect(texts).toEqual([
+      `${BENDEN} pre_battle`,
+      `${BENDEN} post_battle_lose`,
       "spyder_dragonscave_mallory3",
       "spyder_dragonscave_benden4",
       `${RAY} pre_battle`,
@@ -322,6 +328,6 @@ describe("Ray in the Dragon's Cave", () => {
     ]);
     expect(ctx.npcs.has(RAY)).toBe(false);
     expect(ctx.controls.locked).toBe(false);
-    expect(launch).toHaveBeenCalledTimes(1);
+    expect(launch).toHaveBeenCalledTimes(2);
   });
 });
