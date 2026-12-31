@@ -1103,7 +1103,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       if (player.fainted) this.leave(player, "player");
       if (enemy.fainted) this.leave(enemy, "opponent");
     }
-    if (event.type === "faint" || event.type === "swap_in") {
+    if (["faint", "swap_in", "item_used", "item_result"].includes(event.type)) {
       for (const tray of this.trays) tray.update();
     }
     this.playerPlate.follow(player);
