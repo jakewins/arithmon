@@ -64,3 +64,28 @@ Outside, Midas greets everybody. The game says nowhere that they are there: the 
 - **"Hoi polloi", "Villein", "pleb"** in Midas's words wait for the user.
 - **The way to the garden is not clear.** Billie says "an exclusive club" in the data centre and no place. The gold pass says "It looks like someone has lost this.", and in the bag "Enjoy the Cathedral's
   deluxe services." Only the doorman connects the two, on a bank that one has to swim to. Proposal, a text of ours: in the bag "For the Walled Garden in Timber Town, across the water."
+
+## 2026-12-31: review: PASS
+
+By another agent, in a trial merge with wip/radiotower.
+
+- **The end.** After every frame was noted whether the menu could open. From the last of the two to Billie's exit there are only four such moments, and in each the variables agree with the wins. So a save can never
+  hold a win over Augustus, Musa or Midas without its variable, and nothing can be missed for good. Played with each of the two last: read, mashed with Escape, with held keys, with real battles, and loaded after it.
+  The player was free each time. Midas and Billie reach the player on 12 and 13 tiles, also on (9,19), where they appear.
+- **By hand only:** a win without its variable would stop the story, for the last words don't set it a second time. And Billie and Crassus, both on their way on one frame, wait for each other. Crassus is always beaten by then.
+- **Midas for real:** lost three times at level 20, won at 70 and at 90. The loser wakes at (6,7) in Timber Town's clinic with the money and a party without health. The nurse, the bank, the water and
+  the garden's door take half a minute. Midas then comes at once, and those who are beaten stay beaten.
+- **Without the pass:** from each tile around the yard, on foot and swimming, only tiles inside walls lead in. A key held during a load in the gap doesn't get past the doorman. With the pass thrown away, before the garden
+  or after it, the doorman refuses, and the box in the data centre gives the pass again.
+- **Old saves:** eight places, four mixes, loaded twice: only with both does a save stay, else (31,24), from where all four steps are free.
+- **Real battles** with Fugger, Girard, Vanderbilt, Crassus, Alexander, Musa and Astor (lost): party, words and prize as recorded. Girard paid 1000, as Fugger once did here.
+- **Walkability:** `walledbillie/` and `walledmidas/` are now upstream's own exports with `--verify` (110 tiles, 328 steps, no mismatch). The check ends with 0 in all three states.
+- **Simulated again**, own script, 400 runs, two helpers, strongest / any: Midas 57/24 at 45 and 93/61 at 55, Crassus 66/37 and Astor 51/28 at 50. The table holds, only "any" at 45 is a bit better.
+- **Seen:** Midas and Billie look past the player while they talk, as in upstream's pictures.
+
+### What to keep when this is merged with wip/radiotower
+
+- `OverworldScene.ts`: `TIMBER_TOWN_BANK`, `isInGarden` and the two garden lines of `CUT_OFF_MAPS` go. The line `spyder_routee` stays. `placeOfSave`: `const place = leaveWalledGarden(saved, session);`, with the
+  board `return leaveOmnichannel(place, session);`, without it as here. Import both.
+- `water.ts`: neither `spyder_routec` nor `spyder_routee` stays in `SHUT_BY_WATER`.
+- `surfing.test.ts`, "shuts the doors in the water": no longer true for Route E. Take `spyder_candy_town` in its place, which is shut until STORY-0303. All 2321 tests pass so.
