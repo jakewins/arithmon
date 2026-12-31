@@ -1335,6 +1335,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       if (this.machine.isWatched && this.machine.state === "DECISION") {
         this.queueEvents(this.machine.watchTurn());
       } else if (this.machine.state === "DECISION") {
+        // Each turn starts at FIGHT, as upstream.
+        this.mainRow = this.mainCol = 0;
         this.setMenuMode("main");
       } else if (this.machine.state === "FORCE_SWAP") {
         this.forceSwap = true;

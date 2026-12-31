@@ -720,8 +720,7 @@ async function untilFaint(t: Tour): Promise<void> {
     if ((await next.jsonValue()) === "faint") return;
     await inBattle(t, (machine) => (machine.darkPower = 5));
     await t.page.waitForTimeout(300);
-    // The cursor stays where it was, which is on TUXEMON after a swap.
-    await t.press(...(turn === 0 ? ["ArrowLeft"] : []), "Enter", "Enter");
+    await t.press("Enter", "Enter");
   }
   throw new Error("the monster does not faint");
 }
