@@ -66,6 +66,25 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - The floors above.
 
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Ours says other things in the hall**: Ethan ("Maniac"), Talbot ("Rookie") and William have texts of our own, William talks after the fight, and A before the screen does nothing. Recommendation: upstream's texts and nothing more (`baseline/map/spyder_omnichannel1` B4, B5, B8).
+2. **The way is easy to misread.** The stairs to the third floor are three steps from the stairs down, so a child can go up to the lift on the fourth floor, which asks for a pass that they passed by. Only the glass in the hall ("Screen active!") and Tohei ("This computer controls the emergency screens") tell of it. Nothing is lost by it, only the way back. Recommendation: keep.
+3. **Dempsey's first words are Schwartz's last ones** (`baseline/map/spyder_omnichannel2`, faults). Recommendation: keep, as we have no other words of upstream's for him.
+4. **Both doors up lead to (1,12)** on the third floor. Recommendation: keep.
+5. **No place to wake is stored in the tower.** A loss leads to the clinic or cafe used last, which can be Candy Town or Scoop's office on the far side of the map. Recommendation: keep.
+6. **For the user, words:**
+
+| Key                                | Speaker                        | Avoidable | Now                                                                                                                                                           | Milder proposal                                                                                                            |
+| ---------------------------------- | ------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `spyder_omnichannel_nurse`         | the nurse, needed for the pass | no        | "If that coward Beaverbrook thinks I'm going to risk my skin looking out for him, with mechanical dragons roaming the office, he's got another thing coming." | "If Beaverbrook thinks I'm going to stay here and look after him, with mechanical dragons roaming the office, he's wrong!" |
+| `spyder_omnichannel1_spyderrookie` | Talbot                         | yes       | "So, how do I apply for the witness protection program? Is there a form or something?"                                                                        | keep                                                                                                                       |
+| `spyder_omnichannel_bettger2`      | Bettger                        | yes       | "Maybe they'll hire us to consult on the post-apocalypse rebrand."                                                                                            | keep                                                                                                                       |
+
+What a builder should know: the Enforcer (Rabbitosaur 35), Schwartz (two at 35) and Tohei (Sludgehog 40) can't be avoided on the way to the pass; William, Bettger, Crane and Dempsey can. After the PC a wild Dark Robo or Xeon-2 of level 30 comes about every 10 steps, on all floors, for good. No one-way doors, no trap found: from each place where a trainer stops, the PC and both stairs can be reached.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
