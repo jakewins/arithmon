@@ -47,6 +47,17 @@ No variable opens or closes a path here. The default state is enough.
 
 - The fights upstairs.
 
+## Decisions needed from the coordinator
+
+From the baselines. Upstream does the first part of each; the recommendation is mine. "Money and party match upstream every time" below then holds for all other cases.
+
+1. **With too little money upstream's game stops with an error**, at all three services: `money_is` always answers "enough", because it takes the number for the name of a variable. Recommendation: the texts that upstream has written for this, and nothing taken.
+2. **Zhu: B at COLD or WARM takes $50 and Zhu never speaks again.** Recommendation: B ends the visit, nothing is paid, Zhu can be asked again.
+3. **Zhu: the first purchase of the game changes the taste twice** and can end at the old one. Recommendation: once, always.
+4. **Xiang: B in the second list loses the technique for $200**, down to a monster with no technique at all; B in the first list costs $200 for nothing. Recommendation: B in either list leaves the monster as it was and costs nothing.
+5. **Xiang: with nothing to learn the text says that a technique was forgotten**, which is untrue. Recommendation: leave the text out.
+6. A monster whose morph was undone asks to morph again at its next level-up. Recommendation: keep.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
