@@ -49,18 +49,24 @@ Upstream's five gym fights took 54 to 203 s. One full fight in the game took 61 
 | B10  | Same (test).                                                                                               |
 | B11  | Same.                                                                                                      |
 
-### How to merge with `wip/moves`
-
-Tried with `git merge`, then types and tests of the battles passed. In the conflicts of `combat/machine.ts` and `data/techniques.ts` take
-the side of `wip/moves`, then:
-
-1. `chooseEnemyTechnique()` becomes `chooseTechnique(monster)` and asks `readyTechniques(monster)`. `resolveTurn` calls it with `this.enemy`.
-2. In `readyTechniques`, `isPlayer ? this.canAfford(t)` becomes `this.paysDarkPower(monster) ? this.canAfford(t)`.
-3. In `attack`, `else if (isPlayer)` before the Dark Power becomes `else if (this.paysDarkPower(attacker))`.
-4. In `attack`, `if (isPlayer) this.foundMoney` becomes `if (isPlayer && !this.isWatched) this.foundMoney`. Else the player gets the money.
-5. In `recharge`, `if (user !== this.player)` becomes `if (!this.paysDarkPower(user))`.
-6. In `startBattle.ts`, `monster.status = []` becomes `monster.status = null`.
-
-`CombatScene.ts` merges by itself. `BagScene.ts` and `generate-monsters.ts` conflict too, but with Route 3 on `main`, not with this story.
-
 Not committed: the inventory, as agreed.
+
+## 2026-12-31: rebased on STORY-0268, and reviewed: PASS
+
+`wip/moves` came to `main` first. The six edits from the builder's notes are in the rebased commit of this story, and the notes are gone.
+
+Checked by the reviewer, before the rebase if not said otherwise:
+
+- `create_npc` drops the old party as upstream, which makes a new character. Of all 614 `add_monster` in the maps' events, none
+  comes before the `create_npc` of the same character in its event, and all but the gym's two are used up by a battle in the same event. So
+  only the gym changes. Billie, Roddick, Marion, Graf, Zoolander and a wild monster were each lost to twice (`qa/lost-battles-test.ts`).
+- Ordinary battles: 2,000 with a fixed row of random numbers (wild, trainer, catch, run, swap, potion, loss) give the same events, sounds, health,
+  XP, prize and Dark Power as on `main`, before and after the rebase.
+- The player's whole session was compared before and after a watched fight, also without a monster. Only the variables of the fight and the points
+  change. A player whose monsters have all fainted is brought away before a fight can start.
+- On the merged code, a fight in the browser with techniques that hold, steal life, poison and find money, and 6,000 simulated fights
+  of random monsters with random techniques: all end, and the player's party, money, bag and Dark Power stay. New test: the
+  money of Gold Digger is not the player's.
+- 60 turns in the browser: 365 s, "Nobody has won!", no point, both healed.
+
+Not checked: the fights at Nimrod and in scoop3 in the game (STORY-0294, STORY-0300), only simulated.

@@ -2,6 +2,7 @@ import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
+import { TECHNIQUES } from "../game/data/techniques";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
 import type { EventContext, EventDef } from "../game/event/types";
@@ -183,6 +184,16 @@ describe("a watched battle", () => {
     if (machine.outcome === "win") {
       expect(machine.endText()).toBe("Chad has won!\nBrad has been defeated!");
     }
+  });
+
+  it("gives the player no money that a fighter finds", () => {
+    const sides = [Monster.spawn("rockat", 35), Monster.spawn("nut", 20)];
+    sides[0].techniques = [TECHNIQUES.goldDigger];
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const { machine, events } = watch([sides[0]], [sides[1]]);
+    vi.restoreAllMocks();
+    expect(events.map(({ message }) => message).join()).toContain("gets $");
+    expect(machine.foundMoney).toBe(0);
   });
 
   it("is a draw after a while if neither can hurt the other", () => {

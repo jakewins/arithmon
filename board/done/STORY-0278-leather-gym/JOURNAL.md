@@ -45,3 +45,15 @@ The rest is STORY-0277.
 
 - One fight was watched in full. For the others the monsters' health, and for most their techniques, were changed to make them short.
 - A fight can take minutes, and nothing ends it early, by decision. `wip/moves` makes it about half as long.
+
+## 2026-12-31: reviewed: PASS
+
+- Two whole fights with nothing shortened, before the rebase on STORY-0268: Chad asked, keys pressed all the time, 104 s; Brad asked, 88 s.
+  On the merged code Chad again with keys, 83 s. Nothing of the player changed.
+- Brad's words are upstream's (`baseline/event/chad-versus-brad`, B1).
+- Map B6: A was pressed against every wall and machine from all 135 tiles. Only the paper and the counter say something.
+- `qa/walkability.ts --live 24`: no differences.
+- Saves without points, taste, gender and bond, on five tiles of the gym and three around its door: the player can walk on. A save after a
+  fight keeps the points, each fighter has one monster after the load, and the next fight gives one point.
+
+For a child: the screen never says which monster is whose. "Chad wants to battle!" names the one at the top, and the names come again at the end. As upstream.

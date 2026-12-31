@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 72 | 26 | 0 | 0 |
-| Events | 2449 | 2314 | 46 | 89 | 0 |
+| Maps | 98 | 73 | 25 | 0 | 0 |
+| Events | 2449 | 2316 | 46 | 87 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 44 | 20 | 11 | 12 |
@@ -92,7 +92,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | leather_house1 | matches |  | 6 | 6 / 0 / 0 | matches |  |
 | leather_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | leather_museum | differs |  | 34 | 28 / 6 / 0 | matches |  |
-| leather_gym | differs |  | 21 | 19 / 0 / 2 | matches |  |
+| leather_gym | matches |  | 21 | 21 / 0 / 0 | matches |  |
 | leather_shaft1 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | leather_shaft2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | route3 | differs |  | 77 | 74 / 3 / 0 | matches |  |
@@ -307,7 +307,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
 | set_tuxepedia | matches | 6 | dojo4 | The player only. A wrong label is a warning, not a crash. |
 | set_variable | unverified | 334 | bedroom, paper_scoop, downstairs and 64 more |  |
-| start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | Always the player against one npc. The gym and Nimrod let two npcs fight. |
+| start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
 | transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. |
