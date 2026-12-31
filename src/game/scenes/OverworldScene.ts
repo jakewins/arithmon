@@ -69,7 +69,13 @@ import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame, type SavedLocation } from "../save";
 import { onFocusLost, onSceneEvent } from "../sceneEvents";
 import { onInteractKey } from "../ui/keys";
-import { exitTiles, leaveClosedParts, rescueTile, waysBack } from "../world/rescue";
+import {
+  exitTiles,
+  leaveClosedParts,
+  leaveOmnichannel,
+  rescueTile,
+  waysBack,
+} from "../world/rescue";
 import { updateWander } from "../world/wander";
 import { WalkKeys } from "../world/walkKeys";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
@@ -114,7 +120,7 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
 function placeOfSave(saved: SavedLocation): SavedLocation {
   // Its doors in the town are held back until STORY-0314.
   const isInGarden = saved.mapKey.startsWith("spyder_timber_walledgarden");
-  if (hasSurfboard(session) && !isInGarden) return saved;
+  if (hasSurfboard(session) && !isInGarden) return leaveOmnichannel(saved, session);
   return leaveClosedParts(CUT_OFF_MAPS[saved.mapKey] ?? leavePier(saved), session);
 }
 

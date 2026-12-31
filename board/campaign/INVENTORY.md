@@ -32,9 +32,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 50 | 48 | 0 | 0 |
-| Events | 2449 | 2274 | 124 | 51 | 0 |
-| Doors | 434 | 429 | 1 | 4 | 0 |
+| Maps | 98 | 51 | 47 | 0 | 0 |
+| Events | 2449 | 2278 | 122 | 49 | 0 |
+| Doors | 434 | 431 | 1 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
 | Conditions | 39 | 18 | 8 | 1 | 12 |
@@ -42,7 +42,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 214 | 0 | 1 | 0 |
-| Data of signs and objects | 182 | 177 | 5 | 0 | 0 |
+| Data of signs and objects | 182 | 179 | 3 | 0 | 0 |
 | Cutscenes | 16 | 14 | 1 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -156,7 +156,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | omnichannel1 | matches |  | 19 | 19 / 0 / 0 | matches |  |
 | omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | omnichannel3 | matches |  | 15 | 15 / 0 / 0 | matches |  |
-| omnichannel4 | differs |  | 16 | 12 / 2 / 2 | matches | 2 |
+| omnichannel4 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | radiotower | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | routee | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
@@ -425,8 +425,6 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
 | timber_town | 32,7 | timber_walledgarden1 8,11 | missing | no door here leads there |
 | timber_town | 31,7 | timber_walledgarden1 7,11 | missing | no door here leads there |
-| omnichannel4 | 10,1 | radiotower 2,17 | missing | no door here leads there |
-| omnichannel4 | 11,1 | radiotower 3,17 | missing | no door here leads there |
 
 ## Characters
 
@@ -1959,8 +1957,8 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | omnichannel4 | Note | 2,3 | same data |
 | omnichannel4 | No Pass 2 | 12,1 | same data |
 | omnichannel4 | No Pass 1 | 9,1 | same data |
-| omnichannel4 | Pass 1 | 9,1 | differs |
-| omnichannel4 | Pass 2 | 12,1 | differs |
+| omnichannel4 | Pass 1 | 9,1 | same data |
+| omnichannel4 | Pass 2 | 12,1 | same data |
 | omnichannel4 | Intro 2 | 12,16 | same data |
 | omnichannel4 | Intro 1 | 12,6 | same data |
 | routeb | Sign: Datacenter | 7,6 | same data |

@@ -23,6 +23,24 @@ events:
       - not music_playing music_omnichannel
     actions:
       - play_music music_omnichannel
+  Teleport to Radio Tower:
+    x: 10
+    y: 1
+    conditions:
+      - is char_at player
+      - is has_item player,spyder_pass
+    actions:
+      - transition_teleport player,spyder_radiotower.tmx,2,17,0.3
+      - char_face player,up
+  Teleport to Radio Tower (2):
+    x: 11
+    y: 1
+    conditions:
+      - is char_at player
+      - is has_item player,spyder_pass
+    actions:
+      - transition_teleport player,spyder_radiotower.tmx,3,17,0.3
+      - char_face player,up
   Environment:
     x: 1
     y: 0
@@ -64,6 +82,24 @@ events:
       - not has_item player,spyder_pass
     actions:
       - translated_dialog spyder_omnichannel4_elevator_nopass
+  Pass 1:
+    x: 9
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_pass
+  Pass 2:
+    x: 12
+    y: 1
+    conditions:
+      - is char_facing_tile player
+      - is button_pressed INTERACT
+      - is has_item player,spyder_pass
+    actions:
+      - translated_dialog spyder_omnichannel4_elevator_pass
   Intro 2:
     x: 12
     y: 16
@@ -110,21 +146,3 @@ events:
       - translated_dialog spyder_preintro04
       - change_bg
       - set_variable cut_scenes1:null
-  Pass 1:
-    x: 9
-    y: 1
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-      - is has_item player,spyder_pass
-    actions:
-      - dialog The pass is right but the lift is not ready. Come back another day!
-  Pass 2:
-    x: 12
-    y: 1
-    conditions:
-      - is char_facing_tile player
-      - is button_pressed INTERACT
-      - is has_item player,spyder_pass
-    actions:
-      - dialog The pass is right but the lift is not ready. Come back another day!

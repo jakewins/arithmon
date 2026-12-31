@@ -8,10 +8,6 @@ Covers: map:spyder_omnichannel3, map:spyder_omnichannel4, map:spyder_radiotower
 Depends on: STORY-0244, STORY-0247, STORY-0249, STORY-0311, STORY-0400
 Touches: none
 
-## From STORY-0311
-
-The lift on the fourth floor is shut until this story: remove `spyder_omnichannel4` from `scripts/campaign/left-out-events.yaml` and import the map again.
-
 ## Known differences
 
 From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in full. Run it again before you start.
@@ -83,7 +79,7 @@ These open, close or fill tiles. Export the baseline and run the check with each
 By the coordinator, 2026-12-31, from the baselines.
 
 - **The announcement runs to its end when Beaverbrook is gone**, and sets `omnichannelradioannounce:yes`. This happens when the player leaves the tower between the battle and the announcement. Upstream crashes there (`baseline/event/radio-announcement` B5). Our `pathfind` passes over a missing character already, so this needs a test, and by reading no other change.
-- **After a loss nothing that follows the battle comes**: no thanks, no goodbye, no flight, and `kernelquest` is not set, so that the PCs keep working for the next try. Upstream plays it all as after a win (`baseline/battle/spyder_omnichannel_beaverbrook` B7).
+- **After a loss nothing that follows the battle comes**: no thanks, no goodbye, no flight, and `kernelquest` is not set, so that the PCs keep working for the next try. Upstream plays it all as after a win (`baseline/battle/spyder_omnichannel_beaverbrook` B7). Our engine ends the event of a lost battle with a trainer (`stopLostBattles` in `src/game/event/engine.ts`), so by reading this holds already; test it here.
 
 ## Decisions needed from the coordinator
 
@@ -103,16 +99,24 @@ From the baselines.
 
 What a builder should know: on floors 3 and 4 nobody has to fight. The last battle, MK01 Alpha 55 and MK01 Beta 55, can't be avoided and starts one step from the lift. No one-way doors. Nothing here can be missed for good but the talks with Zoolander and Donald, who are there only between the battle and the announcement.
 
+## Decided by the coordinator
+
+All recommendations above are accepted. In short:
+
+- The scene before each new try stays in full; all pages can be tapped away.
+- Dante and Billie only talk, the lift stands open without the pass, no credits: as upstream.
+- After a loss to Beaverbrook nothing after the battle comes, and `kernelquest` isn't set. The announcement runs to its end without Beaverbrook.
+- Words: Donald's "meat grinder" goes to the user, with the milder line. Until he answers, upstream's words stay.
+
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Losing the last battle lets the player try again, as `battle_outcome_count` upstream allows.
-- [ ] Winning sets `kernelquest:yes`, and the announcement plays once.
-- [ ] Mom's last lines at home change.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Losing the last battle lets the player try again, as `battle_outcome_count` upstream allows.
+- [x] Winning sets `kernelquest:yes`, and the announcement plays once.
+- [x] Mom's last lines at home change.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

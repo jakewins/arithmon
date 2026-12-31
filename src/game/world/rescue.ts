@@ -1,6 +1,6 @@
 import type { Direction, EventDef } from "../event/types";
 import type { SavedLocation } from "../save";
-import type { BattleResult, GameSession } from "../session";
+import { battleCount, type BattleResult, type GameSession } from "../session";
 import {
   DIRECTIONS,
   OPPOSITE,
@@ -180,12 +180,25 @@ const OMNICHANNEL_DOOR: SavedLocation = {
   facing: "down",
 };
 
-/** Omnichannel opens after the hospital's cure, and its lift needs the nurse's pass. */
-function leaveOmnichannel(saved: SavedLocation, { player }: GameSession): SavedLocation {
+/** On this row of the radio tower the last battle starts. */
+const BEAVERBROOK_ROW = 16;
+
+/**
+ * Omnichannel opens after the hospital's cure, and its lift needs the nurse's pass. Nobody saves past Beaverbrook
+ * without a win. The first tower came with the surfboard, so this holds for a save with the board too.
+ */
+export function leaveOmnichannel(
+  saved: SavedLocation,
+  { player, battleResults }: GameSession,
+): SavedLocation {
   const isInStudio = saved.mapKey === "spyder_radiotower";
   if (!isInStudio && !saved.mapKey.startsWith("spyder_omnichannel")) return saved;
   if (player.gameVariables.get("hospitalcure") !== "yes") return OMNICHANNEL_DOOR;
-  if (!isInStudio || player.gameVariables.get("nurse_spyder") === "yes") return saved;
+  const canBeThere =
+    player.gameVariables.get("nurse_spyder") === "yes" &&
+    (saved.tileY > BEAVERBROOK_ROW ||
+      battleCount(battleResults, "spyder_omnichannel_beaverbrook", "won") > 0);
+  if (!isInStudio || canBeThere) return saved;
   return { mapKey: "spyder_omnichannel4", tileX: 10, tileY: 2, facing: "down" };
 }
 

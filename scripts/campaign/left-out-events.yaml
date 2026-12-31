@@ -2502,40 +2502,6 @@ spyder_dryadsgrove:
           - remove_monster ruff_back
           - set_variable returnruff:null
 
-spyder_omnichannel4:
-  Teleport to Radio Tower:
-    because: &lift "Behind it is the last battle, which nobody has played here. A win shuts the PCs until Kernel's quest is done."
-    story: STORY-0312
-  "Teleport to Radio Tower (2)":
-    because: *lift
-    story: STORY-0312
-  Pass 1:
-    because: &plate "It says that the lift works. It does not yet."
-    story: STORY-0312
-    instead:
-      Pass 1:
-        x: 9
-        y: 1
-        conditions:
-          - is char_facing_tile player
-          - is button_pressed INTERACT
-          - is has_item player,spyder_pass
-        actions:
-          - &wait dialog The pass is right but the lift is not ready. Come back another day!
-  Pass 2:
-    because: *plate
-    story: STORY-0312
-    instead:
-      Pass 2:
-        x: 12
-        y: 1
-        conditions:
-          - is char_facing_tile player
-          - is button_pressed INTERACT
-          - is has_item player,spyder_pass
-        actions:
-          - *wait
-
 spyder_datacenter:
   PC2:
     because: "Upstream's Kernel can be fought again and again. Ours is gone after `kernelquest:done`."
