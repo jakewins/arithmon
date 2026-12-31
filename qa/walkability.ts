@@ -15,7 +15,7 @@ import type { Browser, Page } from "@playwright/test";
 import { closedBoxes, tilesOf } from "../scripts/campaign/closedTiles";
 import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
 import { buildCollision } from "../src/game/world/collision";
-import { isShutInWater } from "../src/game/world/water";
+import { isShutDoor } from "../src/game/world/water";
 import {
   type DebugEvent,
   getEvents,
@@ -54,7 +54,7 @@ interface OverworldState {
   blocking: boolean;
   player: { tileX: number; tileY: number; isMoving: boolean; pixelX: number; pixelY: number };
   npcs: { slug: string; tileX: number; tileY: number; wanders: boolean }[];
-  session: { variables: Record<string, string> };
+  session: { variables: Record<string, string>; inventory: { slug: string }[] };
 }
 
 /** `restsAt` is where the player comes to a stop. */
@@ -211,7 +211,6 @@ async function tapArrow(page: Page, map: string, dir: DirKey): Promise<LiveOutco
 }
 
 async function placePlayer(page: Page, map: string, tile: Tile): Promise<void> {
-  const swimming = (await overworldState(page)).session.variables.swimming;
   await page.keyboard.up("Shift"); // no-op key event, so that focus is on the page
   const { mapKey, blocking, scene } = await overworldState(page);
   if (scene !== "OverworldScene" || mapKey !== map || blocking) {
@@ -219,7 +218,8 @@ async function placePlayer(page: Page, map: string, tile: Tile): Promise<void> {
   }
   await page.evaluate(({ x, y }) => window.A!.placePlayer(x, y), tile);
   await page.waitForTimeout(60);
-  if (swimming === undefined) return;
+  const { inventory } = (await overworldState(page)).session;
+  if (!inventory.some(({ slug }) => slug === "surfboard")) return;
   // From the water onto land shuts the water. The baseline has it open.
   await setVariable(page, "swimming", "yes");
   await page.waitForTimeout(40);
@@ -506,7 +506,8 @@ async function runLive(
   const mapFile = path.join("public", "assets", "maps", `${baseline.map}.json`);
   const collision = buildCollision(JSON.parse(fs.readFileSync(mapFile, "utf-8")));
   const isLeftOut = (door: Door) =>
-    mapName(door.to_map) === LEFT_OUT_MAP || isShutInWater(collision, door, mapName(door.to_map));
+    mapName(door.to_map) === LEFT_OUT_MAP ||
+    isShutDoor(collision, door, baseline.map, mapName(door.to_map));
   const jobs: ((page: Page) => Promise<LiveResult>)[] = [
     ...baseline.teleports.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, !isLeftOut(door)),

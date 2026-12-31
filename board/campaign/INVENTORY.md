@@ -32,7 +32,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 54 | 44 | 0 | 0 |
+| Maps | 98 | 53 | 45 | 0 | 0 |
 | Events | 2449 | 2276 | 104 | 69 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
 | candy_hospital3 | differs |  | 13 | 12 / 1 / 0 | matches |  |
-| routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
+| routec | differs |  | 58 | 58 / 0 / 0 | matches |  |
 | dragonscave | matches |  | 42 | 42 / 0 / 0 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
 | omnichannel1 | matches |  | 19 | 19 / 0 / 0 | matches |  |
@@ -379,7 +379,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
-| surfing | differs | Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land; doors in the water to maps that are not ready are shut (SHUT_BY_WATER in world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro. |
+| surfing | differs | Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); doors in the water to and from maps that are not ready are shut, and the door to the Dragon's Cave (world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro. |
 | techniques-of-a-new-monster | differs | The last four it can have learned, as upstream. Noctula and Noctalo have `font` at level 7 and at 28 (db/monster/noctula.yaml, noctalo.yaml), and upstream's is_eligible (tuxemon/monster/moves.py) looks only at the first. So its bats know `font` twice from level 7 to 27. By decision ours have it once there, and keep `rot` up to level 24 (0301). From 28 to 30 both have it twice. |
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. Known, as upstream: a player who loses to Wanda on Route 3 has the rod already, and hears its words of the gift again after winning later. The bag gets one rod only (0422). The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out. |

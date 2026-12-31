@@ -364,11 +364,12 @@ function readLeftOut(slug: string): Record<string, LeftOut> {
   return parse(readFileSync(file, "utf8"))[slug] ?? {};
 }
 
-export function interactablesOf(slug: string): Interactable[] {
+/** `isSwimming`: for a player with the surfboard, by the baseline in the map's folder `swimming`. */
+export function interactablesOf(slug: string, isSwimming = false): Interactable[] {
   const { events } = readCampaignMap(slug, new Map());
-  const dir = join(ROOT, "baseline/map", slug);
+  const dir = join(ROOT, "baseline/map", slug, isSwimming ? "swimming" : "");
   if (!existsSync(join(dir, "reach.json"))) {
-    throw new Error(`${slug} has no walkability baseline. Make one with the baseline skill.`);
+    throw new Error(`${dir} has no walkability baseline. Make one with the baseline skill.`);
   }
   const read = (file: string) => JSON.parse(readFileSync(join(dir, file), "utf8"));
   const walls = read("walkability.json") as WalkabilityBaseline;
@@ -427,6 +428,7 @@ export function interactablesOf(slug: string): Interactable[] {
       : (states[0] ?? (makers.length ? `${npc} comes only in a scene` : `no event makes ${npc}`));
     const isState = state !== undefined && typeof state !== "string";
     const known = isState ? state : (stateFor([], walls.variables) as StoryState);
+    if (isSwimming) known.items.push("surfboard");
     const busy = busyIn(known, npc);
     const standsOn = event.conditions.some((c) => nameOf(c) === "char_at");
     const look = event.conditions.find((c) => nameOf(c) === "char_facing");

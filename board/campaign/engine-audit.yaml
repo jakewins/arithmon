@@ -337,7 +337,7 @@ mechanics:
   surfing:
     {
       status: differs,
-      note: "Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land; doors in the water to maps that are not ready are shut (SHUT_BY_WATER in world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro.",
+      note: "Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); doors in the water to and from maps that are not ready are shut, and the door to the Dragon's Cave (world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro.",
     }
   techniques-of-a-new-monster:
     {

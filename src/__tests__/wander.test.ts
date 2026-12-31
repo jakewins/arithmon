@@ -131,4 +131,18 @@ describe("characters that wander for 20 minutes", () => {
     run(5);
     expect(restTile(bjorn)).not.toEqual({ x: 13, y: 11 });
   });
+
+  // Alpha and Beta of Route C. On land they would stay there in their swimsuits when the water shuts.
+  it("keeps swimmers in the water", () => {
+    const swimmers = [
+      { tileX: 30, tileY: 22, facing: "down", wander: newWander() },
+      { tileX: 30, tileY: 10, facing: "down", wander: newWander() },
+    ] satisfies Wanderer[];
+    const { run, collision } = wanderOn("spyder_routec", swimmers);
+    collision.isWaterOpen = true;
+    const tiles = new Set<string>();
+    run(1200, false, () => swimmers.forEach((swimmer) => tiles.add(keyOf(restTile(swimmer)))));
+    expect(tiles.size).toBeGreaterThan(50);
+    expect([...tiles].filter((key) => !collision.surfable.has(key))).toEqual([]);
+  });
 });

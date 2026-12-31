@@ -18,7 +18,7 @@ import {
 import { exitTiles, rescueTile } from "../game/world/rescue";
 import {
   battleEnvironment,
-  isShutInWater,
+  isShutDoor,
   mayEnterWater,
   settleInWater,
   withoutShutDoors,
@@ -34,9 +34,6 @@ const tiledOf = (map: string) => JSON.parse(read(`maps/${map}.json`)) as TiledMa
 
 const SURF = /Surf|Swim|surfable/;
 const surfEvents = eventsOf("spyder").filter(({ name }) => SURF.test(name));
-
-/** In front of the houses of Paper Town. */
-const LAND = { x: 20, y: 13 };
 
 /** One map with the events of the water, and `extra` ones. */
 function visit(map: string, at: { tileX: number; tileY: number }, extra: EventDef[] = []) {
@@ -194,15 +191,28 @@ describe("surfing", () => {
     }
   });
 
-  it("shuts the doors that stand in the water before a map that is not ready", () => {
-    const events = eventsOf("spyder_paper_town");
-    const collision = buildCollision(tiledOf("spyder_paper_town"));
-    const toRouteC = (some: EventDef[]) => exitTiles(some, (map) => map === "spyder_routec");
-    const [door] = toRouteC(events);
-    expect(isShutInWater(collision, door, "spyder_routec")).toBe(true);
-    expect(isShutInWater(collision, LAND, "spyder_routec")).toBe(false);
-    expect(isShutInWater(collision, door, "spyder_route1")).toBe(false);
-    expect(toRouteC(withoutShutDoors(collision, events))).toEqual([]);
+  it("shuts the doors in the water from and to a map that is not ready", () => {
+    const collision = buildCollision(tiledOf("spyder_routec"));
+    const sea = { x: 0, y: 8 };
+    const isShut = (from: string, to: string, tile = sea) => isShutDoor(collision, tile, from, to);
+    expect(isShut("spyder_routec", "spyder_candy_town")).toBe(true);
+    expect(isShut("spyder_candy_town", "spyder_routec")).toBe(true);
+    expect(isShut("spyder_routec", "spyder_paper_town")).toBe(false);
+    expect(isShut("spyder_routec", "spyder_candy_town", { x: 12, y: 24 })).toBe(false);
+  });
+
+  it("joins Route C with Paper Town, Route 1 and the grove, and nothing else yet", () => {
+    const collision = buildCollision(tiledOf("spyder_routec"));
+    const mapKey = "spyder_routec";
+    const events = withoutShutDoors(collision, eventsOf(mapKey), mapKey);
+    const open = events.flatMap(({ actions }) =>
+      actions.filter(({ type }) => type === "transition_teleport").map(({ args }) => args[1]),
+    );
+    expect([...new Set(open)].sort()).toEqual([
+      "spyder_dryadsgrove.tmx",
+      "spyder_paper_town.tmx",
+      "spyder_route1.tmx",
+    ]);
   });
 });
 
@@ -216,7 +226,7 @@ describe("nobody is stranded", () => {
   it.each(waterMaps)("%s: with the board, each tile has a way out", (map) => {
     const events = eventsOf(map);
     const collision = { ...buildCollision(tiledOf(map)), isWaterOpen: true };
-    const doors = exitTiles(withoutShutDoors(collision, events), isKnownMap);
+    const doors = exitTiles(withoutShutDoors(collision, events, map), isKnownMap);
     const keys = doors.map(({ x, y }) => `${x},${y}`);
     const steps = ourSteps(tiledOf(map) as never, collision);
     expect(traps(steps, reach(steps, keys), keys)).toEqual([]);

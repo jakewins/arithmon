@@ -183,14 +183,6 @@ events:
       - add_monster bigfin,22,spyder_searoutec_sandy,5,10
       - start_battle player,spyder_searoutec_sandy
       - char_talk spyder_searoutec_sandy,post_battle_lose
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is ocean
-    actions:
-      - set_environment ocean
   Environment Night:
     x: 2
     y: 0
@@ -587,3 +579,16 @@ events:
       - is battle_outcome player,won,spyder_searoutec_more
     actions:
       - char_talk spyder_searoutec_more,post_battle_lose
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is ocean
+    actions:
+      - set_environment ocean
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz

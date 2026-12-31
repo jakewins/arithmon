@@ -2,11 +2,12 @@
  * QA: walks up to each sign, object, item and character of a map with real keys, presses the button,
  * and compares what the game says or opens with upstream.
  *
- *   npx tsx qa/interactables.ts <map> [--part 1/3] [--only text] [--out dir]
+ *   npx tsx qa/interactables.ts <map> [--swimming] [--part 1/3] [--only text] [--out dir]
  *
  * It finds them in upstream's events, so one that is missing here fails too. Each is tried from every
  * side that upstream allows, in the story state that its event asks for. A key goes down and repeats
  * as on a real keyboard. `--part` does a share of a big map, `--only` the events with this in their name.
+ * `--swimming` puts the surfboard in the bag and opens the water.
  *
  * It also lists tiles that look like a sign of another map but have no event upstream.
  *
@@ -350,6 +351,7 @@ async function main(): Promise<void> {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
+      swimming: { type: "boolean", default: false },
       part: { type: "string", default: "1/1" },
       only: { type: "string", default: "" },
       out: { type: "string", default: "qa/screenshots/interactables" },
@@ -358,7 +360,9 @@ async function main(): Promise<void> {
   const [map] = positionals;
   if (!map) throw new Error("Usage: npx tsx qa/interactables.ts <map> [--part 1/3]");
   const [part, parts] = values.part.split("/").map(Number);
-  const all = interactablesOf(map).filter(({ name }) => name.includes(values.only));
+  const all = interactablesOf(map, values.swimming).filter(({ name }) =>
+    name.includes(values.only),
+  );
   const things = all.filter((_, i) => i % parts === part - 1);
   fs.mkdirSync(values.out, { recursive: true });
 

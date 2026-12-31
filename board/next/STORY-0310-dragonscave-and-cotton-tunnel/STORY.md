@@ -33,6 +33,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Sets: `cottontunnel_candy`, `cottontunnel_cureall`, `cottontunnel_dung`, `cottontunnel_melee`, `cottontunnel_potion`, `cottontunnel_tea`, `cottontunnelbenden`.
 - Reads from elsewhere: `dragonscavedrokoro`.
 
+## The shut door
+
+STORY-0308 shut the door from Route C, (12,23), which is reached after the cure. When this story is built, take `spyder_dragonscave` out of `SHUT` in `src/game/world/water.ts`, and go through it both ways.
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

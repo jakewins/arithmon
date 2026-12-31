@@ -17,24 +17,33 @@ export const mayEnterWater = ({ player }: GameSession): boolean =>
   player.gameVariables.get("swimming") === "yes";
 
 /**
- * Maps that are not built and checked yet. A door in the water does not lead there until the story named here
- * takes its map out. The doors on land are open.
+ * Maps that are not built and checked yet. No door in the water leads there or away from there, until the story
+ * named here takes its map out. The doors on land are open.
  */
 const SHUT_BY_WATER = [
   "spyder_candy_town", // STORY-0303
-  "spyder_routec", // STORY-0308
   "spyder_routee", // STORY-0313
 ];
 
-/** Is a door on this tile shut because it leads over the water to a map that is not ready? */
-export const isShutInWater = (collision: Collision, tile: Tile, mapKey: string): boolean =>
-  SHUT_BY_WATER.includes(mapKey) && isSwimmable(collision, tile);
+/** The same, but no door leads there at all. */
+const SHUT = [
+  "spyder_dragonscave", // STORY-0310
+];
 
-/** The events without the doors that are shut in the water. */
-export const withoutShutDoors = (collision: Collision, events: EventDef[]): EventDef[] =>
+/** Is the door from map `from` to map `to` on this tile still shut? */
+export const isShutDoor = (collision: Collision, tile: Tile, from: string, to: string): boolean =>
+  SHUT.includes(to) ||
+  ([from, to].some((map) => SHUT_BY_WATER.includes(map)) && isSwimmable(collision, tile));
+
+/** The events of a map without its doors that are still shut. */
+export const withoutShutDoors = (
+  collision: Collision,
+  events: EventDef[],
+  mapKey: string,
+): EventDef[] =>
   events.filter((event) => {
-    const [door] = exitTiles([event], (mapKey) => SHUT_BY_WATER.includes(mapKey));
-    return !door || !isSwimmable(collision, door);
+    const [door] = exitTiles([event], () => true);
+    return !door || !exitTiles([event], (to) => isShutDoor(collision, door, mapKey, to)).length;
   });
 
 /**
