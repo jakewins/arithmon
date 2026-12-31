@@ -65,9 +65,22 @@ describe("a save in the mansion", () => {
       expect(leaveClosedParts(saved, session)).toMatchObject(atOldDoor);
       note("spyder_routea_koan", "lost");
       expect(leaveClosedParts(saved, session)).toMatchObject(atOldDoor);
-      // Nobody comes to today's mansion without this win.
+      note("spyder_route3_twig", "won");
+      expect(leaveClosedParts(saved, session)).toMatchObject(atOldDoor);
       note("spyder_routea_koan", "won");
       expect(leaveClosedParts(saved, session)).toBe(saved);
     },
   );
+
+  // A save from the old Route A can go on behind Koan.
+  it.each([
+    "spyder_routea_rosy",
+    "spyder_mansion_lucy",
+    "spyder_basement_catholi",
+    "spyder_top_jackson",
+  ])("stays there after a win over %s, without one over Koan", (opponent) => {
+    const saved = { mapKey: "spyder_mansion", tileX: 9, tileY: 8, facing: "up" };
+    note(opponent, "won");
+    expect(leaveClosedParts(saved, session)).toBe(saved);
+  });
 });

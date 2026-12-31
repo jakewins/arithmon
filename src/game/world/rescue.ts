@@ -97,20 +97,23 @@ const OLD_MANSION_DOOR: SavedLocation = {
   facing: "down",
 };
 
+/** The trainers of Route A and of today's mansion. The old maps had none. */
+const TRAINERS_BY_THE_MANSION = /^spyder_(routea|mansion|basement|top)_/;
+
 /**
- * The first mansion stood on Route 3. Today's is behind Route A, where nobody gets past Koan without a win. Who did
- * not beat Koan goes back to Route 3, not to a place far too hard for them.
+ * The first mansion stood on Route 3. Today's is behind Route A and its trainers. Who never won there goes back to
+ * Route 3, not to a place far too hard for them.
  */
 function leaveOldMansion(saved: SavedLocation, results: BattleResult[]): SavedLocation {
-  const hasPassedKoan = results.some(
-    ({ opponent, outcome }) => opponent === "spyder_routea_koan" && outcome === "won",
+  const hasWonNearby = results.some(
+    ({ opponent, outcome }) => outcome === "won" && TRAINERS_BY_THE_MANSION.test(opponent),
   );
-  return saved.mapKey.startsWith("spyder_mansion") && !hasPassedKoan ? OLD_MANSION_DOOR : saved;
+  return saved.mapKey.startsWith("spyder_mansion") && !hasWonNearby ? OLD_MANSION_DOOR : saved;
 }
 
 /**
- * Where an old save goes on. In Flower City, the north west with Nimrod and the yard of the dojo open late in the
- * story. The old map had no walls there, so an old save can be inside, from where the only way leads to Timber Town.
+ * Where an old save goes on. In Flower City, Nimrod's north west and the dojo's yard open late in the story. The old
+ * map had no walls there, and the only way from inside leads to Timber Town.
  */
 export function leaveClosedParts(
   saved: SavedLocation,
