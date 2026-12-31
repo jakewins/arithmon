@@ -11,32 +11,22 @@
 
 import { Scene } from "phaser";
 import { debugBridge, type DebugStateProvider } from "../debug";
-import { SCREEN_W, SCREEN_H } from "../screen";
 import type { MonsterStatsSnapshot } from "../model/Monster";
 import { onMenuKey } from "../ui/keys";
+import { addPurpleBox, BOX_TILE as TILE } from "../ui/purpleBox";
 import { addText, NAME, SMALL, SMALL_HEADING } from "../ui/textStyle";
 
 const CURSOR_CHAR = "▶";
 
-// Panel chrome — centered cream rectangle with a dark border, matching the
-// general aesthetic of upstream's `bg_missions` PygameMenu theme. We don't
-// have a 9-slice asset for the level-up panel, so two stacked rectangles
-// (border + fill) is the simplest faithful approximation.
-const PANEL_W = 132;
-const PANEL_H = 116;
-const PANEL_X = Math.round((SCREEN_W - PANEL_W) / 2);
-const PANEL_Y = Math.round((SCREEN_H - PANEL_H) / 2);
-const BORDER_COLOR = 0x8a7355;
-const FILL_COLOR = 0xf7efd9;
-const BORDER_THICKNESS = 2;
-
-// Stat row layout. Three columns: left-justified LABEL, right-justified OLD,
-// then "→ NEW (+DELTA)" starting at a fixed X so arrows line up vertically.
-// Upstream renders these in a monospaced font; ours is proportional Pizel so
-// we pick column anchors that fit the longest row ("ARMOUR: 145 → 154 (+9)").
-const ROW_X_LABEL = PANEL_X + 12;
-const ROW_X_OLD_RIGHT = PANEL_X + 78; // right-edge of OLD column
-const ROW_X_ARROW = PANEL_X + 82; // "→ NEW (+DELTA)"
+/** Upstream's place and size, from baseline/ui/battle-screen B17. The battle's text stays in view below it. */
+const BOX = { x: 58, y: 6, w: 140, h: 108 };
+const CENTER_X = BOX.x + BOX.w / 2;
+/** Two light rows of pixels after two white ones. They fade towards the bottom, from one color to the other. */
+const LINE_COLORS = [
+  [201, 234, 236],
+  [252, 254, 254],
+];
+const LINE_PITCH = 4;
 const ROW_PITCH = 9;
 
 /** Display order + label mapping. Alphabetical per upstream screenshot. */
@@ -82,51 +72,26 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
   }
 
   create() {
-    // Dim parent — lighter than MonsterInfoScene (0.6 vs 0.85) so the live
-    // combat-end frame still shows through the way upstream's panel does.
-    this.add.rectangle(0, 0, SCREEN_W, SCREEN_H, 0x000000, 0.6).setOrigin(0, 0).setDepth(0);
-
-    // Panel chrome: outer border rect then inner cream fill rect.
-    this.add
-      .rectangle(PANEL_X, PANEL_Y, PANEL_W, PANEL_H, BORDER_COLOR)
-      .setOrigin(0, 0)
-      .setDepth(1);
-    this.add
-      .rectangle(
-        PANEL_X + BORDER_THICKNESS,
-        PANEL_Y + BORDER_THICKNESS,
-        PANEL_W - BORDER_THICKNESS * 2,
-        PANEL_H - BORDER_THICKNESS * 2,
-        FILL_COLOR,
-      )
-      .setOrigin(0, 0)
-      .setDepth(2);
-
-    // Header rows: monster name (centered, NAME style) + `Lv.X → Lv.Y`.
-    addText(this, PANEL_X + PANEL_W / 2, PANEL_Y + 8, this.monsterName.toUpperCase(), NAME)
-      .setOrigin(0.5, 0)
-      .setDepth(5);
-    addText(
-      this,
-      PANEL_X + PANEL_W / 2,
-      PANEL_Y + 22,
-      `Lv.${this.startLevel} → Lv.${this.endLevel}`,
-      SMALL_HEADING,
-    )
-      .setOrigin(0.5, 0)
-      .setDepth(5);
-
-    // Six stat rows — alphabetical (ARMOUR, DODGE, HP, MELEE, RANGED, SPEED).
-    const tableTop = PANEL_Y + 38;
-    for (let i = 0; i < STAT_ROWS.length; i++) {
-      this.renderStatRow(tableTop + i * ROW_PITCH, STAT_ROWS[i].label, STAT_ROWS[i].key);
+    addPurpleBox(this, BOX.x, BOX.y, BOX.w, BOX.h);
+    const inner = { x: BOX.x + TILE, w: BOX.w - 2 * TILE, bottom: BOX.y + BOX.h - TILE };
+    const top = BOX.y + TILE + 2;
+    for (let y = top; y < inner.bottom; y += LINE_PITCH) {
+      const share = (y - top) / (inner.bottom - top);
+      const [r, g, b] = LINE_COLORS[0].map((from, i) => from + (LINE_COLORS[1][i] - from) * share);
+      const color = (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b);
+      this.add.rectangle(inner.x, y, inner.w, 2, color).setOrigin(0);
     }
 
-    // OK affordance — chevron + label, slightly highlighted by being on its
-    // own row near the bottom of the panel. Auto-selected; ENTER/SPACE confirm.
-    const okY = PANEL_Y + PANEL_H - 14;
-    addText(this, PANEL_X + PANEL_W / 2 - 14, okY, CURSOR_CHAR, SMALL).setDepth(5);
-    addText(this, PANEL_X + PANEL_W / 2 - 4, okY, "OK", SMALL_HEADING).setDepth(5);
+    const line = (y: number, text: string, style = SMALL) =>
+      addText(this, CENTER_X, BOX.y + y, text, style).setOrigin(0.5, 0);
+    line(11, this.monsterName.toUpperCase(), NAME);
+    line(22, `Lv.${this.startLevel} → Lv.${this.endLevel}`, SMALL_HEADING);
+    STAT_ROWS.forEach(({ key, label }, i) => {
+      const [before, after] = [this.oldStats[key], this.newStats[key]];
+      const sign = after > before ? "+" : "";
+      line(34 + i * ROW_PITCH, `${label}: ${before} → ${after} (${sign}${after - before})`);
+    });
+    line(91, `${CURSOR_CHAR} OK`, SMALL_HEADING);
 
     this.stopKeys = onMenuKey(this, (key) => {
       if (key === "confirm" || key === "back") this.dismiss();
@@ -157,17 +122,6 @@ export class LevelUpPopupScene extends Scene implements DebugStateProvider {
         endLevel: this.endLevel,
       },
     };
-  }
-
-  private renderStatRow(y: number, label: string, key: keyof MonsterStatsSnapshot) {
-    const oldVal = this.oldStats[key];
-    const newVal = this.newStats[key];
-    const delta = newVal - oldVal;
-    const sign = delta > 0 ? "+" : "";
-
-    addText(this, ROW_X_LABEL, y, `${label}:`, SMALL).setDepth(5);
-    addText(this, ROW_X_OLD_RIGHT, y, `${oldVal}`, SMALL).setOrigin(1, 0).setDepth(5);
-    addText(this, ROW_X_ARROW, y, `→ ${newVal} (${sign}${delta})`, SMALL).setDepth(5);
   }
 
   private dismiss() {

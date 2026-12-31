@@ -9,6 +9,7 @@
  *
  * Exit code: 0 no faults, 1 faults, 2 the check did not run.
  */
+import type { CombatScene } from "../src/game/scenes/CombatScene";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
@@ -507,7 +508,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
   battle: async (t) => {
     await t.richGame();
     await startBattle(t);
-    await lookAtOpening(t);
+    await lookAtText(t, "start");
     await untilMenu(t);
     await t.look("menu");
     await t.press("Enter");
@@ -561,8 +562,8 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
     await t.press("ArrowDown", "ArrowDown", "Enter");
     // Each message of a turn stays for some seconds.
     for (let i = 0; i < 6; i++) {
-      await t.look(`message-${i + 1}`);
-      await t.page.waitForTimeout(450);
+      await lookAtText(t, `message-${i + 1}`);
+      await t.page.waitForTimeout(900);
     }
     await untilFaint(t);
     await t.look("party-after-faint");
@@ -743,15 +744,16 @@ async function untilFaint(t: Tour): Promise<void> {
   throw new Error("the monster does not faint");
 }
 
-/** Waits until all have slid into the picture, and keeps the first text there for a look. */
-async function lookAtOpening(t: Tour): Promise<void> {
+/** Looks at a text of the battle once it is complete and nobody moves. It stays there for the look. */
+async function lookAtText(t: Tour, name: string): Promise<void> {
   await t.page.waitForFunction(() => {
-    const { tweens, time } = window.A!.getActiveScene()!.scene.get("CombatScene");
-    if (tweens.getTweens().length > 0) return false;
-    time.paused = true;
+    const battle = window.A!.getActiveScene()!.scene.get("CombatScene") as CombatScene;
+    if (battle.tweens.getTweens().length > 0) return false;
+    battle.time.paused = true;
+    battle["messageText"].finish();
     return true;
   });
-  await t.look("start");
+  await t.look(name);
   await t.page.evaluate(() => {
     window.A!.getActiveScene()!.scene.get("CombatScene").time.paused = false;
   });

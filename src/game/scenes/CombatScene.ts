@@ -17,6 +17,8 @@ import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { BattlePlate, loadBattlePlates, PartyTray, type Side } from "../ui/battlePlate";
+import { addPurpleBox, BOX_EDGE } from "../ui/purpleBox";
+import { TypedText } from "../ui/typedText";
 import { BattleStage, STAGE } from "../ui/battleStage";
 import {
   fighterArt,
@@ -43,8 +45,6 @@ const BOX_H = 36;
 const BOX_Y = HEIGHT - BOX_H;
 const DP_PIP_SIZE = 4;
 const DP_PIP_GAP = 1;
-const BORDER_TEXTURE = "dialog-border";
-const BORDER_SLICE = 3;
 
 // Bottom-band split: action menu is a fixed 102×36 rect bottom-right,
 // prompt panel takes the remaining left portion (154×36).
@@ -53,14 +53,20 @@ const LEFT_W = WIDTH - RIGHT_W;
 
 const PLAYER_HUD_X = 145;
 const PLAYER_HUD_Y = 45;
-const PAD_X = 4;
-const PAD_Y = 1;
+const PAD_X = BOX_EDGE + 1;
+/** The letters start 2 pixels below the top of their text. */
+const PAD_Y = BOX_EDGE - 2;
 const OPTION_H = 10;
-/** Keeps the last letters of a list off its frame. */
-const LIST_BOTTOM = 3;
+/** Lines of text in the 26 pixels inside the box: three of them fit. */
+const LINE_H = 9;
+/** The height of a line of SMALL text without spacing. */
+const TEXT_H = 11;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
+
+/** The last text of a battle stays this long. */
+const END_MS = 2000;
 
 /** When the panel comes: with a wild monster, or after the people have left. */
 const plateDelay = (isWild: boolean) => (isWild ? 300 : 1900);
@@ -88,6 +94,11 @@ function readingTime({ type, message }: CombatEvent): number {
       return 2000;
     case "xp_gain":
       return 2000 + 20 * message.length;
+    // About as long as their animations.
+    case "capture_shake":
+    case "capture_success":
+    case "capture_fail":
+      return 1000;
     default:
       return 3000;
   }
@@ -104,7 +115,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private standing!: Record<Side, Monster>;
   /** The monsters that have left the picture. */
   private gone = new Set<Monster>();
-  private messageText!: Phaser.GameObjects.Text;
+  private messageText!: TypedText;
   private dpPips: Phaser.GameObjects.Rectangle[] = [];
   private trays: PartyTray[] = [];
   private environment = "grass";
@@ -185,8 +196,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         });
       }
     }
-    if (!this.textures.exists(BORDER_TEXTURE)) {
-      this.load.image(BORDER_TEXTURE, "assets/ui/dialog-border.png");
+    if (!this.textures.exists("borders")) {
+      this.load.image("borders", "assets/ui/borders/borders.png");
     }
 
     loadItemPictures(
@@ -323,66 +334,26 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     // --- Two-panel bottom bar ---
     // Left panel: prompt/message area (154×36, bottom-left).
-    this.leftBorder = this.add.nineslice(
-      LEFT_W / 2,
-      BOX_Y + BOX_H / 2,
-      BORDER_TEXTURE,
-      undefined,
-      LEFT_W,
-      BOX_H,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.leftBorder.setDepth(100);
-
+    this.leftBorder = addPurpleBox(this, 0, BOX_Y, LEFT_W, BOX_H).setDepth(100);
     // Right panel: action menu (102×36, bottom-right) — fixed size and
     // anchor per upstream combat_menus.py.
-    this.rightBorder = this.add.nineslice(
-      LEFT_W + RIGHT_W / 2,
-      BOX_Y + BOX_H / 2,
-      BORDER_TEXTURE,
-      undefined,
-      RIGHT_W,
-      BOX_H,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.rightBorder.setDepth(100);
-
-    // Floating techniques popup — initial geometry is just a placeholder;
-    // buildTechLabels resizes it to fit the current monster's move list.
-    // Hidden by default; only visible while menuMode === "techniques".
-    this.techPopupBorder = this.add.nineslice(
-      WIDTH - RIGHT_W / 2,
-      BOX_Y - (OPTION_H * 3 + PAD_Y * 2) / 2,
-      BORDER_TEXTURE,
-      undefined,
-      RIGHT_W,
-      OPTION_H * 3 + PAD_Y * 2,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-      BORDER_SLICE,
-    );
-    this.techPopupBorder.setDepth(100);
+    this.rightBorder = addPurpleBox(this, LEFT_W, BOX_Y, RIGHT_W, BOX_H).setDepth(100);
+    // `buildTechLabels` gives it its place and size.
+    this.techPopupBorder = addPurpleBox(this, LEFT_W, 0, RIGHT_W, BOX_H).setDepth(100);
     this.techPopupBorder.setVisible(false);
 
     // Message text in left panel. SMALL keeps the "What will X do?" prompt
     // on a single line inside the 154 px wide bottom-left panel.
-    this.messageText = addText(this, PAD_X, BOX_Y + PAD_Y, "", withWrap(SMALL, LEFT_W - PAD_X * 2));
+    this.messageText = new TypedText(this, PAD_X, BOX_Y + PAD_Y, {
+      ...withWrap(SMALL, LEFT_W - PAD_X * 2),
+      lineSpacing: LINE_H - TEXT_H,
+    });
     this.messageText.setDepth(101);
 
     // --- Attack info card (bottom-left panel during technique selection) ---
     // Layout: name on top, then a 2x2 grid of {accuracy,range},{power,cost}.
     // Created hidden; renderInfoCard toggles visibility.
-    // Info-card layout: name on top, then accuracy, then range pill + power,
-    // then cost. SMALL gives us ~7 px per row which packs cleanly into the
-    // 36 px-tall band (4 rows × ~8 px = 32 px).
-    const infoRowH = 10;
+    const infoRowH = LINE_H;
     const infoX = PAD_X;
     const infoY = BOX_Y + PAD_Y;
     this.infoCardName = addText(this, infoX, infoY, "", SMALL);
@@ -456,8 +427,11 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.stopKeys = onMenuKey(this, (key) => this.handleKey(key));
   }
 
-  /** Keys count only while a menu is open, so a quick second press cannot spend another turn. */
+  /** Without a menu, a press only completes the text, so a quick second press cannot spend another turn. */
   private handleKey(key: MenuKey) {
+    if (this.menuMode === "hidden" && (key === "confirm" || key === "back")) {
+      this.messageText.finish();
+    }
     if (!["main", "techniques"].includes(this.menuMode)) return;
     if (key !== "back") playSound("sound_menu_select");
     switch (this.menuMode) {
@@ -557,7 +531,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     // As upstream, a text has the whole width while there is no menu.
     const leftW = mode === "main" || mode === "techniques" ? LEFT_W : WIDTH;
-    this.leftBorder.setSize(leftW, BOX_H).setX(leftW / 2);
+    this.leftBorder.setSize(leftW, BOX_H);
     this.messageText.setWordWrapWidth(leftW - PAD_X * 2);
     this.rightBorder.setVisible(leftW === LEFT_W);
 
@@ -717,13 +691,13 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const PIP_TEXT_GAP = 4;
     const contentW = Math.ceil(widestChars * 6) + 10 + PAD_X * 2 + maxPipsWidth + PIP_TEXT_GAP;
     const popupW = Math.max(RIGHT_W, Math.min(contentW, WIDTH - 4));
-    const popupH = lineCount * OPTION_H + PAD_Y * 2 + LIST_BOTTOM;
+    const popupH = lineCount * OPTION_H + PAD_Y + BOX_EDGE + 1;
     const popupRight = WIDTH;
     const popupX = popupRight - popupW;
     const popupY = BOX_Y - popupH;
 
     this.techPopupBorder.setSize(popupW, popupH);
-    this.techPopupBorder.setPosition(popupX + popupW / 2, popupY + popupH / 2);
+    this.techPopupBorder.setPosition(popupX, popupY);
 
     // Origin for technique row content (after popup's left padding + cursor gutter)
     this.techPopupOriginX = popupX + PAD_X + 8;
@@ -908,12 +882,12 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     // story.
     const pipBlockWidth = tech.dpCost * (DP_PIP_SIZE + DP_PIP_GAP) - DP_PIP_GAP;
     const pipOriginX = LEFT_W - PAD_X - pipBlockWidth;
-    const pipOriginY = BOX_Y + PAD_Y;
+    const pipOriginY = BOX_Y + BOX_EDGE + 1;
     this.infoCardPips = this.drawFilledDpPips(pipOriginX, pipOriginY, tech.dpCost);
 
-    const iconY = BOX_Y + PAD_Y + 20;
+    const iconY = BOX_Y + PAD_Y + 2 * LINE_H;
     this.infoCardIcons = [
-      addRangeLabel(this, PAD_X, iconY, tech.range).setDepth(101),
+      addRangeLabel(this, PAD_X, iconY + 1, tech.range).setDepth(101),
       ...tech.types.map((type, i) =>
         addElementIcon(
           this,
@@ -1135,7 +1109,9 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.playerPlate.follow(player);
     this.enemyPlate.follow(enemy);
     if (event.message === "") return;
-    this.messageText.setText(event.message);
+    // What Dark Power costs is there to read at once.
+    if (event.type === "dp_drain") this.messageText.setText(event.message);
+    else this.messageText.type(event.message, readingTime(event));
     this.updateDpPips();
   }
 
@@ -1394,7 +1370,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private showEndMessage() {
     const { outcome, prize, foundMoney, turns } = this.machine;
     const text = this.machine.endText();
-    if (text) this.messageText.setText(text);
+    if (text) this.messageText.type(text, END_MS);
     session.player.money += foundMoney + (outcome === "win" ? prize : 0);
     this.machine.leaveBattle();
 
@@ -1402,7 +1378,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.data.set("outcome", outcome);
     this.data.set("turns", turns);
 
-    this.time.delayedCall(text ? 2000 : 0, () => this.returnToOverworld());
+    this.time.delayedCall(text ? END_MS : 0, () => this.returnToOverworld());
   }
 
   private returnToOverworld() {
