@@ -87,5 +87,4 @@ By another agent, in a trial merge with wip/radiotower.
 
 - `OverworldScene.ts`: `TIMBER_TOWN_BANK`, `isInGarden` and the two garden lines of `CUT_OFF_MAPS` go. The line `spyder_routee` stays. `placeOfSave`: `const place = leaveWalledGarden(saved, session);`, with the
   board `return leaveOmnichannel(place, session);`, without it as here. Import both.
-- `water.ts`: neither `spyder_routec` nor `spyder_routee` stays in `SHUT_BY_WATER`.
-- `surfing.test.ts`, "shuts the doors in the water": no longer true for Route E. Take `spyder_candy_town` in its place, which is shut until STORY-0303. All 2321 tests pass so.
+- `water.ts` and `surfing.test.ts` merge by themselves with 881edaa4: only Candy Town stays in `SHUT_BY_WATER`.
