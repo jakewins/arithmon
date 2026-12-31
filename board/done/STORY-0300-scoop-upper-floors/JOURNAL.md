@@ -90,3 +90,8 @@ Nothing was changed.
 | `..._arachne_flashback1` | Nash, tape    | yes       | "With these manacles, even the strongest tuxemon won't be able to break free from the containment unit."   | "With this cage, even the strongest tuxemon won't be able to get out."                 |
 | `..._arachne_flashback3` | Nash, tape    | yes       | "As long as we keep the tuxemon locked up tight in these Restraints, the disease won't be going anywhere." | "As long as the sick tuxemon stay in here, nobody else gets sick."                     |
 | `..._arachne_flashback8` | Arachne, tape | yes       | "And I don't really care about your little tuxemon problem. These Restraints are mine now."                | "And that is not my problem. These Restraints are mine now."                           |
+
+## 2026-12-31: review passed
+
+See `QA.md`. Rebased on `main` with the tunnel and surfing. Correction to "Nobody is trapped": after Arachne's battle the way to the door is not shut. The player can walk round past the landrace,
+here and upstream, both played.

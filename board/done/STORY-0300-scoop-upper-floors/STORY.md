@@ -94,7 +94,7 @@ What a builder should know, and what follows from the place to wake: a weak part
 - [x] On the tape Arachne fights Reese, and the player is hidden during it and visible after.
 - [x] Each animal can be fought once, whether caught, beaten or fled from.
 - [x] Beating Arachne opens Mom's surfboard scene.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 - [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

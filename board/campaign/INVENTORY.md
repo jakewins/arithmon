@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 59 | 39 | 0 | 0 |
-| Events | 2449 | 2275 | 102 | 72 | 0 |
+| Maps | 98 | 57 | 41 | 0 | 0 |
+| Events | 2449 | 2267 | 112 | 70 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -41,9 +41,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 20 | 8 | 12 | 0 | 0 |
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 210 | 0 | 5 | 0 |
-| Data of signs and objects | 182 | 177 | 4 | 1 | 0 |
-| Cutscenes | 16 | 14 | 0 | 2 | 0 |
+| Trainer parties | 215 | 212 | 0 | 3 | 0 |
+| Data of signs and objects | 182 | 178 | 4 | 0 | 0 |
+| Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
 | Items | 73 | 73 | 0 | 0 | 0 |
@@ -126,9 +126,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | timber_cafe | differs |  | 14 | 12 / 2 / 0 | matches |  |
 | timber_house | differs |  | 5 | 3 / 2 / 0 | matches |  |
 | scoop1 | matches |  | 27 | 27 / 0 / 0 | matches |  |
-| scoop2 | matches |  | 10 | 10 / 0 / 0 | matches |  |
-| scoop3 | differs |  | 15 | 12 / 1 / 2 | matches |  |
-| scoop4 | matches |  | 31 | 31 / 0 / 0 | matches |  |
+| scoop2 | differs |  | 10 | 7 / 3 / 0 | matches |  |
+| scoop3 | differs |  | 15 | 14 / 1 / 0 | matches |  |
+| scoop4 | differs |  | 31 | 24 / 7 / 0 | matches |  |
 | tunnel | differs |  | 26 | 24 / 2 / 0 | matches |  |
 | tunnel_below | differs |  | 18 | 18 / 0 / 0 | matches |  |
 | route6 | matches |  | 59 | 59 / 0 / 0 | matches |  |
@@ -978,8 +978,8 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_scoop_alyssa | scoop3 | possessun:40 | matches |
 | spyder_scoop_taggart | scoop3 | elofly:30 elowind:35 lapinou:30 | matches |
 | spyder_scoop_donald | scoop3 | birdling:35 pigabyte:35 zunna:35 | matches |
-| spyder_scoop_arachne | scoop3 | cardiwing:35 spighter:35 abesnaki:35 | missing |
-| spyder_scoop_reese | scoop3 | rockat:35 | missing |
+| spyder_scoop_arachne | scoop3 | cardiwing:35 spighter:35 abesnaki:35 | matches |
+| spyder_scoop_reese | scoop3 | rockat:35 | matches |
 | spyder_scoop_orba | scoop4 | abesnaki:30 spighter:30 | matches |
 | spyder_scoop_arachne | scoop4 | cardiwing:35 spighter:35 abesnaki:35 | matches |
 | spyder_scoop_weaver | scoop4 | cardiling:30 spighter:30 | matches |
@@ -1922,7 +1922,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | timber_cafe | Talk Barmaid | 1,5 | same data |
 | timber_cafe | Use Computer | 10,3 | same data |
 | timber_cafe | Use Computer Kernel | 10,3 | same data |
-| scoop3 | Intro | 10,3 | missing |
+| scoop3 | Intro | 10,3 | same data |
 | candy_town | Mart Sign | 8,14 | same data |
 | candy_cafe | Talk Barmaid | 1,5 | same data |
 | candy_cafe | Use Computer | 10,3 | same data |
@@ -1990,7 +1990,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | nimrod_room | Enforcers Rapid Response | matches |
 | nimrod_room | FlashBack Zircon and Argon | matches |
 | timber_cafe | Flashback | matches |
-| scoop3 | Watch | missing |
+| scoop3 | Watch | matches |
 | greenwash_level3 | FlashBack Incident | matches |
 | greenwash_level3 | Flashback Dempsey | matches |
 | greenwash_level3 | Flashback Fossilator | matches |

@@ -43,3 +43,7 @@ Nothing was changed. "Avoidable" is about the text on the way through.
 | `spyder_scoop_rubid1` | Rubid | no        | "This is actually the most humane way to keep tuxemon."                                                                                  | "This is actually a very nice way to keep tuxemon."                                                             |
 | `spyder_scoop_berys1` | Berys | yes       | "none of the tuxemon out here are sick - they were all kept in the containment unit."                                                    | "none of the tuxemon out here are sick - those are all upstairs."                                               |
 | `spyder_scoop_lanth2` | Lanth | yes       | "Typical activist troublemaker."                                                                                                         | "Typical troublemaker."                                                                                         |
+
+## 2026-12-31: review passed
+
+See `QA.md`. Rebased on `main` with the tunnel and surfing: `BEHIND_NIMROD` has the maps of both sides. `qa/interactables.ts` now says when a belt leaves no place to stand.
