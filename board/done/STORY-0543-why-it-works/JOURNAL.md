@@ -43,3 +43,7 @@ He meets it at problem 63, 88 or 245 of a new game (median at 97%, 85% and 65% r
 - A whole battle with a problem of this skill, 12 older saves through the Load screen (nothing lost), and `qa/math-keys.ts 1/3` pass.
 - A child has not tried the problems yet.
 - Eight faults put into the generator on purpose were all found by the tests.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). All six kinds stay. Changed: two sentences in `SKILLTREE.md` that still spoke of planned stories and 36 skills.

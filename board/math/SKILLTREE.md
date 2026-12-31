@@ -12,7 +12,7 @@ The source describes `buildsTowards` as "proficiency in one entity supports the 
 
 ## Skills and standards
 
-The game will have 37 skills when all planned stories are done: one for each of the 35 standards that it covers, and two that are a part of a standard.
+The game has 37 skills, and no other is planned: one for each of the 35 standards that it covers, and two that are a part of a standard.
 
 - "Stories with two steps" is a part of 2.OA.A.1. It is a skill of its own since STORY-0536, because it is too steep for a first grader if the very first story within 100 can have two steps.
 
@@ -168,7 +168,7 @@ All 70,000 marked answers are right, except in the 1.OA.B.4 dropdown (1,227 of i
 
 - **A skill opens** when its prerequisites are passed (box 2 once), and stays open. A miss still puts its box back to 0.
 - **Before STORY-0502** a miss closed what depends on the skill, 11 to 17 times per 100 problems. With the full planned tree, the median player at 50% right had not seen every skill after about 3,000 problems. Now it takes about 850. The first grade 2 problem comes after about 27 problems at 80% right.
-- **How often a skill is asked** depends on its box (STORY-0545). A missed skill waits longer than one just answered right, so a child who finds grade 1 hard still gets enough Kindergarten problems. The skills he is learning and the skills he knows each keep a steady part of the problems, however many there are (STORY-0550). This holds for all 36.
+- **How often a skill is asked** depends on its box (STORY-0545). A missed skill waits longer than one just answered right, so a child who finds grade 1 hard still gets enough Kindergarten problems. The skills he is learning and the skills he knows each keep a steady part of the problems, however many there are (STORY-0550). This holds for all 37.
 - **Old saves:** a skill that was asked before stays open. A new skill that comes before one of those starts passed. Other new skills start at box 0.
 
 The simulation asks problems with the game's own priority rule. It assumes the same chance of a right answer for every skill, which is not true of a real child.
