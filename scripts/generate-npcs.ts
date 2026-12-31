@@ -5,6 +5,7 @@
  *
  * Takes each character that board/campaign/inventory.json lists, and those of `OTHER_MAPS`.
  */
+import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NpcDef, NpcSpeech } from "../src/game/data/npcs";
@@ -85,4 +86,5 @@ const lines = [...inventory.catalog.npcs.map((n) => n.slug), ...OTHER_MAPS].sort
   return `  ${JSON.stringify(slug)}: ${JSON.stringify(def)}`;
 });
 writeFileSync(TARGET, `{\n${lines.join(",\n")}\n}\n`);
+execFileSync("npx", ["prettier", "--write", TARGET], { cwd: ROOT });
 console.log(`${lines.length} characters`);

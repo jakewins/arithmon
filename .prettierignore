@@ -1,2 +1,6 @@
 # Upstream's file, byte for byte.
 public/assets/events/spyder.yaml
+
+# Written by scripts/generate-items.ts and scripts/list-maps.ts, in their own layout.
+src/game/data/items.json
+src/game/data/maps.json
