@@ -60,6 +60,11 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `spyder_mansion_basement`: `captainreturns:yes`, `mansion_grandtux:yes`, `mansion_tea:yes`, `mansion_tmiceshield:yes`
 - `spyder_mansion_top`: `mansion_berry:yes`, `mansion_potion:yes`, `mansion_tmubuntu:yes`
 
+## What to build
+
+- When the user has decided about the drinking: bring back `Trigger Flashback` and `Flashback` in the Scoop of Flower City, or keep them out (STORY-0286).
+  Two people in the mansion speak of their "drinking buddy", which is the same question.
+
 ## Baselines to capture
 
 - `baseline/map/spyder_mansion`

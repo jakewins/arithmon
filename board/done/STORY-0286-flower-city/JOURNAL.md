@@ -72,7 +72,7 @@ No open door traps the player.
 | Fact                 | Result                                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------- |
 | center B1 to B3      | Same.                                                                                               |
-| center B4            | The nurse answers. The sign and the computer were not tried here: they are the same in each clinic. |
+| center B4            | The nurse and the computer answer. The sign says nothing, as in each clinic (STORY-0262).           |
 | center B5            | Differs by decision of the user: healing is free. $100 before and after.                            |
 | center B6            | Not played here (STORY-0263).                                                                       |
 | scoop B1 to B4       | Same. The assistant was tried from (3,6) only.                                                      |
@@ -102,3 +102,24 @@ One run of all tests had a failure whose name was not kept, on a very busy machi
 ### For whoever merges
 
 - `wip/route4` has a new entry `spyder_route4` right before `spyder_flower_city` in `left-out-events.yaml`: keep both.
+
+## 2026-12-31: reviewed: PASS
+
+- A pressed toward every wall, counter and thing from the tiles that can be reached, in the city, the clinic, the Scoop and both houses: only what the baselines
+  name answers. That covers center B4, scoop B5, house1 B4 and house2 B6.
+- Center B6: after a loss on Route 4 the player wakes at (6,7) with fainted monsters and can walk.
+- City B14, played: from Route 5 only Route 5 and Nimrod's gate lead on. Behind the gate a guard stands in the way until Tru is beaten.
+- The ten open doors from each side one can come from, tapped and held, and back with the key held.
+- Old saves on 13 tiles of the city and 25 in the other maps: each can walk out. `captainreturns` in the north west stays there, as it should. On the
+  tile of the monk or the guard the player can walk away. A saved YES opens the party once, and NO comes first in the question.
+- The captain asks once in each state, and all five journeys arrive.
+- The failed run of all tests: `trainer-battle.test.ts`, "counts turns fought". Rockitten had random stats and fainted in one turn in about 1 run of 90. Fixed.
+  On a very busy machine seven more tests took longer than 5 s. They have 20 s now.
+
+### Known
+
+- A save in Timber Town, on Route 5 or in Nimrod from the old maps is not moved. From there one gets only to the north west. A load in the north west leads
+  out of it, or a win against Tru. For 0294, 0296 and 0297.
+- Nobody says where the captain is without the flashback, and nobody sends the player to the mansion early in the story. In the mansion two people still speak of their
+  "drinking buddy", which belongs to the same decision of the user.
+- The two events of the flashback now wait for STORY-0289, the mansion, because this story is done.

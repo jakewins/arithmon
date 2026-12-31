@@ -677,10 +677,10 @@ spyder_flower_city:
 spyder_flower_scoop:
   Trigger Flashback:
     because: &drinking "The captain's memory is about drinking. The user has not decided if it stays, gets milder or goes. Nothing else needs it."
-    story: STORY-0286
+    story: STORY-0289
   Flashback:
     because: *drinking
-    story: STORY-0286
+    story: STORY-0289
 
 spyder_dojo1:
   Talk Student1 Money:

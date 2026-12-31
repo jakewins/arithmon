@@ -56,3 +56,14 @@ presses of Space and Enter in a row, which traded nothing.
 - `wip/route4` does not touch these files.
 - For 0291: `check_party_parameter player,stage,...` still finds no monster, because `Monster` has no `stage`. `MONSTERS[slug].stage` has it. I left it, as the
   students of the dojo would then say nothing until that story brings their services back.
+
+## 2026-12-31: reviewed: PASS
+
+- The reviewer took out the rule that the last fighter stays: B7 is upstream's now.
+- All four traders in the browser, with a party of one at 1 HP and a name of its own ("Trade BOBO, level 23, for CONILEAF?"), without the monster, and
+  after a save and a load. With a party of six: two poisoned, one fainted, three Budayes, the cursor around, back, NO, cancel at the question, each
+  with a load after it.
+- The new monsters of levels 7 and 23 were compared with upstream's: same level, experience, techniques, origin and bond, and health in the same
+  range.
+- Space or Enter held for 14 s: nothing opens. Space and Enter mashed for 45 s: nothing is traded. With the arrows too, a trade can happen.
+- Picker B5 (no filter) and trading B5's sounds were not checked in the browser.

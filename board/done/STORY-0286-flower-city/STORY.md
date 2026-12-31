@@ -88,15 +88,15 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [x] Deferred from STORY-0241: facts B1, B3, B4 and B5 of `baseline/npc/spyder_flower_rockitten` pass on the real Flower City map.
 - [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
 - [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [x] Each trade works with the right monster, is refused without it, and happens once.
 - [x] The monk wants the dojo pass and Nimrod's guard wants `dojothrimonster:yes`.
 - [x] Rockitten and Conileaf wander inside their boxes.
 - [x] Backing out of the list of monsters leaves the trade open, and the player can ask again.
 - [x] The captain asks once, also with `seencandy` and without `seentimber`.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator

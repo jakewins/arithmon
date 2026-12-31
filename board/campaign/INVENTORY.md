@@ -32,18 +32,18 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 70 | 28 | 0 | 0 |
-| Events | 2449 | 2313 | 49 | 87 | 0 |
+| Maps | 98 | 69 | 29 | 0 | 0 |
+| Events | 2449 | 2314 | 54 | 81 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 46 | 20 | 9 | 12 |
+| Actions | 87 | 46 | 21 | 8 | 12 |
 | Conditions | 39 | 14 | 9 | 1 | 15 |
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
-| Screens | 23 | 4 | 15 | 4 | 0 |
+| Screens | 23 | 5 | 16 | 2 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
 | Signs and objects | 182 | 177 | 4 | 1 | 0 |
-| Cutscenes | 16 | 15 | 0 | 1 | 0 |
+| Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
 | Items | 73 | 33 | 40 | 0 | 0 |
@@ -99,9 +99,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | wayfarer_inn1 | matches |  | 43 | 43 / 0 / 0 | matches |  |
 | wayfarer_inn2 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | route4 | differs |  | 56 | 55 / 1 / 0 | matches |  |
-| flower_city | differs |  | 74 | 66 / 0 / 8 | matches |  |
+| flower_city | differs |  | 74 | 69 / 5 / 0 | matches |  |
 | flower_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
-| flower_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
+| flower_scoop | differs |  | 7 | 5 / 0 / 2 | matches |  |
 | flower_petshop | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | flower_house1 | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | flower_house2 | matches |  | 7 | 7 / 0 / 0 | matches |  |
@@ -264,7 +264,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | missing | 1 | every map | Not registered. An event that names it breaks. |
-| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | Always takes the first monster. Upstream opens a picker, with an optional filter. |
+| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261). The campaign has no others. If nothing fits, the party does not open. |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
@@ -309,7 +309,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_variable | unverified | 334 | bedroom, paper_scoop, downstairs and 64 more |  |
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either. |
 | teleport_faint | unverified | 1 | every map |  |
-| trading | missing | 8 | flower_city, timber_house, candy_house2 and 1 more | Not registered. An event that names it breaks. |
+| trading | differs | 8 | flower_city, timber_house, candy_house2 and 1 more | Without a trade the event ends, so the player can come back (0261). Upstream goes on and notes a trade. |
 | transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more |  |
@@ -411,10 +411,10 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
 | evolution | missing | states/evolution.py and transition_evolution.py |
 | monster-storage | differs | Deliberate differences: 0248. |
-| monster-picker | missing | states/monster_menu.py as get_player_monster uses it |
+| monster-picker | matches | PickMonsterScene (0261). |
 | phone | differs | The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415). |
 | missions | differs | MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303. |
-| trading | missing | states/transition_trading.py |
+| trading | differs | TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's. |
 | daycare | missing | states/daycare.py |
 
 ## Doors that do not work
@@ -1979,7 +1979,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | paper_rival_downstairs | TV Yes | matches |
 | paper_daycare | FlashBack Billie Grandma | matches |
 | leather_town | Flashback | matches |
-| flower_scoop | Flashback | matches |
+| flower_scoop | Flashback | missing |
 | nimrod_bottom | Flashback Xeon | matches |
 | nimrod_room | Enforcers Rapid Response | matches |
 | nimrod_room | FlashBack Zircon and Argon | matches |
