@@ -661,3 +661,4 @@ events:
       - is battle_outcome player,won,spyder_route6_gunner
     actions:
       - char_talk spyder_route6_gunner,post_battle_lose
+      - pathfind spyder_route6_gunner,28,17
