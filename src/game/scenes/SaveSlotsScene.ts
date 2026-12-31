@@ -155,12 +155,21 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
 
   private chooseSlot(): void {
     playSound(MENU_SOUND);
+    this.readAgain();
     if (!this.canChoose(this.selected)) return;
     const { state } = this.slots[this.selected];
     if (state === "damaged") this.tellCannotOpen();
     else if (this.opened.mode === "load") this.loadSlot();
     else if (state === "empty") this.save();
     else this.ask("overwrite");
+  }
+
+  /** Another tab can have saved since the list opened. Without this, that game would be lost without a question. */
+  private readAgain(): void {
+    const slot = readSlot(SAVE_SLOTS[this.selected]);
+    if (slot.state === this.slots[this.selected].state) return;
+    this.slots[this.selected] = slot;
+    this.drawList();
   }
 
   /** On the save screen the question comes next, on KEEP, so that mashed keys do not lose the game. */
