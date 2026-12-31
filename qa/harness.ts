@@ -404,6 +404,14 @@ export async function setupGame(page: Page, opts: SetupGameOptions = {}): Promis
 /** Launch MathProblemScene with a specific problem, bypassing combat/encounter flow. */
 export async function showProblem(page: Page, problem: PerseusProblem): Promise<void> {
   await page.evaluate((p) => window.A!.showProblem(p), problem);
+  await waitForTaps(page);
+}
+
+/** A problem that just opened, or whose hint just closed, takes no taps for a moment (STORY-0551). */
+export async function waitForTaps(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => (window.A!.getState() as { mathProblem?: { takesTaps: boolean } }).mathProblem?.takesTaps,
+  );
 }
 
 /** Type an answer into the math problem scene via the debug bridge. */

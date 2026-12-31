@@ -47,6 +47,13 @@ const LINE_CHARS = 28;
 /** Above an open dropdown list. */
 const HINT_DEPTH = 20;
 
+/**
+ * A double tap on RECHARGE, or on an open hint, must not answer the problem. The taps of a child are
+ * up to 0.3 s apart, and nobody reads a problem in that time.
+ */
+const DOUBLE_TAP_MS = 300;
+const ANSWER_KEYS = ["Enter", " ", "z"];
+
 /** Shows one problem, grades the answer, then goes back to the scene that opened it. */
 export class MathProblemScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private problem!: PerseusProblem;
@@ -58,6 +65,8 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
   private openHint: number | null = null;
   private nextHint = 0;
   private keyThatClosedHint: string | null = null;
+  /** The first time that is too late for a double tap, by the clock of the key events. */
+  private doubleTapEnd = 0;
   private resolved = false;
   private returnScene = "OverworldScene";
   private injectedProblem: PerseusProblem | null = null;
@@ -138,11 +147,13 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     this.addSubmitButton();
     this.addHints(layout);
 
-    onKeyPress(this, (event) => {
+    const onKey = (event: KeyboardEvent) => {
       // The browser would move the focus out of the game.
       if (event.key === "Tab") event.preventDefault();
       this.handleKey(event);
-    });
+    };
+    onKeyPress(this, onKey, DOUBLE_TAP_MS);
+    this.waitForDoubleTap();
 
     // Feedback text (correct/incorrect). A second line goes above the first.
     this.feedbackText = this.add
@@ -166,6 +177,20 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     });
   }
 
+  update() {
+    // This is for taps with a finger or the mouse, not for keys.
+    this.input.enabled = performance.now() >= this.doubleTapEnd;
+  }
+
+  /** Counts from the next picture, because the player cannot see the change before. */
+  private waitForDoubleTap() {
+    this.doubleTapEnd = Infinity;
+    this.input.enabled = false;
+    this.game.events.once("postrender", () => {
+      this.doubleTapEnd = performance.now() + DOUBLE_TAP_MS;
+    });
+  }
+
   getDebugState(): Record<string, unknown> {
     return {
       mathProblem: {
@@ -173,6 +198,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
         currentAnswer: this.widget.typedText?.() ?? "",
         resolved: this.resolved,
         openHint: this.openHint,
+        takesTaps: this.input.enabled,
         totalHints: this.problem.hints.length,
         returnScene: this.returnScene,
       },
@@ -215,7 +241,10 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     const clickArea = this.add
       .rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0)
       .setInteractive()
-      .on("pointerdown", () => this.closeHint());
+      .on("pointerdown", () => {
+        this.closeHint();
+        this.waitForDoubleTap();
+      });
     // Hides buttons beside a picture, which start above the panel.
     const cover = this.add
       .rectangle(
@@ -283,14 +312,15 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       if (!event.repeat) this.showNextHint();
       return;
     }
-    // A held key that closed the hint must not go on to submit the answer.
-    if (event.repeat && event.key === this.keyThatClosedHint) return;
+    // The key that closed the hint must not go on to submit the answer, held or in a double tap.
+    const isDoubleTap = ANSWER_KEYS.includes(event.key) && event.timeStamp < this.doubleTapEnd;
+    if ((event.repeat || isDoubleTap) && event.key === this.keyThatClosedHint) return;
     this.keyThatClosedHint = null;
     if (this.openHint !== null) {
       this.closeHint();
       this.keyThatClosedHint = event.key;
       // A digit is the start of an answer. Other keys only close the hint.
-      if (!/^[0-9]$/.test(event.key)) return;
+      if (!/^[0-9]$/.test(event.key)) return this.waitForDoubleTap();
     }
     this.widget.handleKey(event);
   }

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import type { ProblemWidget } from "../src/game/data/problems";
+import { waitForTaps } from "./harness";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -143,6 +144,7 @@ export async function playBattle(
         await page.keyboard.press("Enter");
         break;
       case "math":
+        await waitForTaps(page);
         for (const key of answerKeys(view.widget!)) await page.keyboard.press(key);
         played.recharges++;
         break;

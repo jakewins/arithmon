@@ -5,11 +5,12 @@
  *
  * In a slow frame a key can arrive after a menu opened and before it is drawn. This check sends ENTER
  * in just that moment, when each menu opens. Nothing in the menu may be chosen.
- * It also holds the key of RECHARGE down, types a name in one frame, and opens a question in slow frames.
+ * It also holds the key of RECHARGE down, taps twice on RECHARGE and on a hint, types a name in one frame, and opens a question in slow frames.
  */
 import type { Page } from "@playwright/test";
 import type { ProblemWidget } from "../src/game/data/problems";
-import { launchBrowser, openGame, setupGame, showProblem } from "./harness";
+import { SCREEN_W } from "../src/game/screen";
+import { launchBrowser, openGame, setupGame, waitForTaps } from "./harness";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -96,32 +97,81 @@ const HELD: ProblemWidget[] = [
   { type: "number-line", options: { range: [0, 10], step: 1, labelStep: 5, answer: 4 } },
 ];
 
-async function checkHeldKey(page: Page): Promise<void> {
-  const answers = () =>
-    page.evaluate(() => window.A!.events.filter((e) => e.type === "math_problem_answered").length);
+const countAnswers = (page: Page) =>
+  page.evaluate(() => window.A!.events.filter((e) => e.type === "math_problem_answered").length);
+
+/** Does not wait until the problem takes taps. */
+async function openProblem(page: Page, widget: ProblemWidget): Promise<void> {
+  await page.evaluate(
+    (answer) =>
+      window.A!.showProblem({
+        id: "qa-keys",
+        standard: "QA",
+        variant: "qa",
+        question: { content: "What is the answer?", widgets: { answer } },
+        hints: [{ content: "Count on." }],
+      }),
+    widget,
+  );
+}
+
+async function checkHeldKey(page: Page, isDoubleTap: boolean): Promise<void> {
   for (const widget of HELD) {
     await page.evaluate(() => window.A!.clearEvents());
     await page.keyboard.down("Shift"); // Any key first, so that the game has the focus.
     await page.keyboard.up("Shift");
     await page.keyboard.down("Enter");
-    await showProblem(page, {
-      id: "qa-keys",
-      standard: "QA",
-      variant: "qa",
-      question: { content: "What is the answer?", widgets: { answer: widget } },
-      hints: [],
-    });
-    for (let i = 0; i < 8; i++) {
-      await page.waitForTimeout(40);
-      await page.keyboard.down("Enter"); // A repeat.
+    await openProblem(page, widget);
+    if (isDoubleTap) {
+      await page.keyboard.up("Enter");
+      await page.waitForTimeout(200);
     }
-    const whileHeld = await answers();
+    for (let i = 0; i < 10; i++) {
+      await page.waitForTimeout(40);
+      await page.keyboard.down("Enter"); // A repeat, but the first one of a double tap.
+    }
+    const whileHeld = await countAnswers(page);
     await page.keyboard.up("Enter");
     await page.keyboard.press("Enter", TAP);
     await page.waitForTimeout(100);
     check(
-      `${widget.type}: a key from before does not answer, a new press does`,
-      whileHeld === 0 && (await answers()) === 1,
+      `${widget.type}: ${isDoubleTap ? "a double tap" : "a key from before"} does not answer, a new press does`,
+      whileHeld === 0 && (await countAnswers(page)) === 1,
+    );
+    await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
+  }
+}
+
+/** The second tap must not go to what is below the hint. */
+async function checkDoubleTapOnHint(page: Page): Promise<void> {
+  const canvas = (await page.locator("canvas").boundingBox())!;
+  const clickFirstChoice = async () => {
+    const button = "s.children.list.find((o) => o.text === '1').getBounds()";
+    const { centerX, centerY } = await read(
+      page,
+      "MathProblemScene",
+      `(({ centerX, centerY }) => ({ centerX, centerY }))(${button})`,
+    );
+    const zoom = canvas.width / SCREEN_W;
+    await page.mouse.click(canvas.x + centerX * zoom, canvas.y + centerY * zoom, TAP);
+  };
+  const taps = { ENTER: () => page.keyboard.press("Enter", TAP), mouse: clickFirstChoice };
+  for (const [name, tap] of Object.entries(taps)) {
+    await page.evaluate(() => window.A!.clearEvents());
+    await openProblem(page, HELD[0]);
+    await waitForTaps(page);
+    await page.keyboard.press("h", TAP);
+    await page.waitForTimeout(400);
+    await tap();
+    await page.waitForTimeout(150);
+    await tap();
+    const afterDouble = await countAnswers(page);
+    await waitForTaps(page);
+    await tap();
+    await page.waitForTimeout(100);
+    check(
+      `${name} twice on a hint only closes it, a new tap answers`,
+      afterDouble === 0 && (await countAnswers(page)) === 1,
     );
     await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
   }
@@ -221,7 +271,9 @@ async function main() {
     await setupGame(page, { items: [{ slug: "potion", count: 2 }] });
     await page.waitForTimeout(700);
     await checkName(page);
-    await checkHeldKey(page);
+    await checkHeldKey(page, false);
+    await checkHeldKey(page, true);
+    await checkDoubleTapOnHint(page);
     await page.evaluate(() => window.A!.setMonsterHp(0, 1));
     await page.waitForTimeout(300);
     await checkPauseMenu(page);

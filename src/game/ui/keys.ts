@@ -6,21 +6,22 @@ import type { Scene } from "phaser";
  */
 const handled = new WeakSet<KeyboardEvent>();
 
-/** When each scene drew its newest menu, by the clock of the key events. */
-const menuDrawnAt = new WeakMap<Scene, number>();
+/** From when each scene takes keys for its newest menu, by the clock of the key events. */
+const listensFrom = new WeakMap<Scene, number>();
 
 /**
  * Keys count again when the next picture is drawn. Call it when a menu opens: in a slow frame the
  * player may press before the menu is there to see. `onKeyPress` calls it for a new screen.
+ * With `waitMs`, keys count only that long after the picture.
  */
-export function ignoreKeysUntilDrawn(scene: Scene): void {
-  menuDrawnAt.set(scene, Infinity);
-  scene.game.events.once("postrender", () => menuDrawnAt.set(scene, performance.now()));
+export function ignoreKeysUntilDrawn(scene: Scene, waitMs = 0): void {
+  listensFrom.set(scene, Infinity);
+  scene.game.events.once("postrender", () => listensFrom.set(scene, performance.now() + waitMs));
 }
 
 /** The key was pressed before the player could see the menu that it would go to. */
 export function isTooEarly(scene: Scene, event: KeyboardEvent): boolean {
-  return event.timeStamp < (menuDrawnAt.get(scene) ?? 0);
+  return event.timeStamp < (listensFrom.get(scene) ?? 0);
 }
 
 /**
@@ -30,7 +31,11 @@ export function isTooEarly(scene: Scene, event: KeyboardEvent): boolean {
  * Only the first listener in the whole game gets a press, so have one open at a time. Call the
  * returned function as the screen starts to close, because Phaser closes it only later.
  */
-export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void): () => void {
+export function onKeyPress(
+  scene: Scene,
+  handle: (event: KeyboardEvent) => void,
+  waitMs = 0,
+): () => void {
   const pressedHere = new Set<number>();
   const listener = (event: KeyboardEvent) => {
     if (handled.has(event)) return;
@@ -40,7 +45,7 @@ export function onKeyPress(scene: Scene, handle: (event: KeyboardEvent) => void)
     pressedHere.add(event.keyCode);
     handle(event);
   };
-  ignoreKeysUntilDrawn(scene);
+  ignoreKeysUntilDrawn(scene, waitMs);
   const keyboard = scene.input.keyboard!;
   keyboard.on("keydown", listener);
   return () => keyboard.off("keydown", listener);
