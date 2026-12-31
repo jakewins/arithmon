@@ -44,3 +44,7 @@ nobody who came by boat is ever moved. It is also true for players who never too
 | Baseline            | Same     | Differs                                  | Not checked                                                      |
 | ------------------- | -------- | ---------------------------------------- | ---------------------------------------------------------------- |
 | event/captains-boat | B2 to B8 | B1: one list for each state, as decided. | B3: the time was not measured. B8: both notes are left out today |
+
+## 2026-12-31: review passed
+
+See `QA.md`. The flashback in the Scoop is now STORY-0418.

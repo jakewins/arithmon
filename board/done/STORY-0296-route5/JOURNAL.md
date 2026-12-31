@@ -51,3 +51,7 @@ Goliath at level 25 with two helpers depends on the first monster (strong): Agni
 | battle/spyder_route5_goliath | B1 to B6 | B3: with a held key ours stops at (36,9), upstream's walks on |                                                                                                          |
 
 Walkability: no differences. No faults in the draw order. `qa/interactables.ts` could not be used from trees/everything: it looks for the baseline in its own tree.
+
+## 2026-12-31: review passed
+
+See `QA.md`. The held key at Goliath was a fault in our walking, and it is mended.

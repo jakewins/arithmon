@@ -24,17 +24,15 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- When the user has decided about the drinking (from STORY-0289): bring back `Trigger Flashback` and `Flashback` in the Scoop of Flower City, or keep them out for good.
-  Two people in the mansion speak of their "drinking buddy", which is the same question. The words and a milder proposal are in the journal of STORY-0289.
 - Follow `rivergoto` through all five maps. Each destination event sets it to nothing before it leaves.
 
 ## Baselines to capture
 
 - `baseline/event/captains-boat`
 
-## Still open
+## Split off
 
-Only the flashback in the Scoop of Flower City. It waits for the user's answer about the drinking, and its two entries stay in `left-out-events.yaml` until then.
+The flashback in the Scoop of Flower City waits for the user's answer about the drinking: STORY-0418.
 
 ## Out of scope
 
@@ -52,6 +50,6 @@ What a builder should know: mashed confirm keys take the first line and end in P
 
 - [x] Test every pair of towns with each of the three lists. The player lands on the pier and can walk away.
 - [x] Leaving the menu without an answer does nothing.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

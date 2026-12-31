@@ -33,7 +33,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 63 | 35 | 0 | 0 |
-| Events | 2449 | 2286 | 88 | 75 | 0 |
+| Events | 2449 | 2283 | 91 | 75 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 47 | 24 | 5 | 11 |
@@ -68,7 +68,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | bedroom | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | paper_scoop | matches |  | 27 | 27 / 0 / 0 | matches |  |
 | downstairs | matches |  | 12 | 12 / 0 / 0 | matches |  |
-| paper_town | differs |  | 53 | 52 / 1 / 0 | matches |  |
+| paper_town | differs |  | 53 | 51 / 2 / 0 | matches |  |
 | paper_rival_downstairs | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | paper_rival_bedroom | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | paper_rival_office | matches |  | 3 | 3 / 0 / 0 | matches |  |
@@ -120,7 +120,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routed | differs |  | 10 | 9 / 1 / 0 | matches |  |
 | dryadsgrove | differs |  | 102 | 99 / 3 / 0 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
-| timber_town | differs |  | 44 | 41 / 0 / 3 | matches |  |
+| timber_town | differs |  | 44 | 39 / 2 / 3 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | timber_cafe | matches |  | 14 | 14 / 0 / 0 | matches |  |
@@ -273,7 +273,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | modify_monster_bond | differs | 1 | every map | No random amount and no share of the bond. The campaign uses neither. |
 | open_journal | matches | 10 | paper_scoop, paper_town | Does not mark the monster as seen, as upstream. |
 | open_shop | matches | 14 | cotton_scoop, leather_scoop, flower_scoop and 3 more | The menus of the campaign: both_item and buy_monster, and buy_item and sell_item. |
-| pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
+| pathfind | matches | 179 | paper_scoop, paper_town, paper_daycare and 38 more | Goes round what is in the way, and waits for a character that only crosses. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked. |
 | pathfind_to_char | matches | 177 | paper_town, cotton_town, cotton_scoop and 40 more | As pathfind. Deliberate difference: a character that is already there turns to the target. Upstream's turns down (0272). |
 | play_map_animation | matches | 216 | route1, route2, citypark and 7 more | Only `grass`, once, on the character's tile. The leaves are our own drawing: upstream names no artist for its grass.png. |
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |

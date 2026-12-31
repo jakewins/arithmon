@@ -115,7 +115,7 @@ actions:
   pathfind:
     {
       status: matches,
-      note: "Goes round what is in the way. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked.",
+      note: "Goes round what is in the way, and waits for a character that only crosses. Without a way it ends, and the event goes on. An arrow key ends the player's walk as upstream, unless the controls are locked.",
     }
   pathfind_to_char:
     {

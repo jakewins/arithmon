@@ -49,6 +49,7 @@ Goliath, with one Spighter of level 35, stops the player on the first step out o
   | Hunter    | "It takes a lot to hold a team together."                                                | "We'll be back."                                                         |
 
 - **B3** **Goliath** (output `goliath`, with real keys through the door): the player arrives on (39,9) and is free, so they can still turn back. On (38,9) they stop. Goliath walks from (35,5) by (35,8) to (36,9), two tiles away, and speaks. Then the battle (goliath-battle.png).
+  **With the arrow held** the player does not stop: they walk past to (30,9). Goliath waits on (35,7) while the player crosses, then goes on to (36,9), and speaks and fights from there (output `held`).
 - **B4** After the win and the text Goliath walks to (35,4) and is gone for good. The player stays on (38,9), can go on, and nobody stops them on the next visit. Someone who walks at once after the text isn't held up (output `goliath side`).
 - **B5** After a loss to Goliath, or Sara, there are no words; the player wakes at the last place with the same money (outputs `lose`). Goliath stands at (35,5) again. **The free nurse is behind Goliath**: before the win one has to heal in the city.
 - **B6** After a win none of the five fights again, by sight or when spoken to; they stay and say the text after a win.
@@ -57,6 +58,6 @@ Goliath, with one Spighter of level 35, stops the player on the first step out o
 
 ```bash
 R="baseline/tools/run baseline/battle/spyder_route5_goliath/capture.py"
-$R list; $R goliath; $R goliath side
+$R list; $R goliath; $R goliath side; $R held
 for n in goliath sara edith cleo tryphaena hunter; do $R win $n; done; $R lose goliath; $R lose sara
 ```
