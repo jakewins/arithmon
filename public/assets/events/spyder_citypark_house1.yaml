@@ -7,6 +7,17 @@ events:
       - not char_exists spyder_citypark_house_maniac
     actions:
       - create_npc spyder_citypark_house_maniac,3,5,wander
+  Talk Maniac1:
+    x: 2
+    y: 2
+    behav:
+      - talk spyder_citypark_house_maniac
+    conditions:
+      - not variable_set maniac_achievements:yes
+    actions:
+      - translated_dialog spyder_citypark_house_maniac1
+      - translated_dialog spyder_citypark_house_maniac2
+      - translated_dialog_choice yes:no,maniac_achievements
   Go outside:
     x: 6
     y: 7
@@ -16,6 +27,17 @@ events:
     actions:
       - transition_teleport player,spyder_citypark.tmx,36,4,0.3
       - char_face player,down
+  Transfer Missions:
+    x: 1
+    y: 1
+    conditions:
+      - is variable_set maniac_achievements:yes
+      - not variable_set maniac_help:yes
+    actions:
+      - set_mission player
+      - set_variable maniac_help:yes
+      - add_item book_wishes
+      - translated_dialog book_wishes,,center,center,center
   No Missions:
     x: 1
     y: 1

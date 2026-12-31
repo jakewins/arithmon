@@ -28,6 +28,18 @@ events:
     actions:
       - translated_dialog spyder_candy_catgirl1
       - translated_dialog spyder_candy_catgirl_nofossil
+  Talk Catgirl - Has Shammer:
+    x: 6
+    y: 0
+    behav:
+      - talk spyder_candyhouse3_joanie
+    conditions:
+      - is has_monster player,shammer
+      - not variable_set catgirl_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_catgirl1
+      - translated_dialog spyder_candy_catgirl2
+      - translated_dialog_choice yes:no,catgirl_candy_willtrade
   Go outside (2):
     x: 3
     y: 1
@@ -70,3 +82,44 @@ events:
       - pathfind spyder_candy_eliane,3,1
       - remove_npc spyder_candy_eliane
       - unlock_controls
+  Talk Catgirl - Has Rhincus:
+    x: 8
+    y: 0
+    behav:
+      - talk spyder_candyhouse3_joanie
+    conditions:
+      - is has_monster player,rhincus
+      - not has_monster player,shammer
+      - not variable_set catgirl_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_catgirl1
+      - translated_dialog spyder_candy_catgirl2
+      - translated_dialog_choice yes:no,catgirl_candy_willtrade
+  Talk Catgirl - Will Trade Rhincus:
+    x: 9
+    y: 0
+    conditions:
+      - is has_monster player,rhincus
+      - not has_monster player,shammer
+      - is variable_set catgirl_candy_willtrade:yes
+      - not variable_set catgirl_candy_hastraded:yes
+    actions:
+      - set_variable catgirl_candy_willtrade:null
+      - translated_dialog spyder_candy_catgirl_willtrade
+      - get_player_monster rhincus,slug,rhincus
+      - trading rhincus,propellercat
+      - set_variable catgirl_candy_hastraded:yes
+  Talk Catgirl - Will Trade Shammer:
+    x: 7
+    y: 0
+    conditions:
+      - is has_monster player,shammer
+      - is variable_set catgirl_candy_willtrade:yes
+      - not variable_set catgirl_candy_hastraded:yes
+    actions:
+      - set_variable catgirl_candy_willtrade:null
+      - translated_dialog spyder_candy_catgirl_willtrade
+      - get_player_monster fossil,slug,shammer:rhincus
+      - trading fossil,propellercat
+      - set_variable catgirl_candy_hastraded:yes
+      - set_mission player

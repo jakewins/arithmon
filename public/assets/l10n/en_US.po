@@ -12863,6 +12863,12 @@ msgstr ""
 "Don't you even think of trying to steal your tuxemon back from the Hospital.\n"
 " The scanners are set up to reject all known tuxemon and human DNA!"
 
+# Not in upstream.
+msgid "spyder_enforcer_candy5"
+msgstr ""
+"The nurses will look after them.\n"
+" You will get them back."
+
 msgid "spyder_route4_billie1"
 msgstr "I've got all the latest gear and the best tuxemon. What have you got?"
 
@@ -13068,7 +13074,7 @@ msgid "spyder_candy_prof1"
 msgstr "ZUNNA! This darn tuxemon is eating me out of house and home."
 
 msgid "spyder_candy_prof_nocateye"
-msgstr "I wish I could trade it for a nice quite tuxemon, like a CATEYE."
+msgstr "I wish I could trade it for a nice quiet tuxemon, like a CATEYE."
 
 msgid "spyder_candy_prof_willtrade"
 msgstr "I'm the luckiest professor in the region of Fondent."

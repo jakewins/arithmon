@@ -122,18 +122,16 @@ What a builder should know: the enforcer waits on the row (14..35,3) only, so wh
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Arrive with no, some and all monsters infected. Each path matches upstream, and the player always has a monster after it.
-- [ ] Sell one painting, and all three as a bundle, for upstream's price.
-- [ ] The egg comes only with upstream's lucky number.
-- [ ] The Achievement Maniac (`spyder_citypark_house1`) gives his mission, and a player can finish it: get both fossils and Shammer (0306), then trade with
-      the Cat Girl here (0261). All of it is built (STORY-0275), but two events are held back. To let him ask, delete `Talk Maniac1` and `Transfer Missions` below
-      `spyder_citypark_house1` in `scripts/campaign/left-out-events.yaml`, keep `No Missions`, and run `npx tsx scripts/import-maps.ts spyder_citypark_house1`.
-      If the trade, this town's boat or the laboratory is not there yet, do not do this, and move this line to the story that brings the last of them.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Arrive with no, some and all monsters infected. Each path matches upstream, and the player always has a monster after it.
+- [x] Sell one painting, and all three as a bundle, for upstream's price.
+- [x] The egg comes only with upstream's lucky number.
+- [x] The Achievement Maniac (`spyder_citypark_house1`) gives his mission again. That a player can finish it is a criterion of STORY-0306: upstream's
+      events use up the one Shammer Fossil twice.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

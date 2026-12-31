@@ -89,7 +89,7 @@ actions:
   get_player_monster:
     {
       status: differs,
-      note: "The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295).",
+      note: "The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295), and so is more than one value, `rhincus:shammer` (0303).",
     }
   info:
     {

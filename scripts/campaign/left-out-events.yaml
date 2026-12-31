@@ -147,12 +147,6 @@ spyder_cotton_artshop:
           - modify_money player,-1000
 
 spyder_citypark_house1:
-  Talk Maniac1:
-    because: "His mission has no end yet. It needs Candy Town and its boat, trading (STORY-0261) and the laboratory (STORY-0306)."
-    story: STORY-0303
-  Transfer Missions:
-    because: "As `Talk Maniac1`. Put back both together."
-    story: STORY-0303
   No Missions:
     because: "Upstream's player loses a deleted mission for good. Here he gives it again."
     instead:
@@ -1824,22 +1818,156 @@ spyder_route6:
 
 spyder_candy_town:
   Entry Candy:
-    because: &seizure "All of the seizure works since STORY-0281, but nobody has played it here. Until the town's story has, no enforcer may take a monster."
-    story: STORY-0303
-  Teleport all infected:
-    because: *seizure
-    story: STORY-0303
+    because: &seizure "Upstream leaves the controls free between Henrik's texts, so the player can walk off. Ours locks them from `Entry Candy` to the end. Henrik also says that the monsters are looked after and come back, which nobody says upstream."
+    instead:
+      Entry Candy:
+        x: 14
+        y: 3
+        width: 22
+        conditions:
+          - is char_at player
+          - not variable_set confiscation_candy:yes
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_candy_henrik,6,4
+          - pathfind_to_char player,spyder_candy_henrik,down
+          - char_face spyder_candy_henrik,up
+          - translated_dialog spyder_enforcer_candy1
+          - set_variable confiscation_candy:yes
   "Seen Candy + Not Infected":
     because: *seizure
-    story: STORY-0303
+    instead:
+      "Seen Candy + Not Infected":
+        x: 29
+        y: 1
+        conditions:
+          - is variable_set confiscation_candy:yes
+          - is party_infected player,spyderbite,none
+          - not variable_set confiscation_done:yes
+          - not variable_set party_sick:yes
+        actions:
+          - wait 0.5
+          - translated_dialog spyder_enforcer_candy2
+          - wait 0.5
+          - pathfind spyder_candy_henrik,21,5
+          - set_variable confiscation_done:yes
+          - remove_npc spyder_candy_henrik
+          - unlock_controls
   "Seen Candy + Infected":
     because: *seizure
-    story: STORY-0303
+    instead:
+      "Seen Candy + Infected":
+        x: 29
+        y: 2
+        conditions:
+          - is variable_set confiscation_candy:yes
+          - not variable_set party_sick:yes
+          - is party_infected player,spyderbite,some
+          - not variable_set confiscation_done:yes
+        actions:
+          - wait 0.5
+          - translated_dialog spyder_enforcer_candy3
+          - wait 1
+          - translated_dialog spyder_enforcer_candy4
+          - translated_dialog spyder_enforcer_candy5
+          - wait 1
+          - quarantine player,spyderbite,in
+          - set_variable party_sick:yes
+          - pathfind spyder_candy_henrik,21,5
+          - set_variable confiscation_done:yes
+          - remove_npc spyder_candy_henrik
+          - unlock_controls
+  Teleport all infected:
+    because: *seizure
+    instead:
+      Teleport all infected:
+        x: 36
+        y: 3
+        conditions:
+          - is variable_set confiscation_candy:yes
+          - is party_infected player,spyderbite,all
+          - not variable_set confiscation_done:yes
+        actions:
+          - wait 0.5
+          - translated_dialog spyder_enforcer_candy3
+          - wait 1
+          - translated_dialog spyder_enforcer_candy4
+          - translated_dialog spyder_enforcer_candy5
+          - wait 1
+          - set_variable confiscation_done:yes
+          - set_variable confiscation_all:yes
+          - transition_teleport player,spyder_candy_cafe.tmx,5,3,0.3
+          - remove_npc spyder_candy_henrik
   Seen Candy:
-    because: "It opens the boat to this town, which the story of the town must check first."
-    story: STORY-0303
+    because: "Asks for the captain's trip and not for the town on the phone's map. An old save can have the town without the trip."
+    instead:
+      Seen Candy:
+        x: 11
+        y: 3
+        conditions:
+          - not variable_set seencandy:yes
+        actions:
+          - set_variable seencandy:yes
+          - add_tracker player,candy_town
 
 spyder_candy_cafe:
+  Quarantine:
+    because: "Upstream's scene comes for everybody who steps on this tile after the enforcer, also with a healthy party, and locks them in without a shelter. Ours comes for who lost all monsters."
+    instead:
+      Quarantine:
+        x: 5
+        y: 3
+        conditions:
+          - is variable_set confiscation_all:yes
+          - not variable_set cafe_confiscation:yes
+          - is char_at player
+        actions:
+          - quarantine player,spyderbite,in
+          - char_face player,right
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_candycafe_nora,6,3
+          - char_face spyder_candycafe_nora,left
+          - translated_dialog spyder_barmaid_cafe1
+          - set_variable cafe_confiscation:yes
+      Last Monster Released:
+        conditions:
+          - is variable_set cafe_done:yes
+          - is party_size player,equals,0
+          - is has_kennel player,Kennel,less_than,1
+          - is current_state WorldState
+        actions:
+          - lock_controls
+          - create_npc spyder_candycafe_nora,8,10
+          - pathfind_to_char player,spyder_candycafe_nora
+          - translated_dialog spyder_barmaid_cafe3
+          - add_monster nudiflot_male,25
+          - unlock_controls
+          - pathfind spyder_candycafe_nora,8,10
+          - remove_npc spyder_candycafe_nora
+  Talk Soldier 1:
+    because: &soldier "NO is under the cursor and upstream's is for good. Ours can be asked again, as Hillary in Timber Town."
+    instead:
+      Talk Soldier 1:
+        behav:
+          - talk spyder_greenwash_guard
+        conditions:
+          - not variable_set incident_greenwash:yes
+          - not variable_set incident_greenwash:done
+        actions:
+          - translated_dialog spyder_candy_cafe_trigger
+          - translated_dialog_choice no:yes,incident_greenwash
+  Talk Soldier No:
+    because: *soldier
+    instead:
+      Talk Soldier No:
+        conditions:
+          - is variable_set incident_greenwash:no
+          - is char_facing_char player,spyder_greenwash_guard
+        actions:
+          - clear_variable incident_greenwash
+          - translated_dialog spyder_candy_cafe_trigger_no
   Use Computer Kernel:
     because: "While Kernel's quest runs, no PC opens, and nobody leaves the café without a monster. Whoever has all monsters in the shelter would never get out."
     instead:
@@ -1894,27 +2022,202 @@ spyder_candy_hospital3:
           - start_battle player,spyder_billie
           - translated_dialog spyder_hospital_billie2
 
+spyder_candy_house1:
+  Talk Picnicker (2):
+    because: &paintings "Upstream's Tillie is silent with two paintings. Ours offers to buy one of them."
+    instead:
+      Talk Picnicker (2):
+        x: 4
+        y: 0
+        behav:
+          - talk spyder_candyhouse1_tillie
+        conditions:
+          - is has_item player,p_starry_night
+          - not has_item player,p_trepidation
+          - not has_item player,p_monsters_eyes
+          - not variable_set muse_bought:yes
+        actions:
+          - translated_dialog spyder_flower_muse1
+          - translated_dialog spyder_flower_muse2
+          - translated_dialog_choice yes:no,muse_starry
+      Talk Picnicker Starry and Trepidation:
+        x: 4
+        y: 0
+        behav:
+          - talk spyder_candyhouse1_tillie
+        conditions:
+          - is has_item player,p_starry_night
+          - is has_item player,p_trepidation
+          - not has_item player,p_monsters_eyes
+          - not variable_set muse_bought:yes
+        actions:
+          - translated_dialog spyder_flower_muse1
+          - translated_dialog spyder_flower_muse2
+          - translated_dialog_choice yes:no,muse_starry
+      Talk Picnicker Starry and Monsters:
+        x: 4
+        y: 0
+        behav:
+          - talk spyder_candyhouse1_tillie
+        conditions:
+          - is has_item player,p_starry_night
+          - is has_item player,p_monsters_eyes
+          - not has_item player,p_trepidation
+          - not variable_set muse_bought:yes
+        actions:
+          - translated_dialog spyder_flower_muse1
+          - translated_dialog spyder_flower_muse2
+          - translated_dialog_choice yes:no,muse_starry
+  Talk Picnicker (3):
+    because: *paintings
+    instead:
+      Talk Picnicker (3):
+        x: 9
+        y: 0
+        behav:
+          - talk spyder_candyhouse1_tillie
+        conditions:
+          - is has_item player,p_trepidation
+          - not has_item player,p_starry_night
+          - not variable_set muse_bought:yes
+        actions:
+          - translated_dialog spyder_flower_muse1
+          - translated_dialog spyder_flower_muse2
+          - translated_dialog_choice yes:no,muse_trepidation
+  Talk Starry:
+    because: *paintings
+    instead:
+      Talk Starry:
+        x: 7
+        y: 0
+        conditions:
+          - is has_item player,p_starry_night
+          - not variable_set muse_bought:yes
+          - is variable_set muse_starry:yes
+        actions:
+          - modify_money player,2000
+          - set_variable muse_bought:yes
+          - add_item p_starry_night,-1
+  Talk Trepidation:
+    because: *paintings
+    instead:
+      Talk Trepidation:
+        x: 6
+        y: 0
+        conditions:
+          - is has_item player,p_trepidation
+          - not variable_set muse_bought:yes
+          - is variable_set muse_trepidation:yes
+        actions:
+          - modify_money player,2000
+          - set_variable muse_bought:yes
+          - add_item p_trepidation,-1
+  Talk Picnicker Sold:
+    because: "Upstream's Tillie is silent after the sale if the player has another painting."
+    instead:
+      Talk Picnicker Sold:
+        x: 6
+        y: 1
+        behav:
+          - talk spyder_candyhouse1_tillie
+        conditions:
+          - is variable_set muse_bought:yes
+        actions:
+          - translated_dialog spyder_flower_muse3
+
 spyder_candy_house2:
   Talk Prof - Has Cateye:
-    because: "The trade that follows is not back yet. The answer is saved, so the trade would run later without a question."
-    story: STORY-0303
+    because: "Upstream asks YES or NO before it says what for. Ours says the wish first, and the first text again after the trade, where upstream's is silent."
+    instead:
+      Talk Prof - Has Cateye:
+        x: 4
+        y: 1
+        behav:
+          - talk spyder_candyhouse2_indiana
+        conditions:
+          - is has_monster player,cateye
+          - not variable_set prof_candy_hastraded:yes
+        actions:
+          - translated_dialog spyder_candy_prof1
+          - translated_dialog spyder_candy_prof_nocateye
+          - translated_dialog_choice yes:no,prof_willtrade
+      Talk Prof - Has Traded:
+        x: 4
+        y: 1
+        behav:
+          - talk spyder_candyhouse2_indiana
+        conditions:
+          - is variable_set prof_candy_hastraded:yes
+        actions:
+          - translated_dialog spyder_candy_prof1
   Talk Prof - Will Trade Cateye:
-    because: "`trading` is there (STORY-0261). The story of the town brings the trade back as in Flower City, and checks it."
-    story: STORY-0303
+    because: *trade
+    instead:
+      Talk Prof - Will Trade Cateye:
+        x: 4
+        y: 0
+        conditions:
+          - is has_monster player,cateye
+          - is variable_set prof_willtrade:yes
+          - not variable_set prof_candy_hastraded:yes
+        actions:
+          - set_variable prof_willtrade:null
+          - translated_dialog spyder_candy_prof_willtrade
+          - get_player_monster cateye,slug,cateye
+          - trading cateye,zunna
+          - set_variable prof_candy_hastraded:yes
 
 spyder_candy_house3:
   Talk Catgirl - Has Rhincus:
-    because: "The trade that follows is not back yet. The answer is saved, so the trade would run later without a question."
-    story: STORY-0303
-  Talk Catgirl - Has Shammer:
-    because: "The trade that follows is not back yet. The answer is saved, so the trade would run later without a question."
-    story: STORY-0303
+    because: "With both fossils, upstream asks twice and then trades nothing. Ours asks once, and the player chooses either."
+    instead:
+      Talk Catgirl - Has Rhincus:
+        x: 8
+        y: 0
+        behav:
+          - talk spyder_candyhouse3_joanie
+        conditions:
+          - is has_monster player,rhincus
+          - not has_monster player,shammer
+          - not variable_set catgirl_candy_hastraded:yes
+        actions:
+          - translated_dialog spyder_candy_catgirl1
+          - translated_dialog spyder_candy_catgirl2
+          - translated_dialog_choice yes:no,catgirl_candy_willtrade
   Talk Catgirl - Will Trade Rhincus:
-    because: "`trading` is there (STORY-0261). The story of the town brings the trade back as in Flower City, and checks it."
-    story: STORY-0303
+    because: *trade
+    instead:
+      Talk Catgirl - Will Trade Rhincus:
+        x: 9
+        y: 0
+        conditions:
+          - is has_monster player,rhincus
+          - not has_monster player,shammer
+          - is variable_set catgirl_candy_willtrade:yes
+          - not variable_set catgirl_candy_hastraded:yes
+        actions:
+          - set_variable catgirl_candy_willtrade:null
+          - translated_dialog spyder_candy_catgirl_willtrade
+          - get_player_monster rhincus,slug,rhincus
+          - trading rhincus,propellercat
+          - set_variable catgirl_candy_hastraded:yes
   Talk Catgirl - Will Trade Shammer:
-    because: "`trading` is there (STORY-0261). The story of the town brings the trade back as in Flower City, and checks it."
-    story: STORY-0303
+    because: *trade
+    instead:
+      Talk Catgirl - Will Trade Shammer:
+        x: 7
+        y: 0
+        conditions:
+          - is has_monster player,shammer
+          - is variable_set catgirl_candy_willtrade:yes
+          - not variable_set catgirl_candy_hastraded:yes
+        actions:
+          - set_variable catgirl_candy_willtrade:null
+          - translated_dialog spyder_candy_catgirl_willtrade
+          - get_player_monster fossil,slug,shammer:rhincus
+          - trading fossil,propellercat
+          - set_variable catgirl_candy_hastraded:yes
+          - set_mission player
 
 spyder_candy_port:
   Talk Captain - Candy:

@@ -21,7 +21,6 @@ export const mayEnterWater = ({ player }: GameSession): boolean =>
  * named here takes its map out. The doors on land are open.
  */
 const SHUT_BY_WATER = [
-  "spyder_candy_town", // STORY-0303
   "spyder_routee", // STORY-0313
 ];
 

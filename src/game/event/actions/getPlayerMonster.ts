@@ -14,7 +14,7 @@ const FILTERS: Record<string, (monster: Monster) => string | undefined> = {
 /**
  * `get_player_monster <variable>[,<filter>,<value>]`: the player chooses a monster of the party. The variable gets
  * its id, `no_choice` if the player goes back, or `no_options` if no monster fits. Without a filter the player must
- * choose, except with `optional` in its place, which is ours.
+ * choose, except with `optional` in its place, which is ours, as is more than one value: `rhincus:shammer`.
  */
 class GetPlayerMonsterAction implements EventAction {
   type = "get_player_monster";
@@ -24,9 +24,11 @@ class GetPlayerMonsterAction implements EventAction {
   constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const [variable, filter, value] = this.args;
+    const [variable, filter, value = ""] = this.args;
+    const values = value.split(":");
     const isAny = !filter || filter === "optional";
-    const canPick = (monster: Monster) => isAny || FILTERS[filter]?.(monster) === value;
+    const canPick = (monster: Monster) =>
+      isAny || values.includes(FILTERS[filter]?.(monster) ?? "");
     // Upstream opens the party also if nothing in it fits. The player can then only go back.
     const party = ctx.session.player.monsters;
     if (!party.some(canPick)) {

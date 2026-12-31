@@ -307,3 +307,81 @@ events:
     actions:
       - transition_teleport player,spyder_candy_port.tmx,37,0,0.3
       - char_face player,down
+  Entry Candy:
+    x: 14
+    y: 3
+    width: 22
+    conditions:
+      - is char_at player
+      - not variable_set confiscation_candy:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_candy_henrik,6,4
+      - pathfind_to_char player,spyder_candy_henrik,down
+      - char_face spyder_candy_henrik,up
+      - translated_dialog spyder_enforcer_candy1
+      - set_variable confiscation_candy:yes
+  Seen Candy + Not Infected:
+    x: 29
+    y: 1
+    conditions:
+      - is variable_set confiscation_candy:yes
+      - is party_infected player,spyderbite,none
+      - not variable_set confiscation_done:yes
+      - not variable_set party_sick:yes
+    actions:
+      - wait 0.5
+      - translated_dialog spyder_enforcer_candy2
+      - wait 0.5
+      - pathfind spyder_candy_henrik,21,5
+      - set_variable confiscation_done:yes
+      - remove_npc spyder_candy_henrik
+      - unlock_controls
+  Seen Candy + Infected:
+    x: 29
+    y: 2
+    conditions:
+      - is variable_set confiscation_candy:yes
+      - not variable_set party_sick:yes
+      - is party_infected player,spyderbite,some
+      - not variable_set confiscation_done:yes
+    actions:
+      - wait 0.5
+      - translated_dialog spyder_enforcer_candy3
+      - wait 1
+      - translated_dialog spyder_enforcer_candy4
+      - translated_dialog spyder_enforcer_candy5
+      - wait 1
+      - quarantine player,spyderbite,in
+      - set_variable party_sick:yes
+      - pathfind spyder_candy_henrik,21,5
+      - set_variable confiscation_done:yes
+      - remove_npc spyder_candy_henrik
+      - unlock_controls
+  Teleport all infected:
+    x: 36
+    y: 3
+    conditions:
+      - is variable_set confiscation_candy:yes
+      - is party_infected player,spyderbite,all
+      - not variable_set confiscation_done:yes
+    actions:
+      - wait 0.5
+      - translated_dialog spyder_enforcer_candy3
+      - wait 1
+      - translated_dialog spyder_enforcer_candy4
+      - translated_dialog spyder_enforcer_candy5
+      - wait 1
+      - set_variable confiscation_done:yes
+      - set_variable confiscation_all:yes
+      - transition_teleport player,spyder_candy_cafe.tmx,5,3,0.3
+      - remove_npc spyder_candy_henrik
+  Seen Candy:
+    x: 11
+    y: 3
+    conditions:
+      - not variable_set seencandy:yes
+    actions:
+      - set_variable seencandy:yes
+      - add_tracker player,candy_town

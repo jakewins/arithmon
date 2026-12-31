@@ -43,3 +43,37 @@ events:
     actions:
       - translated_dialog spyder_candy_prof1
       - translated_dialog spyder_candy_prof_nocateye
+  Talk Prof - Has Cateye:
+    x: 4
+    y: 1
+    behav:
+      - talk spyder_candyhouse2_indiana
+    conditions:
+      - is has_monster player,cateye
+      - not variable_set prof_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_prof1
+      - translated_dialog spyder_candy_prof_nocateye
+      - translated_dialog_choice yes:no,prof_willtrade
+  Talk Prof - Has Traded:
+    x: 4
+    y: 1
+    behav:
+      - talk spyder_candyhouse2_indiana
+    conditions:
+      - is variable_set prof_candy_hastraded:yes
+    actions:
+      - translated_dialog spyder_candy_prof1
+  Talk Prof - Will Trade Cateye:
+    x: 4
+    y: 0
+    conditions:
+      - is has_monster player,cateye
+      - is variable_set prof_willtrade:yes
+      - not variable_set prof_candy_hastraded:yes
+    actions:
+      - set_variable prof_willtrade:null
+      - translated_dialog spyder_candy_prof_willtrade
+      - get_player_monster cateye,slug,cateye
+      - trading cateye,zunna
+      - set_variable prof_candy_hastraded:yes

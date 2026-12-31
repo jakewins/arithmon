@@ -60,6 +60,7 @@ function run(actions: string[], pick: number | null, saysYes = true): number[] |
 describe("get_player_monster", () => {
   it.each([
     ["chosen,slug,budaye", [1, 2]],
+    ["chosen,slug,rockat:rockitten", [0, 3]],
     ["chosen,evolution_stage,stage1", [3]],
     ["chosen", [0, 1, 2, 3]],
   ])("%s", (args, slots) => {

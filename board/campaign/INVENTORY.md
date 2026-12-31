@@ -32,9 +32,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 51 | 47 | 0 | 0 |
-| Events | 2449 | 2278 | 107 | 64 | 0 |
-| Doors | 434 | 428 | 2 | 4 | 0 |
+| Maps | 98 | 50 | 48 | 0 | 0 |
+| Events | 2449 | 2274 | 124 | 51 | 0 |
+| Doors | 434 | 429 | 1 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
 | Conditions | 39 | 18 | 8 | 1 | 12 |
@@ -56,7 +56,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 0 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
 Only 98 maps are real copies of upstream's layout.
 
-Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 0 read differently.
+Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 1 read differently: spyder_candy_prof_nocateye.
 
 ## Maps
 
@@ -85,7 +85,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | cotton_house2 | matches |  | 8 | 8 / 0 / 0 | matches |  |
 | route2 | differs |  | 59 | 58 / 1 / 0 | matches |  |
 | citypark | matches |  | 70 | 70 / 0 / 0 | matches |  |
-| citypark_house1 | differs |  | 5 | 2 / 1 / 2 | matches |  |
+| citypark_house1 | differs |  | 5 | 4 / 1 / 0 | matches |  |
 | leather_town | differs |  | 56 | 54 / 2 / 0 | matches |  |
 | leather_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | leather_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
@@ -132,12 +132,12 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | tunnel | differs |  | 26 | 24 / 2 / 0 | matches |  |
 | tunnel_below | differs |  | 18 | 18 / 0 / 0 | matches |  |
 | route6 | differs |  | 59 | 57 / 2 / 0 | matches |  |
-| candy_town | differs |  | 39 | 34 / 0 / 5 | matches | 1 |
-| candy_cafe | differs |  | 16 | 15 / 1 / 0 | matches |  |
+| candy_town | differs |  | 39 | 34 / 5 / 0 | matches |  |
+| candy_cafe | differs |  | 16 | 12 / 4 / 0 | matches |  |
 | candy_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
-| candy_house1 | matches |  | 16 | 16 / 0 / 0 | matches |  |
-| candy_house2 | differs |  | 7 | 5 / 0 / 2 | matches |  |
-| candy_house3 | differs |  | 10 | 6 / 0 / 4 | matches |  |
+| candy_house1 | differs |  | 16 | 12 / 4 / 0 | matches |  |
+| candy_house2 | differs |  | 7 | 5 / 2 / 0 | matches |  |
+| candy_house3 | differs |  | 10 | 7 / 3 / 0 | matches |  |
 | candy_port | differs |  | 18 | 18 / 0 / 0 | matches |  |
 | candy_inn1 | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | candy_inn2 | differs |  | 20 | 18 / 2 / 0 | matches |  |
@@ -264,7 +264,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | format_variable | matches | 10 | leather_gym, every map, clinics | Every line outside the cathedral gives the same (0260). No -int: only the money events of the cathedral use it (0262). |
 | get_party_monster | matches | 9 | leather_gym, dojo2, nimrod_middle and 1 more | Stores the party's ids in iid_slot_0 and up. |
 | get_pending_moves | differs | 1 | every map | TechniquesScene asks once more, with NO first. One monster at a time, after the battle and not at its menu (0259). |
-| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295). |
+| get_player_monster | differs | 14 | flower_city, dojo1, dryadsgrove and 4 more | The filters slug and evolution_stage, or none (0261), and our own `optional`: any monster, or go back (0291). The campaign has no others. If nothing fits, the party does not open. The filter owner is ours, for RUFF (0295), and so is more than one value, `rhincus:shammer` (0303). |
 | info | matches | 1 | clinics | An attribute that our monster lacks gives a warning. The campaign asks only for level. |
 | load_yaml | matches | 5 | healing_center, leather_center, flower_center and 2 more | Adds the file's events on each visit. Upstream adds them twice when it still has the map in memory, which opens dialogs twice. We leave that out. |
 | lock_controls | matches | 234 | bedroom, paper_scoop, paper_town and 60 more | Locks count. Ours all end when the map changes, upstream's do not. |
@@ -425,7 +425,6 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
 | timber_town | 32,7 | timber_walledgarden1 8,11 | missing | no door here leads there |
 | timber_town | 31,7 | timber_walledgarden1 7,11 | missing | no door here leads there |
-| candy_town | 36,3 | candy_cafe 5,3 | differs | ours land on 8,11 |
 | omnichannel4 | 10,1 | radiotower 2,17 | missing | no door here leads there |
 | omnichannel4 | 11,1 | radiotower 3,17 | missing | no door here leads there |
 

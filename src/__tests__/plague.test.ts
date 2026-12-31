@@ -177,7 +177,9 @@ describe("saves", () => {
       actions: event.actions.filter(({ type }) => /quarantine|lock|variable|monster/.test(type)),
     }));
     const ctx = makeContext(5, 3);
-    const engine = new EventEngine(events.filter(({ name }) => /Quarantine|^Box/.test(name)));
+    const engine = new EventEngine(
+      events.filter(({ name }) => /Quarantine|^Box|Released/.test(name)),
+    );
     for (let i = 0; i < frames; i++) engine.update(ctx, 1 / 60);
     return ctx.controls.locked;
   }
@@ -191,7 +193,7 @@ describe("saves", () => {
     session.player.monsters = [monster("infected"), monster("infected")];
     if (hasStored) session.kennels.Kennel.monsters = [monster()];
     else session.kennels = {};
-    session.player.gameVariables.set("confiscation_done", "yes");
+    session.player.gameVariables.set("confiscation_all", "yes");
     expect(visitCafe(1)).toBe(true);
     if (isLoaded) {
       saveGame(1, place);
@@ -201,6 +203,26 @@ describe("saves", () => {
     expect(session.player.monsters.map((m) => m.slug)).toEqual(party);
     expect(session.player.gameVariables.get("cafe_done")).toBe("yes");
     expect(session.kennels.quarantine.monsters).toHaveLength(2);
+  });
+
+  it("a player who releases the last monster of the shelter gets one", () => {
+    session.player.monsters = [];
+    session.player.gameVariables.set("cafe_done", "yes");
+    session.kennels.Kennel.monsters = [monster()];
+    visitCafe(3);
+    expect(session.player.monsters).toEqual([]);
+    session.kennels.Kennel.monsters = [];
+    visitCafe(3);
+    expect(session.player.monsters.map((m) => m.slug)).toEqual(["nudiflot_male"]);
+  });
+
+  // Upstream shuts in anyone who stands here once the enforcers have been in the town.
+  it("a player who kept a monster is not shut in", () => {
+    session.player.monsters = [monster()];
+    session.player.gameVariables.set("confiscation_done", "yes");
+    expect(visitCafe(3)).toBe(false);
+    expect(session.player.monsters).toHaveLength(1);
+    expect(session.player.gameVariables.get("cafe_done")).toBeUndefined();
   });
 
   it.each([

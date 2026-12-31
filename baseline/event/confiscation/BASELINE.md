@@ -38,13 +38,17 @@ Henrik takes every infected monster away, once. What happens to healthy, partly 
 
   **Nobody says that they come back.** The first who says that they are looked after is the scientist on the hospital's first floor, who gives one back in the same talk: "We didn't want these tuxemon to be seized, but while they're here we're going to look after them."
 
+### Who kept a monster
+
+- **B7** After the enforcer, _everybody_ who steps on (5,3) in the café gets Nora's scene, also with a healthy party. Without a shelter they are then locked for good, as in `baseline/mechanic/quarantine` (seen in a run with a healthy party of two and no PC opened yet).
+
 ## Every event
 
 Entry Candy, Seen Candy + Not Infected, Seen Candy + Infected, Teleport all infected; in the café Quarantine, Box Empty, Box Not Empty: B1 to B6 and `baseline/mechanic/quarantine` B1 to B3.
 
 ## Looks like a fault upstream
 
-- B5, and the café without a shelter (`baseline/mechanic/quarantine`).
+- B5, B7, and the café without a shelter (`baseline/mechanic/quarantine`).
 
 ## Notes
 

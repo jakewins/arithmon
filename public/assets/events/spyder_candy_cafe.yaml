@@ -78,22 +78,6 @@ events:
       - not music_playing music_home
     actions:
       - play_music music_home
-  Quarantine:
-    x: 5
-    y: 3
-    conditions:
-      - is variable_set confiscation_done:yes
-      - not variable_set cafe_confiscation:yes
-      - is char_at player
-    actions:
-      - quarantine player,spyderbite,in
-      - char_face player,right
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_candycafe_nora,6,3
-      - char_face spyder_candycafe_nora,left
-      - translated_dialog spyder_barmaid_cafe1
-      - set_variable cafe_confiscation:yes
   Talk Barmaid:
     x: 1
     y: 5
@@ -103,21 +87,6 @@ events:
     actions:
       - translated_dialog spyder_cottoncafe_barmaid
       - translated_dialog_choice yes:no,chooses
-  Talk Soldier 1:
-    behav:
-      - talk spyder_greenwash_guard
-    conditions:
-      - not variable_set incident_greenwash
-    actions:
-      - translated_dialog spyder_candy_cafe_trigger
-      - translated_dialog_choice no:yes,incident_greenwash
-  Talk Soldier No:
-    behav:
-      - talk spyder_greenwash_guard
-    conditions:
-      - is variable_set incident_greenwash:no
-    actions:
-      - translated_dialog spyder_candy_cafe_trigger_no
   Talk Soldier Yes:
     behav:
       - talk spyder_greenwash_guard
@@ -134,6 +103,53 @@ events:
       - not variable_set kernelquest:yes
     actions:
       - access_pc player
+  Quarantine:
+    x: 5
+    y: 3
+    conditions:
+      - is variable_set confiscation_all:yes
+      - not variable_set cafe_confiscation:yes
+      - is char_at player
+    actions:
+      - quarantine player,spyderbite,in
+      - char_face player,right
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_candycafe_nora,6,3
+      - char_face spyder_candycafe_nora,left
+      - translated_dialog spyder_barmaid_cafe1
+      - set_variable cafe_confiscation:yes
+  Last Monster Released:
+    conditions:
+      - is variable_set cafe_done:yes
+      - is party_size player,equals,0
+      - is has_kennel player,Kennel,less_than,1
+      - is current_state WorldState
+    actions:
+      - lock_controls
+      - create_npc spyder_candycafe_nora,8,10
+      - pathfind_to_char player,spyder_candycafe_nora
+      - translated_dialog spyder_barmaid_cafe3
+      - add_monster nudiflot_male,25
+      - unlock_controls
+      - pathfind spyder_candycafe_nora,8,10
+      - remove_npc spyder_candycafe_nora
+  Talk Soldier 1:
+    behav:
+      - talk spyder_greenwash_guard
+    conditions:
+      - not variable_set incident_greenwash:yes
+      - not variable_set incident_greenwash:done
+    actions:
+      - translated_dialog spyder_candy_cafe_trigger
+      - translated_dialog_choice no:yes,incident_greenwash
+  Talk Soldier No:
+    conditions:
+      - is variable_set incident_greenwash:no
+      - is char_facing_char player,spyder_greenwash_guard
+    actions:
+      - clear_variable incident_greenwash
+      - translated_dialog spyder_candy_cafe_trigger_no
   Use Computer Kernel:
     x: 10
     y: 3
