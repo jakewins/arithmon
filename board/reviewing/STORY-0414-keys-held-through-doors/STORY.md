@@ -19,10 +19,13 @@ Each door with the key held for some seconds after it, in both games:
 | City Park (10,39), down | Route 2 (10,0) | walks on after 82 frames | stands |
 | Cotton Town café (7,11), down | Cotton Town (31,17) | stands, though (31,18) is free | stands |
 
-The café's event turns the player with `char_face` after the teleport, the others do not. That may be why upstream stands
-there: from reading the event, not tested.
+Played again with a baseline (`baseline/mechanic/keys-through-doors`): upstream walks on at each door. At the café it stood because Mom comes with
+the phone on the first time out. `char_face` has nothing to do with it.
 
 Ours probably stands because the scene starts again on the new map, and Phaser takes a key for down only after a new press.
+
+That is so for a key that a test holds. A real keyboard repeats a held key, Phaser takes a repeat for a press, and so our game does walk on for the
+child. With it came what upstream has too: up held at Cotton Tunnel or in the gallery leads in and out without end.
 
 ## What to build
 
@@ -36,6 +39,7 @@ Ours probably stands because the scene starts again on the new map, and Phaser t
 
 ## Acceptance Criteria
 
-- [ ] A baseline records held keys at doors with and without `char_face`, and at stairs.
-- [ ] Ours does the same at each of them, also with hangs of 0 to 500 ms and when the key comes up during the fade.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] A baseline records held keys at doors with and without `char_face`, and at stairs.
+- [x] Ours does the same at each of them, also with hangs of 0 to 500 ms and when the key comes up during the fade.
+      Not at `tunnel-in` and `stairs-up`, on purpose: see JOURNAL.md.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

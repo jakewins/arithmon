@@ -1,4 +1,4 @@
-import type { EventDef } from "../event/types";
+import type { Direction, EventDef } from "../event/types";
 import type { SavedLocation } from "../save";
 import type { GameSession } from "../session";
 import { DIRECTIONS, OPPOSITE, canStep, neighbor, type Collision, type Tile } from "./collision";
@@ -107,4 +107,16 @@ export function leaveClosedParts(
   const isDojoYard = x >= 33 && x <= 37 && y >= 13 && y <= 17;
   const isClosed = (isNorthWest && !canBeNorthWest) || (isDojoYard && !inventory.has("dojo_pass"));
   return isClosed ? FLOWER_CITY_CLINIC : saved;
+}
+
+/** Where a held arrow key could lead a player out again who just came in on `tile`: behind them, or onto a door. */
+export function waysBack(events: EventDef[], tile: Tile, facing: Direction): Direction[] {
+  return DIRECTIONS.filter((dir) => {
+    const open = events.filter(({ conditions }) =>
+      conditions.every(({ type, args }) => type !== "char_facing" || args[1] === dir),
+    );
+    const next = neighbor(tile, dir);
+    const isDoor = exitTiles(open, () => true).some(({ x, y }) => x === next.x && y === next.y);
+    return dir === OPPOSITE[facing] || isDoor;
+  });
 }

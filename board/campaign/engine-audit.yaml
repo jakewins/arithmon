@@ -205,10 +205,14 @@ actions:
   transition_teleport:
     {
       status: differs,
-      note: "A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238.",
+      note: "A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. A key held through the door walks on, but deliberately not back through it (0414).",
     }
   translated_dialog: { status: matches }
-  translated_dialog_choice: { status: matches }
+  translated_dialog_choice:
+    {
+      status: matches,
+      note: "Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414).",
+    }
   update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
   variable_math: { status: matches, note: "Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game." }
   wait: { status: matches }

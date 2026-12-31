@@ -214,6 +214,11 @@ export class EventEngine {
     return this.screens.some(({ state }) => state === "DialogState" || state === "ChoiceState");
   }
 
+  /** True while the player has a question to answer. */
+  get asksChoice(): boolean {
+    return this.screens.some(({ state }) => state === "ChoiceState");
+  }
+
   update(ctx: EventContext, dt: number): void {
     this.stopLostBattles(ctx);
 

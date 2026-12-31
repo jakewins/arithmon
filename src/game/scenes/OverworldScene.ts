@@ -61,8 +61,9 @@ import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame, type SavedLocation } from "../save";
 import { onSceneEvent } from "../sceneEvents";
 import { onInteractKey } from "../ui/keys";
-import { exitTiles, leaveClosedParts, rescueTile } from "../world/rescue";
+import { exitTiles, leaveClosedParts, rescueTile, waysBack } from "../world/rescue";
 import { updateWander } from "../world/wander";
+import { WalkKeys } from "../world/walkKeys";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
 import { fadeIn, fadeOut, type Arrival } from "../world/mapFade";
 import { animateTilesBehindMenus } from "../world/tileAnimation";
@@ -151,7 +152,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   // Exposed so char_face action can update player sprite frame
   player!: Phaser.GameObjects.Sprite;
   private playerWalker: Walker = { tileX: 0, tileY: 0, facing: "down" };
-  private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
+  private walkKeys!: WalkKeys;
   private collision!: Collision;
   /** The step that a key press started. */
   private keyStep?: Step;
@@ -172,6 +173,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private npcs = new Map<string, NpcState>();
   /** "x,y" of each tile that leads to another map. */
   private doors = new Set<string>();
+  /** The arrow keys that lead back through the door that the player came in by. */
+  private waysBack: Direction[] = [];
   private controlsState: { locked: boolean; pendingTeleport?: PendingTeleport } = {
     locked: false,
   };
@@ -202,6 +205,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
     this.spawnFacing = data.spawnFacing ?? (saved?.facing as Direction) ?? DEFAULT_SPAWN.facing;
     restoreLook(session.player);
+    // From here on, so that a key that comes up while the map loads is up.
+    const keysBefore = this.teleporting ? this.walkKeys : undefined;
+    this.walkKeys = new WalkKeys(this.input.keyboard!.createCursorKeys(), keysBefore);
     this.teleporting = false;
     this.inCombat = false;
     this.interactPressed = false;
@@ -305,12 +311,10 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // The picture is above the black of the fade.
     if (picture) showPicture(this, picture.background, picture.picture);
     this.isArriving = arrival !== undefined;
-    if (arrival) fadeIn(this, arrival, () => (this.isArriving = false));
+    if (arrival) fadeIn(this, arrival, () => this.finishArrival());
     else this.cameras.main.fadeIn(300, 0, 0, 0);
 
     // Input
-    this.cursors = this.input.keyboard!.createCursorKeys();
-
     onInteractKey(this, () => (this.interactPressed = true));
 
     // Shortcuts for development. Players must not reach them by a stray key press.
@@ -350,6 +354,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.eventEngine = new EventEngine(events);
     this.doors = new Set(exitTiles(events, () => true).map(({ x, y }) => `${x},${y}`));
     if (this.isArrival) this.leaveClosedTile(events);
+    this.waysBack = waysBack(events, restTile(this.playerWalker), this.spawnFacing);
     void loadAhead(this.game, events);
     this.onStateOnTop("TeleporterState");
 
@@ -524,7 +529,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     // Same order as upstream: a step ends, the events of the tile see it, then the next step starts.
     // So an event that takes control holds the player on its tile.
     const seconds = delta / 1000;
-    const held = DIRECTIONS.filter((dir) => this.cursors[dir].isDown);
+    // Not as upstream: a key that is still down after an answer would lead back to the question.
+    if (this.eventEngine.asksChoice) this.walkKeys.spend(DIRECTIONS);
+    const held = this.walkKeys.readArrows();
     this.letKeysEndWalk(held);
     const stepSpeed = this.playerWalker.step?.speed;
     const hasArrived = this.advancePlayer(seconds, held);
@@ -585,7 +592,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     } else if (isBlocked) this.finishDebugWalk();
     else if (this.debugWalk) this.updateDebugWalk(this.debugWalk);
     else if (!this.isStoppedByTurn(held, ctx)) {
-      this.moveByKeys(held, this.cursors.shift.isDown, hasArrived);
+      this.moveByKeys(held, this.walkKeys.isRunning, hasArrived);
     }
     this.drawWalkers();
 
@@ -637,6 +644,12 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
         },
       } satisfies OverworldInitData);
     });
+  }
+
+  private finishArrival(): void {
+    this.isArriving = false;
+    // As upstream, a held key walks on from here. Not as upstream: it does not lead back through the door.
+    this.walkKeys.spend(this.waysBack);
   }
 
   private surroundings(): Surroundings {
