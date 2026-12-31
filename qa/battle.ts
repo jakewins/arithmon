@@ -46,6 +46,9 @@ async function viewBattle(page: Page, speed: number): Promise<BattleView> {
       };
     }
     if (isShown(get("LevelUpPopupScene"))) return { ...view, screen: "summary" as const };
+    if (isShown(get("PickMonsterScene"))) {
+      return { ...view, screen: "party" as const };
+    }
     // Paused, or on its way in or out.
     if (!isShown(combat)) {
       const isOver = !combat.scene.isPaused();
@@ -56,14 +59,6 @@ async function viewBattle(page: Page, speed: number): Promise<BattleView> {
     view.text = combat.messageText.text;
     if (menuMode === "main") {
       return { ...view, screen: "main" as const, selected: combat.mainRow * 2 + combat.mainCol };
-    }
-    if (menuMode === "party") {
-      return {
-        ...view,
-        screen: "party" as const,
-        selected: combat.partySelected,
-        wanted: machine.party.findIndex((m: any) => !m.fainted),
-      };
     }
     if (menuMode === "techniques") {
       const { techniques } = machine.player;
@@ -135,8 +130,12 @@ export async function playBattle(
       case "main":
         await page.keyboard.press(view.selected === 0 ? "Enter" : "ArrowLeft");
         break;
-      case "techniques":
       case "party":
+        // Mashed keys choose nobody.
+        await page.waitForTimeout(500);
+        await page.keyboard.press("Enter");
+        break;
+      case "techniques":
         await page.keyboard.press(view.selected === view.wanted ? "Enter" : "ArrowDown");
         break;
       case "summary":

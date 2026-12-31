@@ -5,7 +5,7 @@
 STORY-0249 brought the rules, the order, the texts and their reading times of a battle in line with upstream. The picture is still our own. This story is the second half: what the battle and the level-up screen look like.
 
 Covers: screen:combat, screen:level-up
-Depends on: STORY-0249
+Depends on: STORY-0249, STORY-0417
 Touches: src/game/scenes/CombatScene.ts, src/game/scenes/LevelUpPopupScene.ts, src/game/ui/textStyle.ts
 
 ## Upstream sources
@@ -24,8 +24,7 @@ Compare `baseline/battle/wild-route1`, `baseline/battle/battle-flow/swap_menu.pn
 - The player is not in the picture. Upstream shows them from behind, in the look chosen at the start: `baseline/event/new-game` B6, battle-*.png (moved here from STORY-0251).
 - Box borders, fonts and the text animation (upstream types 50 letters a second).
 - The level-up box is wider and white, with centred lines, and does not darken the battle.
-- TUXEMON opens the full party screen upstream (swap_party.png). Ours is a list in the small box: with more than four monsters it runs off the screen. Long names run off the right edge too (`npx tsx qa/screens.ts battle`, step `line-2`).
-- With four techniques the last name touches the lower edge of the list, and RECHARGE comes after it.
+- The list of the party, the list of techniques and the name plates fit since STORY-0417. The plates grow with the longest names.
 
 Dark Power, its marks and RECHARGE stay as they are.
 

@@ -11,12 +11,14 @@ import { battleBag } from "../item/bag";
 import { type Inventory } from "../item/inventory";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import type { BattleBagData } from "./BagScene";
+import type { PickMonsterSceneData } from "./PickMonsterScene";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
+import { openAbove } from "../ui/screens";
 import { addStatusIcon } from "../ui/statusIcons";
 import { addRangeLabel, shownPower } from "../ui/techniqueIcons";
 import type { OverworldScene } from "./OverworldScene";
@@ -77,6 +79,8 @@ const PLAYER_HUD_Y = 45;
 const PAD_X = 4;
 const PAD_Y = 1;
 const OPTION_H = 10;
+/** Keeps the last letters of a list off its frame. */
+const LIST_BOTTOM = 3;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
@@ -116,6 +120,16 @@ function readingTime({ type, message }: CombatEvent): number {
   }
 }
 
+/** Makes the plate wider if the name needs it. `edge` is the width of the plate's right edge. */
+function fitPlate(
+  plate: Phaser.GameObjects.NineSlice,
+  name: Phaser.GameObjects.Text,
+  edge: number,
+) {
+  const needed = Math.ceil(name.x - plate.x + name.width) + edge;
+  plate.setSize(Math.max(plate.frame.width, needed), plate.height);
+}
+
 export class CombatScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private machine!: CombatMachine;
   private background!: Phaser.GameObjects.Image;
@@ -124,8 +138,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private enemySprite!: Phaser.GameObjects.Image;
   private playerSprite!: Phaser.GameObjects.Image;
   private statusIcons: Phaser.GameObjects.Graphics[] = [];
-  private enemyHudPanel!: Phaser.GameObjects.Image;
-  private playerHudPanel!: Phaser.GameObjects.Image;
+  private enemyHudPanel!: Phaser.GameObjects.NineSlice;
+  private playerHudPanel!: Phaser.GameObjects.NineSlice;
   private enemyHpBar!: Phaser.GameObjects.Rectangle;
   private playerHpBar!: Phaser.GameObjects.Rectangle;
   private enemyHpBg!: Phaser.GameObjects.Rectangle;
@@ -180,10 +194,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   /** The range, and one or two elements. */
   private infoCardIcons: Phaser.GameObjects.GameObject[] = [];
 
-  // Party submenu
-  private partyLabels: Phaser.GameObjects.Text[] = [];
-  private partyCursor!: Phaser.GameObjects.Text;
-  private partySelected = 0;
+  /** The player must send out another monster, as the last one fainted. */
   private forceSwap = false;
 
   private inventory!: Inventory;
@@ -294,7 +305,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.mainRow = 0;
     this.mainCol = 0;
     this.techSelected = 0;
-    this.partySelected = 0;
     this.forceSwap = false;
     this.captureBall = null;
     this.captureShakeIndex = 0;
@@ -340,12 +350,12 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
     // --- HUD panels ---
     // Enemy HUD (upper left)
-    this.enemyHudPanel = this.add.image(ENEMY_HUD_X, ENEMY_HUD_Y, "hud-opponent");
+    this.enemyHudPanel = this.addPlate(ENEMY_HUD_X, ENEMY_HUD_Y, "hud-opponent");
     this.enemyHudPanel.setOrigin(0, 0);
     this.enemyHudPanel.setDepth(3);
 
     // Player HUD (right side)
-    this.playerHudPanel = this.add.image(PLAYER_HUD_X, PLAYER_HUD_Y, "hud-player");
+    this.playerHudPanel = this.addPlate(PLAYER_HUD_X, PLAYER_HUD_Y, "hud-player");
     this.playerHudPanel.setOrigin(0, 0);
     this.playerHudPanel.setDepth(3);
 
@@ -527,10 +537,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.techRechargeLabel = addText(this, 0, 0, "", withColor(SMALL, "#bb66ff"));
     this.techRechargeLabel.setDepth(101);
 
-    // Party cursor
-    this.partyCursor = addText(this, 0, 0, CURSOR_CHAR, SMALL);
-    this.partyCursor.setDepth(101);
-
     this.listenForKeys();
 
     this.setMenuMode("hidden");
@@ -566,15 +572,13 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   /** Keys count only while a menu is open, so a quick second press cannot spend another turn. */
   private handleKey(key: MenuKey) {
-    if (!["main", "techniques", "party"].includes(this.menuMode)) return;
+    if (!["main", "techniques"].includes(this.menuMode)) return;
     if (key !== "back") playSound("sound_menu_select");
     switch (this.menuMode) {
       case "main":
         return this.handleMainKey(key);
       case "techniques":
         return this.handleTechKey(key);
-      case "party":
-        return this.handlePartyKey(key);
     }
   }
 
@@ -594,11 +598,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       if (index >= 0 && index < totalOptions) {
         this.techSelected = index;
         this.confirmTechMenu();
-      }
-    } else if (this.menuMode === "party") {
-      if (index >= 0 && index < this.machine.party.length) {
-        this.partySelected = index;
-        this.confirmPartyMenu();
       }
     }
   }
@@ -671,7 +670,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     ignoreKeysUntilDrawn(this);
 
     // As upstream, a text has the whole width while there is no menu.
-    const leftW = mode === "hidden" || mode === "bag" ? WIDTH : LEFT_W;
+    const leftW = mode === "main" || mode === "techniques" ? LEFT_W : WIDTH;
     this.leftBorder.setSize(leftW, BOX_H).setX(leftW / 2);
     this.messageText.setWordWrapWidth(leftW - PAD_X * 2);
     this.rightBorder.setVisible(leftW === LEFT_W);
@@ -683,8 +682,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.techCursor.setVisible(false);
     this.techRechargeLabel.setVisible(false);
     this.techPopupBorder.setVisible(false);
-    this.clearPartyLabels();
-    this.partyCursor.setVisible(false);
 
     // Info card is technique-specific; clear when leaving techniques mode.
     if (mode !== "techniques") {
@@ -712,11 +709,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       this.techCursor.setVisible(true);
       this.updateTechCursorPosition();
       debugBridge.emit("combat_menu", { mode: "techniques" });
-    } else if (mode === "party") {
-      this.buildPartyLabels();
-      this.partyCursor.setVisible(true);
-      this.updatePartyCursorPosition();
-      debugBridge.emit("combat_menu", { mode: "party", forceSwap: this.forceSwap });
     }
   }
 
@@ -795,9 +787,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.setMenuMode("techniques");
         break;
       case "TUXEMON":
-        this.partySelected = 0;
-        this.forceSwap = false;
-        this.setMenuMode("party");
+        this.openParty();
         break;
       case "ITEM":
         this.openBag();
@@ -841,7 +831,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const PIP_TEXT_GAP = 4;
     const contentW = Math.ceil(widestChars * 6) + 10 + PAD_X * 2 + maxPipsWidth + PIP_TEXT_GAP;
     const popupW = Math.max(RIGHT_W, Math.min(contentW, WIDTH - 4));
-    const popupH = lineCount * OPTION_H + PAD_Y * 2;
+    const popupH = lineCount * OPTION_H + PAD_Y * 2 + LIST_BOTTOM;
     const popupRight = WIDTH;
     const popupX = popupRight - popupW;
     const popupY = BOX_Y - popupH;
@@ -1072,84 +1062,34 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
   }
 
-  // --- Party submenu ---
+  // --- Party ---
 
-  private buildPartyLabels() {
-    this.clearPartyLabels();
-    const party = this.machine.party;
-    const baseX = LEFT_W + PAD_X + 8;
-    const baseY = BOX_Y + PAD_Y;
-    const PARTY_ROW_H = 8;
-
-    for (let i = 0; i < party.length; i++) {
-      const mon = party[i];
-      const isActive = mon === this.machine.player;
-      const isFainted = mon.fainted;
-      let text = `${mon.name} ${mon.currentHp}/${mon.maxHp}`;
-      if (isActive) text += " \u2605";
-      if (isFainted) text += " KO";
-
-      const color = isFainted || isActive ? DISABLED_COLOR : TEXT_COLOR;
-      const label = addText(this, baseX, baseY + i * PARTY_ROW_H, text, withColor(SMALL, color));
-      label.setDepth(101);
-      this.partyLabels.push(label);
-    }
-
-    this.messageText.setText(this.forceSwap ? "Choose a replacement!" : "Choose a monster:");
-  }
-
-  private clearPartyLabels() {
-    for (const label of this.partyLabels) label.destroy();
-    this.partyLabels = [];
-  }
-
-  private handlePartyKey(key: MenuKey) {
-    const count = this.machine.party.length;
-    switch (key) {
-      case "up":
-      case "down":
-        this.partySelected = (this.partySelected + (key === "up" ? count - 1 : 1)) % count;
-        this.updatePartyCursorPosition();
-        break;
-      case "back":
-        if (!this.forceSwap) this.setMenuMode("main");
-        break;
-      case "confirm":
-        this.confirmPartyMenu();
-        break;
-    }
-  }
-
-  private updatePartyCursorPosition() {
-    const baseX = LEFT_W + PAD_X;
-    const baseY = BOX_Y + PAD_Y;
-    const PARTY_ROW_H = 8;
-    this.partyCursor.setPosition(baseX, baseY + this.partySelected * PARTY_ROW_H);
-  }
-
-  private confirmPartyMenu() {
-    const idx = this.partySelected;
-    if (!this.machine.canSwapTo(idx)) {
-      const mon = this.machine.party[idx];
-      const problem = this.machine.swapProblem();
-      if (mon === this.machine.player) {
-        this.messageText.setText(`${mon.name} is already in battle!`);
-      } else if (mon?.fainted) {
-        this.messageText.setText(`${mon.name} has fainted!`);
-      } else if (problem) {
-        this.messageText.setText(problem);
-      }
-      return;
-    }
-
-    this.setMenuMode("hidden");
-    if (this.forceSwap) {
-      const events = this.machine.submitForceSwap(idx);
+  /** The whole party, to choose who fights next. After a faint there is no way back, as upstream. */
+  private openParty() {
+    const { machine, forceSwap } = this;
+    const { party } = machine;
+    this.setMenuMode("party");
+    debugBridge.emit("combat_menu", { mode: "party", forceSwap });
+    let chosen = -1;
+    const data: PickMonsterSceneData = {
+      party,
+      canPick: (monster) => monster !== machine.player && !monster.fainted,
+      refusal: machine.swapProblem(),
+      canGoBack: !forceSwap,
+      onPick: (monster) => (chosen = party.indexOf(monster)),
+    };
+    this.scene.pause();
+    openAbove(this, "PickMonsterScene", data, () => {
+      this.scene.resume();
+      if (chosen < 0) return this.setMenuMode("main");
       this.forceSwap = false;
-      this.queueEvents(events);
-    } else {
-      this.queueEvents(this.machine.submitAction({ type: "swap", partyIndex: idx }));
-    }
+      this.setMenuMode("hidden");
+      this.queueEvents(
+        forceSwap
+          ? machine.submitForceSwap(chosen)
+          : machine.submitAction({ type: "swap", partyIndex: chosen }),
+      );
+    });
   }
 
   // --- Bag ---
@@ -1183,6 +1123,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     const e = this.machine.enemy;
     this.playerNameText.setText(`${p.nameWithSign} Lv${p.level}`);
     this.enemyNameText.setText(`${e.nameWithSign} Lv${e.level}`);
+    fitPlate(this.enemyHudPanel, this.enemyNameText, 8);
+    fitPlate(this.playerHudPanel, this.playerNameText, 5);
+  }
+
+  /** The picture behind a name. It can grow at column 18, where all its columns are the same. */
+  private addPlate(x: number, y: number, texture: string) {
+    const { width, height } = this.textures.getFrame(texture);
+    return this.add.nineslice(x, y, texture, undefined, width, height, 18, width - 20);
   }
 
   /** Beside the health bar, as upstream, but after it. */
@@ -1390,8 +1338,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.setMenuMode("main");
       } else if (this.machine.state === "FORCE_SWAP") {
         this.forceSwap = true;
-        this.partySelected = 0;
-        this.setMenuMode("party");
+        this.openParty();
       } else if (this.machine.state === "END") {
         this.showEndMessage();
       }

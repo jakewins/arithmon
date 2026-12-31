@@ -497,18 +497,59 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
       await t.lookAtPopup(`technique-${i + 1}`);
       await t.press("ArrowDown");
     }
+    await inBattle(t, (machine) => (machine.darkPower = 1));
+    await t.press("Escape", "Enter", "ArrowUp");
+    await t.lookAtPopup("recharge");
+
+    await inBattle(t, ({ party }) => {
+      for (const monster of party) monster.currentHp = 7;
+    });
     await t.press("Escape", "ArrowDown", "Enter");
-    await t.look("line-3");
-    await t.press("Escape", "ArrowUp", "ArrowRight", "Enter");
-    await t.look("line-2");
-    await t.press("Escape", "Escape");
+    await t.look("items");
+    const row = await t.page.evaluate(() => {
+      const bag = window.A!.getActiveScene() as unknown as {
+        pages: { item: { slug: string } }[][];
+      };
+      return bag.pages[0].findIndex(({ item }) => item.slug === "potion");
+    });
+    await t.press(...times(row, "ArrowDown"), "Enter");
+    await t.look("item-target");
+    await t.press("Escape");
     await untilMenu(t);
-    await t.press("ArrowLeft", "Enter", "Enter");
-    // Each message of a turn stays for about a second.
-    for (let i = 0; i < 8; i++) {
+
+    await inBattle(t, ({ player, party }) => {
+      player.status = { slug: "grabbed" };
+      party[1].currentHp = party[2].currentHp = 1;
+      party[4].currentHp = 0;
+    });
+    await t.press("ArrowUp", "ArrowRight", "Enter");
+    await t.page.waitForTimeout(500);
+    const upstream = "../battle/battle-flow/swap_party.png";
+    for (const row of [2, 3, 4, 6]) {
+      await t.look(`party-${row}`, row === 2 ? upstream : undefined);
+      await t.press("ArrowDown");
+    }
+    await t.press("Enter");
+    await t.lookAtPopup("party-refusal");
+    await t.press("Enter", "Escape");
+    await untilMenu(t);
+
+    await inBattle(t, ({ player, party }) => {
+      player.status = null;
+      party[3].currentHp = 1;
+    });
+    await t.press("Enter");
+    await t.page.waitForTimeout(500);
+    await t.press("ArrowDown", "ArrowDown", "Enter");
+    // Each message of a turn stays for some seconds.
+    for (let i = 0; i < 6; i++) {
       await t.look(`message-${i + 1}`);
       await t.page.waitForTimeout(450);
     }
+    await untilFaint(t);
+    await t.look("party-after-faint");
+    await t.press("Escape");
+    await t.look("party-after-faint-back");
   },
   levelup: async (t) => {
     await t.richGame();
@@ -634,19 +675,55 @@ async function startBattle(t: Tour): Promise<void> {
     const { session } = await import("/src/game/session.ts" as string);
     const { Monster } = await import("/src/game/model/Monster.ts" as string);
     const { player } = session;
-    const [playerMonster, second] = player.monsters;
+    const [playerMonster] = player.monsters;
     player.darkPower = 100;
     const { scene } = window.A!.getActiveScene()!;
     scene.pause();
     scene.launch("CombatScene", {
       playerMonster,
-      enemyMonster: Monster.spawn(second.slug, 100),
+      // The widest name.
+      enemyMonster: Monster.spawn("criniotherme", 100),
       party: player.monsters,
       inventory: player.inventory,
       environment: "grass",
     });
   });
   await t.page.waitForFunction(() => window.A!.getState().scene === "CombatScene");
+}
+
+interface Fighter {
+  currentHp: number;
+  status: { slug: string } | null;
+}
+type Machine = { darkPower: number; player: Fighter; party: Fighter[] };
+
+/** Changes the battle, before a menu opens. */
+async function inBattle(t: Tour, change: (machine: Machine) => void): Promise<void> {
+  await t.page.evaluate(`(${change})(window.A.getActiveScene().scene.get("CombatScene").machine)`);
+}
+
+/** Attacks with a monster that has almost no health, until the party opens. */
+async function untilFaint(t: Tour): Promise<void> {
+  for (let turn = 0; turn < 10; turn++) {
+    const next = await t.page.waitForFunction(
+      () => {
+        const { scene, combat } = window.A!.getState() as {
+          scene: string;
+          combat?: { menuMode: string };
+        };
+        if (scene === "PickMonsterScene") return "faint";
+        return combat?.menuMode === "main" && "menu";
+      },
+      null,
+      { timeout: 40_000 },
+    );
+    if ((await next.jsonValue()) === "faint") return;
+    await inBattle(t, (machine) => (machine.darkPower = 5));
+    await t.page.waitForTimeout(300);
+    // The cursor stays where it was, which is on TUXEMON after a swap.
+    await t.press(...(turn === 0 ? ["ArrowLeft"] : []), "Enter", "Enter");
+  }
+  throw new Error("the monster does not faint");
 }
 
 async function untilMenu(t: Tour): Promise<void> {

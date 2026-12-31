@@ -9,6 +9,12 @@ import type { GameObjects, Scene } from "phaser";
 const ZOOM = 4;
 export const VIEWPORT = { width: 256 * ZOOM, height: 144 * ZOOM };
 
+/** The light part of the name plates in a battle, as distances from the edges of the picture. */
+const PLATES: Record<string, Record<"left" | "right" | "top" | "bottom", number>> = {
+  "hud-opponent": { left: 3, right: 9, top: 3, bottom: 7 },
+  "hud-player": { left: 10, right: 6, top: 9, bottom: 9 },
+};
+
 export interface Layout {
   /** Each text that can be seen, for a list of what the check read. */
   texts: string[];
@@ -54,7 +60,7 @@ export async function recordCanvasText(page: Page): Promise<void> {
 export async function checkLayout(page: Page, hasPopup = false): Promise<Layout> {
   const picture = (await page.screenshot()).toString("base64");
   return page.evaluate(
-    async ({ picture, zoom, hasPopup }) => {
+    async ({ picture, zoom, hasPopup, plates }) => {
       const image = new Image();
       image.src = `data:image/png;base64,${picture}`;
       await image.decode();
@@ -180,7 +186,21 @@ export async function checkLayout(page: Page, hasPopup = false): Promise<Layout>
         const camera = scene.cameras.main;
         const left = m.tx - camera.scrollX * it.scrollFactorX - it.width * it.originX * m.a;
         const top = m.ty - camera.scrollY * it.scrollFactorY - it.height * it.originY * m.d;
-        if (it.type === "Rectangle" || it.type === "NineSlice") {
+        // A picture of the whole screen: a new screen in the same scene.
+        if (it.type === "Image" && it.width >= 256 && it.height >= 144 && scene === front) {
+          covers.push({ order, left: 0, top: 0, right: width, bottom: height });
+        }
+        const plate = it.texture && plates[it.texture.key];
+        if (plate && scene === front) {
+          boxes.push({
+            order,
+            frame: { x: 0, y: 0 },
+            left: (left + plate.left) * zoom,
+            top: (top + plate.top) * zoom,
+            right: (left + it.width - plate.right) * zoom,
+            bottom: (top + it.height - plate.bottom) * zoom,
+          });
+        } else if (it.type === "Rectangle" || it.type === "NineSlice") {
           const isLine = Math.min(it.width, it.height) < 8;
           const isScreen = it.width > 250 && it.height > 140;
           const isFilled =
@@ -385,6 +405,6 @@ export async function checkLayout(page: Page, hasPopup = false): Promise<Layout>
       }
       return { texts: shown.map(({ text }) => text), faults: [...new Set(faults)] };
     },
-    { picture, zoom: ZOOM, hasPopup },
+    { picture, zoom: ZOOM, hasPopup, plates: PLATES },
   );
 }

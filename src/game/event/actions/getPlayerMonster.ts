@@ -28,7 +28,8 @@ class GetPlayerMonsterAction implements EventAction {
     const isAny = !filter || filter === "optional";
     const canPick = (monster: Monster) => isAny || FILTERS[filter]?.(monster) === value;
     // Upstream opens the party also if nothing in it fits. The player can then only go back.
-    if (!ctx.session.player.monsters.some(canPick)) {
+    const party = ctx.session.player.monsters;
+    if (!party.some(canPick)) {
       ctx.variables.set(variable, "no_options");
       this.done = true;
       return;
@@ -36,6 +37,7 @@ class GetPlayerMonsterAction implements EventAction {
 
     ctx.variables.set(variable, "no_choice");
     const data: PickMonsterSceneData = {
+      party,
       canPick,
       canGoBack: !!filter,
       onPick: (monster) => ctx.variables.set(variable, monster.id),
