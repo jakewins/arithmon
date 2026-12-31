@@ -28,3 +28,27 @@ events:
     actions:
       - translated_dialog spyder_timber_firefighter1
       - translated_dialog spyder_timber_firefighter_nochillimp
+  Talk Firefighter - Has Chillimp:
+    x: 4
+    y: 1
+    behav:
+      - talk spyder_timberhouse_zed
+    conditions:
+      - is has_monster player,chillimp
+      - not variable_set fire_timber_hastraded:yes
+    actions:
+      - translated_dialog spyder_timber_firefighter1
+      - translated_dialog spyder_timber_firefighter_willtrade
+      - translated_dialog_choice yes:no,fire_timber_willtrade
+  Talk Firefighter - Will Trade Chillimp:
+    x: 4
+    y: 0
+    conditions:
+      - is has_monster player,chillimp
+      - is variable_set fire_timber_willtrade:yes
+      - not variable_set fire_timber_hastraded:yes
+    actions:
+      - set_variable fire_timber_willtrade:null
+      - get_player_monster chillimp,slug,chillimp
+      - trading chillimp,tikoal
+      - set_variable fire_timber_hastraded:yes

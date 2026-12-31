@@ -75,6 +75,14 @@ const DEFAULT_SPAWN = { tileX: 10, tileY: 7, facing: "down" as Direction };
 
 const LEATHER_TOWN_GATE = { mapKey: "spyder_leather_town", tileX: 38, tileY: 32, facing: "left" };
 
+/** On foot nobody gets from the garden's door past the water and the doorman. */
+const TIMBER_TOWN_BANK = {
+  mapKey: "spyder_timber_town",
+  tileX: 31,
+  tileY: 24,
+  facing: "down",
+};
+
 /**
  * Maps that nobody can reach or leave until the player can surf (STORY-0307), and where a save on
  * one goes. Old saves can be in there. Parts of three more maps lead only to Brideswood.
@@ -87,6 +95,8 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_routeb: LEATHER_TOWN_GATE,
   spyder_routec: LEATHER_TOWN_GATE,
   spyder_routed: LEATHER_TOWN_GATE,
+  spyder_timber_walledgarden1: TIMBER_TOWN_BANK,
+  spyder_timber_walledgarden2: TIMBER_TOWN_BANK,
 };
 
 /** In Paper Town a sign shuts the pier, so a player there cannot walk away. */
@@ -199,7 +209,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
     const saved =
-      location && (CUT_OFF_MAPS[location.mapKey] ?? leaveClosedParts(leavePier(location), session));
+      location && leaveClosedParts(CUT_OFF_MAPS[location.mapKey] ?? leavePier(location), session);
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;

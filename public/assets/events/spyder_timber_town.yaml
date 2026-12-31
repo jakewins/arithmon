@@ -236,27 +236,6 @@ events:
     actions:
       - transition_teleport player,spyder_timber_house.tmx,6,7,0.3
       - char_face player,up
-  Surfboard:
-    x: 17
-    y: 20
-    conditions:
-      - not variable_set timbermom:yes
-      - is battle_outcome player,won,spyder_scoop_arachne
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_papertown_mom,26,23
-      - pathfind spyder_papertown_mom,17,21
-      - unlock_controls
-      - char_face player,down
-      - char_face spyder_papertown_mom,up
-      - translated_dialog spyder_timber_mom1
-      - add_item surfboard
-      - translated_dialog surfboard,,center,center,center
-      - translated_dialog spyder_timber_mom2
-      - pathfind spyder_papertown_mom,26,23
-      - remove_npc spyder_papertown_mom
-      - set_variable timbermom:yes
   Teleport to Walled Garden:
     x: 32
     y: 7
@@ -399,3 +378,44 @@ events:
       - set_variable timberdantewarn:yes
       - unlock_controls
       - pathfind spyder_dante,24,31
+  Seen Timber 1:
+    x: 4
+    y: 1
+    width: 2
+    conditions:
+      - is char_at player
+      - not variable_set seentimber:yes
+    actions:
+      - set_variable seentimber:yes
+      - add_tracker player,timber_town
+  Seen Timber 2:
+    x: 38
+    y: 11
+    height: 4
+    conditions:
+      - is char_at player
+      - not variable_set seentimber:yes
+    actions:
+      - set_variable seentimber:yes
+      - add_tracker player,timber_town
+  Surfboard:
+    x: 17
+    y: 20
+    conditions:
+      - not variable_set timbermom:yes
+      - is battle_outcome player,won,spyder_scoop_arachne
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_papertown_mom,26,23
+      - pathfind spyder_papertown_mom,17,21
+      - unlock_controls
+      - char_face player,down
+      - char_face spyder_papertown_mom,up
+      - translated_dialog spyder_timber_mom1
+      - add_item surfboard
+      - set_variable timbermom:yes
+      - translated_dialog surfboard,,center,center,center
+      - translated_dialog spyder_timber_mom2
+      - pathfind spyder_papertown_mom,26,23
+      - remove_npc spyder_papertown_mom

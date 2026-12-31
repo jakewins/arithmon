@@ -1263,19 +1263,111 @@ spyder_timber_town:
           - unlock_controls
           - pathfind spyder_dante,24,31
   Seen Timber 1:
-    because: "It opens the boat to this town, which the story of the town must check first."
-    story: STORY-0297
+    because: &seen "Older saves from the town have its tracker but not the variable, which opens the captain's trip. So ours asks for the variable."
+    instead:
+      Seen Timber 1:
+        x: 4
+        y: 1
+        width: 2
+        conditions:
+          - is char_at player
+          - not variable_set seentimber:yes
+        actions:
+          - set_variable seentimber:yes
+          - add_tracker player,timber_town
   Seen Timber 2:
-    because: "It opens the boat to this town, which the story of the town must check first."
-    story: STORY-0297
+    because: *seen
+    instead:
+      Seen Timber 2:
+        x: 38
+        y: 11
+        height: 4
+        conditions:
+          - is char_at player
+          - not variable_set seentimber:yes
+        actions:
+          - set_variable seentimber:yes
+          - add_tracker player,timber_town
+  Surfboard:
+    because: "Upstream notes the scene only when Mom is gone. The player is free before that, so whoever leaves or saves then gets a second surfboard."
+    instead:
+      Surfboard:
+        x: 17
+        y: 20
+        conditions:
+          - not variable_set timbermom:yes
+          - is battle_outcome player,won,spyder_scoop_arachne
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_papertown_mom,26,23
+          - pathfind spyder_papertown_mom,17,21
+          - unlock_controls
+          - char_face player,down
+          - char_face spyder_papertown_mom,up
+          - translated_dialog spyder_timber_mom1
+          - add_item surfboard
+          - set_variable timbermom:yes
+          - translated_dialog surfboard,,center,center,center
+          - translated_dialog spyder_timber_mom2
+          - pathfind spyder_papertown_mom,26,23
+          - remove_npc spyder_papertown_mom
+
+spyder_timber_cafe:
+  Talk Florist 1:
+    because: &hillary "NO is under the cursor and upstream's is for good. Ours can be asked again: Hillary says the text for NO at once and forgets the answer, as Dr. Elara in Nimrod."
+    instead:
+      Talk Florist 1:
+        behav:
+          - talk spyder_cottoncafe_hillary
+        conditions:
+          - not variable_set florists_cafe:yes
+          - not variable_set florists_cafe:done
+        actions:
+          - translated_dialog spyder_timber_cafe_trigger
+          - translated_dialog_choice no:yes,florists_cafe
+  Talk Florist No:
+    because: *hillary
+    instead:
+      Talk Florist No:
+        conditions:
+          - is variable_set florists_cafe:no
+          - is char_facing_char player,spyder_cottoncafe_hillary
+        actions:
+          - clear_variable florists_cafe
+          - translated_dialog spyder_timber_cafe_trigger_no
 
 spyder_timber_house:
   Talk Firefighter - Has Chillimp:
-    because: "The trade that follows is not back yet. The answer is saved, so the trade would run later without a question."
-    story: STORY-0297
+    because: "Upstream asks YES or NO before it says what for. Ours says the offer first."
+    instead:
+      Talk Firefighter - Has Chillimp:
+        x: 4
+        y: 1
+        behav:
+          - talk spyder_timberhouse_zed
+        conditions:
+          - is has_monster player,chillimp
+          - not variable_set fire_timber_hastraded:yes
+        actions:
+          - translated_dialog spyder_timber_firefighter1
+          - translated_dialog spyder_timber_firefighter_willtrade
+          - translated_dialog_choice yes:no,fire_timber_willtrade
   Talk Firefighter - Will Trade Chillimp:
-    because: "`trading` is there (STORY-0261). The story of the town brings the trade back as in Flower City, and checks it."
-    story: STORY-0297
+    because: *trade
+    instead:
+      Talk Firefighter - Will Trade Chillimp:
+        x: 4
+        y: 0
+        conditions:
+          - is has_monster player,chillimp
+          - is variable_set fire_timber_willtrade:yes
+          - not variable_set fire_timber_hastraded:yes
+        actions:
+          - set_variable fire_timber_willtrade:null
+          - get_player_monster chillimp,slug,chillimp
+          - trading chillimp,tikoal
+          - set_variable fire_timber_hastraded:yes
 
 spyder_scoop3:
   Intro:

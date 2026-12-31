@@ -90,30 +90,30 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Inside Scoop and the garden.
 
-## Decisions needed from the coordinator
+## Decided by the coordinator
 
-From the baselines.
+As the baselines recommend.
 
-1. **The garden after Midas**: no event sets `walledmidas`, so the doorman and the door stay as they are, and Midas never stands outside (`baseline/map/spyder_timber_town` B13, B14). Upstream has the words for a public garden. Recommendation: keep what upstream's player sees, and leave the events in the data, where they never run.
-2. **A player who holds UP walks into Scoop before Dante can warn them**, and the scene is cut off (`baseline/event/dante-warns` B5). A child does this easily, and then has neither the warning nor the app before the one place that is hard to leave. Recommendation: this differs from upstream on purpose: lock the controls from the first moment of the scene until its last page.
-3. **Someone who comes from the tunnel, Route E or Scoop doesn't open the captain's trip to Timber Town** (B7 of the town). Whoever comes by Route 5 does, and that is the usual way. Recommendation: keep.
-4. **Zed's trade is gone for good after a step back from the list** (`baseline/map/spyder_timber_house`, faults). Recommendation: as ours does it in Flower City (`left-out-events.yaml`): a step back ends the talk, and the trade stays open.
-5. **Zed's YES or NO comes before any question** (B5 of the house). A child can't know what they answer; after YES comes the offer, and the list can still be closed. Recommendation: the offer first, then YES or NO; the texts are the same.
-6. **NO to Hillary is for good, and NO is under the cursor** (`baseline/event/florists-flashback` B5). The same question as for Dr. Elara in STORY-0293. Recommendation: the same answer as there; the story doesn't need the scene.
-7. **Mom speaks to an empty tile** if the player enters the town elsewhere after Arachne (B9 of the town). Recommendation: keep; the surfboard comes all the same.
-8. **For the user, words**: nineteen pages of two adults about poisoned flowers, long for a first grader but harmless; Dante's "Are you planning to break into these HQ? Cool!"; Zed's "you wouldn't believe the damage that tuxemon can do". Nothing about drink, death or swearing. Recommendation: keep.
+1. **The garden after Midas**: it stays as upstream's player sees it. No event sets `walledmidas`, so the events for a public garden stay in the data and never run.
+2. **Dante's warning** locks the controls from its first moment until its last page. Upstream's player who holds UP walks into Scoop without it.
+3. **The captain's trip to Timber Town** opens by Route 5 and by the boat only, not from the tunnel, Route E or Scoop.
+4. **Zed's trade** stays open after a step back from the list, as in Flower City.
+5. **Zed's offer** comes before YES or NO. The texts are the same.
+6. **Hillary can be asked again after NO**, as Dr. Elara in Nimrod.
+7. **Mom** speaks to an empty tile if the player enters elsewhere after Arachne, as upstream.
+8. **The words** stay.
 
 What a builder should know: Flower City, Route E and the Walled Garden can be reached from here only by swimming, so those doors need STORY-0307, or a player put on the water by the test. Without the gold pass (from the datacenter) the doorman closes the only gap to the garden, and takes their place when the map loads. `florists_cafe:yes` can't be exported as a state: it starts the scene. The boat to this town opens on the first step from Route 5 (B7), which brings back `Seen Timber 1` and `2`; the captain's two questions are decided in 0290. The café's heal is free and is also the place to wake.
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Dante's warning adds the contacts app and two contacts, once.
-- [ ] Mom gives the surfboard after Arachne was beaten, once.
-- [ ] The garden's doorman wants the gold pass.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Dante's warning adds the contacts app and two contacts, once.
+- [x] Mom gives the surfboard after Arachne was beaten, once.
+- [x] The garden's doorman wants the gold pass.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
