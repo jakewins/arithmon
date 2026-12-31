@@ -90,6 +90,21 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Inside Scoop and the garden.
 
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **The garden after Midas**: no event sets `walledmidas`, so the doorman and the door stay as they are, and Midas never stands outside (`baseline/map/spyder_timber_town` B13, B14). Upstream has the words for a public garden. Recommendation: keep what upstream's player sees, and leave the events in the data, where they never run.
+2. **A player who holds UP walks into Scoop before Dante can warn them**, and the scene is cut off (`baseline/event/dante-warns` B5). A child does this easily, and then has neither the warning nor the app before the one place that is hard to leave. Recommendation: this differs from upstream on purpose: lock the controls from the first moment of the scene until its last page.
+3. **Someone who comes from the tunnel, Route E or Scoop doesn't open the captain's trip to Timber Town** (B7 of the town). Whoever comes by Route 5 does, and that is the usual way. Recommendation: keep.
+4. **Zed's trade is gone for good after a step back from the list** (`baseline/map/spyder_timber_house`, faults). Recommendation: as ours does it in Flower City (`left-out-events.yaml`): a step back ends the talk, and the trade stays open.
+5. **Zed's YES or NO comes before any question** (B5 of the house). A child can't know what they answer; after YES comes the offer, and the list can still be closed. Recommendation: the offer first, then YES or NO; the texts are the same.
+6. **NO to Hillary is for good, and NO is under the cursor** (`baseline/event/florists-flashback` B5). The same question as for Dr. Elara in STORY-0293. Recommendation: the same answer as there; the story doesn't need the scene.
+7. **Mom speaks to an empty tile** if the player enters the town elsewhere after Arachne (B9 of the town). Recommendation: keep; the surfboard comes all the same.
+8. **For the user, words**: nineteen pages of two adults about poisoned flowers, long for a first grader but harmless; Dante's "Are you planning to break into these HQ? Cool!"; Zed's "you wouldn't believe the damage that tuxemon can do". Nothing about drink, death or swearing. Recommendation: keep.
+
+What a builder should know: Flower City, Route E and the Walled Garden can be reached from here only by swimming, so those doors need STORY-0307, or a player put on the water by the test. Without the gold pass (from the datacenter) the doorman closes the only gap to the garden, and takes their place when the map loads. `florists_cafe:yes` can't be exported as a state: it starts the scene. The boat to this town opens on the first step from Route 5 (B7), which brings back `Seen Timber 1` and `2`; the captain's two questions are decided in 0290. The café's heal is free and is also the place to wake.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.

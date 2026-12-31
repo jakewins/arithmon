@@ -49,15 +49,14 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Timber Town.
 
-## Decisions needed from the coordinator
+## Decided by the coordinator
 
-From the baselines.
+1. **Route 5 stays a graveyard**, dozens of gravestones between grass and flowers (`baseline/map/spyder_route5` B1, map.png). The coordinator tells the user.
+2. **Goliath stays as upstream**: one Spighter of level 35 on the first step out of the city, with the free nurse behind (`baseline/battle/spyder_route5_goliath` B3, B5).
+3. The words stay as upstream: "Well, might makes right" (Tryphaena) and a joke about eating ants (Edith).
+4. **The builder tests Dracune's Lifeleech**: the giver faints while the player's monster still has the status. Upstream's game crashes there; ours must go on.
 
-1. **For the user, the picture**: Route 5 is a graveyard, dozens of gravestones between grass and flowers (`baseline/map/spyder_route5` B1, map.png). No text speaks of the dead; Lexia calls it a park. Recommendation: keep upstream's map, and show the picture to the user.
-2. **Goliath is a wall at level 35**, right after Tru's 20 to 25, with one monster only, and the free nurse is behind (`baseline/battle/spyder_route5_goliath` B3, B5). Recommendation: keep. One can turn back at the door and heal in the city, and a loss costs nothing.
-3. **Words**: "Well, might makes right" (Tryphaena) and a joke about eating ants (Edith). Recommendation: keep.
-
-What a builder should know: the list of trainers above names some teams twice, because there is one event for the sight and one for speaking. Each has them once (B1 of the battle). The state after Goliath can't be exported by a variable; the win frees one tile, (35,5). Upstream's game crashes when a monster that gave Lifeleech faints first, as Dracune did here; ours has a rule for it, so test that once with Dracune. Hunter wanders over the whole map, so a check by coordinates has to look for them.
+What a builder should know: the list of trainers above names some teams twice, because there is one event for the sight and one for speaking. Each has them once (B1 of the battle). The state after Goliath can't be exported by a variable; the win frees one tile, (35,5). Hunter wanders over the whole map, so a check by coordinates has to look for them.
 
 ## Acceptance Criteria
 

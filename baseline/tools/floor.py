@@ -21,7 +21,8 @@ def calm(g: Game) -> None:
 
 def picture(g: Game, name: str = "map", seconds: int = 30) -> None:
     """The whole map, who is on it, and whether anybody moves."""
-    print("music", g.state()["music"], "environment", g.client.environment_manager.get_active_environment().data.slug)
+    environment = g.client.environment_manager.get_active_environment()  # None until a map has set one.
+    print("music", g.state()["music"], "environment", environment and environment.data.slug)
     print("ran", [e["name"] for e in g.event_log])
     for npc in g.npcs():
         print("npc", npc["slug"], (npc["x"], npc["y"]), npc["facing"])

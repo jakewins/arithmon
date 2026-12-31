@@ -36,13 +36,11 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - The sea route on foot (0308).
 
-## Decisions needed from the coordinator
+## Decided by the coordinator
 
-From the baselines.
-
-1. **The captain asks twice** in Paper Town, Leather Town, Flower City and Timber Town, for a player who saw Candy Town but not Timber Town; in Timber Town also for one with neither note (`baseline/event/captains-boat`, faults). Ours is already changed for Leather Town and Flower City. Recommendation: the same change for Paper Town and Timber Town: exactly one list for each state. In Timber Town, with neither note, the list of three.
-2. **The town where the player stands is on the list**, and a choice of it only makes the screen dark (B5). Recommendation: keep upstream's list. It does no harm.
-3. **In Candy Port the player lands five tiles from the captain**, looking at the water, with the captain out of the picture (B4). Recommendation: keep.
+1. This differs from upstream on purpose: **the captain asks once, with exactly one list for each state**, in Paper Town and Timber Town as already in Leather Town and Flower City. Upstream asks twice in all four with `seencandy` but not `seentimber`, and in Timber Town also with neither (`baseline/event/captains-boat`, faults). In Timber Town, with neither note, the list of three.
+2. The town where the player stands stays on the list, as upstream. A choice of it only makes the screen dark (B5).
+3. Candy Port stays as upstream: the player lands five tiles from the captain, looking at the water (B4).
 
 What a builder should know: mashed confirm keys take the first line and end in Paper Town (B6); nothing is lost by it, as the captain is there too. The player comes to Timber Town or Candy Port by boat only after they were in Timber Town or Candy Town on foot. The two events that open Timber Town are left out until 0297, those of Candy Town until its own story, so set `seentimber` and `seencandy` by hand for the test.
 
