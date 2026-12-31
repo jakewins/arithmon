@@ -57,6 +57,19 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Anything outside the building.
 
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **Upstream's game stops with an error after the win over Argon**, every time, and Argon can't be avoided (`baseline/event/argon-versus-zircon`, faults). Recommendation: the scene starts when the battle has closed and Argon's last text was read, then as B2 to B8 of that baseline.
+2. **B at Zircon's question** starts the scene again (same place). Recommendation: B counts as NO.
+3. **The question has no words**: "NO" and "YES" after "And to remind you of our conversation a while back..." (B2). Recommendation: keep upstream's texts; both answers let the story go on.
+4. **Xeon, spoken to from the side, doesn't fight** (`baseline/battle/spyder_nimrod_xeon`, faults). Recommendation: the same fight as by sight.
+5. **Nimrod is one long way without healing**: Rebel, Justice, Mace, Zircon, Argon, Xeon, Chrome Robo, Tru, in all 15 monsters of level 16 to 25. From the hole of the top floor on there is no way back, only forward to Tru, or a loss. A loss leads to the last place where the player healed, and those beaten stay beaten, so it is no trap. Recommendation: keep it.
+6. **For the user, the theme**: a weapons firm. "We fight wars with humans and tuxemon. Many dead, many more injured." (Argon, can't be avoided), "Those protesters won't know what hit them." (Thatcher, can be avoided), "Machine Gun Fellows" (Mace, can't be avoided). The flashback is 23 pages about war and machines, too long and hard for a first grader; NO skips it. Recommendation: keep upstream's words unless the user objects.
+
+`before and after beating` in the list of states above can't be exported: the Chrome Robo's (9,11) and Xeon's (10,15) become free (`baseline/map/spyder_nimrod_middle` B3). `zircon_argon` changes no tile; `zircon_argon:yes` leaves the map at once.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
