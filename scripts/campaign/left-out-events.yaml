@@ -1288,6 +1288,12 @@ spyder_timber_town:
         actions:
           - set_variable seentimber:yes
           - add_tracker player,timber_town
+  Teleport to Walled Garden:
+    because: &garden "The garden's trainers at level 45 to 55 aren't built yet. The doorman keeps its only gap anyway until the player has the gold pass, which STORY-0313 brings."
+    story: STORY-0314
+  Teleport to Walled Garden (2):
+    because: *garden
+    story: STORY-0314
   Surfboard:
     because: "Upstream notes the scene only when Mom is gone. The player is free before that, so whoever leaves or saves then gets a second surfboard."
     instead:

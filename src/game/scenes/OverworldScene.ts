@@ -112,7 +112,9 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
  * surfboard is never that old, and the water leads to places that nobody gets to on foot.
  */
 function placeOfSave(saved: SavedLocation): SavedLocation {
-  if (hasSurfboard(session)) return saved;
+  // Its doors in the town are held back until STORY-0314.
+  const isInGarden = saved.mapKey.startsWith("spyder_timber_walledgarden");
+  if (hasSurfboard(session) && !isInGarden) return saved;
   return leaveClosedParts(CUT_OFF_MAPS[saved.mapKey] ?? leavePier(saved), session);
 }
 

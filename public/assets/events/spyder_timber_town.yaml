@@ -236,24 +236,6 @@ events:
     actions:
       - transition_teleport player,spyder_timber_house.tmx,6,7,0.3
       - char_face player,up
-  Teleport to Walled Garden:
-    x: 32
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_timber_walledgarden1.tmx,8,11,0.3
-      - char_face player,up
-  Teleport to Walled Garden (2):
-    x: 31
-    y: 7
-    conditions:
-      - is char_at player
-      - is char_facing player,up
-    actions:
-      - transition_teleport player,spyder_timber_walledgarden1.tmx,7,11,0.3
-      - char_face player,up
   Create Rogue no pass:
     x: 29
     y: 12

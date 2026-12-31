@@ -38,6 +38,8 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 STORY-0307 shut the doors in the water that lead here. When this story is built, take `spyder_routee` out of `SHUT_BY_WATER` in `src/game/world/water.ts`, and swim through each of them both ways.
 
+The gold pass from here moves the doorman of Timber Town out of the gap to the Walled Garden, but its doors stay shut until STORY-0314 is built. Build that one first, or keep the doorman in the gap until then.
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

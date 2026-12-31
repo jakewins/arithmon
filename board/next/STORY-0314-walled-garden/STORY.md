@@ -52,6 +52,12 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/battle/spyder_walled_midas`
 - `baseline/event/billies-last-words`
 
+## Left for this story
+
+- The two doors of Timber Town to the garden, (31,7) and (32,7), are held back in `scripts/campaign/left-out-events.yaml`. Delete both entries, run
+  `npx tsx scripts/import-maps.ts spyder_timber_town` and walk through each door both ways.
+- `CUT_OFF_MAPS` sends saves in the garden to the town, also with the surfboard. Take the two garden maps out of it.
+
 ## Out of scope
 
 - Anything after it. Upstream's story stops here.
