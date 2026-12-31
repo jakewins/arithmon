@@ -338,14 +338,6 @@ events:
       - add_monster cateye,24,spyder_greenwash_louis,5,10
       - start_battle player,spyder_greenwash_louis
       - char_talk spyder_greenwash_louis,post_battle_lose
-  Create Firefighter:
-    x: 3
-    y: 10
-    conditions:
-      - not char_exists spyder_greenwash_norton
-    actions:
-      - create_npc spyder_greenwash_norton,3,10
-      - char_face spyder_greenwash_norton,right
   Talk Firefighter:
     x: 0
     y: 10
@@ -448,3 +440,16 @@ events:
       - is battle_outcome player,won,spyder_greenwash_gregor
     actions:
       - char_talk spyder_greenwash_gregor,post_battle_lose
+  Create Firefighter:
+    x: 3
+    y: 10
+    conditions:
+      - not char_exists spyder_greenwash_norton
+    actions:
+      - create_npc spyder_greenwash_norton,3,10
+      - char_face spyder_greenwash_norton,right
+  Play Music:
+    conditions:
+      - not music_playing music_town_theme
+    actions:
+      - play_music music_town_theme

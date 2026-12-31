@@ -85,6 +85,7 @@ describe("an old save in Nimrod or behind it", () => {
     ["spyder_candy_port", 37, 13],
     ["spyder_candy_inn2", 5, 6],
     ["spyder_diamond_hill", 18, 54],
+    ["spyder_greenwash", 7, 29],
   ];
   const staying = () => PLACES.filter(([map, x, y]) => load(map, x, y) === map);
 
@@ -101,15 +102,17 @@ describe("an old save in Nimrod or behind it", () => {
     expect(staying()).toEqual(PLACES);
   });
 
-  it.each(["spyder_nimrod_tru", "spyder_route5_goliath", "spyder_tunnelb_iris"])(
-    "stays after a win over %s, on the way from Candy Town",
-    (trainer) => {
-      noteBattle(trainer, "won");
-      expect(staying()).toEqual(PLACES);
-      const northWest = { mapKey: "spyder_flower_city", tileX: 11, tileY: 4, facing: "left" };
-      expect(leaveClosedParts(northWest, session)).toBe(northWest);
-    },
-  );
+  it.each([
+    "spyder_nimrod_tru",
+    "spyder_route5_goliath",
+    "spyder_tunnelb_iris",
+    "spyder_greenwash_louis",
+  ])("stays after a win over %s, on the way from Candy Town", (trainer) => {
+    noteBattle(trainer, "won");
+    expect(staying()).toEqual(PLACES);
+    const northWest = { mapKey: "spyder_flower_city", tileX: 11, tileY: 4, facing: "left" };
+    expect(leaveClosedParts(northWest, session)).toBe(northWest);
+  });
 
   it("stays behind Nimrod and in Tru's office after a journey by boat", () => {
     setVariable("captainreturns", "yes");

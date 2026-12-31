@@ -1976,10 +1976,40 @@ spyder_candy_inn2:
           - translated_dialog spyder_candyinn_monk4
           - set_variable beeevent:start
 
+spyder_greenwash_greenhouse:
+  Create Firefighter:
+    because: "This event is upstream's. With it comes the town's tune: upstream's map asks for none, so the battle's goes on until the player leaves."
+    instead:
+      Create Firefighter:
+        x: 3
+        y: 10
+        conditions:
+          - not char_exists spyder_greenwash_norton
+        actions:
+          - create_npc spyder_greenwash_norton,3,10
+          - char_face spyder_greenwash_norton,right
+      Play Music: &town_theme
+        conditions:
+          - not music_playing music_town_theme
+        actions:
+          - play_music music_town_theme
+
 spyder_greenwash:
-  Move Right:
-    because: "`char_move` is missing. The event does nothing and starts again without end."
-    story: STORY-0305
+  Teleport to Candy Town:
+    because: "Upstream's front door opens from inside until Looten is beaten, and never after. Ours is the other way round, as from outside. The town's tune is here too, as in the greenhouse."
+    instead:
+      Play Music: *town_theme
+      Teleport to Candy Town:
+        x: 5
+        y: 31
+        width: 3
+        conditions:
+          - is char_at player
+          - is char_facing player,down
+          - is battle_outcome player,won,spyder_greenwash_looten
+        actions:
+          - transition_teleport player,spyder_candy_town.tmx,25,24,0.3
+          - char_face player,down
 
 spyder_greenwash_level2:
   Talk Fossilisator Shammer:

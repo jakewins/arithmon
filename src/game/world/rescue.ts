@@ -118,7 +118,7 @@ function leaveOldMansion(saved: SavedLocation, results: BattleResult[]): SavedLo
 }
 
 /** The trainers of Nimrod and of the way there from Candy Town, where an old save can be. The old maps had none. */
-const TRAINERS_BY_NIMROD = /^spyder_(nimrod|route5|route6|tunnelb)_/;
+const TRAINERS_BY_NIMROD = /^spyder_(nimrod|route5|route6|tunnelb|greenwash)_/;
 
 const BEHIND_NIMROD = [
   "spyder_route5",
@@ -138,6 +138,10 @@ const BEHIND_NIMROD = [
   "spyder_candy_inn1",
   "spyder_candy_inn2",
   "spyder_diamond_hill",
+  "spyder_greenwash_greenhouse",
+  "spyder_greenwash",
+  "spyder_greenwash_level2",
+  "spyder_greenwash_level3",
 ];
 
 /**

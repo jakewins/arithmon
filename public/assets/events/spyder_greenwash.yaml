@@ -44,17 +44,6 @@ events:
     actions:
       - transition_teleport player,spyder_greenwash_greenhouse.tmx,1,8,0.3
       - char_face player,right
-  Teleport to Candy Town:
-    x: 5
-    y: 31
-    width: 3
-    conditions:
-      - is char_at player
-      - is char_facing player,down
-      - not battle_outcome player,won,spyder_greenwash_looten
-    actions:
-      - transition_teleport player,spyder_candy_town.tmx,25,24,0.3
-      - char_face player,down
   Teleport to Level 2:
     x: 1
     y: 2
@@ -116,6 +105,13 @@ events:
       - add_monster cochini,23,spyder_greenwash_clarence,5,10
       - start_battle player,spyder_greenwash_clarence
       - char_talk spyder_greenwash_clarence,post_battle_lose
+  Move Right:
+    x: 9
+    y: 29
+    conditions:
+      - is char_at player
+    actions:
+      - char_move player,right
   Create Broer:
     x: 9
     y: 2
@@ -254,4 +250,20 @@ events:
       - is char_facing player,up
     actions:
       - transition_teleport player,spyder_greenwash_level2.tmx,2,4,0.3
+      - char_face player,down
+  Play Music:
+    conditions:
+      - not music_playing music_town_theme
+    actions:
+      - play_music music_town_theme
+  Teleport to Candy Town:
+    x: 5
+    y: 31
+    width: 3
+    conditions:
+      - is char_at player
+      - is char_facing player,down
+      - is battle_outcome player,won,spyder_greenwash_looten
+    actions:
+      - transition_teleport player,spyder_candy_town.tmx,25,24,0.3
       - char_face player,down
