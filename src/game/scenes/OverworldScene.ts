@@ -61,7 +61,7 @@ import { probeMoves, type ProbedMoves, type ProbeTarget } from "../moveProbe";
 import { consumeSavedLocation, saveGame, type SavedLocation } from "../save";
 import { onSceneEvent } from "../sceneEvents";
 import { onInteractKey } from "../ui/keys";
-import { exitTiles, rescueTile } from "../world/rescue";
+import { exitTiles, leaveClosedParts, rescueTile } from "../world/rescue";
 import { updateWander } from "../world/wander";
 import { createMapLayers, sortByFeet } from "../world/drawOrder";
 import { fadeIn, fadeOut, type Arrival } from "../world/mapFade";
@@ -194,7 +194,9 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isLoaded = data.mapKey === undefined;
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
-    const saved = location && (CUT_OFF_MAPS[location.mapKey] ?? leavePier(location));
+    const saved =
+      location &&
+      (CUT_OFF_MAPS[location.mapKey] ?? leaveClosedParts(leavePier(location), session.player));
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;

@@ -82,6 +82,17 @@ events:
     actions:
       - translated_dialog spyder_flower_mieke1
       - translated_dialog spyder_flower_mieke_nobudaye
+  Talk Mieke - Has Budaye:
+    x: 20
+    y: 29
+    behav:
+      - talk spyder_flower_mieke
+    conditions:
+      - is has_monster player,budaye
+      - not variable_set mieke_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_mieke1
+      - translated_dialog_choice yes:no,mieke_willtrade
   Create Teach:
     x: 25
     y: 31
@@ -186,6 +197,17 @@ events:
     actions:
       - translated_dialog spyder_flower_fez1
       - translated_dialog spyder_flower_fez_noignibus
+  Talk Fez - Has Ignibus:
+    x: 22
+    y: 26
+    behav:
+      - talk spyder_flower_fez
+    conditions:
+      - is has_monster player,ignibus
+      - not variable_set fez_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_fez1
+      - translated_dialog_choice yes:no,fez_willtrade
   Create Cady:
     x: 28
     y: 34
@@ -205,6 +227,17 @@ events:
     actions:
       - translated_dialog spyder_flower_cady1
       - translated_dialog spyder_flower_cady_nogrintot
+  Talk Cady - Has Grintot:
+    x: 28
+    y: 32
+    behav:
+      - talk spyder_flower_cady
+    conditions:
+      - is has_monster player,grintot
+      - not variable_set cady_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_cady1
+      - translated_dialog_choice yes:no,cady_willtrade
   Create Sandy:
     x: 27
     y: 24
@@ -224,6 +257,17 @@ events:
     actions:
       - translated_dialog spyder_flower_sandy1
       - translated_dialog spyder_flower_sandy_notweesher
+  Talk Sandy - Has Tweesher:
+    x: 27
+    y: 22
+    behav:
+      - talk spyder_flower_sandy
+    conditions:
+      - is has_monster player,tweesher
+      - not variable_set sandy_hastraded:yes
+    actions:
+      - translated_dialog spyder_flower_sandy1
+      - translated_dialog_choice yes:no,sandy_willtrade
   Teleport to Nimrod (2):
     x: 11
     y: 3
@@ -252,16 +296,6 @@ events:
     actions:
       - create_npc spyder_captain,17,31
       - char_face spyder_captain,up
-  Talk Captain - Flower:
-    x: 12
-    y: 29
-    behav:
-      - talk spyder_captain
-    conditions:
-      - not variable_set seentimber:yes
-    actions:
-      - translated_dialog spyder_river_captain2
-      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
   Talk Captain - Timber:
     x: 13
     y: 29
@@ -581,3 +615,66 @@ events:
       - is has_item player,fishing_rod
     actions:
       - translated_dialog spyder_flower_fisher1
+  Talk Captain - Flower:
+    x: 12
+    y: 29
+    behav:
+      - talk spyder_captain
+    conditions:
+      - not variable_set seentimber:yes
+      - not variable_set seencandy:yes
+    actions:
+      - translated_dialog spyder_river_captain2
+      - translated_dialog_choice paper_town:leather_town:flower_city,rivergoto
+  Talk Mieke - Will Trade Budaye:
+    x: 20
+    y: 28
+    conditions:
+      - is has_monster player,budaye
+      - is variable_set mieke_willtrade:yes
+      - not variable_set mieke_hastraded:yes
+    actions:
+      - set_variable mieke_willtrade:null
+      - translated_dialog spyder_flower_mieke_willtrade
+      - get_player_monster budaye,slug,budaye
+      - trading budaye,conileaf
+      - set_variable mieke_hastraded:yes
+  Talk Fez - Will Trade Ignibus:
+    x: 22
+    y: 25
+    conditions:
+      - is has_monster player,ignibus
+      - is variable_set fez_willtrade:yes
+      - not variable_set fez_hastraded:yes
+    actions:
+      - set_variable fez_willtrade:null
+      - translated_dialog spyder_flower_fez_willtrade
+      - get_player_monster ignibus,slug,ignibus
+      - trading ignibus,foxfire
+      - set_variable fez_hastraded:yes
+  Talk Cady - Will Trade Grintot:
+    x: 28
+    y: 31
+    conditions:
+      - is has_monster player,grintot
+      - is variable_set cady_willtrade:yes
+      - not variable_set cady_hastraded:yes
+    actions:
+      - set_variable cady_willtrade:null
+      - translated_dialog spyder_flower_cady_willtrade
+      - get_player_monster grintot,slug,grintot
+      - trading grintot,hampotamos
+      - set_variable cady_hastraded:yes
+  Talk Sandy - Will Trade Tweesher:
+    x: 27
+    y: 21
+    conditions:
+      - is has_monster player,tweesher
+      - is variable_set sandy_willtrade:yes
+      - not variable_set sandy_hastraded:yes
+    actions:
+      - set_variable sandy_willtrade:null
+      - translated_dialog spyder_flower_mieke_willtrade
+      - get_player_monster tweesher,slug,tweesher
+      - trading tweesher,pharfan
+      - set_variable sandy_hastraded:yes

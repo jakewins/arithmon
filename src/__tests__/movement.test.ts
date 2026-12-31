@@ -10,7 +10,8 @@ import {
   type Tile,
   type TiledMap,
 } from "../game/world/collision";
-import { rescueTile } from "../game/world/rescue";
+import { resetSession, session } from "../game/session";
+import { leaveClosedParts, rescueTile } from "../game/world/rescue";
 import {
   RUN_SPEED,
   WALK_SPEED,
@@ -363,5 +364,24 @@ describe("walker", () => {
     walkTo(2, 0);
     walkTo(2, 1);
     expect(speeds).toEqual([WALK_SPEED, RUN_SPEED, WALK_SPEED]);
+  });
+});
+
+describe("an old save in Flower City", () => {
+  const CLINIC = [16, 16];
+  it.each([
+    ["in the north west", [3, 3], "", CLINIC],
+    ["at Nimrod's door", [19, 9], "", CLINIC],
+    ["in the yard of the dojo", [34, 15], "", CLINIC],
+    ["in the north west, after the dojo", [3, 3], "dojothrimonster", [3, 3]],
+    ["in the north west, back from Timber Town", [3, 3], "captainreturns", [3, 3]],
+    ["in the town", [12, 12], "", [12, 12]],
+  ])("%s", (_name, [tileX, tileY], variable, expected) => {
+    resetSession();
+    const { player } = session;
+    if (variable) player.gameVariables.set(variable, "yes");
+    const saved = { mapKey: "spyder_flower_city", tileX, tileY, facing: "up" };
+    const { tileX: x, tileY: y } = leaveClosedParts(saved, player);
+    expect([x, y]).toEqual(expected);
   });
 });

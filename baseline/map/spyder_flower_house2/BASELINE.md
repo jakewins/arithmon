@@ -48,5 +48,5 @@ Bruce, and Pip, an old soldier who leaves after the scene at Nimrod. "Output `ta
 ```bash
 R="baseline/tools/run baseline/map/spyder_flower_house2/capture.py"
 $R room; $R talk
-baseline/tools/run baseline/tools/walkability.py spyder_flower_house2 --var soldier_on_mission=on --out baseline/map/spyder_flower_house2/soldier-gone
+baseline/tools/run baseline/tools/walkability.py spyder_flower_house2 --verify --var soldier_on_mission=on --out baseline/map/spyder_flower_house2/soldier-gone
 ```

@@ -1,4 +1,6 @@
 import type { EventDef } from "../event/types";
+import type { SavedLocation } from "../save";
+import type { GameSession } from "../session";
 import { DIRECTIONS, OPPOSITE, canStep, neighbor, type Collision, type Tile } from "./collision";
 
 const keyOf = ({ x, y }: Tile) => `${x},${y}`;
@@ -78,4 +80,31 @@ function ableToReach(collision: Collision, open: Tile[], goals: Tile[]): Set<str
     }
   }
   return seen;
+}
+
+const FLOWER_CITY_CLINIC: SavedLocation = {
+  mapKey: "spyder_flower_city",
+  tileX: 16,
+  tileY: 16,
+  facing: "down",
+};
+
+/**
+ * In Flower City, the north west with Nimrod and the yard of the dojo open late in the story. The old map had no
+ * walls there, so an old save can be inside, from where the only way leads on to Timber Town.
+ */
+export function leaveClosedParts(
+  saved: SavedLocation,
+  { gameVariables, inventory }: GameSession["player"],
+): SavedLocation {
+  const { mapKey, tileX: x, tileY: y } = saved;
+  if (mapKey !== FLOWER_CITY_CLINIC.mapKey) return saved;
+  // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.
+  const canBeNorthWest = ["dojothrimonster", "captainreturns"].some(
+    (name) => gameVariables.get(name) === "yes",
+  );
+  const isNorthWest = (x <= 10 && y <= 16) || (x <= 20 && y <= 9);
+  const isDojoYard = x >= 33 && x <= 37 && y >= 13 && y <= 17;
+  const isClosed = (isNorthWest && !canBeNorthWest) || (isDojoYard && !inventory.has("dojo_pass"));
+  return isClosed ? FLOWER_CITY_CLINIC : saved;
 }
