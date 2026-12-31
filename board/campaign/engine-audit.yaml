@@ -220,7 +220,7 @@ actions:
   transition_teleport:
     {
       status: differs,
-      note: "A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. A key held through the door walks on, but deliberately not back through it (0414).",
+      note: "Every door leads to a map that we have, and a test holds that (0310). A key held through the door walks on, but deliberately not back through it (0414).",
     }
   translated_dialog: { status: matches }
   translated_dialog_choice:
@@ -337,7 +337,7 @@ mechanics:
   surfing:
     {
       status: differs,
-      note: "Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); doors in the water to and from maps that are not ready are shut (world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro.",
+      note: "Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro.",
     }
   techniques-of-a-new-monster:
     {

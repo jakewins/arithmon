@@ -107,6 +107,6 @@ What a builder should know:
 - [x] Catch the drokoro, beat it, and run from it. Benden's words in the tunnel fit each case.
 - [x] **Benden, Ray and on to Mal in one go, without leaving the map**, on foot, after a win, a loss and a draw against Ray, and after a save and a load at each moment of "Decided".
 - [x] The tunnel can be walked both ways after `dragonscavedrokoro:yes` and not before.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed. (Run and compared; the output is left to the landing.)
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

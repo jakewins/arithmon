@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 50 | 48 | 0 | 0 |
-| Events | 2449 | 2263 | 140 | 46 | 0 |
+| Maps | 98 | 49 | 49 | 0 | 0 |
+| Events | 2449 | 2291 | 140 | 18 | 0 |
 | Doors | 434 | 433 | 1 | 0 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -41,7 +41,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 20 | 8 | 12 | 0 | 0 |
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 214 | 0 | 1 | 0 |
+| Trainer parties | 215 | 215 | 0 | 0 | 0 |
 | Data of signs and objects | 182 | 179 | 3 | 0 | 0 |
 | Cutscenes | 16 | 14 | 1 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
@@ -56,7 +56,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 0 of the maps we have are placeholders: their tiles are not upstream's and their events were written by hand.
 Only 98 maps are real copies of upstream's layout.
 
-Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 2 read differently: spyder_cottontown_hacker2, spyder_candy_prof_nocateye.
+Campaign dialog uses 829 text keys. 0 are missing from our `en_US.po` and 3 read differently: spyder_cottontown_hacker2, spyder_candy_prof_nocateye, spyder_dragonscave_mallory3.
 
 ## Maps
 
@@ -151,8 +151,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
 | candy_hospital3 | differs |  | 13 | 12 / 1 / 0 | matches |  |
 | routec | differs |  | 58 | 58 / 0 / 0 | matches |  |
-| dragonscave | matches |  | 42 | 42 / 0 / 0 | matches |  |
-| cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
+| dragonscave | differs |  | 42 | 38 / 4 / 0 | matches |  |
+| cotton_tunnel | differs |  | 34 | 34 / 0 / 0 | matches |  |
 | omnichannel1 | matches |  | 19 | 19 / 0 / 0 | matches |  |
 | omnichannel2 | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | omnichannel3 | matches |  | 15 | 15 / 0 / 0 | matches |  |
@@ -310,7 +310,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either. |
 | teleport_faint | unverified | 1 | every map |  |
 | trading | differs | 8 | flower_city, timber_house, candy_house2 and 1 more | Without a trade the event ends, so the player can come back (0261). Upstream goes on and notes a trade. |
-| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | A map we lack shows a message and the player steps back; upstream has every map. All maps of the campaign are there since STORY-0238. A key held through the door walks on, but deliberately not back through it (0414). |
+| transition_teleport | differs | 437 | new game, bedroom, paper_scoop and 96 more | Every door leads to a map that we have, and a test holds that (0310). A key held through the door walks on, but deliberately not back through it (0414). |
 | translated_dialog | matches | 1006 | bedroom, paper_scoop, downstairs and 89 more |  |
 | translated_dialog_choice | matches | 109 | new game, bedroom, paper_scoop and 38 more | Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). Our own `must_choose` takes the way back away, for Thri's gift (0292). |
 | tune_radio | unverified | 2 | paper_rival_bedroom, leather_house1 |  |
@@ -379,7 +379,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | init-events | matches | Runs once on each entry. Upstream skips it while it still has the map in memory. |
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
-| surfing | differs | Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); doors in the water to and from maps that are not ready are shut, and the door to the Dragon's Cave (world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro. |
+| surfing | differs | Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land, and swimmers in the water (0308); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro. |
 | techniques-of-a-new-monster | differs | The last four it can have learned, as upstream. Noctula and Noctalo have `font` at level 7 and at 28 (db/monster/noctula.yaml, noctalo.yaml), and upstream's is_eligible (tuxemon/monster/moves.py) looks only at the first. So its bats know `font` twice from level 7 to 27. By decision ours have it once there, and keep `rot` up to level 24 (0301). From 28 to 30 both have it twice. |
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. Known, as upstream: a player who loses to Wanda on Route 3 has the rod already, and hears its words of the gift again after winning later. The bag gets one rod only (0422). The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out. |
@@ -1044,7 +1044,7 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_nimrod_tru | dragonscave | embazook:40 arthrobolt:40 hydrone:40 | matches |
 | spyder_dragonscave_lucille | dragonscave | coleorus:40 | matches |
 | spyder_dragonscave_mal | dragonscave | djinnbo:40 | matches |
-| spyder_cottontunnel_carlos | cotton_tunnel | agnidon:35 legko:35 | missing |
+| spyder_cottontunnel_carlos | cotton_tunnel | agnidon:35 legko:35 | matches |
 | spyder_omnichannel_william | omnichannel1 | elowind:36 cardiwing:36 | matches |
 | spyder_omnichannel_enforcer | omnichannel1 | rabbitosaur:35 | matches |
 | spyder_omnichannel_schwartz | omnichannel2 | grinflare:35 strella:35 | matches |

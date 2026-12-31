@@ -4,7 +4,7 @@
 
 - **Both doors to the cave are open**, from Route C and from the Cotton Tunnel. `SHUT` in `src/game/world/water.ts` is gone.
 - **The tunnel is upstream's**: it was an old file by hand, and is now imported.
-- **Three events of the cave differ from upstream's** (`left-out-events.yaml`): Benden leads the player to (17,11), Ray waits for `dragonscavebenden2:yes`, and Ray leaves after the last words. A test in `scripted-wild-battle.test.ts` holds this, and fails with upstream's events.
+- **Four events of the cave differ from upstream's** (`left-out-events.yaml`): both talks with Benden end with `dragonscavebenden:yes`, a variable of ours; Benden leads the player to (17,11) once that is set, with the keys locked; Ray waits for `dragonscavebenden2:yes`, and Ray leaves after the last words. A test in `scripted-wild-battle.test.ts` holds this, and fails with upstream's events.
 - **"Mallory: "** stands before Mallory's first words, in our `en_US.po`.
 - **A tune** in both maps, `music_18_nighttide_waltz`, as in the other tunnels. Upstream has none.
 - **Old saves** in the tunnel without the surfboard go on in Cotton Town, (5,36): until Drokoro is met, somebody shuts the tunnel's door in the town. Saves in the cave without the board go to Leather Town, as before.
@@ -33,8 +33,7 @@
 Free after a win, a loss and a draw against Ray (the draw by Undertaker, which takes both), and after a save and a load: during Benden's first words, while Benden walks, while the player is led, during Mallory's words, between Benden's words and Ray, during Ray's first words, during the last words, after them. A save made by today's game with the player on (17,11), (18,10) or (18,11) and both beaten is free as well.
 
 - Loaded while the player is led along the corridor, Benden can't pass and stays at (4,15). The words come all the same.
-- Who holds a key while being led can stop a step early, on (17,13). The words come there, and Ray fights when the player walks on.
-- Who leaves for Route C while Benden walks is led all the way from the door on the next visit.
+- Since the review the keys are locked while Benden leads, so nobody can stop early or leave meanwhile.
 
 ### Tru, Drokoro and the tunnel
 
@@ -88,3 +87,9 @@ The simulation leaves out the wild monsters. From Ray on, the nurse is close and
 - A loss leads to the last clinic. Shortest way back to the cave's door, partly swimming: 62 steps from the middle of Paper Town, 81 from Candy Town, 115 from the clinic in Cotton Town. The riders stay beaten. From the door to Benden 53 steps, from Benden to Drokoro 44, through the tunnel 83.
 - **Too early**: Nigel stands before the cave's door until `hospitalcure:yes`. The tunnel can be entered before, from the grove; the way to the cave is shut there with words, and the boxes can be taken.
 - **Afterwards**: Omnichannel asks for the cure only. Nothing there waits for the cave.
+
+## 2026-12-31: reviewed, see QA.md
+
+- **Benden's scene waits for the last page of Benden's words**, by `dragonscavebenden:yes`. Before, it began with the win: who read for longer than about 5 seconds was dragged along with the words still open, and was healed only after Mallory's.
+- **The keys are locked in that scene.** Before, a player who saved and loaded while Benden walked could run past Ray, beat Mal and be shut in behind Benden and Ray. The lock alone is not enough: put over open words, it stops the game. So both changes belong together.
+- **No way is shut any more**: the rule `isShutDoor`, its calls, "This way is not open yet." and the step back are gone. A test in `maps.test.ts` holds that each door leads to a map that we have.
