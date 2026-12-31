@@ -78,6 +78,31 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Credits. Upstream has none here.
 
+## Decided
+
+By the coordinator, 2026-12-31, from the baselines.
+
+- **The announcement runs to its end when Beaverbrook is gone**, and sets `omnichannelradioannounce:yes`. This happens when the player leaves the tower between the battle and the announcement. Upstream crashes there (`baseline/event/radio-announcement` B5). Our `pathfind` passes over a missing character already, so this needs a test, and by reading no other change.
+- **After a loss nothing that follows the battle comes**: no thanks, no goodbye, no flight, and `kernelquest` is not set, so that the PCs keep working for the next try. Upstream plays it all as after a win (`baseline/battle/spyder_omnichannel_beaverbrook` B7).
+
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **The scene before each new try.** A child who loses wakes in the clinic or cafe used last, walks up the four floors again (beaten trainers stay beaten, wild machines of level 30 come) and sees the whole scene again: 15 pages and three walks. The pages can all be passed: a press fills the page, the next one turns it. The walks, 8 seconds together, can't. In upstream that makes 22 seconds with two taps a second, 11 with very quick ones, and about 36 for a child who lets each page be written. It could start at the battle after the first loss, with a second event that asks `battle_outcome player,lost,spyder_omnichannel_beaverbrook`, but then Dante and Billie must stand in their places at once, and it would be our own invention. Recommendation: keep the scene in full, as upstream. The way up costs more time than the scene.
+2. **Dante and Billie only talk.** They say they come along, stand below Zoolander and Donald, and the player fights alone. Recommendation: keep, as upstream.
+3. **The lift stands open without the pass**, the player walks into it, and nothing happens. Only A at the plate says "It requires the Spyder Pass!". Recommendation: keep. If the child gets stuck here in play, show that text on walking in.
+4. **No credits.** After the announcement the player stands free in the studio, the same music goes on, and nobody says that this was the end. Recommendation: keep; see STORY-0314 for the last scenes of all.
+5. **For the user, words:**
+
+| Key                               | Speaker                                 | Avoidable | Now                                                                                                                        | Milder proposal                                                       |
+| --------------------------------- | --------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `spyder_omnichannel_donald1`      | Donald, spoken to after the battle      | yes       | "Back again? I should have fed you into the meat grinder back at Scoop HQ."                                                | "Back again? I should have thrown you out for good back at Scoop HQ." |
+| `spyder_omnichannel_beaverbrook1` | Beaverbrook                             | no        | "Just out of the birthing pit ... the perfect monsters!"                                                                   | keep                                                                  |
+| `spyder_postintro01`              | Beaverbrook on the second PC of floor 4 | yes       | "... cute, marketable creatures designed to separate kids from their parents' money." "... it's all just a big cash grab." | keep                                                                  |
+
+What a builder should know: on floors 3 and 4 nobody has to fight. The last battle, MK01 Alpha 55 and MK01 Beta 55, can't be avoided and starts one step from the lift. No one-way doors. Nothing here can be missed for good but the talks with Zoolander and Donald, who are there only between the battle and the announcement.
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
