@@ -147,7 +147,7 @@ actions:
   wild_encounter:
     {
       status: differs,
-      note: "With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them.",
+      note: "With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them. Our `wild_encounter_to_win`, for the Kernel, goes on only after a win or a catch.",
     }
   quarantine: { status: matches }
   random_encounter:

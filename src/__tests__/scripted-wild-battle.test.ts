@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setClock } from "../game/clock";
+import type { CombatOutcome } from "../game/combat/machine";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
 import { registerAction } from "../game/event/registry";
@@ -15,6 +16,7 @@ const readEvents = (map: string) =>
 
 /** Stands in for the battle scene: `end` closes it, as its shutdown does. */
 let end: (() => void) | undefined;
+let outcome: CombatOutcome;
 const launch = vi.fn();
 const scene = {
   scene: {
@@ -23,7 +25,7 @@ const scene = {
     launch,
     get: () => ({
       events: { once: (_: string, onEnd: () => void) => (end = onEnd) },
-      data: { get: (key: string) => (key === "outcome" ? "win" : undefined) },
+      data: { get: (key: string) => (key === "outcome" ? outcome : undefined) },
     }),
   },
 } as unknown as Phaser.Scene;
@@ -60,6 +62,7 @@ beforeEach(() => {
   }
   session.player.monsters = [Monster.spawn("rockitten", 80)];
   end = undefined;
+  outcome = "win";
   launch.mockClear();
   said = [];
   // Texts close at once here.
@@ -109,10 +112,46 @@ describe("wild_encounter", () => {
     expect(ctx.npcs.has("spyder_drokoro")).toBe(true);
   });
 
-  it("gives Kernel once only", () => {
-    session.player.gameVariables.set("kernelquest", "done");
-    meet("spyder_datacenter", "PC2", makeContext("kernel", 7, 3));
-    expect(said).toEqual([]);
+  it.each<[CombatOutcome, string]>([
+    ["win", "done"],
+    ["fled", "yes"],
+    ["lose", "yes"],
+    ["draw", "yes"],
+  ])("after the Kernel with %s, the quest is: %s", (result, quest) => {
+    session.player.gameVariables.set("kernelquest", "yes");
+    const update = meet("spyder_datacenter", "PC2", makeContext("kernel", 7, 3));
+    update();
+    outcome = result;
+    if (result === "lose" || result === "draw") faint();
+    end!();
+    update();
+    expect(variable("kernelquest")).toBe(quest);
+  });
+});
+
+describe("the computers of the data centre", () => {
+  it.each([
+    [4, "lightest", "woodoor", "snokari", 5],
+    [5, "binary144", "drokoro", "shammer", 6],
+    [6, "binary77", "ruption", "shybulb", 7],
+    [7, "tallest", "pythock", "snarlon", 3],
+    [8, "smallest", "squink", "ignibus", 4],
+    [9, "heaviest", "mauai", "jemuar", 1],
+    [10, "binary193", "statursus", "baobaraffe", 2],
+  ])("computer %i takes a wrong answer, then the right one, once", (pc, name, wrong, right, n) => {
+    const events = readEvents("spyder_datacenter").filter((e) => e.name.startsWith(`PC${pc} `));
+    const engine = new EventEngine(events);
+    const ctx = makeContext(`spyder_datacenter_s${n}`, 1, 1);
+    const answer = (monster: string) => {
+      session.player.gameVariables.set(name, monster);
+      for (let frame = 0; frame < 10; frame++) engine.update(ctx, 1 / 60);
+    };
+    answer(wrong);
+    expect([said, variable(name), ctx.npcs.size]).toEqual([["generic_wrong"], undefined, 1]);
+    answer(right);
+    expect([said, ctx.npcs.size]).toEqual([["generic_wrong", "generic_right"], 0]);
+    expect(variable(`datascreen${n}`)).toBe("yes");
+    expect(launch).not.toHaveBeenCalled();
   });
 });
 

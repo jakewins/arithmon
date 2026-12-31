@@ -9,15 +9,19 @@ import { startWildBattle } from "../wildBattle";
  *
  * The values from the money factor on do nothing. The event goes on after each end of the battle.
  * If no monster can fight, the event ends. Upstream goes on, and the wild monster is lost.
+ *
+ * `wild_encounter_to_win` is ours, for the Kernel: its event goes on only after a win or a catch.
  */
 class WildEncounterAction implements EventAction {
-  type = "wild_encounter";
   screen = "CombatState";
   done = false;
   endsEvent = false;
 
-  constructor(private args: string[]) {
-    if (!MONSTERS[args[0]]) throw new Error(`wild_encounter: unknown monster "${args[0]}"`);
+  constructor(
+    public type: "wild_encounter" | "wild_encounter_to_win",
+    private args: string[],
+  ) {
+    if (!MONSTERS[args[0]]) throw new Error(`${type}: unknown monster "${args[0]}"`);
   }
 
   start(ctx: EventContext): void {
@@ -30,11 +34,18 @@ class WildEncounterAction implements EventAction {
     const [slug, level, expModifier] = this.args;
     const wild = Monster.spawn(slug, Number(level));
     wild.expModifier = Number(expModifier || 1);
-    startWildBattle(ctx, lead, wild, () => (this.done = true));
+    startWildBattle(ctx, lead, wild, (outcome) => {
+      this.done = true;
+      this.endsEvent = this.type === "wild_encounter_to_win" && outcome !== "win";
+    });
   }
 
   update(): void {}
   cleanup(): void {}
 }
 
-registerAction("wild_encounter", (args) => new WildEncounterAction(args));
+registerAction("wild_encounter", (args) => new WildEncounterAction("wild_encounter", args));
+registerAction(
+  "wild_encounter_to_win",
+  (args) => new WildEncounterAction("wild_encounter_to_win", args),
+);

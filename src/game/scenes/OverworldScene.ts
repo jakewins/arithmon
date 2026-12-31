@@ -109,6 +109,7 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_routeb: LEATHER_TOWN_GATE,
   spyder_routec: LEATHER_TOWN_GATE,
   spyder_routed: LEATHER_TOWN_GATE,
+  spyder_routee: LEATHER_TOWN_GATE,
   spyder_timber_walledgarden1: TIMBER_TOWN_BANK,
   spyder_timber_walledgarden2: TIMBER_TOWN_BANK,
 };

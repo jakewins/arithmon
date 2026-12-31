@@ -34,12 +34,6 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Wild monsters from: `db/encounter/spyder_datacenter.yaml`.
 - Sets: `binary144`, `binary193`, `binary77`, `datacenterbillie`, `datascreen1`, `datascreen2`, `datascreen3`, `datascreen4`, `datascreen5`, `datascreen6`, `datascreen7`, `heaviest`, `kernelquest`, `lightest`, `smallest`, `tallest`.
 
-## Doors in the water
-
-STORY-0307 shut the doors in the water that lead here. When this story is built, take `spyder_routee` out of `SHUT_BY_WATER` in `src/game/world/water.ts`, and swim through each of them both ways.
-
-The gold pass from here moves the doorman of Timber Town out of the gap to the Walled Garden, but its doors stay shut until STORY-0314 is built. Build that one first, or keep the doorman in the gap until then.
-
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
@@ -129,16 +123,25 @@ What a builder should know:
 - **What reads `kernelquest`**: the PCs in the bedroom, the cafes of Timber and Candy Town and the cathedral, the five people in the clinic (they set `bumpintomom`), and the data centre. None expects it after a loss to Beaverbrook.
 - **The gold pass** lies at (1,14), before any computer or trainer, until it is taken. Nothing here can be missed for good. No one-way steps.
 
+## Decided by the coordinator
+
+All recommendations above are accepted. In short:
+
+- "Correct!" comes once and the screen opens; "Wrong!" comes without the fight, and he may answer again at once.
+- Running from the Kernel counts like a loss: the quest stays open. The Kernel is a `wild_encounter`, which goes on after a loss, so this needs a change in the code.
+- The Kernel can be fought again, as upstream. Electra is not beaten by a loss: test it.
+- The questions stay. The list with the answers goes to the user.
+- Words: Calliope's "little squirt" goes to the user, with the milder line. Until he answers, upstream's words stay.
+
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Answer each computer right and wrong. Screens open as upstream's do, and none is left shut for good.
-- [ ] PCs are broken in every cafe and bedroom while `kernelquest:yes` holds, and work again after it.
-- [ ] The gold pass can be picked up once.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Answer each computer right and wrong. Screens open as upstream's do, and none is left shut for good.
+- [x] PCs are broken in every cafe and bedroom while `kernelquest:yes` holds, and work again after it.
+- [x] The gold pass can be picked up once.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

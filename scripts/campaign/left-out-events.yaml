@@ -2504,7 +2504,7 @@ spyder_dryadsgrove:
 
 spyder_datacenter:
   PC2:
-    because: "Upstream's Kernel can be fought again and again. Ours is gone after `kernelquest:done`."
+    because: "Upstream's quest is over also after a loss or a flight. Ours only after a win or a catch. As upstream, the Kernel can be fought again later."
     instead:
       PC2:
         x: 7
@@ -2512,14 +2512,185 @@ spyder_datacenter:
         conditions:
           - is char_facing_tile player
           - is button_pressed INTERACT
-          - not variable_set kernelquest:done
         actions:
           - translated_dialog spyder_data_pc02
-          - wild_encounter kernel,50,3
+          - wild_encounter_to_win kernel,50,3
           - set_variable kernelquest:done
+  PC4 Yes:
+    because: &correct "Upstream says 'Correct!' again and again, and holds the player for good. Ours says it once."
+    instead:
+      PC4 Yes:
+        x: 4
+        y: 7
+        conditions:
+          - is variable_set lightest:snokari
+          - not variable_set datascreen5:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen5:yes
+          - remove_npc spyder_datacenter_s5
+  PC4 No:
+    because: &wrong "Upstream says nothing to a wrong answer, as the event asks one variable for two values. Ours says 'Wrong!', and the computer can be asked again."
+    instead:
+      PC4 No:
+        x: 5
+        y: 7
+        conditions:
+          - is variable_set lightest
+          - not variable_set lightest:snokari
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable lightest
+  PC5 Yes:
+    because: *correct
+    instead:
+      PC5 Yes:
+        x: 11
+        y: 7
+        conditions:
+          - is variable_set binary144:shammer
+          - not variable_set datascreen6:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen6:yes
+          - remove_npc spyder_datacenter_s6
+  PC5 No:
+    because: *wrong
+    instead:
+      PC5 No:
+        x: 12
+        y: 7
+        conditions:
+          - is variable_set binary144
+          - not variable_set binary144:shammer
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable binary144
+  PC6 Yes:
+    because: *correct
+    instead:
+      PC6 Yes:
+        x: 17
+        y: 7
+        conditions:
+          - is variable_set binary77:shybulb
+          - not variable_set datascreen7:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen7:yes
+          - remove_npc spyder_datacenter_s7
+  PC6 No:
+    because: *wrong
+    instead:
+      PC6 No:
+        x: 18
+        y: 7
+        conditions:
+          - is variable_set binary77
+          - not variable_set binary77:shybulb
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable binary77
+  PC7 Yes:
+    because: *correct
+    instead:
+      PC7 Yes:
+        x: 7
+        y: 12
+        conditions:
+          - is variable_set tallest:snarlon
+          - not variable_set datascreen3:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen3:yes
+          - remove_npc spyder_datacenter_s3
   PC7 No:
-    because: "Upstream gives it the right answer, `tallest:snarlon`. It would start a battle again without end."
-    story: STORY-0313
+    because: *wrong
+    instead:
+      PC7 No:
+        x: 8
+        y: 12
+        conditions:
+          - is variable_set tallest
+          - not variable_set tallest:snarlon
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable tallest
+  PC8 Yes:
+    because: *correct
+    instead:
+      PC8 Yes:
+        x: 14
+        y: 12
+        conditions:
+          - is variable_set smallest:ignibus
+          - not variable_set datascreen4:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen4:yes
+          - remove_npc spyder_datacenter_s4
+  PC8 No:
+    because: *wrong
+    instead:
+      PC8 No:
+        x: 15
+        y: 12
+        conditions:
+          - is variable_set smallest
+          - not variable_set smallest:ignibus
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable smallest
+  PC9 Yes:
+    because: *correct
+    instead:
+      PC9 Yes:
+        x: 11
+        y: 17
+        conditions:
+          - is variable_set heaviest:jemuar
+          - not variable_set datascreen1:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen1:yes
+          - remove_npc spyder_datacenter_s1
+  PC9 No:
+    because: *wrong
+    instead:
+      PC9 No:
+        x: 12
+        y: 17
+        conditions:
+          - is variable_set heaviest
+          - not variable_set heaviest:jemuar
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable heaviest
+  PC10 Yes:
+    because: *correct
+    instead:
+      PC10 Yes:
+        x: 17
+        y: 17
+        conditions:
+          - is variable_set binary193:baobaraffe
+          - not variable_set datascreen2:yes
+        actions:
+          - translated_dialog generic_right
+          - set_variable datascreen2:yes
+          - remove_npc spyder_datacenter_s2
+  PC10 No:
+    because: *wrong
+    instead:
+      PC10 No:
+        x: 18
+        y: 17
+        conditions:
+          - is variable_set binary193
+          - not variable_set binary193:baobaraffe
+        actions:
+          - translated_dialog generic_wrong
+          - clear_variable binary193
 
 spyder_paper_daycare:
   Talk Granny Piper No Monster:

@@ -20,9 +20,7 @@ export const mayEnterWater = ({ player }: GameSession): boolean =>
  * Maps that are not built and checked yet. No door in the water leads there or away from there, until the story
  * named here takes its map out. The doors on land are open.
  */
-const SHUT_BY_WATER = [
-  "spyder_routee", // STORY-0313
-];
+const SHUT_BY_WATER: string[] = [];
 
 /** The same, but no door leads there at all. */
 const SHUT = [

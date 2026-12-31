@@ -33,7 +33,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
 | Maps | 98 | 51 | 47 | 0 | 0 |
-| Events | 2449 | 2278 | 122 | 49 | 0 |
+| Events | 2449 | 2265 | 136 | 48 | 0 |
 | Doors | 434 | 431 | 1 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -160,7 +160,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | radiotower | matches |  | 13 | 13 / 0 / 0 | matches |  |
 | routee | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
-| datacenter | differs |  | 53 | 51 / 1 / 1 | matches |  |
+| datacenter | differs |  | 53 | 38 / 15 / 0 | matches |  |
 | timber_walledgarden1 | matches |  | 29 | 29 / 0 / 0 | matches |  |
 | timber_walledgarden2 | matches |  | 26 | 26 / 0 / 0 | matches |  |
 
@@ -319,7 +319,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | update_time | unverified | 1 | every map |  |
 | variable_math | matches | 5 | leather_gym, clinics | Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game. |
 | wait | matches | 75 | bedroom, paper_scoop, paper_town and 18 more |  |
-| wild_encounter | differs | 18 | dryadsgrove, scoop4, dragonscave and 1 more | With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them. |
+| wild_encounter | differs | 18 | dryadsgrove, scoop4, dragonscave and 1 more | With a fainted team the event ends and the monster stays. No flash and no held item: no campaign event gives them. `battle_last_monster_name`, `_level` and `_type` are not set, as nobody reads them. Our `wild_encounter_to_win`, for the Kernel, goes on only after a win or a catch. |
 
 ## Engine: conditions
 

@@ -94,6 +94,7 @@ const AFTER: Record<string, Expected["after"]> = {
   trading: "screen",
   start_battle: "battle",
   wild_encounter: "battle",
+  wild_encounter_to_win: "battle",
   transition_teleport: "change of map",
   teleport: "change of map",
 };
