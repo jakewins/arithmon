@@ -4,6 +4,7 @@ import { debugBridge } from "../../debug";
 import { isKnownMap, toMapKey } from "../../data/maps";
 import { DIRECTIONS, OPPOSITE, canStep, neighbor } from "../../world/collision";
 import { restTile, startStep } from "../../world/walker";
+import { isShutInWater } from "../../world/water";
 
 /** Upstream has each map. We do not yet, and a door must not do nothing without a word. */
 const CLOSED_TEXT = "This way is not open yet.";
@@ -17,7 +18,7 @@ const DOOR_ACTIONS = ["transition_teleport", "char_face", "play_sound"];
  * As upstream, the action only asks for the map change (`ctx.controls.pendingTeleport`) and ends,
  * so the event's next actions run during the fade. During a fade another teleport does nothing.
  *
- * At a map that we lack, the player gets a message and takes a step back.
+ * At a map that we lack, and in the water at one that is not ready, the player gets a message and takes a step back.
  */
 class TransitionTeleportAction implements EventAction {
   type = "transition_teleport";
@@ -44,8 +45,10 @@ class TransitionTeleportAction implements EventAction {
       return;
     }
     debugBridge.emit("teleport", { map: this.mapKey, x: this.tileX, y: this.tileY });
-    if (!isKnownMap(this.mapKey)) {
-      console.warn(`transition_teleport: there is no map "${this.mapKey}"`);
+    const { collision, player } = ctx;
+    const isShut = !!collision && isShutInWater(collision, restTile(player), this.mapKey);
+    if (isShut || !isKnownMap(this.mapKey)) {
+      if (!isShut) console.warn(`transition_teleport: there is no map "${this.mapKey}"`);
       this.message = createAction("dialog", [CLOSED_TEXT]);
       this.screen = this.message.screen;
       this.message.start(ctx);

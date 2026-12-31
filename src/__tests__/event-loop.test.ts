@@ -8,6 +8,7 @@ import type { Direction, EventAction, EventContext, EventDef, NpcState } from ".
 import { TECHNIQUES } from "../game/data/techniques";
 import { Monster } from "../game/model/Monster";
 import { session } from "../game/session";
+import { buildCollision } from "../game/world/collision";
 import type { Walker } from "../game/world/walker";
 
 // The rules here were observed upstream: baseline/mechanic/event-order and battle-results.
@@ -95,7 +96,7 @@ class TestMap {
       interactPressed,
       playerMoved: false,
       walkKey: this.walkKey,
-      collision: { width: 9, height: 9, regions: new Map(), walls: new Set(), water: new Set() },
+      collision: buildCollision({ width: 9, height: 9, tilewidth: 16, tilesets: [], layers: [] }),
       npcs: this.npcs,
       controls: this.controls,
       addEvents: (events) => this.engine.mergeEvents(events),

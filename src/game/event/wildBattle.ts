@@ -1,6 +1,7 @@
 import { debugBridge } from "../debug";
 import type { Monster } from "../model/Monster";
 import { session } from "../session";
+import { battleEnvironment } from "../world/water";
 import type { EventContext } from "./types";
 
 /** Opens the battle above the map. Calls `onEnd` when it is over, however it ended. */
@@ -17,7 +18,7 @@ export function startWildBattle(
     enemyMonster,
     party: session.player.monsters,
     inventory: session.player.inventory,
-    environment: session.environment,
+    environment: battleEnvironment(session),
   });
   scene.get("CombatScene").events.once("shutdown", onEnd);
 }

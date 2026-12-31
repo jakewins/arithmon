@@ -50,6 +50,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Sets: `catgirl_candy_hastraded`, `catgirl_candy_willtrade`, `giveegg`, `rhincus`, `shammer`.
 - Reads from elsewhere: `luckgiveegg`.
 
+## Doors in the water
+
+STORY-0307 shut the doors in the water that lead here. When this story is built, take `spyder_candy_town` out of `SHUT_BY_WATER` in `src/game/world/water.ts`, and swim through each of them both ways.
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

@@ -1,14 +1,14 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
 
+/** `tile_property_updated surfable,<1 or 0>`: the water of this map is open, or shut. */
 class TilePropertyUpdatedCondition implements EventCondition {
   type = "tile_property_updated";
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
+  constructor(private args: string[]) {}
 
-  test(ctx: EventContext): boolean {
-    return ctx.variables.get("__tile_properties_updated") === "true";
+  test({ collision }: EventContext): boolean {
+    return this.args[0] === "surfable" && collision?.isWaterOpen === Number(this.args[1]) > 0;
   }
 }
 

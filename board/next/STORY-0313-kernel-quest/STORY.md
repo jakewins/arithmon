@@ -34,6 +34,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Wild monsters from: `db/encounter/spyder_datacenter.yaml`.
 - Sets: `binary144`, `binary193`, `binary77`, `datacenterbillie`, `datascreen1`, `datascreen2`, `datascreen3`, `datascreen4`, `datascreen5`, `datascreen6`, `datascreen7`, `heaviest`, `kernelquest`, `lightest`, `smallest`, `tallest`.
 
+## Doors in the water
+
+STORY-0307 shut the doors in the water that lead here. When this story is built, take `spyder_routee` out of `SHUT_BY_WATER` in `src/game/world/water.ts`, and swim through each of them both ways.
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

@@ -3,7 +3,8 @@
  *
  *   npx tsx qa/walkability.ts baseline/map/<slug> [--live 24] [--from x,y] [--out dir]
  *
- * It expects the tiles in scripts/campaign/closed-tiles.yaml to be closed here.
+ * It expects the tiles in scripts/campaign/closed-tiles.yaml to be closed here, and the doors in src/game/world/water.ts.
+ * A baseline with `swimming: yes` is checked with the surfboard in the bag, and the water open for each move.
  *
  * Exit code: 0 no differences, 1 differences, 2 the check did not run.
  */
@@ -13,12 +14,15 @@ import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
 import { closedBoxes, tilesOf } from "../scripts/campaign/closedTiles";
 import type { LongMove, NudgedMove, ProbedMoves } from "../src/game/moveProbe";
+import { buildCollision } from "../src/game/world/collision";
+import { isShutInWater } from "../src/game/world/water";
 import {
   type DebugEvent,
   getEvents,
   getState,
   launchBrowser,
   openGame,
+  setVariable,
   setupGame,
   teleport,
 } from "./harness";
@@ -135,6 +139,8 @@ function besideDoor(baseline: WalkabilityBaseline, tile: Tile): Tile {
   return isDoor && dir ? neighbor(tile, dir as DirKey) : tile;
 }
 
+const isSwimming = ({ variables }: WalkabilityBaseline) => variables?.swimming === "yes";
+
 /** Load the map with the same variables as the baseline, and no others. */
 async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, tile: Tile) {
   await setupGame(page, { map: baseline.map, tileX: tile.x, tileY: tile.y });
@@ -150,6 +156,7 @@ async function setupBaselineState(page: Page, baseline: WalkabilityBaseline, til
     dantefirst: null,
     dantebin: null,
     firstfightend: null,
+    items: isSwimming(baseline) ? [{ slug: "surfboard", count: 1 }] : [],
     variables: { ...unset, ...baseline.variables },
   });
   await page.waitForTimeout(500); // let the map's events create their NPCs
@@ -204,6 +211,7 @@ async function tapArrow(page: Page, map: string, dir: DirKey): Promise<LiveOutco
 }
 
 async function placePlayer(page: Page, map: string, tile: Tile): Promise<void> {
+  const swimming = (await overworldState(page)).session.variables.swimming;
   await page.keyboard.up("Shift"); // no-op key event, so that focus is on the page
   const { mapKey, blocking, scene } = await overworldState(page);
   if (scene !== "OverworldScene" || mapKey !== map || blocking) {
@@ -211,6 +219,10 @@ async function placePlayer(page: Page, map: string, tile: Tile): Promise<void> {
   }
   await page.evaluate(({ x, y }) => window.A!.placePlayer(x, y), tile);
   await page.waitForTimeout(60);
+  if (swimming === undefined) return;
+  // From the water onto land shuts the water. The baseline has it open.
+  await setVariable(page, "swimming", "yes");
+  await page.waitForTimeout(40);
 }
 
 async function checkMoveLive(
@@ -310,6 +322,12 @@ async function checkTurnLive(
     return { text: `${text}, an event took over`, outcome: "not_checked" };
   }
   const { restsAt } = outcome;
+  if ((await overworldState(page)).session.variables.swimming === "no") {
+    return {
+      text: `${text}, the player came ashore, which shuts the water`,
+      outcome: "not_checked",
+    };
+  }
   return {
     text: `${text}, player stops at ${at(restsAt)}`,
     outcome: restsAt.x === end.x && restsAt.y === end.y ? "agrees" : "disagrees",
@@ -485,7 +503,10 @@ async function runLive(
     const first = { x: 2 * x - nextX, y: 2 * y - nextY, dir: nudge[0] as DirKey };
     return { first, then: dir[0] as DirKey };
   });
-  const isLeftOut = (door: Door) => mapName(door.to_map) === LEFT_OUT_MAP;
+  const mapFile = path.join("public", "assets", "maps", `${baseline.map}.json`);
+  const collision = buildCollision(JSON.parse(fs.readFileSync(mapFile, "utf-8")));
+  const isLeftOut = (door: Door) =>
+    mapName(door.to_map) === LEFT_OUT_MAP || isShutInWater(collision, door, mapName(door.to_map));
   const jobs: ((page: Page) => Promise<LiveResult>)[] = [
     ...baseline.teleports.map(
       (door) => (page: Page) => checkDoorLive(page, baseline, door, probed, !isLeftOut(door)),

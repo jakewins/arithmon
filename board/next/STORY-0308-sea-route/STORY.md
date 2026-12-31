@@ -19,6 +19,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Trainers: `spyder_searoutec_river` (manosting:24); `spyder_searoutec_wade` (picc:20 picc:20 picc:20 picc:20 picc:20 picc:20); `spyder_searoutec_gil` (nudiflot_female:22 nudiflot_female:22 nudimind:24 nudiflot_female:22 nudiflot_female:22 nudimind:24); `spyder_searoutec_leek` (nudikill:27); `spyder_searoutec_beech` (nostray:26); `spyder_searoutec_rutherford` (incandesfin:26 incandesfin:26); `spyder_searoutec_carstair` (axolightl:24); `spyder_searoutec_sandy` (sharpfin:22 sharpfin:22 bigfin:22 sharpfin:22 sharpfin:22 bigfin:22); `spyder_searoutec_more` (picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19 picc:26 incandesfin:25 nudimind:24 nudikill:23 bigfin:19); `spyder_searoutec_nigel` (agnigon:36); `spyder_searoutec_stafford` (medushock:22); `spyder_searoutec_maurice` (brewdin:22 fancair:22).
 - Reads from elsewhere: `hospitalcure`.
 
+## Doors in the water
+
+STORY-0307 shut the doors in the water that lead here. When this story is built, take `spyder_routec` out of `SHUT_BY_WATER` in `src/game/world/water.ts`, and swim through each of them both ways.
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

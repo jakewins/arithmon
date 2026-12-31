@@ -57,13 +57,27 @@ STORY-0295 and STORY-0297 left notes for this story in theirs: saves on Route D,
 
 What a builder should know: `swimming` stays `yes` on land after a YES without a swim, also on other maps (B6), and it is saved; the tiles are not, so after a load and on each new map the water must be opened from the variable (B13, B14). `src/game/event/conditions/charIn.ts` is a stub that is always false. Our `collision.ts` already knows the water tiles. A step onto land shuts the water at once, so `rescueTile` counts water as a way only with the board in the bag. Rolls are 16 a step, as in the caves (`baseline/mechanic/random-encounters` B10).
 
+## Doors that are shut in the water
+
+`SHUT_BY_WATER` in `src/game/world/water.ts` names the maps. A door on a water tile that leads to one of them shows "This way is not open yet." and the player goes one step back. The story named here takes its map out of the list; its own story has the same note.
+
+| Leads to       | From (tiles)                                                                                                                        | Opened by  |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `routec`       | Paper Town (0,14-17), Route 1 (0,6-7), Dryad's Grove (3,39) (7,39) (11,39) (15,39), Candy Town (39,28-35), Candy Port (39,10-17) | STORY-0308 |
+| `candy_town`   | Route 6 (33,19) (34,19), Route C (0,8-15)                                                                                             | STORY-0303 |
+| `candy_port`   | Route C (0,30-37), Diamond Hill (19,53-57)                                                                                            | STORY-0304 |
+| `diamond_hill` | Candy Port (0,13-17)                                                                                                                | STORY-0304 |
+| `routee`       | Timber Town (33,39) (34,39), the tunnel (19,3) (19,4)                                                                                | STORY-0313 |
+
+Route E isn't named in the decision, but only the water leads there and it isn't built. The doors in the water between the tunnel and Route 6 are open: both maps can be reached on foot.
+
 ## Acceptance Criteria
 
-- [ ] Without the board, water cannot be entered anywhere.
-- [ ] With it, get in and out of the water west of Paper Town, by day and night, also after a reload in the water.
-- [ ] The player can never be left on water without a way out.
-- [ ] A battle in the water of Dryad's Grove always shows the sea.
-- [ ] A save on each map of `CUT_OFF_MAPS` loads where it was made, for a player who came by the water.
+- [x] Without the board, water cannot be entered anywhere.
+- [x] With it, get in and out of the water west of Paper Town, by day and night, also after a reload in the water.
+- [x] The player can never be left on water without a way out.
+- [x] A battle in the water of Dryad's Grove always shows the sea.
+- [x] A save on each map of `CUT_OFF_MAPS` loads where it was made, for a player who came by the water.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

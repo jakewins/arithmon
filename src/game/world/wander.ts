@@ -1,5 +1,5 @@
 import type { Direction } from "../event/types";
-import { DIRECTIONS, canStep, neighbor, type Tile } from "./collision";
+import { DIRECTIONS, canStep, isSwimmable, neighbor, type Tile } from "./collision";
 import { beginWalk, isOccupiedBy, landingTile, restTile } from "./walker";
 import type { Surroundings, Walker } from "./walker";
 
@@ -44,7 +44,10 @@ export function updateWander(
 
   const others = world.walkers.filter((other) => other !== walker);
   const from = restTile(walker);
-  const mayStandOn = (tile: Tile) => !isDoor(tile) && isInside(tile, wander.box);
+  // Upstream lets them into water that is open for the player. They could not come out again.
+  const isDry = !isSwimmable(world.collision, from);
+  const mayStandOn = (tile: Tile) =>
+    !isDoor(tile) && isInside(tile, wander.box) && !(isDry && isSwimmable(world.collision, tile));
   const ways = DIRECTIONS.filter((dir) => {
     if (!canStep(world.collision, from, dir, isOccupiedBy(others))) return false;
     const next = neighbor(from, dir);

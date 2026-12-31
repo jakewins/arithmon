@@ -228,7 +228,7 @@ actions:
       status: matches,
       note: "Deliberate difference: an arrow key that is down during the question does not walk the player after it (0414). Our own `must_choose` takes the way back away, for Thri's gift (0292).",
     }
-  update_tile_properties: { status: differs, note: "Sets a flag only. No tile becomes surfable." }
+  update_tile_properties: { status: matches, note: "Opens and shuts the water, the only tile kind of the campaign (0307)." }
   variable_math: { status: matches, note: "Every line outside the cathedral gives the same (0260). A variable that is not set counts as 0. Upstream ends the game." }
   wait: { status: matches }
   unlock_controls: { status: matches, note: "Takes away one lock." }
@@ -252,13 +252,13 @@ conditions:
   char_facing_char:
     { status: matches, note: "The first character is always the player, as in the campaign." }
   char_facing_tile:
-    { status: differs, note: "Ignores a tile kind such as surfable. One campaign event uses it." }
+    { status: differs, note: "Deliberate: with surfable it is true only where a step into the water is possible, so not beside a bridge (0307)." }
   char_moved:
     {
       status: matches,
       note: "The player only, once for each step. No campaign event asks about another.",
     }
-  char_in: { status: differs, note: "Always false." }
+  char_in: { status: differs, note: "The player and surfable only, as in the campaign. Two bank tiles in the tunnel that upstream takes for water are land (0307)." }
   char_sprite:
     { status: differs, note: "Always looks at the player. The campaign asks about no one else." }
   check_world:
@@ -283,7 +283,7 @@ conditions:
       status: differs,
       note: "Real steps in every direction, saved. Upstream counts left and up backwards, adds other people's steps, and stops after a load.",
     }
-  tile_property_updated: { status: differs, note: "Reads a flag, not a tile." }
+  tile_property_updated: { status: matches, note: "Surfable only, as in the campaign (0307)." }
   time_is:
     {
       status: matches,
@@ -336,8 +336,8 @@ mechanics:
     }
   surfing:
     {
-      status: missing,
-      note: "Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters.",
+      status: differs,
+      note: "Deliberate (0307): battles that begin in the water always show the sea; no question where no step in is possible; characters who wander stay on land; doors in the water to maps that are not ready are shut (SHUT_BY_WATER in world/water.ts); without the board a player in the water is put ashore. Rolls are upstream's, half of them where two events change the background to and fro.",
     }
   techniques-of-a-new-monster:
     {

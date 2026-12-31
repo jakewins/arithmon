@@ -2,6 +2,7 @@ import type { EventAction, EventContext, EventDef } from "../types";
 import { registerAction } from "../registry";
 import {
   chancePerStep,
+  shareOfFrames,
   encounterDebugFlags,
   getEncounterTable,
   rollStep,
@@ -55,7 +56,12 @@ class RandomEncounterAction implements EventAction {
 
     const chance = encounterDebugFlags.forceRoll
       ? 100
-      : chancePerStep(this.chance, event?.conditions ?? [], ctx.stepSpeed);
+      : chancePerStep(
+          this.chance,
+          event?.conditions ?? [],
+          ctx.stepSpeed,
+          shareOfFrames(event?.conditions ?? [], ctx.environments),
+        );
     const wild = rollStep(table, chance, isDaytime());
     if (!wild) {
       this.done = true;

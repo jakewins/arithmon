@@ -64,6 +64,10 @@ export interface Collision {
   walls: Set<string>;
   /** The water tiles, by "x,y". */
   water: Set<string>;
+  /** The water tiles that only the water closes. A bank with rules of its own is not one of them. */
+  surfable: Set<string>;
+  /** The player swims, or may start to. As upstream, characters can then go into the water too. */
+  isWaterOpen: boolean;
 }
 
 /** When more than one arrow key is held, the last of these wins, as upstream. */
@@ -99,7 +103,7 @@ const keyOf = ({ x, y }: Tile) => `${x},${y}`;
 /** Same as upstream's `load_collision_data` and `get_collision_map`. */
 export function buildCollision(map: TiledMap): Collision {
   const regions = new Map<string, Region>();
-  const closedSurfaces: string[] = [];
+  const surfable = new Set<string>();
   const walls = new Set<string>();
   const water = new Set<string>();
 
@@ -112,7 +116,7 @@ export function buildCollision(map: TiledMap): Collision {
       const region = toRegion(props);
       if (region) regions.set(key, region);
       if (props.surfable !== undefined) water.add(key);
-      if (props.surfable !== undefined && Number(props.surfable) === 0) closedSurfaces.push(key);
+      if (props.surfable !== undefined && Number(props.surfable) === 0) surfable.add(key);
     });
   }
 
@@ -132,8 +136,9 @@ export function buildCollision(map: TiledMap): Collision {
     }
   }
 
-  for (const key of closedSurfaces) if (!regions.has(key)) regions.set(key, SOLID);
-  return { width: map.width, height: map.height, regions, walls, water };
+  for (const key of regions.keys()) surfable.delete(key);
+  const { width, height } = map;
+  return { width, height, regions, walls, water, surfable, isWaterOpen: false };
 }
 
 function movementOf(map: TiledMap, id: number): MovementProperties | undefined {
@@ -224,7 +229,28 @@ export function canStep(
   const to = neighbor(from, dir);
   if (to.x < 0 || to.y < 0 || to.x >= collision.width || to.y >= collision.height) return false;
   if (collision.walls.has(`${keyOf(from)},${dir}`) || isOccupied(to)) return false;
+  if (!collision.isWaterOpen && collision.surfable.has(keyOf(to))) return false;
   return collision.regions.get(keyOf(to))?.enterFrom.includes(OPPOSITE[dir]) ?? true;
+}
+
+/** False for a tile that no character can come onto from any side. */
+export function isOpenTile({ regions, surfable, isWaterOpen }: Collision, tile: Tile): boolean {
+  const key = keyOf(tile);
+  return (isWaterOpen || !surfable.has(key)) && regions.get(key)?.enterFrom.length !== 0;
+}
+
+export const isSwimmable = ({ surfable }: Collision, tile: Tile): boolean =>
+  surfable.has(keyOf(tile));
+
+/** Can a character on land step into the water here, if it is open? Not from beside a bridge or a wall. */
+export function canEnterWater(
+  collision: Collision,
+  from: Tile,
+  dir: Direction,
+  isOccupied?: (tile: Tile) => boolean,
+): boolean {
+  if (isSwimmable(collision, from) || !isSwimmable(collision, neighbor(from, dir))) return false;
+  return canStep({ ...collision, isWaterOpen: true }, from, dir, isOccupied);
 }
 
 /** Where a tile such as a ledge carries a character that comes onto it. */

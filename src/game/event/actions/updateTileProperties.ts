@@ -1,16 +1,15 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
 
+/** `update_tile_properties surfable,<1 or 0>` opens or shuts the water of this map. */
 class UpdateTilePropertiesAction implements EventAction {
   type = "update_tile_properties";
   done = false;
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
+  constructor(private args: string[]) {}
 
-  start(ctx: EventContext): void {
-    // Store the fact that tile properties were updated (for tile_property_updated condition)
-    ctx.variables.set("__tile_properties_updated", "true");
+  start({ collision }: EventContext): void {
+    if (this.args[0] === "surfable" && collision) collision.isWaterOpen = Number(this.args[1]) > 0;
     this.done = true;
   }
 

@@ -40,6 +40,14 @@ import {
   type Tile,
 } from "../world/collision";
 import {
+  SWIMMER,
+  battleEnvironment,
+  hasSurfboard,
+  mayEnterWater,
+  settleInWater,
+  withoutShutDoors,
+} from "../world/water";
+import {
   RUN_SPEED,
   WALK_SPEED,
   advanceStep,
@@ -84,8 +92,8 @@ const TIMBER_TOWN_BANK = {
 };
 
 /**
- * Maps that nobody can reach or leave until the player can surf (STORY-0307), and where a save on
- * one goes. Old saves can be in there. Parts of three more maps lead only to Brideswood.
+ * Maps that nobody can reach or leave on foot, and where a save on one goes. Old saves can be in there.
+ * Parts of three more maps lead only to Brideswood.
  */
 const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_brideswood: { mapKey: "spyder_paper_town", tileX: 39, tileY: 6, facing: "left" },
@@ -98,6 +106,15 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_timber_walledgarden1: TIMBER_TOWN_BANK,
   spyder_timber_walledgarden2: TIMBER_TOWN_BANK,
 };
+
+/**
+ * Where a save goes on. Old ones can be in a place that the player cannot be in, or not leave. A save with the
+ * surfboard is never that old, and the water leads to places that nobody gets to on foot.
+ */
+function placeOfSave(saved: SavedLocation): SavedLocation {
+  if (hasSurfboard(session)) return saved;
+  return leaveClosedParts(CUT_OFF_MAPS[saved.mapKey] ?? leavePier(saved), session);
+}
 
 /** In Paper Town a sign shuts the pier, so a player there cannot walk away. */
 function leavePier(saved: SavedLocation): SavedLocation {
@@ -208,8 +225,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.isLoaded = data.mapKey === undefined;
     this.isArrival = data.isArrival ?? this.isLoaded;
     const location = consumeSavedLocation();
-    const saved =
-      location && leaveClosedParts(CUT_OFF_MAPS[location.mapKey] ?? leavePier(location), session);
+    const saved = location && placeOfSave(location);
     this.mapKey = data.mapKey ?? saved?.mapKey ?? DEFAULT_MAP;
     this.spawnTileX = data.spawnTileX ?? saved?.tileX ?? DEFAULT_SPAWN.tileX;
     this.spawnTileY = data.spawnTileY ?? saved?.tileY ?? DEFAULT_SPAWN.tileY;
@@ -238,7 +254,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     preloadMap(this, this.mapKey, goBack ?? (this.isLoaded || isNewGame ? "title" : undefined));
 
     // Player sprite templates — all share the same 16×32 frame layout
-    for (const template of PLAYER_SPRITE_TEMPLATES) {
+    for (const template of [...PLAYER_SPRITE_TEMPLATES, SWIMMER]) {
       this.load.spritesheet(template, `assets/sprites/${template}.png`, {
         frameWidth: 16,
         frameHeight: 32,
@@ -362,6 +378,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     this.eventEngine = new EventEngine(events);
     this.doors = new Set(exitTiles(events, () => true).map(({ x, y }) => `${x},${y}`));
     if (this.isArrival) this.leaveClosedTile(events);
+    settleInWater(session, this.collision, restTile(this.playerWalker));
+    this.collision.isWaterOpen = mayEnterWater(session);
     this.waysBack = waysBack(events, restTile(this.playerWalker), this.spawnFacing);
     void loadAhead(this.game, events);
     this.onStateOnTop("TeleporterState");
@@ -577,6 +595,8 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     };
 
     this.eventEngine.update(ctx, seconds);
+    // The events shut the water a frame after the player comes ashore. A held key would lead back in first.
+    this.collision.isWaterOpen = mayEnterWater(session);
     this.wander(seconds);
     if (!this.teleporting && this.scene.isActive("PictureScene")) this.scene.stop("PictureScene");
 
@@ -733,13 +753,15 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
   private leaveClosedTile(events: EventDef[]): void {
     const { tileX, tileY } = this.playerWalker;
     const isMap = (mapKey: string) =>
-      isKnownMap(mapKey) && !(this.isLoaded && mapKey in CUT_OFF_MAPS);
+      isKnownMap(mapKey) && !(this.isLoaded && !hasSurfboard(session) && mapKey in CUT_OFF_MAPS);
     // No event has run yet, so an obstacle that the player opened before is still closed.
     const opened = buildCollision(getLoadedMap(this.mapKey).tiled);
     for (const { type, args } of events.flatMap((event) => event.actions)) {
       if (type === "remove_collision") openObstacle(opened, args[0]);
     }
-    const tile = rescueTile(opened, events, { x: tileX, y: tileY }, isMap);
+    opened.isWaterOpen = hasSurfboard(session);
+    const doors = withoutShutDoors(opened, events);
+    const tile = rescueTile(opened, doors, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(
       `${this.mapKey}: no way out from ${tileX},${tileY}, so moved to ${tile.x},${tile.y}`,
@@ -924,7 +946,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       // Use the live `session.environment` — passive map events like route2's
       // Environment Day/Night (STORY-0222) override the static `mapDef`
       // default. Reading from `mapDef` here would ignore the override.
-      environment: session.environment,
+      environment: battleEnvironment(session),
     });
 
     // Listen for combat scene to stop, then handle post-combat

@@ -3,6 +3,7 @@ import { registerAction } from "../registry";
 import { getNpcParty } from "../../data/npcParties";
 import { Monster } from "../../model/Monster";
 import { session } from "../../session";
+import { battleEnvironment } from "../../world/water";
 import { getLeadMonster } from "../../model/Monster";
 import { debugBridge } from "../../debug";
 import { t } from "../../i18n";
@@ -99,7 +100,7 @@ class StartBattleAction implements EventAction {
       isWild: false,
       enemyParty,
       trainerName,
-      environment: session.environment,
+      environment: battleEnvironment(session),
     });
 
     ctx.scene.scene.get("CombatScene").events.once("shutdown", () => {
@@ -154,7 +155,7 @@ class StartBattleAction implements EventAction {
       enemyParty,
       trainerName: t(second),
       watchedName: t(first),
-      environment: session.environment,
+      environment: battleEnvironment(session),
     });
 
     const combat = ctx.scene.scene.get("CombatScene");

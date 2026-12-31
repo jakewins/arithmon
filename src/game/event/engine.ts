@@ -170,6 +170,7 @@ export class EventEngine {
   private running: RunningEvent[] = [];
   private screens: OpenScreen[] = [];
   private reported = new Set<string>();
+  private lastEnvironment?: string;
 
   constructor(events: EventDef[]) {
     this.mergeEvents(events);
@@ -222,7 +223,13 @@ export class EventEngine {
     return this.screens.some(({ state }) => state === "ChoiceState");
   }
 
-  update(ctx: EventContext, dt: number): void {
+  update(frame: EventContext, dt: number): void {
+    const { environment } = frame.session;
+    const ctx: EventContext = {
+      ...frame,
+      environments: [this.lastEnvironment ?? environment, environment],
+    };
+    this.lastEnvironment = environment;
     this.stopLostBattles(ctx);
 
     // A press goes to the top screen only, before any condition is checked. Events see it if

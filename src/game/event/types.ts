@@ -56,6 +56,8 @@ export interface EventContext {
   debugChoiceOverride?: number;
   /** Merge additional events into the running engine (used by load_yaml). */
   addEvents?: (events: EventDef[]) => void;
+  /** Set by the engine: the battle background as the last frame began, and as this one did. */
+  environments?: [string, string];
   /** Set by the engine. True for the action whose screen gets the key presses of this frame. */
   hasFocus?: boolean;
   /** Set by the engine: what is open above the map, the top one last. */

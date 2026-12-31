@@ -65,12 +65,14 @@ export function rollStep(
 
 /**
  * The chance out of 100 for one step, in a zone with these conditions. Upstream rolls once a step if
- * the zone has `char_moved`, and on every update if it only asks that the player is moving. `speed` is in tiles a second.
+ * the zone has `char_moved`, and on every update if it only asks that the player is moving. `speed` is in tiles a second,
+ * and `share` the part of the updates on which the other conditions hold.
  */
 export function chancePerStep(
   chance: number | undefined,
   conditions: ConditionDef[],
   speed = WALK_SPEED,
+  share = 1,
 ): number {
   const perRoll = chance || DEFAULT_CHANCE;
   const rollsOnce = conditions.some((c) => c.type === "char_moved");
@@ -78,7 +80,14 @@ export function chancePerStep(
     (c) => c.operator === "is" && c.type === "check_char_parameter" && c.args[1] === "moving",
   );
   if (rollsOnce || !rollsWhileMoving) return perRoll;
-  return 100 * (1 - (1 - perRoll / 100) ** Math.ceil(UPDATES_PER_SECOND / speed));
+  return 100 * (1 - (1 - perRoll / 100) ** Math.ceil((UPDATES_PER_SECOND * share) / speed));
+}
+
+/** Half if the zone wants a background that changes with another, frame by frame. `environments` is from the engine. */
+export function shareOfFrames(conditions: ConditionDef[], environments: string[] = []): number {
+  const wanted = conditions.find((c) => c.operator === "is" && c.type === "environment_is");
+  if (!wanted || environments.length === 0) return 1;
+  return environments.filter((name) => name === wanted.args[0]).length / environments.length;
 }
 
 /** Pick a monster without rolling for the chance first. */

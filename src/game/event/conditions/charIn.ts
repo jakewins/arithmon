@@ -1,15 +1,16 @@
-import type { EventCondition } from "../types";
+import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { isSwimmable } from "../../world/collision";
 
+/** `char_in player,surfable`: the player is on a water tile. The campaign asks for nothing else. */
 class CharInCondition implements EventCondition {
   type = "char_in";
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  constructor(_args: string[]) {}
+  constructor(private args: string[]) {}
 
-  test(): boolean {
-    // Stub: no surfable tiles implemented yet
-    return false;
+  test({ collision, player: { tileX, tileY } }: EventContext): boolean {
+    if (this.args[0] !== "player" || this.args[1] !== "surfable") return false;
+    return !!collision && isSwimmable(collision, { x: tileX, y: tileY });
   }
 }
 

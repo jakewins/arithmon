@@ -1,0 +1,10 @@
+{
+  "map": "spyder_diamond_hill",
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten", "swimming": "yes"},
+  "starts": ["19,51", "19,52", "19,55"],
+  "reachable": ["16,51", "17,51", "18,51", "19,51", "16,52", "17,52", "18,52", "19,52", "13,53", "14,53", "15,53", "16,53", "17,53", "18,53", "19,53", "13,54", "14,54", "15,54", "16,54", "17,54", "18,54", "19,54", "2,55", "3,55", "4,55", "5,55", "6,55", "7,55", "8,55", "9,55", "10,55", "11,55", "12,55", "13,55", "14,55", "15,55", "16,55", "17,55", "18,55", "19,55", "10,56", "11,56", "12,56", "13,56", "14,56", "15,56", "16,56", "17,56", "18,56", "19,56", "11,57", "12,57", "13,57", "14,57", "15,57", "16,57", "17,57", "18,57", "19,57"],
+  "cut_off_by_npcs": ["13,53"],
+  "one_way": [],
+  "inactive_teleports": [],
+  "verified": {"tiles": 59, "steps_walked": 186, "mismatches": [], "carried_further": []}
+}

@@ -1,16 +1,22 @@
-import type { EventCondition, EventContext } from "../types";
+import type { EventCondition, EventContext, EventDef } from "../types";
 import { registerCondition } from "../registry";
 
+/**
+ * `environment_is <name>`
+ *
+ * In the water of many maps the background changes on each frame. A wild monster can come on one frame of a step, so
+ * for those events the frame before counts too, and `random_encounter` halves its rolls.
+ */
 class EnvironmentIsCondition implements EventCondition {
   type = "environment_is";
-  private env: string;
 
-  constructor(args: string[]) {
-    this.env = args[0];
-  }
+  constructor(private args: string[]) {}
 
-  test(ctx: EventContext): boolean {
-    return ctx.session.environment === this.env;
+  test({ session, environments }: EventContext, def: EventDef): boolean {
+    const [wanted] = this.args;
+    const isForMonsters = def.actions.some(({ type }) => type === "random_encounter");
+    if (isForMonsters && environments) return environments.includes(wanted);
+    return session.environment === wanted;
   }
 }
 

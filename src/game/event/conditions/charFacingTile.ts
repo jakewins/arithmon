@@ -1,10 +1,25 @@
 import type { EventCondition, EventContext, EventDef } from "../types";
 import { registerCondition } from "../registry";
+import { canEnterWater } from "../../world/collision";
+import { isOccupiedBy, restTile } from "../../world/walker";
 
+/**
+ * `char_facing_tile <character>[,surfable]`
+ *
+ * With `surfable` it asks about the water, wherever the event is. Not as upstream: true only if the player could
+ * step in, or the question at the shore would lead nowhere.
+ */
 class CharFacingTileCondition implements EventCondition {
   type = "char_facing_tile";
 
+  constructor(private args: string[]) {}
+
   test(ctx: EventContext, def: EventDef): boolean {
+    if (this.args[1] === "surfable") {
+      const { collision, player, npcs } = ctx;
+      const isOccupied = isOccupiedBy([...npcs.values()]);
+      return !!collision && canEnterWater(collision, restTile(player), player.facing, isOccupied);
+    }
     if (def.x === undefined || def.y === undefined) return false;
 
     const { tileX, tileY, facing } = ctx.player;
@@ -22,4 +37,4 @@ class CharFacingTileCondition implements EventCondition {
   }
 }
 
-registerCondition("char_facing_tile", () => new CharFacingTileCondition());
+registerCondition("char_facing_tile", (args) => new CharFacingTileCondition(args));

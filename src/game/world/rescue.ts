@@ -1,7 +1,16 @@
 import type { Direction, EventDef } from "../event/types";
 import type { SavedLocation } from "../save";
 import type { BattleResult, GameSession } from "../session";
-import { DIRECTIONS, OPPOSITE, canStep, neighbor, type Collision, type Tile } from "./collision";
+import {
+  DIRECTIONS,
+  OPPOSITE,
+  canStep,
+  isOpenTile,
+  isSwimmable,
+  neighbor,
+  type Collision,
+  type Tile,
+} from "./collision";
 
 const keyOf = ({ x, y }: Tile) => `${x},${y}`;
 
@@ -9,7 +18,7 @@ const keyOf = ({ x, y }: Tile) => `${x},${y}`;
  * Where to put a player who arrives on `start`. That is `start` itself if they can walk from there
  * to an exit, or else the nearest such tile. Saves from before the walls worked can be on a roof.
  * A tile where an event puts a character is only right if the player is already there. Otherwise
- * characters and story conditions do not count, as those can change.
+ * characters and story conditions do not count, as those can change. The same goes for a water tile.
  */
 export function rescueTile(
   collision: Collision,
@@ -21,24 +30,20 @@ export function rescueTile(
   for (let y = 0; y < collision.height; y++) {
     for (let x = 0; x < collision.width; x++) tiles.push({ x, y });
   }
-  const open = tiles.filter((tile) => isOpen(collision, tile));
+  const open = tiles.filter((tile) => isOpenTile(collision, tile));
   const canLeave = ableToReach(collision, open, exitTiles(events, isMap));
   // On a map that only the story takes the player out of, any open tile will do.
   const taken = new Set(characterTiles(events).map(keyOf));
-  taken.delete(keyOf(start));
+  const isStart = ({ x, y }: Tile) => x === start.x && y === start.y;
+  const isFree = (tile: Tile) => !taken.has(keyOf(tile)) && !isSwimmable(collision, tile);
   const safe = open.filter(
-    (tile) => (canLeave.size === 0 || canLeave.has(keyOf(tile))) && !taken.has(keyOf(tile)),
+    (tile) => (canLeave.size === 0 || canLeave.has(keyOf(tile))) && (isStart(tile) || isFree(tile)),
   );
   const distance = ({ x, y }: Tile) => Math.abs(x - start.x) + Math.abs(y - start.y);
   return safe.reduce(
     (best, tile) => (distance(tile) < distance(best) ? tile : best),
     safe[0] ?? start,
   );
-}
-
-/** A tile that a character can come onto from at least one side. */
-function isOpen(collision: Collision, tile: Tile): boolean {
-  return collision.regions.get(keyOf(tile))?.enterFrom.length !== 0;
 }
 
 /** The tiles where events put characters. */

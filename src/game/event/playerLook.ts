@@ -1,6 +1,7 @@
 import { RACE_DEFAULTS } from "../debug";
 import { PLAYER_SPRITE_TEMPLATES } from "../data/npcs";
 import type { PlayerState } from "../session";
+import { SWIMMER } from "../world/water";
 import { createWalkAnims } from "./characterArt";
 import { FACING_FRAMES } from "./actions/charFace";
 import type { Direction } from "./types";
@@ -18,7 +19,8 @@ export function chosenLook(player: PlayerState): string {
  * Upstream's maps do this with a "Default Template" event, but only where a scene is meant to end.
  */
 export function restoreLook(player: PlayerState): void {
-  if (!PLAYER_SPRITE_TEMPLATES.includes(player.template)) player.template = chosenLook(player);
+  const looks = [...PLAYER_SPRITE_TEMPLATES, SWIMMER];
+  if (!looks.includes(player.template)) player.template = chosenLook(player);
 }
 
 /** Draw the player with this sprite sheet from now on, also when they walk. */
