@@ -319,6 +319,26 @@ describe("walker", () => {
     expect(walkTowards(world, walker, MIDDLE)).toBe("no_path");
   });
 
+  // As Goliath, whose goal the player walks over: baseline/battle/spyder_route5_goliath.
+  it("keeps its way while someone crosses it, also over the goal", () => {
+    const [walker, other] = [at(0, 0), at(2, 2)];
+    const world = { collision: buildCollision(mapWith({})), walkers: [walker, other] };
+    const goal = { x: 1, y: 2 };
+    const go = () => {
+      const status = walkTowards(world, walker, goal);
+      for (const each of world.walkers) advanceStep(world, each, TILE_TIME / 4);
+      return status;
+    };
+    for (let i = 0; i < 4; i++) go();
+    startStep(world, other, "left");
+    for (let i = 0; i < 4; i++) expect(go()).toBe("walking");
+    expect(restTile(other)).toEqual(goal);
+    startStep(world, other, "right");
+    let frames = 0;
+    while (go() === "walking" && frames++ < 200);
+    expect(restTile(walker)).toEqual(goal);
+  });
+
   it("ends a walk to a ledge where the ledge puts it", () => {
     const map = mapWith({ box: { enter_from: "up", endure: "down" } });
     const walker = at(1, 0);

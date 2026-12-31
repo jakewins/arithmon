@@ -152,14 +152,20 @@ export function walkTowards(world: Surroundings, walker: Walker, goal: Tile): Wa
   }
   const steps = findPath(world.collision, from, goal, isOccupiedBy(others));
   if (!steps) return "no_path";
-  followRoute(world, walker, { goal, from, steps }); // Or wait for a character that crosses.
+  followRoute(world, walker, { goal, from, steps });
   return "walking";
 }
 
 function followRoute(world: Surroundings, walker: Walker, route: Route): boolean {
   const [dir, ...steps] = route.steps;
   walker.route = undefined;
-  if (!dir || !takeStep(world, walker, dir)) return false;
+  if (!dir) return false;
+  if (!takeStep(world, walker, dir)) {
+    // As upstream: for a character that only crosses, wait and keep the way, even if the goal is taken by now.
+    const isCrossed = !isOccupiedBy(world.walkers)(neighbor(route.from, dir));
+    if (isCrossed) walker.route = route;
+    return isCrossed;
+  }
   if (steps.length > 0) {
     walker.route = { goal: route.goal, from: neighbor(route.from, dir), steps };
   }
@@ -180,7 +186,7 @@ export function beginWalk(world: Surroundings, walker: Walker, walk: Walk): Walk
   return continueWalk(world, walker);
 }
 
-/** Call each frame. A walk that has no path, for example because the goal is taken, ends. */
+/** Call each frame. A walk that needs a new path and has none, for example because the goal is taken, ends. */
 export function continueWalk(world: Surroundings, walker: Walker): WalkStatus {
   const { walk } = walker;
   const status = walk ? nextOf(world, walker, walk) : "arrived";
