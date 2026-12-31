@@ -27,3 +27,7 @@ Played with real keys at 256x144 and 1024x576, with slots 1, 2, 4, 5 and the aut
 
 Not covered: numbers outside the party that are text, such as the money, still load as they are. An `autosave` action
 would replace a damaged autosave, but the campaign has none.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). One fix: a slot is read again when it is chosen, because another tab can have saved there.

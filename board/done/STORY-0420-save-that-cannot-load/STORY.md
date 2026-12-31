@@ -14,4 +14,4 @@ in first grade understands, and never changes such a save by itself.
 - [x] Mashing ENTER on the save screen does not save over it. OVERWRITE and DELETE are still there.
 - [x] The title shows Load with only a damaged save, and New Game works. A damaged autosave says the same.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS.

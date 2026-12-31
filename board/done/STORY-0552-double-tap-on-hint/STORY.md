@@ -13,4 +13,4 @@ since STORY-0551.
 - [x] ENTER closes a hint at once, and H right after it opens the next one.
 - [x] `qa/menu-keys.ts` checks this.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS.
