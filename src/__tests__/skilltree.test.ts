@@ -51,6 +51,7 @@ function makeSession(): GameSession {
       steps: 0,
       stepTrackers: {},
     },
+    playtime: 0,
     skillStates: {},
     skillEncounter: 0,
     monsterRegistry: { seen: new Set(), caught: new Set() },

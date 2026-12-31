@@ -111,6 +111,28 @@ describe("saves", () => {
     expect(consumeSavedLocation()).toBeNull();
   });
 
+  it("keep the playtime, and the day of each monster, but guess nothing for an older save", () => {
+    session.playtime = 3599.7;
+    session.player.monsters = [Monster.spawn("nut", 3)];
+    const now = new Date();
+    const day = [now.getMonth() + 1, now.getDate()];
+    saveGame(1, here);
+    resetGame();
+    expect(session.playtime).toBe(0);
+    loadGame(1);
+    expect(session.playtime).toBe(3600);
+    expect(session.player.monsters[0]).toMatchObject({ acquiredOn: day, ball: "tuxeball" });
+
+    storage.setItem("arithmon_save", SAVE_BEFORE_SLOTS);
+    loadGame(1);
+    expect(session.playtime).toBe(0);
+    expect(session.player.monsters.map((m) => m.acquiredOn)).toEqual([null, null]);
+    // Also not at the next load.
+    saveGame(1, here);
+    loadGame(1);
+    expect(session.player.monsters.map((m) => m.acquiredOn)).toEqual([null, null]);
+  });
+
   it("keeps each slot apart, and a new game removes none", () => {
     for (const slot of SAVE_SLOTS) {
       session.player.name = `Player ${slot}`;

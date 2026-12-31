@@ -705,6 +705,7 @@ export class CombatMachine {
           enemy.addXp(enemy.xpToNextLevel - enemy.totalXp);
         }
         enemy.acquire("captured");
+        enemy.ball = itemSlug;
         this.onCapture?.(enemy);
       },
     });

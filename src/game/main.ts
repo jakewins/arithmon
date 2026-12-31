@@ -31,6 +31,7 @@ import { OptionsScene } from "./scenes/OptionsScene";
 import { SaveSlotsScene } from "./scenes/SaveSlotsScene";
 import { SkillTreeScene } from "./scenes/SkillTreeScene";
 import { debugBridge } from "./debug";
+import { countPlaytime } from "./playtime";
 
 const config: Phaser.Types.Core.GameConfig = {
   type: AUTO,
@@ -122,6 +123,7 @@ const StartGame = async (parent: string): Promise<Game> => {
 
   unlockAudioOnInput();
   const game = new Game({ ...config, parent });
+  countPlaytime(game);
 
   const apply = () => snapToIntegerZoom(game);
   game.events.once(Core.Events.READY, () => {

@@ -9,7 +9,7 @@ import { cutMusic } from "./audio";
 import { MAX_DARK_POWER } from "./combat/machine";
 import { addItem, type Inventory } from "./item/inventory";
 import { createKennel, SHELTER, storeMonster, type Kennels } from "./model/kennels";
-import { Monster } from "./model/Monster";
+import { DEFAULT_BALL, Monster, type MonthDay } from "./model/Monster";
 import { START_BOND, type Acquisition } from "./model/bond";
 import type { Plague } from "./model/plague";
 import type { StepTracker } from "./model/steps";
@@ -18,6 +18,7 @@ import { applyStatus, lastingStatus } from "./combat/statusHandler";
 import { currentStatusName, STATUSES } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
 import { MAP_REGISTRY } from "./data/maps";
+import { ITEMS } from "./data/items";
 import { MONSTERS } from "./data/monsters";
 import { savedTechniques } from "./data/techniques";
 import { skillTree } from "./skilltree";
@@ -56,6 +57,9 @@ interface SavedMonster {
   bond?: number;
   acquisition?: Acquisition;
   steps?: number;
+  /** Not in saves from before the page of a monster told its origin, as the next one. */
+  acquiredOn?: MonthDay | null;
+  ball?: string;
 }
 
 export interface SavedLocation {
@@ -79,6 +83,8 @@ interface SaveData {
   version: 1;
   /** Local time, as in `2026-12-30 10:25`. Not in saves from before the slots. */
   time?: string;
+  /** Seconds. Not in saves from before the player's card showed it. */
+  playtime?: number;
   /** The map without menus, as a data URL. */
   screenshot?: string;
   player: {
@@ -142,6 +148,8 @@ function serializeMonster(m: Monster): SavedMonster {
     bond: m.bond,
     plague: m.plague,
     acquisition: m.acquisition,
+    acquiredOn: m.acquiredOn,
+    ball: m.ball,
     steps: m.steps,
   };
 }
@@ -207,6 +215,8 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   m.bond = s.bond ?? START_BOND;
   m.plague = s.plague ?? null;
   m.acquisition = s.acquisition ?? "unknown";
+  m.acquiredOn = s.acquiredOn ?? null;
+  m.ball = s.ball && ITEMS[s.ball] ? s.ball : DEFAULT_BALL;
   m.steps = s.steps ?? 0;
   return m;
 }
@@ -337,6 +347,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
   const data: SaveData = {
     version: 1,
     time: toTime(new Date()),
+    playtime: Math.round(session.playtime),
     screenshot,
     player: {
       name: p.name,
@@ -508,6 +519,7 @@ export function loadGame(slot: number): boolean {
   correctFirstFight(p, parts.battleResults);
   giveBillieAMonster(p);
 
+  session.playtime = data.playtime ?? 0;
   session.faintTeleport = data.faintTeleport;
   skillTree.restore(data.skillStates, data.skillEncounter);
   session.monsterRegistry = parts.monsterRegistry;

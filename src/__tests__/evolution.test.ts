@@ -134,6 +134,8 @@ it("an evolution keeps all but the kind", () => {
   monster.acquire("gifted");
   monster.plague = "infected";
   monster.bond = 3;
+  monster.ball = "tuxeball_candy";
+  monster.acquiredOn = [2, 29];
   monster.currentHp = Math.round(monster.maxHp / 2);
   const { id, totalXp, traits, techniques, acquisition } = monster;
   monster.evolving = { species: "rockat" };
@@ -148,7 +150,9 @@ it("an evolution keeps all but the kind", () => {
 
   saveGame(1, here);
   loadGame(1);
-  expect(session.player.monsters[0]).toMatchObject({ slug: "rockat", name: "RUFF", bond: 20 });
+  const facts = { slug: "rockat", name: "RUFF", bond: 20, acquisition: "gifted" };
+  expect(session.player.monsters[0]).toMatchObject(facts);
+  expect(session.player.monsters[0]).toMatchObject({ ball: "tuxeball_candy", acquiredOn: [2, 29] });
   expect(wanted()).toBeUndefined();
 });
 

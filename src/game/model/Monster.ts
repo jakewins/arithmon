@@ -15,6 +15,9 @@ import {
 
 export type { MonsterStatsSnapshot };
 
+/** Upstream draws this one also for a monster that nobody caught. */
+export const DEFAULT_BALL = "tuxeball";
+
 /** Ids differ after each page load, so that an old id in a saved variable finds no other monster. */
 const ID_PREFIX = `mon-${Date.now().toString(36)}`;
 let nextMonsterId = 1;
@@ -22,6 +25,14 @@ let nextMonsterId = 1;
 export const MAX_TECHNIQUES = 4;
 
 export const GENDER_SIGNS: Record<Gender, string> = { male: "♂", female: "♀", neuter: "" };
+
+/** From 1 to 12, and the day. As upstream, without a year. */
+export type MonthDay = [month: number, day: number];
+
+function today(): MonthDay {
+  const now = new Date();
+  return [now.getMonth() + 1, now.getDate()];
+}
 
 export interface LevelUpResult {
   newLevel: number;
@@ -84,6 +95,10 @@ export class Monster {
   /** From 0 to MAX_BOND. */
   bond = START_BOND;
   acquisition: Acquisition = "unknown";
+  /** null in saves from before the day was kept. */
+  acquiredOn: MonthDay | null = null;
+  /** Slug of the ball that caught it. */
+  ball = DEFAULT_BALL;
   /** Walked in the player's party. */
   steps = 0;
   /** null: healthy, and can catch it. */
@@ -126,7 +141,7 @@ export class Monster {
     const def = MONSTERS[slug];
     if (!def) throw new Error(`Unknown monster: ${slug}`);
 
-    return new Monster(
+    const monster = new Monster(
       def.slug,
       def.name,
       level,
@@ -134,6 +149,8 @@ export class Monster {
       techniquesAt(def, level),
       xpForLevel(level),
     );
+    monster.acquiredOn = today();
+    return monster;
   }
 
   get gender(): Gender {

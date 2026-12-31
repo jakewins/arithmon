@@ -6,6 +6,7 @@ import { getItemCount } from "../item/inventory";
 import { FRIENDSHIP_SCROLL, MAX_BOND } from "../model/bond";
 import type { Monster } from "../model/Monster";
 import { countKnown } from "../model/tuxepedia";
+import { playtimeText } from "../playtime";
 import { session } from "../session";
 import { distanceText, roundHalfToEven } from "../units";
 import { onMenuKey } from "../ui/keys";
@@ -14,7 +15,7 @@ import { announceScreen } from "../ui/screens";
 import { addText, BODY, SMALL } from "../ui/textStyle";
 
 // The player's card and the page about the party, as upstream/tuxemon/states/character.py and party.py.
-// baseline/ui/player-card. Playtime comes with STORY-0412.
+// baseline/ui/player-card.
 
 const TABLE = 0xd0d0d8;
 const CARD = 0xd0d0b8;
@@ -83,6 +84,7 @@ export class PlayerCardScene extends Scene implements DebugStateProvider {
       `${t("wallet")}: $${money}`,
       fill("tuxepedia_data_seen", { param: isEmpty ? "-" : known, all: isEmpty ? "-" : all }),
       fill("tuxepedia_data_caught", { param: isEmpty ? "-" : caught, all: isEmpty ? "-" : all }),
+      `${t("player_total_playtime")}: ${playtimeText(session.playtime)}`,
     ];
     const { value: distance, unit } = distanceText(session.player.steps);
     if (session.player.steps > 0) lines.push(fill("player_walked", { distance, unit }));

@@ -1,7 +1,8 @@
 import { Scene } from "phaser";
 import type { DebugStateProvider } from "../debug";
+import { ITEMS } from "../data/items";
 import { MONSTERS } from "../data/monsters";
-import { t } from "../i18n";
+import { fill, t } from "../i18n";
 import { getItemCount } from "../item/inventory";
 import { FRIENDSHIP_SCROLL } from "../model/bond";
 import { GENDER_SIGNS, type Monster } from "../model/Monster";
@@ -10,13 +11,14 @@ import { session } from "../session";
 import { getUnits, heightText, weightText } from "../units";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { addHeart } from "../ui/heart";
+import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { onMenuKey } from "../ui/keys";
 import { addLine } from "../ui/popup";
 import { announceScreen } from "../ui/screens";
 import { addText, BODY, withColor } from "../ui/textStyle";
 
 // The page of a monster in the party, as upstream/tuxemon/states/monster_info.py. The places are in
-// baseline/ui/monster-info, B8 to B16. The origin comes with STORY-0412.
+// baseline/ui/monster-info, B8 to B16.
 
 const DARK = "#553b00";
 const LIGHT = "#80672b";
@@ -36,6 +38,9 @@ const STAT_RIGHT = 231;
 const STAT_SIGN_X = 208;
 const STAT_TOP = 35;
 const STAT_H = 13;
+const BALL = { x: 29, y: 122 };
+const ORIGIN = { x: 43, y: 120 };
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 export interface MonsterPagesData {
   /** The arrow keys go through these: the party, or a box of the storage. */
@@ -61,6 +66,10 @@ export class PartyMonsterScene extends Scene implements DebugStateProvider {
 
   preload() {
     preloadElementIcons(this);
+    loadItemPictures(
+      this,
+      this.monsters.map(({ ball }) => ITEMS[ball]),
+    );
   }
 
   create() {
@@ -144,6 +153,19 @@ export class PartyMonsterScene extends Scene implements DebugStateProvider {
     for (const [i, type] of def.types.entries()) {
       this.page.add(addElementIcon(this, TYPE_X, 62 - i * 14, type));
     }
+    this.page.add(this.origin(monster));
+  }
+
+  /** The ball, and how and when the monster came to the player. Nothing if the day is not known. */
+  private origin({ acquisition, acquiredOn, ball }: Monster): Phaser.GameObjects.GameObject[] {
+    if (!acquiredOn) return [];
+    const [month, day] = acquiredOn;
+    const doc = `${t(`month_${MONTHS[month - 1]}`)} ${day}`;
+    const text = fill(`tuxepedia_acquisition_${acquisition}`, { doc });
+    return [
+      this.add.image(BALL.x, BALL.y, itemTexture(ITEMS[ball])),
+      addLine(this, ORIGIN.x, ORIGIN.y, text).setColor(DARK),
+    ];
   }
 
   /** A plus or a minus before a text of BODY that begins at `x`. */

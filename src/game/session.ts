@@ -76,6 +76,8 @@ export function battleCount(
 export interface GameSession {
   player: PlayerState;
   faintTeleport?: FaintTeleport;
+  /** Seconds, over all saves. */
+  playtime: number;
   /** The bubble above the player, from `set_bubble`. Not saved, as upstream. */
   playerBubble?: string;
   /** Per-skill Leitner state, keyed by skill id (e.g. "K.OA.A.5"). */
@@ -172,6 +174,7 @@ function createSession(): GameSession {
       steps: 0,
       stepTrackers: {},
     },
+    playtime: 0,
     skillStates: {},
     skillEncounter: 0,
     monsterRegistry: createMonsterRegistry(),

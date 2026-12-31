@@ -384,7 +384,7 @@ screens:
   monster-info:
     {
       status: differs,
-      note: "The tuxepedia page is laid out as upstream, but long texts use the thin font. The page of a party monster lacks its origin (0412).",
+      note: "The tuxepedia page is laid out as upstream, but long texts use the thin font.",
     }
   bag:
     {

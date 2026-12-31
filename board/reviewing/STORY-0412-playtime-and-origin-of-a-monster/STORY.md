@@ -35,9 +35,9 @@ Recorded: `baseline/ui/player-card`, `baseline/ui/monster-info`.
 
 ## Acceptance Criteria
 
-- [ ] The playtime grows while the game is played, survives a save, and starts at 0 in a new game.
-- [ ] A caught monster shows its ball, "Captured" and the day, also after a save and an evolution.
-- [ ] Old saves load, and their monsters show no wrong origin.
+- [x] The playtime grows while the game is played, survives a save, and starts at 0 in a new game.
+- [x] A caught monster shows its ball, "Captured" and the day, also after a save and an evolution.
+- [x] Old saves load, and their monsters show no wrong origin.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

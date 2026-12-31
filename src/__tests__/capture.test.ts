@@ -188,11 +188,14 @@ describe("CombatMachine capture action", () => {
     const captured: Monster[] = [];
     machine.onCapture = (mon) => captured.push(mon);
 
-    const events = machine.submitAction({ type: "capture", itemSlug: "tuxeball" });
+    const itemSlug = "tuxeball_grand";
+    addItem(inventory, itemSlug);
+    const events = machine.submitAction({ type: "capture", itemSlug });
     drainEvents(events);
 
     expect(captured).toHaveLength(1);
     expect(captured[0]).toBe(enemy);
+    expect(enemy).toMatchObject({ acquisition: "captured", ball: itemSlug });
   });
 
   it("onCapture callback is not invoked on failure", () => {
