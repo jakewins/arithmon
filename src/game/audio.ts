@@ -118,6 +118,15 @@ export function cutMusic(): void {
   session.musicPlaying = null;
 }
 
+/** The tune stands still until `resumeMusic`, and then goes on from the same place. */
+export function pauseMusic(): void {
+  if (tune?.source) tune.source.playbackRate.value = 0;
+}
+
+export function resumeMusic(): void {
+  if (tune?.source) tune.source.playbackRate.value = 1;
+}
+
 /** What upstream does as a battle closes: the tune before the last change plays again. */
 export function resumePreviousMusic(): void {
   if (previousSlug) playMusic(previousSlug);

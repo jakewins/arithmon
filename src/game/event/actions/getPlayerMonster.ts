@@ -1,22 +1,50 @@
 import type { EventAction, EventContext } from "../types";
 import { registerAction } from "../registry";
+import { MONSTERS } from "../../data/monsters";
+import type { Monster } from "../../model/Monster";
+import type { PickMonsterSceneData } from "../../scenes/PickMonsterScene";
 
+/** The filters that the campaign uses. Upstream has more. */
+const FILTERS: Record<string, (monster: Monster) => string> = {
+  slug: ({ slug }) => slug,
+  evolution_stage: ({ slug }) => MONSTERS[slug].stage,
+};
+
+/**
+ * `get_player_monster <variable>[,<filter>,<value>]`: the player chooses a monster of the party. The variable gets
+ * its id, `no_choice` if the player goes back, or `no_options` if no monster fits. Without a filter the player must
+ * choose.
+ */
 class GetPlayerMonsterAction implements EventAction {
   type = "get_player_monster";
+  screen = "MonsterMenuState";
   done = false;
-  private varName: string;
 
-  constructor(args: string[]) {
-    // Format: player,variable_name
-    this.varName = args[1] ?? "monster_var";
-  }
+  constructor(private args: string[]) {}
 
   start(ctx: EventContext): void {
-    const party = ctx.session.player.monsters;
-    if (party.length > 0) {
-      ctx.variables.set(this.varName, "0"); // index into party
+    const [variable, filter, value] = this.args;
+    const canPick = (monster: Monster) => !filter || FILTERS[filter]?.(monster) === value;
+    // Upstream opens the party also if nothing in it fits. The player can then only go back.
+    if (!ctx.session.player.monsters.some(canPick)) {
+      ctx.variables.set(variable, "no_options");
+      this.done = true;
+      return;
     }
-    this.done = true;
+
+    ctx.variables.set(variable, "no_choice");
+    const data: PickMonsterSceneData = {
+      canPick,
+      canGoBack: !!filter,
+      onPick: (monster) => ctx.variables.set(variable, monster.id),
+    };
+    const { scene } = ctx.scene;
+    scene.pause();
+    scene.launch("PickMonsterScene", data);
+    scene.get("PickMonsterScene").events.once("shutdown", () => {
+      scene.resume();
+      this.done = true;
+    });
   }
 
   update(): void {}

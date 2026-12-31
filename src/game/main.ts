@@ -12,6 +12,8 @@ import { MapWaitScene } from "./scenes/MapWaitScene";
 import { PauseMenuScene } from "./scenes/PauseMenuScene";
 import { PartyScreen } from "./scenes/PartyScreen";
 import { JournalScene } from "./scenes/JournalScene";
+import { PickMonsterScene } from "./scenes/PickMonsterScene";
+import { TradeScene } from "./scenes/TradeScene";
 import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
 import { PartyMonsterScene } from "./scenes/PartyMonsterScene";
 import { MissionScene } from "./scenes/MissionScene";
@@ -57,6 +59,8 @@ const config: Phaser.Types.Core.GameConfig = {
     CutsceneScene,
     PauseMenuScene,
     PartyScreen,
+    PickMonsterScene,
+    TradeScene,
     JournalScene,
     StorageScene,
     MonsterInfoScene,

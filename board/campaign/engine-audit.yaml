@@ -72,7 +72,7 @@ actions:
   get_player_monster:
     {
       status: differs,
-      note: "Always takes the first monster. Upstream opens a picker, with an optional filter.",
+      note: "The filters slug and evolution_stage, or none (0261). The campaign has no others. If nothing fits, the party does not open.",
     }
   info:
     {
@@ -190,6 +190,11 @@ actions:
     {
       status: differs,
       note: "A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either.",
+    }
+  trading:
+    {
+      status: differs,
+      note: "Without a trade the event ends, so the player can come back (0261). Upstream goes on and notes a trade.",
     }
   transition_teleport:
     {
@@ -409,7 +414,7 @@ screens:
     }
   evolution: { status: missing, note: "states/evolution.py and transition_evolution.py" }
   monster-storage: { status: differs, note: "Deliberate differences: 0248." }
-  monster-picker: { status: missing, note: "states/monster_menu.py as get_player_monster uses it" }
+  monster-picker: { status: matches, note: "PickMonsterScene (0261)." }
   phone:
     {
       status: differs,
@@ -420,5 +425,9 @@ screens:
       status: differs,
       note: "MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303.",
     }
-  trading: { status: missing, note: "states/transition_trading.py" }
+  trading:
+    {
+      status: differs,
+      note: "TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's.",
+    }
   daycare: { status: missing, note: "states/daycare.py" }

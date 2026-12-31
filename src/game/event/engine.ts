@@ -97,6 +97,7 @@ import "./conditions/locationType";
 // Todo 05: monster query and evolution
 import "./actions/evolution";
 import "./actions/getPlayerMonster";
+import "./actions/trading";
 import "./actions/getPartyMonster";
 import "./actions/info";
 import "./actions/modifyMonsterBond";

@@ -55,6 +55,8 @@ export interface MonsterDef {
   /** `cat_<species>` is the message with the species name. */
   species: string;
   shape: ShapeSlug;
+  /** How far it has evolved. */
+  stage: "basic" | "stage1" | "stage2" | "standalone";
   /** One of these, each as likely as the others. */
   genders: Gender[];
   heightCm: number;

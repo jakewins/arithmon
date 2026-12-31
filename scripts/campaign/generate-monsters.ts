@@ -29,6 +29,7 @@ type Fields = Record<string, unknown>;
 interface MonsterRecord {
   slug: string;
   species: string;
+  stage: string;
   types: string[];
   shape: string;
   catch_rate: number;
@@ -144,6 +145,7 @@ function toMonster(up: MonsterRecord, names: Map<string, string>): MonsterDef {
     txmnId: up.txmn_id,
     species: up.species,
     shape: up.shape as MonsterDef["shape"],
+    stage: up.stage as MonsterDef["stage"],
     genders: genders as MonsterDef["genders"],
     heightCm: up.height,
     weightKg: up.weight,

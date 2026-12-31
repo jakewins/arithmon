@@ -40,8 +40,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## Acceptance Criteria
 
-- [ ] Trade a budaye when the party holds two of them, and keep the other.
-- [ ] Backing out leaves the party and the story variables as upstream does.
+- [x] Trade a budaye when the party holds two of them, and keep the other.
+- [x] Backing out leaves the party and the story variables as upstream does.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

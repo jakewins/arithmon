@@ -63,6 +63,7 @@ const UPSTREAM_ACTIONS = [
   "set_bill",
   "modify_monster_bond",
   "get_player_monster",
+  "trading",
   "get_party_monster",
   "info",
   "create_kennel",
@@ -124,7 +125,7 @@ const UPSTREAM_CONDITIONS = [
 ];
 
 describe("Upstream Spyder YAML compatibility", () => {
-  it("all 70 upstream action types are registered", () => {
+  it("all 71 upstream action types are registered", () => {
     const missing: string[] = [];
     // Provide minimal args so constructors don't crash on arg parsing
     const testArgs = ["player", "0", "0", "0", "0"];
@@ -139,7 +140,7 @@ describe("Upstream Spyder YAML compatibility", () => {
       }
     }
     expect(missing).toEqual([]);
-    expect(UPSTREAM_ACTIONS).toHaveLength(70);
+    expect(UPSTREAM_ACTIONS).toHaveLength(71);
   });
 
   it("all 32 upstream condition types are registered", () => {
