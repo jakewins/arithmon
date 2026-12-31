@@ -32,11 +32,11 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 63 | 35 | 0 | 0 |
-| Events | 2449 | 2283 | 91 | 75 | 0 |
+| Maps | 98 | 62 | 36 | 0 | 0 |
+| Events | 2449 | 2280 | 99 | 70 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 47 | 24 | 5 | 11 |
+| Actions | 87 | 48 | 24 | 4 | 11 |
 | Conditions | 39 | 17 | 9 | 1 | 12 |
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
 | Screens | 23 | 5 | 17 | 1 | 0 |
@@ -120,11 +120,11 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routed | differs |  | 10 | 9 / 1 / 0 | matches |  |
 | dryadsgrove | differs |  | 102 | 99 / 3 / 0 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
-| timber_town | differs |  | 44 | 39 / 2 / 3 | matches |  |
+| timber_town | differs |  | 44 | 38 / 6 / 0 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
-| timber_cafe | matches |  | 14 | 14 / 0 / 0 | matches |  |
-| timber_house | differs |  | 5 | 3 / 0 / 2 | matches |  |
+| timber_cafe | differs |  | 14 | 12 / 2 / 0 | matches |  |
+| timber_house | differs |  | 5 | 3 / 2 / 0 | matches |  |
 | scoop1 | matches |  | 27 | 27 / 0 / 0 | matches |  |
 | scoop2 | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | scoop3 | differs |  | 15 | 12 / 1 / 2 | matches |  |
@@ -234,7 +234,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | Name | Status | Uses | First maps | What we found |
 | --- | --- | --- | --- | --- |
 | access_pc | matches | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more |  |
-| add_contacts | missing | 2 | timber_town | Not registered. An event that names it breaks. |
+| add_contacts | matches | 2 | timber_town | Only for the player, as in the campaign. |
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
 | add_monster | matches | 641 | paper_town, cotton_town, cotton_cafe and 47 more | No training points yet (0409). |
 | add_step_tracker | unverified | 2 | every map |  |
@@ -412,7 +412,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | evolution | differs | EvolutionScene, the question and the change. NO comes first, in our windows (0258). |
 | monster-storage | differs | Deliberate differences: 0248. |
 | monster-picker | matches | PickMonsterScene (0261). |
-| phone | differs | The phone and its map (0265), with a map drawn by us, the bank, and the radio in rooms. Contacts are missing (0415). |
+| phone | differs | The phone and its map (0265), with a map drawn by us, the bank, the radio in rooms, and the contacts (0415). |
 | missions | differs | MissionScene. Looks and moves as upstream (0275). Left and right do nothing, as the campaign has one mission. Nobody gets it until 0303. |
 | trading | differs | TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's. |
 | daycare | missing | states/daycare.py |

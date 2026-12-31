@@ -34,4 +34,9 @@ When STORY-0307 is built, the two garden maps leave `CUT_OFF_MAPS`.
 | Route 5         | STORY-0296                                                                              | Yes                                                                                                                   |
 | Garden, Route E | Can't be reached without swimming                                                       | -                                                                                                                     |
 
-Scoop is hard to leave, as upstream, and Dante says so. It is not a trap: a defeat always ends at the last clinic or café, healed and with the same money.
+Scoop is hard to leave, as upstream, and Dante says so. It is not a trap. A defeat on the two lower floors ends at the last clinic or
+café, one on the two upper floors on floor 2 at (4,4), beside the side door. The money stays the same.
+
+## 2026-12-31: reviewed
+
+PASS, see QA.md. Rebased on Route 5 and the boat; the town was imported again. Corrected above: where a defeat in Scoop ends. The surfboard does nothing until STORY-0307.

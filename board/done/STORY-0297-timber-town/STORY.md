@@ -114,6 +114,6 @@ What a builder should know: Flower City, Route E and the Walled Garden can be re
 - [x] Dante's warning adds the contacts app and two contacts, once.
 - [x] Mom gives the surfboard after Arachne was beaten, once.
 - [x] The garden's doorman wants the gold pass.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -28,3 +28,7 @@ Dante's warning in Timber Town gives CONTACTS APP, and the app shows Mom and Dan
 
 - The lock in Dante's scene, and the variable before Dante walks back.
 - On the page left and right do nothing, as upstream.
+
+## 2026-12-31: reviewed
+
+PASS, see QA.md.

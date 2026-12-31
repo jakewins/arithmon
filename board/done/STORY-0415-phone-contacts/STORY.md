@@ -36,5 +36,5 @@ Touches: src/game/scenes/PhoneScene.ts, src/game/session.ts, src/game/save.ts, s
 
 - [x] After the event in Timber Town the phone has CONTACTS APP with Mom and Dante, also after a reload.
 - [x] A call to each says what upstream says.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against the baseline above.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
