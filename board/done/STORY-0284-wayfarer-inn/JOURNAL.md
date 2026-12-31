@@ -41,3 +41,7 @@ The HP differ because our monsters have no individual values yet (STORY-0409).
 - `qa/walkability.ts` for both floors with `--live 24`, and for the ground floor also with `enforcers_response:done`: no differences.
 - All seven doors and stairs of the inn, and both doors of Route 3, from each of their tiles that can be reached.
 - Pictures of the choice, the meeting and the return beside upstream's.
+
+## 2026-12-31: review passed
+
+Nothing to change. Details in QA.md.

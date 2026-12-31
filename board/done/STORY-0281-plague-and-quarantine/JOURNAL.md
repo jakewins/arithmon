@@ -57,3 +57,8 @@ compared: it conflicts in the same three small files as `main`.
 - **With STORY-0267 to 0270** (`machine.ts`): take their side. The sneeze goes below the block of `losesTurn`, above `if (isFree)`, with
   `!isFree` in place of `!gatesAction(attacker)`. `sneeze` sets `defender.plague` before `tell`, without `apply`. `plague` joins the values
   in `snapshot`. "held in a sneeze" is the last text of the attack's `tellPages`, if `result.damage`. Use their `isAimedAtFoe`.
+
+## 2026-12-31: review passed
+
+Rebased on `main` 33da34cb by the steps above. One fix: a sneeze now uses up charging, charged up and exhausted, as upstream's `apply_technique`.
+Open for the user: a party of six ill monsters can take in no other until the cure. Details in QA.md.

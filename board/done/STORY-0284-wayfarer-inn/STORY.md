@@ -65,8 +65,8 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - [x] The flashback goes to `spyder_nimrod_room` and back to (9,6) at the inn, with the player visible again.
 - [x] The botbot is given once, and the whole party is infected with it. When the botbot goes to the box it stays healthy, as upstream (`baseline/event/botbot-gift`).
 - [x] Both stairs lead to the right end of the upper floor, and the thin walls hold.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator

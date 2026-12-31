@@ -32,17 +32,17 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 73 | 25 | 0 | 0 |
-| Events | 2449 | 2316 | 46 | 87 | 0 |
+| Maps | 98 | 71 | 27 | 0 | 0 |
+| Events | 2449 | 2314 | 48 | 87 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
-| Actions | 87 | 44 | 20 | 11 | 12 |
-| Conditions | 39 | 13 | 8 | 3 | 15 |
-| Mechanics | 19 | 8 | 9 | 2 | 0 |
+| Actions | 87 | 46 | 20 | 9 | 12 |
+| Conditions | 39 | 14 | 9 | 1 | 15 |
+| Mechanics | 19 | 8 | 10 | 1 | 0 |
 | Screens | 23 | 4 | 15 | 4 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 208 | 0 | 7 | 0 |
-| Signs and objects | 182 | 179 | 2 | 1 | 0 |
+| Signs and objects | 182 | 177 | 4 | 1 | 0 |
 | Cutscenes | 16 | 15 | 0 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
@@ -133,7 +133,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | tunnel_below | matches |  | 18 | 18 / 0 / 0 | matches |  |
 | route6 | matches |  | 59 | 59 / 0 / 0 | matches |  |
 | candy_town | differs |  | 39 | 34 / 0 / 5 | matches | 1 |
-| candy_cafe | matches |  | 16 | 16 / 0 / 0 | matches |  |
+| candy_cafe | differs |  | 16 | 15 / 1 / 0 | matches |  |
 | candy_scoop | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_house1 | matches |  | 16 | 16 / 0 / 0 | matches |  |
 | candy_house2 | differs |  | 7 | 5 / 0 / 2 | matches |  |
@@ -149,7 +149,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | candy_center | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
-| candy_hospital3 | matches |  | 13 | 13 / 0 / 0 | matches |  |
+| candy_hospital3 | differs |  | 13 | 12 / 1 / 0 | matches |  |
 | routec | matches |  | 58 | 58 / 0 / 0 | matches |  |
 | dragonscave | matches |  | 42 | 42 / 0 / 0 | matches |  |
 | cotton_tunnel | differs |  | 34 | 2 / 4 / 28 | matches |  |
@@ -247,7 +247,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | change_taste | missing | 2 | dojo1 | Registered, but only logs a warning. |
 | char_face | matches | 1372 | bedroom, paper_scoop, downstairs and 96 more | Turns to a direction or a character. During a map change the player turns on arrival. |
 | char_move | matches | 1 | greenwash | Takes fixed steps and waits if something is in the way. The campaign has one, in Greenwash. |
-| char_plague | missing | 13 | wayfarer_inn1, wayfarer_inn2, candy_hospital3 and 1 more | Registered, but only logs a warning. |
+| char_plague | matches | 13 | wayfarer_inn1, wayfarer_inn2, candy_hospital3 and 1 more | No check of who can catch it: the campaign does not use that argument. |
 | char_position | matches | 1 | paper_rival_downstairs | Does not check that the tile is on the map. |
 | char_run | matches | 1 | route1 | As upstream, a character that stands still does not start to run, so Bjorn never runs. |
 | char_stop | matches | 44 | bedroom, paper_town, cotton_town and 24 more | Ends the walk after the step. A key that stays down walks the player on. |
@@ -279,7 +279,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | play_music | matches | 75 | bedroom, paper_scoop, downstairs and 71 more | The player's volume also applies in battle, where upstream ignores it. |
 | play_sound | matches | 7 | cotton_cafe, leather_town, wayfarer_inn1 and 3 more | The campaign's one sound here is coinecho. |
 | play_tile_animation | matches | 1 | route3 | If the picture does not load, the event goes on without it. |
-| quarantine | missing | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more | Registered, but only logs a warning. |
+| quarantine | matches | 4 | candy_town, candy_cafe, candy_hospital1 and 1 more |  |
 | random_encounter | differs | 235 | route1, route2, citypark and 18 more | Tables and day or night follow upstream, and so does the chance for a walked step. Upstream's dungeon zones roll while the player moves, so running halves their chance; ours is the same at any speed. No repellent. A press against something solid does not roll (0400). `interior` has no picture here, so it shows grass. |
 | random_integer | matches | 1 | candy_town |  |
 | remove_collision | matches | 4 | dryadsgrove, candy_hospital3, dragonscave and 1 more |  |
@@ -336,7 +336,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | char_facing | matches | 367 | paper_scoop, downstairs, paper_town and 88 more |  |
 | char_facing_char | matches | 579 | paper_scoop, downstairs, paper_town and 77 more | The first character is always the player, as in the campaign. |
 | char_facing_tile | differs | 187 | bedroom, paper_scoop, downstairs and 57 more | Ignores a tile kind such as surfable. One campaign event uses it. |
-| char_healed | missing | 2 | dryadsgrove | Not registered. An event that names it breaks. |
+| char_healed | matches | 2 | dryadsgrove |  |
 | char_in | differs | 3 | every map | Always false. |
 | char_moved | matches | 223 | route1, route2, citypark and 7 more | The player only, once for each step. No campaign event asks about another. |
 | char_sprite | differs | 16 | paper_town, paper_rival_downstairs, wayfarer_inn1 and 5 more | Always looks at the player. The campaign asks about no one else. |
@@ -349,7 +349,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | current_state | unverified | 13 | dojo1, every map |  |
 | environment_is | unverified | 74 | paper_town, route1, cotton_town and 49 more |  |
 | has_item | matches | 88 | cotton_town, cotton_artshop, flower_city and 7 more | For the player and for characters, with the optional comparison. |
-| has_kennel | matches | 2 | candy_cafe |  |
+| has_kennel | differs | 2 | candy_cafe | A shelter that was never made has no monsters. Upstream reports a fault, and its café locks the player in. |
 | has_monster | unverified | 34 | flower_city, flower_petshop, dryadsgrove and 3 more |  |
 | has_tuxepedia | matches | 2 | cotton_tunnel | The player only. A caught monster is not `seen`, as upstream. |
 | kennel | matches | 3 | every map |  |
@@ -357,7 +357,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | location_type | unverified | 1 | every map |  |
 | money_is | differs | 22 | cotton_artshop, leather_museum, dojo1 and 1 more | No amount from a variable, which only the cathedral has (0262). A written number is that number. Upstream takes it for the name of a variable and compares with 0 (0260). |
 | music_playing | unverified | 75 | bedroom, paper_scoop, downstairs and 71 more |  |
-| party_infected | missing | 3 | candy_town | Not registered. An event that names it breaks. |
+| party_infected | matches | 3 | candy_town |  |
 | party_size | unverified | 25 | paper_scoop, downstairs, paper_town and 5 more |  |
 | step_tracker | differs | 1 | every map | Real steps in every direction, saved. Upstream counts left and up backwards, adds other people's steps, and stops after a load. |
 | tile_property_updated | differs | 2 | every map | Reads a flag, not a tile. |
@@ -383,7 +383,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |
-| plague | missing | The spyderbite illness, its spread, quarantine and cure do not exist. |
+| plague | differs | Who sneezes pays no Dark Power. The cure comes before Billie's battle, not after. A shelter that was never made counts as empty. |
 | taste-and-gender | differs | src/game/model/traits.ts and bond.ts. A monster keeps its random part and its size when it evolves; upstream draws them again. The dojo cannot change a taste yet (0291), and no monster evolves by gender or bond (0258). |
 | animated-tiles | matches | Phaser plays the frames of the tileset. tileAnimation.ts keeps them going behind menus. |
 | placeholder-maps | matches | scripts/import-maps.ts converts 76 maps from upstream. scripts/campaign/left-out-events.yaml lists the events that it leaves out until the game can run them. |
@@ -1920,7 +1920,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | candy_town | Mart Sign | 8,14 | matches |
 | candy_cafe | Talk Barmaid | 1,5 | matches |
 | candy_cafe | Use Computer | 10,3 | matches |
-| candy_cafe | Use Computer Kernel | 10,3 | matches |
+| candy_cafe | Use Computer Kernel | 10,3 | differs |
 | candy_scoop | Open Shop | 2,6 | matches |
 | candy_scoop | Open Shop | 1,7 | matches |
 | candy_scoop | Open Tech | 2,4 | matches |
@@ -1946,7 +1946,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | candy_hospital2 | Elevator2b | 12,14 | matches |
 | candy_hospital2 | PC Dr Lee 1 | 2,3 | matches |
 | candy_hospital2 | PC Dr Lee 2 | 8,1 | matches |
-| candy_hospital3 | The cure! | 5,6 | matches |
+| candy_hospital3 | The cure! | 5,6 | differs |
 | dragonscave | Get Drokoro | 13,3 | matches |
 | dragonscave | Get Drokoro | 12,2 | matches |
 | omnichannel1 | Pass1 | 9,18 | differs |

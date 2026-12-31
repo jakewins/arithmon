@@ -49,8 +49,8 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [x] A monster that had the cure cannot catch it.
 - [x] A player with a fully infected party who never opened a PC gets the Nudiflot in the café and can go on. Upstream locks the game for good there (`baseline/mechanic/quarantine`, faults).
 - [x] A player whose whole party is taken can always go on, also in a save made in between.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 
 ## Decided by the coordinator
