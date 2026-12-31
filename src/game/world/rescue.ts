@@ -111,13 +111,25 @@ function leaveOldMansion(saved: SavedLocation, results: BattleResult[]): SavedLo
   return saved.mapKey.startsWith("spyder_mansion") && !hasWonNearby ? OLD_MANSION_DOOR : saved;
 }
 
+const isBeaten = (results: BattleResult[], slug: string) =>
+  results.some(({ opponent, outcome }) => opponent === slug && outcome === "won");
+
+const BEHIND_NIMROD = [
+  "spyder_route5",
+  "spyder_timber_town",
+  "spyder_timber_center",
+  "spyder_timber_scoop",
+  "spyder_timber_cafe",
+  "spyder_timber_house",
+];
+
 /**
- * Where an old save goes on. In Flower City, Nimrod's north west and the dojo's yard open late in the story. The old
- * map had no walls there, and the only way from inside leads to Timber Town.
+ * Nimrod, Route 5 and Timber Town open late in the story. The old maps let everybody in, and from there the only way
+ * leads to the north west of Flower City. Who cannot be there yet goes on in front of the clinic.
  */
-export function leaveClosedParts(
+function leaveNimrod(
   saved: SavedLocation,
-  { player: { gameVariables, inventory }, battleResults }: GameSession,
+  { player: { gameVariables }, battleResults }: GameSession,
 ): SavedLocation {
   // The monk lets nobody into the dojo without the pass. The first dojo had no fights, and could be entered at once.
   if (saved.mapKey.startsWith("spyder_dojo") && !inventory.has("dojo_pass")) {
@@ -125,7 +137,26 @@ export function leaveClosedParts(
   }
 
   const { mapKey, tileX: x, tileY: y } = saved;
-  if (mapKey !== FLOWER_CITY_CLINIC.mapKey) return leaveOldMansion(saved, battleResults);
+  const isInNimrod = mapKey.startsWith("spyder_nimrod_");
+  if (!isInNimrod && !BEHIND_NIMROD.includes(mapKey)) return saved;
+  if (isBeaten(battleResults, "spyder_nimrod_tru")) return saved;
+  // The captain's boat goes to Timber Town. From there the player gets as far as Tru's office.
+  const isInOffice = mapKey === "spyder_nimrod_bottom" && x <= 6 && y >= 15;
+  const cameByBoat = gameVariables.get("captainreturns") === "yes" && (!isInNimrod || isInOffice);
+  const cameByFrontDoor = isInNimrod && gameVariables.get("dojothrimonster") === "yes";
+  return cameByBoat || cameByFrontDoor ? saved : FLOWER_CITY_CLINIC;
+}
+
+/**
+ * Where an old save goes on. In Flower City, the north west with Nimrod and the yard of the dojo open late in the
+ * story. The old map had no walls there, so an old save can be inside, from where the only way leads to Timber Town.
+ */
+export function leaveClosedParts(saved: SavedLocation, session: GameSession): SavedLocation {
+  const { gameVariables, inventory } = session.player;
+  const { mapKey, tileX: x, tileY: y } = saved;
+  if (mapKey !== FLOWER_CITY_CLINIC.mapKey) {
+    return leaveOldMansion(leaveNimrod(saved, session), session.battleResults);
+  }
   // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.
   const canBeNorthWest = ["dojothrimonster", "captainreturns"].some(
     (name) => gameVariables.get(name) === "yes",

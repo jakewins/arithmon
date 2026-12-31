@@ -57,9 +57,9 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Anything outside the building.
 
-## Decisions needed from the coordinator
+## Decided by the coordinator
 
-From the baselines.
+2026-12-31: as recommended. The scene after Argon starts when the battle has closed and the last text is read. B at the question is NO. The words after the watched battle go by the winner alone, and by nobody's win in a draw. Xeon fights from every side. No word is changed; a table with milder proposals for the user is in JOURNAL.md. The questions were:
 
 1. **Upstream's game stops with an error after the win over Argon**, every time, and Argon can't be avoided (`baseline/event/argon-versus-zircon`, faults). Recommendation: the scene starts when the battle has closed and Argon's last text was read, then as B2 to B8 of that baseline.
 2. **B at Zircon's question** starts the scene again (same place). Recommendation: B counts as NO.
@@ -72,12 +72,12 @@ From the baselines.
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Argon winning, Zircon winning and a draw each show their lines once.
-- [ ] Watching the flashback, or refusing it, both let the story go on.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Argon winning, Zircon winning and a draw each show their lines once.
+- [x] Watching the flashback, or refusing it, both let the story go on.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

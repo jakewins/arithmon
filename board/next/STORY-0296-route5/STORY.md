@@ -19,6 +19,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Trainers: `spyder_route5_sara` (capiti:20 capiti:20); `spyder_route5_goliath` (spighter:35); `spyder_route5_edith` (aardart:20 aardart:20); `spyder_route5_hunter` (elowind:18 elofly:16 elofly:16); `spyder_route5_cleo` (memnomnom:20 memnomnom:20 memnomnom:20 memnomnom:20); `spyder_route5_tryphaena` (miaownolith:24 criniotherme:22 miaownolith:24 criniotherme:22).
 - Wild monsters from: `db/encounter/spyder_route5.yaml`.
 
+## Old saves
+
+STORY-0294 moves old saves on Route 5 and in Timber Town with its centre, Scoop, cafe and house to Flower City's clinic, unless the player has beaten Tru or came by boat (`leaveNimrod` in `rescue.ts`).
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.

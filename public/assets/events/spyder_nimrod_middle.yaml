@@ -119,17 +119,6 @@ events:
     actions:
       - create_npc spyder_nimrod_xeon,10,15
       - char_face spyder_nimrod_xeon,up
-  Talk Xeon:
-    x: 11
-    y: 15
-    behav:
-      - talk spyder_nimrod_xeon
-    conditions:
-      - not battle_outcome player,won,spyder_nimrod_xeon
-    actions:
-      - start_battle player,spyder_nimrod_xeon
-      - char_talk spyder_nimrod_xeon,post_battle_lose
-      - remove_npc spyder_nimrod_xeon
   Create Argon:
     x: 13
     y: 9
@@ -138,18 +127,6 @@ events:
     actions:
       - create_npc spyder_nimrod_argon,13,9
       - char_face spyder_nimrod_argon,right
-  Talk Argon:
-    x: 12
-    y: 9
-    behav:
-      - talk spyder_nimrod_argon
-    conditions:
-      - not battle_outcome player,won,spyder_nimrod_argon
-    actions:
-      - char_talk spyder_nimrod_argon,pre_battle
-      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
-      - start_battle player,spyder_nimrod_argon
-      - char_talk spyder_nimrod_argon,post_battle_lose
   Create Archer:
     x: 3
     y: 13
@@ -179,21 +156,6 @@ events:
       - not environment_is interior
     actions:
       - set_environment interior
-  Talk Argon (2):
-    x: 14
-    y: 9
-    conditions:
-      - not battle_outcome player,won,spyder_nimrod_argon
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_nimrod_argon
-      - char_talk spyder_nimrod_argon,pre_battle
-      - unlock_controls
-      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
-      - start_battle player,spyder_nimrod_argon
-      - char_talk spyder_nimrod_argon,post_battle_lose
   Talk Honour (2):
     x: 12
     y: 4
@@ -336,6 +298,26 @@ events:
       - is variable_set zircon_argon:yes
     actions:
       - transition_teleport player,spyder_nimrod_room.tmx,8,6
+  Post Flashback:
+    x: 17
+    y: 1
+    conditions:
+      - is variable_set zircon_argon:done
+      - not variable_set zircon_vs_argon:yes
+      - not variable_set zircon_vs_argon:done
+    actions:
+      - lock_controls
+      - create_npc spyder_nimrod_zircon,14,9
+      - add_monster dark_robo,25,spyder_nimrod_zircon,5,10
+      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
+      - char_face spyder_nimrod_zircon,left
+      - char_face player,up
+      - translated_dialog spyder_nimrod_zircon5,,bottomright
+      - translated_dialog spyder_nimrod_argon4,,bottomleft
+      - translated_dialog spyder_nimrod_zircon6,,bottomright
+      - start_battle spyder_nimrod_zircon,spyder_nimrod_argon
+      - set_variable zircon_vs_argon:yes
+      - unlock_controls
   Flashback Trigger No:
     x: 14
     y: 1
@@ -352,12 +334,85 @@ events:
     actions:
       - set_layer
       - set_template player,default
+  Talk Xeon:
+    x: 11
+    y: 15
+    behav:
+      - talk spyder_nimrod_xeon
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_xeon
+    actions:
+      - char_talk spyder_nimrod_xeon,pre_battle
+      - add_monster xeon,20,spyder_nimrod_xeon,5,10
+      - start_battle player,spyder_nimrod_xeon
+      - char_talk spyder_nimrod_xeon,post_battle_lose
+      - remove_npc spyder_nimrod_xeon
+  Talk Argon:
+    x: 12
+    y: 9
+    behav:
+      - talk spyder_nimrod_argon
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_argon
+    actions:
+      - char_talk spyder_nimrod_argon,pre_battle
+      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
+      - start_battle player,spyder_nimrod_argon
+  Talk Argon (2):
+    x: 14
+    y: 9
+    conditions:
+      - not battle_outcome player,won,spyder_nimrod_argon
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_nimrod_argon
+      - char_talk spyder_nimrod_argon,pre_battle
+      - unlock_controls
+      - add_monster chrome_robo,25,spyder_nimrod_argon,5,10
+      - start_battle player,spyder_nimrod_argon
+  Zircon Back:
+    x: 0
+    y: 2
+    width: 18
+    height: 14
+    conditions:
+      - is battle_outcome player,won,spyder_nimrod_argon
+      - not variable_set zircon_argon
+      - not variable_set zircon_asked
+      - is char_at player
+    actions:
+      - lock_controls
+      - char_talk spyder_nimrod_argon,post_battle_lose
+      - create_npc spyder_nimrod_zircon,16,3
+      - pathfind spyder_nimrod_zircon,15,9
+      - char_face spyder_nimrod_zircon,left
+      - char_face spyder_nimrod_argon,right
+      - translated_dialog spyder_nimrod_zircon3,,bottomright
+      - pathfind player,14,10
+      - char_face player,up
+      - pathfind spyder_nimrod_zircon,14,9
+      - translated_dialog spyder_nimrod_argon3,,bottomleft
+      - translated_dialog spyder_nimrod_zircon4,,bottomright
+      - translated_dialog_choice no:yes,zircon_argon
+      - set_variable zircon_asked:yes
+      - unlock_controls
+  Flashback Trigger Back:
+    x: 14
+    y: 2
+    conditions:
+      - is variable_set zircon_asked:yes
+      - not variable_set zircon_argon
+    actions:
+      - set_variable zircon_argon:no
   Draw:
     x: 10
     y: 1
     conditions:
       - is variable_set zircon_vs_argon:yes
-      - is variable_set battle_last_result:draw
+      - not variable_set battle_last_winner:spyder_nimrod_argon
+      - not variable_set battle_last_winner:spyder_nimrod_zircon
     actions:
       - set_variable zircon_vs_argon:done
       - translated_dialog spyder_nimrod_zircon_draw,,bottomright
@@ -369,7 +424,6 @@ events:
     y: 1
     conditions:
       - is variable_set zircon_vs_argon:yes
-      - is variable_set battle_last_result:won
       - is variable_set battle_last_winner:spyder_nimrod_argon
     actions:
       - set_variable zircon_vs_argon:done
@@ -382,7 +436,6 @@ events:
     y: 1
     conditions:
       - is variable_set zircon_vs_argon:yes
-      - is variable_set battle_last_result:won
       - is variable_set battle_last_winner:spyder_nimrod_zircon
     actions:
       - set_variable zircon_vs_argon:done

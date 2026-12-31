@@ -44,6 +44,10 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 - Doors to: timber_town.
 - Sets: `chillimp`, `fire_timber_hastraded`, `fire_timber_willtrade`.
 
+## Old saves
+
+STORY-0294 moves old saves on Route 5 and in Timber Town with its centre, Scoop, cafe and house to Flower City's clinic, unless the player has beaten Tru or came by boat (`leaveNimrod` in `rescue.ts`).
+
 ## Upstream sources
 
 Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for `tuxemon`.
