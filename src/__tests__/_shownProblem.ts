@@ -410,6 +410,29 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     /^A \w+ was (\d+) (\w+) (long|tall)\. Now it is (\d+) \2 \3\. How many \2 did it grow\?$/,
     ([before, , , now]) => now - before,
   ],
+  // Stories about money. The text must tell what each coin is worth.
+  [
+    /^You have (\d+) ([a-z]+)(?:\nand (\d+) ([a-z]+))?\.\n((?:A [a-z]+ is \d+ cents?\.\n)+)How many cents is that\?$/,
+    (_, __, [, a, coinA, b, coinB, worths]) => {
+      const worthOf = (coins: string) => {
+        const one = coins.replace("ies", "y").replace(/s$/, "");
+        return Number(worths.match(new RegExp(`A ${one} is (\\d+)`))![1]);
+      };
+      return Number(a) * worthOf(coinA) + (b ? Number(b) * worthOf(coinB) : 0);
+    },
+  ],
+  [
+    /^A [a-z ]+ costs \$(\d+)\.\nA [a-z ]+ costs \$(\d+)\.\nHow many dollars for both\?$/,
+    ([a, b]) => a + b,
+  ],
+  [
+    /^A [a-z ]+ costs \$(\d+)\.\nYou pay with a \$(\d+) bill\.\nHow many dollars\ndo you get back\?$/,
+    ([cost, paid]) => paid - cost,
+  ],
+  [
+    /^An? [a-z]+ costs (\d+)¢\.\nYou pay with (\d+)¢\.\nHow many cents\ndo you get back\?$/,
+    ([cost, paid]) => paid - cost,
+  ],
   // An equation with an unknown, with or without a line of text above it.
   [
     new RegExp(
@@ -503,7 +526,7 @@ export function falseStatements(text: string, answer: string): string[] {
 export function textFaults(text: string): string[] {
   const patterns = [
     /[{}\\*☃[\]]/,
-    /\$(?!\d)/, // A dollar sign is right only in front of an amount.
+    /\$(?!\d| means dollars)/, // A dollar sign is right only in front of an amount.
     / {2}/,
     /\bis {2}|equal than|(?:greater|less) (?!than|is\b)\w/,
     /\b(?:[Tt]here are 1|1 (?:more |fewer |[a-z]+ )?(?!makes\b|less\b|is\b|leaves\b|ones\b)[a-z]+s)\b/,

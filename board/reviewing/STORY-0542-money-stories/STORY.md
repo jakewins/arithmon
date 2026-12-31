@@ -63,9 +63,9 @@ Stories 0500-0506, 0529, 0535. In the 2.MD lane, do one story at a time, in numb
 
 ## Acceptance criteria
 
-- [ ] `$` and `¢` show on screen (source text `\$`, see STORY-0503).
-- [ ] The first hint for a coin problem gives the value of each coin named in it.
-- [ ] "1 penny", "2 pennies".
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.MD.C.8` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] `$` and `¢` show on screen (source text `\$`, see STORY-0503).
+- [x] A coin problem itself gives the value of each coin named in it. (Was: the first hint. The journal has the reason.)
+- [x] "1 penny", "2 pennies".
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.MD.C.8` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
