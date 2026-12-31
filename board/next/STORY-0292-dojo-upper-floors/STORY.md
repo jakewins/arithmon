@@ -71,6 +71,20 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Training after the gift.
 
+## Decisions needed from the coordinator
+
+From the baselines. Upstream does the first part of each; the recommendation is mine.
+
+1. **After a loss to Wan or Tu the player wakes up and can't move any more** (`baseline/battle/spyder_dojo_wan`, faults). Recommendation: after a loss the event ends, the controls are free, the master stays.
+2. **B at Thri's question loses the gift for good, and Nimrod with it**: the game can't be finished (`baseline/event/thris-gift`, faults). Recommendation: the question stays until it is answered.
+3. **After a loss to Thri the question comes in the centre**, and the answer gives the monster without a win (`baseline/battle/spyder_dojo_thri`, faults). Recommendation: nothing asked, nothing given after a loss.
+4. **Each loss on the third floor gives the technique machine again** (`spyder_dojo_wan`, faults). Recommendation: only after a win, once, as the acceptance criteria say.
+5. **Yangchen's monsters don't get the Fire techniques that Yangchen speaks of** (`spyder_dojo_wan`, faults). Recommendation: give them.
+6. **Wan and Tu say nothing with one to four monks beaten** (`spyder_dojo_wan` B5). Recommendation: the text that they say with none beaten.
+7. **The dojo has to be won to go on: 14 fights with 57 monsters**, at level 20 (six fights), 30 (six), 35 (Thri) and 30 to 34 (Billie, right after Thri, without healing between). The last trainers before it have level 22 to 26, and the wild monsters of the mansion 13 to 18. Recommendation: keep it, as battles match upstream, and tell the user, because a child will train here for a long time.
+
+`before and after beating` in the list of states above can't be set by a variable. Beating Wan or Tu frees one tile, (13,9).
+
 ## Acceptance Criteria
 
 - [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
