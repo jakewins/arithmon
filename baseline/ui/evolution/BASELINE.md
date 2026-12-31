@@ -47,8 +47,9 @@ Output `x` is what `capture.py x` prints.
 
 ### What the monster keeps (keep)
 
-- **B10** Its own name, level, experience, tastes, individual values, steps, techniques and status. Without a name of its own it has that of
+- **B10** Its own name, level, experience, tastes, steps, techniques and status. Without a name of its own it has that of
   the new kind.
+  Its individual values are drawn again, and training points and Raise Melee are lost (`baseline/mechanic/training-points`).
 - **B11** Its health as a number, at most the new maximum: 154 of 170. A fainted monster stays fainted.
 - **B12** Its bond, but at least 20 for a first evolution and 40 for a second.
 - **B13** The new kind counts as caught in the Tuxepedia.

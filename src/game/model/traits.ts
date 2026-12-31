@@ -120,11 +120,37 @@ function drawTaste<Slug extends string>(
 /** What items added to the stats for good. */
 export type RaisedStats = Partial<MonsterStatsSnapshot>;
 
+/** Points that a monster won in fights. At level 100 each is worth 1 of the stat, at level 50 a half. */
+export type TrainingPoints = Partial<MonsterStatsSnapshot>;
+
+const MAX_POINTS = 150;
+const MAX_ALL_POINTS = 300;
+/** Upstream's order. It matters when only some of the points still fit. */
+const TRAINING_ORDER: StatName[] = ["armor", "dodge", "maxHp", "melee", "ranged", "speed"];
+
+/** One more point in each stat where the loser is better: baseline/mechanic/training-points. */
+export function pointsAfterWin(
+  points: TrainingPoints,
+  winner: MonsterStatsSnapshot,
+  loser: MonsterStatsSnapshot,
+): TrainingPoints {
+  const after = { ...points };
+  let all = Object.values(points).reduce((sum, count) => sum + count, 0);
+  for (const stat of TRAINING_ORDER) {
+    const count = after[stat] ?? 0;
+    if (loser[stat] <= winner[stat] || count >= MAX_POINTS || all >= MAX_ALL_POINTS) continue;
+    after[stat] = count + 1;
+    all++;
+  }
+  return after;
+}
+
 export function statsAt(
   slug: string,
   level: number,
   traits: Traits,
   raised: RaisedStats = {},
+  training: TrainingPoints = {},
 ): MonsterStatsSnapshot {
   const { hp, ...others } = MONSTERS[slug].baseStats;
   const shape = { maxHp: hp, ...others };
@@ -132,14 +158,14 @@ export function statsAt(
   const tastes: Taste[] = [];
   if (traits.cold) tastes.push(COLD_TASTES[traits.cold]);
   if (traits.warm) tastes.push(WARM_TASTES[traits.warm]);
-  return fromEachStat((stat) =>
-    tastes
+  return fromEachStat((stat) => {
+    const trained = Math.floor((training[stat] ?? 0) * (level / 100));
+    const beforeTastes =
+      shape[stat] * (level + 7) + traits.individual[stat] + trained + (raised[stat] ?? 0);
+    return tastes
       .filter((taste) => taste.stat === stat)
-      .reduce(
-        (value, { factor }) => roundHalfToEven(value * factor),
-        shape[stat] * (level + 7) + traits.individual[stat] + (raised[stat] ?? 0),
-      ),
-  );
+      .reduce((value, { factor }) => roundHalfToEven(value * factor), beforeTastes);
+  });
 }
 
 /**

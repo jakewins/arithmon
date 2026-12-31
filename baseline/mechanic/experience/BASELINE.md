@@ -46,8 +46,8 @@ Evidence is the output of `capture.py` with the part in brackets.
 - **B11** A new level gives no health: Rockitten had 40 of 60 and has 40 of 85 [levels].
 - **B12** A caught monster keeps its table's factor and also multiplies what it gains itself: Cataspike "gains
   9xp" and gets 27. The factor is not in the save: after a load it is 1 [caught].
-- **B13** A winner gets one training point in each stat where the loser's was higher [all parts, "training"]. We do not have
-  training points yet.
+- **B13** A winner gets one training point in each stat where the loser's was higher [all parts, "training"]. More in
+  `baseline/mechanic/training-points`.
 - **B14** Catching gives no experience (`item/tuxeball` B4).
 - **B15** From source, not observed: a monster at level 100 gains nothing; traded monsters gain 1.5 times as much,
   bred and gifted ones 1.2, rescued ones 1.3, purchased ones 0.9 (tuxemon/combat/reward_system.py).

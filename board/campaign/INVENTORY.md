@@ -236,7 +236,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | access_pc | matches | 5 | bedroom, paper_rival_bedroom, timber_cafe and 2 more |  |
 | add_contacts | matches | 2 | timber_town | Only for the player, as in the campaign. |
 | add_item | matches | 80 | paper_town, cotton_town, cotton_cafe and 23 more | Takes a variable name for the item, a negative count and a character. |
-| add_monster | matches | 641 | paper_town, cotton_town, cotton_cafe and 47 more | No training points yet (0409). |
+| add_monster | matches | 641 | paper_town, cotton_town, cotton_cafe and 47 more |  |
 | add_step_tracker | unverified | 2 | every map |  |
 | add_tech | matches | 12 | dojo2 | The changed power, potency and accuracy are lost in a save. |
 | add_tracker | unverified | 7 | cotton_town, leather_town, flower_city and 2 more |  |

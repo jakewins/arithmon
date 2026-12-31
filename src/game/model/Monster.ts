@@ -8,11 +8,13 @@ import type { Plague } from "./plague";
 import {
   drawOtherTaste,
   drawTraits,
+  pointsAfterWin,
   statsAt,
   traitsAfterEvolution,
   type MonsterStatsSnapshot,
   type RaisedStats,
   type StatName,
+  type TrainingPoints,
   type Traits,
 } from "./traits";
 
@@ -107,6 +109,7 @@ export class Monster {
   /** Slug of the ball that caught it. */
   ball = DEFAULT_BALL;
   raised: RaisedStats = {};
+  training: TrainingPoints = {};
   /** Walked in the player's party. */
   steps = 0;
   /** null: healthy, and can catch it. */
@@ -209,7 +212,7 @@ export class Monster {
   }
 
   private setStats(): void {
-    Object.assign(this, statsAt(this.slug, this.level, this.traits, this.raised));
+    Object.assign(this, statsAt(this.slug, this.level, this.traits, this.raised, this.training));
   }
 
   /** By a share of what it is now. The number stays the same at later levels and after an evolution. */
@@ -225,7 +228,17 @@ export class Monster {
     this.setStats();
   }
 
-  /** Become another kind. All that is not told here stays, also the techniques, as upstream. */
+  setTraining(points: TrainingPoints): void {
+    this.training = points;
+    this.setStats();
+  }
+
+  /** The stats change at once, but not its health. */
+  trainAgainst(loser: Monster): void {
+    this.setTraining(pointsAfterWin(this.training, this, loser));
+  }
+
+  /** Become another kind, without its training points. All else that is not told here stays, as the techniques. */
   evolveInto(slug: string): void {
     const isNamed = this.name !== MONSTERS[this.slug].name;
     const share = this.currentHp / this.maxHp;
@@ -233,7 +246,7 @@ export class Monster {
     this.elements = MONSTERS[slug].types;
     if (!isNamed) this.name = MONSTERS[slug].name;
     this.traits = traitsAfterEvolution(this.traits, slug);
-    this.setStats();
+    this.setTraining({});
     this.currentHp = this.currentHp > 0 ? Math.max(1, Math.round(share * this.maxHp)) : 0;
     this.bond = Math.max(this.bond, leastBond(MONSTERS[slug].stage));
   }

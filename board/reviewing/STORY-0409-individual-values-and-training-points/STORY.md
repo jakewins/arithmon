@@ -11,13 +11,17 @@ Upstream gives each monster its own small numbers on top of its shape's stats. W
 Depends on: STORY-0246, STORY-0249
 Touches: src/game/model/Monster.ts, src/game/save.ts, src/game/combat/machine.ts
 
+## Baseline
+
+- `baseline/mechanic/training-points`
+
 ## Upstream sources
 
 - `upstream/tuxemon/monster/monster.py`, `upstream/tuxemon/combat/reward_system.py`, `upstream/mods/config_monster.yaml`
 
 ## Acceptance Criteria
 
-- [ ] Winners get training points with upstream's limits.
-- [ ] They are saved. Monsters from older saves load without a loss of health or stats.
-- [ ] Tests give upstream's stats for worked examples from a baseline.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] Winners get training points with upstream's limits.
+- [x] They are saved. Monsters from older saves load without a loss of health or stats.
+- [x] Tests give upstream's stats for worked examples from a baseline.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

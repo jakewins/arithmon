@@ -7,7 +7,7 @@ actions:
   access_pc: { status: matches }
   create_kennel: { status: matches, note: "Ours also keeps to the limit of a box." }
   set_kennel_visible: { status: matches }
-  add_monster: { status: matches, note: "No training points yet (0409)." }
+  add_monster: { status: matches }
   add_contacts: { status: matches, note: "Only for the player, as in the campaign." }
   add_item:
     {

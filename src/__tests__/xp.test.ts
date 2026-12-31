@@ -175,6 +175,12 @@ describe("rewards of a battle", () => {
 
     expect(texts).toContain("Rockitten gains 122xp\nBudaye gains 122xp");
     expect(party.map((m) => m.totalXp)).toEqual([1122, 1122, 1000]);
+    // Each where the foe is better than itself.
+    expect(party.map((m) => m.training)).toEqual([
+      { armor: 1, maxHp: 1, speed: 1 },
+      { maxHp: 1, melee: 1, speed: 1 },
+      {},
+    ]);
     expect(machine.endText()).toBe("Red has won and received $ 140!\nGraf has been defeated!");
   });
 
@@ -192,6 +198,7 @@ describe("rewards of a battle", () => {
     act(machine, { type: "fight", technique: "stick" });
 
     expect(party.map((m) => m.totalXp)).toEqual([1000, 1245]);
+    expect(party.map((m) => m.training)).toEqual([{}, { maxHp: 1, melee: 1, speed: 1 }]);
     expect(machine.prize).toBe(70);
   });
 
@@ -229,6 +236,7 @@ describe("rewards of a battle", () => {
 
     act(machine, { type: "capture", itemSlug: "tuxeball" });
 
+    expect(player.training).toEqual({});
     expect(machine.caught).toBe(true);
     expect(player.totalXp).toBe(125);
     expect(machine.endText()).toBeNull();

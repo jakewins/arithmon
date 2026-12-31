@@ -15,7 +15,13 @@ import { START_BOND, type Acquisition } from "./model/bond";
 import type { Plague } from "./model/plague";
 import { DANTES_CONTACTS, type Contact } from "./contacts";
 import type { StepTracker } from "./model/steps";
-import { PLAIN_TRAITS, traitsForOldMonster, type RaisedStats, type Traits } from "./model/traits";
+import {
+  PLAIN_TRAITS,
+  traitsForOldMonster,
+  type RaisedStats,
+  type TrainingPoints,
+  type Traits,
+} from "./model/traits";
 import { applyStatus, lastingStatus } from "./combat/statusHandler";
 import { currentStatusName, STATUSES } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
@@ -53,6 +59,8 @@ interface SavedMonster {
   traits?: Traits;
   /** Not in saves from before items could raise a stat. */
   raised?: RaisedStats;
+  /** Not in saves from before fights gave training points. */
+  training?: TrainingPoints;
   /** Only if it has its own. */
   name?: string;
   /** Not in saves from before the illness. */
@@ -153,6 +161,7 @@ function serializeMonster(m: Monster): SavedMonster {
     lastingStatus: lastingStatus(m)?.slug,
     traits: m.traits,
     raised: m.raised,
+    training: m.training,
     name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
     bond: m.bond,
     plague: m.plague,
@@ -212,6 +221,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   const xpDiff = s.totalXp - m.totalXp;
   if (xpDiff > 0) m.addXp(xpDiff);
   m.setRaised(s.raised ?? {});
+  m.setTraining(s.training ?? {});
   m.currentHp = Math.min(s.currentHp, m.maxHp);
   // Restore specific technique loadout
   const techniques = savedTechniques(s.techniques);

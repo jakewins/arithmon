@@ -728,7 +728,7 @@ export class CombatMachine {
     const summaries: CombatEvent[] = [];
     for (const winner of winners) {
       const xp = experienceFor(loser, winner, winners.length);
-      const { gained, levelUps, summary } = previewXp(winner, xp);
+      const { gained, levelUps, summary } = previewWin(winner, loser, xp);
       lines.push(`${winner.name} gains ${winner.level < MAX_LEVEL ? xp : 0}xp`);
       const learned = levelUps.flatMap((l) => l.newMoves).map((m) => m.name);
       if (learned.length) lines.push(`${winner.name} learned technique ${learned.join(", ")}!`);
@@ -737,6 +737,7 @@ export class CombatMachine {
         message: "",
         levelUp: summary ? { monster: winner, summary } : undefined,
         apply: () => {
+          winner.trainAgainst(loser);
           if (winner.addXp(gained).summary) winner.hasNewLevel = true;
           winner.changeBond(BOND_FOR_WIN);
           debugBridge.emit("xp_gained", { monster: winner.slug, xp });
@@ -799,10 +800,13 @@ function callOf(monster: Monster): string {
 }
 
 /** What a monster would gain and learn, without a change to it. */
-function previewXp(monster: Monster, xp: number) {
+function previewWin(monster: Monster, loser: Monster, xp: number) {
   const gained = Math.floor(xp * monster.expModifier);
   const copy = Monster.spawn(monster.slug, monster.level, monster.traits);
   copy.totalXp = monster.totalXp;
   copy.techniques = [...monster.techniques];
+  copy.setRaised(monster.raised);
+  copy.setTraining(monster.training);
+  copy.trainAgainst(loser);
   return { gained, ...copy.addXp(gained) };
 }
