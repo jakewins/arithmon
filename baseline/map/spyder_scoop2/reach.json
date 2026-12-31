@@ -1,0 +1,10 @@
+{
+  "map": "spyder_scoop2",
+  "variables": {"question_intro": "yes", "spyder_intro": "yes", "intro_scoop": "done", "choice_phase": "progress", "got_starter": "yes", "dantefirst": "yes", "dantebin": "yes", "firstfightdue": "no", "firstfightend": "no", "myintrochoice": "budaye", "billie_choice": "budaye", "mymonchoice": "rockitten"},
+  "starts": ["0,4", "7,4"],
+  "reachable": ["2,3", "3,3", "4,3", "7,3", "0,4", "1,4", "2,4", "3,4", "4,4", "5,4", "6,4", "7,4"],
+  "cut_off_by_npcs": ["1,4", "2,3"],
+  "one_way": [],
+  "inactive_teleports": [],
+  "verified": {"tiles": 12, "steps_walked": 24, "mismatches": [], "carried_further": []}
+}

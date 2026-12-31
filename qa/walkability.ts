@@ -183,10 +183,10 @@ async function waitForDeparture(
   );
 }
 
-/** Let the last step finish. An event can still take over at its end. */
+/** Let the last step finish, or a ride on a belt of up to 20 tiles. An event can still take over at its end. */
 async function waitForRest(page: Page, map: string): Promise<LiveOutcome> {
   const isAtRest = await page.evaluate(async (map) => {
-    for (let frame = 0, still = 0; frame < 120; frame++) {
+    for (let frame = 0, still = 0; frame < 600; frame++) {
       await new Promise(requestAnimationFrame);
       const { scene, mapKey, blocking, player } = window.A!.getState() as unknown as OverworldState;
       if (scene !== "OverworldScene" || mapKey !== map || blocking) return false;

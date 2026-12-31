@@ -387,6 +387,21 @@ describe("walker", () => {
   });
 });
 
+describe("an old save in Scoop", () => {
+  it.each([
+    ["before the way there is open", "", "", "spyder_flower_city"],
+    ["after the boat trip", "captainreturns", "", "spyder_scoop3"],
+    ["after Route 5", "", "spyder_route5_goliath", "spyder_scoop3"],
+  ])("%s", (_name, variable, opponent, expected) => {
+    resetSession();
+    if (variable) session.player.gameVariables.set(variable, "yes");
+    const win = { opponent, outcome: "won", location: "", turns: 1, timestamp: 0 } as const;
+    if (opponent) session.battleResults.push(win);
+    const saved = { mapKey: "spyder_scoop3", tileX: 2, tileY: 10, facing: "up" };
+    expect(leaveClosedParts(saved, session).mapKey).toBe(expected);
+  });
+});
+
 describe("an old save in Flower City", () => {
   const CLINIC = [16, 16];
   it.each([

@@ -130,6 +130,10 @@ const BEHIND_NIMROD = [
   "spyder_tunnel",
   "spyder_tunnel_below",
   "spyder_route6",
+  "spyder_scoop1",
+  "spyder_scoop2",
+  "spyder_scoop3",
+  "spyder_scoop4",
 ];
 
 /**

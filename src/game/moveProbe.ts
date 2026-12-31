@@ -48,7 +48,8 @@ export interface ProbedMoves {
 
 /** How long the first key is down before the second one: at the start, and well into the step. */
 const NUDGE_FRAMES = [2, 5];
-const MAX_FRAMES = 120;
+/** Enough for the longest belt, of 20 tiles. */
+const MAX_FRAMES = 600;
 
 /**
  * Hold the keys for some frames, then let go and wait until the player rests.

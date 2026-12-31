@@ -63,6 +63,7 @@ events:
     conditions:
       - is char_at player
       - not variable_set leavescoophq
+      - not variable_set leavescoopasked:yes
     actions:
       - lock_controls
       - char_face spyder_scoop_reese,right
@@ -70,19 +71,32 @@ events:
       - char_face spyder_scoop_reese,down
       - unlock_controls
       - translated_dialog_choice yes:no,leavescoophq
+      - set_variable leavescoopasked:yes
+  Leaving Back:
+    x: 3
+    y: 0
+    conditions:
+      - is variable_set leavescoopasked:yes
+      - not variable_set leavescoophq
+    actions:
+      - set_variable leavescoophq:no
   Leaving Yes:
     x: 3
     y: 1
     conditions:
       - is variable_set leavescoophq:yes
+      - is variable_set leavescoopasked:yes
     actions:
       - pathfind player,4,3
       - clear_variable leavescoophq
+      - clear_variable leavescoopasked
   Leaving no:
     x: 3
     y: 2
     conditions:
       - is variable_set leavescoophq:no
+      - is variable_set leavescoopasked:yes
     actions:
       - pathfind player,4,4
       - clear_variable leavescoophq
+      - clear_variable leavescoopasked
