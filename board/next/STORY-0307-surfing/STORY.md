@@ -43,6 +43,18 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Climbing and other ways to move.
 
+## Decisions needed from the coordinator
+
+From the baselines.
+
+1. **The background flickers between grass and sea on nine maps** (B12), and there the wild monsters come half as often. Recommendation: the sea stays for as long as the player swims, on every map, as Paper Town's events do it. Then the monsters come once in 30 steps by day everywhere; upstream has about once in 60 on those nine. Say if the lower number should stay there.
+2. **By night a monster comes every 9 steps, at levels 25 to 29** (B10), by day every 30. This can't be avoided in the water. Recommendation: keep, battles match upstream.
+3. **The question also comes beside bridges and walls, where no step in is possible** (B8). A child answers YES and nothing happens. Recommendation: ask only where a step into the water is possible.
+4. **After YES the player must still press the arrow key** (B3). Recommendation: keep.
+5. **The board opens Route C, Candy Town and Candy Port from Paper Town** (B17), past the tunnel. Recommendation: keep upstream's order, but as long as STORY-0303, STORY-0304 and STORY-0308 aren't built, those doors must stay shut in the water, with the usual text.
+
+What a builder should know: `swimming` stays `yes` on land after a YES without a swim, also on other maps (B6), and it is saved; the tiles are not, so after a load and on each new map the water must be opened from the variable (B13, B14). `src/game/event/conditions/charIn.ts` is a stub that is always false. Our `collision.ts` already knows the water tiles. A step onto land shuts the water at once, so `rescueTile` must not count water as a way when the player has no board. Rolls are 16 a step, as in the caves (`baseline/mechanic/random-encounters` B10).
+
 ## Acceptance Criteria
 
 - [ ] Without the board, water cannot be entered anywhere.
