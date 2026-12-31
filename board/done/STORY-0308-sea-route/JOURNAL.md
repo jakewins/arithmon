@@ -5,7 +5,7 @@
 The map and its events came with STORY-0238, and swimming with STORY-0307. New here:
 
 - **Doors** (`src/game/world/water.ts`): Route C is open. A door in the water is now shut on both sides while one of its two maps is not ready, so nobody comes out of Candy Town by sea either. `SHUT` holds the cave, whose door is on land.
-- **A tune**: `music_18_nighttide_waltz`, by `left-out-events.yaml`. Upstream has none here.
+- **A tune**: `music_mystic_island`, by `left-out-events.yaml`. Upstream has none here. (The waltz at first, changed in the review.)
 - **Swimmers who wander stay in the water** (`wander.ts`). Upstream lets them ashore, and ours could not go back once the water was shut.
 - **`qa/interactables.ts --swimming`** checks a map with the surfboard, by the baseline in the folder `swimming`.
 - **`qa/walkability.ts`** opened the water in a check on foot as soon as the player had touched it once. That gave seven false differences here.
@@ -70,6 +70,38 @@ The share of battles won, in percent: always the strongest technique / any techn
 
 Gil is a little easier than Sandy. The other seven have one or two monsters.
 
-### Proposal
+## 2026-12-31: review: PASS
 
-`music_mystic_island` (Yubatake, CC BY 4.0), the tune of the grove next door, may fit the sea better than the waltz. It is one line.
+By someone who did not write the change. Changed here:
+
+- The tune is `music_mystic_island`. Its credit is in CREDITS.md.
+- `baseline/map/spyder_routec/hospitalcure` was not verified, so the walkability check gave exit code 2. Exported again with `--verify`: 172 steps, no mismatch, the same moves. Now 0.
+- The test of shut doors uses Timber Town and Route E, so it still holds after Candy Town and Candy Port open.
+- STORY-0310 names the second door that is shut to the cave: from the Cotton Tunnel, (3,16). It needs `dragonscavedrokoro:yes`, so nobody can use it yet.
+
+Tried, all as it should be:
+
+- **Doors**: each open one both ways, with a held, a mashed and a running key: one map change each. 16 pushes against shut doors here and on Candy Town, Candy Port, Timber Town, the tunnel and Route 6: the text, one step back, free to leave. All 528 door tiles of the game compared with the rule before: only the doors of this story differ, and those out of Candy Town and Route E over water.
+- **Shut in**: without people every tile has a way out, and with those who stand still too, but for the way to the cave before the cure. A swimmer can stand before an alcove of one to a few tiles: 2.4 s at most in 20 simulated hours. As everywhere, nobody walks on while the player looks at them, so the player must turn away.
+- **Losses** with levels 14 and 11 to More, Sandy and River: home, healed, in their own look, money kept.
+- **Saves** on 13 kinds of tile load there. Without the board they load at Leather Town's gate (tried on six of them).
+- **Trainers**: all twelve from every sight tile and side. The techniques of all 14 kinds of monster are the baseline's. Six real wins with the right prizes: More, Wade, Gil, Nigel, Leek, Maurice.
+- **Ruff** from the south, from start to end, and seven saves in the middle of it. A RUFF from an old save, without the mark, stays with the player.
+- **Wild monsters by night**: 78 in 742 steps, with the builder's 92 in 904, one in 10. Upstream one in 9.
+- **Pictures**: by day and night only tiles with people differ.
+- **The scripts** find a planted wall in the water and a trainer who says nothing. Flower City, Dryad's Grove, Candy Town and Paper Town: no differences.
+- **Simulated** by an own program, 300 battles each, strongest / any: More, 5 helpers, level 25: 100 / 75. Nigel, 2 helpers, 30: 54 / 22. Wade, 5 helpers, 30: 99 / 71. A little above the table.
+
+### After STORY-0304 landed
+
+Rebased on it, so the sea doors to Candy Port are open: `SHUT_BY_WATER` holds Candy Town and Route E.
+
+- **Doors** between Route C, the port and Diamond Hill, by land and by water, both ways, held and mashed: one map change each, on upstream's tiles.
+- **Too early, from the sea** (levels 14 and 11): nobody fights in the port. There is the monk, the inn, and Candy Town by land. The captain with the boat is there only with `captainreturns:yes`. Before that the way home is the sea, to Route 1 or the grove without a fight, past wild monsters of level 22 and more. A real loss in the port's water leads to the last clinic, or home.
+- The walkability of port, hill and Route C, on foot and with the board: no differences. (Route C with the board before the rebase.)
+
+### For the merge with STORY-0303
+
+- `water.ts`: take out `spyder_candy_town`. `isShutInWater` is now `isShutDoor(collision, tile, from, to)`, and `withoutShutDoors` takes the map as a third argument.
+- `surfing.test.ts`, "joins Route C with ...": add `spyder_candy_town.tmx`. Nothing else of this story breaks (tried in a trial merge with 0303 and 0304).
+- Then swim from Route C to the town and back, and from the town to Route 6.

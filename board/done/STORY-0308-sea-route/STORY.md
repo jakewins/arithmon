@@ -21,7 +21,7 @@ From `npx tsx scripts/campaign/inventory.ts <map>`, which prints each one in ful
 
 ## Doors
 
-The doors to Paper Town, Route 1 and Dryad's Grove are open. Those to Candy Town (STORY-0303) and Candy Port (STORY-0304) stay shut, from both sides, and so does the Dragon's Cave (STORY-0310). Each says "This way is not open yet." and the player goes one step back.
+The doors to Paper Town, Route 1, Dryad's Grove and Candy Port are open. That to Candy Town (STORY-0303) stays shut, from both sides, and so does the Dragon's Cave (STORY-0310). Each says "This way is not open yet." and the player goes one step back.
 
 ## Upstream sources
 
@@ -70,7 +70,7 @@ What a builder should know: nobody is shut in, before the cure or after it (`bas
 - [x] Nigel refuses entry before `hospitalcure:yes` and fights after it.
 - [x] All edges to six maps line up, so nobody lands on a rock.
 - [x] Wild sea monsters appear at upstream's rate.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 - [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

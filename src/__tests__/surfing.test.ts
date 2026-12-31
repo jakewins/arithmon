@@ -35,6 +35,9 @@ const tiledOf = (map: string) => JSON.parse(read(`maps/${map}.json`)) as TiledMa
 const SURF = /Surf|Swim|surfable/;
 const surfEvents = eventsOf("spyder").filter(({ name }) => SURF.test(name));
 
+/** In front of the houses of Timber Town. */
+const LAND = { x: 20, y: 20 };
+
 /** One map with the events of the water, and `extra` ones. */
 function visit(map: string, at: { tileX: number; tileY: number }, extra: EventDef[] = []) {
   const collision = buildCollision(tiledOf(map));
@@ -192,16 +195,16 @@ describe("surfing", () => {
   });
 
   it("shuts the doors in the water from and to a map that is not ready", () => {
-    const collision = buildCollision(tiledOf("spyder_routec"));
-    const sea = { x: 0, y: 8 };
+    const collision = buildCollision(tiledOf("spyder_timber_town"));
+    const sea = { x: 33, y: 39 };
     const isShut = (from: string, to: string, tile = sea) => isShutDoor(collision, tile, from, to);
-    expect(isShut("spyder_routec", "spyder_candy_town")).toBe(true);
-    expect(isShut("spyder_candy_town", "spyder_routec")).toBe(true);
-    expect(isShut("spyder_routec", "spyder_paper_town")).toBe(false);
-    expect(isShut("spyder_routec", "spyder_candy_town", { x: 12, y: 24 })).toBe(false);
+    expect(isShut("spyder_timber_town", "spyder_routee")).toBe(true);
+    expect(isShut("spyder_routee", "spyder_timber_town")).toBe(true);
+    expect(isShut("spyder_timber_town", "spyder_paper_town")).toBe(false);
+    expect(isShut("spyder_timber_town", "spyder_routee", LAND)).toBe(false);
   });
 
-  it("joins Route C with Paper Town, Route 1 and the grove, and nothing else yet", () => {
+  it("joins Route C with Candy Port, Paper Town, Route 1 and the grove, and nothing else yet", () => {
     const collision = buildCollision(tiledOf("spyder_routec"));
     const mapKey = "spyder_routec";
     const events = withoutShutDoors(collision, eventsOf(mapKey), mapKey);
@@ -209,6 +212,7 @@ describe("surfing", () => {
       actions.filter(({ type }) => type === "transition_teleport").map(({ args }) => args[1]),
     );
     expect([...new Set(open)].sort()).toEqual([
+      "spyder_candy_port.tmx",
       "spyder_dryadsgrove.tmx",
       "spyder_paper_town.tmx",
       "spyder_route1.tmx",
