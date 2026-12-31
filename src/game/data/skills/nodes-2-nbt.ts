@@ -8,6 +8,7 @@ import { generate as generate2NBTB6 } from "./2-nbt-b6";
 import { generate as generate2NBTB7 } from "./2-nbt-b7";
 import { generate as generate2NBTB7NewTens } from "./2-nbt-b7-new-tens";
 import { generate as generate2NBTB8 } from "./2-nbt-b8";
+import { generate as generate2NBTB9 } from "./2-nbt-b9";
 
 export type Node2NbtId =
   | "2.NBT.A.2"
@@ -18,7 +19,8 @@ export type Node2NbtId =
   | "2.NBT.B.6"
   | "2.NBT.B.7"
   | "2.NBT.B.7-new-tens"
-  | "2.NBT.B.8";
+  | "2.NBT.B.8"
+  | "2.NBT.B.9";
 
 export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
   {
@@ -83,5 +85,12 @@ export const NODES_2_NBT: GameSkill<Node2NbtId, SkillNodeId>[] = [
     example: "What is 100 more than 457?",
     prerequisites: ["2.NBT.A.1"],
     generate: generate2NBTB8,
+  },
+  {
+    id: "2.NBT.B.9",
+    name: "Why it works",
+    example: "39 + 26 = 40 + ?",
+    prerequisites: ["1.OA.B.3", "1.OA.B.4", "2.NBT.B.5"],
+    generate: generate2NBTB9,
   },
 ];

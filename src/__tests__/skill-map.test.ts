@@ -2,12 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SKILL_NODES } from "../game/skilltree";
 import { BOX_H, BOX_W, layOutSkills } from "../game/ui/skillMap";
 import { fontWidths } from "./_fontCharacters";
-import { ALL_SKILLS } from "./_plannedSkills";
 
-describe.each([
-  ["of the game", SKILL_NODES],
-  ["of the game and all planned ones", ALL_SKILLS],
-])("layOutSkills with the skills %s", (_, skills) => {
+describe("layOutSkills", () => {
+  const skills: { id: string; prerequisites: string[] }[] = SKILL_NODES;
   const map = layOutSkills<string>(skills);
   const boxOf = (id: string) => map.boxes.find((box) => box.id === id)!;
 

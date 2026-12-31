@@ -168,14 +168,14 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
   [/^(\d+) tens? - (\d+) tens? = \? tens$/, ([a, b]) => a - b],
   [/^Which shows (\d+)\?$/, ([n], { choices }) => choiceWorth(n, choices)],
   [
-    /^Which is the same as (\d+(?: \+ \d+)+)\?$/,
+    /^Which is the same as (\d+(?: [+-] \d+)+)\?$/,
     (_, { choices }, [, sum]) => choiceWorth(valueOf(sum), choices),
   ],
   [
-    /^(\d+) \+ (\d+) = (\d+)\.\nSo (.+)$/,
-    ([a, b, sum], _, [, , , , turned]) => {
-      if (a + b !== sum) throw new Error("the known fact is false");
-      return unknownIn(turned);
+    /^(\d+ [+-] \d+) = (\d+)\.\nSo (.+)$/,
+    (_, __, [, known, value, asked]) => {
+      if (valueOf(known) !== Number(value)) throw new Error("the known fact is false");
+      return unknownIn(asked);
     },
   ],
   [
@@ -509,6 +509,8 @@ const CHECKS: [string, RegExp, (parts: string[], answer: string) => boolean][] =
   ["ump ", /jump (\d+)[^:]*:\n\d+ [+-] (\d+)/gi, ([jump, n]) => jump === n],
   [" needs ", /(\d+) needs (\d+) more to make (\d+)/g, adds],
   [" more than ", /(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum])],
+  [" less than ", /(\d+) is (\d+) less than (\d+)/g, ([a, b, sum]) => adds([a, b, sum])],
+  [" is ", /(\d+) is (\d+) and (\d+)\./g, ([sum, a, b]) => adds([a, b, sum])],
   [
     " between ",
     new RegExp(`${n} is between ${n} and ${n}`, "g"),

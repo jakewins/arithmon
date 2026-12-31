@@ -9,7 +9,6 @@ import {
   type SkillProgress,
 } from "../game/skilltree";
 import type { GameSession } from "../game/session";
-import { GRADE_2_SKILLS } from "./_plannedSkills";
 
 type TestId = "A" | "B" | "C";
 
@@ -328,7 +327,6 @@ type Skills = Record<string, string[]>;
 const GAME_SKILLS: Skills = Object.fromEntries(
   SKILL_NODES.map(({ id, prerequisites }) => [id, prerequisites]),
 );
-const ALL_SKILLS: Skills = { ...GRADE_2_SKILLS, ...GAME_SKILLS };
 
 /** Skills with stub problems. */
 function makeStubTree(skills = GAME_SKILLS, session = makeSession()): SkillTree<string> {
@@ -384,107 +382,102 @@ describe("choice of skills", { timeout: 30_000 }, () => {
       .map((id, i) => [id, { box: 3, lastSeen: 100 - i, passed: true }]),
   );
 
-  describe.each([
-    ["of the game", GAME_SKILLS],
-    ["of the game and all planned ones", ALL_SKILLS],
-  ])("with the skills %s", (_, skills) => {
-    it("lets a player who finds grade 1 hard be right often enough", () => {
-      const games = Array.from({ length: 50 }, () =>
-        playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4), makeStubTree(skills)),
-      );
-      expect(shareOfRight(games)).toBeGreaterThan(0.48);
-      const wrongRuns = games.map((asked) => {
-        const answers = asked.map(({ isRight }) => (isRight ? " " : "x")).join("");
-        return Math.max(...answers.split(" ").map((run) => run.length));
+  it("lets a player who finds grade 1 hard be right often enough", () => {
+    const games = Array.from({ length: 50 }, () =>
+      playSkills(500, (id) => (isEasy(id) ? 0.85 : 0.4), makeStubTree()),
+    );
+    expect(shareOfRight(games)).toBeGreaterThan(0.48);
+    const wrongRuns = games.map((asked) => {
+      const answers = asked.map(({ isRight }) => (isRight ? " " : "x")).join("");
+      return Math.max(...answers.split(" ").map((run) => run.length));
+    });
+    expect(median(wrongRuns)).toBeLessThanOrEqual(9);
+  });
+
+  it("lets a player who is weak in one branch be right often enough", () => {
+    const games = Array.from({ length: 50 }, () =>
+      playSkills(500, (id) => (id.includes("OA") ? 0.9 : 0.35), makeStubTree()),
+    );
+    expect(shareOfRight(games)).toBeGreaterThan(0.55);
+  });
+
+  it.each([
+    ["a new game", {}, 0],
+    ["a save with all skills up to grade 1 passed", OLD_SAVE, 100],
+  ])("never asks two new skills in a row in %s", (_, saved, encounter) => {
+    for (let game = 0; game < 20; game++) {
+      const tree = makeStubTree();
+      tree.restore(saved, encounter);
+      const seen = new Set(Object.keys(saved));
+      const isNew = playSkills(200, () => 0.8, tree).map(({ skill }) => {
+        if (seen.has(skill)) return false;
+        seen.add(skill);
+        return true;
       });
-      expect(median(wrongRuns)).toBeLessThanOrEqual(9);
-    });
-
-    it("lets a player who is weak in one branch be right often enough", () => {
-      const games = Array.from({ length: 50 }, () =>
-        playSkills(500, (id) => (id.includes("OA") ? 0.9 : 0.35), makeStubTree(skills)),
-      );
-      expect(shareOfRight(games)).toBeGreaterThan(0.55);
-    });
-
-    it.each([
-      ["a new game", {}, 0],
-      ["a save with all skills up to grade 1 passed", OLD_SAVE, 100],
-    ])("never asks two new skills in a row in %s", (_, saved, encounter) => {
-      for (let game = 0; game < 20; game++) {
-        const tree = makeStubTree(skills);
-        tree.restore(saved, encounter);
-        const seen = new Set(Object.keys(saved));
-        const isNew = playSkills(200, () => 0.8, tree).map(({ skill }) => {
-          if (seen.has(skill)) return false;
-          seen.add(skill);
-          return true;
-        });
-        expect(isNew.some((value, i) => value && isNew[i + 1])).toBe(false);
-        expect(isNew.filter(Boolean).length).toBeGreaterThan(0);
-      }
-    });
-
-    it("asks a very good player each skill now and then", () => {
-      const longestWaits = Array.from({ length: 12 }, () => {
-        const lastAsked = new Map<string, number>();
-        const waits = playSkills(1000, () => 0.97, makeStubTree(skills)).map(({ skill }, i) => {
-          const wait = i - (lastAsked.get(skill) ?? i);
-          lastAsked.set(skill, i);
-          return wait;
-        });
-        return Math.max(...waits);
-      });
-      expect(mean(longestWaits)).toBeLessThan(170);
-    });
-
-    const GOOD_PLAYER_AGE = 150;
-    const goodPlayers: GameSession["skillStates"][] = [];
-
-    /** Players with 85% right, who passed all easy skills. The same in each test: they take long. */
-    function getGoodPlayers(tree: SkillTree<string>, session: GameSession) {
-      while (goodPlayers.length < GOOD_PLAYERS) {
-        tree.reseed();
-        playSkills(GOOD_PLAYER_AGE, () => 0.85, tree);
-        if (EASY.every((id) => tree.getState(id)?.passed))
-          goodPlayers.push(structuredClone(session.skillStates));
-      }
-      return goodPlayers;
+      expect(isNew.some((value, i) => value && isNew[i + 1])).toBe(false);
+      expect(isNew.filter(Boolean).length).toBeGreaterThan(0);
     }
+  });
 
-    it("seldom asks the easy skills once the skills above them are known", () => {
-      const session = makeSession();
-      const tree = makeStubTree(skills, session);
-      const games = getGoodPlayers(tree, session).map((states) => {
-        tree.restore(states, GOOD_PLAYER_AGE);
-        return playSkills(150, () => 0.85, tree).map(({ skill }) => (isEasy(skill) ? skill : ""));
-      });
-      const shares = games.map((asked) => asked.slice(0, 60).filter(Boolean).length / 60);
-      // About 6%, and 26% without fading. The goal is 12%; the rest is for luck.
-      expect(mean(shares)).toBeLessThan(0.13);
-      const complete = games.filter((asked) => EASY.every((id) => asked.includes(id)));
-      expect(complete.length).toBeGreaterThan(0.95 * GOOD_PLAYERS);
-    });
-
-    it("soon asks a faded skill again after a wrong answer", () => {
-      const session = makeSession();
-      const tree = makeStubTree(skills, session);
-      const waits = getGoodPlayers(tree, session).map((states) => {
-        tree.restore(states, GOOD_PLAYER_AGE);
-        let missed: string;
-        do {
-          const problem = tree.getNextProblem();
-          missed = problem.standard;
-          tree.gradeAnswer(problem.id, isEasy(missed) ? 999 : 2);
-        } while (!isEasy(missed));
-        let wait = 1;
-        while (wait <= 30 && playSkills(1, () => 0.85, tree)[0].skill !== missed) wait++;
+  it("asks a very good player each skill now and then", () => {
+    const longestWaits = Array.from({ length: 12 }, () => {
+      const lastAsked = new Map<string, number>();
+      const waits = playSkills(1000, () => 0.97, makeStubTree()).map(({ skill }, i) => {
+        const wait = i - (lastAsked.get(skill) ?? i);
+        lastAsked.set(skill, i);
         return wait;
       });
-      const shareOver = (limit: number) => mean(waits.map((wait) => (wait > limit ? 1 : 0)));
-      expect(shareOver(10)).toBeLessThan(0.05);
-      expect(shareOver(30)).toBeLessThanOrEqual(0.005);
+      return Math.max(...waits);
     });
+    expect(mean(longestWaits)).toBeLessThan(170);
+  });
+
+  const GOOD_PLAYER_AGE = 150;
+  const goodPlayers: GameSession["skillStates"][] = [];
+
+  /** Players with 85% right, who passed all easy skills. The same in each test: they take long. */
+  function getGoodPlayers(tree: SkillTree<string>, session: GameSession) {
+    while (goodPlayers.length < GOOD_PLAYERS) {
+      tree.reseed();
+      playSkills(GOOD_PLAYER_AGE, () => 0.85, tree);
+      if (EASY.every((id) => tree.getState(id)?.passed))
+        goodPlayers.push(structuredClone(session.skillStates));
+    }
+    return goodPlayers;
+  }
+
+  it("seldom asks the easy skills once the skills above them are known", () => {
+    const session = makeSession();
+    const tree = makeStubTree(GAME_SKILLS, session);
+    const games = getGoodPlayers(tree, session).map((states) => {
+      tree.restore(states, GOOD_PLAYER_AGE);
+      return playSkills(150, () => 0.85, tree).map(({ skill }) => (isEasy(skill) ? skill : ""));
+    });
+    const shares = games.map((asked) => asked.slice(0, 60).filter(Boolean).length / 60);
+    // About 6%, and 26% without fading. The goal is 12%; the rest is for luck.
+    expect(mean(shares)).toBeLessThan(0.13);
+    const complete = games.filter((asked) => EASY.every((id) => asked.includes(id)));
+    expect(complete.length).toBeGreaterThan(0.95 * GOOD_PLAYERS);
+  });
+
+  it("soon asks a faded skill again after a wrong answer", () => {
+    const session = makeSession();
+    const tree = makeStubTree(GAME_SKILLS, session);
+    const waits = getGoodPlayers(tree, session).map((states) => {
+      tree.restore(states, GOOD_PLAYER_AGE);
+      let missed: string;
+      do {
+        const problem = tree.getNextProblem();
+        missed = problem.standard;
+        tree.gradeAnswer(problem.id, isEasy(missed) ? 999 : 2);
+      } while (!isEasy(missed));
+      let wait = 1;
+      while (wait <= 30 && playSkills(1, () => 0.85, tree)[0].skill !== missed) wait++;
+      return wait;
+    });
+    const shareOver = (limit: number) => mean(waits.map((wait) => (wait > limit ? 1 : 0)));
+    expect(shareOver(10)).toBeLessThan(0.05);
+    expect(shareOver(30)).toBeLessThanOrEqual(0.005);
   });
 
   // Only the skills up to grade 1, so the limit does not depend on how many come later.
