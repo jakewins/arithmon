@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 68 | 30 | 0 | 0 |
-| Events | 2449 | 2313 | 55 | 81 | 0 |
+| Maps | 98 | 67 | 31 | 0 | 0 |
+| Events | 2449 | 2311 | 57 | 81 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 47 | 22 | 7 | 11 |
@@ -108,7 +108,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routea | differs |  | 58 | 57 / 1 / 0 | matches |  |
 | mansion | matches |  | 37 | 37 / 0 / 0 | matches |  |
 | mansion_basement | matches |  | 33 | 33 / 0 / 0 | matches |  |
-| mansion_top | matches |  | 32 | 32 / 0 / 0 | matches |  |
+| mansion_top | differs |  | 32 | 30 / 2 / 0 | matches |  |
 | dojo1 | differs |  | 48 | 44 / 0 / 4 | matches |  |
 | dojo2 | matches |  | 23 | 23 / 0 / 0 | matches |  |
 | dojo3 | matches |  | 23 | 23 / 0 / 0 | matches |  |

@@ -100,6 +100,6 @@ The order that the story asks for, with every fight that can't be avoided, is in
 - [x] Talk to the captain, walk past his friends, and `captainreturns:yes` is set.
 - [x] The thin walls in the cellar hold from both sides.
 - [x] Josephine heals once.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -106,3 +106,12 @@ Walkability: no differences in all seven states. All 19 ways through a door, wit
 ### For a merge
 
 `wip/routea` changes `scripts/campaign/left-out-events.yaml` too, in other places. The mansion's front door needs nothing from it.
+
+## 2026-12-31: review, PASS
+
+See QA.md. One fix: "no win over Koan" is not a safe sign for an old save. A player whose save is from the old Route A can go on behind Koan, and was then sent
+back to Route 3 at every load. Now a win over any trainer of Route A or the mansion counts. Who came that way and saves in the mansion before any such win still goes to Route 3.
+
+The inventory shows `mansion_top` as `differs`, for Mickey's two events. Both are in `scripts/campaign/left-out-events.yaml`.
+
+The question about the drinking is still open. It is now with STORY-0290, also in `left-out-events.yaml`.
