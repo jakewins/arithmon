@@ -147,3 +147,11 @@ Pictures looked at by eye, not only by the check. A level 100 touches the edge o
 - A picture over a picture, which only a person sees.
 - The numbers for objects are from before STORY-0414 and STORY-0416 landed. After them only Paper Town was run again: 60 work, 0 fail.
 - `coverage.ts` still ends with 9 problems that were there before: `mechanic:character-paths`, `mechanic:draw-order` and 7 items have no story.
+
+## 2026-12-31: the mansion, after a rebase
+
+STORY-0289 landed in the meantime, so the mansion belongs to the finished maps here: 78 work, 1 fails, 2 not checked.
+
+- The ground floor has 28 that work, the cellar 27 and the top floor 23.
+- The failure is a slip of the check, not of the game: `Talk Josephine before`, 12,21→12,20, gets a line of Catholi. In the check, Catholi's fight was probably started on the way (13,19 to 13,21 start it). Played by hand from 12,21, Josephine offers to heal.
+- Not checked: Josephine from 13,20, where that fight starts.
