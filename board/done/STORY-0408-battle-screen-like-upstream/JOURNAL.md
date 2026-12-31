@@ -46,3 +46,19 @@ Not built: the animation of an attack and the blinking target (B12), and the whi
 - `npx tsx qa/screens.ts battle levelup`: 0 faults. It now waits until a text is complete and nobody moves.
 - `qa/levelup-popup.ts`, `qa/combat-recharge-math.ts`, `qa/combat-layout-vs-upstream.ts` pass. `qa/lost-battles-test.ts` ran for 165 s and passed for all fights that it reached, up to Graf.
 - By scripts and by eye: all six looks, trainers with and without a battle picture, a watched battle, day and night, 256x144 and 1024x576, six monsters, the longest names, three lines of text, a failed catch, both monsters fainted, a revived monster sent out again, a battle closed during its opening, frames of 200 ms.
+
+## 2026-12-31: review: PASS
+
+By someone who did not write the change, after the rebase onto STORY-0307 (swimming). Battles were played with keys while a script checked each drawn frame: places of the monsters, panels, bars, balls, Dark Power, and what is left over.
+
+Found and fixed: the ball of a monster that was revived in battle stayed dark until the next swap or faint.
+
+- **Battles**: wild and trainers, loss, run, swap, items, failed and good catches, four levels at once, a fifth technique, evolution, both faint from poison, Argon against Zircon and the gym in their real events, all backgrounds, and at 256x144.
+- **At sea**: wild in Paper Town and Billie on Route 6, at 12:00 and 23:00. The islands are upstream's blocks of water, the same by day and night; only the background changes.
+- **Length**, same presses and fixed dice, `main` and here: 17.2 and 17.3 s, 40.1 and 40.1 s, 20.6 and 20.6 s. The texts are the same.
+- **Reading**: each text stays as long as on `main`, but is whole later. Of 3 s, one line is whole for about 2.5 s and two lines for about 1.9 s.
+- **Keys**: ENTER every 70 to 330 ms, or held with repeats, attacks once and then the menu stays. The same with frames of 200 and 400 ms as on `main`.
+- **Slow machine** (CPU 6 times slower): median frame 28 to 33 ms in the opening (`main` 24 to 26), 26 to 29 ms in a turn (24 to 26). The worst frames are no longer than on `main`.
+- **Scripts**: `lost-battles-test` all eight fights, `screens battle levelup` 0 faults, `menu-keys`, `levelup-popup`, `combat-recharge-math`, `combat-layout-vs-upstream`.
+
+Not new, and left as it is: the label "DP" is weak on the blue sea.

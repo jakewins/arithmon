@@ -304,7 +304,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | set_party_status | matches | 1 | every map | Writes party_lost_hp. Upstream writes nothing else either (baseline/mechanic/campaign-wide-events, B5). |
 | set_random_variable | matches | 1 | candy_town |  |
 | set_teleport_faint | unverified | 20 | bedroom, paper_town, cotton_cafe and 13 more |  |
-| set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player. |
+| set_template | differs | 24 | new game, paper_rival_downstairs, paper_daycare and 8 more | Player only, and no battle picture: a battle shows the look chosen at the start. The campaign changes no one else. |
 | set_tuxepedia | matches | 6 | dojo4 | The player only. A wrong label is a warning, not a crash. |
 | set_variable | unverified | 334 | bedroom, paper_scoop, downstairs and 64 more |  |
 | start_battle | differs | 283 | paper_town, cotton_town, cotton_cafe and 43 more | A draw of two npcs heals both and the event goes on; upstream crashes. A battle of two npcs is a draw after 60 turns; upstream has no limit. No third argument (music), and battle_last_monster_* are not set. The campaign has no use for either. |
@@ -406,8 +406,8 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | bag | differs | BagScene lists and uses items as upstream. BAG in the menu is as upstream too (0250). Not compared again since. |
 | journal | differs | As baseline/ui/journal, but with our 248 numbered monsters, and no name is cut off. |
 | shop | matches | As baseline/ui/shop and baseline/ui/monster-shop. The picture follows the cursor, and long names get smaller. |
-| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. TUXEMON opens the full party (0417). The rest of the picture is ours (0408), and so are the icons of statuses. |
-| level-up | differs | LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408). |
+| combat | differs | CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. TUXEMON opens the full party (0417). The picture is as upstream (0408), but the opening is 3 s in place of 6, the player and 10 kinds of trainers have their map picture at twice its size, as no artist is named, and an attack has no animation. The icons of statuses are ours. |
+| level-up | differs | LevelUpPopupScene. The same numbers in the same box (0408). It opens when the text about the experience is over; upstream opens it 20 frames after that text starts. |
 | save-and-load | differs | SaveSlotsScene. A save in slot 4 to 6 alone can be loaded, and no save or a damaged one does not crash. Else as baseline/ui/save-and-load. |
 | skill-tree | differs | SkillTreeScene, a map of the math skills for the parents. Added on purpose (0548): upstream has no such screen. |
 | evolution | differs | EvolutionScene, the question and the change. NO comes first, in our windows (0258). |

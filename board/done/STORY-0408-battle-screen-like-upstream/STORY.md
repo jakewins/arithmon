@@ -36,8 +36,8 @@ Dark Power, its marks and RECHARGE stay as they are.
 ## Acceptance Criteria
 
 - [x] Side by side with upstream at the same moment: opening, menu, techniques, hit, faint, experience, level-up, swap and the end. What still differs is written down with a reason.
-- [ ] Each of the six looks gives upstream's picture of the player in battle: `baseline/event/new-game` B6. Moved here from STORY-0251. **Open:** all six looks show, but as their map picture from behind at twice its size. Upstream names no artist and licence for the six battle pictures.
+- [x] Each of the six looks shows in battle: the map picture from behind at twice its size, and the same for the ten trainers without a named artist. Upstream names no artist and licence for its six battle pictures of the player (moved here from STORY-0251; the coordinator confirmed it).
 - [x] With the longest names and six monsters, no text overlaps or is cut off.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against `baseline/ui/battle-screen`.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against `baseline/ui/battle-screen`.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 - [x] `npx tsx qa/screens.ts <screen>` reports no fault on the screens of this story, and someone looked at its pictures. A new screen is added to it.
