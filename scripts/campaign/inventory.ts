@@ -16,7 +16,7 @@ import {
   type MapResult,
   type Status,
 } from "./compare";
-import { readMessages, readOurMap, registered, stubActions } from "./ours";
+import { readMessages, readOurMap, registered } from "./ours";
 import { renderInventory } from "./report";
 import {
   MOD,
@@ -129,7 +129,6 @@ function engineEntries(
   audit: Audit,
 ): EngineEntry[] {
   const known = registered(kind === "actions" ? "Action" : "Condition");
-  const stubs = kind === "actions" ? stubActions() : new Set<string>();
   const uses = new Map<string, { count: number; maps: Set<string> }>();
   for (const { map, event } of events) {
     for (const line of event[kind]) {
@@ -149,9 +148,6 @@ function engineEntries(
           ? "Upstream's own typo for remove_npc. Upstream has no such action either."
           : "Not registered. An event that names it breaks.";
       return { ...base, status: "missing", note };
-    }
-    if (stubs.has(name)) {
-      return { ...base, status: "missing", note: "Registered, but only logs a warning." };
     }
     return { ...base, status: noted?.status ?? "unverified", note: noted?.note ?? "" };
   });

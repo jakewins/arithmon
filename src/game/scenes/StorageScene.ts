@@ -1,5 +1,3 @@
-import type { Scene } from "phaser";
-import { playSound } from "../audio";
 import { MONSTERS } from "../data/monsters";
 import { debugBridge, type DebugStateProvider } from "../debug";
 import { t } from "../i18n";
@@ -16,22 +14,20 @@ import { PARTY_LIMIT, type Monster } from "../model/Monster";
 import { isInfected } from "../model/plague";
 import { bagOf, LOCKER, session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
-import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
-import type { MenuKey } from "../ui/keys";
+import { loadItemTargetView } from "../ui/itemTargetView";
+import { PartyList } from "../ui/partyList";
 import {
   BoxList,
-  FirstLook,
   ITEM_LAYOUT,
   MONSTER_LAYOUT,
   NumberPicker,
   StoragePage,
   type PageEntry,
 } from "../ui/pcScreens";
-import { ViewScene, type View } from "../ui/views";
+import { ViewScene } from "../ui/views";
 import type { BagSceneData } from "./BagScene";
 import type { MonsterPagesData } from "./PartyMonsterScene";
 
-const MENU_SOUND = "sound_menu_select";
 /** With this many kinds of item in the bag, the locker gives nothing back. */
 const BAG_LIMIT = 30;
 const MONSTER_FRAME = { x: 0, y: 0, w: 64, h: 64 };
@@ -288,35 +284,6 @@ export class StorageScene extends ViewScene implements DebugStateProvider {
         }
       },
     } satisfies BagSceneData);
-  }
-}
-
-/** The party, as the bag shows it. The cursor skips a monster that must stay. */
-class PartyList implements View {
-  /** Index in the party. */
-  result?: number | "back";
-  private firstLook = new FirstLook();
-  private view: ItemTargetView;
-
-  constructor(scene: Scene, party: Monster[], canLeave: (monster: Monster) => boolean) {
-    this.view = new ItemTargetView(scene, party, canLeave);
-  }
-
-  update(): void {
-    this.firstLook.update();
-  }
-
-  press(key: MenuKey): void {
-    if (!this.firstLook.isOver) return;
-    if (key === "confirm") this.result ??= this.view.selected;
-    else if (key === "back") this.result ??= "back";
-    else if (key === "up" || key === "down") {
-      if (this.view.move(key === "up" ? -1 : 1)) playSound(MENU_SOUND);
-    }
-  }
-
-  destroy(): void {
-    this.view.destroy();
   }
 }
 

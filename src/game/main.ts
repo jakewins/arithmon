@@ -16,6 +16,7 @@ import { PickMonsterScene } from "./scenes/PickMonsterScene";
 import { TradeScene } from "./scenes/TradeScene";
 import { MonsterInfoScene } from "./scenes/MonsterInfoScene";
 import { PartyMonsterScene } from "./scenes/PartyMonsterScene";
+import { DaycareScene } from "./scenes/DaycareScene";
 import { EvolutionScene } from "./scenes/EvolutionScene";
 import { MissionScene } from "./scenes/MissionScene";
 import { PhoneScene } from "./scenes/PhoneScene";
@@ -65,6 +66,7 @@ const config: Phaser.Types.Core.GameConfig = {
     TradeScene,
     JournalScene,
     StorageScene,
+    DaycareScene,
     MonsterInfoScene,
     PartyMonsterScene,
     TechniquesScene,

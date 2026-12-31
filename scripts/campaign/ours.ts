@@ -49,14 +49,8 @@ export function registered(kind: "Action" | "Condition"): Set<string> {
   const source = readdirSync(dir)
     .map((f) => readFileSync(join(dir, f), "utf8"))
     .join("\n");
-  const names = source.matchAll(new RegExp(`(?:register|stub)${kind}\\(\\s*"(\\w+)"`, "g"));
+  const names = source.matchAll(new RegExp(`register${kind}\\(\\s*"(\\w+)"`, "g"));
   return new Set([...names].map((m) => m[1]));
-}
-
-/** Actions which only log a warning. */
-export function stubActions(): Set<string> {
-  const source = readFileSync(join(EVENTS, "actions/stubs.ts"), "utf8");
-  return new Set([...source.matchAll(/^stubAction\("(\w+)"/gm)].map((m) => m[1]));
 }
 
 export function hasAsset(path: string): boolean {

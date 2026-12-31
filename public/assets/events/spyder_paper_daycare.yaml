@@ -1,12 +1,14 @@
+# Written by scripts/import-maps.ts. Do not edit.
 events:
   Create Granny Piper:
+    conditions:
+      - not char_exists spyder_grannypiper
     actions:
       - create_npc spyder_grannypiper,3,6
       - char_face spyder_grannypiper,right
-    conditions:
-      - not char_exists spyder_grannypiper
-    type: event
   FlashBack Billie Grandma:
+    conditions:
+      - is variable_set billie_grandma:yes
     actions:
       - lock_controls
       - set_template player,invisible
@@ -39,110 +41,107 @@ events:
       - set_variable flashback:off
       - transition_teleport player,spyder_paper_rival_downstairs.tmx,7,9
       - char_face player,right
-    conditions:
-      - is variable_set billie_grandma:yes
-    type: event
   Music:
-    actions:
-      - play_music music_cathedral_theme
     conditions:
       - not music_playing music_cathedral_theme
-    type: event
-  Pamphlet 1:
     actions:
-      - translated_dialog spyder_papertown_grannypiper8
+      - play_music music_cathedral_theme
+  Pamphlet 1:
+    x: 8
+    y: 5
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
       - is variable_set seentimber:yes
-    type: event
+    actions:
+      - translated_dialog spyder_papertown_grannypiper8
+  Pamphlet 2:
     x: 8
     y: 5
-  Pamphlet 2:
-    actions:
-      - translated_dialog spyder_papertown_grannypiper10
     conditions:
       - is char_facing_tile player
       - is button_pressed INTERACT
       - not variable_set seentimber:yes
-    type: event
-    x: 8
-    y: 5
-  Return Monster No:
     actions:
-      - set_variable return_monster:null
+      - translated_dialog spyder_papertown_grannypiper10
+  Return Monster No:
     conditions:
       - is variable_set return_monster:no
-    type: event
-  Talk Granny Piper No Monster:
     actions:
-      - translated_dialog spyder_papertown_grannypiper9
-    behav:
-      - talk spyder_grannypiper
-    conditions:
-      - not party_size player,greater_than,1
-      - is variable_set seentimber:yes
-      - is variable_set introducedaycare:yes
-    type: event
+      - set_variable return_monster:null
   Talk Granny Piper Open 1:
-    actions:
-      - translated_dialog spyder_papertown_grannypiper3
-      - set_variable introducedaycare:yes
     behav:
       - talk spyder_grannypiper
     conditions:
       - is variable_set seentimber:yes
       - not variable_set introducedaycare:yes
-    type: event
-  Talk Granny Piper Yes Monster:
     actions:
-      - translated_dialog spyder_papertown_grannypiper4
-      - daycare player
+      - translated_dialog spyder_papertown_grannypiper3
+      - set_variable introducedaycare:yes
+  Talk Granny Piper Yes Monster:
     behav:
       - talk spyder_grannypiper
     conditions:
       - is party_size player,greater_than,1
       - is variable_set seentimber:yes
       - is variable_set introducedaycare:yes
-    type: event
-  Talk Granny Piper1:
     actions:
-      - translated_dialog spyder_papertown_grannypiper1
-      - set_variable spokengrannypiper:yes
+      - translated_dialog spyder_papertown_grannypiper4
+      - daycare player
+  Talk Granny Piper1:
     behav:
       - talk spyder_grannypiper
     conditions:
       - not variable_set spokengrannypiper:yes
       - not variable_set seentimber:yes
-    type: event
-  Talk Granny Piper2:
     actions:
-      - translated_dialog spyder_papertown_grannypiper2
+      - translated_dialog spyder_papertown_grannypiper1
+      - set_variable spokengrannypiper:yes
+  Talk Granny Piper2:
     behav:
       - talk spyder_grannypiper
     conditions:
       - is variable_set spokengrannypiper:yes
       - not variable_set seentimber:yes
-    type: event
-  Teleport to Back:
     actions:
-      - transition_teleport player,spyder_paper_town.tmx,22,3,0.3
-      - char_face player,right
+      - translated_dialog spyder_papertown_grannypiper2
+  Teleport to Back:
+    x: 13
+    y: 7
     conditions:
       - is char_at player
       - is char_facing player,right
-    type: event
-    x: 13
-    y: 7
-  Teleport to Cotton Town:
     actions:
-      - transition_teleport player,spyder_paper_town.tmx,20,5,0.3
-      - char_face player,down
+      - transition_teleport player,spyder_paper_town.tmx,22,3,0.3
+      - char_face player,right
+  Teleport to Cotton Town:
+    x: 2
+    y: 8
+    width: 2
     conditions:
       - is char_at player
       - is char_facing player,down
-    height: 1
-    type: event
-    width: 2
-    x: 2
-    y: 8
+    actions:
+      - transition_teleport player,spyder_paper_town.tmx,20,5,0.3
+      - char_face player,down
+  Talk Granny Piper No Monster:
+    behav:
+      - talk spyder_grannypiper
+    conditions:
+      - not party_size player,greater_than,1
+      - not has_kennel player,Daycare,greater_than,0
+      - is variable_set seentimber:yes
+      - is variable_set introducedaycare:yes
+    actions:
+      - translated_dialog spyder_papertown_grannypiper9
+  Talk Granny Piper In Care:
+    behav:
+      - talk spyder_grannypiper
+    conditions:
+      - not party_size player,greater_than,1
+      - is has_kennel player,Daycare,greater_than,0
+      - is variable_set seentimber:yes
+      - is variable_set introducedaycare:yes
+    actions:
+      - translated_dialog spyder_papertown_grannypiper4
+      - daycare player

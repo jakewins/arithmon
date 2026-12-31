@@ -1606,3 +1606,29 @@ spyder_datacenter:
   PC7 No:
     because: "Upstream gives it the right answer, `tallest:snarlon`. It would start a battle again without end."
     story: STORY-0313
+
+spyder_paper_daycare:
+  Talk Granny Piper No Monster:
+    because: "Upstream's Granny opens the daycare only for a party of two or more, so who left all but one gets nobody back. Ours opens it also if somebody is in her care."
+    instead:
+      Talk Granny Piper No Monster:
+        behav:
+          - talk spyder_grannypiper
+        conditions:
+          - not party_size player,greater_than,1
+          - not has_kennel player,Daycare,greater_than,0
+          - is variable_set seentimber:yes
+          - is variable_set introducedaycare:yes
+        actions:
+          - translated_dialog spyder_papertown_grannypiper9
+      Talk Granny Piper In Care:
+        behav:
+          - talk spyder_grannypiper
+        conditions:
+          - not party_size player,greater_than,1
+          - is has_kennel player,Daycare,greater_than,0
+          - is variable_set seentimber:yes
+          - is variable_set introducedaycare:yes
+        actions:
+          - translated_dialog spyder_papertown_grannypiper4
+          - daycare player

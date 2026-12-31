@@ -1,5 +1,6 @@
 import type { EventCondition, EventContext } from "../types";
 import { registerCondition } from "../registry";
+import { DAYCARE } from "../../model/daycare";
 import { SHELTER } from "../../model/kennels";
 
 class HasKennelCondition implements EventCondition {
@@ -17,8 +18,9 @@ class HasKennelCondition implements EventCondition {
 
   test(ctx: EventContext): boolean {
     const kennel = ctx.session.kennels[this.kennelName];
-    // Upstream makes the shelter late, and the café of Candy Town then holds the player for good.
-    if (!kennel && this.kennelName !== SHELTER) throw new Error(`no box "${this.kennelName}"`);
+    // Upstream makes the shelter late, and the café of Candy Town then holds the player for good. The daycare is ours.
+    if (!kennel && this.kennelName !== SHELTER && this.kennelName !== DAYCARE)
+      throw new Error(`no box "${this.kennelName}"`);
     const count = kennel?.monsters.length ?? 0;
     switch (this.operator) {
       case "greater_than":

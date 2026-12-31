@@ -1,7 +1,6 @@
 # What reading our code found out about each action, condition and screen the
 # campaign uses. Written by hand; inventory.ts merges it with counted usage.
-# Names that are not registered, and actions in stubs.ts, are found by the
-# script. Anything not listed here is reported as "unverified".
+# Names that are not registered are found by the script. Anything not listed here is reported as "unverified".
 # status: matches | differs | missing
 actions:
   access_pc: { status: matches }
@@ -81,6 +80,7 @@ actions:
       status: differs,
       note: "Takes the price as a fourth argument, in the same step as the change, and only if the purse has it (0291).",
     }
+  daycare: { status: matches, note: "Opens the page (0299): see the screen daycare." }
   dojo_method:
     {
       status: differs,
@@ -462,4 +462,4 @@ screens:
       status: differs,
       note: "TradeScene. It asks first, NO comes first, and the last monster that can fight stays (0261). The pictures are upstream's.",
     }
-  daycare: { status: missing, note: "states/daycare.py" }
+  daycare: { status: differs, note: "A shorter page (0299). The training works by the rule of upstream's code, which never happens in its game. No newborn (0419)." }

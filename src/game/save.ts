@@ -70,6 +70,8 @@ interface SavedMonster {
   bond?: number;
   acquisition?: Acquisition;
   steps?: number;
+  /** Only if it won a level that the player has not seen yet, as in the daycare. */
+  hasNewLevel?: true;
   /** Not in saves from before the page of a monster told its origin, as the next one. */
   acquiredOn?: MonthDay | null;
   ball?: string;
@@ -171,6 +173,7 @@ function serializeMonster(m: Monster): SavedMonster {
     ball: m.ball,
     owner: m.owner,
     steps: m.steps,
+    hasNewLevel: m.hasNewLevel || undefined,
   };
 }
 
@@ -241,6 +244,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   m.ball = s.ball && ITEMS[s.ball] ? s.ball : DEFAULT_BALL;
   m.owner = s.owner;
   m.steps = s.steps ?? 0;
+  m.hasNewLevel = s.hasNewLevel ?? false;
   return m;
 }
 
