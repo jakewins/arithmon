@@ -11,21 +11,21 @@ The page of a new level now also counts Raise Melee. It left the raise out befor
 
 "Test" is `training.test.ts` or `xp.test.ts`, with upstream's numbers. "Played" is with key presses in the browser.
 
-| Fact     | Result                                                                                                                     |
-| -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| B1       | same (test; three wild fights played, each point as the stats of the two said)                                             |
-| B2       | not tested on its own: each fallen foe calls the same code                                                                 |
-| B3, B4   | same: two hitters, one that watched, one that hit and fell (test)                                                          |
-| B5       | same after a catch (test). Running away: nothing gives rewards there (read, not tried)                                     |
-| B6       | same: no foe had a point in the simulated fights                                                                           |
-| B7       | not checked: the daycare is STORY-0299                                                                                     |
-| B8, B9   | same numbers (test), but levels 99 and 149 points were not tried                                                           |
-| B10, B11 | same numbers (test)                                                                                                        |
-| B12      | same: 165 stays 165 (test)                                                                                                 |
-| B13      | same for Raise Melee, a taste, a new level and a save (test; the save played)                                              |
-| B14      | same for an evolution (test, played). The dojo calls the same function and a trade makes a new monster (read, not played)  |
-| B15      | a save without points loads with 0 (test, played). More than 300 in a save is not made smaller: our game never writes that |
-| B16      | same: no page shows them                                                                                                   |
+| Fact     | Result                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| B1       | same (test; three wild fights played, each point as the stats of the two said)                                            |
+| B2       | not tested on its own: each fallen foe calls the same code                                                                |
+| B3, B4   | same: two hitters, one that watched, one that hit and fell (test)                                                         |
+| B5       | same after a catch (test). Running away: nothing gives rewards there (read, not tried)                                    |
+| B6       | same: no foe had a point in the simulated fights                                                                          |
+| B7       | not checked: the daycare is STORY-0299                                                                                    |
+| B8, B9   | same numbers (test), but levels 99 and 149 points were not tried                                                          |
+| B10, B11 | same numbers (test)                                                                                                       |
+| B12      | same: 165 stays 165 (test)                                                                                                |
+| B13      | same for Raise Melee, a taste, a new level and a save (test; the save played)                                             |
+| B14      | same for an evolution (test, played). The dojo calls the same function and a trade makes a new monster (read, not played) |
+| B15      | a save without points loads with 0 (test, played). More than 300 in a save is made smaller since the review               |
+| B16      | same: no page shows them                                                                                                  |
 
 ### What it changes in the fights
 
@@ -50,3 +50,8 @@ it would then beat Tru in 94% instead of 86% (strongest), 73% instead of 53% (an
 
 - **Upstream also draws new individual values at an evolution. Ours keeps them.** `baseline/ui/evolution` B10 said that they stay; that was a fault of
   its capture, and it is put right. The game is not changed.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). One fix: points in a damaged save are cleaned when it loads (`pointsFromSave`), as upstream does for too many.
+Text there gave a monster a health of NaN.
