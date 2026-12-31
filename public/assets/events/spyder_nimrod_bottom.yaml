@@ -286,16 +286,6 @@ events:
       - not char_exists spyder_nimrod_elara
     actions:
       - create_npc spyder_nimrod_elara,4,11
-  Talk Elara:
-    x: 5
-    y: 13
-    behav:
-      - talk spyder_nimrod_elara
-    conditions:
-      - not variable_set xeon_creation
-    actions:
-      - translated_dialog spyder_xeon_creation_trigger
-      - translated_dialog_choice no:yes,xeon_creation
   Talk Elara Yes:
     x: 6
     y: 13
@@ -305,15 +295,6 @@ events:
       - is variable_set xeon_creation:done
     actions:
       - translated_dialog spyder_xeon_creation_trigger_after
-  Talk Elara No:
-    x: 4
-    y: 13
-    behav:
-      - talk spyder_nimrod_elara
-    conditions:
-      - is variable_set xeon_creation:no
-    actions:
-      - translated_dialog spyder_xeon_creation_trigger_no
   PC Email:
     x: 4
     y: 16
@@ -332,3 +313,23 @@ events:
     actions:
       - translated_dialog spyder_nimrod_note1
       - translated_dialog spyder_nimrod_note2
+  Talk Elara:
+    x: 5
+    y: 13
+    behav:
+      - talk spyder_nimrod_elara
+    conditions:
+      - not variable_set xeon_creation:done
+      - not variable_set xeon_creation:yes
+    actions:
+      - translated_dialog spyder_xeon_creation_trigger
+      - translated_dialog_choice no:yes,xeon_creation
+  Talk Elara No:
+    x: 4
+    y: 13
+    conditions:
+      - is variable_set xeon_creation:no
+      - is char_facing_char player,spyder_nimrod_elara
+    actions:
+      - clear_variable xeon_creation
+      - translated_dialog spyder_xeon_creation_trigger_no

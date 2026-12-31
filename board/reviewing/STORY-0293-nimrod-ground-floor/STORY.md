@@ -58,9 +58,9 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - The floors above.
 
-## Decisions needed from the coordinator
+## Decided by the coordinator
 
-From the baselines.
+2026-12-31: as recommended. NO at Dr. Elara's question can be asked again. No word is changed; a table with milder proposals for the user is in JOURNAL.md. The questions were:
 
 1. **NO at Dr. Elara's question is for good**, and it is the option under the cursor (`baseline/event/xeon-flashback` B5). Recommendation: Elara asks again until the scene was seen. The story doesn't need it, so upstream's way does no harm either.
 2. **For the user, words**: two medical reports in the meeting room about a soldier who hears voices of the dead and an overseer in distress (`baseline/map/spyder_nimrod_room` B4, Notes), and the soldier's "Damn it..." in Flower City (`xeon-flashback` B7). Recommendation: keep both unless the user objects; the reports come only with A at the papers.
@@ -69,13 +69,13 @@ What a builder should know: the inventory names each trainer's monsters twice, b
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Tru can be beaten once here, and `battle_outcome_count` is 1 after it.
-- [ ] The camera comes back to the player after the flashback.
-- [ ] The soldier in Flower City's house reacts to `xeon_creation:done`.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Tru can be beaten once here, and `battle_outcome_count` is 1 after it.
+- [x] The camera comes back to the player after the flashback.
+- [x] The soldier in Flower City's house reacts to `xeon_creation:done`.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

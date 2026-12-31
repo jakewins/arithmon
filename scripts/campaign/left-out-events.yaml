@@ -1007,6 +1007,34 @@ spyder_dojo4:
           - char_face spyder_billie,left
           - remove_npc spyder_billie
 
+spyder_nimrod_bottom:
+  Talk Elara:
+    because: &elara "NO is under the cursor and upstream's is for good. Ours can be asked again: Elara says the text for NO at once and forgets the answer."
+    instead:
+      Talk Elara:
+        x: 5
+        y: 13
+        behav:
+          - talk spyder_nimrod_elara
+        conditions:
+          - not variable_set xeon_creation:done
+          - not variable_set xeon_creation:yes
+        actions:
+          - translated_dialog spyder_xeon_creation_trigger
+          - translated_dialog_choice no:yes,xeon_creation
+  Talk Elara No:
+    because: *elara
+    instead:
+      Talk Elara No:
+        x: 4
+        y: 13
+        conditions:
+          - is variable_set xeon_creation:no
+          - is char_facing_char player,spyder_nimrod_elara
+        actions:
+          - clear_variable xeon_creation
+          - translated_dialog spyder_xeon_creation_trigger_no
+
 spyder_nimrod_middle:
   Zircon Back:
     because: "Leads to a battle between two characters. It also takes a monster by a name that `remove_monster` does not know."
