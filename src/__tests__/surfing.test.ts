@@ -16,12 +16,7 @@ import {
   type TiledMap,
 } from "../game/world/collision";
 import { exitTiles, rescueTile } from "../game/world/rescue";
-import {
-  battleEnvironment,
-  mayEnterWater,
-  settleInWater,
-  withoutShutDoors,
-} from "../game/world/water";
+import { battleEnvironment, mayEnterWater, settleInWater } from "../game/world/water";
 import { continueWalk, placeWalker, restTile, type Walker } from "../game/world/walker";
 import { newWander, updateWander, type Wander } from "../game/world/wander";
 
@@ -191,7 +186,7 @@ describe("surfing", () => {
   });
 
   it("joins Route C with Candy Town and its port, the cave, Paper Town, Route 1 and the grove", () => {
-    const events = withoutShutDoors(eventsOf("spyder_routec"));
+    const events = eventsOf("spyder_routec");
     const open = events.flatMap(({ actions }) =>
       actions.filter(({ type }) => type === "transition_teleport").map(({ args }) => args[1]),
     );
@@ -216,7 +211,7 @@ describe("nobody is stranded", () => {
   it.each(waterMaps)("%s: with the board, each tile has a way out", (map) => {
     const events = eventsOf(map);
     const collision = { ...buildCollision(tiledOf(map)), isWaterOpen: true };
-    const doors = exitTiles(withoutShutDoors(events), isKnownMap);
+    const doors = exitTiles(events, isKnownMap);
     const keys = doors.map(({ x, y }) => `${x},${y}`);
     const steps = ourSteps(tiledOf(map) as never, collision);
     expect(traps(steps, reach(steps, keys), keys)).toEqual([]);

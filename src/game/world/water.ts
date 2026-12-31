@@ -1,7 +1,5 @@
 import { timeFacts } from "../clock";
-import type { EventDef } from "../event/types";
 import type { GameSession } from "../session";
-import { exitTiles } from "./rescue";
 import { isSwimmable, type Collision, type Tile } from "./collision";
 
 /** The look of a player in the water. Upstream has one for everybody. */
@@ -15,16 +13,6 @@ export const hasSurfboard = ({ player }: GameSession): boolean => player.invento
 /** The answer to the question at the shore, which is saved. A step onto land takes it back. */
 export const mayEnterWater = ({ player }: GameSession): boolean =>
   player.gameVariables.get("swimming") === "yes";
-
-/** Maps that are not built and checked yet. No door leads there, until the story named here takes its map out. */
-const SHUT: string[] = [];
-
-/** Is a door to this map still shut? */
-export const isShutDoor = (mapKey: string): boolean => SHUT.includes(mapKey);
-
-/** The events without the doors that are still shut. */
-export const withoutShutDoors = (events: EventDef[]): EventDef[] =>
-  events.filter((event) => exitTiles([event], isShutDoor).length === 0);
 
 /**
  * On each new map and after a load: whoever comes out in the water swims, and without the board the water is shut. An old save can

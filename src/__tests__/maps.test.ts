@@ -74,6 +74,17 @@ describe("the list of maps", () => {
     expect(() => getMapEntry("not_a_map")).toThrow('"not_a_map"');
   });
 
+  it("has every map that a door leads to", () => {
+    const lacking = readdirSync(`${ASSETS}/events`).flatMap((file) => {
+      const text = readFileSync(`${ASSETS}/events/${file}`, "utf8");
+      const targets = [...text.matchAll(/transition_teleport player,([^,\s]+)/g)].map(
+        ([, to]) => to,
+      );
+      return targets.filter((to) => !isKnownMap(toMapKey(to)));
+    });
+    expect(lacking).toEqual([]);
+  });
+
   it("finds the key for upstream's file names", () => {
     expect(toMapKey("spyder_paper_town.tmx")).toBe("spyder_paper_town");
     expect(toMapKey("spyder_ROUTE1.tmx")).toBe("spyder_route1");

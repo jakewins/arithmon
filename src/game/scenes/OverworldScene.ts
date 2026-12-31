@@ -45,7 +45,6 @@ import {
   hasSurfboard,
   mayEnterWater,
   settleInWater,
-  withoutShutDoors,
 } from "../world/water";
 import {
   RUN_SPEED,
@@ -750,7 +749,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
     }
   }
 
-  /** Old saves can hold a place that is now solid, and doors to an unfinished map can miss it. */
+  /** Old saves can hold a place that is now solid. */
   private leaveClosedTile(events: EventDef[]): void {
     const { tileX, tileY } = this.playerWalker;
     const isMap = (mapKey: string) =>
@@ -761,8 +760,7 @@ export class OverworldScene extends Scene implements DebugStateProvider, DebugCo
       if (type === "remove_collision") openObstacle(opened, args[0]);
     }
     opened.isWaterOpen = hasSurfboard(session);
-    const doors = withoutShutDoors(events);
-    const tile = rescueTile(opened, doors, { x: tileX, y: tileY }, isMap);
+    const tile = rescueTile(opened, events, { x: tileX, y: tileY }, isMap);
     if (tile.x === tileX && tile.y === tileY) return;
     console.warn(
       `${this.mapKey}: no way out from ${tileX},${tileY}, so moved to ${tile.x},${tile.y}`,
