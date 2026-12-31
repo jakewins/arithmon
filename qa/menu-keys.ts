@@ -158,10 +158,13 @@ async function checkPauseMenu(page: Page): Promise<void> {
     page.keyboard.press("Enter", TAP),
   );
   check("OVERWRITE waits", (await saves()) === 1);
-  for (let i = 0; i < 2; i++) {
-    await page.keyboard.press("Escape", TAP);
-    await page.waitForTimeout(400);
-  }
+  await page.keyboard.press("ArrowUp", TAP);
+  await pressUnseen(page, "SaveSlotsScene", 's.view === "list"', () =>
+    page.keyboard.press("Enter", TAP),
+  );
+  check("nothing is saved in the slot after DELETE", (await saves()) === 1);
+  await page.keyboard.press("Escape", TAP);
+  await page.waitForTimeout(400);
 
   await press("BAG")();
   await page.waitForTimeout(600);
