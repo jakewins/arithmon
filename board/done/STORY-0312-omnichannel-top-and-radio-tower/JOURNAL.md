@@ -94,3 +94,7 @@ them, then Beaverbrook.
 |       | 5       | 100 / 100 / 100           | 100 / 100 / 100 |
 
 Nobody has to fight the three trainers.
+
+## 2026-12-31: review passed
+
+See `QA.md`. No faults found. Lands together with STORY-0313 and STORY-0314.

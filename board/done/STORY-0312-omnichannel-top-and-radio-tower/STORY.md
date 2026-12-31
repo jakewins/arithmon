@@ -117,6 +117,6 @@ All recommendations above are accepted. In short:
 - [x] Losing the last battle lets the player try again, as `battle_outcome_count` upstream allows.
 - [x] Winning sets `kernelquest:yes`, and the announcement plays once.
 - [x] Mom's last lines at home change.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

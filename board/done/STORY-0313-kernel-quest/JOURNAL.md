@@ -57,3 +57,7 @@ Route E, Route B and the data centre came with STORY-0238. New: the doors in the
   `spyder_timber_walledgarden1` into `SHUT` in `water.ts`. Then the door says "This way is not open yet.".
 - **STORY-0308** changes the same list in `water.ts`: on a conflict take its version without the line for `spyder_routee`.
 - Calliope's "little squirt" waits for the user.
+
+## 2026-12-31: review passed
+
+See `QA.md`. The hacker now says "south-east". Rebased on STORY-0308: both routes are out of the list in `water.ts`, and the test of shut doors uses Candy Town. Lands together with STORY-0312 and STORY-0314.

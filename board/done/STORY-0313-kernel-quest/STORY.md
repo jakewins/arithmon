@@ -143,6 +143,6 @@ All recommendations above are accepted. In short:
 - [x] Answer each computer right and wrong. Screens open as upstream's do, and none is left shut for good.
 - [x] PCs are broken in every cafe and bedroom while `kernelquest:yes` holds, and work again after it.
 - [x] The gold pass can be picked up once.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
