@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CombatMachine, type CombatEvent } from "../game/combat/machine";
+import { applyStatus } from "../game/combat/statusHandler";
 import { TECHNIQUES, type TechniqueDef } from "../game/data/techniques";
 import { EventEngine } from "../game/event/engine";
 import { loadEventsFromYaml } from "../game/event/loader";
@@ -61,6 +62,17 @@ describe("in battle", () => {
     expect(foe.plague).toBe(theirs);
     expect(foe.currentHp).toBeLessThan(foe.maxHp);
     expect(texts.includes("Ah ... Ah. NUT held in a sneeze.")).toBe(isHeld);
+  });
+
+  it("a sneeze uses up the charge, as each action does", () => {
+    const [nut, foe] = [monster("infected"), monster(null, "rockitten")];
+    nut.techniques = foe.techniques = [tackle];
+    applyStatus(nut, "exhausted");
+    const machine = new CombatMachine(nut, foe);
+    machine.intro();
+    vi.spyOn(Math, "random").mockReturnValue(0.12);
+    for (const event of machine.submitAction({ type: "fight", technique: "ram" })) event.apply?.();
+    expect([foe.plague, nut.status]).toEqual(["infected", null]);
   });
 });
 

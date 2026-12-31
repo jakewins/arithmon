@@ -591,6 +591,7 @@ export class CombatMachine {
   private sneeze(events: CombatEvent[], attacker: Monster, defender: Monster): void {
     const type = attacker === this.player ? "player_attack" : "enemy_attack";
     defender.plague = "infected";
+    afterAction(attacker);
     this.tell(events, {
       type,
       message: `Ah ... Ahchoo! ${attacker.name} sneezed on ${defender.name}.`,
