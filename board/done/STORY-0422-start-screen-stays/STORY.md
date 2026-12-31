@@ -56,3 +56,7 @@ Known, left as upstream: whoever loses to Wanda gets the rod, and hears the word
 - [x] Route A plays its tune on arrival from Flower City and from the mansion, and after Billie is beaten. The battle keeps its own.
 - [x] Wanda's second words are noted as known.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+
+## Review
+
+PASS. The coordinator read the code and the tests. The runs in the browser were not repeated.
