@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { TECHNIQUES } from "../game/data/techniques";
 import { MONSTERS } from "../game/data/monsters";
-import { createAction } from "../game/event/registry";
-import type { EventContext } from "../game/event/types";
+import { createAction, createCondition } from "../game/event/registry";
+import type { EventContext, EventDef } from "../game/event/types";
 import { Monster } from "../game/model/Monster";
 import { loadGame, resetGame, saveGame } from "../game/save";
 import type { TechniquesSceneData } from "../game/scenes/TechniquesScene";
@@ -119,4 +119,26 @@ it("an old save in the dojo without the pass goes on in Flower City", () => {
   expect(leaveClosedParts(saved, session.player).mapKey).toBe("spyder_flower_city");
   session.player.inventory.set("dojo_pass", 1);
   expect(leaveClosedParts(saved, session.player)).toBe(saved);
+});
+
+describe("Master Wan", () => {
+  const monks = ["iroh", "yangchen", "kataro", "sokka", "toph"].map(
+    (name) => `spyder_dojo_${name}`,
+  );
+
+  it.each([
+    [0, false],
+    [4, false],
+    [5, true],
+  ])("with %i monks beaten: ready is %s", (count, isReady) => {
+    session.battleResults = monks.slice(0, count).map((opponent) => ({
+      opponent,
+      outcome: "won",
+      location: "spyder_dojo2",
+      turns: 1,
+      timestamp: 0,
+    }));
+    const condition = createCondition("battle_outcome", ["player", "won", monks.join(":")]);
+    expect(condition.test({ session } as EventContext, {} as EventDef)).toBe(isReady);
+  });
 });

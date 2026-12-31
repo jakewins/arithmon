@@ -903,10 +903,109 @@ spyder_dojo1:
   Talk Zhu Reset:
     because: "Our events clear the variables themselves."
 
+spyder_dojo2:
+  Talk Wan1:
+    because: "Upstream's master says nothing while one to four of the monks are beaten. Ours says what is still to do."
+    instead:
+      Talk Wan1:
+        x: 7
+        y: 0
+        behav:
+          - talk spyder_dojo_wan
+        conditions:
+          - is variable_set wanintro:yes
+          - not battle_outcome player,won,spyder_dojo_iroh:spyder_dojo_yangchen:spyder_dojo_kataro:spyder_dojo_sokka:spyder_dojo_toph
+          - not battle_outcome player,won,spyder_dojo_wan
+        actions:
+          - translated_dialog spyder_dojo_wan3
+
+spyder_dojo3:
+  Talk Tu1:
+    because: "Upstream's master says nothing while one to four of the monks are beaten. Ours says what is still to do."
+    instead:
+      Talk Tu1:
+        x: 7
+        y: 0
+        behav:
+          - talk spyder_dojo_tu
+        conditions:
+          - is variable_set tuintro:yes
+          - not battle_outcome player,won,spyder_dojo_saturn:spyder_dojo_hephastus:spyder_dojo_hermes:spyder_dojo_orion:spyder_dojo_ares
+          - not battle_outcome player,won,spyder_dojo_tu
+        actions:
+          - translated_dialog spyder_dojo_tu3
+
 spyder_dojo4:
+  Talk Thri:
+    because: "Upstream loses the gift, and with it the way into Nimrod, if the player goes back at the question."
+    instead:
+      Talk Thri:
+        x: 8
+        y: 1
+        behav:
+          - talk spyder_dojo_thri
+        conditions:
+          - not battle_outcome player,won,spyder_dojo_thri
+        actions:
+          - translated_dialog spyder_dojo_thri1
+          - add_monster sampsage,35,spyder_dojo_thri,5,10
+          - add_monster sampsack,35,spyder_dojo_thri,5,10
+          - start_battle player,spyder_dojo_thri
+          - translated_dialog spyder_dojo_thri2
+          - translated_dialog_choice strength:strategy,thriquestion,must_choose
+          - set_variable dojothrichoice:yes
+      # For saves in which the player went back at the question, when that was possible.
+      Talk Thri Again:
+        x: 8
+        y: 1
+        behav:
+          - talk spyder_dojo_thri
+        conditions:
+          - is battle_outcome player,won,spyder_dojo_thri
+          - not variable_set dojothrimonster:yes
+        actions:
+          - translated_dialog spyder_dojo_thri2
+          - translated_dialog_choice strength:strategy,thriquestion,must_choose
+          - set_variable dojothrichoice:yes
   Billie encounter:
-    because: "`set_tuxepedia` is missing. The event stops before it notes the battle, so the battle repeats."
-    story: STORY-0292
+    because: "Upstream notes the win only after Billie has walked away, so whoever saves or leaves before that has to fight again."
+    instead:
+      Billie encounter:
+        x: 5
+        y: 6
+        width: 14
+        conditions:
+          - not variable_set dojobillie:yes
+          - is variable_set dojothrimonster:yes
+          - is char_at player
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_billie,10,9
+          - pathfind_to_char player,spyder_billie,down
+          - unlock_controls
+          - translated_dialog spyder_dojo_billie1
+          - add_monster billie_choice,34,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - add_monster eyesore,30,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster cardiwing,30,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster viviphyta,30,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - start_battle player,spyder_billie
+          - set_variable dojobillie:yes
+          - set_tuxepedia player,eyesore,seen
+          - set_tuxepedia player,cardiwing,seen
+          - set_tuxepedia player,vivipere,seen
+          - set_tuxepedia player,viviphyta,seen
+          - set_tuxepedia player,eyenemy,seen
+          - set_tuxepedia player,cardiling,seen
+          - translated_dialog spyder_dojo_billie2
+          - translated_dialog spyder_dojo_billie3
+          - pathfind spyder_billie,10,9
+          - char_face spyder_billie,left
+          - remove_npc spyder_billie
 
 spyder_nimrod_middle:
   Zircon Back:

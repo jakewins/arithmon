@@ -12,21 +12,23 @@ export function toBattleOutcome(text: string): BattleOutcome {
  *
  * True if the player ever had this result against the opponent. Some of our own files have the last
  * two the other way round, and we accept that too. We keep results of the player only.
+ * `a:b:c` is ours, and asks for this result against each of them.
  */
 class BattleOutcomeCondition implements EventCondition {
   type = "battle_outcome";
 
   private outcome: BattleOutcome;
-  private opponent: string;
+  private opponents: string[];
 
   constructor([, second = "", third = ""]: string[]) {
     const swapped = ["won", "lost", "draw"].includes(third);
     this.outcome = toBattleOutcome(swapped ? third : second);
-    this.opponent = swapped ? second : third;
+    this.opponents = (swapped ? second : third).split(":");
   }
 
   test(ctx: EventContext): boolean {
-    return battleCount(ctx.session.battleResults, this.opponent, this.outcome) > 0;
+    const { battleResults } = ctx.session;
+    return this.opponents.every((name) => battleCount(battleResults, name, this.outcome) > 0);
   }
 }
 

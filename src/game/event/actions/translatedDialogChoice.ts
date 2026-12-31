@@ -5,7 +5,7 @@ import { formatText } from "../../textFormatter";
 import { debugBridge } from "../../debug";
 import { ChoiceMenu } from "../ui/choiceMenu";
 
-/** translated_dialog_choice <key>:<key>...,<variable> */
+/** translated_dialog_choice <key>:<key>...,<variable>[,must_choose]. With the last, which is ours, nobody can go back. */
 class TranslatedDialogChoiceAction implements EventAction {
   type = "translated_dialog_choice";
   screen = "ChoiceState";
@@ -20,7 +20,7 @@ class TranslatedDialogChoiceAction implements EventAction {
   start(ctx: EventContext): void {
     this.options = formatText(this.args[0]).split(":");
     this.labels = this.options.map((option) => t(option).toUpperCase());
-    this.menu = new ChoiceMenu(ctx.scene, this.labels);
+    this.menu = new ChoiceMenu(ctx.scene, this.labels, this.args[2] !== "must_choose");
     debugBridge.emit("choice_presented", { options: this.labels });
   }
 

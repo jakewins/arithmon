@@ -69,21 +69,6 @@ events:
     actions:
       - create_npc spyder_dojo_wan,13,9
       - char_face spyder_dojo_wan,left
-  Talk Wan1:
-    x: 7
-    y: 0
-    behav:
-      - talk spyder_dojo_wan
-    conditions:
-      - is variable_set wanintro:yes
-      - not battle_outcome player,won,spyder_dojo_iroh
-      - not battle_outcome player,won,spyder_dojo_yangchen
-      - not battle_outcome player,won,spyder_dojo_kataro
-      - not battle_outcome player,won,spyder_dojo_sokka
-      - not battle_outcome player,won,spyder_dojo_toph
-      - not battle_outcome player,won,spyder_dojo_wan
-    actions:
-      - translated_dialog spyder_dojo_wan3
   Talk Iroh:
     x: 8
     y: 0
@@ -283,3 +268,14 @@ events:
       - not music_playing music_dojo_theme
     actions:
       - play_music music_dojo_theme
+  Talk Wan1:
+    x: 7
+    y: 0
+    behav:
+      - talk spyder_dojo_wan
+    conditions:
+      - is variable_set wanintro:yes
+      - not battle_outcome player,won,spyder_dojo_iroh:spyder_dojo_yangchen:spyder_dojo_kataro:spyder_dojo_sokka:spyder_dojo_toph
+      - not battle_outcome player,won,spyder_dojo_wan
+    actions:
+      - translated_dialog spyder_dojo_wan3

@@ -69,21 +69,6 @@ events:
     actions:
       - create_npc spyder_dojo_tu,13,9
       - char_face spyder_dojo_tu,left
-  Talk Tu1:
-    x: 7
-    y: 0
-    behav:
-      - talk spyder_dojo_tu
-    conditions:
-      - is variable_set tuintro:yes
-      - not battle_outcome player,won,spyder_dojo_saturn
-      - not battle_outcome player,won,spyder_dojo_hephastus
-      - not battle_outcome player,won,spyder_dojo_hermes
-      - not battle_outcome player,won,spyder_dojo_orion
-      - not battle_outcome player,won,spyder_dojo_ares
-      - not battle_outcome player,won,spyder_dojo_tu
-    actions:
-      - translated_dialog spyder_dojo_tu3
   Talk Saturn:
     x: 8
     y: 0
@@ -276,3 +261,14 @@ events:
       - not music_playing music_dojo_theme
     actions:
       - play_music music_dojo_theme
+  Talk Tu1:
+    x: 7
+    y: 0
+    behav:
+      - talk spyder_dojo_tu
+    conditions:
+      - is variable_set tuintro:yes
+      - not battle_outcome player,won,spyder_dojo_saturn:spyder_dojo_hephastus:spyder_dojo_hermes:spyder_dojo_orion:spyder_dojo_ares
+      - not battle_outcome player,won,spyder_dojo_tu
+    actions:
+      - translated_dialog spyder_dojo_tu3
