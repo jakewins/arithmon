@@ -43,17 +43,19 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 - Climbing and other ways to move.
 
-## Decisions needed from the coordinator
+## Decisions
 
-From the baselines.
+Decided by the coordinator, from the baselines.
 
-1. **The background flickers between grass and sea on nine maps** (B12), and there the wild monsters come half as often. Recommendation: the sea stays for as long as the player swims, on every map, as Paper Town's events do it. Then the monsters come once in 30 steps by day everywhere; upstream has about once in 60 on those nine. Say if the lower number should stay there.
-2. **By night a monster comes every 9 steps, at levels 25 to 29** (B10), by day every 30. This can't be avoided in the water. Recommendation: keep, battles match upstream.
-3. **The question also comes beside bridges and walls, where no step in is possible** (B8). A child answers YES and nothing happens. Recommendation: ask only where a step into the water is possible.
-4. **After YES the player must still press the arrow key** (B3). Recommendation: keep.
-5. **The board opens Route C, Candy Town and Candy Port from Paper Town** (B17), past the tunnel. Recommendation: keep upstream's order, but as long as STORY-0303, STORY-0304 and STORY-0308 aren't built, those doors must stay shut in the water, with the usual text.
+1. **The picture and the rate** (B12): a battle that starts in the water always shows the sea. How often monsters come stays as upstream's player meets it, also on the nine maps where the backgrounds flicker: the environments change as upstream's do, and the picture is chosen by whether the player swims. No fight more than in the original.
+2. **Night monsters** (B10) stay as upstream has them.
+3. **The question at the shore** (B8) comes only where a step into the water is possible. This differs from upstream on purpose.
+4. **After YES the player still presses the arrow key** (B3).
+5. **Route C stays open by water** (B17), but every door in the water to a map that isn't built and checked yet (STORY-0303, STORY-0304, STORY-0308) stays shut until then. The builder lists these doors in this story, so that the later stories open them.
 
-What a builder should know: `swimming` stays `yes` on land after a YES without a swim, also on other maps (B6), and it is saved; the tiles are not, so after a load and on each new map the water must be opened from the variable (B13, B14). `src/game/event/conditions/charIn.ts` is a stub that is always false. Our `collision.ts` already knows the water tiles. A step onto land shuts the water at once, so `rescueTile` must not count water as a way when the player has no board. Rolls are 16 a step, as in the caves (`baseline/mechanic/random-encounters` B10).
+STORY-0295 and STORY-0297 left notes for this story in theirs: saves on Route D, and `CUT_OFF_MAPS` with the two garden maps.
+
+What a builder should know: `swimming` stays `yes` on land after a YES without a swim, also on other maps (B6), and it is saved; the tiles are not, so after a load and on each new map the water must be opened from the variable (B13, B14). `src/game/event/conditions/charIn.ts` is a stub that is always false. Our `collision.ts` already knows the water tiles. A step onto land shuts the water at once, so `rescueTile` counts water as a way only with the board in the bag. Rolls are 16 a step, as in the caves (`baseline/mechanic/random-encounters` B10).
 
 ## Acceptance Criteria
 
