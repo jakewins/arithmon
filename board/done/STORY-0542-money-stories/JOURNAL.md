@@ -24,3 +24,9 @@ A new skill, "Stories about money" (2.MD.C.8), after "Stories to 100" and "Count
 - The test makes the answer again from the shown text. Nine faults put into the generator on purpose were all found.
 - `qa/math-variants.ts 2.MD.C.8`: 0 of 12 have layout faults. All pictures were looked at (`qa/screenshots/math-2.MD.C.8-*.png`), and also the skill screen.
 - A child has not read the stories yet.
+
+## 2026-12-31: Review passed
+
+The checks are in `QA.md`. The generator was not changed.
+
+**Added to the tests:** "Count by tens" for nickels was not found before. In STORY-0540, two older gaps are closed too: "First jump 5" before a sum with 20, and "It lands at" another number than in the picture.

@@ -23,3 +23,11 @@ A new skill, "Stories about length" (2.MD.B.5), after "Stories to 100" and "Jump
 - The test makes the answer again from the shown text. Ten faults put into the generator on purpose were all found.
 - `qa/math-variants.ts 2.MD.B.5`: 0 of 10 have layout faults. All pictures were looked at (`qa/screenshots/math-2.MD.B.5-*.png`), and also the skill screen.
 - A child has not read the stories yet.
+
+## 2026-12-31: Review passed
+
+The checks are in `QA.md`.
+
+**Changed:** no story has 100 - 90 any more. Its hint "100 is 10 tens" named the answer. It came so rarely (less than once in 100,000 problems) that the test found it only in some runs, so it would have failed now and then for no visible reason. All other pairs of numbers up to 100 are clean, also in the stories about money.
+
+**Added to the tests:** the words before a sum must name the numbers in it. "Take 33 from 14: 33 - 14" and "Begin with the 4: 4 + 46" were not found before. The checks are in `_shownProblem.ts`, so they hold for all skills.
