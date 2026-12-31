@@ -43,3 +43,7 @@ Only a list. Nothing here was changed. "Read" means that it was not played.
   sets `got_shammer` or `got_both_fossils`.
 - Also with upstream's events the mission cannot be finished: `got_both_fossils` needs both fossils at once and uses them up, `got_shammer` needs the Shammer
   fossil alone, and there is only one.
+
+## Review
+
+PASS. The coordinator read the code and the test, and looked at the picture of the Rhincus Fossil. The keys were not played again.
