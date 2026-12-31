@@ -10,6 +10,8 @@ import {
   statsAt,
   traitsAfterEvolution,
   type MonsterStatsSnapshot,
+  type RaisedStats,
+  type StatName,
   type Traits,
 } from "./traits";
 
@@ -99,6 +101,7 @@ export class Monster {
   acquiredOn: MonthDay | null = null;
   /** Slug of the ball that caught it. */
   ball = DEFAULT_BALL;
+  raised: RaisedStats = {};
   /** Walked in the player's party. */
   steps = 0;
   /** null: healthy, and can catch it. */
@@ -201,7 +204,20 @@ export class Monster {
   }
 
   private setStats(): void {
-    Object.assign(this, statsAt(this.slug, this.level, this.traits));
+    Object.assign(this, statsAt(this.slug, this.level, this.traits, this.raised));
+  }
+
+  /** By a share of what it is now. The number stays the same at later levels. */
+  raiseStat(stat: StatName, ratio: number): void {
+    this.setRaised({
+      ...this.raised,
+      [stat]: (this.raised[stat] ?? 0) + Math.floor(this[stat] * ratio),
+    });
+  }
+
+  setRaised(raised: RaisedStats): void {
+    this.raised = raised;
+    this.setStats();
   }
 
   /** Become another kind. All that is not told here stays, also the techniques, as upstream. */
@@ -212,6 +228,8 @@ export class Monster {
     this.elements = MONSTERS[slug].types;
     if (!isNamed) this.name = MONSTERS[slug].name;
     this.traits = traitsAfterEvolution(this.traits, slug);
+    // Upstream loses it here: baseline/item/raise_melee B7.
+    this.raised = {};
     this.setStats();
     this.currentHp = this.currentHp > 0 ? Math.max(1, Math.round(share * this.maxHp)) : 0;
     this.bond = Math.max(this.bond, leastBond(MONSTERS[slug].stage));

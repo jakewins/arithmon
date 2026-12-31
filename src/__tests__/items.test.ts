@@ -6,8 +6,12 @@ import { getShop } from "../game/data/shops";
 import { bagPages, battleBag, worldBag } from "../game/item/bag";
 import type { Inventory } from "../game/item/inventory";
 import { resalePrice } from "../game/item/shop";
-import { applyItemResult, canUseItem, itemProblem, itemResult } from "../game/item/use";
+import { applyItemResult, canUseItem, itemProblem, itemResult, useItem } from "../game/item/use";
 import { Monster } from "../game/model/Monster";
+import { PLAIN_TRAITS, type Traits } from "../game/model/traits";
+import { loadGame, resetGame, saveGame } from "../game/save";
+import { session } from "../game/session";
+import { MemoryStorage } from "./_memoryStorage";
 import { drainEvents } from "./_combatTestHelpers";
 
 function budaye(hp?: number): Monster {
@@ -90,8 +94,12 @@ describe("itemProblem", () => {
     ["tuxeball", "overworld", none("Tuxeball")],
     ["book_wishes", "overworld", "Book of Wishes cannot be used here!"],
     ["boost_ranged", "overworld", "Boost Ranged cannot be used here!"],
-    ["boost_ranged", "combat", "Boost Ranged has no effect yet."],
-    ["tea", "overworld", "Tea has no effect yet."],
+    ["boost_ranged", "combat", null],
+    ["wood_berry", "combat", none("Wood Berry")],
+    ["metal_berry", "combat", null],
+    ["metal_berry", "overworld", "Metal Berry cannot be used here!"],
+    ["tea", "overworld", null],
+    ["raise_melee", "overworld", null],
     ["aardant", "overworld", null],
   ] as const)("%s in %s with a healthy party", (slug, place, problem) => {
     expect(itemProblem(ITEMS[slug], [budaye()], place)).toBe(problem);
@@ -227,7 +235,46 @@ describe("items in a battle", () => {
     expect(party[0].status).toBeNull();
   });
 
-  it.each(["potion", "revive", "boost_ranged"])("refuses %s on a healthy monster", (itemSlug) => {
+  const use = (machine: CombatMachine, itemSlug: string) => {
+    const events = machine.submitAction({ type: "item", itemSlug, targetIndex: 0 });
+    drainEvents(events);
+    return events.map((e) => e.message).slice(0, 2);
+  };
+
+  // baseline/item/wood_berry.
+  it("a berry gives one new type until the battle ends", () => {
+    const rockitten = Monster.spawn("rockitten", 80);
+    const inventory: Inventory = new Map([
+      ["wood_berry", 2],
+      ["metal_berry", 1],
+    ]);
+    const machine = start([rockitten, Monster.spawn("nut", 80)], inventory);
+    expect(use(machine, "wood_berry")).toEqual(["Red used Wood Berry!", "It worked!"]);
+    expect(rockitten.elements).toEqual(["wood"]);
+    expect(use(machine, "wood_berry")).toEqual([]);
+    for (const partyIndex of [1, 0]) {
+      drainEvents(machine.submitAction({ type: "swap", partyIndex }));
+      expect(rockitten.elements).toEqual(["wood"]);
+    }
+    use(machine, "metal_berry");
+    expect(rockitten.elements).toEqual(["metal"]);
+    expect([...inventory]).toEqual([["wood_berry", 1]]);
+    machine.leaveBattle();
+    expect(rockitten.elements).toEqual(["earth"]);
+  });
+
+  // baseline/item/boost_ranged B5.
+  it("Boost Ranged is used up and changes nothing, as upstream", () => {
+    const monster = Monster.spawn("rockitten", 80);
+    const { ranged } = monster;
+    const inventory: Inventory = new Map([["boost_ranged", 1]]);
+    const machine = start([monster], inventory);
+    expect(use(machine, "boost_ranged")).toEqual(["Red used Boost Ranged!", "It worked!"]);
+    expect(monster.ranged).toBe(ranged);
+    expect(inventory.size).toBe(0);
+  });
+
+  it.each(["potion", "revive", "wood_berry"])("refuses %s on a healthy monster", (itemSlug) => {
     const inventory: Inventory = new Map([[itemSlug, 1]]);
     const machine = start([budaye()], inventory);
 
@@ -235,6 +282,83 @@ describe("items in a battle", () => {
 
     expect(inventory.get(itemSlug)).toBe(1);
     expect(machine.state).toBe("DECISION");
+  });
+});
+
+// baseline/item/raise_melee, with the random part and tastes of upstream's monsters there.
+describe("Raise Melee", () => {
+  const withMelee = (part: number, tastes: Partial<Traits> = {}): Traits => ({
+    ...PLAIN_TRAITS,
+    ...tastes,
+    individual: { ...PLAIN_TRAITS.individual, melee: part },
+  });
+  const raise = (monster: Monster, times = 1) =>
+    Array.from({ length: times }, () => {
+      const bag: Inventory = new Map([["raise_melee", 1]]);
+      expect(useItem(ITEMS.raise_melee, monster, bag)).toEqual({ message: "It worked!" });
+      expect(bag.size).toBe(0);
+      return monster.melee;
+    });
+
+  it("adds 5% of what it is now, keeps that at later levels, and changes nothing else", () => {
+    const monster = Monster.spawn("rockitten", 20, withMelee(11));
+    const { maxHp, armor, dodge, ranged, speed } = monster;
+    expect(monster.melee).toBe(227);
+    expect(raise(monster, 3)).toEqual([238, 249, 261]);
+    expect(monster).toMatchObject({ maxHp, armor, dodge, ranged, speed, currentHp: maxHp });
+    monster.addXp(9000);
+    expect([monster.level, monster.melee]).toEqual([25, 301]);
+  });
+
+  it("counts before the tastes", () => {
+    const monster = Monster.spawn("rockitten", 25, withMelee(11, { warm: "salty" }));
+    monster.setRaised({ melee: 34 });
+    expect(monster.melee).toBe(331);
+    expect(raise(monster)).toEqual([349]);
+  });
+
+  it("stays in a save, and is gone after an evolution", () => {
+    vi.stubGlobal("localStorage", new MemoryStorage());
+    resetGame();
+    const monster = Monster.spawn("rockitten", 24, withMelee(11));
+    raise(monster);
+    session.player.monsters = [monster];
+    saveGame(1, { mapKey: "spyder_paper_town", tileX: 20, tileY: 13, facing: "down" });
+    resetGame();
+    loadGame(1);
+    const [loaded] = session.player.monsters;
+    expect(loaded.melee).toBe(monster.melee);
+    loaded.evolveInto("rockat");
+    expect(loaded.melee).toBe(259);
+    vi.unstubAllGlobals();
+  });
+});
+
+// baseline/item/tea.
+describe("a tea", () => {
+  it.each([
+    { tea: "tea", slug: "budaye", level: 20, after: 20, xp: 8125 },
+    { tea: "tea", slug: "rockitten", level: 5, after: 6, xp: 216 },
+    { tea: "mystery_tea", slug: "nut", level: 8, after: 10, xp: 1000 },
+    { tea: "imperial_tea", slug: "budaye", level: 20, after: 22, xp: 10648 },
+  ])("$tea takes $slug from level $level to $after", ({ tea, slug, level, after, xp }) => {
+    const monster = Monster.spawn(slug, level);
+    monster.currentHp = 7;
+    const bag: Inventory = new Map([[tea, 2]]);
+    const { message, levelUp } = useItem(ITEMS[tea], monster, bag);
+    expect(message).toBeUndefined();
+    expect(levelUp?.endLevel).toBe(after === level ? undefined : after);
+    expect(monster).toMatchObject({ level: after, totalXp: xp, currentHp: 7 });
+    expect(monster.hasNewLevel).toBe(after > level);
+    expect(bag.get(tea)).toBe(1);
+  });
+
+  it("is also for a monster that fainted, and it stays so", () => {
+    const monster = Monster.spawn("rockitten", 5);
+    monster.currentHp = 0;
+    expect(canUseItem(ITEMS.tea, monster)).toBe(true);
+    useItem(ITEMS.tea, monster, new Map([["tea", 1]]));
+    expect([monster.level, monster.fainted]).toEqual([6, true]);
   });
 });
 

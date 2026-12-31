@@ -110,7 +110,15 @@ function drawTaste<Slug extends string>(
   return all[all.length - 1][0];
 }
 
-export function statsAt(slug: string, level: number, traits: Traits): MonsterStatsSnapshot {
+/** What items added to the stats for good. */
+export type RaisedStats = Partial<MonsterStatsSnapshot>;
+
+export function statsAt(
+  slug: string,
+  level: number,
+  traits: Traits,
+  raised: RaisedStats = {},
+): MonsterStatsSnapshot {
   const { hp, ...others } = MONSTERS[slug].baseStats;
   const shape = { maxHp: hp, ...others };
   // The cold one first, as upstream: each step rounds.
@@ -122,7 +130,7 @@ export function statsAt(slug: string, level: number, traits: Traits): MonsterSta
       .filter((taste) => taste.stat === stat)
       .reduce(
         (value, { factor }) => roundHalfToEven(value * factor),
-        shape[stat] * (level + 7) + traits.individual[stat],
+        shape[stat] * (level + 7) + traits.individual[stat] + (raised[stat] ?? 0),
       ),
   );
 }

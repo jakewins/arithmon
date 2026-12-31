@@ -135,8 +135,9 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "buff ranged 0.2"
+        "type": "boost",
+        "stat": "ranged",
+        "ratio": 0.2
       }
     ],
     "conditions": [],
@@ -429,8 +430,8 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "gain_xp 3000"
+        "type": "gain_xp",
+        "amount": 3000
       }
     ],
     "conditions": [],
@@ -518,14 +519,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "switch_type metal"
+        "type": "switch_type",
+        "element": "metal"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "not base types metal"
+        "type": "not_element",
+        "element": "metal"
       }
     ],
     "buyPrice": 450,
@@ -606,8 +607,8 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "gain_xp 500"
+        "type": "gain_xp",
+        "amount": 500
       }
     ],
     "conditions": [],
@@ -851,8 +852,9 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "change_stat melee 0.05"
+        "type": "raise",
+        "stat": "melee",
+        "ratio": 0.05
       }
     ],
     "conditions": [],
@@ -1194,8 +1196,8 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "gain_xp 125"
+        "type": "gain_xp",
+        "amount": 125
       }
     ],
     "conditions": [],
@@ -1972,14 +1974,14 @@
     ],
     "effects": [
       {
-        "type": "unbuilt",
-        "upstream": "switch_type wood"
+        "type": "switch_type",
+        "element": "wood"
       }
     ],
     "conditions": [
       {
-        "type": "unbuilt",
-        "upstream": "not base types wood"
+        "type": "not_element",
+        "element": "wood"
       }
     ],
     "buyPrice": 450,

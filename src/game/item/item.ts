@@ -1,3 +1,6 @@
+import type { ElementSlug } from "../data/elements";
+import type { StatName } from "../model/traits";
+
 export type ItemCategory =
   | "none"
   | "elements"
@@ -27,8 +30,13 @@ export type ItemEffect =
   | { type: "evolve" }
   /** Upstream's name of the technique. */
   | { type: "teach"; technique: string }
-  /** An effect that we do not have yet, in upstream's words. */
-  | { type: "unbuilt"; upstream: string };
+  /** Raises the stat for good, by this share of what it is now. */
+  | { type: "raise"; stat: StatName; ratio: number }
+  | { type: "gain_xp"; amount: number }
+  /** The monster has only this type until the battle ends. */
+  | { type: "switch_type"; element: ElementSlug }
+  /** It changes nothing, as upstream: baseline/item/boost_ranged B5. */
+  | { type: "boost"; stat: StatName; ratio: number };
 
 /** What must be true before the item can be used: of a monster, or for a tool of the tile in front. */
 export type ItemCondition =
@@ -45,11 +53,10 @@ export type ItemCondition =
   /** The kind has one of these. */
   | { type: "tags"; any: string[] }
   | { type: "element"; element: string }
+  | { type: "not_element"; element: string }
   | { type: "not_known"; technique: string }
   /** One of its evolutions needs this item. */
-  | { type: "has_path"; item: string }
-  /** Only on items whose effect we do not have yet. */
-  | { type: "unbuilt"; upstream: string };
+  | { type: "has_path"; item: string };
 
 export interface ItemDef {
   slug: string;

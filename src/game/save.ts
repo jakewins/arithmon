@@ -13,7 +13,7 @@ import { DEFAULT_BALL, Monster, type MonthDay } from "./model/Monster";
 import { START_BOND, type Acquisition } from "./model/bond";
 import type { Plague } from "./model/plague";
 import type { StepTracker } from "./model/steps";
-import { PLAIN_TRAITS, traitsForOldMonster, type Traits } from "./model/traits";
+import { PLAIN_TRAITS, traitsForOldMonster, type RaisedStats, type Traits } from "./model/traits";
 import { applyStatus, lastingStatus } from "./combat/statusHandler";
 import { currentStatusName, STATUSES } from "./data/statuses";
 import { createMonsterRegistry, markSeen, markCaught } from "./model/monsterRegistry";
@@ -49,6 +49,8 @@ interface SavedMonster {
   status?: { slug: string }[];
   /** Not in saves from before monsters had tastes. */
   traits?: Traits;
+  /** Not in saves from before items could raise a stat. */
+  raised?: RaisedStats;
   /** Only if it has its own. */
   name?: string;
   /** Not in saves from before the illness. */
@@ -144,6 +146,7 @@ function serializeMonster(m: Monster): SavedMonster {
     techniques: m.techniques.map((t) => t.slug),
     lastingStatus: lastingStatus(m)?.slug,
     traits: m.traits,
+    raised: m.raised,
     name: m.name === MONSTERS[m.slug].name ? undefined : m.name,
     bond: m.bond,
     plague: m.plague,
@@ -201,6 +204,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   // Restore XP (may trigger level-ups if save was mid-level)
   const xpDiff = s.totalXp - m.totalXp;
   if (xpDiff > 0) m.addXp(xpDiff);
+  m.setRaised(s.raised ?? {});
   m.currentHp = Math.min(s.currentHp, m.maxHp);
   // Restore specific technique loadout
   const techniques = savedTechniques(s.techniques);

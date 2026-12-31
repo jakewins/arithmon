@@ -127,7 +127,9 @@ describe("a technique machine", () => {
     const rockitten = Monster.spawn("rockitten", 5);
     session.player.monsters = [rockitten];
     addItem(session.player.inventory, machine.slug);
-    expect(useItem(machine, rockitten, session.player.inventory)).toBe("It worked!");
+    expect(useItem(machine, rockitten, session.player.inventory)).toEqual({
+      message: "It worked!",
+    });
     expect(slugs(rockitten)).toContain("avalanche");
     expect(left()).toBe(0);
     expect(mustChoose()).toBe(false);
@@ -140,7 +142,7 @@ describe("a technique machine", () => {
     const rockitten = Monster.spawn("rockitten", 9);
     session.player.monsters = [rockitten];
     addItem(session.player.inventory, machine.slug);
-    expect(useItem(machine, rockitten, session.player.inventory)).toBeUndefined();
+    expect(useItem(machine, rockitten, session.player.inventory)).toEqual({});
     expect(left()).toBe(1);
     forget(rockitten, slug);
     expect(rockitten.techniques).toHaveLength(4);

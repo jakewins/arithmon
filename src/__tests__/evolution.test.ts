@@ -180,7 +180,7 @@ describe("an item that makes a monster evolve", () => {
     const [budaye] = withParty(["budaye", 5]);
     const { inventory } = session.player;
     addItem(inventory, bamboo.slug);
-    expect(useItem(bamboo, budaye, inventory)).toBeUndefined();
+    expect(useItem(bamboo, budaye, inventory)).toEqual({});
     expect(getItemCount(inventory, bamboo.slug)).toBe(1);
     answerEvolution(session, nextToEvolve(session)!, isYes);
     expect(budaye.slug).toBe(slug);

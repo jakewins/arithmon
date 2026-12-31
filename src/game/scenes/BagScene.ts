@@ -8,7 +8,7 @@ import type { ItemDef } from "../item/item";
 import { isTool, toolProblem } from "../item/tool";
 import { itemRefusal } from "../combat/statusHandler";
 import { canUseItem, itemProblem, useItem } from "../item/use";
-import type { Monster } from "../model/Monster";
+import type { LevelUpSummary, Monster } from "../model/Monster";
 import { session } from "../session";
 import { itemTexture, loadItemPictures } from "../ui/itemPicture";
 import { ItemTargetView, loadItemTargetView } from "../ui/itemTargetView";
@@ -306,9 +306,10 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
       return;
     }
     const target = this.party[targetIndex];
-    const message = useItem(item, target, session.player.inventory);
+    const { message, levelUp } = useItem(item, target, session.player.inventory);
     debugBridge.emit("bag_use_item", { item: item.slug, target: target.slug, targetIndex });
-    this.returnToMap(message);
+    if (levelUp) this.showLevelUp(target, levelUp);
+    else this.returnToMap(message);
   }
 
   private useTool(item: ItemDef) {
@@ -319,6 +320,17 @@ export class BagScene extends Scene implements DebugStateProvider, DebugCommandH
 
   private get map(): OverworldScene {
     return this.scene.get("OverworldScene") as OverworldScene;
+  }
+
+  /** The summary stands on the map, which waits below. */
+  private showLevelUp(monster: Monster, summary: LevelUpSummary) {
+    this.scene.stop("PauseMenuScene");
+    this.scene.launch("LevelUpPopupScene", {
+      monsterName: monster.name,
+      ...summary,
+      onDismiss: () => this.returnToMap(),
+    });
+    this.stop();
   }
 
   private returnToMap(message?: string) {

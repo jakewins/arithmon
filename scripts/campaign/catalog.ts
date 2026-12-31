@@ -212,8 +212,14 @@ function ourEffectText(e: ItemEffect): string {
       return `heal ${e.amount} ${e.unit}`;
     case "teach":
       return `learn_tm ${e.technique}`;
-    case "unbuilt":
-      return e.upstream;
+    case "raise":
+      return `change_stat ${e.stat} ${e.ratio}`;
+    case "boost":
+      return `buff ${e.stat} ${e.ratio}`;
+    case "gain_xp":
+      return `gain_xp ${e.amount}`;
+    case "switch_type":
+      return `switch_type ${e.element}`;
     default:
       return e.type;
   }
@@ -235,14 +241,14 @@ function ourConditionText(c: ItemCondition): string {
       return `base tags ${c.any.join(":")}`;
     case "element":
       return `base types ${c.element}`;
+    case "not_element":
+      return `not base types ${c.element}`;
     case "not_known":
       return `not has_tech ${c.technique}`;
     case "has_path":
       return `has_path ${c.item}`;
     case "facing_water":
       return "facing_tile surfable";
-    case "unbuilt":
-      return c.upstream;
     default:
       return c.type;
   }
@@ -282,9 +288,6 @@ function judgeItem(
   ];
   for (const [name, theirs, mine] of rows) differ(notes, name, theirs, mine);
   if (!hasAsset(ours.sprite)) notes.push("its picture is missing");
-  for (const e of ours.effects) {
-    if (e.type === "unbuilt") notes.push(`effect not ported: ${e.upstream}`);
-  }
   return verdict(notes);
 }
 

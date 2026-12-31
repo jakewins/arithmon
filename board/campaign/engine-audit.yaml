@@ -332,7 +332,7 @@ mechanics:
   item-effects:
     {
       status: differs,
-      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. An item with another effect (morphs, technique machines, boosts, experience) says that it has no effect yet.",
+      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries, the teas and Raise Melee match, and so does Boost Ranged, which upstream uses up for nothing (0282). No item of the campaign can be held, so holding is left out.",
     }
   npc-wander:
     {
@@ -387,7 +387,7 @@ screens:
   party:
     {
       status: differs,
-      note: "As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No held items yet.",
+      note: "As baseline/ui/party, but the last monster that can fight stays, and cancel undoes MOVE. No EQUIP, UNEQUIP and SWAP ITEM: the campaign has nothing to hold (0282).",
     }
   monster-info:
     {

@@ -1,7 +1,7 @@
 import type { Monster } from "../model/Monster";
 import { getInventoryItems, type Inventory } from "./inventory";
 import type { ItemDef } from "./item";
-import { canUseItem, isUnbuilt } from "./use";
+import { canUseItem } from "./use";
 
 export interface BagEntry {
   item: ItemDef;
@@ -26,8 +26,7 @@ export function battleBag(
   return worldBag(inventory).filter(
     ({ item }) =>
       item.usableIn.includes("combat") &&
-      (isUnbuilt(item) ||
-        party.some((m) => canUseItem(item, m)) ||
+      (party.some((m) => canUseItem(item, m)) ||
         (item.throwable && canUseItem(item, enemy, isWild))),
   );
 }

@@ -9,6 +9,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { basename, join } from "node:path";
 import { parse } from "yaml";
 import type { CatchData, TuxeballDef } from "../src/game/combat/capture";
+import { isElementSlug } from "../src/game/data/elements";
 import type { ItemCondition, ItemDef, ItemEffect, ItemUse } from "../src/game/item/item";
 import { readMessages } from "./campaign/ours";
 import { MOD, ROOT, readDb } from "./campaign/upstream";
@@ -58,7 +59,16 @@ function toItemEffect(rule: Rule, doneText: string): ItemEffect {
     return { type: text };
   if (text === "remove_entity") return { type: text, doneText };
   if (rule.type === "learn_tm") return { type: "teach", technique: amount };
-  return { type: "unbuilt", upstream: text };
+  if (rule.type === "gain_xp") return { type: "gain_xp", amount: Number(amount) };
+  if (rule.type === "switch_type" && isElementSlug(amount)) {
+    return { type: "switch_type", element: amount };
+  }
+  // Other stats have other names in our data.
+  if (amount === "melee" || amount === "ranged") {
+    if (rule.type === "change_stat") return { type: "raise", stat: amount, ratio: Number(unit) };
+    if (rule.type === "buff") return { type: "boost", stat: amount, ratio: Number(unit) };
+  }
+  throw new Error(`effect not supported: ${text}`);
 }
 
 function toItemCondition(rule: Rule): ItemCondition {
@@ -74,11 +84,12 @@ function toItemCondition(rule: Rule): ItemCondition {
   if (rule.type === "facing_sprite") return { type: "facing_sprite", sprite: operator };
   if (text.startsWith("base tags ")) return { type: "tags", any: ratio.split(":") };
   if (text.startsWith("base types ")) return { type: "element", element: ratio };
+  if (text.startsWith("not base types ")) return { type: "not_element", element: ratio };
   if (text.startsWith("not has_tech ")) return { type: "not_known", technique: operator };
   if (text === "can_evolve") return { type: "can_evolve" };
   if (rule.type === "has_path") return { type: "has_path", item: operator };
   if (text === "facing_tile surfable") return { type: "facing_water" };
-  return { type: "unbuilt", upstream: text };
+  throw new Error(`condition not supported: ${text}`);
 }
 
 function toItemUse(state: string): ItemUse {
@@ -97,10 +108,6 @@ function textOf(key: string): string {
 function toItemDef(record: ItemRecord): ItemDef {
   const effects = record.effects.map((rule) => toItemEffect(rule, record.use_success));
   const conditions = (record.conditions ?? []).map(toItemCondition);
-  const isBuilt = effects.every((e) => e.type !== "unbuilt");
-  if (isBuilt && conditions.some((c) => c.type === "unbuilt")) {
-    throw new Error(`${record.slug}: we have its effect but not its condition`);
-  }
   // The defaults are those of ItemBehaviors in tuxemon/db.py.
   const {
     consumable = true,
