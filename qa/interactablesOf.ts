@@ -388,7 +388,7 @@ export function interactablesOf(slug: string): Interactable[] {
       actions,
     }));
   const scenes = events.filter(
-    (e) => !isPress(e) && !isPlainStart(e) && !/encounter|battle\d/.test(e.name),
+    (e) => !isPress(e) && !isPlainStart(e) && !/encounter|battle\d/i.test(e.name),
   );
   /** Doors and scenes start on these tiles, if the player is in this state. */
   const busyIn = (state: StoryState, npc?: string) =>
