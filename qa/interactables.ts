@@ -17,6 +17,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
 import type { Page } from "@playwright/test";
+import { buildCollision, type Collision } from "../src/game/world/collision";
+import { landingTile } from "../src/game/world/walker";
 import { assertOwnModules, launchBrowser, openGame, type Direction } from "./harness";
 import {
   drawnWithoutEvent,
@@ -37,6 +39,11 @@ const REPEAT_AFTER = 300;
 const REPEAT_EVERY = 33;
 /** Games side by side in one browser. */
 const PAGES = 3;
+
+function readCollision(map: string): Collision {
+  const file = path.join(__dirname, "../public/assets/maps", `${map}.json`);
+  return buildCollision(JSON.parse(fs.readFileSync(file, "utf8")));
+}
 
 interface Result {
   outcome: "works" | "FAILS" | "not checked";
@@ -250,6 +257,13 @@ async function trySide(
     return Math.abs(x - before.pixel.x) + Math.abs(y - before.pixel.y) >= 4;
   };
   if (before.at !== stand) await hold(page, ARROWS[side.walk], 1200, isThere);
+  const landing = landingTile(readCollision(map), side.stand, side.walk);
+  if (`${landing.x},${landing.y}` !== stand) {
+    const { at } = await until(page, 5000, (s) => s.at !== before.at && !s.isMoving);
+    if (at !== stand) {
+      return { outcome: "not checked", detail: `nobody can stand there, a belt leads to ${at}` };
+    }
+  }
   await until(page, 800, (s) => s.at === stand && !s.isMoving);
   // One more push: into a sign or a person, it only turns the player.
   if (side.isBlocked) {
