@@ -62,6 +62,19 @@ describe("a status over five turns", () => {
     expect(mine.status?.slug).toBe(slug === "recover" ? undefined : slug);
   });
 
+  // Upstream's game crashes here: baseline/map/spyder_route5, faults.
+  it("lifeleech ends when its giver faints", () => {
+    applyStatus(mine, "lifeleech", foe);
+    turn();
+    foe.currentHp = 1;
+    turn("ram");
+    expect(foe.fainted).toBe(true);
+    expect(mine.currentHp).toBe(550);
+    expect(machine.outcome).toBe("win");
+    machine.leaveBattle();
+    expect(mine.status).toBeNull();
+  });
+
   it("is told at the end of the turn, in upstream's words", () => {
     applyStatus(mine, "poison");
     expect(turn().slice(-1)).toEqual(["Rockitten takes damage from the poison."]);
