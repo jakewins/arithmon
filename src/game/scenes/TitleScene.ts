@@ -2,14 +2,21 @@ import { Scene } from "phaser";
 import { playMusic, playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { preloadWindowArt } from "../event/ui/window";
-import { AUTOSAVE_SLOT, loadGame, readSlot, resetGame, SAVE_SLOTS } from "../save";
+import {
+  AUTOSAVE_SLOT,
+  CANNOT_OPEN_GAME,
+  loadGame,
+  readSlot,
+  resetGame,
+  SAVE_SLOTS,
+} from "../save";
 import { PLAYER_SPRITE_TEMPLATES } from "../data/npcs";
 import { createGradientBlue } from "../event/actions/changeBgShared";
 import { loadPO, t } from "../i18n";
 import { onSceneEvent } from "../sceneEvents";
 import { SCREEN_W } from "../screen";
 import { onMenuKey, type MenuKey } from "../ui/keys";
-import { addArrow } from "../ui/popup";
+import { addArrow, showMessage } from "../ui/popup";
 import { addText, BODY, SMALL } from "../ui/textStyle";
 import { addName } from "./IntroScene";
 import type { OptionsData } from "./OptionsScene";
@@ -42,6 +49,8 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
   private arrow!: Phaser.GameObjects.Image;
   private selected = 0;
   private stopKeys = () => {};
+  /** Gets the keys while a text is open. */
+  private message: ((key: MenuKey) => void) | null = null;
   private idleTimer?: Phaser.Time.TimerEvent;
 
   constructor() {
@@ -72,6 +81,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
   create() {
     playMusic("music_main_theme");
     this.selected = 0;
+    this.message = null;
     this.labels = [];
 
     this.add.image(0, 0, "gradient_blue").setOrigin(0);
@@ -85,13 +95,13 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
     // Build menu options. As upstream, an autosave alone gives neither "Load" nor "Autosave".
     this.options = [];
-    if (SAVE_SLOTS.some((slot) => readSlot(slot).state === "used")) {
+    if (SAVE_SLOTS.some((slot) => readSlot(slot).state !== "empty")) {
       this.options.push({
         id: "load_game",
         label: "Load",
         action: () => this.onLoadGame(),
       });
-      if (readSlot(AUTOSAVE_SLOT).state === "used") {
+      if (readSlot(AUTOSAVE_SLOT).state !== "empty") {
         this.options.push({
           id: "autosave",
           label: "Autosave",
@@ -156,6 +166,7 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
   }
 
   private press(key: MenuKey): void {
+    if (this.message) return this.message(key);
     if (key === "up" || key === "down") {
       const count = this.options.length;
       this.selected = (this.selected + (key === "up" ? count - 1 : 1)) % count;
@@ -210,8 +221,12 @@ export class TitleScene extends Scene implements DebugStateProvider, DebugComman
 
   private onAutosave() {
     debugBridge.emit("title_menu_selected", { option: "autosave" });
-    if (loadGame(AUTOSAVE_SLOT)) this.scene.start("OverworldScene", {});
-    else this.takeKeys();
+    if (loadGame(AUTOSAVE_SLOT)) {
+      this.scene.start("OverworldScene", {});
+      return;
+    }
+    this.takeKeys();
+    this.message = showMessage(this, CANNOT_OPEN_GAME, () => (this.message = null));
   }
 
   getDebugState(): Record<string, unknown> {

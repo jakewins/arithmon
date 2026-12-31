@@ -149,10 +149,15 @@ interface SaveData {
   kennels?: Record<string, { monsters: SavedMonster[]; visible: boolean; limit?: number }>;
 }
 
+/** For a save that is damaged or from a newer version. A child of six has to understand it. */
+export const CANNOT_OPEN_GAME =
+  "This game can't open. It is still here. Ask a grown-up to help, or pick another game.";
+
 /** What the save and load screens show of a slot. */
 export type SlotContent =
   | { state: "empty" }
-  | { state: "damaged" }
+  /** There is a save that this version cannot load. */
+  | { state: "damaged"; name?: string }
   | { state: "used"; name: string; time?: string; screenshot?: string };
 
 function serializeMonster(m: Monster): SavedMonster {
@@ -246,6 +251,7 @@ function withSavedState(m: Monster, s: SavedMonster): Monster {
   m.owner = s.owner;
   m.steps = s.steps ?? 0;
   m.hasNewLevel = s.hasNewLevel ?? false;
+  if (!(m.level >= 1 && m.maxHp > 0 && m.currentHp >= 0)) throw new Error(`"${s.slug}" is damaged`);
   return m;
 }
 
@@ -316,7 +322,7 @@ function correctFirstFight(player: GameSession["player"], results: BattleResult[
 
 /** Older versions had the cure in the hospital, but it did nothing. Nobody can take it twice. */
 function giveMissedCure({ player }: SaveData, monsters: Monster[]) {
-  const isOld = player.monsters.every(({ plague }) => plague === undefined);
+  const isOld = player.monsters.every((monster) => monster?.plague === undefined);
   if (!isOld || player.variables.hospitalcure !== "yes") return;
   for (const monster of monsters) monster.plague = "inoculated";
 }
@@ -429,7 +435,7 @@ export function saveGame(slot: number, location: SavedLocation, screenshot?: str
   }
 }
 
-/** "damaged" also covers a save from a newer version of the game. */
+/** "damaged" also covers a save from a newer version of the game. The parts may be damaged too. */
 function readSave(slot: number): SaveData | "empty" | "damaged" {
   let raw: string | null;
   try {
@@ -449,12 +455,9 @@ function readSave(slot: number): SaveData | "empty" | "damaged" {
 export function readSlot(slot: number): SlotContent {
   const data = readSave(slot);
   if (typeof data === "string") return { state: data };
-  return {
-    state: "used",
-    name: data.player.name,
-    time: data.time,
-    screenshot: data.screenshot,
-  };
+  const { name } = data.player;
+  if (!restoreParts(data)) return { state: "damaged", name: name ? String(name) : undefined };
+  return { state: "used", name, time: data.time, screenshot: data.screenshot };
 }
 
 export function deleteSave(slot: number): void {
@@ -479,17 +482,32 @@ export function resetGame(): void {
 function restoreLocation(location: SavedLocation): SavedLocation {
   const mapKey = RENAMED_MAPS[location.mapKey] ?? location.mapKey;
   if (!MAP_REGISTRY[mapKey]) throw new Error(`no map "${mapKey}"`);
-  return { ...location, mapKey };
+  if (![location.tileX, location.tileY].every(Number.isInteger)) throw new Error("no place");
+  const facing = ["up", "down", "left", "right"].includes(location.facing)
+    ? location.facing
+    : "down";
+  return { ...location, mapKey, facing };
 }
 
-/** The parts of a save that can fail to load if its content is wrong. */
-function restoreParts(data: SaveData) {
+/** The parts of a save that can fail to load if its content is wrong. Null if one does. */
+function restoreParts(data: SaveData): ReturnType<typeof buildParts> | null {
+  try {
+    return buildParts(data);
+  } catch (error) {
+    console.warn("Cannot load a save:", error);
+    return null;
+  }
+}
+
+function buildParts(data: SaveData) {
   const monsterRegistry = createMonsterRegistry();
   for (const slug of data.monsterRegistry.seen) markSeen(monsterRegistry, slug);
   for (const slug of data.monsterRegistry.caught) markCaught(monsterRegistry, slug);
 
   const seedOf = countingSeeds(data.player.name);
   const monsters = deserializeMonsters(data.player.monsters, seedOf);
+  // The story cannot go on without a monster, and the next save would lose them for good.
+  if (monsters.length === 0 && data.player.monsters.length > 0) throw new Error("no known monster");
   const kennels: Kennels = {};
   for (const [name, box] of Object.entries(data.kennels ?? {})) {
     // One damaged box must not cost the player the whole save. The game makes it again when it needs it.
@@ -516,7 +534,9 @@ function restoreParts(data: SaveData) {
     kennels,
     monsters,
     variables: Object.entries(data.player.variables),
-    battleResults: data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {}),
+    battleResults: (data.battleResults ?? resultsFromOldSave(data.battleOutcomes ?? {})).filter(
+      (result) => result?.opponent,
+    ),
   };
 }
 
@@ -528,13 +548,8 @@ export function loadGame(slot: number): boolean {
   const data = readSave(slot);
   if (typeof data === "string") return false;
 
-  let parts: ReturnType<typeof restoreParts>;
-  try {
-    parts = restoreParts(data);
-  } catch (error) {
-    console.warn(`Cannot load slot ${slot}:`, error);
-    return false;
-  }
+  const parts = restoreParts(data);
+  if (!parts) return false;
 
   resetGame();
   cutMusic();

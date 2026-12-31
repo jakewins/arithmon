@@ -4,7 +4,7 @@ from datetime import datetime
 
 from driver import Game
 
-# One Game per process: run this with "save", "load", "problems" and "sounds".
+# One Game per process: run this with "save", "load", "problems", "sounds" and "damaged <kind> <screen>".
 part = sys.argv[1]
 name = "W" * 15 if part == "save" else "Red"  # 15 letters is upstream's limit for a name.
 g = Game(map="spyder_paper_town", tile=(14, 8), name=name, items={"potion": 2}, scale=5)
@@ -173,5 +173,32 @@ if part == "sounds":
     listen("a", "down", "up", "a", "a")
     open_screen("save")
     listen("b")
+
+if part == "damaged":
+    # Slot 1 is good and slot 2 has one thing wrong. Each kind needs its own run, because upstream may stop.
+    kind, screen = sys.argv[2:4]
+    open_screen("save")
+    keys("a", "a")
+    data = json.loads((SAVES / "slot1.save").read_text())
+    if kind == "newer":
+        data["version"] = 99
+    elif kind == "no-party":
+        del data["npc_state"]["monsters"]
+    elif kind == "empty-party":
+        data["npc_state"]["monsters"] = []
+    elif kind == "no-map":
+        data["npc_state"]["current_map"] = "no_such_map.tmx"
+    elif kind == "no-player":
+        del data["npc_state"]
+    text = "{damaged" if kind == "text" else json.dumps(data)
+    (SAVES / "slot2.save").write_text(text)
+    try:
+        print(kind, screen, open_screen(screen))
+        keys("down", "a")
+        g.step(120)
+        print("after confirm", where(), len(g.state()["party"]) if "party" in g.state() else g.party())
+    except Exception as error:
+        print("stops:", repr(error)[:200])
+    print("slot 2 is as before", (SAVES / "slot2.save").read_text() == text)
 
 print("errors", json.dumps(g.errors))

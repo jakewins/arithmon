@@ -2,9 +2,16 @@ import { Scene } from "phaser";
 import { playSound } from "../audio";
 import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "../debug";
 import { t } from "../i18n";
-import { deleteSave, loadGame, readSlot, SAVE_SLOTS, type SlotContent } from "../save";
+import {
+  CANNOT_OPEN_GAME,
+  deleteSave,
+  loadGame,
+  readSlot,
+  SAVE_SLOTS,
+  type SlotContent,
+} from "../save";
 import { onMenuKey, type MenuKey } from "../ui/keys";
-import { addArrow, addLine, BORDER, openWindow, preloadPopupArt } from "../ui/popup";
+import { addArrow, addLine, BORDER, openWindow, preloadPopupArt, showMessage } from "../ui/popup";
 import type { OverworldScene } from "./OverworldScene";
 
 // The save screen and the load screen, as upstream/tuxemon/states/save_and_load.py.
@@ -107,7 +114,7 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   private canChoose(index: number): boolean {
-    return this.opened.mode === "save" || this.slots[index].state === "used";
+    return this.opened.mode === "save" || this.slots[index].state !== "empty";
   }
 
   /** Indexes in `slots`. */
@@ -149,9 +156,25 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
   private chooseSlot(): void {
     playSound(MENU_SOUND);
     if (!this.canChoose(this.selected)) return;
-    if (this.opened.mode === "load") this.loadSlot();
-    else if (this.slots[this.selected].state === "empty") this.save();
-    else this.ask();
+    const { state } = this.slots[this.selected];
+    if (state === "damaged") this.tellCannotOpen();
+    else if (this.opened.mode === "load") this.loadSlot();
+    else if (state === "empty") this.save();
+    else this.ask("overwrite");
+  }
+
+  /** On the save screen the question comes next, on KEEP, so that mashed keys do not lose the game. */
+  private tellCannotOpen(): void {
+    this.view = "message";
+    this.onKey = showMessage(this, CANNOT_OPEN_GAME, () => {
+      this.backToList();
+      if (this.opened.mode === "save") this.ask("keep");
+    });
+  }
+
+  private backToList(): void {
+    this.view = "list";
+    this.onKey = (key) => this.pressInList(key);
   }
 
   private drawList(): void {
@@ -164,6 +187,10 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
       const y = ROW_YS[row];
       const label = slot.state === "empty" ? t("empty_slot") : `${t("slot")} ${SAVE_SLOTS[index]}`;
       list.add(addLine(this, ROW_X, y + LINE_H - 1, label));
+      if (slot.state === "damaged") {
+        const lines = [slot.name ?? "", "Can't open"].filter(Boolean);
+        lines.forEach((line, i) => list.add(addLine(this, DETAILS_X, y + i * LINE_H, line)));
+      }
       if (slot.state === "used") {
         list.add(addLine(this, DETAILS_X, y, slot.name));
         if (slot.time) list.add(addLine(this, DETAILS_X, y + LINE_H, slot.time));
@@ -207,9 +234,9 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
 
   // --- Overwrite, keep or delete ---
 
-  private ask(): void {
+  private ask(first: (typeof ANSWERS)[number]): void {
     this.view = "question";
-    let answer = 0;
+    let answer = ANSWERS.indexOf(first);
     this.onKey = null;
     const window = openWindow(this, QUESTION, () => {
       const lines = ANSWERS.map((key, i) => {
@@ -229,8 +256,7 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
           moveArrow();
         } else if (key === "back" || key === "confirm") {
           window.destroy();
-          this.view = "list";
-          this.onKey = (next) => this.pressInList(next);
+          this.backToList();
           if (key === "confirm") this.answer(ANSWERS[answer]);
         }
       };
@@ -272,7 +298,7 @@ export class SaveSlotsScene extends Scene implements DebugStateProvider, DebugCo
   }
 
   private loadSlot(): void {
-    if (!loadGame(SAVE_SLOTS[this.selected])) return;
+    if (!loadGame(SAVE_SLOTS[this.selected])) return this.tellCannotOpen();
     this.stopKeys();
     this.scene.stop(this.opened.opener);
     // Without data, Phaser would use the data of the last start and not the saved place.

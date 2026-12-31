@@ -241,9 +241,58 @@ describe("saves", () => {
   ])("leaves the game and the save alone if the save %s", (_, raw) => {
     session.player.name = "Frodo";
     storage.setItem("arithmon_save", raw);
+    expect(readSlot(1).state).toBe("damaged");
     expect(loadGame(1)).toBe(false);
     expect(session.player.name).toBe("Frodo");
     expect(storage.getItem("arithmon_save")).toBe(raw);
+  });
+
+  it("loads a save with one thing wrong, or says that it cannot and changes nothing", () => {
+    session.player.name = "Kid";
+    session.player.monsters = [Monster.spawn("budaye", 7), Monster.spawn("nut", 5)];
+    addItem(session.player.inventory, "potion");
+    session.battleResults = [{ opponent: "spyder_billie", outcome: "won" }];
+    session.skillStates = {};
+    saveGame(1, here);
+    const raw = storage.getItem("arithmon_save")!;
+    const refused = new Set<string>();
+
+    const damageAll = (part: any, path: string[]) => {
+      for (const key of Object.keys(part)) {
+        const good = part[key];
+        for (const bad of [undefined, null, "x", 7, [], {}]) {
+          part[key] = bad;
+          storage.setItem("arithmon_save", JSON.stringify(save));
+          resetGame();
+          session.player.name = "Frodo";
+          const { state } = readSlot(1);
+          const what = `${[...path, key].join(".")} = ${JSON.stringify(bad)}`;
+          expect(loadGame(1), what).toBe(state === "used");
+          if (state === "damaged") {
+            refused.add([...path, key].join("."));
+            expect(session.player.name, what).toBe("Frodo");
+          }
+          for (const m of session.player.monsters) {
+            expect(m.currentHp >= 0 && m.maxHp > 0 && m.level > 0, what).toBe(true);
+          }
+        }
+        part[key] = good;
+        if (good && typeof good === "object") damageAll(good, [...path, key]);
+      }
+    };
+    const save = JSON.parse(raw);
+    damageAll(save, []);
+
+    expect([...refused]).toEqual(
+      expect.arrayContaining(["version", "player.monsters", "player.monsters.0.level", "location"]),
+    );
+  });
+
+  it("does not load a save of which it knows no monster", () => {
+    const raw = SAVE_BEFORE_SLOTS.replace('"budaye"', '"new_one"').replace('"nut"', '"new_two"');
+    storage.setItem("arithmon_save", raw);
+    expect(readSlot(1)).toEqual({ state: "damaged", name: "Kid" });
+    expect(loadGame(1)).toBe(false);
   });
 
   it("loads monsters saved before their data came from upstream", () => {

@@ -29,7 +29,7 @@ there is one.
 
 ## Behavior
 
-"save", "load", "problems" and "sounds" are the outputs of the four runs of `capture.py`. Slots count from 1 here;
+"save", "load", "problems", "sounds" and "damaged" are the outputs of the runs of `capture.py`. Slots count from 1 here;
 `selected` in the output counts from 0.
 
 - **B1** The world menu has SAVE and then LOAD, also if there are no saves (save: "world menu").
@@ -66,7 +66,11 @@ there is one.
 - **B18** LOAD without any save stops upstream with `IndexError` (problems: "load without saves"). This looks like a
   bug.
 - **B19** LOAD with a file that is not valid stops upstream with `RuntimeError` (problems: "load with a damaged
-  slot 4"). This looks like a bug. From source, not observed: SAVE does the same (save_and_load.py:140).
+  slot 4"). This looks like a bug. SAVE does the same (damaged text save).
+- **B25** Other faults in the file of one slot (damaged <kind> load). Without the player's part or without its monsters
+  LOAD stops with `KeyError`. With a map that does not exist the slot looks good, and confirm on it stops with
+  `OSError`. A version number that is higher than upstream's is ignored, and the save loads; so does one with an empty
+  party. No text tells the player anything. The file does not change in any of these cases.
 - **B20** The title has Load at the top, with the cursor on it, if a slot from 1 to 6 is used. Without saves it
   starts with New Game (title-autosave.png; load: "title with only an autosave").
 - **B21** With an autosave the title also has Autosave, below Load. An autosave alone gives neither of the two
@@ -87,4 +91,6 @@ there is one.
 
 ```bash
 for part in save load problems sounds; do baseline/tools/run baseline/ui/save-and-load/capture.py $part; done
+for kind in text newer no-party empty-party no-map no-player; do baseline/tools/run baseline/ui/save-and-load/capture.py damaged $kind load; done
+baseline/tools/run baseline/ui/save-and-load/capture.py damaged text save
 ```
