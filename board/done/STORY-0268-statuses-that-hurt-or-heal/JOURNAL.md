@@ -118,7 +118,7 @@ monster with 300 health lost 75.
 
 ## 2026-12-31: on `main` with STORY-0246
 
-- Rebased on `main` d0db69b8. Conflicts by hand in `Monster.ts`, `save.ts`, `formula.test.ts` and `save.test.ts`. The tests of
+- Rebased on `main` d0db69b8, then d3af51d7. Conflicts by hand in `Monster.ts`, `save.ts`, `formula.test.ts` and `save.test.ts`. The tests of
   techniques and statuses use `PLAIN_TRAITS`, because they need fixed stats. The branch from before is `keep/moves-before-squash`.
 - A save now names a lasting status in `lastingStatus`, and no longer in `status`. An older version, in another tab or after
   going back, reads `status` and stopped in battle at `poison`, which it does not know. Now it loads the monster without a status.

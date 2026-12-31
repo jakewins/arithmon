@@ -261,7 +261,7 @@ function correctFirstFight(player: GameSession["player"], results: BattleResult[
   if (variables.get("firstfightend") === "yes") {
     for (const monster of monsters) {
       monster.currentHp = monster.maxHp;
-      monster.status = [];
+      monster.status = null;
     }
     variables.set("firstfightend", "no");
     variables.set("firstfightdue", "no");
