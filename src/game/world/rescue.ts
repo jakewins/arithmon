@@ -89,6 +89,9 @@ const FLOWER_CITY_CLINIC: SavedLocation = {
   facing: "down",
 };
 
+const hasBeatenOne = (results: BattleResult[], trainers: RegExp) =>
+  results.some(({ opponent, outcome }) => outcome === "won" && trainers.test(opponent));
+
 /** Where the door of the first mansion was. */
 const OLD_MANSION_DOOR: SavedLocation = {
   mapKey: "spyder_route3",
@@ -105,14 +108,12 @@ const TRAINERS_BY_THE_MANSION = /^spyder_(routea|mansion|basement|top)_/;
  * Route 3, not to a place far too hard for them.
  */
 function leaveOldMansion(saved: SavedLocation, results: BattleResult[]): SavedLocation {
-  const hasWonNearby = results.some(
-    ({ opponent, outcome }) => outcome === "won" && TRAINERS_BY_THE_MANSION.test(opponent),
-  );
-  return saved.mapKey.startsWith("spyder_mansion") && !hasWonNearby ? OLD_MANSION_DOOR : saved;
+  const isOld = saved.mapKey.startsWith("spyder_mansion");
+  return isOld && !hasBeatenOne(results, TRAINERS_BY_THE_MANSION) ? OLD_MANSION_DOOR : saved;
 }
 
-const isBeaten = (results: BattleResult[], slug: string) =>
-  results.some(({ opponent, outcome }) => opponent === slug && outcome === "won");
+/** The trainers of Nimrod and of the way there from Candy Town, where an old save can be. The old maps had none. */
+const TRAINERS_BY_NIMROD = /^spyder_(nimrod|route5|route6|tunnelb)_/;
 
 const BEHIND_NIMROD = [
   "spyder_route5",
@@ -139,7 +140,7 @@ function leaveNimrod(
   const { mapKey, tileX: x, tileY: y } = saved;
   const isInNimrod = mapKey.startsWith("spyder_nimrod_");
   if (!isInNimrod && !BEHIND_NIMROD.includes(mapKey)) return saved;
-  if (isBeaten(battleResults, "spyder_nimrod_tru")) return saved;
+  if (hasBeatenOne(battleResults, TRAINERS_BY_NIMROD)) return saved;
   // The captain's boat goes to Timber Town. From there the player gets as far as Tru's office.
   const isInOffice = mapKey === "spyder_nimrod_bottom" && x <= 6 && y >= 15;
   const cameByBoat = gameVariables.get("captainreturns") === "yes" && (!isInNimrod || isInOffice);
@@ -152,15 +153,16 @@ function leaveNimrod(
  * story. The old map had no walls there, so an old save can be inside, from where the only way leads to Timber Town.
  */
 export function leaveClosedParts(saved: SavedLocation, session: GameSession): SavedLocation {
-  const { gameVariables, inventory } = session.player;
+  const { player, battleResults } = session;
+  const { gameVariables, inventory } = player;
   const { mapKey, tileX: x, tileY: y } = saved;
   if (mapKey !== FLOWER_CITY_CLINIC.mapKey) {
-    return leaveOldMansion(leaveNimrod(saved, session), session.battleResults);
+    return leaveOldMansion(leaveNimrod(saved, session), battleResults);
   }
   // Nimrod's guard lets the player in, or the captain has taken them to Timber Town and they came from there.
-  const canBeNorthWest = ["dojothrimonster", "captainreturns"].some(
-    (name) => gameVariables.get(name) === "yes",
-  );
+  const canBeNorthWest =
+    hasBeatenOne(battleResults, TRAINERS_BY_NIMROD) ||
+    ["dojothrimonster", "captainreturns"].some((name) => gameVariables.get(name) === "yes");
   const isNorthWest = (x <= 10 && y <= 16) || (x <= 20 && y <= 9);
   const isDojoYard = x >= 33 && x <= 37 && y >= 13 && y <= 17;
   const isClosed = (isNorthWest && !canBeNorthWest) || (isDojoYard && !inventory.has("dojo_pass"));

@@ -95,6 +95,16 @@ describe("an old save in Nimrod or behind it", () => {
     expect(staying()).toEqual(PLACES);
   });
 
+  it.each(["spyder_nimrod_tru", "spyder_route5_goliath", "spyder_tunnelb_iris"])(
+    "stays after a win over %s, on the way from Candy Town",
+    (trainer) => {
+      noteBattle(trainer, "won");
+      expect(staying()).toEqual(PLACES);
+      const northWest = { mapKey: "spyder_flower_city", tileX: 11, tileY: 4, facing: "left" };
+      expect(leaveClosedParts(northWest, session)).toBe(northWest);
+    },
+  );
+
   it("stays behind Nimrod and in Tru's office after a journey by boat", () => {
     setVariable("captainreturns", "yes");
     expect(staying()).toEqual([PLACES[1], ...PLACES.slice(3)]);
