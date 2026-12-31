@@ -2012,18 +2012,74 @@ spyder_greenwash:
           - char_face player,down
 
 spyder_greenwash_level2:
-  Talk Fossilisator Shammer:
-    because: "The answer leads to `Talk Got Shammer` or `Talk Got Both` only."
-    story: STORY-0306
-  Talk Fossilisator Both:
-    because: "The answer leads to `Talk Got Shammer` or `Talk Got Both` only."
-    story: STORY-0306
-  Talk Got Shammer:
-    because: "Not tried yet. `set_mission` works since STORY-0275, so the laboratory's story can put it back."
-    story: STORY-0306
   Talk Got Both:
-    because: "Not tried yet. `set_mission` works since STORY-0275, so the laboratory's story can put it back."
-    story: STORY-0306
+    because: "Upstream marks only the pair, and the Achievement Maniac wants the Shammer's mark as well. There is one Shammer Fossil. Ours marks each monster, and the pair once both are there, in any order. The town's tune is here too, as in the greenhouse."
+    instead:
+      Play Music: *town_theme
+      Talk Got Both:
+        x: 9
+        y: 16
+        conditions:
+          - is variable_set both_fossils:yes
+          - not variable_set got_both_fossils:yes
+        actions:
+          - translated_dialog spyder_greenwash_fossilisator9
+          - add_monster shammer,30
+          - translated_dialog shammer,,center,center,center
+          - add_monster rhincus,30
+          - translated_dialog rhincus,,center,center,center
+          - add_item shammer_fossil,-1
+          - add_item rhincus_fossil,-1
+          - set_variable got_rhincus:yes
+          - set_variable got_shammer:yes
+          - set_variable got_both_fossils:yes
+          - set_mission player
+      Both Fossils Revived:
+        conditions:
+          - is variable_set got_rhincus:yes
+          - is variable_set got_shammer:yes
+          - not variable_set got_both_fossils:yes
+        actions:
+          - set_variable got_both_fossils:yes
+          - set_mission player
+
+spyder_greenwash_level3:
+  Flashback Fossilator:
+    because: "Upstream leaves the camera on the player, far from the three who talk. Ours looks at them, as in Dempsey's flashback."
+    instead:
+      Flashback Fossilator:
+        conditions:
+          - is variable_set unveildefossilator:yes
+        actions:
+          - camera_position 10,10
+          - lock_controls
+          - set_template player,invisible
+          - set_layer 102:51:0:128
+          - create_npc spyder_greenwash_looten,9,11
+          - char_face spyder_greenwash_looten,up
+          - create_npc spyder_greenwash_selby,10,11
+          - char_face spyder_greenwash_selby,up
+          - create_npc spyder_greenwash_chip,11,11
+          - char_face spyder_greenwash_chip,up
+          - translated_dialog spyder_fossilator_flashback1
+          - translated_dialog spyder_fossilator_flashback2,,bottomright
+          - translated_dialog spyder_fossilator_flashback3,,bottomleft
+          - translated_dialog spyder_fossilator_flashback4,,bottomright
+          - translated_dialog spyder_fossilator_flashback5
+          - translated_dialog spyder_fossilator_flashback6,,bottomright
+          - translated_dialog spyder_fossilator_flashback7
+          - pathfind spyder_greenwash_looten,4,4
+          - remove_npc spyder_greenwash_looten
+          - pathfind spyder_greenwash_chip,4,4
+          - remove_npc spyder_greenwash_chip
+          - remove_npc spyder_greenwash_selby
+          - set_variable unveildefossilator:done
+          - set_layer 0:0:0:255
+          - unlock_controls
+          - camera_position
+          - set_variable flashback:off
+          - transition_teleport player,spyder_greenwash_level2.tmx,9,2
+          - char_face player,up
 
 spyder_routed:
   Play Music:

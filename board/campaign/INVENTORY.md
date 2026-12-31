@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 52 | 46 | 0 | 0 |
-| Events | 2449 | 2276 | 105 | 68 | 0 |
+| Maps | 98 | 51 | 47 | 0 | 0 |
+| Events | 2449 | 2278 | 107 | 64 | 0 |
 | Doors | 434 | 428 | 2 | 4 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
@@ -43,7 +43,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 214 | 0 | 1 | 0 |
 | Data of signs and objects | 182 | 177 | 5 | 0 | 0 |
-| Cutscenes | 16 | 15 | 0 | 1 | 0 |
+| Cutscenes | 16 | 14 | 1 | 1 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
 | Shops | 8 | 8 | 0 | 0 | 0 |
 | Items | 73 | 73 | 0 | 0 | 0 |
@@ -144,8 +144,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | diamond_hill | matches |  | 4 | 4 / 0 / 0 | matches |  |
 | greenwash_greenhouse | differs |  | 41 | 41 / 0 / 0 | matches |  |
 | greenwash | differs |  | 24 | 23 / 1 / 0 | matches |  |
-| greenwash_level2 | differs |  | 39 | 35 / 0 / 4 | matches |  |
-| greenwash_level3 | matches |  | 9 | 9 / 0 / 0 | matches |  |
+| greenwash_level2 | differs |  | 39 | 38 / 1 / 0 | matches |  |
+| greenwash_level3 | differs |  | 9 | 8 / 1 / 0 | matches |  |
 | candy_center | matches |  | 7 | 7 / 0 / 0 | matches |  |
 | candy_hospital1 | matches |  | 36 | 36 / 0 / 0 | matches |  |
 | candy_hospital2 | matches |  | 32 | 32 / 0 / 0 | matches |  |
@@ -1993,7 +1993,7 @@ Techniques and menus name more sounds. See `db/sounds/`.
 | scoop3 | Watch | matches |
 | greenwash_level3 | FlashBack Incident | matches |
 | greenwash_level3 | Flashback Dempsey | matches |
-| greenwash_level3 | Flashback Fossilator | matches |
+| greenwash_level3 | Flashback Fossilator | differs |
 | omnichannel4 | Watch 2 | matches |
 | omnichannel4 | Watch 1 | matches |
 

@@ -207,6 +207,20 @@ events:
       - translated_dialog spyder_greenwash_fossilisator2
       - translated_dialog spyder_greenwash_fossilisator3
       - translated_dialog_choice yes:no,rhincus_choice
+  Talk Fossilisator Shammer:
+    x: 9
+    y: 15
+    behav:
+      - talk spyder_greenwash_selby
+    conditions:
+      - is variable_set intro_fossilisator:yes
+      - is has_item player,shammer_fossil
+      - not has_item player,rhincus_fossil
+      - not variable_set got_shammer:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator2
+      - translated_dialog spyder_greenwash_fossilisator5
+      - translated_dialog_choice yes:no,shammer_choice
   Talk Fossilisator Nothing:
     x: 10
     y: 15
@@ -231,6 +245,33 @@ events:
       - translated_dialog rhincus,,center,center,center
       - add_item rhincus_fossil,-1
       - set_variable got_rhincus:yes
+  Talk Got Shammer:
+    x: 12
+    y: 15
+    conditions:
+      - is variable_set shammer_choice:yes
+      - not variable_set got_shammer:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator6
+      - add_monster shammer,30
+      - translated_dialog shammer,,center,center,center
+      - add_item shammer_fossil,-1
+      - set_variable got_shammer:yes
+      - set_mission player
+  Talk Fossilisator Both:
+    x: 8
+    y: 16
+    behav:
+      - talk spyder_greenwash_selby
+    conditions:
+      - is variable_set intro_fossilisator:yes
+      - is has_item player,shammer_fossil
+      - is has_item player,rhincus_fossil
+      - not variable_set got_both_fossils:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator2
+      - translated_dialog spyder_greenwash_fossilisator8
+      - translated_dialog_choice yes:no,both_fossils
   Post Talk Moreau:
     x: 12
     y: 25
@@ -356,3 +397,34 @@ events:
     actions:
       - set_layer
       - set_template player,default
+  Play Music:
+    conditions:
+      - not music_playing music_town_theme
+    actions:
+      - play_music music_town_theme
+  Talk Got Both:
+    x: 9
+    y: 16
+    conditions:
+      - is variable_set both_fossils:yes
+      - not variable_set got_both_fossils:yes
+    actions:
+      - translated_dialog spyder_greenwash_fossilisator9
+      - add_monster shammer,30
+      - translated_dialog shammer,,center,center,center
+      - add_monster rhincus,30
+      - translated_dialog rhincus,,center,center,center
+      - add_item shammer_fossil,-1
+      - add_item rhincus_fossil,-1
+      - set_variable got_rhincus:yes
+      - set_variable got_shammer:yes
+      - set_variable got_both_fossils:yes
+      - set_mission player
+  Both Fossils Revived:
+    conditions:
+      - is variable_set got_rhincus:yes
+      - is variable_set got_shammer:yes
+      - not variable_set got_both_fossils:yes
+    actions:
+      - set_variable got_both_fossils:yes
+      - set_mission player
