@@ -385,6 +385,31 @@ const RULES: [RegExp, (n: number[], shown: ShownProblem, match: string[]) => str
     ),
     ([a, b, c]) => a + b + c,
   ],
+  // Stories about length. All lengths in one must have the same unit.
+  [
+    /^A \w+ is (\d+) (\w+) long\. You [a-z ]+ (\d+) \2\. How many \2 are left\?$/,
+    ([whole, , part]) => whole - part,
+  ],
+  [
+    /^A [a-z ]+ is (\d+) (\w+) (long|tall)\. (?:It grows|You add) (\d+) \2\. How many \2 \3 is it now\?$/,
+    ([start, , , more]) => start + more,
+  ],
+  [
+    /^A (\w+) is (\d+) (\w+) long\. A (\w+) is (\d+) \3 long\. How many \3 (longer|shorter) is the (\w+)\?$/,
+    (_, __, [, nameA, a, , nameB, b, word, asked]) => {
+      const size = { [nameA]: Number(a), [nameB]: Number(b) };
+      const other = asked === nameA ? nameB : nameA;
+      return (word === "longer" ? 1 : -1) * (size[asked] - size[other]);
+    },
+  ],
+  [
+    /^You need (\d+) (\w+) of \w+\. You have (\d+) \2\. How many more \2 do you need\?$/,
+    ([whole, , part]) => whole - part,
+  ],
+  [
+    /^A \w+ was (\d+) (\w+) (long|tall)\. Now it is (\d+) \2 \3\. How many \2 did it grow\?$/,
+    ([before, , , now]) => now - before,
+  ],
   // An equation with an unknown, with or without a line of text above it.
   [
     new RegExp(

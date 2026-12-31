@@ -128,7 +128,7 @@ function makeHints(situation: Situation, a: number, b: number, story: WordProble
 }
 
 /** The wrong sign first, then a ten that is lost or not opened, then a number from the story. */
-function mistakesFor(a: number, b: number, answer: number): number[] {
+export function mistakesFor(a: number, b: number, answer: number): number[] {
   const whole = a + b;
   const makesTen = (a % 10) + (b % 10) >= 10;
   const nearTens = shuffle([answer - 10, answer + 10]);

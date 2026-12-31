@@ -59,9 +59,9 @@ Stories 0500-0506, 0535, 0540. In the 2.MD lane, do one story at a time, in numb
 
 ## Acceptance criteria
 
-- [ ] Both lengths in a problem use the same unit.
-- [ ] A table gives each object a sensible size range (no 90-foot worms), and a test checks that all problems keep to it.
-- [ ] At most 5 lines each.
-- [ ] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
-- [ ] `npx tsx qa/math-variants.ts 2.MD.B.5` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
+- [x] Both lengths in a problem use the same unit.
+- [x] A table gives each object a sensible size range (no 90-foot worms), and a test checks that all problems keep to it.
+- [x] At most 5 lines each.
+- [x] A test samples at least 1,000 problems. It works out the answer again from the question text alone, without the generator's own numbers, and checks the marked answer, the number range above, and that each radio or dropdown problem has exactly one right choice.
+- [x] `npx tsx qa/math-variants.ts 2.MD.B.5` passes. A person or agent has looked at a screenshot of every variant in the running game: the text fits, reads well for a 5-8 year old, and the hint and wrong-answer screens are clear. The journal lists the image names.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` pass.
