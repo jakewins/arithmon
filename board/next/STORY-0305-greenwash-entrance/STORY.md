@@ -64,3 +64,4 @@ No variable opens or closes a path here. The default state is enough.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

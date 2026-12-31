@@ -8,6 +8,9 @@
  *   Covers: map:spyder_route1, action:play_music, monsters:*
  *   Depends on: STORY-0235, STORY-0236      (or "none")
  *   Touches: src/game/data/maps.ts          (shared code files, or "none")
+ *
+ * Every map with signs also needs a story that says to run qa/interactables.ts, as only a player who presses
+ * the button knows if a sign works. That is the story of the map, or one that covers "signs:<map>".
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,6 +34,7 @@ const ENGINE_FIXES: Story[] = [
       "src/game/debug.ts",
       "src/game/moveProbe.ts",
     ],
+    isDone: true,
   },
 ];
 
@@ -40,16 +44,18 @@ interface Story {
   covers: string[];
   dependsOn: string[];
   touches: string[];
+  isDone: boolean;
 }
 
-function readStories(): Story[] {
+/** Reads the stories with a "Covers" line, up to but without number `end`. */
+function readStories(start: number, end: number): Story[] {
   const out: Story[] = [];
   for (const lane of LANES) {
     const dir = join(ROOT, "board", lane);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) {
       const [, id, number, slug] = name.match(/^(STORY-(\d+))-(.+)$/) ?? [];
-      if (!id || +number < FIRST_CAMPAIGN_STORY || +number >= FIRST_OTHER_TEAM_STORY) continue;
+      if (!id || +number < start || +number >= end) continue;
       const text = readFileSync(join(dir, name, "STORY.md"), "utf8");
       const field = (label: string) =>
         (text.match(new RegExp(`^${label}: (.*)$`, "m"))?.[1] ?? "")
@@ -57,30 +63,38 @@ function readStories(): Story[] {
           .map((v) => v.trim())
           .filter((v) => v && v !== "none");
       if (!/^Covers: /m.test(text)) continue;
+      const covers = field("Covers").map((c) => c.replace(/ \(.*$/, ""));
+      const maps = covers.filter((c) => c.startsWith("map:"));
+      if (text.includes("qa/interactables.ts")) {
+        covers.push(...maps.map((c) => c.replace("map:", "signs:")));
+      }
       out.push({
         id,
         slug,
-        covers: field("Covers"),
+        covers,
         dependsOn: field("Depends on"),
         touches: field("Touches"),
+        isDone: lane === "done",
       });
     }
   }
-  return [...ENGINE_FIXES, ...out.sort((a, b) => a.id.localeCompare(b.id))];
+  return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** Things a story has to name, as "kind:name". Characters, trainers and signs go with their map. */
+/** Things a story has to name, as "kind:name". Characters and trainers go with their map. */
 function needs(inv: Inventory): string[] {
   const open = (kind: string, items: { status: string; name: string }[]) =>
     items.filter((i) => i.status !== "matches").map((i) => `${kind}:${i.name}`);
   return [
     // A map is not done until someone has played it, even when its data matches.
     ...inv.maps.map((m) => `map:${m.slug}`),
+    ...new Set(inv.signs.map((s) => `signs:${s.map}`)),
     ...inv.shared.map((s) => `shared:${s.file}`),
     ...open("action", inv.actions),
     ...open("condition", inv.conditions),
     ...open("mechanic", inv.mechanics),
-    ...open("screen", inv.screens),
+    // Texts can overlap on a screen that has everything upstream's has.
+    ...inv.screens.map((s) => `screen:${s.name}`),
     ...Object.entries(inv.catalog).flatMap(([kind, entries]) =>
       open(
         kind,
@@ -200,8 +214,9 @@ ${stages.join("\n\n")}
 
 function main(): void {
   const inv = takeStock();
-  const stories = readStories();
-  const covered = new Set(stories.flatMap((s) => s.covers));
+  const stories = [...ENGINE_FIXES, ...readStories(FIRST_CAMPAIGN_STORY, FIRST_OTHER_TEAM_STORY)];
+  const others = readStories(FIRST_OTHER_TEAM_STORY, Infinity);
+  const covered = new Set([...stories, ...others].flatMap((s) => s.covers));
   const wanted = needs(inv);
   const has = (need: string) => covered.has(need) || covered.has(`${need.split(":")[0]}:*`);
   const all = new Set(wanted);
@@ -209,11 +224,14 @@ function main(): void {
   const problems = [
     ...wanted.filter((n) => !has(n)).map((n) => `no story covers ${n}`),
     ...brokenChains(inv, covered),
-    ...stories.flatMap((s) =>
-      s.covers
-        .filter((c) => !c.endsWith(":*") && !all.has(c))
-        .map((c) => `${s.id} covers ${c}, which matches upstream or does not exist`),
-    ),
+    // What a finished story covers matches upstream, as it should.
+    ...stories
+      .filter((s) => !s.isDone)
+      .flatMap((s) =>
+        s.covers
+          .filter((c) => !c.endsWith(":*") && !c.startsWith("signs:") && !all.has(c))
+          .map((c) => `${s.id} covers ${c}, which matches upstream or does not exist`),
+      ),
     ...stories.flatMap((s) => {
       seen.add(s.id);
       return s.dependsOn

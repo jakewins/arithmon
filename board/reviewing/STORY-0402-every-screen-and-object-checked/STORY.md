@@ -6,8 +6,9 @@ Reported by the user: some screens have overlapping content, and some signs do n
 
 The inventory lists 182 signs and objects and 20 screens, but it calls a sign `matches` when its data is the same as upstream's. Billie's sign in Paper Town (28,5) was `matches` and still failed: the player walks onto its tile and the button does nothing. Someone has to press the button in the running game.
 
-Depends on: 0400
-Touches: qa/, scripts/campaign/coverage.ts, src/game/debug.ts
+Covers: signs:spyder_bedroom, signs:spyder_paper_scoop, signs:spyder_downstairs, signs:spyder_paper_town, signs:spyder_paper_rival_downstairs, signs:spyder_paper_rival_bedroom, signs:spyder_paper_rival_office, signs:spyder_paper_daycare, signs:spyder_route1, signs:spyder_cotton_town, signs:spyder_cotton_cafe, signs:spyder_cotton_scoop, signs:spyder_cotton_artshop, signs:spyder_cotton_house1, signs:spyder_route2, signs:spyder_citypark, signs:spyder_leather_town, signs:spyder_leather_scoop, signs:spyder_leather_house1, signs:spyder_leather_house2, signs:spyder_leather_museum, signs:spyder_leather_gym, signs:spyder_leather_shaft1, signs:spyder_leather_shaft2, signs:spyder_route3, signs:spyder_wayfarer_inn1, signs:spyder_wayfarer_inn2, signs:spyder_flower_city, signs:spyder_flower_scoop, signs:spyder_flower_petshop, signs:spyder_flower_house1, screen:title, screen:character-creation, screen:dialog, screen:choice-menu, screen:name-entry, screen:choose-monster, screen:pause-menu, screen:party, screen:monster-info, screen:bag, screen:journal, screen:shop, screen:combat, screen:level-up, screen:save-and-load, screen:skill-tree, screen:monster-storage, screen:monster-picker, screen:phone, screen:missions, screen:trading
+Depends on: STORY-0400
+Touches: qa/, scripts/campaign/coverage.ts
 
 ## What to build
 
@@ -23,9 +24,9 @@ Touches: qa/, scripts/campaign/coverage.ts, src/game/debug.ts
 
 ## Acceptance Criteria
 
-- [ ] Every sign and object on our real map copies is tried and listed as works, fails or not checked. The same for every screen we have.
-- [ ] The object check reports Billie's sign on the code before STORY-0400, and passes on it after.
-- [ ] The screen check reports the monster info overlaps on the code before STORY-0403.
-- [ ] Every one of the 182 signs and 20 screens has a story that names its check.
+- [x] Every sign and object on our real map copies is tried and listed as works, fails or not checked. The same for every screen we have.
+- [x] The object check reports Billie's sign on the code before STORY-0400, and passes on it after.
+- [x] The screen check reports the monster info overlaps on the code before STORY-0403.
+- [x] Every one of the 182 signs and 20 screens has a story that names its check.
 - [ ] The `qa` skill tells reviewers to run both.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

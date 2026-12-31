@@ -65,9 +65,21 @@ Check each fact of a baseline in our running game, record the evidence, and give
 
    Anything on the wrong side is a `fail`. Spots you did not try are `not checked`.
 
-   **Always try every interactive object on a map.** Same data as upstream does not mean that it works. For each sign, object, item and NPC, walk up with real arrow keys from every side upstream allows, and press the button. The player must stop next to it, not on it, and the right text or result must appear. `board/campaign/INVENTORY.md` lists the objects of each map. One that does nothing is a `fail`.
+   **Always try every interactive object on a map.** Same data as upstream does not mean that it works.
+   ```bash
+   npx tsx qa/interactables.ts <map>        # --part 1/2 and 2/2 if it takes more than a minute, --only <name> for one
+   ```
+   It finds each sign, object, item and NPC in upstream's events, walks up with real keys from every side that upstream allows, presses the button and compares the text. It reads the texts up to the first question, shop, battle or change of map. What comes after is yours to play.
+   - Each `FAILS` is a `fail`. Its picture is in `qa/screenshots/interactables/`.
+   - Try each `not checked` by hand, or list it with its reason. "On purpose" names the entry in `left-out-events.yaml`.
+   - `only at the second try` means that a key was lost or the browser was slow. Try it by hand.
+   - `no event` is a thing that has an event on other maps and none here, upstream too. That is a pass.
 
-   **Always check a screen with its worst real data**: the longest name and text, two types, the fullest list. Text that overlaps other text, crosses a border or leaves the screen is a `fail`.
+   **Always check a screen with its worst real data**: the longest name and text, two types, the fullest list.
+   ```bash
+   npx tsx qa/screens.ts <screen> [...]     # or all
+   ```
+   It opens the screen with real keys, reads all texts from the pixels, and fails if one overlaps another, goes over an edge, is partly hidden or leaves the screen. Then look at every picture in `qa/screenshots/screens/`: the check does not see pictures that cover pictures, or a wrong layout without a collision. `-upstream.png` has upstream's beside ours. If the change adds a screen or a state, add it to the script first.
 
 5. **Check every B-numbered fact** in a throwaway script in `qa/local/`. See the `puppeteer` skill.
    - Set the same state as the `setup` line of the baseline. `setupGame` skips the intro and sets story variables. Give it `map`, `tileX` and `tileY`. Its default is (20,13) in paper town, just south of the mart. Unset with `null` those that the baseline does not have.

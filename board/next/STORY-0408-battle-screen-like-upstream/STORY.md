@@ -24,7 +24,7 @@ Compare `baseline/battle/wild-route1`, `baseline/battle/battle-flow/swap_menu.pn
 - The player is not in the picture. Upstream shows them from behind, in the look chosen at the start: `baseline/event/new-game` B6, battle-*.png (moved here from STORY-0251).
 - Box borders, fonts and the text animation (upstream types 50 letters a second).
 - The level-up box is wider and white, with centred lines, and does not darken the battle.
-- TUXEMON opens the full party screen upstream (swap_party.png). Ours is a list in the small box: with more than four monsters it runs off the screen.
+- TUXEMON opens the full party screen upstream (swap_party.png). Ours is a list in the small box: with more than four monsters it runs off the screen. Long names run off the right edge too (`npx tsx qa/screens.ts battle`, step `line-2`).
 - With four techniques the last name touches the lower edge of the list, and RECHARGE comes after it.
 
 Dark Power, its marks and RECHARGE stay as they are.
@@ -41,3 +41,4 @@ Dark Power, its marks and RECHARGE stay as they are.
 - [ ] With the longest names and six monsters, no text overlaps or is cut off.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against `baseline/ui/battle-screen`.
 - [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [ ] `npx tsx qa/screens.ts <screen>` reports no fault on the screens of this story, and someone looked at its pictures. A new screen is added to it.

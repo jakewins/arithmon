@@ -155,6 +155,8 @@ export function launchBrowser(): Promise<Browser> {
 export async function openGame(
   browser: Browser,
   viewport = VIEWPORT,
+  /** What a page needs before the game loads. */
+  prepare: (page: Page) => Promise<void> = async () => {},
 ): Promise<{ page: Page; assertNoErrors: () => void }> {
   const page = await browser.newPage({ viewport });
   // tsx wraps named functions in a __name helper that the page does not have.
@@ -183,6 +185,7 @@ export async function openGame(
     if (msg.type() === "error") fail("CONSOLE ERROR", msg.text());
   });
 
+  await prepare(page);
   await page.goto(GAME_URL);
 
   // Wait for the debug bridge to be ready
@@ -369,6 +372,22 @@ export async function teleport(
     tileX,
     tileY,
   });
+}
+
+/**
+ * Scripts that import files of the game must get the same copies that the game uses. After an edit in `src/`,
+ * the dev server gives out second copies, and what a script changes there does nothing.
+ */
+export async function assertOwnModules(page: Page): Promise<void> {
+  const isSame = await page.evaluate(async () => {
+    const { session } = await import("/src/game/session.ts" as string);
+    const name = `qa_${Date.now()}`;
+    window.A!.setVariable(name, "yes");
+    const isSet = session.player.gameVariables.get(name) === "yes";
+    session.player.gameVariables.remove(name);
+    return isSet;
+  });
+  if (!isSame) throw new Error("Files in src/ changed since the dev server started. Restart it.");
 }
 
 /** Set a game variable via the debug bridge. */

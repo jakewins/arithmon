@@ -85,7 +85,8 @@ export interface Inventory {
   screens: EngineEntry[];
   trainers: Trainer[];
   variables: Variable[];
-  signs: { map: string; name: string; at: number[]; status: Status }[];
+  /** `data` compares the event only. If the sign works is for `qa/interactables.ts`. */
+  signs: { map: string; name: string; at: number[]; data: Status }[];
   cutscenes: { map: string; name: string; status: Status }[];
   dialog: { used: number; missing: string[]; differs: string[] };
   catalog: Record<string, Entry[]>;
@@ -309,7 +310,9 @@ export function takeStock(): Inventory {
     screens: fromAudit("screens"),
     trainers: listTrainers(maps),
     variables: listVariables(placed),
-    signs: eventsOf((e) => e.conditions.some((c) => nameOf(c) === "char_facing_tile")),
+    signs: eventsOf((e) => e.conditions.some((c) => nameOf(c) === "char_facing_tile")).map(
+      ({ status, ...sign }) => ({ ...sign, data: status }),
+    ),
     cutscenes: eventsOf(isCutscene),
     dialog: compareDialog(placed),
     catalog: { ...buildCatalog(placed) },

@@ -86,7 +86,7 @@ export function renderInventory(inv: Inventory): string {
     ["Screens", inv.screens],
     ["Characters", inv.catalog.npcs],
     ["Trainer parties", inv.trainers],
-    ["Signs and objects", inv.signs],
+    ["Data of signs and objects", inv.signs.map((s) => ({ status: s.data }))],
     ["Cutscenes", inv.cutscenes],
     ["Encounter tables", inv.catalog.encounters],
     ["Shops", inv.catalog.shops],
@@ -253,9 +253,17 @@ export function renderInventory(inv: Inventory): string {
   add(
     "## Signs and objects",
     "",
+    "`same data` says only that the event is upstream's, not that the sign works in the game.",
+    "`npx tsx qa/interactables.ts <map>` tries each one with real keys.",
+    "",
     table(
-      ["Map", "Name", "At", "Status"],
-      inv.signs.map((s) => [short(s.map), s.name, s.at.slice(0, 2).join(","), s.status]),
+      ["Map", "Name", "At", "Data"],
+      inv.signs.map((s) => [
+        short(s.map),
+        s.name,
+        s.at.slice(0, 2).join(","),
+        s.data === "matches" ? "same data" : s.data,
+      ]),
     ),
   );
   add(
