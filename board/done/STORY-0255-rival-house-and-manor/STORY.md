@@ -86,6 +86,6 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 - [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
 - [x] Both flashbacks tint the screen and give the player back at the right place. The package asks until the first NO or YES and never again; the TV asks each time (`baseline/event/billie-grandma-flashback` B2, B3, `baseline/event/billie-tv-flashback` B4).
 - [x] Both daycare doors are open and the inside can be walked before and after `seentimber:yes`. Granny Piper and the pamphlet change with it.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

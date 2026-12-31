@@ -32,3 +32,11 @@ Nothing in the game differs from upstream on these five maps, so no game code, m
 ### Events that a player cannot start
 
 - `Return Monster No` in the daycare: nothing sets `return_monster:no`. With the variable set by hand it becomes `null`.
+
+## 2026-12-31: review, passed
+
+- All facts are in `QA.md`. The game is right on all five maps.
+- **Corrected: `qa/walkability.ts`** did not see two swapped doors, on this story's own map. The other doors of a map no longer count.
+- **Granny after Timber Town**: "Would you like to put a tuxemon into my Daycare Center?", and then nothing opens. The party, the money and the
+  bag are the same after four times, and the player can walk and leave. So nobody is stuck, but nothing says so, and a child may think
+  that a monster is gone or that a key is broken. STORY-0299 ends this. If it takes long, one page in the meantime would help.
