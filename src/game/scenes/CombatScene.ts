@@ -16,10 +16,10 @@ import { debugBridge, type DebugCommandHandler, type DebugStateProvider } from "
 import { giveMonster, session } from "../session";
 import { markSeen } from "../model/monsterRegistry";
 import { SCREEN_W, SCREEN_H } from "../screen";
+import { BattlePlate, loadBattlePlates, PartyTray } from "../ui/battlePlate";
 import { addElementIcon, preloadElementIcons } from "../ui/elementIcons";
 import { ignoreKeysUntilDrawn, onMenuKey, type MenuKey } from "../ui/keys";
 import { openAbove } from "../ui/screens";
-import { addStatusIcon } from "../ui/statusIcons";
 import { addRangeLabel, shownPower } from "../ui/techniqueIcons";
 import type { OverworldScene } from "./OverworldScene";
 import { addText, SMALL, withColor, withWrap } from "../ui/textStyle";
@@ -32,9 +32,6 @@ const HEIGHT = SCREEN_H;
 // to the bottom-right corner, leaving 154×36 for the prompt on the left.
 const BOX_H = 36;
 const BOX_Y = HEIGHT - BOX_H;
-const HP_BAR_W = 50;
-const HP_BAR_H = 3;
-const PLAYER_HP_BAR_W = 62;
 const DP_PIP_SIZE = 4;
 const DP_PIP_GAP = 1;
 const BORDER_TEXTURE = "dialog-border";
@@ -45,35 +42,13 @@ const BORDER_SLICE = 3;
 const RIGHT_W = 102;
 const LEFT_W = WIDTH - RIGHT_W;
 
-// --- Battle layout (derived from upstream Tuxemon combat_layouts.yaml,
-// which uses the same 256×144 NATIVE_RESOLUTION). The yaml puts the player's
-// monster at home=[0, 62, 96, 70] and the enemy at home=[140, 18, 96, 70]
-// (origin = top-left of an island rect). Our sprites are 1:1 scale; we keep
-// the island/sprite anchors at the centre-bottom of those rects.
-const SPRITE_SCALE = 1.0;
-const PLAYER_ISLAND_SCALE = 1.0;
-const ENEMY_ISLAND_SCALE = 0.8; // smaller for perspective (back island)
+// Places of upstream's combat_layouts.yaml and BattleLayout in environment.py. Feet are at the bottom of a picture.
+const ENEMY = { x: 188, feet: 64, island: 88 };
+const OURS = { x: 48, feet: 108, island: 132 };
+/** A fainted monster slides out so far, on its own side. */
+const LEAVE_BY = 150;
+const LEAVE_MS = 600;
 
-// Enemy (upper-right, maps to RIGHT_COMBAT in upstream — home [140, 18, 96, 70]).
-// Island feet at y = 18+70 = 88; centre-x at 140+48 = 188.
-const ENEMY_ISLAND_X = 188;
-const ENEMY_ISLAND_BOTTOM = 78;
-const ENEMY_SPRITE_X = 188;
-// Feet on island surface (~45% up from island bottom)
-const ENEMY_SPRITE_Y = ENEMY_ISLAND_BOTTOM - Math.round(57 * ENEMY_ISLAND_SCALE * 0.45);
-// Enemy HUD anchored at upstream's RIGHT_COMBAT.hud origin (18, 0). The
-// 100×29 sprite asset sits within the 85×30 layout rect with its baked-in
-// transparent margin — origin at (18,0) keeps the inner content where
-// combat_layouts.yaml places it.
-const ENEMY_HUD_X = 18;
-const ENEMY_HUD_Y = 0;
-
-// Player (lower-left, maps to LEFT_COMBAT — home [0, 62, 96, 70]).
-// Centre-x at 48; feet just above the action bar.
-const PLAYER_ISLAND_X = 48;
-const PLAYER_ISLAND_BOTTOM = BOX_Y;
-const PLAYER_SPRITE_X = 48;
-const PLAYER_SPRITE_Y = PLAYER_ISLAND_BOTTOM - Math.round(57 * PLAYER_ISLAND_SCALE * 0.45);
 const PLAYER_HUD_X = 145;
 const PLAYER_HUD_Y = 45;
 const PAD_X = 4;
@@ -84,13 +59,6 @@ const LIST_BOTTOM = 3;
 const TEXT_COLOR = "#1a1a1a";
 const DISABLED_COLOR = "#999999";
 const CURSOR_CHAR = "\u25b6";
-
-// Party icon assets
-const PARTY_ICON_ASSETS: Record<string, string> = {
-  "party-alive": "assets/ui/icons/party/party_icon01.png",
-  "party-faint": "assets/ui/icons/party/party_icon03.png",
-  "party-empty": "assets/ui/icons/party/party_empty.png",
-};
 
 type MenuMode = "hidden" | "main" | "techniques" | "party" | "bag";
 
@@ -120,36 +88,18 @@ function readingTime({ type, message }: CombatEvent): number {
   }
 }
 
-/** Makes the plate wider if the name needs it. `edge` is the width of the plate's right edge. */
-function fitPlate(
-  plate: Phaser.GameObjects.NineSlice,
-  name: Phaser.GameObjects.Text,
-  edge: number,
-) {
-  const needed = Math.ceil(name.x - plate.x + name.width) + edge;
-  plate.setSize(Math.max(plate.frame.width, needed), plate.height);
-}
-
 export class CombatScene extends Scene implements DebugStateProvider, DebugCommandHandler {
   private machine!: CombatMachine;
   private background!: Phaser.GameObjects.Image;
-  private playerIsland!: Phaser.GameObjects.Image;
-  private enemyIsland!: Phaser.GameObjects.Image;
   private enemySprite!: Phaser.GameObjects.Image;
   private playerSprite!: Phaser.GameObjects.Image;
-  private statusIcons: Phaser.GameObjects.Graphics[] = [];
-  private enemyHudPanel!: Phaser.GameObjects.NineSlice;
-  private playerHudPanel!: Phaser.GameObjects.NineSlice;
-  private enemyHpBar!: Phaser.GameObjects.Rectangle;
-  private playerHpBar!: Phaser.GameObjects.Rectangle;
-  private enemyHpBg!: Phaser.GameObjects.Rectangle;
-  private playerHpBg!: Phaser.GameObjects.Rectangle;
-  private enemyNameText!: Phaser.GameObjects.Text;
-  private playerNameText!: Phaser.GameObjects.Text;
+  private enemyPlate!: BattlePlate;
+  private playerPlate!: BattlePlate;
+  /** The monsters that have left the picture. */
+  private gone = new Set<Monster>();
   private messageText!: Phaser.GameObjects.Text;
   private dpPips: Phaser.GameObjects.Rectangle[] = [];
-  private enemyPartyIcons: Phaser.GameObjects.Image[] = [];
-  private playerPartyIcons: Phaser.GameObjects.Image[] = [];
+  private trays: PartyTray[] = [];
   private environment = "grass";
   private eventQueue: CombatEvent[] = [];
   private processing = false;
@@ -249,21 +199,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       });
     }
 
-    // HUD panels
-    if (!this.textures.exists("hud-opponent")) {
-      this.load.image("hud-opponent", "assets/ui/combat/hp_opponent_nohp.png");
-    }
-    if (!this.textures.exists("hud-player")) {
-      this.load.image("hud-player", "assets/ui/combat/hp_player_nohp.png");
-    }
-
-    // Party tray icons
-    for (const [key, path] of Object.entries(PARTY_ICON_ASSETS)) {
-      if (!this.textures.exists(key)) {
-        this.load.image(key, path);
-      }
-    }
-
+    loadBattlePlates(this);
     preloadElementIcons(this);
   }
 
@@ -308,6 +244,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.forceSwap = false;
     this.captureBall = null;
     this.captureShakeIndex = 0;
+    this.gone = new Set();
   }
 
   create() {
@@ -319,82 +256,17 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.background.setDisplaySize(WIDTH, BOX_Y);
     this.background.setDepth(0);
 
-    // --- Island platforms ---
-    // Enemy island (back island = frame 1) — upper right, smaller for perspective
-    this.enemyIsland = this.add.image(ENEMY_ISLAND_X, ENEMY_ISLAND_BOTTOM, islands, 1);
-    this.enemyIsland.setOrigin(0.5, 1.0);
-    this.enemyIsland.setScale(ENEMY_ISLAND_SCALE);
-    this.enemyIsland.setDepth(1);
+    // The front island goes on behind the text box.
+    this.addStanding(ENEMY.x, ENEMY.island, islands, 1).setDepth(1);
+    this.addStanding(OURS.x, OURS.island, islands, 0).setDepth(1);
+    const { player, enemy } = this.machine;
+    this.enemySprite = this.addStanding(ENEMY.x, ENEMY.feet, `${enemy.slug}-battle`, 0).setDepth(2);
+    this.playerSprite = this.addStanding(OURS.x, OURS.feet, `${player.slug}-battle`, 1).setDepth(2);
 
-    // Player island (front island = frame 0) — lower left, larger (foreground)
-    this.playerIsland = this.add.image(PLAYER_ISLAND_X, PLAYER_ISLAND_BOTTOM, islands, 0);
-    this.playerIsland.setOrigin(0.5, 1.0);
-    this.playerIsland.setScale(PLAYER_ISLAND_SCALE);
-    this.playerIsland.setDepth(1);
-
-    // --- Monster sprites ---
-    const enemyTexture = `${this.machine.enemy.slug}-battle`;
-    const playerTexture = `${this.machine.player.slug}-battle`;
-
-    // Enemy sprite (front view = frame 0) — on enemy island, slightly smaller for perspective
-    this.enemySprite = this.add.image(ENEMY_SPRITE_X, ENEMY_SPRITE_Y, enemyTexture, 0);
-    this.enemySprite.setOrigin(0.5, 1.0);
-    this.enemySprite.setScale(SPRITE_SCALE * 0.85);
-    this.enemySprite.setDepth(2);
-
-    // Player sprite (back view = frame 1) — on player island
-    this.playerSprite = this.add.image(PLAYER_SPRITE_X, PLAYER_SPRITE_Y, playerTexture, 1);
-    this.playerSprite.setOrigin(0.5, 1.0);
-    this.playerSprite.setScale(SPRITE_SCALE);
-    this.playerSprite.setDepth(2);
-
-    // --- HUD panels ---
-    // Enemy HUD (upper left)
-    this.enemyHudPanel = this.addPlate(ENEMY_HUD_X, ENEMY_HUD_Y, "hud-opponent");
-    this.enemyHudPanel.setOrigin(0, 0);
-    this.enemyHudPanel.setDepth(3);
-
-    // Player HUD (right side)
-    this.playerHudPanel = this.addPlate(PLAYER_HUD_X, PLAYER_HUD_Y, "hud-player");
-    this.playerHudPanel.setOrigin(0, 0);
-    this.playerHudPanel.setDepth(3);
-
-    // --- Name labels on HUD panels ---
-    // Upstream layout (combat_layouts.yaml): hud_line1 at (5, 5) relative to
-    // the opponent HUD origin and (12, 11) relative to the player HUD origin.
-    // SMALL (6 px) replaces BODY (8 px) so "Pairagrin Lv2" fits inside the
-    // 85 px-wide rect with room to spare, matching upstream's render.
-    this.enemyNameText = addText(this, ENEMY_HUD_X + 5, ENEMY_HUD_Y + 5, "", SMALL);
-    this.enemyNameText.setDepth(4);
-    this.playerNameText = addText(this, PLAYER_HUD_X + 12, PLAYER_HUD_Y + 8, "", SMALL);
-    this.playerNameText.setDepth(4);
-
-    // --- HP bars on HUD panels ---
-    // Upstream hud_line2 sits at (5, 13) (opponent) / (12, 19) (player).
-    const enemyHpX = ENEMY_HUD_X + 5;
-    const enemyHpY = ENEMY_HUD_Y + 16;
-    this.enemyHpBg = this.add.rectangle(enemyHpX, enemyHpY, HP_BAR_W, HP_BAR_H, 0x555555);
-    this.enemyHpBg.setOrigin(0, 0);
-    this.enemyHpBg.setDepth(4);
-    this.enemyHpBar = this.add.rectangle(enemyHpX, enemyHpY, HP_BAR_W, HP_BAR_H, 0x44cc44);
-    this.enemyHpBar.setOrigin(0, 0);
-    this.enemyHpBar.setDepth(4);
-
-    // Player HP bar: inside player panel, after built-in "HP" label
-    const playerHpX = PLAYER_HUD_X + 12;
-    const playerHpY = PLAYER_HUD_Y + 21;
-    this.playerHpBg = this.add.rectangle(playerHpX, playerHpY, PLAYER_HP_BAR_W, HP_BAR_H, 0x555555);
-    this.playerHpBg.setOrigin(0, 0);
-    this.playerHpBg.setDepth(4);
-    this.playerHpBar = this.add.rectangle(
-      playerHpX,
-      playerHpY,
-      PLAYER_HP_BAR_W,
-      HP_BAR_H,
-      0x44cc44,
-    );
-    this.playerHpBar.setOrigin(0, 0);
-    this.playerHpBar.setDepth(4);
+    this.enemyPlate = new BattlePlate(this, "opponent");
+    this.playerPlate = new BattlePlate(this, "player");
+    this.enemyPlate.show(enemy);
+    this.playerPlate.show(player);
 
     // --- Dark Power pips — below player HUD panel, above the party tray ---
     // Player HUD asset ends at PLAYER_HUD_Y + 37 = 82; BOX_Y = 108 with the
@@ -427,11 +299,11 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       this.dpPips.push(pip);
     }
 
-    this.statusIcons = [];
-    this.updateStatusIcons();
-
-    // --- Party tray icons ---
-    this.buildPartyTray();
+    // As upstream, a wild monster has no party to show.
+    this.trays = [new PartyTray(this, "player", this.machine.party)];
+    if (!this.machine.isWild) {
+      this.trays.push(new PartyTray(this, "opponent", this.machine.enemyParty));
+    }
 
     // --- Two-panel bottom bar ---
     // Left panel: prompt/message area (154×36, bottom-left).
@@ -540,9 +412,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.listenForKeys();
 
     this.setMenuMode("hidden");
-    this.updateHpBars();
     this.updateDpPips();
-    this.updateNameLabels();
 
     // Start combat
     playMusic("music_battle_loop", { level: "battle" });
@@ -564,6 +434,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
       variables.set("run_attempts", String(this.machine.runAttempts));
       if (this.machine.outcome === "fled") variables.set("battle_last_result", "run");
     });
+  }
+
+  private addStanding(x: number, feet: number, texture: string, frame: number) {
+    return this.add.image(x, feet, texture, frame).setOrigin(0.5, 1);
   }
 
   private listenForKeys() {
@@ -604,7 +478,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   debugSetEnemyHp(hp: number): void {
     this.machine.enemy.currentHp = Math.max(0, Math.min(hp, this.machine.enemy.maxHp));
-    this.updateHpBars();
+    this.enemyPlate.show(this.machine.enemy);
   }
 
   /**
@@ -1116,85 +990,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.scene.launch("BagScene", { battle });
   }
 
-  // --- HP / DP / Labels ---
-
-  private updateNameLabels() {
-    const p = this.machine.player;
-    const e = this.machine.enemy;
-    this.playerNameText.setText(`${p.nameWithSign} Lv${p.level}`);
-    this.enemyNameText.setText(`${e.nameWithSign} Lv${e.level}`);
-    fitPlate(this.enemyHudPanel, this.enemyNameText, 8);
-    fitPlate(this.playerHudPanel, this.playerNameText, 5);
-  }
-
-  /** The picture behind a name. It can grow at column 18, where all its columns are the same. */
-  private addPlate(x: number, y: number, texture: string) {
-    const { width, height } = this.textures.getFrame(texture);
-    return this.add.nineslice(x, y, texture, undefined, width, height, 18, width - 20);
-  }
-
-  /** Beside the health bar, as upstream, but after it. */
-  private updateStatusIcons() {
-    for (const icon of this.statusIcons) icon.destroy();
-    const { player, enemy } = this.machine;
-    const places: [Monster, number, number][] = [
-      [enemy, ENEMY_HUD_X + 5 + HP_BAR_W + 4, ENEMY_HUD_Y + 14],
-      [player, PLAYER_HUD_X + 12 + PLAYER_HP_BAR_W + 4, PLAYER_HUD_Y + 18],
-    ];
-    this.statusIcons = places.flatMap(([{ status }, x, y]) =>
-      status ? [addStatusIcon(this, x, y, status.slug).setDepth(5)] : [],
-    );
-  }
-
-  private updateHpBars() {
-    const pRatio = this.machine.player.currentHp / this.machine.player.maxHp;
-    const eRatio = this.machine.enemy.currentHp / this.machine.enemy.maxHp;
-    this.playerHpBar.setScale(Math.max(0, pRatio), 1);
-    this.enemyHpBar.setScale(Math.max(0, eRatio), 1);
-    this.playerHpBar.setFillStyle(this.hpColor(pRatio));
-    this.enemyHpBar.setFillStyle(this.hpColor(eRatio));
-  }
-
-  /**
-   * STORY-0233: tween the HP bars toward the current model HP over ~500 ms
-   * with an out-quint ease (upstream uses the same easing at 0.7 s for
-   * `animate_hp` in combat_animations.py:293-305). Called after an
-   * event's `apply` closure has mutated `currentHp`, so the tween
-   * animates from the previous on-screen value to the freshly-mutated one.
-   * Snap any in-flight tween before kicking the new one so multiple
-   * back-to-back hits don't queue up overlapping animations.
-   */
-  private tweenHpBars() {
-    const pRatio = Math.max(0, this.machine.player.currentHp / this.machine.player.maxHp);
-    const eRatio = Math.max(0, this.machine.enemy.currentHp / this.machine.enemy.maxHp);
-    this.tweens.killTweensOf([this.playerHpBar, this.enemyHpBar]);
-    this.tweens.add({
-      targets: this.playerHpBar,
-      scaleX: pRatio,
-      duration: 500,
-      ease: "Quint.easeOut",
-      onUpdate: () => {
-        const ratio = this.playerHpBar.scaleX;
-        this.playerHpBar.setFillStyle(this.hpColor(ratio));
-      },
-    });
-    this.tweens.add({
-      targets: this.enemyHpBar,
-      scaleX: eRatio,
-      duration: 500,
-      ease: "Quint.easeOut",
-      onUpdate: () => {
-        const ratio = this.enemyHpBar.scaleX;
-        this.enemyHpBar.setFillStyle(this.hpColor(ratio));
-      },
-    });
-  }
-
-  private hpColor(ratio: number): number {
-    if (ratio > 0.5) return 0x44cc44;
-    if (ratio > 0.2) return 0xcccc44;
-    return 0xcc4444;
-  }
+  // --- Dark Power ---
 
   private updateDpPips() {
     for (let i = 0; i < this.dpPips.length; i++) {
@@ -1204,86 +1000,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.dpPips[i].setFillStyle(0x332244);
       }
     }
-  }
-
-  private buildPartyTray() {
-    // Clean up existing icons
-    for (const icon of this.enemyPartyIcons) icon.destroy();
-    for (const icon of this.playerPartyIcons) icon.destroy();
-    this.enemyPartyIcons = [];
-    this.playerPartyIcons = [];
-
-    const ICON_SIZE = 7;
-    const ICON_GAP = 2;
-    const MAX_PARTY = 6;
-
-    // Enemy party tray — below enemy HUD
-    const enemyTrayX = ENEMY_HUD_X + 5;
-    const enemyTrayY = ENEMY_HUD_Y + 32;
-    const enemyParty = this.machine.enemyParty;
-    for (let i = 0; i < MAX_PARTY; i++) {
-      let iconKey: string;
-      if (i < enemyParty.length) {
-        iconKey = enemyParty[i].fainted ? "party-faint" : "party-alive";
-      } else {
-        iconKey = "party-empty";
-      }
-      const icon = this.add.image(enemyTrayX + i * (ICON_SIZE + ICON_GAP), enemyTrayY, iconKey);
-      icon.setOrigin(0, 0);
-      icon.setDepth(4);
-      this.enemyPartyIcons.push(icon);
-    }
-
-    // Player party tray — below DP pips
-    const playerTrayX = PLAYER_HUD_X + 8;
-    const playerTrayY = PLAYER_HUD_Y + 47;
-    const playerParty = this.machine.party;
-    for (let i = 0; i < MAX_PARTY; i++) {
-      let iconKey: string;
-      if (i < playerParty.length) {
-        iconKey = playerParty[i].fainted ? "party-faint" : "party-alive";
-      } else {
-        iconKey = "party-empty";
-      }
-      const icon = this.add.image(playerTrayX + i * (ICON_SIZE + ICON_GAP), playerTrayY, iconKey);
-      icon.setOrigin(0, 0);
-      icon.setDepth(4);
-      this.playerPartyIcons.push(icon);
-    }
-  }
-
-  private updatePartyTray() {
-    const MAX_PARTY = 6;
-    const playerParty = this.machine.party;
-    for (let i = 0; i < MAX_PARTY; i++) {
-      const icon = this.playerPartyIcons[i];
-      if (!icon) continue;
-      if (i < playerParty.length) {
-        icon.setTexture(playerParty[i].fainted ? "party-faint" : "party-alive");
-      } else {
-        icon.setTexture("party-empty");
-      }
-    }
-    const enemyParty = this.machine.enemyParty;
-    for (let i = 0; i < MAX_PARTY; i++) {
-      const icon = this.enemyPartyIcons[i];
-      if (!icon) continue;
-      if (i < enemyParty.length) {
-        icon.setTexture(enemyParty[i].fainted ? "party-faint" : "party-alive");
-      } else {
-        icon.setTexture("party-empty");
-      }
-    }
-  }
-
-  private updatePlayerSprite() {
-    const texture = `${this.machine.player.slug}-battle`;
-    this.playerSprite.setTexture(texture, 1); // back view = frame 1
-  }
-
-  private updateEnemySprite() {
-    const texture = `${this.machine.enemy.slug}-battle`;
-    this.enemySprite.setTexture(texture, 0); // front view = frame 0
   }
 
   // --- Recharge ---
@@ -1331,7 +1047,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
   private processNextEvent() {
     if (this.eventQueue.length === 0) {
       this.processing = false;
-      this.updateHpBars();
       if (this.machine.isWatched && this.machine.state === "DECISION") {
         this.queueEvents(this.machine.watchTurn());
       } else if (this.machine.state === "DECISION") {
@@ -1383,24 +1098,59 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   /** Run the event's change and show it, together with its text. */
   private showEvent(event: CombatEvent) {
+    // The plate of a fallen monster stays until its text is over.
+    this.hidePlatesOfGone();
     event.apply?.();
     this.playEventAudio(event);
-    if (event.type === "level_up") this.updateNameLabels();
-    this.updateStatusIcons();
-    this.playerSprite.setVisible(!this.machine.player.isHidden);
-    this.enemySprite.setVisible(!this.machine.enemy.isHidden);
-    if (event.message === "") return;
-    this.messageText.setText(event.message);
-    this.tweenHpBars();
-    this.updateDpPips();
+    const { player, enemy } = this.machine;
+    this.playerSprite.setVisible(!player.isHidden);
+    this.enemySprite.setVisible(!enemy.isHidden);
     if (event.type === "swap_in") {
       // As upstream, each opponent counts as seen when it comes out.
       this.markEnemySeen();
-      this.updatePlayerSprite();
-      this.updateEnemySprite();
-      this.updateNameLabels();
+      this.showFighters();
     }
-    if (event.type === "faint" || event.type === "swap_in") this.updatePartyTray();
+    if (event.type === "faint") {
+      if (player.fainted) this.leave(player, this.playerSprite, -LEAVE_BY);
+      if (enemy.fainted) this.leave(enemy, this.enemySprite, LEAVE_BY);
+    }
+    if (event.type === "faint" || event.type === "swap_in") {
+      for (const tray of this.trays) tray.update();
+    }
+    this.playerPlate.follow(player);
+    this.enemyPlate.follow(enemy);
+    if (event.message === "") return;
+    this.messageText.setText(event.message);
+    this.updateDpPips();
+  }
+
+  /** Puts the monsters in place that stand in battle now. */
+  private showFighters() {
+    const { player, enemy } = this.machine;
+    // An item can bring one back.
+    for (const monster of [player, enemy]) if (!monster.fainted) this.gone.delete(monster);
+    if (!this.gone.has(player)) {
+      this.tweens.killTweensOf(this.playerSprite);
+      this.playerSprite.setTexture(`${player.slug}-battle`, 1).setX(OURS.x);
+      this.playerPlate.show(player);
+    }
+    if (!this.gone.has(enemy)) {
+      this.tweens.killTweensOf(this.enemySprite);
+      this.enemySprite.setTexture(`${enemy.slug}-battle`, 0).setX(ENEMY.x);
+      this.enemyPlate.show(enemy);
+    }
+  }
+
+  private leave(monster: Monster, sprite: Phaser.GameObjects.Image, by: number) {
+    if (this.gone.has(monster)) return;
+    this.gone.add(monster);
+    this.tweens.add({ targets: sprite, x: sprite.x + by, duration: LEAVE_MS, ease: "Quad.easeIn" });
+  }
+
+  private hidePlatesOfGone() {
+    const { player, enemy } = this.machine;
+    if (this.gone.has(player)) this.playerPlate.hide();
+    if (this.gone.has(enemy)) this.enemyPlate.hide();
   }
 
   private markEnemySeen() {
@@ -1409,7 +1159,6 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
 
   /** The battle goes on when the player closes the summary. */
   private showLevelUp({ monster, summary }: NonNullable<CombatEvent["levelUp"]>) {
-    this.tweenHpBars();
     // This scene goes on below the summary, and would take its keys.
     this.stopKeys();
     this.scene.launch("LevelUpPopupScene", {
@@ -1471,14 +1220,14 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     this.captureShakeIndex = 0;
 
     // Create ball at player position
-    const ball = this.add.image(PLAYER_SPRITE_X, PLAYER_SPRITE_Y - 20, texture);
+    const ball = this.add.image(OURS.x, OURS.feet - 46, texture);
     ball.setScale(0.5);
     ball.setDepth(10);
     this.captureBall = ball;
 
     // Arc throw from player to enemy
-    const targetX = ENEMY_SPRITE_X;
-    const targetY = ENEMY_SPRITE_Y - 10;
+    const targetX = ENEMY.x;
+    const targetY = ENEMY.feet - 34;
     const midY = Math.min(ball.y, targetY) - 50; // arc peak
 
     this.tweens.add({
@@ -1507,7 +1256,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
             // Ball drops to the island, above the HUD
             this.tweens.add({
               targets: ball,
-              y: ENEMY_SPRITE_Y - 14,
+              y: ENEMY.feet - 28,
               duration: 300,
               ease: "Bounce.easeOut",
               onComplete: () => {
@@ -1579,6 +1328,8 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
           duration: 400,
           onComplete: () => {
             flash.destroy();
+            this.gone.add(this.machine.enemy);
+            this.enemyPlate.hide();
             this.time.delayedCall(500, onComplete);
           },
         });
@@ -1603,7 +1354,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
 
     // Monster reappears
-    const origScale = SPRITE_SCALE * 0.85;
+    const origScale = 1;
     this.enemySprite.setScale(0);
     this.enemySprite.setAlpha(1);
     this.tweens.add({

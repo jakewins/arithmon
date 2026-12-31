@@ -726,6 +726,7 @@ export class CombatMachine {
 
     const lines: string[] = [];
     const summaries: CombatEvent[] = [];
+    const gains: (() => void)[] = [];
     for (const winner of winners) {
       const xp = experienceFor(loser, winner, winners.length);
       const { gained, levelUps, summary } = previewWin(winner, loser, xp);
@@ -736,25 +737,29 @@ export class CombatMachine {
         type: "level_up",
         message: "",
         levelUp: summary ? { monster: winner, summary } : undefined,
-        apply: () => {
-          winner.trainAgainst(loser);
-          if (winner.addXp(gained).summary) winner.hasNewLevel = true;
-          winner.changeBond(BOND_FOR_WIN);
-          debugBridge.emit("xp_gained", { monster: winner.slug, xp });
-          for (const { newLevel, newMoves, oldStats, newStats } of levelUps) {
-            const level = { monster: winner.slug, level: newLevel, oldStats, newStats };
-            debugBridge.emit("level_up", level);
-            for (const { slug } of newMoves) {
-              debugBridge.emit("move_learned", { monster: winner.slug, move: slug });
-            }
+      });
+      gains.push(() => {
+        winner.trainAgainst(loser);
+        if (winner.addXp(gained).summary) winner.hasNewLevel = true;
+        winner.changeBond(BOND_FOR_WIN);
+        debugBridge.emit("xp_gained", { monster: winner.slug, xp });
+        for (const { newLevel, newMoves, oldStats, newStats } of levelUps) {
+          const level = { monster: winner.slug, level: newLevel, oldStats, newStats };
+          debugBridge.emit("level_up", level);
+          for (const { slug } of newMoves) {
+            debugBridge.emit("move_learned", { monster: winner.slug, move: slug });
           }
-        },
+        }
       });
     }
     // Upstream tells all in one text. Our box holds three lines.
+    const pages: CombatEvent[] = [];
     for (let i = 0; i < lines.length; i += 3) {
-      events.push({ type: "xp_gain", message: lines.slice(i, i + 3).join("\n") });
+      pages.push({ type: "xp_gain", message: lines.slice(i, i + 3).join("\n") });
     }
+    // The bar fills and the level changes with the text, as upstream.
+    pages[0].apply = () => gains.forEach((gain) => gain());
+    events.push(...pages);
     // Not with `tell`: nothing else in this turn depends on it.
     events.push(...summaries);
   }
