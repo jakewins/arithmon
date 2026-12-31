@@ -132,11 +132,6 @@ function leaveNimrod(
   saved: SavedLocation,
   { player: { gameVariables }, battleResults }: GameSession,
 ): SavedLocation {
-  // The monk lets nobody into the dojo without the pass. The first dojo had no fights, and could be entered at once.
-  if (saved.mapKey.startsWith("spyder_dojo") && !inventory.has("dojo_pass")) {
-    return FLOWER_CITY_CLINIC;
-  }
-
   const { mapKey, tileX: x, tileY: y } = saved;
   const isInNimrod = mapKey.startsWith("spyder_nimrod_");
   if (!isInNimrod && !BEHIND_NIMROD.includes(mapKey)) return saved;
@@ -156,6 +151,10 @@ export function leaveClosedParts(saved: SavedLocation, session: GameSession): Sa
   const { player, battleResults } = session;
   const { gameVariables, inventory } = player;
   const { mapKey, tileX: x, tileY: y } = saved;
+  // The monk lets nobody into the dojo without the pass. The first dojo had no fights, and could be entered at once.
+  if (mapKey.startsWith("spyder_dojo") && !inventory.has("dojo_pass")) {
+    return FLOWER_CITY_CLINIC;
+  }
   if (mapKey !== FLOWER_CITY_CLINIC.mapKey) {
     return leaveOldMansion(leaveNimrod(saved, session), battleResults);
   }
