@@ -348,18 +348,6 @@ events:
       - not variable_set route6rigel:yes
     actions:
       - create_npc spyder_route6_rigel,28,16
-  Talk Rigel:
-    x: 28
-    y: 15
-    behav:
-      - talk spyder_route6_rigel
-    conditions:
-      - not battle_outcome player,won,spyder_route6_rigel
-    actions:
-      - char_talk spyder_route6_rigel,pre_battle
-      - add_monster ignibus,30,spyder_route6_rigel,5,10
-      - start_battle player,spyder_route6_rigel
-      - char_talk spyder_route6_rigel,post_battle_lose
   Create Gunner:
     x: 30
     y: 17
@@ -369,20 +357,6 @@ events:
     actions:
       - create_npc spyder_route6_gunner,30,17
       - char_face spyder_route6_gunner,up
-  Talk Gunner:
-    x: 29
-    y: 17
-    behav:
-      - talk spyder_route6_gunner
-    conditions:
-      - not battle_outcome player,won,spyder_route6_gunner
-    actions:
-      - char_talk spyder_route6_gunner,pre_battle
-      - add_monster enduros,20,spyder_route6_gunner,5,10
-      - add_monster viviteel,20,spyder_route6_gunner,5,10
-      - start_battle player,spyder_route6_gunner
-      - char_talk spyder_route6_gunner,post_battle_lose
-      - pathfind spyder_route6_gunner,28,17
   Teleport to Candy Town (8):
     x: 33
     y: 19
@@ -401,14 +375,6 @@ events:
     actions:
       - transition_teleport player,spyder_candy_town.tmx,34,0,0.3
       - char_face player,down
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is grass
-    actions:
-      - set_environment grass
   Environment Night:
     x: 2
     y: 0
@@ -501,33 +467,6 @@ events:
       - add_monster noctula,20,spyder_route6_mungo,5,10
       - start_battle player,spyder_route6_mungo
       - char_talk spyder_route6_mungo,post_battle_lose
-  Billie1:
-    x: 3
-    y: 11
-    height: 5
-    conditions:
-      - not variable_set route6billie:yes
-      - is char_at player
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_billie,0,14
-      - pathfind_to_char player,spyder_billie
-      - unlock_controls
-      - translated_dialog spyder_route6_billie1
-      - add_monster billie_choice,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,male
-      - add_monster eyesore,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - add_monster cardiwing,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - add_monster viviphyta,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,male
-      - start_battle player,spyder_billie
-      - translated_dialog spyder_route6_billie2
-      - pathfind spyder_billie,16,4
-      - remove_npc spyder_billie
-      - set_variable route6billie:yes
   Teleport to Tunnel 1:
     x: 0
     y: 9
@@ -546,35 +485,6 @@ events:
     actions:
       - transition_teleport player,spyder_tunnel.tmx,19,30,0.3
       - char_face player,left
-  Billie2:
-    x: 3
-    y: 8
-    height: 3
-    conditions:
-      - not variable_set route6billie:yes
-      - is char_at player
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_billie,4,3
-      - pathfind spyder_billie,4,8
-      - unlock_controls
-      - char_face spyder_billie,down
-      - char_face player,up
-      - translated_dialog spyder_route6_billie1
-      - add_monster billie_choice,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,male
-      - add_monster eyesore,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - add_monster cardiwing,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,female
-      - add_monster viviphyta,35,spyder_billie,5,10
-      - set_monster_attribute add_monster,gender,male
-      - start_battle player,spyder_billie
-      - translated_dialog spyder_route6_billie2
-      - pathfind spyder_billie,16,4
-      - remove_npc spyder_billie
-      - set_variable route6billie:yes
   Post Talk Maxwell:
     x: 11
     y: 5
@@ -638,3 +548,116 @@ events:
       - is battle_outcome player,won,spyder_route6_blair
     actions:
       - char_talk spyder_route6_blair,post_battle_lose
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz
+  Billie1:
+    x: 3
+    y: 11
+    height: 5
+    conditions:
+      - not variable_set route6billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,0,14
+      - pathfind_to_char player,spyder_billie
+      - unlock_controls
+      - translated_dialog spyder_route6_billie1
+      - add_monster billie_choice,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster eyesore,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster cardiwing,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - set_variable route6billie:yes
+      - translated_dialog spyder_route6_billie2
+      - pathfind spyder_billie,16,4
+      - remove_npc spyder_billie
+  Billie2:
+    x: 3
+    y: 8
+    height: 3
+    conditions:
+      - not variable_set route6billie:yes
+      - is char_at player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,4,3
+      - pathfind spyder_billie,4,8
+      - unlock_controls
+      - char_face spyder_billie,down
+      - char_face player,up
+      - translated_dialog spyder_route6_billie1
+      - add_monster billie_choice,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - add_monster eyesore,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster cardiwing,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,female
+      - add_monster viviphyta,35,spyder_billie,5,10
+      - set_monster_attribute add_monster,gender,male
+      - start_battle player,spyder_billie
+      - set_variable route6billie:yes
+      - translated_dialog spyder_route6_billie2
+      - pathfind spyder_billie,16,4
+      - remove_npc spyder_billie
+  Talk Rigel:
+    x: 28
+    y: 15
+    behav:
+      - talk spyder_route6_rigel
+    conditions:
+      - not battle_outcome player,won,spyder_route6_rigel
+    actions:
+      - char_talk spyder_route6_rigel,pre_battle
+      - add_monster ignibus,30,spyder_route6_rigel,5,10
+      - start_battle player,spyder_route6_rigel
+      - char_talk spyder_route6_rigel,post_battle_lose
+  Post Talk Rigel:
+    x: 28
+    y: 15
+    behav:
+      - talk spyder_route6_rigel
+    conditions:
+      - is battle_outcome player,won,spyder_route6_rigel
+    actions:
+      - char_talk spyder_route6_rigel,post_battle_lose
+  Talk Gunner:
+    x: 29
+    y: 17
+    behav:
+      - talk spyder_route6_gunner
+    conditions:
+      - not battle_outcome player,won,spyder_route6_gunner
+    actions:
+      - char_talk spyder_route6_gunner,pre_battle
+      - add_monster enduros,20,spyder_route6_gunner,5,10
+      - add_monster viviteel,20,spyder_route6_gunner,5,10
+      - start_battle player,spyder_route6_gunner
+      - char_talk spyder_route6_gunner,post_battle_lose
+      - pathfind spyder_route6_gunner,28,17
+  Post Talk Gunner:
+    x: 29
+    y: 17
+    behav:
+      - talk spyder_route6_gunner
+    conditions:
+      - is battle_outcome player,won,spyder_route6_gunner
+    actions:
+      - char_talk spyder_route6_gunner,post_battle_lose

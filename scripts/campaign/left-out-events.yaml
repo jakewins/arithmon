@@ -1690,6 +1690,136 @@ spyder_scoop4:
         actions:
           - translated_dialog spyder_scoop_weaver2
 
+spyder_route6:
+  Environment Day:
+    because: "This event is upstream's. With it comes the town's tune, as in the tunnel: upstream's map asks for none, so the battle's goes on until the player leaves."
+    instead:
+      Environment Day:
+        x: 1
+        y: 0
+        conditions:
+          - not time_is stage_of_day,equals,night
+          - not environment_is grass
+        actions:
+          - set_environment grass
+      Play Music:
+        conditions:
+          - not music_playing music_18_nighttide_waltz
+        actions:
+          - play_music music_18_nighttide_waltz
+  Billie1:
+    because: &left "Upstream notes the win only after Billie has walked away, so whoever saves or leaves before that has to fight again."
+    instead:
+      Billie1:
+        x: 3
+        y: 11
+        height: 5
+        conditions:
+          - not variable_set route6billie:yes
+          - is char_at player
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_billie,0,14
+          - pathfind_to_char player,spyder_billie
+          - unlock_controls
+          - translated_dialog spyder_route6_billie1
+          - add_monster billie_choice,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - add_monster eyesore,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster cardiwing,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster viviphyta,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - start_battle player,spyder_billie
+          - set_variable route6billie:yes
+          - translated_dialog spyder_route6_billie2
+          - pathfind spyder_billie,16,4
+          - remove_npc spyder_billie
+  Billie2:
+    because: *left
+    instead:
+      Billie2:
+        x: 3
+        y: 8
+        height: 3
+        conditions:
+          - not variable_set route6billie:yes
+          - is char_at player
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_billie,4,3
+          - pathfind spyder_billie,4,8
+          - unlock_controls
+          - char_face spyder_billie,down
+          - char_face player,up
+          - translated_dialog spyder_route6_billie1
+          - add_monster billie_choice,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - add_monster eyesore,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster cardiwing,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,female
+          - add_monster viviphyta,35,spyder_billie,5,10
+          - set_monster_attribute add_monster,gender,male
+          - start_battle player,spyder_billie
+          - set_variable route6billie:yes
+          - translated_dialog spyder_route6_billie2
+          - pathfind spyder_billie,16,4
+          - remove_npc spyder_billie
+  Talk Rigel:
+    because: &again "Upstream's Rigel and Gunner say nothing any more after the battle. Ours say their second text again, as the other seven do."
+    instead:
+      Talk Rigel:
+        x: 28
+        y: 15
+        behav:
+          - talk spyder_route6_rigel
+        conditions:
+          - not battle_outcome player,won,spyder_route6_rigel
+        actions:
+          - char_talk spyder_route6_rigel,pre_battle
+          - add_monster ignibus,30,spyder_route6_rigel,5,10
+          - start_battle player,spyder_route6_rigel
+          - char_talk spyder_route6_rigel,post_battle_lose
+      Post Talk Rigel:
+        x: 28
+        y: 15
+        behav:
+          - talk spyder_route6_rigel
+        conditions:
+          - is battle_outcome player,won,spyder_route6_rigel
+        actions:
+          - char_talk spyder_route6_rigel,post_battle_lose
+  Talk Gunner:
+    because: *again
+    instead:
+      Talk Gunner:
+        x: 29
+        y: 17
+        behav:
+          - talk spyder_route6_gunner
+        conditions:
+          - not battle_outcome player,won,spyder_route6_gunner
+        actions:
+          - char_talk spyder_route6_gunner,pre_battle
+          - add_monster enduros,20,spyder_route6_gunner,5,10
+          - add_monster viviteel,20,spyder_route6_gunner,5,10
+          - start_battle player,spyder_route6_gunner
+          - char_talk spyder_route6_gunner,post_battle_lose
+          - pathfind spyder_route6_gunner,28,17
+      Post Talk Gunner:
+        x: 29
+        y: 17
+        behav:
+          - talk spyder_route6_gunner
+        conditions:
+          - is battle_outcome player,won,spyder_route6_gunner
+        actions:
+          - char_talk spyder_route6_gunner,post_battle_lose
+
 spyder_candy_town:
   Entry Candy:
     because: &seizure "All of the seizure works since STORY-0281, but nobody has played it here. Until the town's story has, no enforcer may take a monster."

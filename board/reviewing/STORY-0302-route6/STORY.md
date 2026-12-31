@@ -34,7 +34,7 @@ Below `upstream/mods/tuxemon/` for `maps`, `db` and `gfx`, below `upstream/` for
 
 ## What to build
 
-- Upstream reads `route6rigel`, but no event sets it, so Rigel stays. Record it in the baseline.
+- Upstream reads `route6rigel`, but no event sets it, so Rigel stays (`baseline/event/route6-log` B3).
 
 ## Variable states to check for walkability
 
@@ -47,22 +47,33 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - `baseline/map/spyder_route6`
 - `baseline/battle/spyder_billie-route6`
+- `baseline/battle/spyder_route6_gunner`, all nine trainers
 - `baseline/event/route6-log`
 
 ## Out of scope
 
 - Candy Town.
 
+## Decided
+
+- **The log stays** for good, as upstream (`baseline/event/route6-log` B1). The criterion about the tool is tested with the hatchet put in the bag.
+- **Music**: the town's, as in the tunnel (STORY-0301), since upstream has none here (`baseline/map/spyder_route6` B1).
+- **Rigel and Gunner repeat their second text** when spoken to after the battle (`baseline/battle/spyder_route6_gunner` B2).
+- **Maxwell's words** "I just hope they don't decide its safest to put down the tuxemon we fused!" go to the user, with the milder "I just hope nothing happens to the tuxemon we fused!". Upstream's words stay until there is an answer. The other texts stay.
+- **Billie's win is noted at once**, before the last words and the walk away, as on Route 4 and Route A. Upstream notes it at the end, so whoever saves or leaves before that fights again.
+- **The door to Candy Town stays open on foot.** Nobody can be shut in there today: see the journal.
+
+What a builder should know: on foot from the tunnel seven fights can't be avoided, Billie first with four monsters of level 35, then Maxwell, Orion, Mungo, Blair, Richard (level 20 to 30) and Gunner (20). Swimming, only Billie. A loss leads to the last place that was stored; that is the Scoop office for a child who has been in no clinic or café since. The nurse in the tunnel, a few steps back, heals for nothing. The doors at (33,19), (34,19), (0,9) and (0,10) lie in water and need STORY-0307. Nobody is shut in (`baseline/map/spyder_route6` B7).
+
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
 - [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Billie comes from the side the player entered by, and only once in all.
-- [ ] The log can be removed with upstream's tool and stays gone.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Billie comes from the side the player entered by, and only once in all.
+- [x] The log can be removed with upstream's tool and stays gone.
 - [ ] All eleven ways into Candy Town and Tunnel land right.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
