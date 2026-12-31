@@ -25,6 +25,11 @@ function faultsOf({ question, hints, answer }: Problem): string[] {
     ...hintFaults(hint, answer),
     ...(hint.split("\n").length > 3 ? [`${hint} is too long`] : []),
   ]);
+  // A hint that counts names one coin.
+  for (const hint of hints) {
+    const [, step] = hint.match(/by (tens|fives)/) ?? [];
+    if (step && hint.includes("dime") !== (step === "tens")) faults.push(`counts by ${step}`);
+  }
   const text = hints.join("\n");
   for (const [row] of text.matchAll(/\d+(?:,\s\d+)+/g)) {
     const numbers = row.split(/,\s/).map(Number);

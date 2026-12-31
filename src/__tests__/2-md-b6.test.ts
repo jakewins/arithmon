@@ -19,12 +19,14 @@ function shareOf(isIncluded: (problem: Problem) => boolean): number {
   return PROBLEMS.filter(isIncluded).length / PROBLEMS.length;
 }
 
-function faultsOf({ question, variant, hints, answer, line }: Problem): string[] {
+function faultsOf({ question, variant, hints, answer, line, jump }: Problem): string[] {
   const text = hints.join("\n");
   const faults = hints.flatMap((hint) => hintFaults(hint, answer));
   if (!text.includes(`Each small mark is ${line.step}.`)) faults.push("wrong size of the marks");
   const last = variant === "place" ? `= ${answer}.\nThe jump from 0` : `The answer is ${answer}.`;
   if (!hints[hints.length - 1].includes(last)) faults.push("does not end at the answer");
+  const [, landing] = text.match(/It lands at (\d+)/) ?? [];
+  if (landing && Number(landing) !== jump?.to) faults.push("lands at another number");
   const [, label, marks] = text.match(/(\d+)\.\n(?:Then|Go|Count) (\d+) small/) ?? [];
   if (marks && Number(label) + Number(marks) * line.step !== answer) faults.push("counts wrong");
   for (const [, middle] of text.matchAll(/to get to (\d+)/g))

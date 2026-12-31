@@ -499,6 +499,14 @@ const CHECKS: [string, RegExp, (parts: string[], answer: string) => boolean][] =
     /(\d+) (?:hundred|ten)s? (and|take away) (\d+)(?: more)?\s+is (\d+) (?:hundred|ten)/g,
     ([a, word, n, b]) => Number(a) + (word === "and" ? 1 : -1) * Number(n) === Number(b),
   ],
+  // The words before a sum name the numbers in it.
+  ["Take ", /Take (\d+) from (\d+):\n(\d+) - (\d+)/g, ([b, a, c, d]) => a === c && b === d],
+  [
+    "Begin with ",
+    /Begin with the (\d+):\n(\d+) \+ (\d+)/g,
+    ([n, a, b]) => n === a && Number(a) >= Number(b),
+  ],
+  ["ump ", /jump (\d+)[^:]*:\n\d+ [+-] (\d+)/gi, ([jump, n]) => jump === n],
   [" needs ", /(\d+) needs (\d+) more to make (\d+)/g, adds],
   [" more than ", /(\d+) is (\d+) more than (\d+)/g, ([sum, a, b]) => adds([a, b, sum])],
   [
