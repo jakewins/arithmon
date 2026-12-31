@@ -1,9 +1,14 @@
 import { EventEmitter } from "node:events";
 import type { Scene } from "phaser";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { onKeyPress, onMenuKey, type MenuKey } from "../game/ui/keys";
 
 const CODES = { DOWN: 40, SPACE: 32, Z: 90, ESC: 27, A: 65 };
+
+vi.useFakeTimers({ toFake: ["performance"] });
+beforeEach(() => {
+  vi.advanceTimersByTime(1000); // The game remembers its last ignored key from one test to the next.
+});
 
 /** Sends key events as Phaser does: within one frame, each new event brings the earlier ones again. */
 class FakeKeyboard {
@@ -55,6 +60,17 @@ describe("onMenuKey", () => {
     }
   });
 
+  it("counts each choice and each way back, if there is a picture in between", () => {
+    const keyboard = new FakeKeyboard();
+    const got: MenuKey[] = [];
+    keyboard.addScene((scene) => onMenuKey(scene, (key) => got.push(key)));
+    for (const press of ["SPACE", "Z", "ESC"] as const) {
+      keyboard.press(press);
+      keyboard.nextFrame();
+    }
+    expect(got).toEqual(["confirm", "confirm", "back"]);
+  });
+
   it("hears nothing after a press closes the screen", () => {
     const keyboard = new FakeKeyboard();
     let potions = 9;
@@ -103,6 +119,21 @@ describe("onMenuKey", () => {
     expect(opened).toBe(2);
   });
 
+  it("ignores ENTER just after an arrow that came before the menu was drawn", () => {
+    const keyboard = new FakeKeyboard();
+    const got: MenuKey[] = [];
+    onMenuKey(keyboard.addUndrawnScene(), (key) => got.push(key));
+    keyboard.press("DOWN");
+    keyboard.nextFrame();
+    vi.advanceTimersByTime(200);
+    keyboard.press("SPACE");
+    expect(got).toEqual([]);
+    vi.advanceTimersByTime(150);
+    keyboard.press("DOWN");
+    keyboard.press("SPACE");
+    expect(got).toEqual(["down", "confirm"]);
+  });
+
   it("ignores the repeats of a held key", () => {
     const keyboard = new FakeKeyboard();
     const got: MenuKey[] = [];
@@ -114,6 +145,19 @@ describe("onMenuKey", () => {
 });
 
 describe("onKeyPress", () => {
+  it("waits again after each press that comes too early", () => {
+    const keyboard = new FakeKeyboard();
+    const got: number[] = [];
+    const wait = (screen: Scene) => onKeyPress(screen, ({ timeStamp }) => got.push(timeStamp), 300);
+    keyboard.addScene(wait);
+    // Three quick taps, then a child who has read.
+    for (const ms of [200, 200, 200, 350]) {
+      vi.advanceTimersByTime(ms);
+      keyboard.press("SPACE");
+    }
+    expect(got).toEqual([performance.now()]);
+  });
+
   it("passes on repeats, once each", () => {
     const keyboard = new FakeKeyboard();
     const got: boolean[] = [];

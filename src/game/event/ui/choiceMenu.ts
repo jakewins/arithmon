@@ -1,6 +1,6 @@
 import { playSound } from "../../audio";
 import { SCREEN_W, SCREEN_H } from "../../screen";
-import { ArrowRepeat, ignoreKeysUntilDrawn, isTooEarly } from "../../ui/keys";
+import { ArrowRepeat, ignoreKeysUntilDrawn, isTooEarly, loseArrow } from "../../ui/keys";
 import { LETTER, OPENING_TIME, openingSize, openingStep, WindowCanvas } from "./window";
 
 // Sizes from upstream/tuxemon/states/choice_state.py and menu/theme.py, for the 256x144 screen.
@@ -57,6 +57,7 @@ export class ChoiceMenu {
   update(dt: number, hasFocus: boolean, confirmPressed: boolean): void {
     const presses = this.presses.splice(0);
     if (this.openFor < OPENING_TIME) {
+      if (presses.includes("up") || presses.includes("down")) loseArrow();
       this.openFor += openingStep(this.scene, dt);
       if (this.openFor >= OPENING_TIME) ignoreKeysUntilDrawn(this.scene);
     } else if (hasFocus) {

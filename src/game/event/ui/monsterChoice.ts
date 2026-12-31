@@ -2,7 +2,14 @@ import { debugBridge } from "../../debug";
 import { t } from "../../i18n";
 import { MONSTERS } from "../../data/monsters";
 import { SCREEN_H, SCREEN_W } from "../../screen";
-import { ARROW_KEYS, ignoreKeysUntilDrawn, KeyHold, onMenuKey, type MenuKey } from "../../ui/keys";
+import {
+  ARROW_KEYS,
+  ignoreKeysUntilDrawn,
+  KeyHold,
+  loseArrow,
+  onMenuKey,
+  type MenuKey,
+} from "../../ui/keys";
 import type { Direction } from "../types";
 import { OPENING_TIME, openingSize, openingStep, WindowCanvas, type Rect } from "./window";
 
@@ -76,7 +83,11 @@ export class MonsterChoice {
   }
 
   private press(key: MenuKey): void {
-    if (this.result !== undefined || this.openFor < OPENING_TIME) return;
+    if (this.result !== undefined) return;
+    if (this.openFor < OPENING_TIME) {
+      if (key !== "confirm" && key !== "back") loseArrow();
+      return;
+    }
     switch (key) {
       case "back":
         return;

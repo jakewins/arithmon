@@ -5,7 +5,7 @@
  *
  * In a slow frame a key can arrive after a menu opened and before it is drawn. This check sends ENTER
  * in just that moment, when each menu opens. Nothing in the menu may be chosen.
- * It also holds the key of RECHARGE down, taps twice on RECHARGE and on a hint, types a name in one
+ * It also holds the key of RECHARGE down, taps three times on RECHARGE and on a hint, types a name in one
  * frame, opens a question in slow frames, and walks up to a question with an arrow held.
  */
 import type { Page } from "@playwright/test";
@@ -98,6 +98,39 @@ const HELD: ProblemWidget[] = [
   { type: "number-line", options: { range: [0, 10], step: 1, labelStep: 5, answer: 4 } },
 ];
 
+/** The first key comes while the window opens, the second when it is open. */
+async function checkQuickDownEnter(page: Page): Promise<void> {
+  const chosen = await page.evaluate(async () => {
+    const bridge = window.A!;
+    const chosenCount = () => bridge.events.filter((e) => e.type === "choice_selected").length;
+    const press = (key: string, keyCode: number) => {
+      for (const type of ["keydown", "keyup"]) {
+        const end = performance.now() + 1; // Phaser drops a second event with the same time.
+        while (performance.now() < end);
+        window.dispatchEvent(new KeyboardEvent(type, { key, keyCode }));
+      }
+    };
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    bridge.clearEvents();
+    const args = ["yes:no", "qa_answer"];
+    (bridge.getActiveScene() as any).eventEngine.runActions("qa", [
+      { type: "translated_dialog_choice", args },
+    ]);
+    while (!bridge.events.some((e) => e.type === "choice_presented")) await wait(5);
+    await wait(120);
+    press("ArrowDown", 40);
+    await wait(150);
+    press("Enter", 13);
+    await wait(300);
+    const afterPair = chosenCount();
+    press("Enter", 13);
+    await wait(300);
+    return [afterPair, chosenCount()];
+  });
+  check("Down, lost while a question opens, takes the quick ENTER with it", chosen[0] === 0);
+  check("the next ENTER answers", chosen[1] === 1);
+}
+
 /** A child who walks up to a question must not go to another answer by accident. */
 async function checkArrowFromWalking(page: Page): Promise<void> {
   const selected = () => read(page, "OverworldScene", `${QUESTION}.selected`);
@@ -157,35 +190,37 @@ async function openProblem(page: Page, widget: ProblemWidget): Promise<void> {
   );
 }
 
-async function checkHeldKey(page: Page, isDoubleTap: boolean): Promise<void> {
+async function checkHeldKey(page: Page, isManyTaps: boolean): Promise<void> {
   for (const widget of HELD) {
     await page.evaluate(() => window.A!.clearEvents());
     await page.keyboard.down("Shift"); // Any key first, so that the game has the focus.
     await page.keyboard.up("Shift");
     await page.keyboard.down("Enter");
     await openProblem(page, widget);
-    if (isDoubleTap) {
+    if (isManyTaps) {
       await page.keyboard.up("Enter");
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(150);
+      await page.keyboard.press("Enter", TAP);
+      await page.waitForTimeout(150);
     }
     for (let i = 0; i < 10; i++) {
       await page.waitForTimeout(40);
-      await page.keyboard.down("Enter"); // A repeat, but the first one of a double tap.
+      await page.keyboard.down("Enter"); // A repeat, but the first one of many taps.
     }
     const whileHeld = await countAnswers(page);
     await page.keyboard.up("Enter");
     await page.keyboard.press("Enter", TAP);
     await page.waitForTimeout(100);
     check(
-      `${widget.type}: ${isDoubleTap ? "a double tap" : "a key from before"} does not answer, a new press does`,
+      `${widget.type}: ${isManyTaps ? "a third quick tap" : "a key from before"} does not answer, a new press does`,
       whileHeld === 0 && (await countAnswers(page)) === 1,
     );
     await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
   }
 }
 
-/** The second tap must not go to what is below the hint. */
-async function checkDoubleTapOnHint(page: Page): Promise<void> {
+/** The next quick taps must not go to what is below the hint. */
+async function checkTapsOnHint(page: Page): Promise<void> {
   const canvas = (await page.locator("canvas").boundingBox())!;
   const clickFirstChoice = async () => {
     const button = "s.children.list.find((o) => o.text === '1').getBounds()";
@@ -204,16 +239,17 @@ async function checkDoubleTapOnHint(page: Page): Promise<void> {
     await waitForTaps(page);
     await page.keyboard.press("h", TAP);
     await page.waitForTimeout(400);
-    await tap();
-    await page.waitForTimeout(150);
-    await tap();
-    const afterDouble = await countAnswers(page);
+    for (let i = 0; i < 3; i++) {
+      await tap();
+      await page.waitForTimeout(150);
+    }
+    const afterThree = await countAnswers(page);
     await waitForTaps(page);
     await tap();
     await page.waitForTimeout(100);
     check(
-      `${name} twice on a hint only closes it, a new tap answers`,
-      afterDouble === 0 && (await countAnswers(page)) === 1,
+      `${name} three times on a hint only closes it, a new tap answers`,
+      afterThree === 0 && (await countAnswers(page)) === 1,
     );
     await page.waitForFunction(() => window.A!.events.some((e) => e.type === "scene_stopped"));
   }
@@ -314,9 +350,10 @@ async function main() {
     await page.waitForTimeout(700);
     await checkName(page);
     await checkArrowFromWalking(page);
+    await checkQuickDownEnter(page);
     await checkHeldKey(page, false);
     await checkHeldKey(page, true);
-    await checkDoubleTapOnHint(page);
+    await checkTapsOnHint(page);
     await page.evaluate(() => window.A!.setMonsterHp(0, 1));
     await page.waitForTimeout(300);
     await checkPauseMenu(page);

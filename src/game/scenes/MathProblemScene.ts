@@ -49,7 +49,7 @@ const HINT_DEPTH = 20;
 
 /**
  * A double tap on RECHARGE, or on an open hint, must not answer the problem. The taps of a child are
- * up to 0.3 s apart, and nobody reads a problem in that time.
+ * up to 0.3 s apart, and nobody reads a problem in that time. Each ignored tap starts the time again.
  */
 const DOUBLE_TAP_MS = 300;
 const ANSWER_KEYS = ["Enter", " ", "z"];
@@ -153,6 +153,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
       this.handleKey(event);
     };
     onKeyPress(this, onKey, DOUBLE_TAP_MS);
+    this.filterTaps();
     this.waitForDoubleTap();
 
     // Feedback text (correct/incorrect). A second line goes above the first.
@@ -177,15 +178,31 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     });
   }
 
-  update() {
-    // This is for taps with a finger or the mouse, not for keys.
-    this.input.enabled = performance.now() >= this.doubleTapEnd;
+  /**
+   * Stops taps with a finger or the mouse before Phaser gets them. It asks when the tap happened, not
+   * when it arrives: in slow frames that is much later.
+   */
+  private filterTaps() {
+    const filter = (event: Event) => {
+      if (event.timeStamp >= this.doubleTapEnd) return;
+      event.stopImmediatePropagation();
+      event.preventDefault(); // Otherwise a touch comes again as a click.
+      this.ignoreTap(event.timeStamp);
+    };
+    const options = { capture: true, passive: false };
+    for (const type of ["touchstart", "mousedown"]) {
+      window.addEventListener(type, filter, options);
+      this.events.once("shutdown", () => window.removeEventListener(type, filter, options));
+    }
+  }
+
+  private ignoreTap(time: number) {
+    this.doubleTapEnd = Math.max(this.doubleTapEnd, time + DOUBLE_TAP_MS);
   }
 
   /** Counts from the next picture, because the player cannot see the change before. */
   private waitForDoubleTap() {
     this.doubleTapEnd = Infinity;
-    this.input.enabled = false;
     this.game.events.once("postrender", () => {
       this.doubleTapEnd = performance.now() + DOUBLE_TAP_MS;
     });
@@ -198,7 +215,7 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
         currentAnswer: this.widget.typedText?.() ?? "",
         resolved: this.resolved,
         openHint: this.openHint,
-        takesTaps: this.input.enabled,
+        takesTaps: performance.now() >= this.doubleTapEnd,
         totalHints: this.problem.hints.length,
         returnScene: this.returnScene,
       },
@@ -314,7 +331,10 @@ export class MathProblemScene extends Scene implements DebugStateProvider, Debug
     }
     // The key that closed the hint must not go on to submit the answer, held or in a double tap.
     const isDoubleTap = ANSWER_KEYS.includes(event.key) && event.timeStamp < this.doubleTapEnd;
-    if ((event.repeat || isDoubleTap) && event.key === this.keyThatClosedHint) return;
+    if ((event.repeat || isDoubleTap) && event.key === this.keyThatClosedHint) {
+      if (!event.repeat) this.ignoreTap(event.timeStamp);
+      return;
+    }
     this.keyThatClosedHint = null;
     if (this.openHint !== null) {
       this.closeHint();

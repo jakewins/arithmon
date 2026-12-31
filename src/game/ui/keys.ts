@@ -20,14 +20,27 @@ export function ignoreKeysUntilDrawn(scene: Scene, waitMs = 0): void {
   scene.game.events.once("postrender", () => (listensFrom = performance.now() + waitMs));
 }
 
+/** Down and ENTER in one quick go are for the second line. If Down is lost, ENTER must not count. */
+const LOST_ARROW_MS = 300;
+let confirmsFrom = 0;
+
+/** Call it when a menu ignores an arrow because it is still opening. */
+export function loseArrow(time = performance.now()): void {
+  confirmsFrom = Math.max(confirmsFrom, time + LOST_ARROW_MS);
+}
+
 /** The key was pressed before the player could see the menu that it would go to. */
-export function isTooEarly(event: KeyboardEvent): boolean {
-  return event.timeStamp < listensFrom;
+export function isTooEarly({ keyCode, timeStamp }: KeyboardEvent): boolean {
+  const isConfirm = MENU_KEYS[keyCode] === "confirm";
+  if (timeStamp >= listensFrom) return isConfirm && timeStamp < confirmsFrom;
+  if (Object.values(ARROW_KEYS).includes(keyCode)) loseArrow(timeStamp);
+  return true;
 }
 
 /**
  * Calls `handle` once for each key press, also in slow frames. A held key repeats: check `event.repeat`.
  * The repeats of a key that was already down when the screen opened do not count.
+ * With `waitMs`, keys count only that long after the first picture and after the last ignored press.
  *
  * Only the first listener in the whole game gets a press, so have one open at a time. Call the
  * returned function as the screen starts to close, because Phaser closes it only later.
@@ -41,7 +54,10 @@ export function onKeyPress(
   const listener = (event: KeyboardEvent) => {
     if (handled.has(event)) return;
     handled.add(event);
-    if (isTooEarly(event)) return;
+    if (isTooEarly(event)) {
+      if (waitMs && !event.repeat) listensFrom = Math.max(listensFrom, event.timeStamp + waitMs);
+      return;
+    }
     if (event.repeat && !pressedHere.has(event.keyCode)) return;
     pressedHere.add(event.keyCode);
     handle(event);
