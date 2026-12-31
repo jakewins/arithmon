@@ -193,22 +193,6 @@ events:
     actions:
       - transition_teleport player,spyder_route6.tmx,0,10,0.3
       - char_face player,right
-  Environment Day:
-    x: 1
-    y: 0
-    conditions:
-      - is time_is stage_of_day,equals,night
-      - not environment_is grass
-    actions:
-      - set_environment grass
-  Environment Night:
-    x: 2
-    y: 0
-    conditions:
-      - not time_is stage_of_day,equals,night
-      - not environment_is night_grass
-    actions:
-      - set_environment night_grass
   Post Talk Tommy:
     x: 13
     y: 6
@@ -254,3 +238,24 @@ events:
       - set_monster_health
       - set_monster_status
       - translated_dialog spyder_output_nurse3
+  Environment Day:
+    x: 1
+    y: 0
+    conditions:
+      - not time_is stage_of_day,equals,night
+      - not environment_is grass
+    actions:
+      - set_environment grass
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz
+  Environment Night:
+    x: 2
+    y: 0
+    conditions:
+      - is time_is stage_of_day,equals,night
+      - not environment_is night_grass
+    actions:
+      - set_environment night_grass

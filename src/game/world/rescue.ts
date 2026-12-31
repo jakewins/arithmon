@@ -122,10 +122,13 @@ const BEHIND_NIMROD = [
   "spyder_timber_scoop",
   "spyder_timber_cafe",
   "spyder_timber_house",
+  "spyder_tunnel",
+  "spyder_tunnel_below",
+  "spyder_route6",
 ];
 
 /**
- * Nimrod, Route 5 and Timber Town open late in the story. The old maps let everybody in, and from there the only way
+ * Nimrod, Route 5, Timber Town and the tunnel open late in the story. The old maps let everybody in, and from there the only way
  * leads to the north west of Flower City. Who cannot be there yet goes on in front of the clinic.
  */
 function leaveNimrod(

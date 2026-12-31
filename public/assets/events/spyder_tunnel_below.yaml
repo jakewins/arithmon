@@ -50,13 +50,6 @@ events:
     actions:
       - create_npc spyder_tunnelb_meitner,15,19
       - char_face spyder_tunnelb_meitner,up
-  Environment:
-    x: 0
-    y: 2
-    conditions:
-      - not environment_is cave
-    actions:
-      - set_environment cave
   Talk Meitner:
     x: 15
     y: 15
@@ -181,3 +174,15 @@ events:
       - is battle_outcome player,won,spyder_tunnelb_meitner
     actions:
       - char_talk spyder_tunnelb_meitner,post_battle_lose
+  Environment:
+    x: 0
+    y: 2
+    conditions:
+      - not environment_is cave
+    actions:
+      - set_environment cave
+  Play Music:
+    conditions:
+      - not music_playing music_18_nighttide_waltz
+    actions:
+      - play_music music_18_nighttide_waltz

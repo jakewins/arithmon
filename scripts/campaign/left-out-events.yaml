@@ -1414,6 +1414,48 @@ spyder_scoop3:
           - start_battle player,spyder_scoop_donald
           - translated_dialog spyder_scoop_donald2
 
+spyder_tunnel:
+  Environment Day:
+    because: &swapped "Upstream has day and night the wrong way round, so battles by day are in the dark. Ours has them as every other map. The town's tune is here too: upstream's map asks for none, so the battle's goes on until the player leaves."
+    instead:
+      Environment Day:
+        x: 1
+        y: 0
+        conditions:
+          - not time_is stage_of_day,equals,night
+          - not environment_is grass
+        actions:
+          - set_environment grass
+      Play Music: &waltz
+        conditions:
+          - not music_playing music_18_nighttide_waltz
+        actions:
+          - play_music music_18_nighttide_waltz
+  Environment Night:
+    because: *swapped
+    instead:
+      Environment Night:
+        x: 2
+        y: 0
+        conditions:
+          - is time_is stage_of_day,equals,night
+          - not environment_is night_grass
+        actions:
+          - set_environment night_grass
+
+spyder_tunnel_below:
+  Environment:
+    because: "This event is upstream's. With it comes the town's tune: upstream's map asks for none, so the battle's goes on until the player leaves."
+    instead:
+      Environment:
+        x: 0
+        y: 2
+        conditions:
+          - not environment_is cave
+        actions:
+          - set_environment cave
+      Play Music: *waltz
+
 spyder_candy_town:
   Entry Candy:
     because: &seizure "All of the seizure works since STORY-0281, but nobody has played it here. Until the town's story has, no enforcer may take a monster."

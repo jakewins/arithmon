@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 61 | 37 | 0 | 0 |
-| Events | 2449 | 2279 | 100 | 70 | 0 |
+| Maps | 98 | 59 | 39 | 0 | 0 |
+| Events | 2449 | 2277 | 102 | 70 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 49 | 24 | 3 | 11 |
@@ -129,8 +129,8 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | scoop2 | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | scoop3 | differs |  | 15 | 12 / 1 / 2 | matches |  |
 | scoop4 | matches |  | 31 | 31 / 0 / 0 | matches |  |
-| tunnel | matches |  | 26 | 26 / 0 / 0 | matches |  |
-| tunnel_below | matches |  | 18 | 18 / 0 / 0 | matches |  |
+| tunnel | differs |  | 26 | 24 / 2 / 0 | matches |  |
+| tunnel_below | differs |  | 18 | 18 / 0 / 0 | matches |  |
 | route6 | matches |  | 59 | 59 / 0 / 0 | matches |  |
 | candy_town | differs |  | 39 | 34 / 0 / 5 | matches | 1 |
 | candy_cafe | differs |  | 16 | 15 / 1 / 0 | matches |  |

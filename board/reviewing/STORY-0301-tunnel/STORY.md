@@ -56,9 +56,9 @@ These open, close or fill tiles. Export the baseline and run the check with each
 
 - Reviving the fossils (0306).
 
-## Decisions needed from the coordinator
+## Decisions
 
-From the baselines.
+The coordinator, 2026-12-31: all as recommended here.
 
 1. **Day and night are swapped** in the tunnel's battle backgrounds (`baseline/map/spyder_tunnel` B10). Recommendation: put them right, `grass` by day.
 2. **No music of its own** in the tunnel and the caves, so the battle music stays on after each fight (`baseline/map/spyder_tunnel_below` B12). Recommendation: give both the town's `music_18_nighttide_waltz`, which upstream plays here for a player who comes from the town.
@@ -70,14 +70,14 @@ What a builder should know: nobody can be shut in here, on foot or swimming (`ba
 
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] All three ladders lead to the right place in both directions.
-- [ ] Both fossils can be picked up once.
-- [ ] The thin walls in the lower level hold.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] All three ladders lead to the right place in both directions.
+- [x] Both fossils can be picked up once.
+- [x] The thin walls in the lower level hold.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
