@@ -169,3 +169,5 @@ Fixed in the review:
 All maps with a baseline: 970 work, 38 not checked. The only 8 failures are on `spyder_omnichannel1`, our old invented map, which STORY-0311 ports. The ten maps that landed since (dojo, Nimrod, Route D, the grove), run after the rebase: 225 work, 0 fail, 51 not checked. Route D has nothing to press.
 
 The reason "a door or a scene is on that tile" was compared with upstream's data for each side on the first maps: an event is there each time: a door, a trainer's fight or a scene. Not checked for want of support: `check_party_parameter`, `char_healed`, `battle_outcome_count` and too little money.
+
+After a second rebase, Route 5 and Timber Town with its four rooms: 95 work, 0 fail, 7 not checked.
