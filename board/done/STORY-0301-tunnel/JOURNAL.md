@@ -69,3 +69,12 @@ each wild fight and takes the strongest technique against the trainers. In perce
 |       | 5       | 100 (100)   | 100 (100) | 100 (100) | 100 (100)     | 97 (97)    | 100 (100)   |
 
 So the wild monsters are the hard part, above all at night, when they have level 26 to 30. From the caves back to the nurse in Timber Town is a short way.
+
+## 2026-12-31: reviewed, passed
+
+See `QA.md`. Small things put right: the bats stand in `engine-audit.yaml` with their source, a long comment in `rescue.ts`, and a tile in
+`nimrod.test.ts` that was a wall. More exactly than above, our bats know `font` once from level 7 to 27 and keep `rot` up to 24. From 28 to 30 they know
+`font` twice, as upstream.
+
+**To decide:** a fossil spent on a Vivipere is gone without a word, and with it the Maniac's mission. Recommendation: when an item starts the evolution, the
+question says "The Rhincus Fossil will be used up." That changes no rule.

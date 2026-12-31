@@ -77,7 +77,7 @@ What a builder should know: nobody can be shut in here, on foot or swimming (`ba
 - [x] All three ladders lead to the right place in both directions.
 - [x] Both fossils can be picked up once.
 - [x] The thin walls in the lower level hold.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
 - [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
 - [x] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.

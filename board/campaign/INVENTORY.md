@@ -38,7 +38,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 49 | 24 | 3 | 11 |
 | Conditions | 39 | 17 | 9 | 1 | 12 |
-| Mechanics | 19 | 8 | 10 | 1 | 0 |
+| Mechanics | 20 | 8 | 11 | 1 | 0 |
 | Screens | 23 | 5 | 18 | 0 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
 | Trainer parties | 215 | 210 | 0 | 5 | 0 |
@@ -380,6 +380,7 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | whiteout | differs | The campaign event Teleport Faint does it. By decision a lost battle ends its event, so it gives no reward and no story mark (src/game/event/lostBattle.ts). Without a stored place the player wakes in the bedroom; upstream stays put. |
 | day-night | differs | Tint, variables and battle backgrounds follow upstream's clock. Deliberate: a flashback keeps its colour at night. Two pictures without a named artist are left out, so interior shows grass and night_grass has the islands of the day. After loading a game on a map that chooses no background, ours is the map entry's; upstream has none, and no battle starts. Maps without their upstream events do not choose a background yet. |
 | surfing | missing | Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters. |
+| techniques-of-a-new-monster | differs | The last four it can have learned, as upstream. Noctula and Noctalo have `font` at level 7 and at 28 (db/monster/noctula.yaml, noctalo.yaml), and upstream's is_eligible (tuxemon/monster/moves.py) looks only at the first. So its bats know `font` twice from level 7 to 27. By decision ours have it once there, and keep `rot` up to level 24 (0301). From 28 to 30 both have it twice. |
 | statuses | differs | Written from upstream's records: the 30 that a technique of the campaign gives (0268, 0269). By decision, changes of stats, striking back and Die Hard work as the records say; upstream never uses them, by mistake. |
 | item-effects | differs | Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out. |
 | npc-wander | differs | Same pace, box and pauses. Ours keep off doors and never share a tile, upstream's do both. They stop during a battle, where no one sees them. |

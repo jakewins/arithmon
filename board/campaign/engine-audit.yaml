@@ -339,6 +339,11 @@ mechanics:
       status: missing,
       note: "Needs the surfboard, surfable tiles, the swimmer sprite and sea encounters.",
     }
+  techniques-of-a-new-monster:
+    {
+      status: differs,
+      note: "The last four it can have learned, as upstream. Noctula and Noctalo have `font` at level 7 and at 28 (db/monster/noctula.yaml, noctalo.yaml), and upstream's is_eligible (tuxemon/monster/moves.py) looks only at the first. So its bats know `font` twice from level 7 to 27. By decision ours have it once there, and keep `rot` up to level 24 (0301). From 28 to 30 both have it twice.",
+    }
   statuses:
     {
       status: differs,

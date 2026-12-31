@@ -80,7 +80,7 @@ describe("an old save in Nimrod or behind it", () => {
     ["spyder_timber_town", 10, 10],
     ["spyder_timber_center", 6, 6],
     ["spyder_tunnel", 14, 1],
-    ["spyder_tunnel_below", 7, 3],
+    ["spyder_tunnel_below", 7, 2],
     ["spyder_route6", 1, 14],
   ];
   const staying = () => PLACES.filter(([map, x, y]) => load(map, x, y) === map);
