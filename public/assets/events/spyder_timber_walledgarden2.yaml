@@ -116,38 +116,6 @@ events:
     actions:
       - create_npc spyder_walled_augustus,7,8
       - char_face spyder_walled_augustus,down
-  Talk musa:
-    x: 11
-    y: 8
-    conditions:
-      - not battle_outcome player,won,spyder_walled_musa
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_walled_musa
-      - char_talk spyder_walled_musa,pre_battle
-      - unlock_controls
-      - add_monster grintrock,50,spyder_walled_musa,5,10
-      - add_monster grinflare,50,spyder_walled_musa,5,10
-      - start_battle player,spyder_walled_musa
-      - char_talk spyder_walled_musa,post_battle_lose
-  Talk augustus:
-    x: 4
-    y: 8
-    conditions:
-      - not battle_outcome player,won,spyder_walled_augustus
-      - is char_at player
-      - not char_defeated player
-    actions:
-      - lock_controls
-      - pathfind_to_char player,spyder_walled_augustus
-      - char_talk spyder_walled_augustus,pre_battle
-      - unlock_controls
-      - add_monster statursus,50,spyder_walled_augustus,5,10
-      - add_monster spycozeus,50,spyder_walled_augustus,5,10
-      - start_battle player,spyder_walled_augustus
-      - char_talk spyder_walled_augustus,post_battle_lose
   Create rufus:
     x: 8
     y: 15
@@ -198,43 +166,6 @@ events:
       - add_monster sharpfin,50,spyder_walled_crassus,5,10
       - start_battle player,spyder_walled_crassus
       - char_talk spyder_walled_crassus,post_battle_lose
-  Talk midas:
-    x: 11
-    y: 12
-    conditions:
-      - not battle_outcome player,won,spyder_walled_midas
-      - is battle_outcome player,won,spyder_walled_musa
-      - is battle_outcome player,won,spyder_walled_augustus
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_walled_midas,9,19
-      - pathfind_to_char player,spyder_walled_midas,up
-      - unlock_controls
-      - char_talk spyder_walled_midas,pre_battle
-      - add_monster apeoro,55,spyder_walled_midas,5,10
-      - add_monster brewdin,55,spyder_walled_midas,5,10
-      - add_monster narcileaf,50,spyder_walled_midas,5,10
-      - start_battle player,spyder_walled_midas
-      - char_talk spyder_walled_midas,post_battle_lose
-      - pathfind spyder_walled_midas,9,19
-      - remove_npc spyder_walled_midas
-  Talk Billie:
-    x: 12
-    y: 12
-    conditions:
-      - is battle_outcome player,won,spyder_walled_midas
-      - not variable_set walledbillie:yes
-    actions:
-      - char_stop player
-      - lock_controls
-      - create_npc spyder_billie,9,19
-      - pathfind_to_char player,spyder_billie,up
-      - translated_dialog spyder_walled_billie1
-      - pathfind spyder_billie,9,19
-      - remove_npc spyder_billie
-      - set_variable walledbillie:yes
-      - unlock_controls
   Post Talk rufus:
     x: 9
     y: 15
@@ -289,3 +220,85 @@ events:
       - is battle_outcome player,won,spyder_walled_musa
     actions:
       - char_talk spyder_walled_musa,post_battle_lose
+  Talk musa:
+    x: 11
+    y: 8
+    conditions:
+      - not battle_outcome player,won,spyder_walled_musa
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_musa
+      - char_talk spyder_walled_musa,pre_battle
+      - unlock_controls
+      - add_monster grintrock,50,spyder_walled_musa,5,10
+      - add_monster grinflare,50,spyder_walled_musa,5,10
+      - start_battle player,spyder_walled_musa
+      - char_talk spyder_walled_musa,post_battle_lose
+      - set_variable walledmusa:yes
+  Talk augustus:
+    x: 4
+    y: 8
+    conditions:
+      - not battle_outcome player,won,spyder_walled_augustus
+      - is char_at player
+      - not char_defeated player
+    actions:
+      - lock_controls
+      - pathfind_to_char player,spyder_walled_augustus
+      - char_talk spyder_walled_augustus,pre_battle
+      - unlock_controls
+      - add_monster statursus,50,spyder_walled_augustus,5,10
+      - add_monster spycozeus,50,spyder_walled_augustus,5,10
+      - start_battle player,spyder_walled_augustus
+      - char_talk spyder_walled_augustus,post_battle_lose
+      - set_variable walledaugustus:yes
+  Talk midas:
+    x: 4
+    y: 6
+    width: 8
+    height: 14
+    conditions:
+      - is char_at player
+      - not battle_outcome player,won,spyder_walled_midas
+      - is variable_set walledmusa:yes
+      - is variable_set walledaugustus:yes
+      - not char_defeated player
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_walled_midas,9,19
+      - pathfind_to_char player,spyder_walled_midas,up
+      - unlock_controls
+      - char_talk spyder_walled_midas,pre_battle
+      - add_monster apeoro,55,spyder_walled_midas,5,10
+      - add_monster brewdin,55,spyder_walled_midas,5,10
+      - add_monster narcileaf,50,spyder_walled_midas,5,10
+      - start_battle player,spyder_walled_midas
+      - set_variable walledmidas:yes
+      - char_talk spyder_walled_midas,post_battle_lose
+      - lock_controls
+      - pathfind spyder_walled_midas,9,19
+      - remove_npc spyder_walled_midas
+      - unlock_controls
+  Talk Billie:
+    x: 4
+    y: 6
+    width: 8
+    height: 14
+    conditions:
+      - is char_at player
+      - is variable_set walledmidas:yes
+      - not char_exists spyder_walled_midas
+      - not variable_set walledbillie:yes
+    actions:
+      - char_stop player
+      - lock_controls
+      - create_npc spyder_billie,9,19
+      - pathfind_to_char player,spyder_billie,up
+      - translated_dialog spyder_walled_billie1
+      - pathfind spyder_billie,9,19
+      - remove_npc spyder_billie
+      - set_variable walledbillie:yes
+      - unlock_controls

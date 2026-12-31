@@ -1282,12 +1282,6 @@ spyder_timber_town:
         actions:
           - set_variable seentimber:yes
           - add_tracker player,timber_town
-  Teleport to Walled Garden:
-    because: &garden "The garden's trainers at level 45 to 55 aren't built yet. The doorman keeps its only gap anyway until the player has the gold pass, which STORY-0313 brings."
-    story: STORY-0314
-  Teleport to Walled Garden (2):
-    because: *garden
-    story: STORY-0314
   Surfboard:
     because: "Upstream notes the scene only when Mom is gone. The player is free before that, so whoever leaves or saves then gets a second surfboard."
     instead:
@@ -1461,6 +1455,102 @@ spyder_scoop3:
           - add_monster zunna,35,spyder_scoop_donald,5,10
           - start_battle player,spyder_scoop_donald
           - translated_dialog spyder_scoop_donald2
+
+spyder_timber_walledgarden2:
+  Talk musa:
+    because: &midas "Upstream starts Midas under the closing battle, and crashes. Ours waits until the last words of both trainers are read, which these variables note."
+    instead:
+      Talk musa:
+        x: 11
+        y: 8
+        conditions:
+          - not battle_outcome player,won,spyder_walled_musa
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_walled_musa
+          - char_talk spyder_walled_musa,pre_battle
+          - unlock_controls
+          - add_monster grintrock,50,spyder_walled_musa,5,10
+          - add_monster grinflare,50,spyder_walled_musa,5,10
+          - start_battle player,spyder_walled_musa
+          - char_talk spyder_walled_musa,post_battle_lose
+          - set_variable walledmusa:yes
+  Talk augustus:
+    because: *midas
+    instead:
+      Talk augustus:
+        x: 4
+        y: 8
+        conditions:
+          - not battle_outcome player,won,spyder_walled_augustus
+          - is char_at player
+          - not char_defeated player
+        actions:
+          - lock_controls
+          - pathfind_to_char player,spyder_walled_augustus
+          - char_talk spyder_walled_augustus,pre_battle
+          - unlock_controls
+          - add_monster statursus,50,spyder_walled_augustus,5,10
+          - add_monster spycozeus,50,spyder_walled_augustus,5,10
+          - start_battle player,spyder_walled_augustus
+          - char_talk spyder_walled_augustus,post_battle_lose
+          - set_variable walledaugustus:yes
+  Talk midas:
+    because: "As `Talk musa`. Ours comes only to a player in the hall, for nobody can walk to the bedrooms. The win sets `walledmidas:yes`, which Timber Town reads and upstream never sets, so the garden is public. The player waits while Midas walks out, or Billie could not reach them."
+    instead:
+      Talk midas:
+        x: 4
+        y: 6
+        width: 8
+        height: 14
+        conditions:
+          - is char_at player
+          - not battle_outcome player,won,spyder_walled_midas
+          - is variable_set walledmusa:yes
+          - is variable_set walledaugustus:yes
+          - not char_defeated player
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_walled_midas,9,19
+          - pathfind_to_char player,spyder_walled_midas,up
+          - unlock_controls
+          - char_talk spyder_walled_midas,pre_battle
+          - add_monster apeoro,55,spyder_walled_midas,5,10
+          - add_monster brewdin,55,spyder_walled_midas,5,10
+          - add_monster narcileaf,50,spyder_walled_midas,5,10
+          - start_battle player,spyder_walled_midas
+          - set_variable walledmidas:yes
+          - char_talk spyder_walled_midas,post_battle_lose
+          - lock_controls
+          - pathfind spyder_walled_midas,9,19
+          - remove_npc spyder_walled_midas
+          - unlock_controls
+  Talk Billie:
+    because: "Upstream starts Billie under the closing battle, and crashes. Ours waits until Midas has walked out, and for a player in the hall."
+    instead:
+      Talk Billie:
+        x: 4
+        y: 6
+        width: 8
+        height: 14
+        conditions:
+          - is char_at player
+          - is variable_set walledmidas:yes
+          - not char_exists spyder_walled_midas
+          - not variable_set walledbillie:yes
+        actions:
+          - char_stop player
+          - lock_controls
+          - create_npc spyder_billie,9,19
+          - pathfind_to_char player,spyder_billie,up
+          - translated_dialog spyder_walled_billie1
+          - pathfind spyder_billie,9,19
+          - remove_npc spyder_billie
+          - set_variable walledbillie:yes
+          - unlock_controls
 
 spyder_tunnel:
   Environment Day:

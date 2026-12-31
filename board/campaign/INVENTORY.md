@@ -32,9 +32,9 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 51 | 47 | 0 | 0 |
-| Events | 2449 | 2265 | 136 | 48 | 0 |
-| Doors | 434 | 431 | 1 | 2 | 0 |
+| Maps | 98 | 50 | 48 | 0 | 0 |
+| Events | 2449 | 2263 | 140 | 46 | 0 |
+| Doors | 434 | 433 | 1 | 0 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 50 | 23 | 3 | 11 |
 | Conditions | 39 | 18 | 8 | 1 | 12 |
@@ -120,7 +120,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routed | differs |  | 10 | 9 / 1 / 0 | matches |  |
 | dryadsgrove | differs |  | 102 | 99 / 3 / 0 | matches |  |
 | route5 | matches |  | 48 | 48 / 0 / 0 | matches |  |
-| timber_town | differs |  | 44 | 36 / 6 / 2 | matches | 2 |
+| timber_town | differs |  | 44 | 38 / 6 / 0 | matches |  |
 | timber_center | matches |  | 3 | 3 / 0 / 0 | matches |  |
 | timber_scoop | matches |  | 5 | 5 / 0 / 0 | matches |  |
 | timber_cafe | differs |  | 14 | 12 / 2 / 0 | matches |  |
@@ -162,7 +162,7 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | routeb | matches |  | 23 | 23 / 0 / 0 | matches |  |
 | datacenter | differs |  | 53 | 38 / 15 / 0 | matches |  |
 | timber_walledgarden1 | matches |  | 29 | 29 / 0 / 0 | matches |  |
-| timber_walledgarden2 | matches |  | 26 | 26 / 0 / 0 | matches |  |
+| timber_walledgarden2 | differs |  | 26 | 22 / 4 / 0 | matches |  |
 
 ### Map notes
 
@@ -423,8 +423,6 @@ money, the bill, the buyer and the sign stay missing, and `Heal Yes` differs.
 | From | At | To | Status | Notes |
 | --- | --- | --- | --- | --- |
 | cotton_town | 38,19 | test_map 2,2 | differs | ours land on  |
-| timber_town | 32,7 | timber_walledgarden1 8,11 | missing | no door here leads there |
-| timber_town | 31,7 | timber_walledgarden1 7,11 | missing | no door here leads there |
 
 ## Characters
 

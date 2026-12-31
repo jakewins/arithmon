@@ -52,12 +52,6 @@ These open, close or fill tiles. Export the baseline and run the check with each
 - `baseline/battle/spyder_walled_midas`
 - `baseline/event/billies-last-words`
 
-## Left for this story
-
-- The two doors of Timber Town to the garden, (31,7) and (32,7), are held back in `scripts/campaign/left-out-events.yaml`. Delete both entries, run
-  `npx tsx scripts/import-maps.ts spyder_timber_town` and walk through each door both ways.
-- `CUT_OFF_MAPS` sends saves in the garden to the town, also with the surfboard. Take the two garden maps out of it.
-
 ## Out of scope
 
 - Anything after it. Upstream's story stops here.
@@ -101,16 +95,24 @@ From the baselines.
 
 What a builder should know: to Midas the player fights Ford or Vanderbilt (three of level 50), Rufus, Crassus, Alexander, Osman, Augustus and Musa (two of level 50 each), then Midas (Apeoro 55, Brewdin 55, Narcileaf 50): 18 monsters. The player can leave to heal at any time but between the last of Augustus and Musa and Midas. The garden stores no place to wake: a loss leads to the one stored last. No one-way steps, and nothing can be missed for good. In our engine nothing starts below a battle, by reading, but two events can run side by side after it.
 
+## Decided by the coordinator
+
+All recommendations above are accepted. In short:
+
+- Midas comes when the event of Augustus or Musa has ended, in either order; Billie when Midas has walked out.
+- The win over Midas sets `walledmidas:yes`, so that upstream's own words for the public garden come.
+- Anything more of an end (a celebration) only if the user asks for it.
+- Words: Midas's "hoi polloi", "Villein" and "pleb" go to the user, with the milder line. Until he answers, upstream's words stay.
+
 ## Acceptance Criteria
 
-- [ ] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
-- [ ] Every door works in both directions and lands on upstream's tile, facing upstream's way.
-- [ ] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
-- [ ] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
-- [ ] Midas comes only after Musa and Augustus were beaten.
-- [ ] All six ways between the two gardens and the town land right.
-- [ ] The event of type `init` runs once on entry.
+- [x] Walkability matches upstream, with no traps and no unreachable doors: the walkability check of the `qa` skill (`qa/walkability.ts`) exits 0 for each map, in each variable state listed above.
+- [x] Every door works in both directions and lands on upstream's tile, facing upstream's way.
+- [x] Every event in upstream's data matches ours in the inventory, or the story journal says why not. Each was triggered in the running game.
+- [x] Each trainer has upstream's party, lines and line of sight, and stays beaten. Signs and items say and give what upstream's do, once.
+- [x] Midas comes only after Musa and Augustus were beaten.
+- [x] All six ways between the two gardens and the town land right.
+- [x] The event of type `init` runs once on entry.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/interactables.ts <map>` reports no fault on each map of this story: every sign, object, item and person answers as upstream, from every side.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

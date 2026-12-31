@@ -73,6 +73,7 @@ import {
   exitTiles,
   leaveClosedParts,
   leaveOmnichannel,
+  leaveWalledGarden,
   rescueTile,
   waysBack,
 } from "../world/rescue";
@@ -89,14 +90,6 @@ const DEFAULT_SPAWN = { tileX: 10, tileY: 7, facing: "down" as Direction };
 
 const LEATHER_TOWN_GATE = { mapKey: "spyder_leather_town", tileX: 38, tileY: 32, facing: "left" };
 
-/** On foot nobody gets from the garden's door past the water and the doorman. */
-const TIMBER_TOWN_BANK = {
-  mapKey: "spyder_timber_town",
-  tileX: 31,
-  tileY: 24,
-  facing: "down",
-};
-
 /**
  * Maps that nobody can reach or leave on foot, and where a save on one goes. Old saves can be in there.
  * Parts of three more maps lead only to Brideswood.
@@ -110,8 +103,6 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
   spyder_routec: LEATHER_TOWN_GATE,
   spyder_routed: LEATHER_TOWN_GATE,
   spyder_routee: LEATHER_TOWN_GATE,
-  spyder_timber_walledgarden1: TIMBER_TOWN_BANK,
-  spyder_timber_walledgarden2: TIMBER_TOWN_BANK,
 };
 
 /**
@@ -119,10 +110,9 @@ const CUT_OFF_MAPS: Record<string, SavedLocation> = {
  * surfboard is never that old, and the water leads to places that nobody gets to on foot.
  */
 function placeOfSave(saved: SavedLocation): SavedLocation {
-  // Its doors in the town are held back until STORY-0314.
-  const isInGarden = saved.mapKey.startsWith("spyder_timber_walledgarden");
-  if (hasSurfboard(session) && !isInGarden) return leaveOmnichannel(saved, session);
-  return leaveClosedParts(CUT_OFF_MAPS[saved.mapKey] ?? leavePier(saved), session);
+  const place = leaveWalledGarden(saved, session);
+  if (hasSurfboard(session)) return leaveOmnichannel(place, session);
+  return leaveClosedParts(CUT_OFF_MAPS[place.mapKey] ?? leavePier(place), session);
 }
 
 /** In Paper Town a sign shuts the pier, so a player there cannot walk away. */

@@ -227,6 +227,26 @@ export function leaveClosedParts(saved: SavedLocation, session: GameSession): Sa
   return isClosed ? FLOWER_CITY_CLINIC : saved;
 }
 
+/** The bank of Timber Town, on the side of the clinic. */
+const TIMBER_TOWN_BANK: SavedLocation = {
+  mapKey: "spyder_timber_town",
+  tileX: 31,
+  tileY: 24,
+  facing: "down",
+};
+
+/**
+ * The doorman stands in the only gap before the Walled Garden until the player has the gold pass, and behind the gap
+ * is water. An old save can be in the garden or its yard without the pass or the board, and would be shut in.
+ */
+export function leaveWalledGarden(saved: SavedLocation, { player }: GameSession): SavedLocation {
+  const { mapKey, tileX: x, tileY: y } = saved;
+  const isInYard = mapKey === TIMBER_TOWN_BANK.mapKey && x >= 27 && x <= 33 && y >= 6 && y <= 14;
+  if (!isInYard && !mapKey.startsWith("spyder_timber_walledgarden")) return saved;
+  const canLeave = player.inventory.has("gold_pass") && player.inventory.has("surfboard");
+  return canLeave ? saved : TIMBER_TOWN_BANK;
+}
+
 /** Where a held arrow key could lead a player out again who just came in on `tile`: behind them, or onto a door. */
 export function waysBack(events: EventDef[], tile: Tile, facing: Direction): Direction[] {
   return DIRECTIONS.filter((dir) => {
