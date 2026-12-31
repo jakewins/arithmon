@@ -76,6 +76,6 @@ What a builder should know: the inventory names each trainer's monsters twice, b
 - [x] Tru can be beaten once here, and `battle_outcome_count` is 1 after it.
 - [x] The camera comes back to the player after the flashback.
 - [x] The soldier in Flower City's house reacts to `xeon_creation:done`.
-- [ ] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
-- [ ] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
+- [x] The `qa` skill, run by someone who did not write the change, gives PASS against each baseline above.
+- [x] `npx tsx scripts/campaign/inventory.ts` was run again, `board/campaign/engine-audit.yaml` updated where the engine changed, and the output committed.
 - [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

@@ -32,8 +32,8 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 
 | What | Total | matches | differs | missing | unverified |
 | --- | --- | --- | --- | --- | --- |
-| Maps | 98 | 65 | 33 | 0 | 0 |
-| Events | 2449 | 2295 | 75 | 79 | 0 |
+| Maps | 98 | 64 | 34 | 0 | 0 |
+| Events | 2449 | 2288 | 84 | 77 | 0 |
 | Doors | 434 | 430 | 2 | 2 | 0 |
 | Walkability of maps | 98 | 98 | 0 | 0 | 0 |
 | Actions | 87 | 47 | 24 | 5 | 11 |
@@ -41,7 +41,7 @@ can get to from the doors, and which steps are allowed. The rules are in `script
 | Mechanics | 19 | 8 | 10 | 1 | 0 |
 | Screens | 23 | 5 | 17 | 1 | 0 |
 | Characters | 431 | 431 | 0 | 0 | 0 |
-| Trainer parties | 215 | 209 | 0 | 6 | 0 |
+| Trainer parties | 215 | 210 | 0 | 5 | 0 |
 | Signs and objects | 182 | 177 | 4 | 1 | 0 |
 | Cutscenes | 16 | 14 | 0 | 2 | 0 |
 | Encounter tables | 18 | 18 | 0 | 0 | 0 |
@@ -113,9 +113,9 @@ lost tiles the reverse. Upstream source is `maps/spyder_<name>.tmx`.
 | dojo2 | differs |  | 23 | 22 / 1 / 0 | matches |  |
 | dojo3 | differs |  | 23 | 22 / 1 / 0 | matches |  |
 | dojo4 | differs |  | 13 | 11 / 2 / 0 | matches |  |
-| nimrod_bottom | matches |  | 29 | 29 / 0 / 0 | matches |  |
+| nimrod_bottom | differs |  | 29 | 27 / 2 / 0 | matches |  |
 | nimrod_room | matches |  | 7 | 7 / 0 / 0 | matches |  |
-| nimrod_middle | differs |  | 38 | 36 / 0 / 2 | matches |  |
+| nimrod_middle | differs |  | 38 | 31 / 7 / 0 | matches |  |
 | nimrod_top | matches |  | 23 | 23 / 0 / 0 | matches |  |
 | routed | matches |  | 10 | 10 / 0 / 0 | matches |  |
 | dryadsgrove | differs |  | 102 | 100 / 0 / 2 | matches |  |
@@ -951,7 +951,7 @@ Upstream groups most of them in files such as `db/npc/spyder_route2_npcs.yaml`.
 | spyder_nimrod_argon | nimrod_middle | chrome_robo:25 | matches |
 | spyder_nimrod_archer | nimrod_middle | sharpfin:20 av8r:20 grimachin:20 | matches |
 | spyder_nimrod_xeon | nimrod_middle | xeon:20 | matches |
-| spyder_nimrod_zircon | nimrod_middle | dark_robo:25 | missing |
+| spyder_nimrod_zircon | nimrod_middle | dark_robo:25 | matches |
 | spyder_nimrod_maverick | nimrod_top | av8r:25 | matches |
 | spyder_nimrod_justice | nimrod_top | ghosteeth:16 ghosteeth:16 | matches |
 | spyder_nimrod_zircon | nimrod_top | dark_robo:25 | matches |

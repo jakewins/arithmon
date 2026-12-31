@@ -109,3 +109,7 @@ Walkability: no differences, also after the scene (`zircon_argon`).
 
 `wip/mansion` changes `leaveClosedParts` in `rescue.ts`, its call in `OverworldScene.ts` and in `movement.test.ts`, and `left-out-events.yaml`. Its signature is the same as here.
 Keep both `leaveOldMansion` and `leaveNimrod`, and one `isBeaten`.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). One fix: a win on the way from Candy Town keeps a save, see there.

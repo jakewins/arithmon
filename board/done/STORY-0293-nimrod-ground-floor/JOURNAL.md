@@ -45,3 +45,7 @@ Elara's memory of Xeon is long and hard to read for a first grader, but nothing 
 | event/xeon-flashback     | B1 to B4, B6, B7 | B5: as decided, Elara asks again                     |                                                                                                                                                         |
 
 Walkability: no differences on both maps.
+
+## 2026-12-31: Review passed
+
+All facts are in [QA.md](QA.md). Nothing was changed.
