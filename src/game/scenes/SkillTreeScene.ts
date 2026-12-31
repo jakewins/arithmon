@@ -167,7 +167,7 @@ export class SkillTreeScene extends Scene implements DebugStateProvider {
     const { id } = this.selected;
     const { name, example } = SKILL_NODES.find((node) => node.id === id)!;
     const progress = skillTree.getProgress(id);
-    const [left, top] = [BORDER + 4, WINDOW.y + BORDER + 1];
+    const [left, top] = [BORDER + 4, WINDOW.y + BORDER];
     const textX = left + BOX_W + 6;
     this.windowPen.clear();
     drawBox(this.windowPen, left, top, progress);
