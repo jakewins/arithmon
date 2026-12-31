@@ -352,7 +352,7 @@ mechanics:
   item-effects:
     {
       status: differs,
-      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out.",
+      note: "Healing, reviving, curing and catching match. The hammer and the fishing rod too, but fishing shows a line of text during the wait. Known, as upstream: a player who loses to Wanda on Route 3 has the rod already, and hears its words of the gift again after winning later. The bag gets one rod only (0422). The berries and the teas match. By decision, Boost Ranged gives 20% more Ranged for the battle, where upstream uses it up for nothing, and Raise Melee stays after an evolution, where upstream loses it (0282). No item of the campaign can be held, so holding is left out.",
     }
   npc-wander:
     {

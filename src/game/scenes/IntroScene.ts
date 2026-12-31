@@ -3,7 +3,7 @@ import { playMusic } from "../audio";
 import { debugBridge } from "../debug";
 import { createGradientBlue } from "../event/actions/changeBgShared";
 import { SCREEN_H, SCREEN_W } from "../screen";
-import { onKeyPress } from "../ui/keys";
+import { onFirstPress } from "../ui/keys";
 import { addText, BODY, TITLE, withColor } from "../ui/textStyle";
 
 const NAME_Y = 16;
@@ -31,9 +31,7 @@ export class IntroScene extends Scene {
       stopKeys();
       this.scene.start("TitleScene");
     };
-    const stopKeys = onKeyPress(this, (event) => {
-      if (!event.repeat) openTitle();
-    });
+    const stopKeys = onFirstPress(this, openTitle);
     this.input.once("pointerdown", openTitle);
   }
 }

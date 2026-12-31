@@ -69,6 +69,24 @@ export function onKeyPress(
   return () => keyboard.off("keydown", listener);
 }
 
+/**
+ * Calls `handle` once, for the first press of any key. It also takes a press from before the first picture:
+ * here nothing can be chosen by mistake, and whoever presses only once must not wait forever.
+ * The next screen does not get this press.
+ */
+export function onFirstPress(scene: Scene, handle: () => void): () => void {
+  const keyboard = scene.input.keyboard!;
+  const stop = () => keyboard.off("keydown", listener);
+  const listener = (event: KeyboardEvent) => {
+    if (event.repeat || handled.has(event)) return;
+    handled.add(event);
+    stop();
+    handle();
+  };
+  keyboard.on("keydown", listener);
+  return stop;
+}
+
 /** Calls `handle` for the keys that talk to people and turn pages. A held key is one press, as upstream. */
 export function onInteractKey(scene: Scene, handle: () => void): void {
   const press = (event: KeyboardEvent) => {

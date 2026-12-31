@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import type { Scene } from "phaser";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { onKeyPress, onMenuKey, type MenuKey } from "../game/ui/keys";
+import { onFirstPress, onKeyPress, onMenuKey, type MenuKey } from "../game/ui/keys";
 
 const CODES = { DOWN: 40, SPACE: 32, Z: 90, ESC: 27, A: 65 };
 
@@ -180,5 +180,30 @@ describe("onKeyPress", () => {
     keyboard.press("SPACE");
     keyboard.press("SPACE", true);
     expect(got).toEqual(["press", "repeat"]);
+  });
+});
+
+describe("onFirstPress", () => {
+  it("takes a press that comes before the first picture, and keeps it from the next screen", () => {
+    const keyboard = new FakeKeyboard();
+    const got: string[] = [];
+    onFirstPress(keyboard.addUndrawnScene(), () => {
+      got.push("start");
+      keyboard.addScene((scene) => onMenuKey(scene, (key) => got.push(key)));
+    });
+    keyboard.press("SPACE");
+    keyboard.press("SPACE");
+    expect(got).toEqual(["start", "confirm"]);
+  });
+
+  it("ignores the repeats of a key that was down before, until it is pressed again", () => {
+    const keyboard = new FakeKeyboard();
+    const start = vi.fn();
+    onFirstPress(keyboard.addUndrawnScene(), start);
+    keyboard.press("A", true);
+    keyboard.nextFrame();
+    expect(start).not.toHaveBeenCalled();
+    keyboard.press("A");
+    expect(start).toHaveBeenCalledOnce();
   });
 });

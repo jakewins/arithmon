@@ -16,6 +16,6 @@ it("Route A counts the win over Billie before anything else happens", () => {
   expect(actions[battle + 1]).toBe("set_variable routeabillie:yes");
 });
 
-it("Route A plays its music after a battle", () => {
-  expect(actionsOf("Route Music After a Battle")).toEqual(["play_music music_the_wild_places"]);
+it("Route A plays its music on arrival and after a battle", () => {
+  expect(actionsOf("Play Music")).toEqual(["play_music music_the_wild_places"]);
 });

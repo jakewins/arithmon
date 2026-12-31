@@ -616,8 +616,8 @@ events:
       - not environment_is grass
     actions:
       - set_environment grass
-  Route Music After a Battle:
+  Play Music:
     conditions:
-      - is music_playing music_battle_loop
+      - not music_playing music_the_wild_places
     actions:
       - play_music music_the_wild_places
