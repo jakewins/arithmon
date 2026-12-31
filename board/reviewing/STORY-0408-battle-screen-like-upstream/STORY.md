@@ -21,7 +21,7 @@ Compare `baseline/battle/wild-route1`, `baseline/battle/battle-flow/swap_menu.pn
 - No experience bar. The panel has the label XP and an empty strip.
 - A wild monster has no party icons upstream. Ours shows six places. A trainer's icons go from right to left.
 - A fainted monster and its panel leave the screen upstream. Ours stay.
-- The player is not in the picture. Upstream shows them from behind, in the look chosen at the start: `baseline/event/new-game` B6, battle-*.png (moved here from STORY-0251).
+- The player is not in the picture. Upstream shows them from behind, in the look chosen at the start: `baseline/event/new-game` B6, battle-\*.png (moved here from STORY-0251).
 - Box borders, fonts and the text animation (upstream types 50 letters a second).
 - The level-up box is wider and white, with centred lines, and does not darken the battle.
 - The list of the party, the list of techniques and the name plates fit since STORY-0417. The plates grow with the longest names.
@@ -35,9 +35,9 @@ Dark Power, its marks and RECHARGE stay as they are.
 
 ## Acceptance Criteria
 
-- [ ] Side by side with upstream at the same moment: opening, menu, techniques, hit, faint, experience, level-up, swap and the end. What still differs is written down with a reason.
-- [ ] Each of the six looks gives upstream's picture of the player in battle: `baseline/event/new-game` B6. Moved here from STORY-0251.
-- [ ] With the longest names and six monsters, no text overlaps or is cut off.
+- [x] Side by side with upstream at the same moment: opening, menu, techniques, hit, faint, experience, level-up, swap and the end. What still differs is written down with a reason.
+- [ ] Each of the six looks gives upstream's picture of the player in battle: `baseline/event/new-game` B6. Moved here from STORY-0251. **Open:** all six looks show, but as their map picture from behind at twice its size. Upstream names no artist and licence for the six battle pictures.
+- [x] With the longest names and six monsters, no text overlaps or is cut off.
 - [ ] The `qa` skill, run by someone who did not write the change, gives PASS against `baseline/ui/battle-screen`.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
-- [ ] `npx tsx qa/screens.ts <screen>` reports no fault on the screens of this story, and someone looked at its pictures. A new screen is added to it.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] `npx tsx qa/screens.ts <screen>` reports no fault on the screens of this story, and someone looked at its pictures. A new screen is added to it.

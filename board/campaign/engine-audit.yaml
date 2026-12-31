@@ -205,7 +205,7 @@ actions:
   set_template:
     {
       status: differs,
-      note: "Player only, and no battle picture. The campaign changes no one else, and our battles do not show the player.",
+      note: "Player only, and no battle picture: a battle shows the look chosen at the start. The campaign changes no one else.",
     }
   start_battle:
     {
@@ -432,12 +432,12 @@ screens:
   combat:
     {
       status: differs,
-      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. TUXEMON opens the full party (0417). The rest of the picture is ours (0408), and so are the icons of statuses.",
+      note: "CombatScene. Order, damage, rewards, running and texts as upstream (0249), techniques too (0267) and their effects too (0268 to 0270). Dark Power and math problems by design. TUXEMON opens the full party (0417). The picture is as upstream (0408), but the opening is 3 s in place of 6, the player and 10 kinds of trainers have their map picture at twice its size, as no artist is named, and an attack has no animation. The icons of statuses are ours.",
     }
   level-up:
     {
       status: differs,
-      note: "LevelUpPopupScene. Opens at the same moment with the same numbers. The box is ours (0408).",
+      note: "LevelUpPopupScene. The same numbers in the same box (0408). It opens when the text about the experience is over; upstream opens it 20 frames after that text starts.",
     }
   save-and-load:
     {
