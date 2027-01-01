@@ -18,6 +18,7 @@ import {
 } from "./compare";
 import { readMessages, readOurMap, registered } from "./ours";
 import { renderInventory } from "./report";
+import { readUpstreamTexts } from "./texts";
 import {
   MOD,
   ROOT,
@@ -228,7 +229,7 @@ function isCutscene(e: GameEvent): boolean {
 }
 
 function compareDialog(events: Placed) {
-  const up = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const up = readUpstreamTexts();
   const ours = readMessages(join(ROOT, "public/assets/l10n/en_US.po"));
   const keys = new Set<string>();
   for (const { event } of events) {

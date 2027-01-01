@@ -75,7 +75,7 @@ type MenuMode = "hidden" | "main" | "techniques" | "party" | "bag";
 
 // 2x2 main menu layout
 const MAIN_MENU_ITEMS = [
-  ["FIGHT", "TUXEMON"],
+  ["FIGHT", "ARITHMON"],
   ["ITEM", "RUN"],
 ] as const;
 /** What a trainer battle shows for RUN. Always grey in this campaign. */
@@ -371,7 +371,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
 
     // --- Main menu labels (2x2 grid in right panel) ---
-    // Panel is 102 px wide; SMALL "TUXEMON" (7 chars × ~6 px) is ~42 px so
+    // Panel is 102 px wide; SMALL "ARITHMON" is 39 px so
     // two columns @ ~46 px each fit with the cursor gutter and padding.
     this.mainMenuLabels = [];
     const colW = (RIGHT_W - PAD_X * 2) / MAIN_COLS;
@@ -583,7 +583,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     switch (MAIN_MENU_ITEMS[row][col]) {
       case "FIGHT":
         return true;
-      case "TUXEMON":
+      case "ARITHMON":
         return machine.hasSwapTargets();
       case "ITEM":
         return (
@@ -646,7 +646,7 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
         this.techSelected = 0;
         this.setMenuMode("techniques");
         break;
-      case "TUXEMON":
+      case "ARITHMON":
         this.openParty();
         break;
       case "ITEM":

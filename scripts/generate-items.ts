@@ -11,7 +11,7 @@ import { parse } from "yaml";
 import type { CatchData, TuxeballDef } from "../src/game/combat/capture";
 import { isElementSlug } from "../src/game/data/elements";
 import type { ItemCondition, ItemDef, ItemEffect, ItemUse } from "../src/game/item/item";
-import { readMessages } from "./campaign/ours";
+import { readUpstreamTexts } from "./campaign/texts";
 import { MOD, ROOT, readDb } from "./campaign/upstream";
 
 interface Rule {
@@ -39,7 +39,7 @@ interface BallRecord {
   capdev_effects?: { target_attribute: string; operation: string; value: number }[];
 }
 
-const TEXTS = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+const TEXTS = readUpstreamTexts();
 const DATA = join(ROOT, "src/game/data");
 const PICTURES = join(ROOT, "public/assets/items");
 

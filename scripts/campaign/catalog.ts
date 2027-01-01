@@ -12,7 +12,8 @@ import { STATUSES } from "../../src/game/data/statuses";
 import { TECHNIQUES } from "../../src/game/data/techniques";
 import type { ItemCondition, ItemEffect } from "../../src/game/item/item";
 import type { Status } from "./compare";
-import { hasAsset, readMessages } from "./ours";
+import { hasAsset } from "./ours";
+import { readUpstreamTexts } from "./texts";
 import { MOD, ROOT, argsOf, nameOf, readDb, type GameEvent } from "./upstream";
 
 export interface Entry {
@@ -361,7 +362,7 @@ function monsterVariables(events: Placed): Map<string, string[]> {
 }
 
 export function buildCatalog(events: Placed) {
-  const texts = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const texts = readUpstreamTexts();
   const db = {
     monster: readDb<MonsterRecord>("monster"),
     technique: readDb<TechniqueRecord>("technique"),

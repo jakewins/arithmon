@@ -2,10 +2,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { readMessages } from "../scripts/campaign/ours";
+import { readUpstreamTexts } from "../scripts/campaign/texts";
 import {
   argsOf,
-  MOD,
   nameOf,
   reachableMaps,
   readCampaignMap,
@@ -116,7 +115,7 @@ let texts: Map<string, string> | undefined;
 let npcs: Map<string, NpcRecord> | undefined;
 
 function expectedOf(event: GameEvent): Expected {
-  texts ??= readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  texts ??= readUpstreamTexts();
   npcs ??= readDb<NpcRecord>("npc");
   const said: string[] = [];
   const items: Record<string, number> = {};

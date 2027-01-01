@@ -13,7 +13,7 @@ import { loadItemTargetView } from "../ui/itemTargetView";
 import { PartyList } from "../ui/partyList";
 import { ViewScene } from "../ui/views";
 
-const LEAVE = "Leave Tuxemon";
+const LEAVE = "Leave Arithmon";
 const TAKE_BACK = "Take back";
 /** Upstream's words. */
 const COLLECT = "Collect Newborn";

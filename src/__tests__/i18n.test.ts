@@ -17,7 +17,7 @@ msgid "gender_enby"
 msgstr "Nonbinary"
 
 msgid "spyder_campaign"
-msgstr "Tuxemon: Spyder and the Cathedral"
+msgstr "Spyder and the Cathedral"
 
 msgid "empty_value"
 msgstr ""
@@ -32,7 +32,7 @@ describe("i18n PO parser", () => {
     expect(t("gender_male")).toBe("Male");
     expect(t("gender_female")).toBe("Female");
     expect(t("gender_enby")).toBe("Nonbinary");
-    expect(t("spyder_campaign")).toBe("Tuxemon: Spyder and the Cathedral");
+    expect(t("spyder_campaign")).toBe("Spyder and the Cathedral");
   });
 
   it("skips entries with empty msgstr", () => {

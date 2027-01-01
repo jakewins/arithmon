@@ -21,7 +21,7 @@ import {
   type TechniqueRecord,
 } from "../../src/game/data/techniques";
 import { fishingTable } from "./fishing";
-import { readMessages } from "./ours";
+import { readUpstreamTexts } from "./texts";
 import { MOD, ROOT, readDb } from "./upstream";
 
 type Fields = Record<string, unknown>;
@@ -310,7 +310,7 @@ function toTechnique(
 
 function techniquesSource(slugs: string[]): string {
   const db = readDb<UpstreamTechnique>("technique");
-  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const names = readUpstreamTexts();
   const statuses = [...readDb<UpstreamStatus>("status").values()];
   const good = new Set(statuses.filter((s) => s.category === "positive").map((s) => s.slug));
   // Also those that others end with, which no monster learns.
@@ -354,7 +354,7 @@ function toStatus(up: UpstreamStatus, names: Map<string, string>): StatusRecord 
 
 function statusesSource(): string {
   const db = readDb<UpstreamStatus>("status");
-  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const names = readUpstreamTexts();
   const records = STATUSES.map((slug): [string, unknown] => [
     slug,
     toStatus(find(db, slug), names),
@@ -380,7 +380,7 @@ const HEADER = "// Written by scripts/campaign/generate-monsters.ts from upstrea
 
 function monstersSource(slugs: string[]): string {
   const db = readDb<MonsterRecord>("monster");
-  const names = readMessages(join(MOD, "l18n/en_US/LC_MESSAGES/base.po"));
+  const names = readUpstreamTexts();
   const shapes = parse(readFileSync(join(MOD, "db/shape/shapes.yaml"), "utf8")) as ShapeRecord[];
   // Upstream gives 0 to monsters without a number. They come last in the journal.
   const order = (m: MonsterRecord) => m.txmn_id || Infinity;

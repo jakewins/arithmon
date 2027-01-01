@@ -183,7 +183,7 @@ async function receiveCaptureYesPath(page: Page): Promise<void> {
   await page.waitForTimeout(400);
   await drainDialogs(page);
   // Allow the shopkeeper to finish pathfinding back to (1,6) and the
-  // 5×add_item to settle, then drain the "Got 5 Tuxeballs!" dialog.
+  // 5×add_item to settle, then drain the "Got 5 Arithballs!" dialog.
   await page.waitForTimeout(1500);
   await drainDialogs(page);
   await waitForIdle(page);
@@ -277,8 +277,8 @@ async function openShopAtCounter(page: Page): Promise<void> {
   );
   const slugs = st.shop!.offers.map((i) => i.slug);
   assert(
-    slugs[0] === "potion" && slugs[1] === "revive" && slugs[2] === "tuxeball",
-    `expected potion/revive/tuxeball order, got ${slugs}`,
+    slugs[0] === "tuxeball" && slugs[1] === "potion" && slugs[2] === "revive",
+    `expected tuxeball/potion/revive order, got ${slugs}`,
   );
   const potion = st.shop!.offers.find((i) => i.slug === "potion");
   assert(potion!.price === 20, `potion price ${potion!.price} != 20`);
@@ -287,9 +287,10 @@ async function openShopAtCounter(page: Page): Promise<void> {
 
   await screenshot(page, "cotton-scoop-shop-open");
 
-  // Buy a potion — selection defaults to index 0 (potion). Confirm it and the number. Track inventory + money.
+  // Buy a potion: one down from the Arithball. Confirm it and the number. Track inventory + money.
   const moneyBefore = st.session?.money ?? 0;
   const potionsBefore = st.session?.inventory?.find((e) => e.slug === "potion")?.count ?? 0;
+  await pressKey(page, KEY_DOWN);
   await confirmTwice(page);
 
   st = (await getState(page)) as State;

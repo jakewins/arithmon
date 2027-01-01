@@ -91,8 +91,8 @@
   },
   "app_tuxepedia": {
     "slug": "app_tuxepedia",
-    "name": "Tuxepedia App",
-    "description": "Keep track of information about Tuxemon here, and share it with the world.",
+    "name": "Arithpedia App",
+    "description": "Keep track of information about Arithmon here, and share it with the world.",
     "sort": "utility",
     "category": "phone",
     "sprite": "items/app_tuxepedia.png",
@@ -150,7 +150,7 @@
   "booster_tech": {
     "slug": "booster_tech",
     "name": "Tech Booster",
-    "description": "An open source technology that allows to morph tuxemon into a different form.",
+    "description": "An open source technology that allows to morph arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/booster_tech.png",
@@ -180,7 +180,7 @@
   "cureall": {
     "slug": "cureall",
     "name": "Cureall",
-    "description": "Heals your tuxemon to full health and removes any conditions.",
+    "description": "Heals your arithmon to full health and removes any conditions.",
     "sort": "potion",
     "category": "potion",
     "sprite": "items/orange.png",
@@ -235,7 +235,7 @@
   "earth_booster": {
     "slug": "earth_booster",
     "name": "Earth Booster",
-    "description": "It allows to morph an Earth type tuxemon into a different form.",
+    "description": "It allows to morph an Earth type arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/earth_booster.png",
@@ -265,7 +265,7 @@
   "fire_booster": {
     "slug": "fire_booster",
     "name": "Fire Booster",
-    "description": "It allows to morph a Fire type tuxemon into a different form.",
+    "description": "It allows to morph a Fire type arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/fire_booster.png",
@@ -538,7 +538,7 @@
   "metal_booster": {
     "slug": "metal_booster",
     "name": "Metal Booster",
-    "description": "It allows to morph a Metal type tuxemon into a different form.",
+    "description": "It allows to morph a Metal type arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/metal_booster.png",
@@ -639,7 +639,7 @@
   "ox_stick": {
     "slug": "ox_stick",
     "name": "Ox Stick",
-    "description": "An inspiring weapon for an ancient tuxemon.",
+    "description": "An inspiring weapon for an ancient arithmon.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/ox_stick.png",
@@ -904,7 +904,7 @@
   "revive": {
     "slug": "revive",
     "name": "Revive",
-    "description": "Revives knocked out Tuxemon and restores 20 HP.",
+    "description": "Revives knocked out Arithmon and restores 20 HP.",
     "sort": "potion",
     "category": "potion",
     "sprite": "items/revive.png",
@@ -1333,7 +1333,7 @@
   "tm_avalanche": {
     "slug": "tm_avalanche",
     "name": "TM: Avalanche",
-    "description": "Technique Manual that teaches a Water or Earth Tuxemon the Avalanche technique.",
+    "description": "Technique Manual that teaches a Water or Earth Arithmon the Avalanche technique.",
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_earth.png",
@@ -1404,7 +1404,7 @@
   "tm_blossom": {
     "slug": "tm_blossom",
     "name": "TM: Blossom",
-    "description": "Technique Manual that teaches a Wood Tuxemon the Blossom technique.",
+    "description": "Technique Manual that teaches a Wood Arithmon the Blossom technique.",
     "sort": "utility",
     "category": "technique",
     "sprite": "items/tm_wood.png",
@@ -1702,7 +1702,7 @@
   },
   "tuxeball": {
     "slug": "tuxeball",
-    "name": "Tuxeball",
+    "name": "Arithball",
     "description": "Captures a monster.",
     "sort": "utility",
     "category": "capture",
@@ -1731,8 +1731,8 @@
   },
   "tuxeball_candy": {
     "slug": "tuxeball_candy",
-    "name": "Candy Tuxeball",
-    "description": "Captures Tuxemon and increases its level (+1) upon capture.",
+    "name": "Candy Arithball",
+    "description": "Captures Arithmon and increases its level (+1) upon capture.",
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_candy.png",
@@ -1760,7 +1760,7 @@
   },
   "tuxeball_diurnal": {
     "slug": "tuxeball_diurnal",
-    "name": "Diurnal Tuxeball",
+    "name": "Diurnal Arithball",
     "description": "Captures more easily during daytime, but its effectiveness is significantly reduced during the night.",
     "sort": "utility",
     "category": "capture",
@@ -1789,8 +1789,8 @@
   },
   "tuxeball_grand": {
     "slug": "tuxeball_grand",
-    "name": "Grand Tuxeball",
-    "description": "Offers an even higher capture rate than the Lavish Tuxeball, increasing the chances of a successful catch.",
+    "name": "Grand Arithball",
+    "description": "Offers an even higher capture rate than the Lavish Arithball, increasing the chances of a successful catch.",
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_grand.png",
@@ -1818,8 +1818,8 @@
   },
   "tuxeball_lavish": {
     "slug": "tuxeball_lavish",
-    "name": "Lavish Tuxeball",
-    "description": "The ultimate capture tool, boasting a significantly higher capture rate than the Noble Tuxeball.",
+    "name": "Lavish Arithball",
+    "description": "The ultimate capture tool, boasting a significantly higher capture rate than the Noble Arithball.",
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_lavish.png",
@@ -1847,8 +1847,8 @@
   },
   "tuxeball_majestic": {
     "slug": "tuxeball_majestic",
-    "name": "Majestic Tuxeball",
-    "description": "Boasts the highest capture rate of all, making it the ultimate choice for catching even the most elusive tuxemon.",
+    "name": "Majestic Arithball",
+    "description": "Boasts the highest capture rate of all, making it the ultimate choice for catching even the most elusive arithmon.",
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_majestic.png",
@@ -1876,8 +1876,8 @@
   },
   "tuxeball_noble": {
     "slug": "tuxeball_noble",
-    "name": "Noble Tuxeball",
-    "description": "A moderate upgrade to the standard Tuxeball, offering a reliable capture rate.",
+    "name": "Noble Arithball",
+    "description": "A moderate upgrade to the standard Arithball, offering a reliable capture rate.",
     "sort": "utility",
     "category": "capture",
     "sprite": "items/tuxeball_noble.png",
@@ -1905,7 +1905,7 @@
   },
   "tuxeball_nocturnal": {
     "slug": "tuxeball_nocturnal",
-    "name": "Nocturnal Tuxeball",
+    "name": "Nocturnal Arithball",
     "description": "Captures more easily during nighttime, but its effectiveness is significantly reduced during the day.",
     "sort": "utility",
     "category": "capture",
@@ -1935,7 +1935,7 @@
   "water_booster": {
     "slug": "water_booster",
     "name": "Water Booster",
-    "description": "It allows to morph a Water type tuxemon into a different form.",
+    "description": "It allows to morph a Water type arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/water_booster.png",
@@ -1993,7 +1993,7 @@
   "wood_booster": {
     "slug": "wood_booster",
     "name": "Wood Booster",
-    "description": "It allows to morph a Wood type tuxemon into a different form.",
+    "description": "It allows to morph a Wood type arithmon into a different form.",
     "sort": "utility",
     "category": "morph",
     "sprite": "items/wood_booster.png",

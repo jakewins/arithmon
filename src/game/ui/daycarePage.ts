@@ -79,7 +79,7 @@ export class DaycarePage extends PcScreen {
 
   private draw(zoom: number): void {
     this.window(INNER, zoom);
-    this.centered("Tuxemon in Daycare", MIDDLE, 17, TITLE_LETTER, zoom);
+    this.centered("Arithmon in Daycare", MIDDLE, 17, TITLE_LETTER, zoom);
     for (const [i, middle] of PLACES.entries()) this.drawPlace(this.monsters[i], middle, zoom);
 
     const isPair = this.pairShare !== undefined;

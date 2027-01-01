@@ -200,7 +200,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
   },
   party: async (t) => {
     await t.richGame();
-    await t.menu("TUXEMON");
+    await t.menu("ARITHMON");
     await t.look("six", "party/six-full.png");
     await t.press("ArrowDown");
     await t.look("second");
@@ -213,7 +213,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
   },
   monster: async (t) => {
     await t.richGame();
-    await t.menu("TUXEMON");
+    await t.menu("ARITHMON");
     await t.press("Enter", "Enter");
     for (let i = 0; i < 6; i++) {
       await t.look(`info-${i + 1}`, i === 0 ? "monster-info/party-long-full.png" : undefined);
@@ -227,7 +227,7 @@ const SCREENS: Record<string, (tour: Tour) => Promise<void>> = {
   },
   journal: async (t) => {
     await t.richGame();
-    await t.menu("TUXEPEDIA");
+    await t.menu("ARITHPEDIA");
     await t.look("ranges", "journal/most-full.png");
     await t.press("Enter");
     for (let page = 1; page <= 20; page++) {

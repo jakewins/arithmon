@@ -115,7 +115,7 @@ async function checkInteriorMenus(page: Page): Promise<void> {
   await page.evaluate(() => localStorage.removeItem("arithmon_save"));
   await reloadGame(page);
 
-  // Fresh setup with a starter so the "Tuxemon" option is visible. The
+  // Fresh setup with a starter so the "ARITHMON" option is visible. The
   // teleport() inside setupGame stops any in-flight scene and starts a clean
   // OverworldScene, clearing any pending dialogs from the previous test.
   // qa_npc_stage is a neutral interior with no events — sidesteps the
@@ -263,7 +263,7 @@ async function checkMathProblem(page: Page): Promise<void> {
 
 /** CombatScene — via spawnBattle for a deterministic encounter. */
 const waitForMainMenu = async (page: Page) => {
-  // CombatScene runs an intro ("A wild X appeared!") before the FIGHT/TUXEMON
+  // CombatScene runs an intro ("A wild X appeared!") before the FIGHT/ARITHMON
   // menu paints. The intro takes ~1–2 s; menuMode flips to "main" once the
   // event queue drains and the machine reaches DECISION state. Poll manually
   // via page.evaluate — page.waitForFunction's serialized callback misses

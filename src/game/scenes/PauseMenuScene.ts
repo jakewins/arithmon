@@ -75,10 +75,10 @@ export class PauseMenuScene extends Scene {
     const { inventory, monsters } = session.player;
     const entries: (Entry | false)[] = [
       getItemCount(inventory, "app_tuxepedia") > 0 && {
-        label: "TUXEPEDIA",
+        label: "ARITHPEDIA",
         open: () => this.openScreen("JournalScene"),
       },
-      monsters.length > 0 && { label: "TUXEMON", open: () => this.openScreen("PartyScreen") },
+      monsters.length > 0 && { label: "ARITHMON", open: () => this.openScreen("PartyScreen") },
       inventory.size > 0 && { label: "BAG", open: () => this.openScreen("BagScene") },
       { label: "PLAYER", open: () => this.openScreen("PlayerCardScene") },
       openMissions(session).length > 0 && {

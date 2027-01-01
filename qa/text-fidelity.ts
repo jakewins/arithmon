@@ -32,7 +32,7 @@ async function waitForScene(page: Page, name: string, timeoutMs = 8000): Promise
 }
 
 /**
- * CombatScene runs an intro ("A wild X appeared!") before the FIGHT/TUXEMON
+ * CombatScene runs an intro ("A wild X appeared!") before the FIGHT/ARITHMON
  * menu paints. Poll the combat state machine until `menuMode === "main"`;
  * page.waitForFunction's serialized callback doesn't reliably re-read the
  * cross-frame property reads inside `window.A!.getState()`.

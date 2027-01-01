@@ -68,7 +68,8 @@ async function buyPotions(page: Page): Promise<void> {
   const counter = { map: "spyder_cotton_scoop", tileX: 3, tileY: 6 };
   await enterShop(page, "left", { ...counter, money: 70 });
   assertEqual((await state(page)).shop?.screen, "choice", "it asks: buy or sell");
-  await press(page, "Space", "Space", "ArrowRight", "ArrowRight", "ArrowRight");
+  // The Arithball is above the Potion.
+  await press(page, "Space", "ArrowDown", "Space", "ArrowRight", "ArrowRight", "ArrowRight");
   await screenshot(page, "shop-number");
   assertEqual((await state(page)).shop?.number, 3, "no more than the money is enough for");
   await press(page, "Escape");

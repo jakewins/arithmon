@@ -102,7 +102,7 @@ async function testMomSpawnsAndTalks(): Promise<void> {
     // Listen first: the event can come before the next call to the page.
     const [secondOpen] = await Promise.all([waitForEvent(page, "dialog_opened"), interact(page)]);
     assert(
-      String(secondOpen.data.text).includes("found yourself a tuxemon"),
+      String(secondOpen.data.text).includes("found yourself an arithmon"),
       `expected mom3 dialog, got "${secondOpen.data.text}"`,
     );
     await dismissDialog(page);

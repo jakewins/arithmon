@@ -68,7 +68,7 @@ export function canUseItem(item: ItemDef, target: Monster, isWildEnemy = false):
 export function itemProblem(item: ItemDef, party: Monster[], place: ItemUse): string | null {
   const isForPlace = item.usableIn.includes(place);
   if (!party.some((m) => canUseItem(item, m))) {
-    return `${item.name} cannot be used on any of your Tuxemon right now.`;
+    return `${item.name} cannot be used on any of your Arithmon right now.`;
   }
   return isForPlace ? null : `${item.name} cannot be used here!`;
 }

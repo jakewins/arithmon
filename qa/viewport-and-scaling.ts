@@ -243,8 +243,8 @@ async function checkUiScenes() {
     await pressKey(page, 27); // close
     await page.waitForTimeout(100);
 
-    // Default order: Tuxemon (0) / Journal (1) / Bag (2) / Save / Close.
-    await openPauseAndPick(0); // Tuxemon = party
+    // Default order: Arithmon (0) / Journal (1) / Bag (2) / Save / Close.
+    await openPauseAndPick(0); // Arithmon = party
     await screenshot(page, "ui-party-screen");
     await closeOverlay();
 

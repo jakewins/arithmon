@@ -86,13 +86,13 @@ describe("healing items", () => {
 });
 
 describe("itemProblem", () => {
-  const none = (name: string) => `${name} cannot be used on any of your Tuxemon right now.`;
+  const none = (name: string) => `${name} cannot be used on any of your Arithmon right now.`;
 
   it.each([
     ["potion", "overworld", none("Potion")],
     ["revive", "overworld", none("Revive")],
     // It is not for the world, but the party is checked first.
-    ["tuxeball", "overworld", none("Tuxeball")],
+    ["tuxeball", "overworld", none("Arithball")],
     ["book_wishes", "overworld", "Book of Wishes cannot be used here!"],
     ["boost_ranged", "overworld", "Boost Ranged cannot be used here!"],
     ["boost_ranged", "combat", null],
@@ -141,11 +141,11 @@ describe("bag", () => {
         "Revive",
         "Super Potion",
         "Tea",
+        "Arithball",
         "Book of Wishes",
         "Boost Ranged",
         "Miaow Milk",
         "TM: Blossom",
-        "Tuxeball",
       ],
       ["Imperial Potion", "Fishing Rod", "Sledgehammer"],
     ]);
@@ -161,7 +161,7 @@ describe("bag", () => {
       hp: 550,
       enemy: "budaye",
       wild: true,
-      seen: ["Boost Ranged", "Tuxeball"],
+      seen: ["Arithball", "Boost Ranged"],
     },
     { name: "trainer", hp: 550, enemy: "budaye", wild: false, seen: ["Boost Ranged"] },
     { name: "threat", hp: 550, enemy: "agnsher", wild: true, seen: ["Boost Ranged"] },
@@ -176,8 +176,8 @@ describe("bag", () => {
         "Potion",
         "Restoration",
         "Super Potion",
+        "Arithball",
         "Boost Ranged",
-        "Tuxeball",
       ],
     },
     {
@@ -377,7 +377,7 @@ describe("a tea", () => {
 });
 
 describe("item data", () => {
-  it("every special ball is a Tuxeball in the bag's terms", () => {
+  it("every special ball is an Arithball in the bag's terms", () => {
     const balls = Object.values(ITEMS).filter((i) => i.effects.some((e) => e.type === "capture"));
     expect(balls).toHaveLength(8);
     expect(balls.every((b) => b.throwable && b.consumable && b.usableIn[0] === "combat")).toBe(

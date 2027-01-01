@@ -69,7 +69,7 @@ describe("shops", () => {
     { money: 19, most: 0, bought: 1, left: 19 },
   ])("take $bought potions at 20 from $money", ({ money, most, bought, left }) => {
     session.player.money = money;
-    const [potion] = offersToBuy(session, SCOOP, "item");
+    const potion = offersToBuy(session, SCOOP, "item").find((o) => o.slug === "potion")!;
     expect(mostToBuy(session, potion)).toBe(most);
     expect(buy(session, SCOOP, potion, bought)).toBe(money !== left);
     expect(session.player.money).toBe(left);
