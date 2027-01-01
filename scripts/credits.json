@@ -1,0 +1,3848 @@
+{
+  "../favicon.png": {
+    "origin": "Icon of the page, unchanged from Phaser's project template",
+    "by": "[Phaser Studio Inc](https://github.com/phaserjs/template-vite-ts)",
+    "licence": "MIT"
+  },
+  "animations/tileset/dragonbirth.png": {
+    "by": "Sanglorian, from a sprite by Cabbit",
+    "licence": "CC BY, version not given",
+    "found": ["L284"]
+  },
+  "audio/sounds/kelvin-shadewing-readme.txt": {
+    "by": "Kelvin Shadewing",
+    "licence": "his terms for his sounds: any use, with credit and a link"
+  },
+  "events/sample_cutscene.yaml": {
+    "origin": "Events for our tests",
+    "by": "the makers of Arithmon",
+    "licence": "as our code"
+  },
+  "font/Minimal3x5.ttf": {
+    "by": "[kheftel](https://fontstruct.com/fontstructions/show/1194671/minimal3x5)",
+    "licence": "CC BY 3.0",
+    "found": ["L2072"]
+  },
+  "font/OFL.txt": {
+    "by": "SIL International",
+    "licence": "the text of the licence of Press Start 2P"
+  },
+  "font/Pizel.ttf": {
+    "by": "[CopheeMoth](https://copheemoth.itch.io/pizel)",
+    "licence": "CC0",
+    "found": ["L2068"]
+  },
+  "font/PressStart2P.ttf": {
+    "by": "The Press Start 2P Project Authors (codeman38, cody@zone38.net); symbols from Noto Emoji added by JaskRendix",
+    "licence": "SIL Open Font License 1.1, text in `font/OFL.txt`",
+    "found": ["L2053"]
+  },
+  "items/aardant.png": {
+    "by": "Magic-Purple-Hermit, tweaked by Sanglorian",
+    "licence": "CC BY-SA 3.0",
+    "found": ["L963", "wiki:Aardorn@37215"]
+  },
+  "items/ancient_egg.png": {
+    "by": "josepharaoh99, adapted by Sanglorian",
+    "found": ["L849", "wiki:File:T7FiZjz.png"]
+  },
+  "items/app_banking.png": {
+    "by": "Ocean (OceansDream), modified by Sanglorian",
+    "licence": "CC BY 3.0",
+    "found": ["L939", "wiki:File:Iridescent item 7.png"]
+  },
+  "items/app_contacts.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L941", "wiki:File:Greenpresentbox.png"]
+  },
+  "items/app_map.png": {
+    "by": "Ocean (OceansDream), modified by Sanglorian",
+    "licence": "CC BY 3.0",
+    "found": ["L943", "wiki:File:Iridescent item 5.png"]
+  },
+  "items/app_tuxepedia.png": {
+    "found": ["L949", "wiki:File:Tuxepedia.png"]
+  },
+  "items/apple.png": {
+    "by": "josepharaoh99, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L841"]
+  },
+  "items/book_wishes.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L961", "wiki:File:W Book07 24x24.png"]
+  },
+  "items/boost_ranged.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L857", "wiki:File:Boost 4.png"]
+  },
+  "items/booster_tech.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L999", "wiki:File:Biofuel.png"]
+  },
+  "items/dojo_pass.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L959", "wiki:File:Toll-pass.png"]
+  },
+  "items/earth_booster.png": {
+    "by": "thekingphoenix, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": [
+      "L1001",
+      "wiki:File:Earth b.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-items-1)"
+    ]
+  },
+  "items/fire_booster.png": {
+    "by": "thekingphoenix",
+    "licence": "CC0",
+    "found": [
+      "L1003",
+      "wiki:File:2nd the king 7.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-items-1)"
+    ]
+  },
+  "items/fishing_rod.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY 4.0",
+    "found": ["L955", "wiki:File:Fishing-rod.png"]
+  },
+  "items/flintstone.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L1005", "wiki:File:Iron-ore.png"]
+  },
+  "items/friendship_scroll.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L1007", "wiki:File:I Scroll02.png"]
+  },
+  "items/gold_pass.png": {
+    "by": "OceansDream",
+    "licence": "CC BY 3.0",
+    "found": ["wiki:File:Pixel icons by oceansdream13.png"]
+  },
+  "items/imperial_potion.png": {
+    "by": "Programmer16",
+    "licence": "CC0",
+    "found": ["L877", "[OpenGameArt](http://opengameart.org/content/potions-3)"]
+  },
+  "items/imperial_tea.png": {
+    "by": "Fleurman",
+    "licence": "CC0",
+    "found": [
+      "L885",
+      "wiki:File:Tea 10.png",
+      "[OpenGameArt](https://opengameart.org/content/infusions-icons)"
+    ]
+  },
+  "items/lucky_bamboo.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L1009", "wiki:File:Bamboo staff.png"]
+  },
+  "items/mega_potion.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L879", "wiki:File:Potion-grade-d.png"]
+  },
+  "items/metal_berry.png": {},
+  "items/metal_booster.png": {
+    "by": "thekingphoenix, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": [
+      "L1011",
+      "wiki:File:Metal b.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-items-1)"
+    ]
+  },
+  "items/miaow_milk.png": {
+    "by": "thekingphoenix",
+    "licence": "CC0",
+    "found": [
+      "L1013",
+      "wiki:File:The king 6.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-food)"
+    ]
+  },
+  "items/monsters_eyes.png": {
+    "by": "ArMM1998, cut and resized by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L847"]
+  },
+  "items/mystery_tea.png": {
+    "by": "Fleurman",
+    "licence": "CC0",
+    "found": [
+      "L887",
+      "wiki:File:Tea 2.png",
+      "[OpenGameArt](https://opengameart.org/content/infusions-icons)"
+    ]
+  },
+  "items/nu_phone.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L937"]
+  },
+  "items/orange.png": {
+    "by": "josepharaoh99, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L835"]
+  },
+  "items/ox_stick.png": {
+    "by": "Chairry-Art, adapted by Sanglorian",
+    "found": ["L1015", "wiki:File:Ox stick.png"]
+  },
+  "items/peace_lily.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L1017"]
+  },
+  "items/petrified_dung.png": {
+    "found": ["L1019", "wiki:File:Coprolite.png"]
+  },
+  "items/potion.png": {
+    "by": "Programmer16",
+    "licence": "CC0",
+    "found": ["L875", "[OpenGameArt](http://opengameart.org/content/potions-3)"]
+  },
+  "items/pyramidion.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L1023"]
+  },
+  "items/raise_melee.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L869", "wiki:File:Ruby.png"]
+  },
+  "items/revive.png": {
+    "by": "BizmasterStudios",
+    "licence": "CC BY 4.0",
+    "found": ["L837", "wiki:File:Shroom3.png"]
+  },
+  "items/rhincus_fossil.png": {
+    "by": "Redshrike, adapted by Sanglorian",
+    "licence": "CC BY 3.0",
+    "found": ["L997", "wiki:File:Rhincus skull.png"]
+  },
+  "items/sea_girdle.png": {
+    "by": "Henrique Lazarini (\"496 pixel art icons for medieval/fantasy RPG\"), adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L1025", "wiki:File:Ac Necklace06 24x24.png"]
+  },
+  "items/shammer_fossil.png": {
+    "by": "Redshrike, adapted by Sanglorian",
+    "licence": "CC BY 3.0",
+    "found": ["L995", "wiki:File:Shammer skull.png"]
+  },
+  "items/sledgehammer.png": {
+    "by": "BizmasterStudios",
+    "licence": "CC BY 4.0",
+    "found": ["L839"]
+  },
+  "items/spyder_pass.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L945", "wiki:File:Item5.png"]
+  },
+  "items/starry_night.png": {
+    "by": "ArMM1998, cut and resized by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L845"]
+  },
+  "items/stovepipe.png": {
+    "by": "Ocean (OceansDream)",
+    "licence": "CC BY 3.0",
+    "found": ["L1027", "wiki:File:Pixel icons by oceansdream7.png"]
+  },
+  "items/super_potion.png": {
+    "by": "Programmer16",
+    "licence": "CC0",
+    "found": ["L881", "[OpenGameArt](http://opengameart.org/content/potions-3)"]
+  },
+  "items/surfboard.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L957", "wiki:File:Surfboard.png"]
+  },
+  "items/sweet_sand.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L1029", "wiki:File:Sugar.png"]
+  },
+  "items/tea.png": {
+    "by": "Fleurman",
+    "licence": "CC0",
+    "found": [
+      "L889",
+      "wiki:File:Tea 1.png",
+      "[OpenGameArt](https://opengameart.org/content/infusions-icons)"
+    ]
+  },
+  "items/tectonic_drill.png": {
+    "by": "thekingphoenix",
+    "licence": "CC0",
+    "found": [
+      "L1031",
+      "wiki:File:Worksite 8.png",
+      "[OpenGameArt](https://opengameart.org/content/minery-icons)"
+    ]
+  },
+  "items/thunderstone.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L1033", "wiki:File:Silver-ore.png"]
+  },
+  "items/tm_earth.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L975", "wiki:File:Book - leather.png"]
+  },
+  "items/tm_fire.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L977", "wiki:File:Item1.png"]
+  },
+  "items/tm_generic.png": {},
+  "items/tm_metal.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L979", "wiki:File:Book - yellow.png"]
+  },
+  "items/tm_water.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L981", "wiki:File:Item2.png"]
+  },
+  "items/tm_wood.png": {
+    "by": "tamashihoshi, adapted by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L983", "wiki:File:Book - green.png"]
+  },
+  "items/trepidation.png": {
+    "by": "ArMM1998, cut and resized by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L843"]
+  },
+  "items/tuxeball.png": {
+    "by": "tamashihoshi",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L831"]
+  },
+  "items/tuxeball_candy.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L895"]
+  },
+  "items/tuxeball_diurnal.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L899"]
+  },
+  "items/tuxeball_grand.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L909"]
+  },
+  "items/tuxeball_lavish.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L913"]
+  },
+  "items/tuxeball_majestic.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L915"]
+  },
+  "items/tuxeball_noble.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L923"]
+  },
+  "items/tuxeball_nocturnal.png": {
+    "by": "tamashihoshi, adapted by JaskRendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L925"]
+  },
+  "items/water_booster.png": {
+    "by": "thekingphoenix, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": [
+      "L1035",
+      "wiki:File:Water b.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-items-1)"
+    ]
+  },
+  "items/wood_berry.png": {},
+  "items/wood_booster.png": {
+    "by": "thekingphoenix",
+    "licence": "CC0",
+    "found": [
+      "L1037",
+      "wiki:File:2nd the king 8.png",
+      "[OpenGameArt](https://opengameart.org/content/icons-items-1)"
+    ]
+  },
+  "l10n/en_US.po": {
+    "origin": "Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed a few, added two and left out some",
+    "by": "Tuxemon's contributors",
+    "licence": "not stated in the file; Tuxemon's code is GPL v3 or later"
+  },
+  "maps/Interiors_16x16.png": {
+    "by": "LimeZu, bought by Sanglorian",
+    "licence": "CC BY, version not given; see \"Files to be careful with\"",
+    "found": ["L281"]
+  },
+  "maps/Office_interiors_shadowless_16x16.png": {
+    "by": "LimeZu, bought by Sanglorian",
+    "licence": "CC BY, version not given; see \"Files to be careful with\"",
+    "found": ["L281"]
+  },
+  "maps/Superpowers_Tilesheet.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L382"]
+  },
+  "maps/Tilesets_16x16.png": {},
+  "maps/core_buildings.png": {
+    "by": "from work by Kelvin Shadewing, Mircea Kitsune, Sanglorian, Superpowers Asset Packs, RedVoxel and Jaskrendix; who put it together is not recorded",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1",
+    "found": ["L369"]
+  },
+  "maps/core_city_and_country.png": {
+    "by": "from work by ArMM1998; who put it together is not recorded",
+    "licence": "CC BY-SA 4.0; the original CC0",
+    "found": ["L361"]
+  },
+  "maps/core_indoor_floors.png": {
+    "by": "rubberduck, from work by George_, Mike Bramson, ArMM1998, Nikkita31, Sanglorian and Kelvin Shadewing, and \"LPC Floors\" by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson (William.Thompsonj), Hyptosis, SpiderDave, Cougarmint, Stephen Challener (Redshrike), Bonsaiheldin, Tyler Olsen (Roots), Jetrel, jestan, the Open Surge team, Gaurav Munjal, Reemax, Silveira Neto, bleutailfly, Casper Nilsson, NaRNeRZz, Buch, keith karnage, Arthur Carvalho, Guilherme Vieira (n2liquid) and Chris Hamons",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1",
+    "found": ["L292"]
+  },
+  "maps/core_indoor_stairs.png": {
+    "by": "rubberduck, from work by ArMM1998, Redshrike and Mike Bramson",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0 and CC0",
+    "found": ["L318"]
+  },
+  "maps/core_indoor_walls.png": {
+    "by": "rubberduck, from work by George_, Mike Bramson, ArMM1998, Nikkita31, Sanglorian and Kelvin Shadewing, and \"LPC Floors\" by bluecarrot16, Lanea Zimmerman (Sharm), William Thompson (William.Thompsonj), Hyptosis, SpiderDave, Cougarmint, Stephen Challener (Redshrike), Bonsaiheldin, Tyler Olsen (Roots), Jetrel, jestan, the Open Surge team, Gaurav Munjal, Reemax, Silveira Neto, bleutailfly, Casper Nilsson, NaRNeRZz, Buch, keith karnage, Arthur Carvalho, Guilherme Vieira (n2liquid) and Chris Hamons",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1",
+    "found": ["L292"]
+  },
+  "maps/core_outdoor.png": {
+    "by": "from work by rubberduck, Buch, luke83, PastTheFuture, George_, Midi, Isaiah658, Drummyfish, Sanglorian, ArMM1998, Redshrike and CharlesGabriel, and the [Buddha Statues](http://opengameart.org/content/buddha-statues-16x16); who put it together is not recorded",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC BY 4.0 and CC0",
+    "found": ["L429", "[OpenGameArt](http://opengameart.org/content/10-fantasy-rpg-enemies)"]
+  },
+  "maps/core_outdoor_nature.png": {
+    "by": "rubberduck, from work by Buch, luke83, PastTheFuture, George_, Midi, ArMM1998 and ZaPaper",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC BY 4.0 and CC0",
+    "found": ["L332"]
+  },
+  "maps/core_outdoor_water.png": {
+    "by": "rubberduck, from work by Buch, luke83, PastTheFuture, George_, Midi, ArMM1998 and ZaPaper",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC BY 4.0 and CC0",
+    "found": ["L332"]
+  },
+  "maps/core_set pieces.png": {
+    "by": "from work by Kelvin Shadewing, Keith Karnage, Mike Bramson, ArMM1998, Redshrike and George_; who put it together is not recorded",
+    "licence": "CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1",
+    "found": ["L391"]
+  },
+  "maps/oceanset_outside.tiles.png": {},
+  "maps/qa_npc_stage.json": {
+    "origin": "Map for our tests, with Tuxemon's tilesets",
+    "by": "the makers of Arithmon",
+    "licence": "as our code"
+  },
+  "maps/starter.json": {
+    "origin": "Map for our tests, with Tuxemon's tilesets",
+    "by": "the makers of Arithmon",
+    "licence": "as our code"
+  },
+  "maps/test_collision.json": {
+    "origin": "Map for our tests, with Tuxemon's tilesets",
+    "by": "the makers of Arithmon",
+    "licence": "as our code"
+  },
+  "sprites/37707_female.png": {
+    "by": "Mircea Kitsune and Sanglorian, from \"Sara\" by Mandi Paugh, Stephen \"Redshrike\" Challener, William.Thompsonj and Charles Gabriel (CC BY 3.0)",
+    "found": ["wiki:File:37707 female front.png", "wiki:File:Sara.gif"]
+  },
+  "sprites/adventurer.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Male-trainer-overland.gif"]
+  },
+  "sprites/adventurerblack.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Male-trainer-overland.gif", "same outline as `sprites/adventurer.png`"]
+  },
+  "sprites/barmaid.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L80", "wiki:File:Barmaid.gif"]
+  },
+  "sprites/barmaid_blonde.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L80", "wiki:File:Barmaid blonde.gif"]
+  },
+  "sprites/barmaid_red.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L80", "wiki:File:Barmaid red.gif"]
+  },
+  "sprites/battle/aardart-sheet.png": {
+    "by": "Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian. Face sprites by josepharaoh99",
+    "licence": "CC BY-SA 3.0",
+    "found": [
+      "L664",
+      "wiki:Aardart@35896",
+      "wiki:File:Aardorn 64px.png",
+      "wiki:File:Aardorn 64.png"
+    ]
+  },
+  "sprites/battle/aardorn-sheet.png": {
+    "by": "Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 3.0",
+    "found": [
+      "L668",
+      "wiki:Aardorn@37215",
+      "wiki:File:Aardorn 1.png",
+      "wiki:File:Aardorn 3 64px.png"
+    ]
+  },
+  "sprites/battle/abesnaki-sheet.png": {
+    "by": "Original design and sprites by mysterynoodler. Face sprites by tamashihoshi",
+    "found": [
+      "wiki:Abesnaki@34572",
+      "wiki:File:Abesnaki-front2.png",
+      "wiki:File:Abesnaki-back2.png"
+    ]
+  },
+  "sprites/battle/agnidon-sheet.png": {
+    "by": "Original design by Leo. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L672",
+      "wiki:Agnidon@35891",
+      "wiki:File:2 by levaine-dalaeg8.png",
+      "wiki:File:Agnidon back.png"
+    ]
+  },
+  "sprites/battle/agnigon-sheet.png": {
+    "by": "Original design by Leo. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L676",
+      "wiki:Agnigon@35892",
+      "wiki:File:3 by levaine-dalb6gr.png",
+      "wiki:File:Agnigon back.png"
+    ]
+  },
+  "sprites/battle/agnite-sheet.png": {
+    "by": "Original design by Leo. Front and face sprites by aviculor. Back sprite by Sanglorian. Other sprites by Levaine and Chairry-Art. The list: Leo, Sanglorian, and extyrannomon",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L680",
+      "wiki:Agnite@35890",
+      "wiki:File:Agnite by aviculor-da6gkxs.png",
+      "wiki:File:Agnite head.png"
+    ]
+  },
+  "sprites/battle/agnsher-sheet.png": {
+    "by": "Manual fusion of Agnite and Tweesher, by Sanglorian from sprites by aviculor and Levaine. Adapted by HippasusTwo",
+    "found": ["wiki:Agnsher@33116", "wiki:File:Agnsher.png", "wiki:File:Agnsher-back.png"]
+  },
+  "sprites/battle/allagon-sheet.png": {
+    "by": "Original design by Spalding004. Front sprite by Spalding004. Other sprites by Chickenshowman",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L599",
+      "wiki:Allagon@34788",
+      "wiki:File:Allagon (from alloy and dragon).png",
+      "wiki:File:8UiX0Wa.png"
+    ]
+  },
+  "sprites/battle/ampystoma-sheet.png": {
+    "by": "Design and art by DevilDman. Sprites by JaskRendix and HippasusTwo",
+    "found": [
+      "wiki:Ampystoma@37901",
+      "wiki:File:Ampystoma-front.png",
+      "wiki:File:Ampystoma-back.png"
+    ]
+  },
+  "sprites/battle/angesnow-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Angesnow@34281", "wiki:File:Angesnow.png", "wiki:File:Angesnow-back.png"]
+  },
+  "sprites/battle/angrito-sheet.png": {
+    "by": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Angrito@34198",
+      "wiki:File:Angrito fakemon by serpexnessie-davf995.png",
+      "wiki:File:Angrito back fakemon by serpexnessie-davwto4.png"
+    ]
+  },
+  "sprites/battle/anoleaf-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L609", "wiki:Anoleaf@34897", "wiki:File:Anoleaf.png", "wiki:File:Anoleaf3.png"]
+  },
+  "sprites/battle/anu-sheet.png": {
+    "by": "Design and sprites by princess-phoenix. Face sprites tweaked by Sanglorian. Back sprite by Sanglorian",
+    "licence": "CC BY-SA 3.0",
+    "found": ["wiki:Anu@34894", "wiki:File:Anu front.png", "wiki:File:Anu back.png"]
+  },
+  "sprites/battle/apeoro-sheet.png": {
+    "by": "Original art by CrisFarias. Front, back and face sprites by Involuntary Twitch",
+    "found": ["wiki:Apeoro@34791", "wiki:File:Apeoro sprite.png", "wiki:File:Apeoro back.png"]
+  },
+  "sprites/battle/araignee-sheet.png": {
+    "by": "Original design by Cavalcadeur. Front sprite by Cavalcadeur. Other sprites by Chickenshowman",
+    "found": ["wiki:Araignee@34175", "wiki:File:Araignee.png", "wiki:File:Araignee back.png"]
+  },
+  "sprites/battle/arthrobolt-sheet.png": {
+    "by": "Original design by josepharaoh99. Sprites by josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L548",
+      "wiki:Arthrobolt@34953",
+      "wiki:File:Arthrobolt-front.png",
+      "wiki:File:Arthrobolt-back.png"
+    ]
+  },
+  "sprites/battle/av8r-sheet.png": {
+    "by": "Design by Leo. Sprites by josepharaoh99 and Sanglorian",
+    "found": [
+      "wiki:AV8R@34593",
+      "wiki:File:Birdbot - josepharaoh99.png",
+      "wiki:File:Birdbot back.png"
+    ]
+  },
+  "sprites/battle/axolightl-sheet.png": {
+    "by": "Original design by Cavalcadeur. Sprites by Cavalcadeur. Face sprites by tamashihoshi. The list: Cavalcadeur and josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L501",
+      "wiki:Axolightl@37900",
+      "wiki:File:Axylightl-front.png",
+      "wiki:File:Axylightl-back.png"
+    ]
+  },
+  "sprites/battle/b_ver_1-sheet.png": {
+    "by": "Front: Sanglorian. Back: not recorded",
+    "found": ["wiki:File:Beaverbot front.gif"]
+  },
+  "sprites/battle/bamboon-sheet.png": {
+    "by": "Original design by Mike Bramson. Sprites by Mike Bramson. Sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L474",
+      "wiki:Bamboon@35899",
+      "wiki:File:Bamboon-front.png",
+      "wiki:File:Bamboon-back.png"
+    ]
+  },
+  "sprites/battle/baobaraffe-sheet.png": {
+    "by": "Name, art, sprites and blurb by princess-phoenix",
+    "licence": "CC BY-SA, version not given",
+    "found": [
+      "wiki:Baobaraffe@34850",
+      "wiki:File:Baobaraffe 64x64 Front.png",
+      "wiki:File:Baobaraffe 64x64 Back Close Up.png"
+    ]
+  },
+  "sprites/battle/baoby-sheet.png": {
+    "by": "Name, art, sprites and blurb by princess-phoenix",
+    "found": [
+      "wiki:Baoby@37746",
+      "wiki:File:Baoby 64x64 Front.png",
+      "wiki:File:Baoby 64x64 Back Close Up.png"
+    ]
+  },
+  "sprites/battle/bearloch-sheet.png": {
+    "by": "Sanglorian. The back is a question mark",
+    "found": ["wiki:Bearloch@32742", "wiki:File:Bearloch.png"]
+  },
+  "sprites/battle/bigfin-sheet.png": {
+    "by": "Original design by Cavalcadeur. Redesign by extyrannomon. Sprites by Cavalcadeur, rsg167, Kelvin Shadewing, HippasusTwo, Sanglorian, tamashihoshi and Levaine",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L484",
+      "wiki:Bigfin@34702",
+      "wiki:File:Dollfin-front.png",
+      "wiki:File:Bigfin-back-2.png"
+    ]
+  },
+  "sprites/battle/birdling-sheet.png": {
+    "by": "Design and front sprite by tamashihoshi. Back and face sprites by Chickenshowman. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Birdling@34917",
+      "wiki:File:Birdling-tamashihoshi.png",
+      "wiki:File:Birdling back.png"
+    ]
+  },
+  "sprites/battle/bishosand-sheet.png": {
+    "by": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix. Also, front: HippasusTwo",
+    "found": [
+      "wiki:Bishosand@37749",
+      "wiki:File:Bishosand-front.png",
+      "wiki:File:Bishosand-back.png"
+    ]
+  },
+  "sprites/battle/blasdoor-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Blasdoor@37921", "wiki:File:Blasdoor.png", "wiki:File:Blasdoor-back.png"]
+  },
+  "sprites/battle/bolt-sheet.png": {
+    "by": "Original design by TacoBot. Sprites by TacoBot. Face sprites by Sanglorian and TacoBot",
+    "licence": "CC0",
+    "found": ["L511", "wiki:Bolt@34645", "wiki:File:Bolt-front.png", "wiki:File:Bolt-back.png"]
+  },
+  "sprites/battle/boltnu-sheet.png": {
+    "by": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch",
+    "found": [
+      "wiki:Boltnu@34656",
+      "wiki:File:Ddm212m-2131efb9-32b9-410a-a298-c4a30e81df84.png",
+      "wiki:File:Ddm212p-5003b67b-dfc7-4e76-a92e-98bf050a9f44.png"
+    ]
+  },
+  "sprites/battle/botbot-sheet.png": {
+    "by": "Original design by Leo. Sprites by Sanglorian",
+    "found": ["wiki:Botbot@34588", "wiki:File:Botbot-front.png", "wiki:File:Botbot back.png"]
+  },
+  "sprites/battle/boxali-sheet.png": {
+    "by": "Design and front, back and face sprites from the open source game OPMon. Some sprites cropped by Sanglorian to fit within 64x64 pixels",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Boxali@37715", "wiki:File:Boxali front 64.png", "wiki:File:35-0 64px.png"]
+  },
+  "sprites/battle/breem-sheet.png": {
+    "by": "Designed and sprited by Georg Eckert. Also, front: HippasusTwo; back: HippasusTwo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["wiki:Breem@37406", "wiki:File:Breem-front.png", "wiki:File:Breem-back.png"]
+  },
+  "sprites/battle/brewdin-sheet.png": {
+    "by": "Designed by Kyu. Sprites by Lejun. Also, front: Sanglorian; back: Sanglorian",
+    "found": [
+      "wiki:Brewdin@34228",
+      "wiki:File:Brewdin front 64.png",
+      "wiki:File:Brewdin back 64.png"
+    ]
+  },
+  "sprites/battle/bricgard-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Bricgard@34977", "wiki:File:Bricgard.png", "wiki:File:Bricgard-back.png"]
+  },
+  "sprites/battle/brickhemoth-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": [
+      "wiki:Brickhemoth@34976",
+      "wiki:File:Brickhemoth.png",
+      "wiki:File:Brickhemoth-back.png"
+    ]
+  },
+  "sprites/battle/budaye-sheet.png": {
+    "by": "Original design by Leo. Sprited by Levaine and Sanglorian. Sprite by Levaine. Back sprite by Sanglorian",
+    "licence": "front: CC BY-SA 4.0; back: not recorded",
+    "found": [
+      "wiki:Budaye@35897",
+      "wiki:File:4 by levaine-dalforb.png",
+      "wiki:File:Budaye back.png"
+    ]
+  },
+  "sprites/battle/bugnin-sheet.png": {
+    "by": "Original design by Leo. Front sprite by Leo and Cavalcadeur. Back sprite by tamashihoshi and josepharaoh99. Face sprites by josepharaoh99",
+    "found": [
+      "wiki:Bugnin@36856",
+      "wiki:File:Samuraibug-front-alt.png",
+      "wiki:File:Samuraibug back josepharaoh99.png"
+    ]
+  },
+  "sprites/battle/bursa-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by josepharaoh99",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Bursa@34211", "wiki:File:Bursa.png", "wiki:File:Bursa 3.png"]
+  },
+  "sprites/battle/cairfrey-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L686", "wiki:Cairfrey@34602", "wiki:File:Cairfrey.png", "wiki:File:Backs5.png"]
+  },
+  "sprites/battle/caper-sheet.png": {
+    "by": "Front and back sprites by WaterTrainer. Face sprites by Jaskrendix",
+    "found": ["wiki:Caper@37756", "wiki:File:Sheep front.png", "wiki:File:Sheep back.png"]
+  },
+  "sprites/battle/capinyah-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Back and face sprites by Jaskrendix. Also, front: Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Capinyah@34580", "wiki:File:Monky Front 64.png", "wiki:File:Capinyah-back.png"]
+  },
+  "sprites/battle/capiti-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Back and face sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L694",
+      "wiki:Capiti@34579",
+      "wiki:File:Capiti front.png",
+      "wiki:File:Capiti back.png"
+    ]
+  },
+  "sprites/battle/cardiling-sheet.png": {
+    "by": "Original designs by Spalding004 and Kyu. Sprites by Spalding004. Back sprite by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L698",
+      "wiki:Cardiling@36051",
+      "wiki:File:Cardiling fakemon sprite by spalding004-d5ky07l.png",
+      "wiki:File:Cardiling back.png"
+    ]
+  },
+  "sprites/battle/cardinale-sheet.png": {
+    "by": "Original design by Spalding004. Sprites by Spalding004. Back sprite by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L703",
+      "wiki:Cardinale@36050",
+      "wiki:File:Cardinale fakemon sprite by spalding004-d5ky0jw.png",
+      "wiki:File:Cardinale back.png"
+    ]
+  },
+  "sprites/battle/cardiwing-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L707",
+      "wiki:Cardiwing@36049",
+      "wiki:File:Cardiwing fakemon sprite by spalding004-d5ky0e ip.png",
+      "wiki:File:Cardiling3.png"
+    ]
+  },
+  "sprites/battle/cataspike-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Cataspike@36045", "wiki:File:Cataspike.png", "wiki:File:Backs3.png"]
+  },
+  "sprites/battle/cateye-sheet.png": {
+    "by": "Original design and sprites by Cavalcadeur",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L535",
+      "wiki:Cateye@36843",
+      "wiki:File:Nemo03-front.png",
+      "wiki:File:Nemo03-back.png"
+    ]
+  },
+  "sprites/battle/chillimp-sheet.png": {
+    "by": "Original design and sprites by Chickenshowman",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L711", "wiki:Chillimp@37740", "wiki:File:Ad2cEaf.png", "wiki:File:FlPmzzU.png"]
+  },
+  "sprites/battle/chrome_robo-sheet.png": {
+    "by": "Redshrike. The back is a question mark",
+    "licence": "CC BY 3.0",
+    "found": ["L781", "wiki:Chrome Robo@32749", "wiki:File:Robo.png"]
+  },
+  "sprites/battle/chromeye-sheet.png": {
+    "by": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Chromeye@34197",
+      "wiki:File:Chromeye fakemon by serpexnessie-davf8yw.png",
+      "wiki:File:Chromeye back fakemon by serpexnessie-davwttz.png"
+    ]
+  },
+  "sprites/battle/coaldiak-sheet.png": {
+    "by": "From the open source game OPMon. Also, front: Jaskrendix; back: Jaskrendix, HippasusTwo",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Coaldiak@34722", "wiki:File:Coaldiak-front.png", "wiki:File:Coaldiak-back.png"]
+  },
+  "sprites/battle/cochini-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Cochini@34319",
+      "wiki:File:Cochini front 64.png",
+      "wiki:File:Cochini back - 64px.png"
+    ]
+  },
+  "sprites/battle/cocrune-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Sanglorian",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Cocrune@34335", "wiki:File:Cocrune.png", "wiki:File:Cocrune back 64.png"]
+  },
+  "sprites/battle/coleorus-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Coleorus@37650", "wiki:File:Coleorus front.png", "wiki:File:Coleorus back.png"]
+  },
+  "sprites/battle/conifrost-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by treetrnk. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L772",
+      "wiki:Conifrost@34901",
+      "wiki:File:Conifrost.png",
+      "wiki:File:Conifrost-back.png"
+    ]
+  },
+  "sprites/battle/conileaf-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "L777",
+      "wiki:Conileaf@34843",
+      "wiki:File:Conileaf Front (64x64).png",
+      "wiki:File:Conileaf back old.png"
+    ]
+  },
+  "sprites/battle/coppi-sheet.png": {
+    "by": "Design and original sprite by FrozenFeathers and Piacarrot. Also, front: Jaskrendix; back: Jaskrendix",
+    "found": ["wiki:Coppi@34879", "wiki:File:Coppi-front.png", "wiki:File:Coppi-back.png"]
+  },
+  "sprites/battle/corvix-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L723",
+      "wiki:Corvix@34324",
+      "wiki:File:Cervix front 64.png",
+      "wiki:File:Cervix back 64.png"
+    ]
+  },
+  "sprites/battle/cowpignon-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Cowpignon@34968",
+      "wiki:File:Cowpignon front.png",
+      "wiki:File:Cowpigno nback.png"
+    ]
+  },
+  "sprites/battle/crankus-sheet.png": {
+    "by": "Front and back sprites by WaterTrainer. Face sprites by Jaskrendix",
+    "found": ["wiki:Crankus@37757", "wiki:File:Crankus-front.png", "wiki:File:Crankus back.png"]
+  },
+  "sprites/battle/criniotherme-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Criniotherme@34327",
+      "wiki:File:Criniotherme front 64.png",
+      "wiki:File:Crinioth ermeback 64.png"
+    ]
+  },
+  "sprites/battle/crustagu-sheet.png": {
+    "by": "Design and art by BrasioPkmn. Front and back sprites by Jaskrendix and HippasusTwo. Face sprites by JaskRendix",
+    "found": [
+      "wiki:Crustagu@38089",
+      "wiki:File:Crustagu-front.png",
+      "wiki:File:Crustagu-back.png",
+      "wiki:File:123 - Crustagu.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/dandicub-sheet.png": {
+    "by": "Original design and sprites by Sanglorian",
+    "found": ["wiki:Dandicub@34408", "wiki:File:Dandicub-front.png", "wiki:File:Dandicub back.png"]
+  },
+  "sprites/battle/dandylion-sheet.png": {
+    "by": "Original design by ProfessorGreen. Sprites by josepharaoh99. Front sprite tweaked by Leo. Other sprites by ProfessorGreen",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L558",
+      "wiki:Dandylion@37686",
+      "wiki:File:Dandylion-front.png",
+      "wiki:File:NYm1Bzu.png"
+    ]
+  },
+  "sprites/battle/dark_robo-sheet.png": {
+    "by": "Redshrike. The back is a question mark",
+    "licence": "CC BY 3.0",
+    "found": ["L781", "wiki:Dark Robo@32761", "wiki:File:Dark robo.png"]
+  },
+  "sprites/battle/delfeco-sheet.png": {
+    "by": "Design and front sprites by Chairry-Art. Face sprites by HippasusTwo",
+    "found": ["wiki:Delfeco@34701", "wiki:File:Islfin2.png", "wiki:File:Delfeco-back.png"]
+  },
+  "sprites/battle/dinoflop-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Back and face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Dinoflop@34710",
+      "wiki:File:Dinoflop front.png",
+      "wiki:File:Dinoflop Back 64.png"
+    ]
+  },
+  "sprites/battle/djinnbo-sheet.png": {
+    "by": "Original design by Cavalcadeur. Sprites by rsg167. Face sprites tweaked by Sanglorian. Other sprites by Cavalcadeur",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L506",
+      "wiki:Djinnbo@34484",
+      "wiki:File:Djinnbo-front.png",
+      "wiki:File:Djinnbo-back.png"
+    ]
+  },
+  "sprites/battle/dollfin-sheet.png": {
+    "by": "Original design and sprites by Cavalcadeur. Face sprites by tamashihoshi. Other sprites by Chairry-Art. Updated sprites by HippasusTwo",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L493",
+      "wiki:Dollfin@38106",
+      "wiki:File:Dollfin-front-.png",
+      "wiki:File:Dollfin-back.png"
+    ]
+  },
+  "sprites/battle/dracune-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L731", "wiki:Dracune@34559", "wiki:File:Dracune.png", "wiki:File:Dracune3.png"]
+  },
+  "sprites/battle/dragarbor-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Sprites tweaked by Sanglorian and HippasusTwo",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L629",
+      "wiki:Dragarbor@34875",
+      "wiki:File:Dragarbor-front alt.png",
+      "wiki:File:Dragarbor3.png"
+    ]
+  },
+  "sprites/battle/drashimi-sheet.png": {
+    "by": "Art and front and back sprites by princess-phoenix. Face sprites by Master Of Chaos and Sanglorian. Other sprites by princess-phoenix",
+    "licence": "CC BY-SA 3.0",
+    "found": ["wiki:Drashimi@38044", "wiki:File:Drashimi64.png", "wiki:File:Drashimi back 64.png"]
+  },
+  "sprites/battle/drokoro-sheet.png": {
+    "by": "Original design and sprites by moritz_gunz. Face sprites tweaked by Sanglorian",
+    "found": ["wiki:Drokoro@34485", "wiki:File:Drokoro 64x front.png", "wiki:File:Drokoro back.png"]
+  },
+  "sprites/battle/duggot-sheet.png": {
+    "by": "Designed and sprited by Georg Eckert. Also, front: HippasusTwo; back: HippasusTwo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["wiki:Duggot@38087", "wiki:File:Duggot-front.png", "wiki:File:Duggot-back.png"]
+  },
+  "sprites/battle/dune_pincher-sheet.png": {
+    "by": "Original design and sprites by tamashihoshi",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L531",
+      "wiki:Dune Pincher@34483",
+      "wiki:File:Dune-pincher-front.png",
+      "wiki:File:Dune-pincher-back.png"
+    ]
+  },
+  "sprites/battle/eaglace-sheet.png": {
+    "by": "Original design by Leo. Sprites by Levaine. Back sprite by Sanglorian. The list: Leo and DevilDman",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L643",
+      "wiki:Eaglace@34673",
+      "wiki:File:9 by levaine-dabti61.png",
+      "wiki:File:Eaglace.png"
+    ]
+  },
+  "sprites/battle/elofly-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Elofly@34660",
+      "wiki:File:EloflyFront 64px.png",
+      "wiki:File:Elofly Back 64px.png"
+    ]
+  },
+  "sprites/battle/elostorm-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Elostorm@34658",
+      "wiki:File:Elostorm Front 64px.png",
+      "wiki:File:Elostorm Back 64px.png"
+    ]
+  },
+  "sprites/battle/elowind-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Elowind@34659",
+      "wiki:File:ElowindFront 64px.png",
+      "wiki:File:Elowind Back 64px.png"
+    ]
+  },
+  "sprites/battle/embazook-sheet.png": {
+    "by": "Original design by Leo. Front sprite by josepharaoh99. Other sprites by Sanglorian",
+    "found": [
+      "wiki:Embazook@38090",
+      "wiki:File:Gunnerturtle front 2.png",
+      "wiki:File:Gunnerturtle back.png"
+    ]
+  },
+  "sprites/battle/embra-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Embra@34626", "wiki:File:Embra.png", "wiki:File:Embra back.png"]
+  },
+  "sprites/battle/enduros-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Enduros@34982", "wiki:File:Enduros front.png", "wiki:File:Enduros back.png"]
+  },
+  "sprites/battle/eruptibus-sheet.png": {
+    "by": "Original design by Leo. Sprites by josepharaoh99 and Leo",
+    "found": [
+      "wiki:Eruptibus@34732",
+      "wiki:File:Onaclov back.png",
+      "wiki:File:Volcanoturtle-front.png",
+      "L572",
+      "this line has \"Onaclov\" by Leo and josepharaoh99, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/exapode-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Exapode@34980", "wiki:File:Exapode front.png", "wiki:File:Exapode back.png"]
+  },
+  "sprites/battle/exclawvate-sheet.png": {
+    "by": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch",
+    "found": [
+      "wiki:Exclawvate@34657",
+      "wiki:File:Ddm2123-4948e6bd-2116-4936-8755-45095d7ed12c.png",
+      "wiki:File:Ddm2127-b7943d7d-ca59-4238-aca7-aa3f0b3d63f6.png"
+    ]
+  },
+  "sprites/battle/eyenemy-sheet.png": {
+    "by": "Original design and sprites by Cavalcadeur",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L489",
+      "wiki:Eyenemy@34482",
+      "wiki:File:Eyenemy-front.png",
+      "wiki:File:Eyenemy-back.png"
+    ]
+  },
+  "sprites/battle/eyesore-sheet.png": {
+    "by": "Original design and sprites by Cavalcadeur. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian. Other sprites by josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L543",
+      "wiki:Eyesore@34481",
+      "wiki:File:Eyesore-front.png",
+      "wiki:File:Eyesore-back.png"
+    ]
+  },
+  "sprites/battle/fancair-sheet.png": {
+    "by": "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian",
+    "found": [
+      "wiki:Fancair@34446",
+      "wiki:File:6 by levaine-damt69o.png",
+      "wiki:File:Fancair back.png"
+    ]
+  },
+  "sprites/battle/ferricran-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Sanglorian. The list: Spalding004 and Chickenshowman",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L604",
+      "wiki:Ferricran@34794",
+      "wiki:File:Ferricran.png",
+      "wiki:File:Ferricran back.png"
+    ]
+  },
+  "sprites/battle/firomenis-sheet.png": {
+    "by": "princess-phoenix, Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY-SA 3.0)",
+    "found": [
+      "L652",
+      "wiki:Firomenis@34540",
+      "wiki:File:Firomenis front 64px.png",
+      "wiki:File:Firomenis 64 back.png"
+    ]
+  },
+  "sprites/battle/flacono-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Flacono@34323", "wiki:File:Flacono front.png", "wiki:File:Flacono back.png"]
+  },
+  "sprites/battle/flambear-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by tamashihoshi",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Flambear@34815", "wiki:File:Flambear.png", "wiki:File:Flambear 3.png"]
+  },
+  "sprites/battle/flounce-sheet.png": {
+    "by": "Back sprite by HippasusTwo. Face sprites by Jaskrendix. Also, front: Spalding004; back: Spalding004",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Flounce@35000", "wiki:File:Flounce.png", "wiki:File:Flounce-back.png"]
+  },
+  "sprites/battle/fluoresfin-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Fluoresfin@38040",
+      "wiki:File:Fluoresfin fakemon by serpexnessie-dau5fof.png",
+      "wiki:File:Fluoresfin back fakemon by serpexnessie-dau8x9g.png"
+    ]
+  },
+  "sprites/battle/fluttaflap-sheet.png": {
+    "by": "Original design by Spalding004. Redesign by giovani_rubio. Sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L735",
+      "wiki:Fluttaflap@34558",
+      "wiki:File:Fluttaflap-new.png",
+      "no match on the wiki for our back picture"
+    ]
+  },
+  "sprites/battle/foofle-sheet.png": {
+    "by": "Original design and sprites by josepharaoh99. Face sprites by tamashihoshi",
+    "found": ["wiki:Foofle@38157", "wiki:File:Foofle-front.png", "wiki:File:Foofle-back.png"]
+  },
+  "sprites/battle/forturtle-sheet.png": {
+    "by": "Original design and sprites by Chickenshowman",
+    "found": [
+      "wiki:Forturtle@34804",
+      "wiki:File:Forturtle-front.png",
+      "wiki:File:Forturtle-back.png"
+    ]
+  },
+  "sprites/battle/foxfire-sheet.png": {
+    "by": "Original design and sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L539",
+      "wiki:Foxfire@34492",
+      "wiki:File:Foxfire-front.png",
+      "wiki:File:Foxfire-back.png"
+    ]
+  },
+  "sprites/battle/foxko-sheet.png": {
+    "by": "Sanglorian. The back is a question mark",
+    "found": ["wiki:Foxko@32739", "wiki:File:Foxko.png"]
+  },
+  "sprites/battle/fribbit-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Fribbit@34637", "wiki:File:Fribbit.png", "wiki:File:Fribbit-back.png"]
+  },
+  "sprites/battle/frondly-sheet.png": {
+    "by": "Original design by Leo. Sprites by Levaine. Back sprite by Sanglorian",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Frondly@35900",
+      "wiki:File:5 by levaine-dam2fdf.png",
+      "wiki:File:Frondly back.png"
+    ]
+  },
+  "sprites/battle/furnursus-sheet.png": {
+    "by": "Design and front and back sprites from the open source game OPMon. Face sprites adapted from the front sprite by Sanglorian",
+    "licence": "CC BY-SA, version not given",
+    "found": [
+      "wiki:Furnursus@34719",
+      "wiki:File:Ousirflamme front 64.png",
+      "wiki:File:Ousirflamme back 64.png"
+    ]
+  },
+  "sprites/battle/fuzzina-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Fuzzina@34683", "wiki:File:Fuzzina.png", "wiki:File:Fuzzina-back.png"]
+  },
+  "sprites/battle/fuzzlet-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Fuzzlet@36687", "wiki:File:Fuzzlet.png", "wiki:File:Fuzzlet-back.png"]
+  },
+  "sprites/battle/galasces-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Galasces@37850", "wiki:File:Galasces.png", "wiki:File:Galasces-back.png"]
+  },
+  "sprites/battle/galnec-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Galnec@35079", "wiki:File:Galnec front 64.png", "wiki:File:Galnec back.png"]
+  },
+  "sprites/battle/gectile-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face and back sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L613", "wiki:Gectile@34896", "wiki:File:Gectile.png"]
+  },
+  "sprites/battle/ghosteeth-sheet.png": {
+    "by": "Original design and sprites by tamashihoshi",
+    "found": [
+      "wiki:Ghosteeth@34448",
+      "wiki:File:Ghosteeth-front.png",
+      "wiki:File:Ghosteeth-back.png"
+    ]
+  },
+  "sprites/battle/gladiatorbug-sheet.png": {
+    "found": []
+  },
+  "sprites/battle/golnagi-sheet.png": {
+    "by": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Also, back: HippasusTwo",
+    "found": [
+      "wiki:Golnagi@34679",
+      "wiki:File:Gupphish Gupphire3.png",
+      "wiki:File:Golnagi-back.png"
+    ]
+  },
+  "sprites/battle/graffiki-sheet.png": {
+    "by": "From the open source game OPMon",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Graffiki@34796", "wiki:File:Gouachtiti front 64.png", "wiki:File:22-0 64px.png"]
+  },
+  "sprites/battle/grimachin-sheet.png": {
+    "by": "Design and artwork by Leo. Sprites by Sanglorian",
+    "found": ["wiki:Grimachin@34682", "wiki:File:Grimachin-back.png", "wiki:File:Grimachin.png"]
+  },
+  "sprites/battle/grinflare-sheet.png": {
+    "by": "Original design by Royaba and Spalding004. Back sprite by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Grinflare@38214", "wiki:File:Grinflare.png", "wiki:File:Grinflare back.png"]
+  },
+  "sprites/battle/grintot-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Grintot@38159", "wiki:File:Grintot.png", "wiki:File:Grintot back.png"]
+  },
+  "sprites/battle/grintrock-sheet.png": {
+    "by": "Original design by Spalding004 and Royaba. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Grintrock@34609", "wiki:File:Grintrock.png", "wiki:File:Grintrock back.png"]
+  },
+  "sprites/battle/gryfix-sheet.png": {
+    "by": "Front sprite by Catch Challenger. Back and face sprites by Lejun",
+    "found": [
+      "wiki:Gryfix@34322",
+      "wiki:File:Gryfix back 64.png",
+      "no match on the wiki for our front picture"
+    ]
+  },
+  "sprites/battle/gupphire-sheet.png": {
+    "by": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Also, back: HippasusTwo",
+    "found": [
+      "wiki:Gupphire@34680",
+      "wiki:File:Gupphish Gupphire2.png",
+      "wiki:File:Gupphire-back.png"
+    ]
+  },
+  "sprites/battle/gupphish-sheet.png": {
+    "by": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Also, back: HippasusTwo",
+    "found": [
+      "wiki:Gupphish@34678",
+      "wiki:File:Gupphish Gupphire1.png",
+      "wiki:File:Gupphish-back.png"
+    ]
+  },
+  "sprites/battle/hampotamos-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Hampotamos@37276",
+      "wiki:File:Hampotamos front.png",
+      "wiki:File:Hampotam osback.png"
+    ]
+  },
+  "sprites/battle/happito-sheet.png": {
+    "by": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Happito@34199",
+      "wiki:File:Happito fakemon by serpexnessie-davf96z.png",
+      "wiki:File:Happito back fakemon by serpexnessie-davwtlv.png"
+    ]
+  },
+  "sprites/battle/hatchling-sheet.png": {
+    "by": "Original design and sprites by tamashihoshi",
+    "found": [
+      "wiki:Hatchling@34916",
+      "wiki:File:Hatchling-tamashihoshi.png",
+      "wiki:File:Hatchling-tamashihoshi-back.png"
+    ]
+  },
+  "sprites/battle/hectapod-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Hectapod@34549", "wiki:File:Hectapod.png", "wiki:File:Hectapod-back.png"]
+  },
+  "sprites/battle/heronquak-sheet.png": {
+    "by": "Original design by Leo. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian. The list: Leo and DevilDman",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L638",
+      "wiki:Heronquak@34671",
+      "wiki:File:8 by levaine-dabti68.png",
+      "wiki:File:Heronquak back.png"
+    ]
+  },
+  "sprites/battle/hydrone-sheet.png": {
+    "by": "Original design and sprites by josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L564",
+      "wiki:Hydrone@36845",
+      "wiki:File:Hydrone-front.png",
+      "wiki:File:Hydrone back.png"
+    ]
+  },
+  "sprites/battle/ignibus-sheet.png": {
+    "by": "Original design by Cavalcadeur. Front sprite by Leo. Back and face sprites by Sanglorian. Other sprites by Cavalcadeur, HippasusTwo and Sanglorian",
+    "found": [
+      "wiki:Ignibus@38091",
+      "wiki:File:Magmaturtle-front-alt.png",
+      "wiki:File:Magmaturtle back.png",
+      "L497",
+      "this line has \"Magmaturtle\" by Cavalcadeur, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/imbrickcile-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": [
+      "wiki:Imbrickcile@37747",
+      "wiki:File:Imbrickcile.png",
+      "wiki:File:Imbrickcile-back.png"
+    ]
+  },
+  "sprites/battle/incandesfin-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Incandesfin@34582",
+      "wiki:File:Incandesfin fakemon by serpexnessie-dau5fs6.png",
+      "wiki:File:Incandesfin back fakemon by serpexnessie-dau8xd3.png"
+    ]
+  },
+  "sprites/battle/jemuar-sheet.png": {
+    "by": "Original design by Leo. Sprites by tamashihoshi. Back sprite by Sanglorian",
+    "found": ["wiki:Jemuar@34666", "wiki:File:Jemuar final.png", "wiki:File:Jemuar back22.png"]
+  },
+  "sprites/battle/k9-sheet.png": {
+    "by": "Original design by Leo. Sprites by Sanglorian",
+    "found": ["wiki:K9@34590", "wiki:File:Petbot back.gif", "wiki:File:Petbot front.gif"]
+  },
+  "sprites/battle/katacoon-sheet.png": {
+    "by": "Original design by Leo. Sprites by tamashihoshi",
+    "found": ["wiki:Katacoon@38003", "wiki:File:Sumococoon.png", "wiki:File:Sumococoon back.png"]
+  },
+  "sprites/battle/katapill-sheet.png": {
+    "by": "Original design by Leo. Sprites by tamashihoshi. Sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Katapill@34340",
+      "wiki:File:Sumobug second prevolution - sang.png",
+      "wiki:File:Sumoworm back.png"
+    ]
+  },
+  "sprites/battle/kernel-sheet.png": {
+    "by": "Design and sprites by Jaskrendix",
+    "found": ["wiki:Kernel@34507", "wiki:File:Kernel-front.png", "wiki:File:Kernel-back.png"]
+  },
+  "sprites/battle/knightsand-sheet.png": {
+    "by": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix. Also, front: HippasusTwo",
+    "found": [
+      "wiki:Knightsand@37750",
+      "wiki:File:Knightsand-front.png",
+      "wiki:File:Knightsand-back.png"
+    ]
+  },
+  "sprites/battle/knindling-sheet.png": {
+    "by": "Back sprite by HippasusTwo. Face sprites by Jaskrendix. Also, front: Spalding004; back: Spalding004, HippasusTwo, Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": [
+      "wiki:Knindling@35001",
+      "wiki:File:Knindling.png",
+      "wiki:File:Knindling-back-sang.png"
+    ]
+  },
+  "sprites/battle/komodraw-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Komodraw@34640",
+      "wiki:File:Komodraw fakemon by serpexnessie-dau02iq.png",
+      "wiki:File:Komodraw back by serpexnessie-dau02nd.png"
+    ]
+  },
+  "sprites/battle/komoduel-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Komoduel@34639", "wiki:File:Komoduel.png", "wiki:File:Komoduel-back.png"]
+  },
+  "sprites/battle/lambert-sheet.png": {
+    "by": "Original design by Sanglorian. Front sprite by Levaine and Chairry-Art. Other sprites by Sanglorian and Levaine",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L523",
+      "wiki:Lambert@34738",
+      "wiki:File:Lambert-front.png",
+      "wiki:File:Lambert-back.gif"
+    ]
+  },
+  "sprites/battle/lapinou-sheet.png": {
+    "by": "Original design and front sprite by Cavalcadeur. Back and face sprites by Chickenshowman",
+    "found": ["wiki:Lapinou@34737", "wiki:File:Lapinou.png", "wiki:File:Lapinou back.png"]
+  },
+  "sprites/battle/legko-sheet.png": {
+    "by": "Original design by Sanglorian. Front sprite by Chairry-Art. Other sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L656",
+      "wiki:Legko@34739",
+      "wiki:File:Lambert Evo Take II first attempt.png",
+      "wiki:File:Legko-back.png"
+    ]
+  },
+  "sprites/battle/lesmagu-sheet.png": {
+    "by": "Art by BrasioPkmn. Sprites by Jaskrendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["wiki:Lesmagu@34571", "wiki:File:Lesmagu-front.png", "wiki:File:Lesmagu-back.png"]
+  },
+  "sprites/battle/lightmare-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie. Back sprite tweaked by Sanglorian",
+    "found": [
+      "wiki:Lightmare@34581",
+      "wiki:File:Lightmare fakemon by serpexnessie-dau5g5k.png",
+      "wiki:File:Lightmare back fakemon by serpexnessie-dau8xhn.png"
+    ]
+  },
+  "sprites/battle/loliferno-sheet.png": {
+    "by": "Front sprite by Serpexnessie. Back and face sprites by Lejun",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": ["wiki:Loliferno@34516", "wiki:File:Loliferno.png", "wiki:File:Loliferno back 64.png"]
+  },
+  "sprites/battle/manosting-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Manosting@34538", "wiki:File:Manosting.png", "wiki:File:Manosting3.png"]
+  },
+  "sprites/battle/masknake-sheet.png": {
+    "by": "Original design and sprites by tamashihoshi",
+    "found": [
+      "wiki:Masknake@34568",
+      "wiki:File:Masknake-tamashihoshi-light tail.png",
+      "wiki:File:Masknake-tamashihoshi-back.png"
+    ]
+  },
+  "sprites/battle/mauai-sheet.png": {
+    "by": "Design and front sprite by Chairry-Art. Back and face sprites by Jaskrendix",
+    "found": ["wiki:Mauai@34800", "wiki:File:Agamemau2.png", "wiki:File:Mauai-back.png"]
+  },
+  "sprites/battle/medushock-sheet.png": {
+    "by": "Design by Kyu. Sprites by Lejun. Also, front: Sanglorian; back: Sanglorian",
+    "found": [
+      "wiki:Medushock@34584",
+      "wiki:File:Medushock front 64.png",
+      "wiki:File:Medushock back 64.png"
+    ]
+  },
+  "sprites/battle/memnomnom-sheet.png": {
+    "by": "Original design and sprites by Sanglorian. Other sprites by Chairry-Art",
+    "found": [
+      "wiki:Memnomnom@34401",
+      "wiki:File:Memnomnom-front.png",
+      "wiki:File:Memnomnom back.png"
+    ]
+  },
+  "sprites/battle/metesaur-sheet.png": {
+    "by": "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion",
+    "found": [
+      "wiki:Metesaur@36848",
+      "wiki:File:1566113762639 metesaur.png",
+      "wiki:File:1566113761348 metesaur back.png"
+    ]
+  },
+  "sprites/battle/miaownolith-sheet.png": {
+    "by": "Original design by Sanglorian. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Miaownolith@34402",
+      "wiki:File:5 by levaine-da7svx8.png",
+      "wiki:File:Miaownolith back.png"
+    ]
+  },
+  "sprites/battle/mingdyn-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Mingdyn@34537", "wiki:File:Mingdyn.png", "wiki:File:Mingdyn-back.png"]
+  },
+  "sprites/battle/mk01_alpha-sheet.png": {
+    "by": "Serpexnessie. The back is a question mark",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L779", "wiki:Mk01 Alpha@32752", "wiki:File:Mk01 alpha.png"]
+  },
+  "sprites/battle/mk01_beta-sheet.png": {
+    "by": "Serpexnessie. The back is a question mark",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L779", "wiki:Mk01 Beta@32751", "wiki:File:Mk01 beta.png"]
+  },
+  "sprites/battle/mk01_delta-sheet.png": {
+    "by": "Serpexnessie. The back is a question mark",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Mk01 Delta@32754", "wiki:File:Mk01 delta.png"]
+  },
+  "sprites/battle/mk01_gamma-sheet.png": {
+    "by": "Serpexnessie. The back is a question mark",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Mk01 Gamma@32755", "wiki:File:Mk01 gamma.png"]
+  },
+  "sprites/battle/mk01_omega-sheet.png": {
+    "by": "Serpexnessie. The back is a question mark",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Mk01 Omega@32750", "wiki:File:Mk01 omega.png"]
+  },
+  "sprites/battle/moloch-sheet.png": {
+    "by": "Original design by Leo. Sprites by Sanglorian. Other sprites by Levaine and Chairry-Art",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L660",
+      "wiki:Moloch@34740",
+      "wiki:File:Moloch-front.png",
+      "wiki:File:Moloch-back.png"
+    ]
+  },
+  "sprites/battle/mrmoswitch-sheet.png": {
+    "by": "Original design by Leo. Sprites by Cavalcadeur and Sanglorian",
+    "found": [
+      "wiki:MRmOswitch@34591",
+      "wiki:File:Monkeybot-front.png",
+      "wiki:File:Monkeybot-back.png"
+    ]
+  },
+  "sprites/battle/mystikapi-sheet.png": {
+    "by": "Designed and illustrated by fauxlens. Sprites by Sanglorian",
+    "found": [
+      "wiki:Mystikapi@37240",
+      "wiki:File:Mystikapi-front.png",
+      "wiki:File:Mystikapi-back.png",
+      "wiki:File:Mystikapi by fauxlens-dafk9f3.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/narcileaf-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Narcileaf@34902", "wiki:File:Narcileaf.png", "wiki:File:Narsileaf3.png"]
+  },
+  "sprites/battle/nebufin-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix. Also, back: HippasusTwo",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Nebufin@37849", "wiki:File:Nebufin.png", "wiki:File:Nebufin-back.png"]
+  },
+  "sprites/battle/neutrito-sheet.png": {
+    "by": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Neutrito@34200",
+      "wiki:File:Neutrito fakemon by serpexnessie-davf94p.png",
+      "wiki:File:Neutrito back fakemon by serpexnessie-davwtjg.png"
+    ]
+  },
+  "sprites/battle/ninjasmine-sheet.png": {
+    "by": "From the open source game OPMon. Also, back: Jaskrendix",
+    "licence": "back: CC BY-SA, version not given; front: not recorded",
+    "found": [
+      "wiki:Ninjasmine@34898",
+      "wiki:File:Ninjasmine-back.png",
+      "no match on the wiki for our front picture"
+    ]
+  },
+  "sprites/battle/noctalo-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L743",
+      "wiki:Noctalo@34692",
+      "wiki:File:Noctalo front.png",
+      "wiki:File:Noctalo back.png"
+    ]
+  },
+  "sprites/battle/noctula-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L739",
+      "wiki:Noctula@34693",
+      "wiki:File:Noctula front.png",
+      "wiki:File:Noctula back.png"
+    ]
+  },
+  "sprites/battle/nostray-sheet.png": {
+    "by": "Original design and sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L747", "wiki:Nostray@34707", "wiki:File:Raynose.png", "wiki:File:Nostray back.png"]
+  },
+  "sprites/battle/novaquarius-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": [
+      "wiki:Novaquarius@37851",
+      "wiki:File:Novaquarius.png",
+      "wiki:File:Novaquarius-back.png"
+    ]
+  },
+  "sprites/battle/nudiflot_female-sheet.png": {
+    "by": "Original design and sprites by Sanglorian. Sprites tweaked by josepharaoh99",
+    "found": [
+      "wiki:Nudiflot ♀@38043",
+      "wiki:File:Nudiflot take 2.png",
+      "wiki:File:Nudiflot take 2 back.png",
+      "L568",
+      "this line has \"Nudiflot\" by Sanglorian, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/nudiflot_male-sheet.png": {
+    "by": "Original design by Sanglorian and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Nudiflot ♂@38041",
+      "wiki:File:1 by levaine-da6ftsr.png",
+      "wiki:File:Nudiflot m.gif",
+      "L568",
+      "this line has \"Nudiflot\" by Sanglorian, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/nudikill-sheet.png": {
+    "by": "Original design by Sanglorian and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": ["wiki:Nudikill@36797", "wiki:File:3 by levaine-da6on7x.png", "wiki:File:Nudikill.gif"]
+  },
+  "sprites/battle/nudimind-sheet.png": {
+    "by": "Original design by DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Nudimind@34542",
+      "wiki:File:2 by levaine-da6ftul.png",
+      "wiki:File:Nudimind back.png"
+    ]
+  },
+  "sprites/battle/nut-sheet.png": {
+    "by": "Original design and sprites by TacoBot. Face sprites tweaked by Sanglorian",
+    "licence": "CC0",
+    "found": ["L511", "wiki:Nut@34646", "wiki:File:Nut-front.png", "wiki:File:Nut-back.png"]
+  },
+  "sprites/battle/octabode-sheet.png": {
+    "by": "Designed and illustrated by fauxlens. Sprites by Sanglorian",
+    "found": [
+      "wiki:Octabode@34724",
+      "wiki:File:Octabode front.gif",
+      "wiki:File:Octabode back.gif",
+      "wiki:File:Octabode.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/ouroboutlet-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Ouroboutlet@34585",
+      "wiki:File:Ouroboutlet fakemon by serpexnessie-davf8fy.png",
+      "wiki:File:Ouroboutlet back fakemon by serpexnessie-davfbgq.png"
+    ]
+  },
+  "sprites/battle/pairagrim-sheet.png": {
+    "by": "Designed by xirsoi. Art by thadeusart. Also, front: Adam Chevalier; back: Adam Chevalier",
+    "found": [
+      "wiki:Pairagrim@37572",
+      "wiki:File:Pairagrim front.png",
+      "wiki:File:Pairagrim back full.png"
+    ]
+  },
+  "sprites/battle/pairagrin-sheet.png": {
+    "by": "Concept by xirsoi. Art by tamashihoshi",
+    "found": [
+      "wiki:Pairagrin@37571",
+      "wiki:File:Pairagrin-front.png",
+      "wiki:File:Pairagrin-back.png"
+    ]
+  },
+  "sprites/battle/pantherafira-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian. Also, front: HippasusTwo; back: HippasusTwo",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Pantherafira@35075",
+      "wiki:File:294432194-e6822b5a-eee9-4d4a-b7fb-711955c440a3.png",
+      "wiki:File:Pantherafira-back-Hipp.png"
+    ]
+  },
+  "sprites/battle/parappi-sheet.png": {
+    "by": "Design and original sprite by FrozenFeather and Piacarrot. Also, front: Jaskrendix; back: HippasusTwo",
+    "found": ["wiki:Parappi@34878", "wiki:File:Parappi-front.png", "wiki:File:Parappi-back.png"]
+  },
+  "sprites/battle/pawsand-sheet.png": {
+    "by": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix",
+    "found": ["wiki:Pawsand@37743", "wiki:File:Mcjo 64 7.png", "wiki:File:Pawsand-back.png"]
+  },
+  "sprites/battle/pharavion-sheet.png": {
+    "by": "HippasusTwo",
+    "found": [
+      "wiki:Pharavion@34554",
+      "wiki:File:Pharavion-front.png",
+      "wiki:File:Pharavion-back.png"
+    ]
+  },
+  "sprites/battle/pharfan-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Pharfan@34553",
+      "wiki:File:Pharfan front 64.png",
+      "wiki:File:Pharfan back 64.png"
+    ]
+  },
+  "sprites/battle/picc-sheet.png": {
+    "by": "Front: Josepharaoh99, HippasusTwo. Back: not recorded",
+    "found": ["wiki:File:Fishbot-frot.png"]
+  },
+  "sprites/battle/pigabyte-sheet.png": {
+    "by": "Original design and sprites by josepharaoh99. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L519",
+      "wiki:Pigabyte@34529",
+      "wiki:File:Pigabyte-front.png",
+      "wiki:File:Pigabyte-back.png"
+    ]
+  },
+  "sprites/battle/pipis-sheet.png": {
+    "by": "Original design and front sprite by Spalding004. Back and face sprites by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Pipis@34696", "wiki:File:Pipis back.png", "wiki:File:Pipis.png"]
+  },
+  "sprites/battle/polyrock-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Polyrock@34528", "wiki:File:Polyrock front.png", "wiki:File:Polyrock back.png"]
+  },
+  "sprites/battle/possessun-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L690", "wiki:Possessun@34603", "wiki:File:Possessun.png", "wiki:File:Backs4.png"]
+  },
+  "sprites/battle/potturmeist-sheet.png": {
+    "by": "Designed and illustrated by fauxlens. Face sprites by Jaskrendix, based on front sprite. Also, front: Kohari nk; back: Kohari nk",
+    "found": [
+      "wiki:Potturmeist@34270",
+      "wiki:File:Potturmeist f.png",
+      "wiki:File:Potturmeist b.png",
+      "wiki:File:Potturmeist.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/potturney-sheet.png": {
+    "by": "Designed and illustrated by fauxlens. Front and back sprites by Kohari nk. Face sprites by Jaskrendix, based on front sprite",
+    "found": [
+      "wiki:Potturney@34269",
+      "wiki:File:Potturney f.png",
+      "wiki:File:Potturney b.png",
+      "wiki:File:Potturney.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/propellercat-sheet.png": {
+    "by": "Original idea by TheSplashDragon. Design and sprites by tamashihoshi",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L527",
+      "wiki:Propellercat@37917",
+      "wiki:File:Propellercat-front.png",
+      "wiki:File:Propellercat-back.png"
+    ]
+  },
+  "sprites/battle/prophetoise-sheet.png": {
+    "by": "Original design and sprites by Chickenshowman",
+    "found": [
+      "wiki:Prophetoise@34802",
+      "wiki:File:Prophetoise-front.png",
+      "wiki:File:Prophetoise-back.png"
+    ]
+  },
+  "sprites/battle/puparmor-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Puparmor@36863", "wiki:File:Puparmor.png", "wiki:File:Backs6.png"]
+  },
+  "sprites/battle/pyraminx-sheet.png": {
+    "by": "Original design and sprites by Leo. Sprites tweaked by josepharaoh99",
+    "found": [
+      "wiki:Pyraminx@34403",
+      "wiki:File:Nemo01-front.png",
+      "wiki:File:Nemo01-back.png",
+      "L577",
+      "this line has \"Simba\" by Leo and josepharaoh99, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/pythwire-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Pythwire@34586",
+      "wiki:File:Pythwire fakemon by serpexnessie-dau8woj.png",
+      "wiki:File:Pythwire back.png"
+    ]
+  },
+  "sprites/battle/qetzlrokilus-sheet.png": {
+    "by": "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion",
+    "found": [
+      "wiki:Qetzlrokilus@34478",
+      "wiki:File:1566113761205 quetzalrockius.png",
+      "wiki:File:1566113760990 quetzalrockius back.png"
+    ]
+  },
+  "sprites/battle/rabbitosaur-sheet.png": {
+    "by": "Original design and sprites by NikitaKurylev",
+    "found": [
+      "wiki:Rabbitosaur@34987",
+      "wiki:File:Rabbitosaur.png",
+      "wiki:File:Rabbitosaur back.png"
+    ]
+  },
+  "sprites/battle/rhincus-sheet.png": {
+    "by": "Design and front sprite by josepharaoh99. Back sprite by Sanglorian. Face sprites by Redshrike. Face sprites tweaked by Sanglorian",
+    "found": ["wiki:Rhincus@34714", "wiki:File:Rhincus-front.png", "wiki:File:Rhincus-back.png"]
+  },
+  "sprites/battle/rockat-sheet.png": {
+    "by": "Original design and sprites by Leo",
+    "found": ["wiki:Rockat@34667", "wiki:File:Rockat-front.png", "wiki:File:Rockat-back.png"]
+  },
+  "sprites/battle/rockitten-sheet.png": {
+    "by": "Original design by ShadowApex. Sprites by ShadowApex. Face sprites by Leo. Other sprites by Leo",
+    "found": [
+      "wiki:Rockitten@34668",
+      "wiki:File:Rockitten-front.png",
+      "wiki:File:Rockitten-back.png"
+    ]
+  },
+  "sprites/battle/rocktot-sheet.png": {
+    "by": "Sanglorian. The back is a question mark",
+    "found": ["wiki:Rocktot@32741", "wiki:File:Rocktot.png"]
+  },
+  "sprites/battle/rooksand-sheet.png": {
+    "by": "Design and front sprites by mjco. 64px front sprite resized by Sanglorian. Back and face sprites adapted by Jaskrendix",
+    "found": ["wiki:Rooksand@37751", "wiki:File:Mcjo 64 8.png", "wiki:File:Rooksand-back.png"]
+  },
+  "sprites/battle/rosarin-sheet.png": {
+    "by": "From the open source game OPMon. Face sprites resized by Sanglorian from the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Rosarin@35076", "wiki:File:1-0 64px2.png", "wiki:File:1-0 64px1.png"]
+  },
+  "sprites/battle/runesquito-sheet.png": {
+    "by": "Serpexnessie",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Runesquito@34334", "wiki:File:Runesquito.png", "wiki:File:Runesquito back.png"]
+  },
+  "sprites/battle/ruption-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Ruption@34625", "wiki:File:Ruption.png", "wiki:File:Ruption back.png"]
+  },
+  "sprites/battle/sadito-sheet.png": {
+    "by": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Sadito@34201",
+      "wiki:File:Sadito fakemon by serpexnessie-davf9bm.png",
+      "wiki:File:Sadito back fakemon by serpexnessie-davwtr4.png"
+    ]
+  },
+  "sprites/battle/sampsack-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Sampsack@37211", "wiki:File:Sampsack.png", "wiki:File:3ctmN8R.png"]
+  },
+  "sprites/battle/sampsage-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Sampsage@37216", "wiki:File:Sampsage.png", "wiki:File:Sampsage back.png"]
+  },
+  "sprites/battle/sapragon-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L625",
+      "wiki:Sapragon@34877",
+      "wiki:File:Sapragon.png",
+      "wiki:File:Sapragon back.png"
+    ]
+  },
+  "sprites/battle/sapsnap-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Sapsnap@37759", "wiki:File:Sapsnap.png", "wiki:File:Sapsnap3.png"]
+  },
+  "sprites/battle/sclairus-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Sclairus@36801",
+      "wiki:File:Sclairus front 64.png",
+      "wiki:File:Sclairus back.png"
+    ]
+  },
+  "sprites/battle/seirein-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian",
+    "found": [
+      "wiki:Seirein@37744",
+      "wiki:File:Seirein fakemon by serpexnessie-davf8ul.png",
+      "wiki:File:Seirein back fakemon by serpexnessie-davwulh.png"
+    ]
+  },
+  "sprites/battle/selket-sheet.png": {
+    "by": "Sprites by Catch Challenger. Face sprites adapted by Sanglorian from the front sprite by Catch Challenger",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L751",
+      "wiki:Selket@37748",
+      "wiki:File:Selket front.png",
+      "wiki:File:Selket back.png"
+    ]
+  },
+  "sprites/battle/selmatek-sheet.png": {
+    "by": "Sprites by Catch Challenger, adapted and re-sized by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L755",
+      "wiki:Selmatek@34705",
+      "wiki:File:Selmatek front 64.png",
+      "wiki:File:Selmatek back 64.png"
+    ]
+  },
+  "sprites/battle/seraphice-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite by Serpexnessie",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Seraphice@34280", "wiki:File:Seraphice.png", "wiki:File:Seraphice-back.png"]
+  },
+  "sprites/battle/shammer-sheet.png": {
+    "by": "Original design and sprites by josepharaoh99, revamp by HippasusTwo. Face sprites by Sanglorian and Redshrike",
+    "found": [
+      "wiki:Shammer@34520",
+      "wiki:File:Shammer-front-original.png",
+      "wiki:File:20241104075002Shammer-back.png"
+    ]
+  },
+  "sprites/battle/sharpfin-sheet.png": {
+    "by": "Original design by Leo and extyrannomon. Sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L759",
+      "wiki:Sharpfin@34700",
+      "wiki:File:Sharpfin front 2.png",
+      "wiki:File:Sharpfin back.png"
+    ]
+  },
+  "sprites/battle/shelagu-sheet.png": {
+    "by": "Design and art by BrasioPkmn. Sprites by Lejun",
+    "found": [
+      "wiki:Shelagu@38093",
+      "wiki:File:Shelagu front 64.png",
+      "wiki:File:Shelagu back 64.png",
+      "wiki:File:122 - Shelagu.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/sheye-sheet.png": {
+    "by": "Designed and sprited by Georg Eckert. Front and back sprites by HippasusTwo. Face sprites by Jaskrendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["wiki:Sheye@38042", "wiki:File:Sheye-front.png", "wiki:File:Sheye-back.png"]
+  },
+  "sprites/battle/shnark-sheet.png": {
+    "by": "Design and front and face sprites by Sanglorian. Back sprite by Impossible Realms",
+    "found": ["wiki:Shnark@34706", "wiki:File:Shnark.gif", "wiki:File:Shnark back.png"]
+  },
+  "sprites/battle/shrab-sheet.png": {
+    "by": "Designed and sprited by Georg Eckert. Resized by Sanglorian. Front and back sprites by HippasusTwo. Face sprites by Jaskrendix",
+    "licence": "CC BY-SA 4.0",
+    "found": ["wiki:Shrab@34709", "wiki:File:9 1 64x64.png", "wiki:File:Shrab-back.png"]
+  },
+  "sprites/battle/shybulb-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Back sprites by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Shybulb@34725", "wiki:File:Shybulb.png", "wiki:File:Shybulb back-Recovered.png"]
+  },
+  "sprites/battle/skwib-sheet.png": {
+    "by": "Designed and illustrated by fauxlens. Sprites by Sanglorian",
+    "found": [
+      "wiki:Skwib@38049",
+      "wiki:File:Skwib front.png",
+      "wiki:File:Skwib back.png",
+      "wiki:File:Skwib.png"
+    ],
+    "licence": "art: CC BY-SA 4.0; battle picture: not recorded"
+  },
+  "sprites/battle/sludgehog-sheet.png": {
+    "by": "Original design and sprites by josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L582",
+      "wiki:Sludgehog@34454",
+      "wiki:File:Sludgehog-front.png",
+      "wiki:File:Sludgehog back.png"
+    ]
+  },
+  "sprites/battle/snaki-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites tweaked from back sprite by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Snaki@38048", "wiki:File:Snaki front.png", "wiki:File:Snaki back.png"]
+  },
+  "sprites/battle/snokari-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites tweaked from back sprite by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Snokari@34521", "wiki:File:Snokari front.png", "wiki:File:Snokari back.png"]
+  },
+  "sprites/battle/snowrilla-sheet.png": {
+    "by": "Design and front and back sprites by Chickenshowman. Face sprites adapted from the front sprite by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L715",
+      "wiki:Snowrilla@37741",
+      "wiki:File:Snorilla.png",
+      "wiki:File:Snowrilla back.png"
+    ]
+  },
+  "sprites/battle/sockeserp-sheet.png": {
+    "by": "Original design and sprites by Serpexnessie",
+    "found": [
+      "wiki:Sockeserp@34587",
+      "wiki:File:Sockeserp fakemon by serpexnessie-daulp7c.png",
+      "wiki:File:Sockeserp back fakemon by serpexnessie-davfbef.png"
+    ]
+  },
+  "sprites/battle/spighter-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by tamashihoshi",
+    "licence": "CC BY 4.0",
+    "found": [
+      "wiki:Spighter@34745",
+      "wiki:File:Spighter.png",
+      "wiki:File:Spighter back by spalding004-d5aw4a7.png"
+    ]
+  },
+  "sprites/battle/spirain-sheet.png": {
+    "by": "Front: Rubberduck, HippasusTwo. Back: Serpexnessie, HippasusTwo",
+    "found": ["wiki:Spirain@34515", "wiki:File:Spirain-front.png", "wiki:File:Spirain-back.png"]
+  },
+  "sprites/battle/spycozeus-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites tweaked from front sprite by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L763",
+      "wiki:Spycozeus@34518",
+      "wiki:File:Spycozeus front.png",
+      "wiki:File:Spycozeu sback.png"
+    ]
+  },
+  "sprites/battle/squabbit-sheet.png": {
+    "by": "Original design and sprites by NikitaKurylev",
+    "found": ["wiki:Squabbit@34470", "wiki:File:Squabbit.png", "wiki:File:Squabbit back.png"]
+  },
+  "sprites/battle/squink-sheet.png": {
+    "by": "Design and front sprite by Spalding004. Back and face sprites by Jaskrendix, based on the front sprite",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Squink@34550", "wiki:File:Squink.png", "wiki:File:Squink-back.png"]
+  },
+  "sprites/battle/statursus-sheet.png": {
+    "by": "Design and front and back sprite from the open source game OPMon. Face sprites adapted from the front sprites by Sanglorian",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Statursus@34720", "wiki:File:5-0 64px2.png", "wiki:File:5-0 64px1.png"]
+  },
+  "sprites/battle/strella-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Strella@34697", "wiki:File:Strella.png", "wiki:File:Backs7.png"]
+  },
+  "sprites/battle/sumchon-sheet.png": {
+    "by": "Original design by tamashihoshi. Redesign and art by Leo. Sprites by tamashihoshi",
+    "found": [
+      "wiki:Sumchon@34344",
+      "wiki:File:Sumobug front.png",
+      "wiki:File:Sumobug back.png",
+      "L515",
+      "this line has \"Sumobug\" by tamashihoshi, CC BY-SA 4.0, perhaps for an older picture"
+    ]
+  },
+  "sprites/battle/tadcool-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Tadcool@34638", "wiki:File:Tadcool.png", "wiki:File:Tadcool-back.png"]
+  },
+  "sprites/battle/tarpeur-sheet.png": {
+    "by": "Front and back sprites by Catch Challenger. Face sprites adapted by Sanglorian from the face sprites by Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Tarpeur@35020", "wiki:File:Tarpeur front.png", "wiki:File:Tarpeur back.png"]
+  },
+  "sprites/battle/taupypus-sheet.png": {
+    "by": "Design and front and back sprites from the open source game OPMon. Face sprites adapted by Sanglorian from the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Taupypus@34497", "wiki:File:Ornitaupe front 64.png", "wiki:File:13-0 64px1.png"]
+  },
+  "sprites/battle/tetrchimp-sheet.png": {
+    "by": "Original art by CrisFarias. Front and back sprites by Involuntary Twitch",
+    "found": [
+      "wiki:Tetrchimp@34797",
+      "wiki:File:Tetrchimp sprite.png",
+      "wiki:File:Tetrchimp back.png"
+    ]
+  },
+  "sprites/battle/tigrock-sheet.png": {
+    "by": "Original design and sprites by Leo",
+    "found": ["wiki:Tigrock@34681", "wiki:File:Tigrock-front.png", "wiki:File:Tigrock-back.png"]
+  },
+  "sprites/battle/tikoal-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Tikoal@34688", "wiki:File:Tikoal.png", "wiki:File:Backs1.png"]
+  },
+  "sprites/battle/tikorch-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Tikorch@34689", "wiki:File:Tikorch.png", "wiki:File:Backs2.png"]
+  },
+  "sprites/battle/tobishimi-sheet.png": {
+    "by": "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun",
+    "found": [
+      "wiki:Tobishimi@34685",
+      "wiki:File:Tobishimi front 64.png",
+      "wiki:File:Tobishimi back 64.png"
+    ]
+  },
+  "sprites/battle/tornicane-sheet.png": {
+    "by": "Front: HippasusTwo, Rubberduck. Back: HippasusTwo",
+    "found": [
+      "wiki:Tornicane@34514",
+      "wiki:File:Tornicane-front.png",
+      "wiki:File:Tornicane-back.png"
+    ]
+  },
+  "sprites/battle/toufigel-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Toufigel@37469", "wiki:File:Toufigel front.png", "wiki:File:Toufigel back.png"]
+  },
+  "sprites/battle/tourbidi-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Tourbidi@34886", "wiki:File:Tourbidi front.png", "wiki:File:Tourbid i back.png"]
+  },
+  "sprites/battle/toxiris-sheet.png": {
+    "by": "From the open source game OPMon. Also, front: Jaskrendix; back: Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Toxiris@36852", "wiki:File:Toxiris-front.png", "wiki:File:Toxiris-back.png"]
+  },
+  "sprites/battle/trapsnap-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Trapsnap@37758", "wiki:File:Trapsnap.png", "wiki:File:Trapsnap3.png"]
+  },
+  "sprites/battle/tsushimi-sheet.png": {
+    "by": "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun",
+    "found": [
+      "wiki:Tsushimi@34686",
+      "wiki:File:Tsushimi front 64.png",
+      "wiki:File:Tsushimi back 64.png"
+    ]
+  },
+  "sprites/battle/tumblebee-sheet.png": {
+    "by": "Design by josepharaoh99. Sprites by Cavalcadeur. Back sprite by Sanglorian",
+    "found": ["wiki:Tumblebee@34562", "wiki:File:TumbleBee.png", "wiki:File:TumbleBee-back.png"]
+  },
+  "sprites/battle/tumbledillo-sheet.png": {
+    "by": "Front sprite by Serpexnessie. Face sprites and back sprite by Andre Doruk",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Tumbledillo@38155",
+      "wiki:File:Tumbledillo new.png",
+      "wiki:File:Useruploads 96f51a6f-ff9d-4687-aa8b-9a7159cb86f7 tumbledilloback.png"
+    ]
+  },
+  "sprites/battle/tumblequill-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Other sprites by Andre Duruk. Also, back: Andre Doruk",
+    "licence": "front: CC BY-SA, version not given; back: not recorded",
+    "found": [
+      "wiki:Tumblequill@38158",
+      "wiki:File:Tumblequill.png",
+      "wiki:File:Useruploads 5fa5b035-b417-4e88-9002-c8c302c6d98d tumblequillback.png"
+    ]
+  },
+  "sprites/battle/tumbleworm-sheet.png": {
+    "by": "Original design by josepharaoh99. Sprites by Cavalcadeur. Face sprites tweaked by Sanglorian. The list: tamashihoshi",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L590",
+      "wiki:Tumbleworm@34563",
+      "wiki:File:TumbleWorm.png",
+      "wiki:File:TumbleWorm-back.png"
+    ]
+  },
+  "sprites/battle/tweesher-sheet.png": {
+    "by": "Original design by Leo and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0",
+    "found": [
+      "L633",
+      "wiki:Tweesher@34672",
+      "wiki:File:7 by levaine-dabti6h.png",
+      "wiki:File:Tweesher back.png"
+    ]
+  },
+  "sprites/battle/urcine-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites tweaked from front sprite by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Urcine@34525", "wiki:File:Urcine front.png", "wiki:File:Urcine back.png"]
+  },
+  "sprites/battle/vamporm-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L727", "wiki:Vamporm@34560", "wiki:File:Vamporm.png", "wiki:File:Vamporml3.png"]
+  },
+  "sprites/battle/velocitile-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": [
+      "L617",
+      "wiki:Velocitile@34895",
+      "wiki:File:Velocitile.png",
+      "wiki:File:Velocitile back.png"
+    ]
+  },
+  "sprites/battle/vigueur-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites by Sanglorian from the front sprites",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Vigueur@36855",
+      "wiki:File:Tarpeur evolutionfront.png",
+      "wiki:File:Tarpeur evolutionback.png"
+    ]
+  },
+  "sprites/battle/vivicinder-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Vivicinder@34908",
+      "wiki:File:Vivicinde r front.png",
+      "wiki:File:Vivicinder back.png"
+    ]
+  },
+  "sprites/battle/vividactil-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites by Sanglorian from the front sprites",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Vividactil@34907",
+      "wiki:File:Vividactil front.png",
+      "wiki:File:Vividactil back.png"
+    ]
+  },
+  "sprites/battle/vivipere-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites by Sanglorian. Other sprites by Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Vivipere@38037", "wiki:File:V front.png", "wiki:File:V back.png"]
+  },
+  "sprites/battle/viviphyta-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Viviphyta@34903",
+      "wiki:File:Viviphyta front 64.png",
+      "wiki:File:Viviphyta Back.png"
+    ]
+  },
+  "sprites/battle/vivisource-sheet.png": {
+    "by": "Original design and front and back sprites by Catch Challenger. Face sprites tweaked from front sprite by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Vivisource@34906",
+      "wiki:File:Vivisource front.png",
+      "wiki:File:Vivisour ceback.png"
+    ]
+  },
+  "sprites/battle/viviteel-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Viviteel@36830", "wiki:File:Viviteel front.png", "wiki:File:Viviteel back.png"]
+  },
+  "sprites/battle/vivitrans-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": [
+      "wiki:Vivitrans@34644",
+      "wiki:File:Vivitrans front.png",
+      "wiki:File:Vivitrans back.png"
+    ]
+  },
+  "sprites/battle/vivitron-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Vivitron@34905", "wiki:File:Vivitron front.png", "wiki:File:Vivitron back.png"]
+  },
+  "sprites/battle/volcoli-sheet.png": {
+    "by": "Original design and sprites by Catch Challenger. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:Volcoli@34455", "wiki:File:Volcoli front.png", "wiki:File:Volcoli back.png"]
+  },
+  "sprites/battle/volconey-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Volconey@34498", "wiki:File:Volconey.png", "wiki:File:Volconey-back.png"]
+  },
+  "sprites/battle/vulpyre-sheet.png": {
+    "by": "Design by Leo. Sprites by HippasusTwo",
+    "found": ["wiki:Vulpyre@34493", "wiki:File:Vulpyre-front.png", "wiki:File:Vulpyre-back.png"]
+  },
+  "sprites/battle/weavifly-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Weavifly@36048", "wiki:File:Weavifly.png", "wiki:File:Backs8.png"]
+  },
+  "sprites/battle/windeye-sheet.png": {
+    "by": "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian",
+    "found": [
+      "wiki:Windeye@34445",
+      "wiki:File:7 by levaine-damt69m.png",
+      "wiki:File:Windeye back.png"
+    ]
+  },
+  "sprites/battle/wolffsky-sheet.png": {
+    "by": "Designed and sprited by moritz_gunz. Back sprite and face sprites by Jaskrendix",
+    "found": ["wiki:Wolffsky@38039", "wiki:File:Wolffsky front.png", "wiki:File:Wolffsky-back.png"]
+  },
+  "sprites/battle/woodoor-sheet.png": {
+    "by": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite",
+    "licence": "CC BY-SA, version not given",
+    "found": ["wiki:Woodoor@37920", "wiki:File:Woodoor.png", "wiki:File:Woodoor-back.png"]
+  },
+  "sprites/battle/xeon-sheet.png": {
+    "by": "Redshrike. The back is a question mark",
+    "licence": "CC BY 3.0",
+    "found": ["L783", "wiki:Xeon@32760", "wiki:File:Xeon.png"]
+  },
+  "sprites/battle/xeon_2-sheet.png": {
+    "by": "Redshrike. The back is a question mark",
+    "licence": "CC BY 3.0",
+    "found": ["L783", "wiki:Xeon-2@32772", "wiki:File:Xeon-2.png"]
+  },
+  "sprites/battle/ziggurat-sheet.png": {
+    "by": "Front sprite by Spalding004. Back and face sprites by Jaskrendix",
+    "licence": "CC BY 4.0",
+    "found": ["wiki:Ziggurat@36854", "wiki:File:Ziggurat.png", "wiki:File:Ziggurat-back.png"]
+  },
+  "sprites/battle/zunna-sheet.png": {
+    "by": "Original design and sprites by Spalding004. Face sprites by Sanglorian",
+    "licence": "CC BY-SA 4.0 (wiki: CC BY 4.0)",
+    "found": ["L767", "wiki:Zunna@34176", "wiki:File:Zunna 1.png", "wiki:File:Zunna 3.png"]
+  },
+  "sprites/beachcomber.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber.gif"]
+  },
+  "sprites/beachcomber_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber black.gif"]
+  },
+  "sprites/beachcomber_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber blue.gif"]
+  },
+  "sprites/beachcomber_copper.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber copper.gif"]
+  },
+  "sprites/beachcomber_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber fiery.gif"]
+  },
+  "sprites/beachcomber_gray.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L82", "wiki:File:Beachcomber gray.gif"]
+  },
+  "sprites/boss_orange.png": {},
+  "sprites/boss_red.png": {},
+  "sprites/boulder.png": {
+    "by": "George_",
+    "licence": "CC BY 3.0",
+    "found": ["L277", "same pixels as in \"Vegetation and outdoor fittings\""]
+  },
+  "sprites/box.png": {
+    "by": "Kelvin Shadewing",
+    "licence": "XYG Open Source License v1.1; see \"Files to be careful with\"",
+    "found": ["L393", "same pixels as in \"Kelvin Buildings\""]
+  },
+  "sprites/brownheroine_brown.png": {},
+  "sprites/catgirl.png": {
+    "by": "pboop",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Kid cat girl.gif"]
+  },
+  "sprites/catgirl_blonde.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Catgirl blonde.gif"]
+  },
+  "sprites/catgirl_blue.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Catgirl blue.gif"]
+  },
+  "sprites/catgirl_fiery.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Catgirl fiery.gif"]
+  },
+  "sprites/catgirl_green.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Catgirl green.gif"]
+  },
+  "sprites/catgirl_violet.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L88", "wiki:File:Catgirl violet.gif"]
+  },
+  "sprites/ceo.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L90", "wiki:File:Omnichannel CEO trainer.gif"]
+  },
+  "sprites/childactor.png": {
+    "by": "pboop",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L92", "wiki:File:Kid in cape.gif"]
+  },
+  "sprites/childactor_black.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L92", "wiki:File:Childactor black.gif"]
+  },
+  "sprites/childactor_blonde.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L92", "wiki:File:Childactor blonde.gif"]
+  },
+  "sprites/childactor_fiery.png": {
+    "by": "pboop, recolored by Jaskrendix",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L92", "wiki:File:Childactor fiery.gif"]
+  },
+  "sprites/conileaf.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Conileaf.gif"]
+  },
+  "sprites/cooldude.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L96", "wiki:File:Nimrod boss trainer.gif"]
+  },
+  "sprites/cooldude_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L96", "wiki:File:Cooldude blue.gif"]
+  },
+  "sprites/cooldude_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L96", "wiki:File:Cooldude fiery.gif"]
+  },
+  "sprites/disciple.png": {
+    "by": "Tamashihoshi",
+    "found": ["wiki:File:Disciple overland.gif"]
+  },
+  "sprites/dragonrider.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Dragonrider overland.gif"]
+  },
+  "sprites/dragonrider_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Dragonrider black.gif"]
+  },
+  "sprites/dragonrider_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Dragonrider blue.gif"]
+  },
+  "sprites/dragonrider_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Dragonrider fiery.gif"]
+  },
+  "sprites/dragonrider_green.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Dragonrider green.gif"]
+  },
+  "sprites/drokoro.png": {
+    "by": "Sanglorian, from a sprite by CharlesGabriel",
+    "licence": "CC BY 3.0",
+    "found": ["L466"]
+  },
+  "sprites/enbyasian.png": {},
+  "sprites/fashionista.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:FT Trainer.gif"]
+  },
+  "sprites/firefighter.png": {
+    "by": "Sanglorian, with a hat from a Catch Challenger sprite",
+    "found": ["L122", "wiki:File:Firefighter overland.gif"]
+  },
+  "sprites/firenymph.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L120", "wiki:File:Elemental.gif"]
+  },
+  "sprites/fisher.png": {
+    "by": "Sanglorian, with a hat from a Catch Challenger sprite",
+    "found": ["L124", "wiki:File:Fisher.gif"]
+  },
+  "sprites/fisher_fiery.png": {
+    "by": "Sanglorian, with a hat from a Catch Challenger sprite, recolored by Jaskrendix",
+    "found": ["L124", "wiki:File:Fisher fiery.gif"]
+  },
+  "sprites/florist.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist trainer.gif"]
+  },
+  "sprites/florist_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist black.gif"]
+  },
+  "sprites/florist_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist blue.gif"]
+  },
+  "sprites/florist_brown.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist brown.gif"]
+  },
+  "sprites/florist_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist fiery.gif"]
+  },
+  "sprites/florist_rose.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L126", "wiki:File:Florist rose.gif"]
+  },
+  "sprites/goth.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L130", "wiki:File:Emo trainer.gif"]
+  },
+  "sprites/granny.png": {
+    "by": "Pixel Scuba",
+    "licence": "CC0",
+    "found": ["L132", "wiki:File:Nora01.gif"]
+  },
+  "sprites/granny_green.png": {
+    "by": "Pixel Scuba, recolored by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L132", "wiki:File:Granny green.gif"]
+  },
+  "sprites/granny_lapi.png": {
+    "by": "Pixel Scuba, recolored by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L132", "wiki:File:Granny turquoise.gif"]
+  },
+  "sprites/granny_yellow.png": {
+    "by": "Pixel Scuba, recolored (by whom is not recorded)",
+    "licence": "CC0",
+    "found": ["L132", "wiki:File:Nora01.gif", "same outline as `sprites/granny.png`"]
+  },
+  "sprites/heroine.png": {
+    "by": "Sanglorian, from \"Sara\" by Mandi Paugh, Stephen \"Redshrike\" Challener, William.Thompsonj and Charles Gabriel",
+    "licence": "CC BY 3.0",
+    "found": ["wiki:File:Sara.gif"]
+  },
+  "sprites/homemaker.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L140", "wiki:File:Mum trainer.gif"]
+  },
+  "sprites/homemaker_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L140", "wiki:File:Homemaker black.gif"]
+  },
+  "sprites/homemaker_blonde.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L140", "wiki:File:Homemaker blonde.gif"]
+  },
+  "sprites/knight.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["wiki:File:Knight.gif"]
+  },
+  "sprites/knight_green.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC0",
+    "found": ["wiki:File:Knight.gif", "same outline as `sprites/knight.png`"]
+  },
+  "sprites/knight_red.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC0",
+    "found": ["wiki:File:Knight.gif", "same outline as `sprites/knight.png`"]
+  },
+  "sprites/knight_yellow.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC0",
+    "found": ["wiki:File:Knight.gif", "same outline as `sprites/knight.png`"]
+  },
+  "sprites/landrace.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L148"]
+  },
+  "sprites/log.png": {
+    "by": "George_",
+    "licence": "CC BY 3.0",
+    "found": ["L277", "same pixels as in \"Vegetation and outdoor fittings\""]
+  },
+  "sprites/magician.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Mag Trainer.gif"]
+  },
+  "sprites/magician_black.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Magician black.gif"]
+  },
+  "sprites/magician_brown.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Magician brown.gif"]
+  },
+  "sprites/magician_fiery.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Magician fiery.gif"]
+  },
+  "sprites/magician_grey.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Magician grey.gif"]
+  },
+  "sprites/maniac.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L152", "wiki:File:Maniac.gif"]
+  },
+  "sprites/maniac_green.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L152", "wiki:File:Maniac green.gif"]
+  },
+  "sprites/maniac_rose.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["L152", "wiki:File:Maniac.gif", "same outline as `sprites/maniac.png`"]
+  },
+  "sprites/maniac_violet.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L152", "wiki:File:Maniac violet.gif"]
+  },
+  "sprites/maniac_yellow.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L152", "wiki:File:Maniac yellow.gif"]
+  },
+  "sprites/miner.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner Trainer-Sheet.gif"]
+  },
+  "sprites/miner_blue.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner blue.gif"]
+  },
+  "sprites/miner_green.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner green.gif"]
+  },
+  "sprites/miner_red.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner red.gif"]
+  },
+  "sprites/miner_yellow.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner yellow.gif"]
+  },
+  "sprites/monk.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk.gif"]
+  },
+  "sprites/monk_black.png": {
+    "by": "Catch Challenger, adapted, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk black.gif"]
+  },
+  "sprites/monk_blue.png": {
+    "by": "Catch Challenger, adapted, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk blue.gif"]
+  },
+  "sprites/monk_green.png": {
+    "by": "Catch Challenger, adapted, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk green.gif"]
+  },
+  "sprites/monk_orange.png": {
+    "by": "Catch Challenger, adapted, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk orange.gif"]
+  },
+  "sprites/monk_red.png": {
+    "by": "Catch Challenger, adapted, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Monk red.gif"]
+  },
+  "sprites/ninja_blue.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L162", "wiki:File:Ninja blue.gif"]
+  },
+  "sprites/ninja_red.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC0",
+    "found": ["L162", "wiki:File:Ninja red.gif"]
+  },
+  "sprites/nurse.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse overland.gif"]
+  },
+  "sprites/nurse_blonde.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse blonde back.gif"]
+  },
+  "sprites/nurse_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse blue back.gif"]
+  },
+  "sprites/nurse_green.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse green back.gif"]
+  },
+  "sprites/nurse_lapi.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse turquoise back.gif"]
+  },
+  "sprites/nurse_red.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Nurse red back.gif"]
+  },
+  "sprites/overseer.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L168", "wiki:File:Shaft boss walking.gif"]
+  },
+  "sprites/p_five.png": {},
+  "sprites/p_four.png": {},
+  "sprites/p_one.png": {
+    "by": "ArMM1998",
+    "licence": "CC0",
+    "found": ["L414", "same pixels as in \"Interior tiles\""]
+  },
+  "sprites/p_three.png": {
+    "by": "ArMM1998",
+    "licence": "CC0",
+    "found": ["L414", "same pixels as in \"Interior tiles\""]
+  },
+  "sprites/p_two.png": {
+    "by": "ArMM1998",
+    "licence": "CC0",
+    "found": ["L414", "same pixels as in \"Interior tiles\""]
+  },
+  "sprites/penguin.png": {
+    "by": "ultidonki",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L170"]
+  },
+  "sprites/picnicker.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L172", "wiki:File:Picnicker.gif"]
+  },
+  "sprites/postboy.png": {
+    "by": "Catch Challenger, palette changed by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L176", "wiki:File:Postboy red w.gif"]
+  },
+  "sprites/postboy_green.png": {
+    "by": "Catch Challenger, palette changed by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L176", "wiki:File:Postboy green.gif"]
+  },
+  "sprites/postboy_red.png": {
+    "by": "Catch Challenger, palette changed by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L176", "wiki:File:Postboy red.gif"]
+  },
+  "sprites/potion.png": {
+    "by": "Programmer16",
+    "licence": "CC0",
+    "found": ["L875", "[OpenGameArt](http://opengameart.org/content/potions-3)"]
+  },
+  "sprites/professor.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif"]
+  },
+  "sprites/professor_black.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/professor_blue.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/professor_brown.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/professor_fiery.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/professor_green.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/professor_lapi.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["wiki:File:Professor.gif", "same outline as `sprites/professor.png`"]
+  },
+  "sprites/riverboatcaptain.png": {
+    "by": "pixelartm, adapted by Sanglorian",
+    "licence": "CC BY 3.0",
+    "found": ["L182", "wiki:File:Riverboat captain.gif"]
+  },
+  "sprites/robot.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L184", "wiki:File:Robot trainer.gif"]
+  },
+  "sprites/rockitten-sheet.png": {
+    "by": "Original design by ShadowApex. Sprites by ShadowApex. Face sprites by Leo. Other sprites by Leo",
+    "found": [
+      "wiki:Rockitten@34668",
+      "wiki:File:Rockitten-front.png",
+      "wiki:File:Rockitten-back.png"
+    ]
+  },
+  "sprites/rockitten.png": {
+    "by": "tamashihoshi",
+    "found": ["wiki:File:Rockitten-overland.gif"]
+  },
+  "sprites/rogue.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L188", "wiki:File:Male Rival.gif"]
+  },
+  "sprites/rogue_copper.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L188", "wiki:File:Rogue copper.gif"]
+  },
+  "sprites/rogue_green.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L188", "wiki:File:Rogue green.gif"]
+  },
+  "sprites/rogue_red.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L188", "wiki:File:Rogue red.gif"]
+  },
+  "sprites/scientist.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist.gif"]
+  },
+  "sprites/scientist_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist black.gif"]
+  },
+  "sprites/scientist_brown.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist brown.gif"]
+  },
+  "sprites/scientist_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist fiery.gif"]
+  },
+  "sprites/screen.png": {
+    "by": "LimeZu, bought by Sanglorian",
+    "licence": "CC BY, version not given; see \"Files to be careful with\"",
+    "found": ["L281", "same pixels as in `maps/Interiors_16x16.png`"]
+  },
+  "sprites/screen_small.png": {},
+  "sprites/shopassistant.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L198", "wiki:File:Shopkeeper trainer.gif"]
+  },
+  "sprites/shopassistant_black.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L198", "wiki:File:Shopassist black.gif"]
+  },
+  "sprites/shopassistant_grey.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": [
+      "L198",
+      "wiki:File:Shopkeeper trainer.gif",
+      "same outline as `sprites/shopassistant.png`"
+    ]
+  },
+  "sprites/shopkeeper.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L216", "wiki:File:Waiter.gif"]
+  },
+  "sprites/shopkeeper_blonde.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["L216", "wiki:File:Waiter.gif", "same outline as `sprites/shopkeeper.png`"]
+  },
+  "sprites/shopkeeper_brown.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": ["L216", "wiki:File:Waiter.gif", "same outline as `sprites/shopkeeper.png`"]
+  },
+  "sprites/sign.png": {
+    "by": "Mike Bramson",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L423", "same pixels as in \"City Tiles\""]
+  },
+  "sprites/snugglepot.png": {
+    "by": "Sanglorian, adapted from sprites by pboop",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L200", "wiki:File:Snugglepot overland.gif"]
+  },
+  "sprites/soldier.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L202", "wiki:File:Soldier overland.gif"]
+  },
+  "sprites/spyderboss.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L206", "wiki:File:Spyder boss trainer.gif"]
+  },
+  "sprites/spyderboss_blonde.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L206", "wiki:File:Spyderboss blonde.gif"]
+  },
+  "sprites/spyderboss_fiery.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L206", "wiki:File:Spyderboss fiery.gif"]
+  },
+  "sprites/spyderboss_green.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": [
+      "L206",
+      "wiki:File:Spyder boss trainer.gif",
+      "same outline as `sprites/spyderboss.png`"
+    ]
+  },
+  "sprites/spyderboss_lapi.png": {
+    "by": "Catch Challenger, recolored (by whom is not recorded)",
+    "licence": "CC BY, version not given",
+    "found": [
+      "L206",
+      "wiki:File:Spyder boss trainer.gif",
+      "same outline as `sprites/spyderboss.png`"
+    ]
+  },
+  "sprites/spyderrookie.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L190", "wiki:File:Spyder rookie trainer.gif"]
+  },
+  "sprites/statue_blue.png": {
+    "by": "MoikMellah",
+    "licence": "CC0",
+    "found": [
+      "L439",
+      "same pixels as in \"Buddha Statues\"",
+      "[OpenGameArt](http://opengameart.org/content/buddha-statues-16x16)"
+    ]
+  },
+  "sprites/statue_green.png": {
+    "by": "MoikMellah",
+    "licence": "CC0",
+    "found": [
+      "L439",
+      "same pixels as in \"Buddha Statues\"",
+      "[OpenGameArt](http://opengameart.org/content/buddha-statues-16x16)"
+    ]
+  },
+  "sprites/statue_grey.png": {
+    "by": "MoikMellah",
+    "licence": "CC0",
+    "found": [
+      "L439",
+      "same pixels as in \"Buddha Statues\"",
+      "[OpenGameArt](http://opengameart.org/content/buddha-statues-16x16)"
+    ]
+  },
+  "sprites/statue_orange.png": {
+    "by": "MoikMellah",
+    "licence": "CC0",
+    "found": [
+      "L439",
+      "same pixels as in \"Buddha Statues\"",
+      "[OpenGameArt](http://opengameart.org/content/buddha-statues-16x16)"
+    ]
+  },
+  "sprites/statue_red.png": {
+    "by": "MoikMellah",
+    "licence": "CC0",
+    "found": [
+      "L439",
+      "same pixels as in \"Buddha Statues\"",
+      "[OpenGameArt](http://opengameart.org/content/buddha-statues-16x16)"
+    ]
+  },
+  "sprites/swimmer.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer.gif"]
+  },
+  "sprites/swimmer_blue.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer blue.gif"]
+  },
+  "sprites/swimmer_green.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer green.gif"]
+  },
+  "sprites/swimmer_orange.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer orange.gif"]
+  },
+  "sprites/swimmer_red.png": {
+    "by": "Catch Challenger, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer red.gif"]
+  },
+  "sprites/tea.png": {
+    "by": "Fleurman",
+    "licence": "CC0",
+    "found": [
+      "L889",
+      "wiki:File:Tea 1.png",
+      "[OpenGameArt](https://opengameart.org/content/infusions-icons)"
+    ]
+  },
+  "sprites/tennisplayer.png": {
+    "by": "pboop",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L210", "wiki:File:Tennis player.gif"]
+  },
+  "sprites/tennisplayer_fiery.png": {
+    "by": "pboop, recolored (by whom is not recorded)",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L210", "wiki:File:Tennis player.gif", "same outline as `sprites/tennisplayer.png`"]
+  },
+  "sprites/tennisplayer_green.png": {
+    "by": "pboop, recolored (by whom is not recorded)",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L210", "wiki:File:Tennis player.gif", "same outline as `sprites/tennisplayer.png`"]
+  },
+  "sprites/tennisplayer_lapi.png": {
+    "by": "pboop, recolored (by whom is not recorded)",
+    "licence": "CC BY-SA, version not given",
+    "found": ["L210", "wiki:File:Tennis player.gif", "same outline as `sprites/tennisplayer.png`"]
+  },
+  "sprites/tm_generic.png": {},
+  "sprites/trainers/alchemist.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L72", "wiki:File:Alchemist Zmiter-hat 64px.png"]
+  },
+  "sprites/trainers/aviator.png": {
+    "by": "Sanglorian, from the AV8R design by Leo",
+    "found": ["L76", "wiki:File:Aviator.gif"]
+  },
+  "sprites/trainers/baller.png": {
+    "by": "Sanglorian, from art by David Revoy",
+    "licence": "CC BY, version not given",
+    "found": ["L78", "wiki:File:Baller1.png"]
+  },
+  "sprites/trainers/barmaid.png": {
+    "by": "tamashihoshi, from a design by Superpowers Asset Packs",
+    "found": ["L80", "wiki:File:Tm bm.png"]
+  },
+  "sprites/trainers/beachgoer.png": {
+    "by": "tamashihoshi",
+    "found": ["L84", "wiki:File:Swimmer-front.png"]
+  },
+  "sprites/trainers/catgirl.png": {
+    "by": "Sanglorian and tamashihoshi",
+    "found": ["L88", "wiki:File:Cat-girl-front.png"]
+  },
+  "sprites/trainers/ceo.png": {
+    "by": "Sanglorian",
+    "found": ["L90", "wiki:File:Ceo - taller.gif"]
+  },
+  "sprites/trainers/chrome_robo.png": {
+    "by": "Redshrike",
+    "licence": "CC BY 3.0",
+    "found": ["L94", "wiki:File:Robo.png"]
+  },
+  "sprites/trainers/cooldude.png": {
+    "by": "Sanglorian",
+    "found": ["L96", "wiki:File:Nimrod boss.gif"]
+  },
+  "sprites/trainers/dancer.png": {
+    "by": "ansimuz, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L100", "wiki:File:Dancer - from ansimuz.png"]
+  },
+  "sprites/trainers/dragonrider.png": {
+    "by": "Catch Challenger, tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L110", "wiki:File:Front (64x64).png"]
+  },
+  "sprites/trainers/earthnymph.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L112", "wiki:File:Earth M (Gladiolus) 64px.png"]
+  },
+  "sprites/trainers/enforcer_agent.png": {
+    "by": "Leo",
+    "found": ["L114", "wiki:File:Enforcer-female.png"]
+  },
+  "sprites/trainers/enforcer_boss.png": {
+    "by": "Leo",
+    "found": ["L116", "wiki:File:Enforcer-male-variant.png"]
+  },
+  "sprites/trainers/firefighter.png": {
+    "by": "Chickenshowman",
+    "found": ["L122", "wiki:File:Firefighter.png"]
+  },
+  "sprites/trainers/firenymph.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L120", "wiki:File:Fire F (Ignia) 64.png"]
+  },
+  "sprites/trainers/fisher.png": {
+    "by": "Sanglorian",
+    "found": ["L124", "wiki:File:Fisherwoman.png"]
+  },
+  "sprites/trainers/fisher_red.png": {
+    "by": "Sanglorian, recolored (by whom is not recorded)",
+    "found": ["L124", "wiki:File:Fisherwoman.png", "same outline as `sprites/trainers/fisher.png`"]
+  },
+  "sprites/trainers/florist.png": {
+    "by": "Sanglorian",
+    "found": ["L126", "wiki:File:Florist.png"]
+  },
+  "sprites/trainers/goth.png": {
+    "by": "Catch Challenger, tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L130", "wiki:File:Emo Front 64.png"]
+  },
+  "sprites/trainers/healer.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L138", "wiki:File:Claris 64px.png"]
+  },
+  "sprites/trainers/knight.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L144", "wiki:File:Molly helm 64px.png"]
+  },
+  "sprites/trainers/knightlord.png": {
+    "by": "Antifarea",
+    "licence": "CC BY, version not given",
+    "found": ["L142", "wiki:File:Captain1.png"]
+  },
+  "sprites/trainers/mage.png": {
+    "by": "Svetlana Kushnariova, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L150", "wiki:File:Angela 64px.png"]
+  },
+  "sprites/trainers/magician.png": {
+    "by": "Catch Challenger, tweaked by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L134", "wiki:File:Magician Front (64x64).png"]
+  },
+  "sprites/trainers/metalnymph.png": {
+    "by": "JosephSeraph",
+    "licence": "CC BY, version not given",
+    "found": ["L156", "wiki:File:Metal nymph.gif"]
+  },
+  "sprites/trainers/miner.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L158", "wiki:File:Miner Front (64x64).png"]
+  },
+  "sprites/trainers/monk.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L160", "wiki:File:Front (64x64px).png"]
+  },
+  "sprites/trainers/ninja.png": {
+    "by": "Antifarea (wiki), Sanglorian (the list)",
+    "licence": "CC BY, version not given",
+    "found": ["L162", "wiki:File:Ninja1.png"]
+  },
+  "sprites/trainers/overseer.png": {
+    "by": "tamashihoshi, with a hat from a Catch Challenger sprite",
+    "found": ["L168", "wiki:File:Shaft boss.png"]
+  },
+  "sprites/trainers/picnicker.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L172", "wiki:File:Girl Front (64x64).png"]
+  },
+  "sprites/trainers/pirate.png": {
+    "by": "Antifarea",
+    "licence": "CC BY, version not given",
+    "found": ["L174", "wiki:File:Pirate1.png"]
+  },
+  "sprites/trainers/rocker.png": {
+    "by": "diamonddmgirl, adapted by Sanglorian",
+    "licence": "CC BY 4.0",
+    "found": ["L186", "wiki:File:Moon 64px.png"]
+  },
+  "sprites/trainers/rogue.png": {
+    "by": "tamashihoshi",
+    "found": ["L188", "wiki:File:Evil-trainer-front.png"]
+  },
+  "sprites/trainers/scientist.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist Front (64x64).png"]
+  },
+  "sprites/trainers/scientist_black.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist Front (64x64) black.png"]
+  },
+  "sprites/trainers/scientist_brown.png": {
+    "by": "Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix",
+    "licence": "CC BY, version not given",
+    "found": ["L192", "wiki:File:Scientist Front (64x64) brown.png"]
+  },
+  "sprites/trainers/shopassistant.png": {
+    "by": "Catch Challenger, adapted by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L198", "wiki:File:Shopkeeper front 64.png"]
+  },
+  "sprites/trainers/sludgehog.png": {
+    "by": "josepharaoh99",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L582", "wiki:File:Sludgehog-front.png"]
+  },
+  "sprites/trainers/snugglepot.png": {
+    "by": "Sanglorian",
+    "found": ["L200", "wiki:File:Lambert.gif"]
+  },
+  "sprites/trainers/soldier.png": {
+    "by": "Sanglorian",
+    "found": ["L202", "wiki:File:Soldier.gif"]
+  },
+  "sprites/trainers/spyder_boss.png": {
+    "by": "Sanglorian, loosely from a template by MomokaHirami",
+    "found": ["L206", "wiki:File:SPYDER BOSS.gif"]
+  },
+  "sprites/trainers/spyder_rookie.png": {
+    "by": "Sanglorian",
+    "found": ["L190", "wiki:File:Rookie.png"]
+  },
+  "sprites/trainers/swimmer.png": {
+    "by": "Catch Challenger, resized by Sanglorian",
+    "licence": "CC BY, version not given",
+    "found": ["L208", "wiki:File:Swimmer front 64.png"]
+  },
+  "sprites/trainers/tennisplayer.png": {
+    "by": "Sanglorian",
+    "found": ["L210", "wiki:File:Tennis-player-front.png"]
+  },
+  "sprites/trainers/tennisplayer_fiery.png": {
+    "by": "Sanglorian, recolored (by whom is not recorded)",
+    "found": [
+      "L210",
+      "wiki:File:Tennis-player-front.png",
+      "same outline as `sprites/trainers/tennisplayer.png`"
+    ]
+  },
+  "sprites/trainers/warrior.png": {
+    "by": "Antifarea",
+    "licence": "CC BY, version not given",
+    "found": ["L218", "wiki:File:Soldier1.png"]
+  },
+  "sprites/trainers/waternymph.png": {
+    "by": "Svetlana Kushnariova",
+    "licence": "CC BY, version not given",
+    "found": ["L220", "wiki:File:Water F (Nadzeya) 64.png"]
+  },
+  "sprites/trainers/winger.png": {
+    "by": "tnguyn606, ordered by Sanglorian, from art by David Revoy",
+    "licence": "CC BY, version not given",
+    "found": ["L226", "wiki:File:Bennie.png"]
+  },
+  "sprites/trainers/woodnymph.png": {
+    "by": "JosephSeraph",
+    "licence": "CC BY, version not given",
+    "found": ["L230", "wiki:File:Wood nymph.gif"]
+  },
+  "sprites/trainers/xeon.png": {
+    "by": "Redshrike",
+    "licence": "CC BY 3.0",
+    "found": ["wiki:File:Xeon.png"]
+  },
+  "sprites/trainers/yellowbelt.png": {
+    "by": "Sanglorian, from a template by KinGabe",
+    "licence": "CC BY 4.0",
+    "found": ["L234", "wiki:File:Martialboy-recolor.png"]
+  },
+  "sprites/tuxeball.png": {},
+  "sprites/tuxeball_green.png": {},
+  "sprites/tuxeball_red.png": {},
+  "sprites/tuxeball_violet.png": {},
+  "sprites/tuxeball_yellow.png": {},
+  "sprites/varmint.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L214"]
+  },
+  "sprites/volcoli.png": {},
+  "sprites/warrior.png": {
+    "by": "isaiah658, reworked by Jordan Irwin (AntumDeluge) for Stendhal",
+    "licence": "CC0",
+    "found": ["L218", "wiki:File:Walking-soldier.gif"]
+  },
+  "sprites/woodnymph.png": {
+    "by": "Catch Challenger",
+    "licence": "CC BY, version not given",
+    "found": ["L230", "wiki:File:Terranite trainer.gif"]
+  },
+  "ui/arrow.png": {},
+  "ui/background/choice_gender.png": {},
+  "ui/background/spyder_monsters.png": {},
+  "ui/background/spyder_morph.png": {},
+  "ui/background/spyder_tumble.png": {},
+  "ui/background/tux_info.png": {},
+  "ui/borders/borders-black.png": {},
+  "ui/borders/borders-blue.png": {},
+  "ui/borders/borders-gray.png": {},
+  "ui/borders/borders-orange.png": {},
+  "ui/borders/borders-thin.png": {},
+  "ui/borders/borders.png": {},
+  "ui/bubbles/angry.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/confused.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/dots.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/drop.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/exclamation.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/fireworks.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/heart.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/money.png": {},
+  "ui/bubbles/note.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/question.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/sleep.png": {
+    "by": "BilouMaster",
+    "licence": "CC BY 4.0",
+    "found": [
+      "L795",
+      "[OpenGameArt](https://opengameart.org/content/rpg-asset-pack), same pixels as in `AH_SpriteSheet_Balloon.png`"
+    ]
+  },
+  "ui/bubbles/tuxeball.png": {},
+  "ui/combat/37707_island_sheet.png": {},
+  "ui/combat/arid_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1876"]
+  },
+  "ui/combat/beach_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1880"]
+  },
+  "ui/combat/big_blue_island_sheet.png": {},
+  "ui/combat/bridge_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1884"]
+  },
+  "ui/combat/canyon_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1888"]
+  },
+  "ui/combat/cave_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1892"]
+  },
+  "ui/combat/cave_island_sheet.png": {},
+  "ui/combat/cavern_background.png": {
+    "by": "Leo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L1896"]
+  },
+  "ui/combat/cliff_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1901"]
+  },
+  "ui/combat/clouds_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1905"]
+  },
+  "ui/combat/cobble_island_sheet.png": {},
+  "ui/combat/desert_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1909"]
+  },
+  "ui/combat/dried_mud_island_sheet.png": {},
+  "ui/combat/fibers_island_sheet.png": {},
+  "ui/combat/forest_background.png": {
+    "by": "Sanglorian, from a picture by Catch Challenger",
+    "licence": "CC BY 4.0",
+    "found": ["L1913"]
+  },
+  "ui/combat/granite_island_sheet.png": {},
+  "ui/combat/grass_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1918"]
+  },
+  "ui/combat/grass_island_sheet.png": {},
+  "ui/combat/hp_opponent_nohp.png": {},
+  "ui/combat/hp_player_nohp.png": {},
+  "ui/combat/leather_island_sheet.png": {},
+  "ui/combat/night_arid_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1922"]
+  },
+  "ui/combat/night_beach_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1926"]
+  },
+  "ui/combat/night_bridge_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1930"]
+  },
+  "ui/combat/night_canyon_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1934"]
+  },
+  "ui/combat/night_cliff_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1938"]
+  },
+  "ui/combat/night_desert_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1942"]
+  },
+  "ui/combat/night_forest_background.png": {
+    "by": "Sanglorian, from a picture by Catch Challenger",
+    "licence": "CC BY 4.0",
+    "found": ["L1946"]
+  },
+  "ui/combat/night_grass_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1952"]
+  },
+  "ui/combat/night_ocean_background.png": {
+    "by": "KnoblePersona",
+    "licence": "CC BY 3.0",
+    "found": ["L1956"]
+  },
+  "ui/combat/night_plain_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1961"]
+  },
+  "ui/combat/night_sand_background.png": {
+    "by": "Leo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L1965"]
+  },
+  "ui/combat/night_sea_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1970"]
+  },
+  "ui/combat/night_snow_background.png": {
+    "by": "Leo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L1974"]
+  },
+  "ui/combat/night_snowplain_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1979"]
+  },
+  "ui/combat/night_valley_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1983"]
+  },
+  "ui/combat/ocean_background.png": {
+    "by": "KnoblePersona",
+    "licence": "CC BY 3.0",
+    "found": ["L1987"]
+  },
+  "ui/combat/opponent_party_tray.png": {},
+  "ui/combat/paper_island_sheet.png": {},
+  "ui/combat/parque_island_sheet.png": {},
+  "ui/combat/plain_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1992"]
+  },
+  "ui/combat/player_party_tray.png": {},
+  "ui/combat/rain_island_sheet.png": {},
+  "ui/combat/sand_background.png": {
+    "by": "Leo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L1996"]
+  },
+  "ui/combat/sand_island_sheet.png": {},
+  "ui/combat/sea_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L2001"]
+  },
+  "ui/combat/sky_island_sheet.png": {},
+  "ui/combat/snow_background.png": {
+    "by": "Leo",
+    "licence": "CC BY-SA 4.0",
+    "found": ["L2005"]
+  },
+  "ui/combat/snow_island_sheet.png": {},
+  "ui/combat/snowplain_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L2010"]
+  },
+  "ui/combat/stadium_background.png": {
+    "by": "user 22171 of peakpx.com, adapted by JaskRendix",
+    "licence": "CC0",
+    "found": ["L2014"]
+  },
+  "ui/combat/stadium_island_sheet.png": {},
+  "ui/combat/stones_island_sheet.png": {},
+  "ui/combat/sunset_background.png": {
+    "by": "Sanglorian, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L2019"]
+  },
+  "ui/combat/terra_island_sheet.png": {},
+  "ui/combat/transparent_island_sheet.png": {},
+  "ui/combat/underwater_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L2023"]
+  },
+  "ui/combat/valley_background.png": {
+    "by": "JaskRendix, from the Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L2027"]
+  },
+  "ui/combat/warning_island_sheet.png": {},
+  "ui/combat/water_island_sheet.png": {},
+  "ui/combat/woodland_island_sheet.png": {},
+  "ui/dialog-border.png": {
+    "origin": "Frame of a dialog, drawn for this game",
+    "by": "the makers of Arithmon",
+    "licence": "as our code"
+  },
+  "ui/icons/element/cosmic_type_small.png": {
+    "by": "Winternaut",
+    "licence": "CC0",
+    "found": ["L1729"]
+  },
+  "ui/icons/element/earth_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1726"]
+  },
+  "ui/icons/element/fire_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1723"]
+  },
+  "ui/icons/element/frost_type_small.png": {
+    "by": "EvidentlyCube",
+    "licence": "CC BY 3.0",
+    "found": ["L1732"]
+  },
+  "ui/icons/element/heroic_type_small.png": {
+    "by": "AngryMeteor.com",
+    "licence": "CC BY 3.0",
+    "found": ["L1735"]
+  },
+  "ui/icons/element/lightning_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1738"]
+  },
+  "ui/icons/element/metal_type_small.png": {
+    "by": "Superpowers Asset Packs, adapted by Sanglorian",
+    "licence": "CC0",
+    "found": ["L1741"]
+  },
+  "ui/icons/element/normal_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1744"]
+  },
+  "ui/icons/element/shadow_type_small.png": {
+    "by": "AngryMeteor.com",
+    "licence": "CC BY 3.0",
+    "found": ["L1747"]
+  },
+  "ui/icons/element/sky_type_small.png": {
+    "by": "AngryMeteor.com",
+    "licence": "CC BY 3.0",
+    "found": ["L1750"]
+  },
+  "ui/icons/element/venom_type_small.png": {},
+  "ui/icons/element/water_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1753"]
+  },
+  "ui/icons/element/wood_type_small.png": {
+    "by": "Superpowers Asset Packs",
+    "licence": "CC0",
+    "found": ["L1756"]
+  },
+  "ui/icons/party/party_empty.png": {},
+  "ui/icons/party/party_icon01.png": {},
+  "ui/icons/party/party_icon02.png": {},
+  "ui/icons/party/party_icon03.png": {},
+  "ui/item/backpack.png": {
+    "by": "DitzyDM",
+    "licence": "CC BY-SA 3.0",
+    "found": ["L799", "[OpenGameArt](https://opengameart.org/content/rpg-icons)"]
+  },
+  "ui/item/item_menu_bg.png": {},
+  "ui/monster/active_monster_slot_bg.png": {},
+  "ui/monster/active_monster_slot_border.png": {},
+  "ui/monster/empty_monster_slot_bg.png": {},
+  "ui/monster/empty_monster_slot_border.png": {},
+  "ui/monster/filled_monster_slot_bg.png": {},
+  "ui/monster/filled_monster_slot_border.png": {},
+  "ui/monster/hp_bar.png": {},
+  "ui/monster/monster_menu_bg.png": {}
+}

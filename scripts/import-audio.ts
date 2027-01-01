@@ -142,7 +142,7 @@ const CREDITS: Credit[] = [
     work: "cat-purr-twit5.wav, cat-meow3.wav",
     author: "Steffcaffrey",
     licence: CC0,
-    link: "https://wiki.tuxemon.org/File:262310_steffcaffrey_cat-purr-twit5.wav",
+    link: "https://freesound.org/people/steffcaffrey/sounds/262310/",
     files: ["cat-purr-twit5", "cat-meow3"],
   },
   {

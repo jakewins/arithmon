@@ -15,7 +15,7 @@ The user wants Tuxemon clearly named as the source of the artwork. `CREDITS.md` 
 
 ## Acceptance Criteria
 
-- [ ] The test passes, and fails when an unlisted picture is added.
+- [x] The test passes, and fails when an unlisted picture is added.
 - [ ] A reviewer who did not write the change checked at least 30 entries against upstream's ATTRIBUTIONS.md or the wiki page, among them 15 of the 192 sheets.
-- [ ] The number of pictures still without an artist or licence is stated.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.
+- [x] The number of pictures still without an artist or licence is stated.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test` passes.

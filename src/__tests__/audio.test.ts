@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { applyStatus } from "../game/combat/statusHandler";
 import { beforeEach, describe, expect, it } from "vitest";
 import { playMusic, resumePreviousMusic, stopMusic } from "../game/audio";
@@ -11,17 +11,6 @@ import { session } from "../game/session";
 const ROOT = "public/assets/audio";
 
 describe("audio files", () => {
-  const shipped = ["music", "sounds"].flatMap((dir) =>
-    readdirSync(`${ROOT}/${dir}`).map((file) => `${dir}/${file}`),
-  );
-
-  it("credits every file we ship", () => {
-    const credits = readFileSync("CREDITS.md", "utf8");
-    const songs = shipped.filter((file) => !file.endsWith(".txt"));
-    expect(songs.length).toBeGreaterThan(100);
-    expect(songs.filter((file) => !credits.includes(`| \`${file}\` |`))).toEqual([]);
-  });
-
   it("ships every file the game names", () => {
     const named = [...Object.values(MUSIC_FILES), ...Object.values(SOUND_FILES)];
     expect(named.filter((file) => file && !existsSync(`${ROOT}/${file}`))).toEqual([]);

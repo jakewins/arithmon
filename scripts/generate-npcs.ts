@@ -22,7 +22,7 @@ interface NpcRecord {
 
 /**
  * Battle pictures whose artist or license upstream does not state, so we do not publish them.
- * public/assets/sprites/ATTRIBUTION.md lists them too.
+ * CREDITS.md lists them too.
  */
 const WITHHELD = new Set([
   "adventurer",

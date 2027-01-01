@@ -110,13 +110,8 @@ Its art, story and monsters are from Tuxemon and its contributors.</p>
 <li>Our code is free software under the <a href="./LICENSE.txt">GNU General Public License</a>, version 3 or later.
 Copyright (C) 2026 Jacob Davis-Hansson. It comes with no warranty. <a href="${REPO_URL}">Get the source code</a>.</li>
 <li>Code and game data ported from Tuxemon: Copyright (C) 2014-2026 William Edwards, Benjamin Bean. Also GPL, version 3 or later.</li>
-<li>Pictures, maps, music and sounds keep their own licences. The list is below.</li>
-<li>Fonts: Press Start 2P by codeman38, with symbols from Noto Emoji added by JaskRendix,
-<a href="./assets/font/OFL.txt">SIL Open Font License</a>.
-<a href="https://copheemoth.itch.io/pizel">Pizel</a> by CopheeMoth,
-<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
-<a href="https://fontstruct.com/fontstructions/show/1194671/minimal3x5">Minimal3x5</a> by kheftel,
-<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+<li>Pictures, maps, music, sounds and fonts keep their own licences. The list is below. The font Press Start 2P comes
+with the <a href="./assets/font/OFL.txt">SIL Open Font License</a>.</li>
 <li>The order of the math skills builds on the
 <a href="https://github.com/learning-commons-org/knowledge-graph">Knowledge Graph</a>, provided by Learning Commons under the
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. We chose and changed skills for this game.</li>
