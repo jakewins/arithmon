@@ -20,3 +20,9 @@
 - The wiki answers "500" for the full page of a monster, so those links open the source text of the version we read.
 - The test failed with an unlisted picture in `public/assets/ui/`, and passes without it.
 - Open: the reviewer's check of 30 entries.
+
+## 2027-01-01: reviewed
+
+- The review found 31 entries that said "not recorded" though the wiki or the list names an artist or a licence. They are
+  mended. The counts are now: 499 with artist and licence, 17 in part, 127 with an artist only, 46 with neither. So 190
+  still lack an artist or a full licence. See `QA.md`.
