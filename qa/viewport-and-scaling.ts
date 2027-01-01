@@ -31,6 +31,7 @@ import {
   showProblem,
   interact,
   getEvents,
+  hideCreditLine,
   type PerseusProblem,
   reloadGame,
 } from "./harness";
@@ -94,6 +95,7 @@ async function launchAt(viewport: { width: number; height: number }) {
   page.on("console", (msg) => {
     if (msg.type() === "error") console.error("[BROWSER ERROR]", msg.text());
   });
+  await hideCreditLine(page);
   await page.goto(GAME_URL);
   await page.waitForFunction(() => window.A?.ready, null, { timeout: 30_000 });
   return { browser, page, close: () => browser.close() };

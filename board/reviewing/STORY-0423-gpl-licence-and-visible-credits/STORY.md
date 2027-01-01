@@ -19,8 +19,8 @@ Our code is GPL v3 or later, as upstream's README says for its own. Pictures, mu
 
 ## Acceptance Criteria
 
-- [ ] A search for "MIT" finds no claim that our own code is MIT.
-- [ ] The production build, opened in a browser at the size of a laptop and of a small window, shows the line; every link works, also below the path `/arithmon/`; the game still starts and plays by keyboard.
-- [ ] `dist/` holds the licence, the credits and the libraries' notices.
+- [x] A search for "MIT" finds no claim that our own code is MIT.
+- [x] The production build, opened in a browser at the size of a laptop and of a small window, shows the line; every link works, also below the path `/arithmon/`; the game still starts and plays by keyboard.
+- [x] `dist/` holds the licence, the credits and the libraries' notices.
 - [ ] Someone who did not write the change reviewed it.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test && npm run build` passes.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test && npm run build` passes.

@@ -1,5 +1,5 @@
 import { AUTO, Core, Game, Scale } from "phaser";
-import { SCREEN_W, SCREEN_H } from "./screen";
+import { SCREEN_W, SCREEN_H, gamePlaceIn } from "./screen";
 import { ensureUiFontLoaded, refreshCrispResolution } from "./ui/textStyle";
 import { IntroScene } from "./scenes/IntroScene";
 import { TitleScene } from "./scenes/TitleScene";
@@ -88,31 +88,33 @@ const config: Phaser.Types.Core.GameConfig = {
 };
 
 /**
- * Snap the canvas to the largest integer zoom that still fits the viewport.
+ * Snap the canvas to the largest integer zoom that still fits the window next to the credits.
  * Phaser's FIT mode would pick a fractional scale (e.g. 7.5× at 1920×1080),
  * which causes shimmering on tile-edge pixels and inconsistent text rendering
- * for pixel-art games. We compute floor(min(W/256, H/144)) and call setZoom
- * directly; a small letterbox at the edges is the acceptable cost.
+ * for pixel-art games. A small letterbox at the edges is the acceptable cost.
  */
-function snapToIntegerZoom(game: Game) {
-  const baseW = game.scale.gameSize.width;
-  const baseH = game.scale.gameSize.height;
+function snapToIntegerZoom(game: Game, creditLine: HTMLElement) {
+  // The height of the line when it is below the game.
+  creditLine.classList.remove("beside");
   // Use the actual window — Phaser's parent measurements lag behind window
-  // resize on some browsers, and a "parent" element only exists if the host
-  // page provided one.
-  const winW = window.innerWidth;
-  const winH = window.innerHeight;
-  const fitZoom = Math.min(winW / baseW, winH / baseH);
-  const intZoom = Math.max(1, Math.floor(fitZoom));
-  if (game.scale.zoom !== intZoom) {
-    game.scale.setZoom(intZoom);
-    // Text objects rasterise their internal canvas at construction time
-    // against the then-current zoom. When the user resizes the window
-    // into a new integer-zoom band, every existing Text would render its
-    // old canvas at the new scale and pick up the same gray AA halo we
-    // worked around in textStyle.addText. Re-snap them to the new zoom.
-    refreshCrispResolution(intZoom);
-  }
+  // resize on some browsers.
+  const place = gamePlaceIn(window.innerWidth, window.innerHeight, creditLine.offsetHeight);
+  creditLine.classList.toggle("beside", place.creditLine === "beside");
+  const isNewZoom = game.scale.zoom !== place.zoom;
+  // Also with the same zoom: the line can have moved, and the canvas with it.
+  game.scale.getParentBounds();
+  game.scale.setZoom(place.zoom);
+  // Text objects rasterise their internal canvas at construction time
+  // against the then-current zoom. When the user resizes the window
+  // into a new integer-zoom band, every existing Text would render its
+  // old canvas at the new scale and pick up the same gray AA halo we
+  // worked around in textStyle.addText. Re-snap them to the new zoom.
+  if (isNewZoom) refreshCrispResolution(place.zoom);
+}
+
+/** Enter and Space belong to the game. A link with the focus would take them. */
+function keepFocusOffLinks(creditLine: HTMLElement) {
+  creditLine.addEventListener("focusin", (event) => (event.target as HTMLElement).blur());
 }
 
 const StartGame = async (parent: string): Promise<Game> => {
@@ -127,7 +129,9 @@ const StartGame = async (parent: string): Promise<Game> => {
   const game = new Game({ ...config, parent });
   countPlaytime(game);
 
-  const apply = () => snapToIntegerZoom(game);
+  const creditLine = document.getElementById("credit-line")!;
+  keepFocusOffLinks(creditLine);
+  const apply = () => snapToIntegerZoom(game, creditLine);
   game.events.once(Core.Events.READY, () => {
     apply();
     window.addEventListener("resize", apply);

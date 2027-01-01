@@ -162,6 +162,7 @@ export async function openGame(
   // tsx wraps named functions in a __name helper that the page does not have.
   await page.addInitScript("globalThis.__name = (fn) => fn");
   await page.addInitScript(repeatHeldKey);
+  await hideCreditLine(page);
 
   // Capture browser errors and console errors. Any of these crash the harness
   // as soon as they fire — we want game-runtime errors to blow up the test
@@ -209,6 +210,15 @@ export async function openGame(
       }
     },
   };
+}
+
+/** Our pictures are compared with upstream's pixel by pixel, so the game must fill the window. */
+export async function hideCreditLine(page: Page): Promise<void> {
+  await page.addInitScript(() =>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("credit-line")!.style.display = "none";
+    }),
+  );
 }
 
 /** Runs in the page. A real keyboard repeats the last key that went down. Playwright's does not. */

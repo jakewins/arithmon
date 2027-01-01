@@ -12,6 +12,13 @@
     <div id="app">
         <div id="game-container"></div>
     </div>
+    <!-- New tabs, so that a stray click does not end the game. Not in the Tab order: the game has the keys. -->
+    <footer id="credit-line">
+        <span>Art, story and monsters from <a href="https://github.com/Tuxemon/Tuxemon" target="_blank" rel="noopener" tabindex="-1">Tuxemon</a></span>
+        <a href="./credits.html" target="_blank" rel="noopener" tabindex="-1">Credits</a>
+        <a href="./LICENSE.txt" target="_blank" rel="noopener" tabindex="-1">GPL licence</a>
+        <a href="https://github.com/jakewins/arithmon" target="_blank" rel="noopener" tabindex="-1">Source code</a>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

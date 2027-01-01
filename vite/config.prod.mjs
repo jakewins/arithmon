@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { publishLicences } from './licences.ts';
 
 const phasermsg = () => {
     return {
@@ -42,6 +44,7 @@ export default defineConfig({
         port: parseInt(process.env.ARITHMON_PORT || '8080', 10)
     },
     plugins: [
-        phasermsg()
+        phasermsg(),
+        publishLicences(fileURLToPath(new URL('..', import.meta.url)))
     ]
 });
