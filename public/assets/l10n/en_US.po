@@ -12008,9 +12008,12 @@ msgstr ""
 msgid "spyder_papertown_myfirstmon1"
 msgstr "*rummages* *rumages* "
 
+# Ours, not upstream's: the two lines about Dark Power (STORY-0431).
 msgid "spyder_papertown_myfirstmon2"
 msgstr ""
 "Here we go, looks like there's monsters in most of these bins. \n"
+" One thing, though. Arithmon attacks run on Dark Power, from the dark incantations of arithmetic!\n"
+" When you run low in battle, solve a math challenge to recharge.\n"
 " Sounds like my boss is calling. Good luck!"
 
 msgid "spyder_papertown_thereis"

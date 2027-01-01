@@ -123,14 +123,11 @@ async function testMyFirstMonNotMet(): Promise<void> {
       `expected spyder_dante to spawn, npcs=${JSON.stringify(mid.npcs)}`,
     );
 
-    // The cutscene runs three back-to-back dialogs (notmet, myfirstmon1,
-    // wait 1s, myfirstmon2). Dismiss them all, then let the engine finish.
-    for (let i = 0; i < 4; i++) {
-      await dismissDialog(page, 10);
-      await page.waitForTimeout(400);
+    // Read on until the cutscene is over: its last steps set dantebin.
+    for (let i = 0; i < 80 && (await getVar(page, "dantebin")) !== "yes"; i++) {
+      await interact(page);
+      await page.waitForTimeout(250);
     }
-    // Allow the post-dialog pathfind back home + remove_npc to settle.
-    await page.waitForTimeout(8000);
 
     const dantefirst = await getVar(page, "dantefirst");
     const dantebin = await getVar(page, "dantebin");
