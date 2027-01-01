@@ -18,7 +18,8 @@ Arithmon is not made or endorsed by the Tuxemon project.
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - We did not change Tuxemon's pictures. Each is the same file, byte for byte.
 - We converted its maps and their events to other formats, and changed some events so that they work in our game.
-- We changed a few of its English texts and left out some that we do not use.
+- We changed the name Tuxemon to Arithmon in all its English texts, and names such as Tuxeball with it. We changed a
+  few texts more, and left out some that we do not use.
 - We encoded some of its music and sounds again, to make them smaller. The tables say which.
 - We drew one picture, the frame `ui/dialog-border.png`.
 
@@ -116,7 +117,7 @@ Of the 689 pictures from Tuxemon:
 | File | What it is | Who made it | Licence |
 |---|---|---|---|
 | `events/sample_cutscene.yaml` | Events for our tests | the makers of Arithmon | as our code |
-| `l10n/en_US.po` | Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed a few, added two and left out some | Tuxemon's contributors | not stated in the file; Tuxemon's code is GPL v3 or later |
+| `l10n/en_US.po` | Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed the name Tuxemon to Arithmon in all of them, changed a few more, added two and left out some | Tuxemon's contributors | not stated in the file; Tuxemon's code is GPL v3 or later |
 | `maps/qa_npc_stage.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |
 | `maps/starter.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |
 | `maps/test_collision.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |

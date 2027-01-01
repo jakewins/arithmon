@@ -18,6 +18,7 @@ const CAMPAIGN = "Spyder and the Cathedral";
 export function toArithmonWords(text: string): string {
   return text
     .replace(`Tuxemon: ${CAMPAIGN}`, CAMPAIGN)
+    .replace("Tu+em0n", "Ar1thm0n") // A broken text, on purpose.
     .replace(ARTICLE, (a, word: string) =>
       a === "A" && word === word.toUpperCase() ? "AN" : `${a}n`,
     )

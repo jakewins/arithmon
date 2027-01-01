@@ -371,10 +371,10 @@ export class CombatScene extends Scene implements DebugStateProvider, DebugComma
     }
 
     // --- Main menu labels (2x2 grid in right panel) ---
-    // Panel is 102 px wide; SMALL "ARITHMON" is 39 px so
-    // two columns @ ~46 px each fit with the cursor gutter and padding.
+    // "ARITHMON" is the widest, 39 px. The second column starts 41 px after the first, so that it
+    // ends 4 px before the border.
     this.mainMenuLabels = [];
-    const colW = (RIGHT_W - PAD_X * 2) / MAIN_COLS;
+    const colW = (RIGHT_W - PAD_X * 2) / MAIN_COLS - 4;
     for (let r = 0; r < MAIN_ROWS; r++) {
       for (let c = 0; c < MAIN_COLS; c++) {
         const x = LEFT_W + PAD_X + 7 + c * colW;

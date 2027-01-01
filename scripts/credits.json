@@ -403,7 +403,7 @@
     ]
   },
   "l10n/en_US.po": {
-    "origin": "Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed a few, added two and left out some",
+    "origin": "Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed the name Tuxemon to Arithmon in all of them, changed a few more, added two and left out some",
     "by": "Tuxemon's contributors",
     "licence": "not stated in the file; Tuxemon's code is GPL v3 or later"
   },

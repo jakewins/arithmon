@@ -8,9 +8,9 @@ import { toArithmonWords } from "../../scripts/campaign/texts";
 // Everything that the player reads says Arithmon. Only the credits name Tuxemon: index.html and vite/licences.ts.
 
 /** Not the monster Tux and its move Tux Attack. */
-const OLD_WORD = /tux\w/i;
-/** The header names the project that the file is from. The other is for developers, and no event shows it. */
-const KEYS_WITH_OLD_WORD = ["", "37707_computer"];
+const OLD_WORD = /tu[x+]\w/i;
+/** The header of the file names the project that it is from. */
+const HEADER_KEY = "";
 
 /** A slug, a text key or a path, such as `tuxeball_candy`. */
 const isCodeName = (text: string) =>
@@ -47,7 +47,7 @@ describe("what the player reads", () => {
     const texts = [...readMessages("public/assets/l10n/en_US.po")];
     expect(texts.length).toBeGreaterThan(5000);
     const old = texts.filter(([, text]) => OLD_WORD.test(text)).map(([key]) => key);
-    expect(old).toEqual(KEYS_WITH_OLD_WORD);
+    expect(old).toEqual([HEADER_KEY]);
   });
 
   it.each([
@@ -76,6 +76,7 @@ it.each([
   ["Tuxemart Tuxecenter TuxeVault", "Arithmart Arithcenter ArithVault"],
   ["Tuxcoin TuxTube Tuxeballs", "Arithcoin ArithTube Arithballs"],
   ["a Tux. TUX uses Tux Attack", "a Tux. TUX uses Tux Attack"],
+  ["aLL Tu+em0n", "aLL Ar1thm0n"],
   ["Tuxemon: Spyder and the Cathedral", "Spyder and the Cathedral"],
 ])("turns %j from upstream into ours", (upstream, ours) => {
   expect(toArithmonWords(upstream)).toBe(ours);
