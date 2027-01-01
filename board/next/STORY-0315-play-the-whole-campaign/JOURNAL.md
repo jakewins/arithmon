@@ -29,3 +29,9 @@ Upstream says no more than we do. Hints wait for the user's decision.
 - Most trainer battles were decided by script, Dark Power was refilled, and encounters were mostly off. So this says nothing about difficulty.
 - Not each of the five first monsters was tried, and some optional fights and side areas were left out.
 - No baseline `event/campaign-main-path` was recorded.
+
+### Left to do
+
+- The main path with each of the five first monsters.
+- The side areas and optional fights that both players left out.
+- Battles for real are STORY-0429, hints STORY-0428, backgrounds STORY-0426.
