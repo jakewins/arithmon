@@ -414,8 +414,11 @@
   },
   "maps/Office_interiors_shadowless_16x16.png": {
     "by": "LimeZu, bought by Sanglorian",
-    "licence": "CC BY, version not given; see \"Files to be careful with\"",
-    "found": ["L281"]
+    "licence": "CC BY 4.0 in 2020; see \"Files to be careful with\"",
+    "found": [
+      "L281",
+      "[Modern Office in 2020](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice)"
+    ]
   },
   "maps/Superpowers_Tilesheet.png": {
     "by": "Superpowers Asset Packs",
@@ -2474,11 +2477,13 @@
   },
   "sprites/boss_orange.png": {
     "by": "josepharaoh99, recolored by Jaskrendix",
-    "found": ["wiki:File:Boss orange.gif"]
+    "found": ["L42", "wiki:File:Boss orange.gif", "wiki:File:Josepharaoh99 boss overland.png"],
+    "licence": "CC BY-SA 4.0"
   },
   "sprites/boss_red.png": {
     "by": "josepharaoh99, recolored by Jaskrendix",
-    "found": ["wiki:File:Boss red.gif"]
+    "found": ["L42", "wiki:File:Boss red.gif", "wiki:File:Josepharaoh99 boss overland.png"],
+    "licence": "CC BY-SA 4.0"
   },
   "sprites/boulder.png": {
     "by": "George_",
@@ -3925,7 +3930,7 @@
   "ui/icons/element/venom_type_small.png": {
     "by": "Superpowers Asset Packs, adapted by Sanglorian",
     "licence": "CC0",
-    "found": ["wiki:File:Poison-type.png"]
+    "found": ["wiki:File:Poison-type.png", "L1723", "this line has the pack as CC0"]
   },
   "ui/icons/element/water_type_small.png": {
     "by": "Superpowers Asset Packs",

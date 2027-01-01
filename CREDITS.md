@@ -52,12 +52,12 @@ We found no file whose recorded licence forbids commercial use. The list has suc
 none of our files is credited to one of them. Three things are less clear:
 
 - **LimeZu's tilesets**, `maps/Interiors_16x16.png`, `maps/Office_interiors_shadowless_16x16.png` and the picture
-  `sprites/screen.png`, which is cut from the first. The list says "CC BY". The
-  [page of Modern Interiors](https://web.archive.org/web/20201101004437/https://limezu.itch.io/moderninteriors) that it
-  links to said CC BY-SA 4.0 in 2020, for the paid version only. Today the pages of
+  `sprites/screen.png`, which is cut from the first. The list says "CC BY", and links to the two pages as they were in
+  2020. [Modern Office](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice) showed the badge
+  of CC BY 4.0. [Modern Interiors](https://web.archive.org/web/20201101004437/https://limezu.itch.io/moderninteriors)
+  showed the same badge, for the paid version only, but its details said CC BY-SA 4.0. Today the pages of
   [both](https://limezu.itch.io/moderninteriors) [sets](https://limezu.itch.io/modernoffice) say that you may use them
-  in a game, but not "resell or distribute the asset to others". The page of Modern Office that the list links to, also
-  from 2020, names no licence. Sanglorian of Tuxemon bought them.
+  in a game, but not "resell or distribute the asset to others". Sanglorian of Tuxemon bought them.
 - **Kelvin Shadewing's buildings and terrain**, parts of `maps/core_buildings.png`, `maps/core_set pieces.png`,
   `maps/core_indoor_floors.png`, `maps/core_indoor_walls.png`, and `sprites/box.png`. The list gives the "XYG Open
   Source License v1.1", whose text we could not find. The artist's
@@ -105,9 +105,9 @@ This part is written by `scripts/write-credits.ts` from `scripts/credits.json`. 
 
 Of the 689 pictures from Tuxemon:
 
-- 499 have an artist and a licence.
+- 501 have an artist and a licence.
 - 17 have an artist, and a licence for only a part of the picture.
-- 127 have an artist, but no licence is recorded for them.
+- 125 have an artist, but no licence is recorded for them.
 - 0 have a licence, but no artist is recorded.
 - 46 have neither: from Tuxemon, artist not recorded.
 
@@ -230,7 +230,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
 | `maps/Interiors_16x16.png` | LimeZu, bought by Sanglorian | CC BY, version not given; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281) |
-| `maps/Office_interiors_shadowless_16x16.png` | LimeZu, bought by Sanglorian | CC BY, version not given; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281) |
+| `maps/Office_interiors_shadowless_16x16.png` | LimeZu, bought by Sanglorian | CC BY 4.0 in 2020; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281); [Modern Office in 2020](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice) |
 | `maps/Superpowers_Tilesheet.png` | Superpowers Asset Packs | CC0 | [list, line 382](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L382) |
 | `maps/Tilesets_16x16.png` | not recorded | not recorded |  |
 | `maps/core_buildings.png` | from work by Kelvin Shadewing, Mircea Kitsune, Sanglorian, Superpowers Asset Packs, RedVoxel and Jaskrendix; who put it together is not recorded | CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1 | [list, line 369](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L369) |
@@ -260,8 +260,8 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `sprites/beachcomber_copper.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber copper.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20copper.gif) |
 | `sprites/beachcomber_fiery.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber fiery.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20fiery.gif) |
 | `sprites/beachcomber_gray.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber gray.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20gray.gif) |
-| `sprites/boss_orange.png` | josepharaoh99, recolored by Jaskrendix | not recorded | [wiki: File:Boss orange.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20orange.gif) |
-| `sprites/boss_red.png` | josepharaoh99, recolored by Jaskrendix | not recorded | [wiki: File:Boss red.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20red.gif) |
+| `sprites/boss_orange.png` | josepharaoh99, recolored by Jaskrendix | CC BY-SA 4.0 | [list, line 42](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L42); [wiki: File:Boss orange.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20orange.gif); [wiki: File:Josepharaoh99 boss overland.png](https://wiki.tuxemon.org/index.php?title=File%3AJosepharaoh99%20boss%20overland.png) |
+| `sprites/boss_red.png` | josepharaoh99, recolored by Jaskrendix | CC BY-SA 4.0 | [list, line 42](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L42); [wiki: File:Boss red.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20red.gif); [wiki: File:Josepharaoh99 boss overland.png](https://wiki.tuxemon.org/index.php?title=File%3AJosepharaoh99%20boss%20overland.png) |
 | `sprites/brownheroine_brown.png` | not recorded | not recorded |  |
 | `sprites/catgirl.png` | pboop | CC BY-SA, version not given | [list, line 88](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L88); [wiki: File:Kid cat girl.gif](https://wiki.tuxemon.org/index.php?title=File%3AKid%20cat%20girl.gif) |
 | `sprites/catgirl_blonde.png` | pboop, recolored by Jaskrendix | CC BY-SA, version not given | [list, line 88](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L88); [wiki: File:Catgirl blonde.gif](https://wiki.tuxemon.org/index.php?title=File%3ACatgirl%20blonde.gif) |
@@ -899,7 +899,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `ui/icons/element/normal_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1744](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1744) |
 | `ui/icons/element/shadow_type_small.png` | AngryMeteor.com | CC BY 3.0 | [list, line 1747](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1747) |
 | `ui/icons/element/sky_type_small.png` | AngryMeteor.com | CC BY 3.0 | [list, line 1750](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1750) |
-| `ui/icons/element/venom_type_small.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [wiki: File:Poison-type.png](https://wiki.tuxemon.org/index.php?title=File%3APoison-type.png) |
+| `ui/icons/element/venom_type_small.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [wiki: File:Poison-type.png](https://wiki.tuxemon.org/index.php?title=File%3APoison-type.png); [list, line 1723](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1723); this line has the pack as CC0 |
 | `ui/icons/element/water_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1753](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1753) |
 | `ui/icons/element/wood_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1756](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1756) |
 

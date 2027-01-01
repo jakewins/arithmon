@@ -51,3 +51,21 @@ text of the list and of all 1,020 wiki pages that we name. It found no wrong nam
 - The faces in the battle sheets. The 46 pictures without an artist were compared with about 660 pictures of the wiki or
   fewer, not with all 5,387. The old forum does not answer, so lines of the list that point there are not followed.
 - The wiki gives `breem` and `duggot` two licences, CC BY-SA 4.0 and CC BY 4.0. The table names the stricter one.
+
+## Second check of the 31 mended entries
+
+Done on 2027-01-01 by the builder of the story, who had not seen them before. For each: the text of the named wiki page
+or line, and our picture against the named one, pixel by pixel. For a map sprite, at least one frame of each walk.
+
+- No artist and no licence of the 31 was wrong, and all pictures match. 28 stay as they were, 3 changed:
+  - `sprites/boss_red` and `boss_orange` had no licence. Line 42 of the list has "Boss Sprite" by josepharaoh99 under
+    CC BY-SA 4.0, and the wiki has that sprite: ours have its shape in other colors, with a few pixels of difference.
+  - `venom_type_small`: the wiki page names the pack but not its licence. Line 1723 of the list, which has the pack as
+    CC0, is now named too.
+- LimeZu: the added sentence was wrong. The page of Modern Office from 2020 does show a licence, the badge of CC BY 4.0.
+  The page of Modern Interiors showed the same badge, and CC BY-SA 4.0 in its details: the builder had missed the badge.
+  Both are mended, and the table has CC BY 4.0 for the Office tileset.
+- Kelvin Shadewing: the added sentence is right. The legal page has CC BY-SA 4.0 for the resources, and GPL v3 for use in
+  software.
+- The counts are now: 501 with artist and licence, 17 in part, 125 with an artist only, 46 with neither.
+- Not checked: the old forum does not answer, so lines 42 and 552 of the list were matched by name and artist.
