@@ -56,12 +56,14 @@ none of our files is credited to one of them. Three things are less clear:
   [page of Modern Interiors](https://web.archive.org/web/20201101004437/https://limezu.itch.io/moderninteriors) that it
   links to said CC BY-SA 4.0 in 2020, for the paid version only. Today the pages of
   [both](https://limezu.itch.io/moderninteriors) [sets](https://limezu.itch.io/modernoffice) say that you may use them
-  in a game, but not "resell or distribute the asset to others". Sanglorian of Tuxemon bought them.
+  in a game, but not "resell or distribute the asset to others". The page of Modern Office that the list links to, also
+  from 2020, names no licence. Sanglorian of Tuxemon bought them.
 - **Kelvin Shadewing's buildings and terrain**, parts of `maps/core_buildings.png`, `maps/core_set pieces.png`,
   `maps/core_indoor_floors.png`, `maps/core_indoor_walls.png`, and `sprites/box.png`. The list gives the "XYG Open
   Source License v1.1", whose text we could not find. The artist's
   [own collection](https://github.com/KelvinShadewing/pixels) is now under CC BY-SA 4.0 and GPL v3, for use in open
-  source projects that fit the GPL.
+  source projects that fit the GPL. The [legal page](http://kelvinshadewing.net/legal) of the artist's site names the
+  same two licences.
 - **Pictures that Tuxemon bought or ordered** from an artist, where no licence is recorded. In the tables they have an
   artist and "not recorded".
 
@@ -79,6 +81,8 @@ none of our files is credited to one of them. Three things are less clear:
 - Kelvin Shadewing: a link to <http://kelvinshadewing.net>.
 - Catch Challenger: its art director is Jordan Brule, and its project developer is Herman Brule.
   [Its pictures](https://github.com/alphaonex86/CatchChallenger-datapack).
+- LimeZu: a link to the pages of [Modern Interiors](https://limezu.itch.io/moderninteriors) and
+  [Modern Office](https://limezu.itch.io/modernoffice).
 - "Sara", the source of two characters: a link to [OpenGameArt](https://opengameart.org) and to
   [Sara](http://opengameart.org/content/sara-16x18).
 
@@ -101,11 +105,11 @@ This part is written by `scripts/write-credits.ts` from `scripts/credits.json`. 
 
 Of the 689 pictures from Tuxemon:
 
-- 475 have an artist and a licence.
+- 499 have an artist and a licence.
 - 17 have an artist, and a licence for only a part of the picture.
-- 121 have an artist, but no licence is recorded for them.
+- 127 have an artist, but no licence is recorded for them.
 - 0 have a licence, but no artist is recorded.
-- 76 have neither: from Tuxemon, artist not recorded.
+- 46 have neither: from Tuxemon, artist not recorded.
 
 ### Not from Tuxemon, or changed by us
 
@@ -139,7 +143,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
-| `audio/sounds/kelvin-shadewing-readme.txt` | Kelvin Shadewing | his terms for his sounds: any use, with credit and a link |  |
+| `audio/sounds/kelvin-shadewing-readme.txt` | Kelvin Shadewing | terms of the author for these sounds: any use, with credit and a link |  |
 
 ### `font/`, from `mods/tuxemon/font/`
 
@@ -159,7 +163,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `items/app_banking.png` | Ocean (OceansDream), modified by Sanglorian | CC BY 3.0 | [list, line 939](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L939); [wiki: File:Iridescent item 7.png](https://wiki.tuxemon.org/index.php?title=File%3AIridescent%20item%207.png) |
 | `items/app_contacts.png` | Catch Challenger | CC BY, version not given | [list, line 941](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L941); [wiki: File:Greenpresentbox.png](https://wiki.tuxemon.org/index.php?title=File%3AGreenpresentbox.png) |
 | `items/app_map.png` | Ocean (OceansDream), modified by Sanglorian | CC BY 3.0 | [list, line 943](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L943); [wiki: File:Iridescent item 5.png](https://wiki.tuxemon.org/index.php?title=File%3AIridescent%20item%205.png) |
-| `items/app_tuxepedia.png` | not recorded | not recorded | [list, line 949](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L949); [wiki: File:Tuxepedia.png](https://wiki.tuxemon.org/index.php?title=File%3ATuxepedia.png) |
+| `items/app_tuxepedia.png` | Owlblocks | not recorded | [list, line 949](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L949); [wiki: File:Tuxepedia.png](https://wiki.tuxemon.org/index.php?title=File%3ATuxepedia.png) |
 | `items/apple.png` | josepharaoh99, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 841](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L841) |
 | `items/book_wishes.png` | Henrique Lazarini ("496 pixel art icons for medieval/fantasy RPG"), adapted by Sanglorian | CC0 | [list, line 961](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L961); [wiki: File:W Book07 24x24.png](https://wiki.tuxemon.org/index.php?title=File%3AW%20Book07%2024x24.png) |
 | `items/boost_ranged.png` | Catch Challenger, adapted by Sanglorian | CC BY, version not given | [list, line 857](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L857); [wiki: File:Boost 4.png](https://wiki.tuxemon.org/index.php?title=File%3ABoost%204.png) |
@@ -175,7 +179,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `items/imperial_tea.png` | Fleurman | CC0 | [list, line 885](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L885); [wiki: File:Tea 10.png](https://wiki.tuxemon.org/index.php?title=File%3ATea%2010.png); [OpenGameArt](https://opengameart.org/content/infusions-icons) |
 | `items/lucky_bamboo.png` | Henrique Lazarini ("496 pixel art icons for medieval/fantasy RPG"), adapted by Sanglorian | CC0 | [list, line 1009](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1009); [wiki: File:Bamboo staff.png](https://wiki.tuxemon.org/index.php?title=File%3ABamboo%20staff.png) |
 | `items/mega_potion.png` | Catch Challenger | CC BY, version not given | [list, line 879](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L879); [wiki: File:Potion-grade-d.png](https://wiki.tuxemon.org/index.php?title=File%3APotion-grade-d.png) |
-| `items/metal_berry.png` | not recorded | not recorded |  |
+| `items/metal_berry.png` | josepharaoh99, colors tweaked by Sanglorian | CC BY-SA 4.0 | [list, line 807](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L807); [wiki: File:Element berry.png](https://wiki.tuxemon.org/index.php?title=File%3AElement%20berry.png) |
 | `items/metal_booster.png` | thekingphoenix, adapted by Sanglorian | CC0 | [list, line 1011](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1011); [wiki: File:Metal b.png](https://wiki.tuxemon.org/index.php?title=File%3AMetal%20b.png); [OpenGameArt](https://opengameart.org/content/icons-items-1) |
 | `items/miaow_milk.png` | thekingphoenix | CC0 | [list, line 1013](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1013); [wiki: File:The king 6.png](https://wiki.tuxemon.org/index.php?title=File%3AThe%20king%206.png); [OpenGameArt](https://opengameart.org/content/icons-food) |
 | `items/monsters_eyes.png` | ArMM1998, cut and resized by Jaskrendix | CC0 | [list, line 847](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L847) |
@@ -184,7 +188,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `items/orange.png` | josepharaoh99, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 835](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L835) |
 | `items/ox_stick.png` | Chairry-Art, adapted by Sanglorian | not recorded | [list, line 1015](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1015); [wiki: File:Ox stick.png](https://wiki.tuxemon.org/index.php?title=File%3AOx%20stick.png) |
 | `items/peace_lily.png` | Henrique Lazarini ("496 pixel art icons for medieval/fantasy RPG"), adapted by Sanglorian | CC0 | [list, line 1017](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1017) |
-| `items/petrified_dung.png` | not recorded | not recorded | [list, line 1019](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1019); [wiki: File:Coprolite.png](https://wiki.tuxemon.org/index.php?title=File%3ACoprolite.png) |
+| `items/petrified_dung.png` | Tricoelacanth | not recorded | [list, line 1019](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1019); [wiki: File:Coprolite.png](https://wiki.tuxemon.org/index.php?title=File%3ACoprolite.png) |
 | `items/potion.png` | Programmer16 | CC0 | [list, line 875](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L875); [OpenGameArt](http://opengameart.org/content/potions-3) |
 | `items/pyramidion.png` | Henrique Lazarini ("496 pixel art icons for medieval/fantasy RPG"), adapted by Sanglorian | CC0 | [list, line 1023](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1023) |
 | `items/raise_melee.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [list, line 869](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L869); [wiki: File:Ruby.png](https://wiki.tuxemon.org/index.php?title=File%3ARuby.png) |
@@ -204,7 +208,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `items/thunderstone.png` | Catch Challenger | CC BY, version not given | [list, line 1033](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1033); [wiki: File:Silver-ore.png](https://wiki.tuxemon.org/index.php?title=File%3ASilver-ore.png) |
 | `items/tm_earth.png` | tamashihoshi, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 975](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L975); [wiki: File:Book - leather.png](https://wiki.tuxemon.org/index.php?title=File%3ABook%20-%20leather.png) |
 | `items/tm_fire.png` | tamashihoshi, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 977](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L977); [wiki: File:Item1.png](https://wiki.tuxemon.org/index.php?title=File%3AItem1.png) |
-| `items/tm_generic.png` | not recorded | not recorded |  |
+| `items/tm_generic.png` | tamashihoshi, colors tweaked by Sanglorian (wiki: "possibly others too?") | not recorded | [wiki: File:Tms.png](https://wiki.tuxemon.org/index.php?title=File%3ATms.png) |
 | `items/tm_metal.png` | tamashihoshi, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 979](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L979); [wiki: File:Book - yellow.png](https://wiki.tuxemon.org/index.php?title=File%3ABook%20-%20yellow.png) |
 | `items/tm_water.png` | tamashihoshi, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 981](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L981); [wiki: File:Item2.png](https://wiki.tuxemon.org/index.php?title=File%3AItem2.png) |
 | `items/tm_wood.png` | tamashihoshi, adapted by Sanglorian | CC BY-SA 4.0 | [list, line 983](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L983); [wiki: File:Book - green.png](https://wiki.tuxemon.org/index.php?title=File%3ABook%20-%20green.png) |
@@ -218,7 +222,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `items/tuxeball_noble.png` | tamashihoshi, adapted by JaskRendix | CC BY-SA 4.0 | [list, line 923](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L923) |
 | `items/tuxeball_nocturnal.png` | tamashihoshi, adapted by JaskRendix | CC BY-SA 4.0 | [list, line 925](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L925) |
 | `items/water_booster.png` | thekingphoenix, adapted by Sanglorian | CC0 | [list, line 1035](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1035); [wiki: File:Water b.png](https://wiki.tuxemon.org/index.php?title=File%3AWater%20b.png); [OpenGameArt](https://opengameart.org/content/icons-items-1) |
-| `items/wood_berry.png` | not recorded | not recorded |  |
+| `items/wood_berry.png` | josepharaoh99, colors tweaked by Sanglorian | CC BY-SA 4.0 | [list, line 807](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L807); [wiki: File:Element berry.png](https://wiki.tuxemon.org/index.php?title=File%3AElement%20berry.png) |
 | `items/wood_booster.png` | thekingphoenix | CC0 | [list, line 1037](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1037); [wiki: File:2nd the king 8.png](https://wiki.tuxemon.org/index.php?title=File%3A2nd%20the%20king%208.png); [OpenGameArt](https://opengameart.org/content/icons-items-1) |
 
 ### `maps/`, from `mods/tuxemon/gfx/tilesets/`
@@ -256,8 +260,8 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `sprites/beachcomber_copper.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber copper.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20copper.gif) |
 | `sprites/beachcomber_fiery.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber fiery.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20fiery.gif) |
 | `sprites/beachcomber_gray.png` | Catch Challenger, recolored by Jaskrendix | CC BY, version not given | [list, line 82](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L82); [wiki: File:Beachcomber gray.gif](https://wiki.tuxemon.org/index.php?title=File%3ABeachcomber%20gray.gif) |
-| `sprites/boss_orange.png` | not recorded | not recorded |  |
-| `sprites/boss_red.png` | not recorded | not recorded |  |
+| `sprites/boss_orange.png` | josepharaoh99, recolored by Jaskrendix | not recorded | [wiki: File:Boss orange.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20orange.gif) |
+| `sprites/boss_red.png` | josepharaoh99, recolored by Jaskrendix | not recorded | [wiki: File:Boss red.gif](https://wiki.tuxemon.org/index.php?title=File%3ABoss%20red.gif) |
 | `sprites/brownheroine_brown.png` | not recorded | not recorded |  |
 | `sprites/catgirl.png` | pboop | CC BY-SA, version not given | [list, line 88](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L88); [wiki: File:Kid cat girl.gif](https://wiki.tuxemon.org/index.php?title=File%3AKid%20cat%20girl.gif) |
 | `sprites/catgirl_blonde.png` | pboop, recolored by Jaskrendix | CC BY-SA, version not given | [list, line 88](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L88); [wiki: File:Catgirl blonde.gif](https://wiki.tuxemon.org/index.php?title=File%3ACatgirl%20blonde.gif) |
@@ -350,7 +354,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `sprites/professor_lapi.png` | Catch Challenger, recolored (by whom is not recorded) | CC BY, version not given | [wiki: File:Professor.gif](https://wiki.tuxemon.org/index.php?title=File%3AProfessor.gif); same outline as `sprites/professor.png` |
 | `sprites/riverboatcaptain.png` | pixelartm, adapted by Sanglorian | CC BY 3.0 | [list, line 182](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L182); [wiki: File:Riverboat captain.gif](https://wiki.tuxemon.org/index.php?title=File%3ARiverboat%20captain.gif) |
 | `sprites/robot.png` | Catch Challenger | CC BY, version not given | [list, line 184](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L184); [wiki: File:Robot trainer.gif](https://wiki.tuxemon.org/index.php?title=File%3ARobot%20trainer.gif) |
-| `sprites/rockitten.png` | tamashihoshi | not recorded | [wiki: File:Rockitten-overland.gif](https://wiki.tuxemon.org/index.php?title=File%3ARockitten-overland.gif) |
+| `sprites/rockitten.png` | tamashihoshi | CC BY-SA 4.0 | [list, line 552](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L552); [wiki: File:Rockitten-overland.gif](https://wiki.tuxemon.org/index.php?title=File%3ARockitten-overland.gif) |
 | `sprites/rogue.png` | Catch Challenger, adapted by Sanglorian | CC BY, version not given | [list, line 188](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L188); [wiki: File:Male Rival.gif](https://wiki.tuxemon.org/index.php?title=File%3AMale%20Rival.gif) |
 | `sprites/rogue_copper.png` | Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix | CC BY, version not given | [list, line 188](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L188); [wiki: File:Rogue copper.gif](https://wiki.tuxemon.org/index.php?title=File%3ARogue%20copper.gif) |
 | `sprites/rogue_green.png` | Catch Challenger, adapted by Sanglorian, recolored by Jaskrendix | CC BY, version not given | [list, line 188](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L188); [wiki: File:Rogue green.gif](https://wiki.tuxemon.org/index.php?title=File%3ARogue%20green.gif) |
@@ -692,7 +696,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `sprites/tuxeball_red.png` | not recorded | not recorded |  |
 | `sprites/tuxeball_violet.png` | not recorded | not recorded |  |
 | `sprites/tuxeball_yellow.png` | not recorded | not recorded |  |
-| `sprites/volcoli.png` | not recorded | not recorded |  |
+| `sprites/volcoli.png` | Catch Challenger | CC BY, version not given | [wiki: File:Volcoli small.png](https://wiki.tuxemon.org/index.php?title=File%3AVolcoli%20small.png) |
 
 ### `sprites/`, from `mods/tuxemon/gfx/items/`
 
@@ -700,7 +704,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 |---|---|---|---|
 | `sprites/potion.png` | Programmer16 | CC0 | [list, line 875](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L875); [OpenGameArt](http://opengameart.org/content/potions-3) |
 | `sprites/tea.png` | Fleurman | CC0 | [list, line 889](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L889); [wiki: File:Tea 1.png](https://wiki.tuxemon.org/index.php?title=File%3ATea%201.png); [OpenGameArt](https://opengameart.org/content/infusions-icons) |
-| `sprites/tm_generic.png` | not recorded | not recorded |  |
+| `sprites/tm_generic.png` | tamashihoshi, colors tweaked by Sanglorian (wiki: "possibly others too?") | not recorded | [wiki: File:Tms.png](https://wiki.tuxemon.org/index.php?title=File%3ATms.png) |
 
 ### `sprites/`, from `mods/tuxemon/gfx/sprites/battle/`
 
@@ -813,26 +817,26 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
-| `ui/combat/37707_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/big_blue_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/cave_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/cobble_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/dried_mud_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/fibers_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/granite_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/grass_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/leather_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/paper_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/parque_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/rain_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/sand_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/sky_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/snow_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/stadium_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/stones_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/terra_island_sheet.png` | not recorded | not recorded |  |
+| `ui/combat/37707_island_sheet.png` | pixel32, adapted by Mircea Kitsune | CC0 | [wiki: File:37707 front island.png](https://wiki.tuxemon.org/index.php?title=File%3A37707%20front%20island.png); [wiki: File:37707 back island.png](https://wiki.tuxemon.org/index.php?title=File%3A37707%20back%20island.png) |
+| `ui/combat/big_blue_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Big blue front island.png](https://wiki.tuxemon.org/index.php?title=File%3ABig%20blue%20front%20island.png); [wiki: File:Big blue back island.png](https://wiki.tuxemon.org/index.php?title=File%3ABig%20blue%20back%20island.png) |
+| `ui/combat/cave_island_sheet.png` | pixel32, recolored by Mircea Kitsune | CC0 | [wiki: File:Cave front island.png](https://wiki.tuxemon.org/index.php?title=File%3ACave%20front%20island.png) |
+| `ui/combat/cobble_island_sheet.png` | Seth Galbraith, on a base by pixel32 | CC BY 3.0 | [wiki: File:Cobble front island.png](https://wiki.tuxemon.org/index.php?title=File%3ACobble%20front%20island.png); [OpenGameArt](https://opengameart.org/content/isometric-64x64-medieval-building-tileset) |
+| `ui/combat/dried_mud_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Dried mud front island.png](https://wiki.tuxemon.org/index.php?title=File%3ADried%20mud%20front%20island.png); [wiki: File:Dried mud back island.png](https://wiki.tuxemon.org/index.php?title=File%3ADried%20mud%20back%20island.png) |
+| `ui/combat/fibers_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Fibers front island.png](https://wiki.tuxemon.org/index.php?title=File%3AFibers%20front%20island.png); [wiki: File:Fibers back island.png](https://wiki.tuxemon.org/index.php?title=File%3AFibers%20back%20island.png) |
+| `ui/combat/granite_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Granite front island.png](https://wiki.tuxemon.org/index.php?title=File%3AGranite%20front%20island.png); [wiki: File:Granite back island.png](https://wiki.tuxemon.org/index.php?title=File%3AGranite%20back%20island.png) |
+| `ui/combat/grass_island_sheet.png` | pixel32 | CC0 | [wiki: File:Grass front island.png](https://wiki.tuxemon.org/index.php?title=File%3AGrass%20front%20island.png) |
+| `ui/combat/leather_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Leather front island.png](https://wiki.tuxemon.org/index.php?title=File%3ALeather%20front%20island.png); [wiki: File:Leather back island.png](https://wiki.tuxemon.org/index.php?title=File%3ALeather%20back%20island.png) |
+| `ui/combat/paper_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Paper front island.png](https://wiki.tuxemon.org/index.php?title=File%3APaper%20front%20island.png); [wiki: File:Paper back island.png](https://wiki.tuxemon.org/index.php?title=File%3APaper%20back%20island.png) |
+| `ui/combat/parque_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Parque front island.png](https://wiki.tuxemon.org/index.php?title=File%3AParque%20front%20island.png); [wiki: File:Parque back island.png](https://wiki.tuxemon.org/index.php?title=File%3AParque%20back%20island.png) |
+| `ui/combat/rain_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Rain front island.png](https://wiki.tuxemon.org/index.php?title=File%3ARain%20front%20island.png); [wiki: File:Rain back island.png](https://wiki.tuxemon.org/index.php?title=File%3ARain%20back%20island.png) |
+| `ui/combat/sand_island_sheet.png` | pixel32 and Mircea Kitsune | CC0 | [wiki: File:Sand front island.png](https://wiki.tuxemon.org/index.php?title=File%3ASand%20front%20island.png) |
+| `ui/combat/sky_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Sky front island.png](https://wiki.tuxemon.org/index.php?title=File%3ASky%20front%20island.png); [wiki: File:Sky back island.png](https://wiki.tuxemon.org/index.php?title=File%3ASky%20back%20island.png) |
+| `ui/combat/snow_island_sheet.png` | pixel32 and Mircea Kitsune | CC0 | [wiki: File:Snow front island.png](https://wiki.tuxemon.org/index.php?title=File%3ASnow%20front%20island.png) |
+| `ui/combat/stadium_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Stadium front island.png](https://wiki.tuxemon.org/index.php?title=File%3AStadium%20front%20island.png); [wiki: File:Stadium back island.png](https://wiki.tuxemon.org/index.php?title=File%3AStadium%20back%20island.png) |
+| `ui/combat/stones_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Stones front island.png](https://wiki.tuxemon.org/index.php?title=File%3AStones%20front%20island.png); [wiki: File:Stones back island.png](https://wiki.tuxemon.org/index.php?title=File%3AStones%20back%20island.png) |
+| `ui/combat/terra_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Terra front island.png](https://wiki.tuxemon.org/index.php?title=File%3ATerra%20front%20island.png); [wiki: File:Terra back island.png](https://wiki.tuxemon.org/index.php?title=File%3ATerra%20back%20island.png) |
 | `ui/combat/transparent_island_sheet.png` | not recorded | not recorded |  |
-| `ui/combat/warning_island_sheet.png` | not recorded | not recorded |  |
+| `ui/combat/warning_island_sheet.png` | pixel32, edited and resized by Jaskrendix | CC0 | [wiki: File:Warning front island.png](https://wiki.tuxemon.org/index.php?title=File%3AWarning%20front%20island.png); [wiki: File:Warning back island.png](https://wiki.tuxemon.org/index.php?title=File%3AWarning%20back%20island.png) |
 | `ui/combat/water_island_sheet.png` | not recorded | not recorded |  |
 | `ui/combat/woodland_island_sheet.png` | not recorded | not recorded |  |
 
@@ -891,11 +895,11 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `ui/icons/element/frost_type_small.png` | EvidentlyCube | CC BY 3.0 | [list, line 1732](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1732) |
 | `ui/icons/element/heroic_type_small.png` | AngryMeteor.com | CC BY 3.0 | [list, line 1735](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1735) |
 | `ui/icons/element/lightning_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1738](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1738) |
-| `ui/icons/element/metal_type_small.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [list, line 1741](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1741) |
+| `ui/icons/element/metal_type_small.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [list, line 1741](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1741); [wiki: File:Metal.png](https://wiki.tuxemon.org/index.php?title=File%3AMetal.png) |
 | `ui/icons/element/normal_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1744](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1744) |
 | `ui/icons/element/shadow_type_small.png` | AngryMeteor.com | CC BY 3.0 | [list, line 1747](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1747) |
 | `ui/icons/element/sky_type_small.png` | AngryMeteor.com | CC BY 3.0 | [list, line 1750](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1750) |
-| `ui/icons/element/venom_type_small.png` | not recorded | not recorded |  |
+| `ui/icons/element/venom_type_small.png` | Superpowers Asset Packs, adapted by Sanglorian | CC0 | [wiki: File:Poison-type.png](https://wiki.tuxemon.org/index.php?title=File%3APoison-type.png) |
 | `ui/icons/element/water_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1753](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1753) |
 | `ui/icons/element/wood_type_small.png` | Superpowers Asset Packs | CC0 | [list, line 1756](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L1756) |
 
@@ -904,7 +908,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
 | `ui/icons/party/party_empty.png` | not recorded | not recorded |  |
-| `ui/icons/party/party_icon01.png` | not recorded | not recorded |  |
+| `ui/icons/party/party_icon01.png` | tamashihoshi | not recorded | [wiki: File:Party icon.gif](https://wiki.tuxemon.org/index.php?title=File%3AParty%20icon.gif) |
 | `ui/icons/party/party_icon02.png` | not recorded | not recorded |  |
 | `ui/icons/party/party_icon03.png` | not recorded | not recorded |  |
 
