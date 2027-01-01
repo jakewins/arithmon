@@ -39,9 +39,9 @@ Upper and lower case follow the original text. Singular and plural are the same:
 
 ## Acceptance Criteria
 
-- [ ] A finder who did not make the changes looks again after each round, until a round finds nothing.
-- [ ] Every changed text was read, in its place in the conversation, by someone who did not change it, and sounds right.
-- [ ] Nothing is cut off or overlaps on the screens where a word got longer: dialog, choices, battle, bag, shop, phone, monster info, storage, missions, title.
-- [ ] A save made before the change loads, with the same bag and team.
-- [ ] The inventory shows no new difference.
-- [ ] `npm run format:check && npm run lint && npx tsc --noEmit && npm test && npm run build` passes.
+- [x] A finder who did not make the changes looks again after each round, until a round finds nothing.
+- [x] Every changed text was read, in its place in the conversation, by someone who did not change it, and sounds right.
+- [x] Nothing is cut off or overlaps on the screens where a word got longer: dialog, choices, battle, bag, shop, phone, monster info, storage, missions, title.
+- [x] A save made before the change loads, with the same bag and team.
+- [x] The inventory shows no new difference.
+- [x] `npm run format:check && npm run lint && npx tsc --noEmit && npm test && npm run build` passes.
