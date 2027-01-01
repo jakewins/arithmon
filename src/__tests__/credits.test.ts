@@ -11,10 +11,17 @@ const shippedFiles = () =>
     // The table of scripts/import-audio.ts starts its paths one level lower.
     .map((file) => file.replace(/^audio\/(.*\.(ogg|opus))$/, "$1"));
 
-// Does a new file fail here? Add it to scripts/credits.json and run scripts/write-credits.ts.
-it("credits every file that we ship", () => {
-  const credits = readFileSync("CREDITS.md", "utf8");
+/** The files in the first column of the tables, and in the lists of maps and events. */
+const creditedFiles = (credits: string) => [
+  ...[...credits.matchAll(/^\| `([^`]+)` \|/gm)].map((row) => row[1]),
+  ...[...credits.matchAll(/^(?:Maps|Events): .+$/gm)].flatMap(([list]) =>
+    [...list.matchAll(/`([^`]+)`/g)].map((file) => file[1]),
+  ),
+];
+
+// Does a file fail here? Change scripts/credits.json and run scripts/write-credits.ts.
+it("credits the files that we ship, and no others", () => {
   const files = [...shippedFiles(), "../favicon.png"];
   expect(files.length).toBeGreaterThan(1000);
-  expect(files.filter((file) => !credits.includes(`\`${file}\``))).toEqual([]);
+  expect(creditedFiles(readFileSync("CREDITS.md", "utf8")).sort()).toEqual(files.sort());
 });
