@@ -1,11 +1,12 @@
 # Arithmon
 
-A game for young children who practise math. They walk through a world of monsters, catch some and battle with them. A
-solved math problem gives the power for the next attack. Play it at <https://jakewins.github.io/arithmon/>.
+A game for kids to practice math. Travel a world of monsters, catch, train and battle them. 
+Monsters draw power from arithmetic for their attacks: solve math challenges and advance along the [Learning Commons Knowledge Graph](https://github.com/learning-commons-org/knowledge-graph) for K-2 to keep your monsters strong.
+Play it at <https://jakewins.github.io/arithmon/>.
 
 Arithmon is a port of [Tuxemon](https://github.com/Tuxemon/Tuxemon) to the browser. The art, maps, story, monsters,
 music and sounds are from Tuxemon and its contributors, at commit
-[`c6b44db1`](https://github.com/Tuxemon/Tuxemon/tree/c6b44db11d2640d43dd5cf03aedd89ffa1eda235). The math is ours. Tuxemon's
+[`c6b44db1`](https://github.com/Tuxemon/Tuxemon/tree/c6b44db11d2640d43dd5cf03aedd89ffa1eda235). Tuxemon's
 authors did not make this port and are not responsible for it.
 
 - Find, catch and train monsters!
