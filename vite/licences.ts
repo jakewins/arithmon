@@ -99,6 +99,7 @@ code { font-size: 0.875em; overflow-wrap: anywhere; }
 .table { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 0.875rem; }
 th, td { border: 1px solid #ccc; padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+td:first-child { min-width: 9rem; }
 </style>
 </head>
 <body>
