@@ -8,6 +8,18 @@ music and sounds are from Tuxemon and its contributors, at commit
 [`c6b44db1`](https://github.com/Tuxemon/Tuxemon/tree/c6b44db11d2640d43dd5cf03aedd89ffa1eda235). The math is ours. Tuxemon's
 authors did not make this port and are not responsible for it.
 
+- Find, catch and train monsters!
+
+  ![Walking through the world of Arithmon](docs/screenshots/world.png)
+
+- Math challenges power attacks
+
+  ![A math challenge: count by tens](docs/screenshots/math-challenge.png)
+
+- Skill tree following the Learning Commons [Knowledge Graph](https://github.com/learning-commons-org/knowledge-graph)
+
+  ![The skill tree](docs/screenshots/skill-tree.png)
+
 ## Run it
 
 With [Node.js](https://nodejs.org/) 20 or later:
