@@ -9,19 +9,10 @@ open source monster game, and from the many people who drew, wrote and composed 
 - Who made its art: its [ATTRIBUTIONS.md](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md),
   here "the list", at the commit that we copy from
 
+We use Tuxemon's pictures unchanged. We converted its maps, changed some of its events and texts, and made some of its
+music and sounds smaller.
+
 Arithmon is not made or endorsed by the Tuxemon project.
-
-## What we made or changed
-
-- We wrote the game for the browser, and the math in it. The math skills follow the
-  [Learning Commons Knowledge Graph](https://github.com/learning-commons-org/knowledge-graph)
-  ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-- We did not change Tuxemon's pictures. Each is the same file, byte for byte.
-- We converted its maps and their events to other formats, and changed some events so that they work in our game.
-- We changed the name Tuxemon to Arithmon in all its English texts, and names such as Tuxeball with it. We changed a
-  few texts more, and left out some that we do not use.
-- We encoded some of its music and sounds again, to make them smaller. The tables say which.
-- We drew one picture, the frame `ui/dialog-border.png`.
 
 ## Licences
 
@@ -47,52 +38,23 @@ CC BY-SA [3.0](https://creativecommons.org/licenses/by-sa/3.0/) and [4.0](https:
 [SIL Open Font License 1.1](http://scripts.sil.org/OFL),
 [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
 
-### Files to be careful with
+### Required credits
 
-We found no file whose recorded licence forbids commercial use. The list has such works only under "Formerly used", and
-none of our files is credited to one of them. Three things are less clear:
+Notices and links that belong with the work of these artists:
 
-- **LimeZu's tilesets**, `maps/Interiors_16x16.png`, `maps/Office_interiors_shadowless_16x16.png` and the picture
-  `sprites/screen.png`, which is cut from the first. The list says "CC BY", and links to the two pages as they were in
-  2020. [Modern Office](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice) showed the badge
-  of CC BY 4.0. [Modern Interiors](https://web.archive.org/web/20201101004437/https://limezu.itch.io/moderninteriors)
-  showed the same badge, for the paid version only, but its details said CC BY-SA 4.0. Today the pages of
-  [both](https://limezu.itch.io/moderninteriors) [sets](https://limezu.itch.io/modernoffice) say that you may use them
-  in a game, but not "resell or distribute the asset to others". Sanglorian of Tuxemon bought them.
-- **Kelvin Shadewing's buildings and terrain**, parts of `maps/core_buildings.png`, `maps/core_set pieces.png`,
-  `maps/core_indoor_floors.png`, `maps/core_indoor_walls.png`, and `sprites/box.png`. The list gives the "XYG Open
-  Source License v1.1", whose text we could not find. The artist's
-  [own collection](https://github.com/KelvinShadewing/pixels) is now under CC BY-SA 4.0 and GPL v3, for use in open
-  source projects that fit the GPL. The [legal page](http://kelvinshadewing.net/legal) of the artist's site names the
-  same two licences.
-- **Pictures that Tuxemon bought or ordered** from an artist, where no licence is recorded. In the tables they have an
-  artist and "not recorded".
-
-### What artists ask for
-
-- Georg Eckert: this link, <http://www.limbusdev.org/fwm-assets.html> (the site is gone), the given names for the
-  monsters, and this notice in each copy: "This work is published under Creative-Commons-BY-SA-4.0. Copyright 2016 by
-  Georg Eckert. If using the FWM Game Assets you must give proper credit to me and, if possible, add a link". "Feel free
-  to use this artwork for whatever you want, even commercial use." Includes Guardian Monsters Artwork by Georg Eckert /
-  limbusdev.
-- fauxlens: a link to <https://fauxlens.deviantart.com>.
-- Piacarrot, with FrozenFeather and JustinNuggets: a link to <https://www.deviantart.com/piacarrot>.
-- Svetlana Kushnariova: this name and the address lana-chan@yandex.ru.
-- Magic-Purple-Hermit would like to hear about games with Aardorn and Aardart.
-- Kelvin Shadewing: a link to <http://kelvinshadewing.net>.
-- Catch Challenger: its art director is Jordan Brule, and its project developer is Herman Brule.
-  [Its pictures](https://github.com/alphaonex86/CatchChallenger-datapack).
-- LimeZu: a link to the pages of [Modern Interiors](https://limezu.itch.io/moderninteriors) and
-  [Modern Office](https://limezu.itch.io/modernoffice).
-- "Sara", the source of two characters: a link to [OpenGameArt](https://opengameart.org) and to
-  [Sara](http://opengameart.org/content/sara-16x18).
-
-### Pictures that we leave out
-
-Tuxemon's battle pictures of `adventurer`, `childactor`, `cochini`, `enforcer_rookie`, `fashionista`, `lapinou`,
-`noclass`, `nurse`, `professor`, `riddler`, `adventurerblack`, `heroine`, `heroineblack`, `enbyasian` and `penguin` are
-not in the game. The list does not say who made them, or under which licence. The wiki now names an artist for some. A
-battle shows these characters with their map picture, twice as large.
+- Georg Eckert: "This work is published under Creative-Commons-BY-SA-4.0. Copyright 2016 by Georg Eckert. If using the
+  FWM Game Assets you must give proper credit to me and, if possible, add a link". Includes Guardian Monsters Artwork by
+  Georg Eckert / limbusdev, <http://www.limbusdev.org/fwm-assets.html>.
+- fauxlens: <https://fauxlens.deviantart.com>
+- Piacarrot, with FrozenFeather and JustinNuggets: <https://www.deviantart.com/piacarrot>
+- Svetlana Kushnariova: lana-chan@yandex.ru
+- Kelvin Shadewing: <http://kelvinshadewing.net>
+- Catch Challenger: [its pictures](https://github.com/alphaonex86/CatchChallenger-datapack). Art director Jordan Brule,
+  project developer Herman Brule.
+- LimeZu: [Modern Interiors](https://limezu.itch.io/moderninteriors) and
+  [Modern Office](https://limezu.itch.io/modernoffice)
+- "Sara", the source of two characters: [Sara](http://opengameart.org/content/sara-16x18) on
+  [OpenGameArt](https://opengameart.org)
 
 ## Monster data
 
@@ -111,28 +73,6 @@ Of the 689 pictures from Tuxemon:
 - 125 have an artist, but no licence is recorded for them.
 - 0 have a licence, but no artist is recorded.
 - 46 have neither: from Tuxemon, artist not recorded.
-
-### Not from Tuxemon, or changed by us
-
-| File | What it is | Who made it | Licence |
-|---|---|---|---|
-| `events/sample_cutscene.yaml` | Events for our tests | the makers of Arithmon | as our code |
-| `l10n/en_US.po` | Tuxemon's English texts, `l18n/en_US/LC_MESSAGES/base.po`. We changed the name Tuxemon to Arithmon in all of them, changed a few more, added two and left out some | Tuxemon's contributors | not stated in the file; Tuxemon's code is GPL v3 or later |
-| `maps/qa_npc_stage.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |
-| `maps/starter.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |
-| `maps/test_collision.json` | Map for our tests, with Tuxemon's tilesets | the makers of Arithmon | as our code |
-| `ui/dialog-border.png` | Frame of a dialog, drawn for this game | the makers of Arithmon | as our code |
-| `../favicon.png` | Icon of the page, unchanged from Phaser's project template | [Phaser Studio Inc](https://github.com/phaserjs/template-vite-ts) | MIT |
-
-### Maps and their events
-
-Converted by `scripts/import-maps.ts` from the file in `mods/tuxemon/maps/` with the same name, `.tmx` and `.yaml`.
-The pictures in them are the tilesets below. Tuxemon names the authors of three maps only, and under older names,
-so for these the author is not recorded.
-
-Maps: `maps/player_house_bedroom.json`, `maps/spyder_bedroom.json`, `maps/spyder_brideswood.json`, `maps/spyder_candy_cafe.json`, `maps/spyder_candy_center.json`, `maps/spyder_candy_hospital1.json`, `maps/spyder_candy_hospital2.json`, `maps/spyder_candy_hospital3.json`, `maps/spyder_candy_house1.json`, `maps/spyder_candy_house2.json`, `maps/spyder_candy_house3.json`, `maps/spyder_candy_inn1.json`, `maps/spyder_candy_inn2.json`, `maps/spyder_candy_port.json`, `maps/spyder_candy_scoop.json`, `maps/spyder_candy_town.json`, `maps/spyder_citypark.json`, `maps/spyder_citypark_house1.json`, `maps/spyder_cotton_artshop.json`, `maps/spyder_cotton_cafe.json`, `maps/spyder_cotton_house1.json`, `maps/spyder_cotton_house2.json`, `maps/spyder_cotton_scoop.json`, `maps/spyder_cotton_town.json`, `maps/spyder_cotton_tunnel.json`, `maps/spyder_datacenter.json`, `maps/spyder_diamond_hill.json`, `maps/spyder_dojo1.json`, `maps/spyder_dojo2.json`, `maps/spyder_dojo3.json`, `maps/spyder_dojo4.json`, `maps/spyder_downstairs.json`, `maps/spyder_dragonscave.json`, `maps/spyder_dryadsgrove.json`, `maps/spyder_flower_center.json`, `maps/spyder_flower_city.json`, `maps/spyder_flower_house1.json`, `maps/spyder_flower_house2.json`, `maps/spyder_flower_petshop.json`, `maps/spyder_flower_scoop.json`, `maps/spyder_greenwash.json`, `maps/spyder_greenwash_greenhouse.json`, `maps/spyder_greenwash_level2.json`, `maps/spyder_greenwash_level3.json`, `maps/spyder_healing_center.json`, `maps/spyder_leather_center.json`, `maps/spyder_leather_gym.json`, `maps/spyder_leather_house1.json`, `maps/spyder_leather_house2.json`, `maps/spyder_leather_museum.json`, `maps/spyder_leather_scoop.json`, `maps/spyder_leather_shaft1.json`, `maps/spyder_leather_shaft2.json`, `maps/spyder_leather_town.json`, `maps/spyder_mansion.json`, `maps/spyder_mansion_basement.json`, `maps/spyder_mansion_top.json`, `maps/spyder_nimrod_bottom.json`, `maps/spyder_nimrod_middle.json`, `maps/spyder_nimrod_room.json`, `maps/spyder_nimrod_top.json`, `maps/spyder_omnichannel1.json`, `maps/spyder_omnichannel2.json`, `maps/spyder_omnichannel3.json`, `maps/spyder_omnichannel4.json`, `maps/spyder_paper_daycare.json`, `maps/spyder_paper_manor.json`, `maps/spyder_paper_rival_bedroom.json`, `maps/spyder_paper_rival_downstairs.json`, `maps/spyder_paper_rival_office.json`, `maps/spyder_paper_scoop.json`, `maps/spyder_paper_town.json`, `maps/spyder_radiotower.json`, `maps/spyder_route1.json`, `maps/spyder_route2.json`, `maps/spyder_route3.json`, `maps/spyder_route4.json`, `maps/spyder_route5.json`, `maps/spyder_route6.json`, `maps/spyder_routea.json`, `maps/spyder_routeb.json`, `maps/spyder_routec.json`, `maps/spyder_routed.json`, `maps/spyder_routee.json`, `maps/spyder_scoop1.json`, `maps/spyder_scoop2.json`, `maps/spyder_scoop3.json`, `maps/spyder_scoop4.json`, `maps/spyder_timber_cafe.json`, `maps/spyder_timber_center.json`, `maps/spyder_timber_house.json`, `maps/spyder_timber_scoop.json`, `maps/spyder_timber_town.json`, `maps/spyder_timber_walledgarden1.json`, `maps/spyder_timber_walledgarden2.json`, `maps/spyder_tunnel.json`, `maps/spyder_tunnel_below.json`, `maps/spyder_wayfarer_inn1.json`, `maps/spyder_wayfarer_inn2.json`, `maps/water_end_of_desert.json`.
-
-Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_brideswood.yaml`, `events/spyder_candy_cafe.yaml`, `events/spyder_candy_center.yaml`, `events/spyder_candy_hospital1.yaml`, `events/spyder_candy_hospital2.yaml`, `events/spyder_candy_hospital3.yaml`, `events/spyder_candy_house1.yaml`, `events/spyder_candy_house2.yaml`, `events/spyder_candy_house3.yaml`, `events/spyder_candy_inn1.yaml`, `events/spyder_candy_inn2.yaml`, `events/spyder_candy_port.yaml`, `events/spyder_candy_scoop.yaml`, `events/spyder_candy_town.yaml`, `events/spyder_cathedral.yaml`, `events/spyder_citypark.yaml`, `events/spyder_citypark_house1.yaml`, `events/spyder_cotton_artshop.yaml`, `events/spyder_cotton_cafe.yaml`, `events/spyder_cotton_house1.yaml`, `events/spyder_cotton_house2.yaml`, `events/spyder_cotton_scoop.yaml`, `events/spyder_cotton_town.yaml`, `events/spyder_cotton_tunnel.yaml`, `events/spyder_datacenter.yaml`, `events/spyder_diamond_hill.yaml`, `events/spyder_dojo1.yaml`, `events/spyder_dojo2.yaml`, `events/spyder_dojo3.yaml`, `events/spyder_dojo4.yaml`, `events/spyder_downstairs.yaml`, `events/spyder_dragonscave.yaml`, `events/spyder_dryadsgrove.yaml`, `events/spyder_flower_center.yaml`, `events/spyder_flower_city.yaml`, `events/spyder_flower_house1.yaml`, `events/spyder_flower_house2.yaml`, `events/spyder_flower_petshop.yaml`, `events/spyder_flower_scoop.yaml`, `events/spyder_greenwash.yaml`, `events/spyder_greenwash_greenhouse.yaml`, `events/spyder_greenwash_level2.yaml`, `events/spyder_greenwash_level3.yaml`, `events/spyder_healing_center.yaml`, `events/spyder_leather_center.yaml`, `events/spyder_leather_gym.yaml`, `events/spyder_leather_house1.yaml`, `events/spyder_leather_house2.yaml`, `events/spyder_leather_museum.yaml`, `events/spyder_leather_scoop.yaml`, `events/spyder_leather_shaft1.yaml`, `events/spyder_leather_shaft2.yaml`, `events/spyder_leather_town.yaml`, `events/spyder_mansion.yaml`, `events/spyder_mansion_basement.yaml`, `events/spyder_mansion_top.yaml`, `events/spyder_nimrod_bottom.yaml`, `events/spyder_nimrod_middle.yaml`, `events/spyder_nimrod_room.yaml`, `events/spyder_nimrod_top.yaml`, `events/spyder_omnichannel1.yaml`, `events/spyder_omnichannel2.yaml`, `events/spyder_omnichannel3.yaml`, `events/spyder_omnichannel4.yaml`, `events/spyder_paper_daycare.yaml`, `events/spyder_paper_manor.yaml`, `events/spyder_paper_rival_bedroom.yaml`, `events/spyder_paper_rival_downstairs.yaml`, `events/spyder_paper_rival_office.yaml`, `events/spyder_paper_scoop.yaml`, `events/spyder_paper_town.yaml`, `events/spyder_radiotower.yaml`, `events/spyder_route1.yaml`, `events/spyder_route2.yaml`, `events/spyder_route3.yaml`, `events/spyder_route4.yaml`, `events/spyder_route5.yaml`, `events/spyder_route6.yaml`, `events/spyder_routea.yaml`, `events/spyder_routeb.yaml`, `events/spyder_routec.yaml`, `events/spyder_routed.yaml`, `events/spyder_routee.yaml`, `events/spyder_scoop1.yaml`, `events/spyder_scoop2.yaml`, `events/spyder_scoop3.yaml`, `events/spyder_scoop4.yaml`, `events/spyder_timber_cafe.yaml`, `events/spyder_timber_center.yaml`, `events/spyder_timber_house.yaml`, `events/spyder_timber_scoop.yaml`, `events/spyder_timber_town.yaml`, `events/spyder_timber_walledgarden1.yaml`, `events/spyder_timber_walledgarden2.yaml`, `events/spyder_tunnel.yaml`, `events/spyder_tunnel_below.yaml`, `events/spyder_wayfarer_inn1.yaml`, `events/spyder_wayfarer_inn2.yaml`, `events/start_tuxemon.yaml`.
 
 ### `animations/tileset/`, from `mods/tuxemon/animations/tileset/`
 
@@ -230,8 +170,8 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
-| `maps/Interiors_16x16.png` | LimeZu, bought by Sanglorian | CC BY, version not given; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281) |
-| `maps/Office_interiors_shadowless_16x16.png` | LimeZu, bought by Sanglorian | CC BY 4.0 in 2020; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281); [Modern Office in 2020](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice) |
+| `maps/Interiors_16x16.png` | LimeZu, bought by Sanglorian | CC BY, version not given | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281) |
+| `maps/Office_interiors_shadowless_16x16.png` | LimeZu, bought by Sanglorian | CC BY 4.0 in 2020 | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281); [Modern Office in 2020](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice) |
 | `maps/Superpowers_Tilesheet.png` | Superpowers Asset Packs | CC0 | [list, line 382](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L382) |
 | `maps/Tilesets_16x16.png` | not recorded | not recorded |  |
 | `maps/core_buildings.png` | from work by Kelvin Shadewing, Mircea Kitsune, Sanglorian, Superpowers Asset Packs, RedVoxel and Jaskrendix; who put it together is not recorded | CC BY-SA 4.0; parts CC BY 3.0, CC0 and XYG Open Source License v1.1 | [list, line 369](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L369) |
@@ -676,7 +616,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | File | Who made it | Licence | Found in |
 |---|---|---|---|
 | `sprites/boulder.png` | George_ | CC BY 3.0 | [list, line 277](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L277); same pixels as in "Vegetation and outdoor fittings" |
-| `sprites/box.png` | Kelvin Shadewing | XYG Open Source License v1.1; see "Files to be careful with" | [list, line 393](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L393); same pixels as in "Kelvin Buildings" |
+| `sprites/box.png` | Kelvin Shadewing | XYG Open Source License v1.1 | [list, line 393](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L393); same pixels as in "Kelvin Buildings" |
 | `sprites/drokoro.png` | Sanglorian, from a sprite by CharlesGabriel | CC BY 3.0 | [list, line 466](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L466) |
 | `sprites/log.png` | George_ | CC BY 3.0 | [list, line 277](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L277); same pixels as in "Vegetation and outdoor fittings" |
 | `sprites/p_five.png` | not recorded | not recorded |  |
@@ -684,7 +624,7 @@ Events: `events/spyder.yaml`, `events/spyder_bedroom.yaml`, `events/spyder_bride
 | `sprites/p_one.png` | ArMM1998 | CC0 | [list, line 414](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L414); same pixels as in "Interior tiles" |
 | `sprites/p_three.png` | ArMM1998 | CC0 | [list, line 414](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L414); same pixels as in "Interior tiles" |
 | `sprites/p_two.png` | ArMM1998 | CC0 | [list, line 414](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L414); same pixels as in "Interior tiles" |
-| `sprites/screen.png` | LimeZu, bought by Sanglorian | CC BY, version not given; see "Files to be careful with" | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281); same pixels as in `maps/Interiors_16x16.png` |
+| `sprites/screen.png` | LimeZu, bought by Sanglorian | CC BY, version not given | [list, line 281](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L281); same pixels as in `maps/Interiors_16x16.png` |
 | `sprites/screen_small.png` | not recorded | not recorded |  |
 | `sprites/sign.png` | Mike Bramson | CC BY-SA 4.0 | [list, line 423](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L423); same pixels as in "City Tiles" |
 | `sprites/statue_blue.png` | MoikMellah | CC0 | [list, line 439](https://github.com/Tuxemon/Tuxemon/blob/c6b44db11d2640d43dd5cf03aedd89ffa1eda235/ATTRIBUTIONS.md?plain=1#L439); same pixels as in "Buddha Statues"; [OpenGameArt](http://opengameart.org/content/buddha-statues-16x16) |

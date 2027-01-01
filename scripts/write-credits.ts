@@ -16,7 +16,7 @@ interface Credit {
   licence?: string;
   /** "L12" is a line of upstream's ATTRIBUTIONS.md, "wiki:Title@123" a wiki page and its revision. */
   found?: string[];
-  /** For a file that upstream does not have as it is: what it is. */
+  /** For a file that upstream does not have as it is: what it is. CREDITS.md leaves such a file out. */
   origin?: string;
 }
 
@@ -83,23 +83,20 @@ const row = (file: string) => {
 };
 
 const tables = new Map<string, string[]>();
-const notFromUpstream: string[] = [];
 for (const file of listed) {
   const source = sameInUpstream(file);
   if (!source) {
     if (!credits[file].origin) throw new Error(`${file} is not in upstream: give its origin`);
-    notFromUpstream.push(file);
     continue;
   }
   const title = `\`${dirname(file)}/\`, from \`mods/tuxemon/${dirname(source)}/\``;
   tables.set(title, [...(tables.get(title) ?? []), row(file)]);
 }
 
-const pictures = listed.filter((file) => file.endsWith(".png") && !notFromUpstream.includes(file));
+const pictures = listed.filter((file) => file.endsWith(".png") && !credits[file].origin);
 const count = (test: (credit: Credit) => unknown) =>
   pictures.filter((file) => test(credits[file])).length;
 const isInPart = ({ licence }: Credit) => licence?.includes("not recorded") ?? false;
-const names = (files: string[]) => files.map((file) => `\`${file}\``).join(", ") || "none";
 
 const text = `${START}
 
@@ -112,27 +109,6 @@ Of the ${pictures.length} pictures from Tuxemon:
 - ${count((c) => c.by && !c.licence)} have an artist, but no licence is recorded for them.
 - ${count((c) => !c.by && c.licence)} have a licence, but no artist is recorded.
 - ${count((c) => !c.by && !c.licence)} have neither: from Tuxemon, artist not recorded.
-
-### Not from Tuxemon, or changed by us
-
-| File | What it is | Who made it | Licence |
-|---|---|---|---|
-${[...notFromUpstream, "../favicon.png"]
-  .map((file) => {
-    const { origin, by, licence } = credits[file];
-    return `| \`${file}\` | ${origin} | ${by} | ${licence} |`;
-  })
-  .join("\n")}
-
-### Maps and their events
-
-Converted by \`scripts/import-maps.ts\` from the file in \`mods/tuxemon/maps/\` with the same name, \`.tmx\` and \`.yaml\`.
-The pictures in them are the tilesets below. Tuxemon names the authors of three maps only, and under older names,
-so for these the author is not recorded.
-
-Maps: ${names(converted.filter((file) => file.startsWith("maps/")))}.
-
-Events: ${names(converted.filter((file) => file.startsWith("events/")))}.
 
 ${[...tables]
   .map(

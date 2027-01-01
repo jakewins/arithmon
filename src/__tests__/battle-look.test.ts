@@ -15,7 +15,7 @@ it("has a picture for each character who could fight", () => {
   expect(without).toEqual([]);
 });
 
-// The looks of baseline/event/new-game B6. See CREDITS.md for why these are not upstream's battle pictures.
+// The looks of baseline/event/new-game B6. See STORY-0432 for why these are not upstream's battle pictures.
 it.each([
   ["black_male", "adventurerblack"],
   ["white_male", "adventurer"],

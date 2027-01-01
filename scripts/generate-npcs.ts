@@ -22,7 +22,7 @@ interface NpcRecord {
 
 /**
  * Battle pictures whose artist or license upstream does not state, so we do not publish them.
- * CREDITS.md lists them too.
+ * STORY-0432 lists them too.
  */
 const WITHHELD = new Set([
   "adventurer",

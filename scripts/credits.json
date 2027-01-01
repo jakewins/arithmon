@@ -409,12 +409,12 @@
   },
   "maps/Interiors_16x16.png": {
     "by": "LimeZu, bought by Sanglorian",
-    "licence": "CC BY, version not given; see \"Files to be careful with\"",
+    "licence": "CC BY, version not given",
     "found": ["L281"]
   },
   "maps/Office_interiors_shadowless_16x16.png": {
     "by": "LimeZu, bought by Sanglorian",
-    "licence": "CC BY 4.0 in 2020; see \"Files to be careful with\"",
+    "licence": "CC BY 4.0 in 2020",
     "found": [
       "L281",
       "[Modern Office in 2020](https://web.archive.org/web/20201126005520/https://limezu.itch.io/modernoffice)"
@@ -2492,7 +2492,7 @@
   },
   "sprites/box.png": {
     "by": "Kelvin Shadewing",
-    "licence": "XYG Open Source License v1.1; see \"Files to be careful with\"",
+    "licence": "XYG Open Source License v1.1",
     "found": ["L393", "same pixels as in \"Kelvin Buildings\""]
   },
   "sprites/brownheroine_brown.png": {},
@@ -3030,7 +3030,7 @@
   },
   "sprites/screen.png": {
     "by": "LimeZu, bought by Sanglorian",
-    "licence": "CC BY, version not given; see \"Files to be careful with\"",
+    "licence": "CC BY, version not given",
     "found": ["L281", "same pixels as in `maps/Interiors_16x16.png`"]
   },
   "sprites/screen_small.png": {},
